@@ -233,6 +233,7 @@
                     </div>
                     </div>
                 </div>
+
                 </div>
                 <!-- content-wrapper ends -->
                 <!-- partial:partials/_footer.html -->
@@ -260,7 +261,14 @@
                 <script src="js/dashboard.js"></script>
                 <script src="js/Chart.roundedBarCharts.js"></script>
                 <!-- End custom js for this page-->
-                
+
+        <script>
+            $(document).ready(function(){
+                $('#open_modal_edit').modal('show')
+
+            });
+        </script>
+
 </body>
 
 </html>

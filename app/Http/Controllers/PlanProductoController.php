@@ -20,6 +20,7 @@ class PlanProductoController extends Controller
     {
         $planProductos = PlanProducto::paginate();
 
+
         return view('plan-producto.index', compact('planProductos'))
             ->with('i', (request()->input('page', 1) - 1) * $planProductos->perPage());
     }
@@ -43,7 +44,7 @@ class PlanProductoController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(PlanProducto::$rules);
+        request()->validate(PlanProducto::$rules); //Investigar validaciones
 
         $planProducto = PlanProducto::create($request->all());
 
@@ -70,11 +71,12 @@ class PlanProductoController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id_productos)
+    public function edit($id_producto)
     {
-        $planProducto = PlanProducto::find($id_productos);
+        $planProducto = PlanProducto::find($id_producto);
 
-        return view('plan-producto.edit', compact('planProducto'));
+        return redirect("plan-productos")
+            ->with('edit',$planProducto);
     }
 
     /**
