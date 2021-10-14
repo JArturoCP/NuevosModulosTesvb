@@ -6,27 +6,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
   <title>Template Login</title>
-  <!-- plugins:css -->
-  
-  <!-- endinject -->
-  <!-- Plugin css for this page -->
-  <link rel="stylesheet" href="vendors/datatables.net-bs4/dataTables.bootstrap4.css">
-  <!-- End plugin css for this page -->
-  <!-- inject:css -->
+  <!-- Scripts -->
+    <script src="{{ asset('js/app.js') }}" defer></script>
   <!-- CSRF Token -->
   <meta name="csrf-token" content="{{ csrf_token() }}">
 
-<title>{{ config('app.name', 'Laravel') }}</title>
+  <title>{{ config('app.name', 'Laravel') }}</title>
+  <link rel="dns-prefetch" href="//fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
 
-<!-- Scripts -->
-<script src="{{ asset('js/app.js') }}" defer></script>
-
-<!-- Fonts -->
-<link rel="dns-prefetch" href="//fonts.gstatic.com">
-<link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
-
-<!-- Styles -->
-<link href="{{ asset('css/app.css') }}" rel="stylesheet">
+    <!-- Styles -->
+  <link href="{{ asset('css/sb-admin-2.min.css') }}" rel="stylesheet">
   
 </head>
 <body>
@@ -35,7 +25,7 @@
             <!-- partial:partials/_navbar.html -->
             <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
                 <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
-                    <a class="navbar-brand brand-logo mr-5" href="# "><img src="images/1.png" class="img1" alt="Tesvb" style="width:1720px; height:50px;"/></a>
+                    <a class="navbar-brand brand-logo mr-5" href="# "><img src="images/2.png" class="img1" alt="Tesvb" style="width:1720px; height:50px;"/></a>
                
                 </div>
                 <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">

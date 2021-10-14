@@ -10004,3 +10004,70 @@ h3 {
     border-color: #dee2e6;
   }
 }
+
+.navbar .navbar-menu-wrapper {
+background: #efefef;
+transition: width 0.25s ease;
+-webkit-transition: width 0.25s ease;
+-moz-transition: width 0.25s ease;
+-ms-transition: width 0.25s ease;
+color: #6C7383;
+padding-right: 2.375rem;
+padding-left: 2.375rem;
+width: calc(100% - 235px);
+height: 60px;}
+.auth .auth-form-light {
+  background: #efefef;
+}.col-lg-4 {
+  flex: 0 0 33.33333%;
+  max-width: 33.33333%;
+  position: relative;
+width: 100%;
+top:200px;
+padding-right: 15px;
+padding-left: 15px;
+}
+
+.footer {
+  background: #1b396a;
+  padding: 30px 2.45rem;
+  transition: all 0.25s ease;
+  -moz-transition: all 0.25s ease;
+  -webkit-transition: all 0.25s ease;
+  -ms-transition: all 0.25s ease;
+  font-size: calc(0.875rem - 0.05rem);
+  font-family: "Nunito", sans-serif;
+  font-weight: 400;
+  position: relative;
+  width: 100%;
+  top:275px;
+  border-top: 1px solid rgba(0, 0, 0, 0);
+}
+.navbar .navbar-brand-wrapper {
+  background: #efefef;
+  transition: width 0.25s ease, background 0.25s ease;
+  -webkit-transition: width 0.25s ease, background 0.25s ease;
+  -moz-transition: width 0.25s ease, background 0.25s ease;
+  -ms-transition: width 0.25s ease, background 0.25s ease;
+  width: 235px;
+  height: 60px;
+}
+.img1{
+  display: block;
+  position: absolute;
+  top:5px ;   
+                 
+  width:4000px;
+  background: #efefef;
+  left: 0px;
+}
+.tec_ed{
+top:5px ; 
+height: 230px; 
+left:1200px;
+width:400px;
+display: block;
+position: absolute;
+
+
+}
