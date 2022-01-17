@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class PlanUnidade extends Model
+{
+    use HasFactory;
+
+    static $rules = [
+    ];
+    protected $fillable = ['numero', 'nombre', 'id_temario', 'competencia'];
+    protected $primaryKey = 'id_unidad';
+    public $incrementing = false;
+
+    protected function getAll()
+    {
+        return $this::join("plan_temarios", "plan_temarios.id_temario", "plan_unidades.id_temario")->paginate();
+    }
+
+    protected function porMat($id_temario)
+    {
+        $datos_materia = PlanUnidade::join("plan_temarios", "plan_temarios.id_temario", "plan_unidades.id_temario")
+            ->where("plan_unidades.id_temario", $id_temario)
+            ->get();
+        return $datos_materia;
+    }
+}

@@ -5449,8 +5449,7 @@ a.close.disabled {
 .modal-dialog-centered::before {
   display: block;
   height: calc(100vh - 1rem);
-  height: -webkit-min-content;
-  height: -moz-min-content;
+
   height: min-content;
   content: "";
 }
@@ -10040,7 +10039,7 @@ padding-left: 15px;
   font-weight: 400;
   position: relative;
   width: 100%;
-  top:275px;
+  top:0px;
   border-top: 1px solid rgba(0, 0, 0, 0);
 }
 .navbar .navbar-brand-wrapper {
@@ -10055,15 +10054,15 @@ padding-left: 15px;
 .img1{
   display: block;
   position: absolute;
-  top:5px ;   
-                 
+  top:5px ;
+
   width:4000px;
   background: #efefef;
   left: 0px;
 }
 .tec_ed{
-top:5px ; 
-height: 230px; 
+top:5px ;
+height: 230px;
 left:1200px;
 width:400px;
 display: block;

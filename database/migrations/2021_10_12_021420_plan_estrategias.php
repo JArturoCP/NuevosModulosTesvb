@@ -14,7 +14,7 @@ class PlanEstrategias extends Migration
     public function up()
     {
         Schema::create('plan_estrategias', function (Blueprint $table) {
-            $table->bigIncrements('id_estrategias');
+            $table->bigIncrements('id_estrategia');
             $table->integer('id_tema_sesion');
             $table->text('estrategias');
             $table->timestamps();

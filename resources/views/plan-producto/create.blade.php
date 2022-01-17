@@ -1,12 +1,9 @@
-
-
-    <div class="modal fade" id="myModal" role="dialog">
+<div class="modal fade" id="myModal" role="dialog">
     <div class="modal-dialog">
         <!-- Modal content-->
-        <form method="POST" action="{{ route('plan-productos.store') }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('plan-productos.store') }}" role="form" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
                     <h4 class="modal-title">Agregar Producto Esperado</h4>
                 </div>
                 <div class="modal-body">
@@ -14,19 +11,17 @@
                         <div class="row">
                             <div class="col-md-13">
                                 @includeif('partials.errors')
-                                <div class="card card-default">
-                                    <div class="card-body">
-                                            @csrf
-                                            <div class="box box-info padding-1">
-                                                <div class="box-body">
-                                                    <div class="form-group">
-                                                        {{ Form::label('descripcion') }}
-                                                        <input type="text" name="descripcion" class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}" placeholder="Descripcion">
-
-                                                        {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
-                                                    </div>
-                                                </div>
-                                            </div>
+                                @csrf
+                                <div class="box box-info padding-1">
+                                    <div class="box-body">
+                                        <div class="form-group">
+                                            {{ Form::label('Producto esperado') }}
+                                            <textarea rows="15" type="text" name="descripcion"
+                                                      class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}"
+                                                      placeholder="Producto esperado">
+                                                        </textarea>
+                                            {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -34,7 +29,8 @@
                     </section>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary">Enviar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
                 </div>
             </div>
         </form>

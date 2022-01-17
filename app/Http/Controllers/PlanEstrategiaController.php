@@ -1,15 +1,19 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\PlanEstrategia;
+use Exception;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class PlanEstrategiaController extends Controller
 {
     /**
      * Display a listing of the resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function index()
     {
@@ -22,7 +26,7 @@ class PlanEstrategiaController extends Controller
     /**
      * Show the form for creating a new resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function create()
     {
@@ -33,8 +37,8 @@ class PlanEstrategiaController extends Controller
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\Response
+     * @param Request $request
+     * @return Response
      */
     public function store(Request $request)
     {
@@ -49,8 +53,8 @@ class PlanEstrategiaController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int $id
-     * @return \Illuminate\Http\Response
+     * @param int $id
+     * @return Response
      */
     public function show($id)
     {
@@ -62,23 +66,22 @@ class PlanEstrategiaController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
-     * @return \Illuminate\Http\Response
+     * @param int $id
+     * @return Response
      */
     public function edit($id_estrategia)
     {
         $planEstrategia = PlanEstrategia::find($id_estrategia);
-
-       return redirect("plan-estrategias")
-            ->with('edit',$planEstrategia);
+        return redirect("plan-estrategias")
+            ->with('editz', $planEstrategia);
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
-     * @param  PlanEstrategia $planEstrategia
-     * @return \Illuminate\Http\Response
+     * @param Request $request
+     * @param PlanEstrategia $planEstrategia
+     * @return Response
      */
     public function update(Request $request, PlanEstrategia $planEstrategia)
     {
@@ -92,8 +95,8 @@ class PlanEstrategiaController extends Controller
 
     /**
      * @param int $id
-     * @return \Illuminate\Http\RedirectResponse
-     * @throws \Exception
+     * @return RedirectResponse
+     * @throws Exception
      */
     public function destroy($id)
     {

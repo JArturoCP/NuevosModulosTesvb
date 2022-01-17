@@ -14,11 +14,12 @@ class PlanSubtemas extends Migration
     public function up()
     {
          Schema::create('plan_subtemas', function (Blueprint $table) {
-            $table->bigIncrements('id_subtemas');
+            $table->bigIncrements('id_subtema');
             $table->integer('id_unidad');
             $table->text('descripcion');
             $table->timestamps();
         });
+
     }
 
     /**
