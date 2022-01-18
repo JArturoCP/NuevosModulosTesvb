@@ -18,6 +18,9 @@ class PlanTemaSesionTable extends Migration
             $table->integer('id_unidad');
             $table->integer('id_secuencia');
             $table->integer('numero_sesion');
+            $table->integer('id_estrategia');
+            $table->integer('id_productos');
+            $table->integer('id_fechaslaborales');
             $table->timestamps();
         });
     }
