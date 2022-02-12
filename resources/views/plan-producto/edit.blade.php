@@ -17,7 +17,7 @@
                 <div class="modal-body">
                     <section class="content container-fluid">
                         <div class="">
-                            <div class="col-md-12">
+                            <div class="col-md-13">
                                 @includeif('partials.errors')
                                 <div class="card card-default">
                                     <div class="card-header">

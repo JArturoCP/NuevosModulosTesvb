@@ -19,6 +19,8 @@ Route::get('/', function () {
 
 Auth::routes();
 Route::resource('plan-productos',App\Http\Controllers\PlanProductoController::class);
+Route::resource('plan-subtemas',App\Http\Controllers\PlanSubtemaController::class);
+Route::resource('plan-estrategias',App\Http\Controllers\PlanEstrategiaController::class);
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Auth::routes();
