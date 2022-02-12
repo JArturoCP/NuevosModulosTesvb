@@ -26,3 +26,10 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+
+/****  RUTAS DE INVESTIGACION  *****/
+
+Route::get("convocatoria_investigacion",function(){
+    return view("investigacion.convocatorias.index");
+});
