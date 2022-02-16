@@ -27,7 +27,7 @@
                             <!-- Descripcion varchar -->
                             <div class="mb-3">
                                 <label for="formGroupExampleInput" class="form-label">Descripcion</label>
-                                <input type="text" class="form-control" id="formGroupExampleInput" placeholder="Describe la actividad a realizar">
+                                <input type="text" class="form-control" name="Descripcion" placeholder="Describe la actividad a realizar">
                             </div>
 
 
@@ -45,11 +45,11 @@
                             
 
                             <!-- Monto_solicitado --> 
-                            <div class="input-group mb-3">
+                            <div class="input-group mt-3">
                                 <label for="formGroupExampleInput" class="form-label">Monto a solicitar </label> 
                                 
-                                <span class="input-group-text">MXN$:</span>
-                                <input type="text" class="form-control" aria-label="Dollar amount (with dot and two decimal places)">
+                                <span class="input-group-text mb-3 ">MXN$:</span>
+                                <input type="text" class="form-control" name="monto_solicitado">
                             </div>
 
                             <!-- boton guardar --> 
