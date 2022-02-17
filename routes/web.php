@@ -34,6 +34,7 @@ Route::get("convocatoria_investigacion",function(){
     return view("investigacion.convocatorias.index");
 });
 
+
 Route::get("evidencias_investigacion",function(){
     return view("investigacion.evidencias.index");
 });
@@ -56,5 +57,26 @@ Route::get("protocolos_investigacion",function(){
 });
 Route::get("aspectos_investigacion",function(){
     return view("investigacion.aspectos.index");
+});
+
+
+//// inv_valores
+Route::get("valores_investigacion",function(){
+    return view("investigacion.valores.index");
+});
+
+//// inv_investigadores
+Route::get("investigadores_investigacion",function(){
+    return view("investigacion.investigadores.index");
+});
+
+//// inv_asignaeva
+Route::get("asignaeva_investigacion",function(){
+    return view("investigacion.asignaeva.index");
+});
+
+//// inv_actividades
+Route::get("actividades_investigacion",function(){
+    return view("investigacion.actividades.index");
 });
 

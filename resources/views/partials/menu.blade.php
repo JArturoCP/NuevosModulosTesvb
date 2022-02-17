@@ -76,6 +76,39 @@
     </li>
 
 
+   <!-- inv_valores-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("valores_investigacion")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Valores</span></a>
+    </li>
+
+   <!-- inv_investigadores-->
+   <li class="nav-item">
+        <a class="nav-link" href="{{url("investigadores_investigacion")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Investigadores</span></a>
+    </li>
+
+    <!-- inv_actividades-->
+       <li class="nav-item">
+        <a class="nav-link" href="{{url("actividades_investigacion")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Actividades</span></a>
+    </li>
+
+    <!-- inv_asignaeva-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("asignaeva_investigacion")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Asignar Evaluacion</span></a>
+    </li>
+
+
+
+
+
+
     <!--Termina Menu de investigacion-->
 
     <!-- Nav Item - Pages Collapse Menu -->
