@@ -35,6 +35,7 @@
                                     <textarea id="observaciones" name="observaciones" class="form-control">
                                     </textarea>
                                 </div>
+                                
                                 <div class="col">
                                     <div class="custom-file">
                                         <input type="file" class="custom-file-input" id="archivo_pdf" name="archivo_pdf" >
