@@ -33,3 +33,28 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 Route::get("convocatoria_investigacion",function(){
     return view("investigacion.convocatorias.index");
 });
+
+Route::get("evidencias_investigacion",function(){
+    return view("investigacion.evidencias.index");
+});
+
+Route::get("roles_investigacion",function(){
+    return view("investigacion.roles.index");
+});
+Route::get("resultados_investigacion",function(){
+    return view("investigacion.resultados.index");
+});
+Route::get("protocolosinv_investigacion",function(){
+    return view("investigacion.evidencias.index");
+});
+
+Route::get("lineas_investigacion",function(){
+    return view("investigacion.lineas.index");
+});
+Route::get("protocolos_investigacion",function(){
+    return view("investigacion.protocolos.index");
+});
+Route::get("aspectos_investigacion",function(){
+    return view("investigacion.aspectos.index");
+});
+
