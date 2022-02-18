@@ -15,7 +15,7 @@ class CreateInvResultadosTable extends Migration
     {
         Schema::create('inv_resultados', function (Blueprint $table) {
             $table->increments('id_resultado');
-            $table->string("descripcion",250);
+            $table->string("descripcion_r",250);
             $table->timestamps();
             $table->softDeletes();
         });

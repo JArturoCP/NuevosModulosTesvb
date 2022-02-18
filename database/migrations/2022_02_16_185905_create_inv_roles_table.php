@@ -15,7 +15,7 @@ class CreateInvRolesTable extends Migration
     {
         Schema::create('inv_roles', function (Blueprint $table) {
             $table->increments('id_rol');
-            $table->string("descripcion_rol",250);
+            $table->string("descripcion_r",250);
             $table->timestamps();
             $table->softDeletes();
         });
