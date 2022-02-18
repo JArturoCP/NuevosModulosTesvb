@@ -22,6 +22,7 @@ class CreateInvProtocolosTable extends Migration
             $table->biginteger("id_linea");
             $table->string("archivo_pdf",250);
             $table->biginteger("id_investigador");
+            $table->string("clave_registro",250);
             $table->timestamps();
             $table->softDeletes();
         });
