@@ -38,38 +38,38 @@
             <i class="fas fa-chess-knight"></i>
             <span>Cargar Convocatoria</span></a>
     </li>
-    <li>class="nav-item">
+    <li class="nav-item">
     <a class="nav-link" href="{{url("evidencias_investigacion")}}">
         <i class="fas fa-chess-knight"></i>
         <span>Cargar Evidencias</span></a>
     </li>
 
-    <li>class="nav-item">
+    <li class="nav-item">
     <a class="nav-link" href="{{url("protocolosinv_investigacion")}}">
         <i class="fas fa-chess-knight"></i>
         <span>Protocolos Investigadores</span></a>
     </li>
-    <li>class="nav-item">
+    <li class="nav-item">
     <a class="nav-link" href="{{url("resultados_investigacion")}}">
         <i class="fas fa-chess-knight"></i>
         <span>Resultados</span></a>
     </li>
-    <li>class="nav-item">
+    <li class="nav-item">
     <a class="nav-link" href="{{url("roles_investigacion")}}">
         <i class="fas fa-chess-knight"></i>
         <span>Roles</span></a>
     </li>
-    <li>class="nav-item">
+    <li class="nav-item">
         <a class="nav-link" href="{{url("lineas_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Lineas de investigacion</span></a>
     </li>
-    <li>class="nav-item">
+    <li class="nav-item">
         <a class="nav-link" href="{{url("aspectos_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Aspectos</span></a>
     </li>
-    <li>class="nav-item">
+    <li class="nav-item">
         <a class="nav-link" href="{{url("protocolos_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Registrar Protocolo</span></a>
