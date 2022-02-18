@@ -18,11 +18,12 @@ class CreateInvProtocolosTable extends Migration
             $table->text("titulo");
             $table->text("resumen");
             $table->date("f_inicio");
-            $table->date("f_final");
-            $table->integer("id_linea");
+            $table->date("f_fin");
+            $table->biginteger("id_linea");
             $table->string("archivo_pdf",250);
-            $table->integer("id_investigador");
+            $table->biginteger("id_investigador");
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

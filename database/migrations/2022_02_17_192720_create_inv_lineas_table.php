@@ -6,26 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 class CreateInvLineasTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
+
     public function up()
     {
         Schema::create('inv_lineas', function (Blueprint $table) {
             $table->increments('id_linea');
             $table->string("descripcion_l",250);
-            $table->integer("id_carrera");
+            $table->biginteger("id_carrera");
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
+
     public function down()
     {
         Schema::dropIfExists('inv_lineas');

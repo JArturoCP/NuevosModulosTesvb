@@ -12,13 +12,15 @@ class CreateInvInvestigadoresTable extends Migration
         Schema::create('inv_investigadores', function (Blueprint $table) 
         {
             $table->increments('id_investigador');
-            $table->integer('id_usuario');
-            $table->integer('id_rol');
-            $table->integer('id_periodo');
+            $table->BigInteger('id_usuario');
+            $table->BigInteger('id_rol');
+            $table->BigInteger('id_periodo');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
+    
     public function down()
     {
         Schema::dropIfExists('inv_investigadores');

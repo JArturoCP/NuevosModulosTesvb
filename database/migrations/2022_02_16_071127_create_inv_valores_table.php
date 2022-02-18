@@ -11,9 +11,9 @@ class CreateInvValoresTable extends Migration
     {
         Schema::create('inv_valores', function (Blueprint $table) {
             $table->increments('id_valor');
-            $table->string('descripcion_v', 250);
-
+            $table->string('descripcion_valor', 250);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

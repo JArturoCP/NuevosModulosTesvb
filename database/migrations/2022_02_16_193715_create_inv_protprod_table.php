@@ -11,10 +11,12 @@ class CreateInvProtprodTable extends Migration
     {
         Schema::create('inv_protprod', function (Blueprint $table) {
             $table->increments('id_protprod');
-            $table->integer('id_protocolo');
-            $table->integer('id_productoe');
+            $table->BigInteger('id_protocolo');
+            $table->BigInteger('id_productoe');
             $table->date("fecha");
-            
+            $table->timestamps();
+            $table->softDeletes();
+
         });
     }
 

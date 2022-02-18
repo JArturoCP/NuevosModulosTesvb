@@ -11,13 +11,13 @@ class CreateInvActividadesTable extends Migration
     {
         Schema::create('inv_actividades', function (Blueprint $table) {
             $table->increments('id_actividad');
-            $table->integer('id_protocolo');
+            $table->BigInteger('id_protocolo');
             $table->string('descripcion', 250);
-            $table->date('F_inicial');
-            $table->date('F_fin');
+            $table->date('f_inicial');
+            $table->date('f_final');
             $table->double('monto_solicitado', 8 , 2);
-
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

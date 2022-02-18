@@ -15,9 +15,10 @@ class CreateInvEvidenciasTable extends Migration
     {
         Schema::create('inv_evidencias', function (Blueprint $table) {
             $table->increments('id_evidencia');
-            $table->string("descripcion_env",250);
-            $table->integer("id_producto");
+            $table->string("descripcion_ev",250);
+            $table->BigInteger("id_producto");
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
