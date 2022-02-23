@@ -38,18 +38,6 @@
             <i class="fas fa-chess-knight"></i>
             <span>Cargar Convocatoria</span></a>
     </li>
-
-    <li class="nav-item">
-    <a class="nav-link" href="{{url("protocolosinv_investigacion")}}">
-        <i class="fas fa-chess-knight"></i>
-        <span>Protocolos Investigadores</span></a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{{url("lineas_investigacion")}}">
-            <i class="fas fa-chess-knight"></i>
-            <span>Lineas de investigacion</span></a>
-    </li>
-    </li>
     <li class="nav-item">
         <a class="nav-link" href="{{url("protocolos_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
@@ -61,6 +49,11 @@
         <a class="nav-link" href="{{url("actividades_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Actividades</span></a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("protocolos_investigacion")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Productos </span></a>
     </li>
 
 

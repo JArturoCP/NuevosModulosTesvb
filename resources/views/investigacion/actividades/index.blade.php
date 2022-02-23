@@ -20,7 +20,7 @@
 
                     <!-- Cuerpo -->
                     <div class="card-body">
-                         
+
                     <!-- formulario -->
                         <form>
 
@@ -33,26 +33,27 @@
 
                              <!-- f_inicial -->
                              <div class="form-row mt-3">
-                                <label for="formGroupExampleInput" class="form-label">Duracion</label> 
+                                <label for="formGroupExampleInput" class="form-label">Fecha de imicio</label>
                                 <div class="col">
                                     <input type="date" class="form-control" name="fecha_inicio" placeholder="Fecha de inicio">
                                 </div>
                             <!-- f_final -->
-                                <div class="col">
+                                 <label for="formGroupExampleInput" class="form-label">Fecha de termino</label>
+                                 <div class="col">
                                     <input type="date" class="form-control" name="fecha_termino" placeholder="Fecha de Termino">
                                 </div>
                             </div>
-                            
 
-                            <!-- Monto_solicitado --> 
+
+                            <!-- Monto_solicitado -->
                             <div class="input-group mt-3">
-                                <label for="formGroupExampleInput" class="form-label">Monto a solicitar </label> 
-                                
+                                <label for="formGroupExampleInput" class="form-label">Monto a solicitar </label>
+
                                 <span class="input-group-text mb-3 ">MXN$:</span>
                                 <input type="text" class="form-control" name="monto_solicitado">
                             </div>
 
-                            <!-- boton guardar --> 
+                            <!-- boton guardar -->
                             <div class="form-row mt-3">
                                 <input type="submit" class="btn btn-success" value="Guardar">
                             </div>
