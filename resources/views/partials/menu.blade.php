@@ -38,11 +38,6 @@
             <i class="fas fa-chess-knight"></i>
             <span>Cargar Convocatoria</span></a>
     </li>
-    <li class="nav-item">
-    <a class="nav-link" href="{{url("evidencias_investigacion")}}">
-        <i class="fas fa-chess-knight"></i>
-        <span>Cargar Evidencias</span></a>
-    </li>
 
     <li class="nav-item">
     <a class="nav-link" href="{{url("protocolosinv_investigacion")}}">
@@ -50,44 +45,15 @@
         <span>Protocolos Investigadores</span></a>
     </li>
     <li class="nav-item">
-    <a class="nav-link" href="{{url("resultados_investigacion")}}">
-        <i class="fas fa-chess-knight"></i>
-        <span>Resultados</span></a>
-    </li>
-    <li class="nav-item">
-    <a class="nav-link" href="{{url("roles_investigacion")}}">
-        <i class="fas fa-chess-knight"></i>
-        <span>Roles</span></a>
-    </li>
-    <li class="nav-item">
         <a class="nav-link" href="{{url("lineas_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Lineas de investigacion</span></a>
     </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{{url("aspectos_investigacion")}}">
-            <i class="fas fa-chess-knight"></i>
-            <span>Aspectos</span></a>
     </li>
     <li class="nav-item">
         <a class="nav-link" href="{{url("protocolos_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Registrar Protocolo</span></a>
-    </li>
-
-
-   <!-- inv_valores-->
-    <li class="nav-item">
-        <a class="nav-link" href="{{url("valores_investigacion")}}">
-            <i class="fas fa-chess-knight"></i>
-            <span>Valores</span></a>
-    </li>
-
-   <!-- inv_investigadores-->
-   <li class="nav-item">
-        <a class="nav-link" href="{{url("investigadores_investigacion")}}">
-            <i class="fas fa-chess-knight"></i>
-            <span>Investigadores</span></a>
     </li>
 
     <!-- inv_actividades-->
@@ -96,14 +62,6 @@
             <i class="fas fa-chess-knight"></i>
             <span>Actividades</span></a>
     </li>
-
-    <!-- inv_asignaeva-->
-    <li class="nav-item">
-        <a class="nav-link" href="{{url("asignaeva_investigacion")}}">
-            <i class="fas fa-chess-knight"></i>
-            <span>Asignar Evaluacion</span></a>
-    </li>
-
 
 
 
