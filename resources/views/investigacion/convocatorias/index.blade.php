@@ -19,13 +19,16 @@
                     </div>
 
                     <div class="card-body">
+
                         <form>
                             <div class="form-row mt-3">
                                 <div class="col">
-                                    <input type="date" class="form-control" name="fecha_inicio" placeholder="Fecha de inicio">
+                                <label for="fecha_inicio">Fecha de inicio</label>
+                                    <input type="date" class="form-control" name="fecha_inicio" placeholder="fecha de inicio">
                                 </div>
                                 <div class="col">
-                                    <input type="date" class="form-control" name="fecha_termino" placeholder="Fecha de Termino">
+                                <label for="fecha_termino">Fecha de finalización</label>
+                                    <input type="date" class="form-control" name="fecha_termino" placeholder="fecha de Termino">
                                 </div>
                             </div>
 
@@ -37,15 +40,57 @@
                                 </div>
                                 
                                 <div class="col">
+                                <label for="archivo_pdf">Selecciona el archivo que desees subir</label>
                                     <div class="custom-file">
                                         <input type="file" class="custom-file-input" id="archivo_pdf" name="archivo_pdf" >
                                         <label class="custom-file-label" for="archivo_pdf">Selecciona un archivo</label>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="form-row mt-3">
-                                <input type="submit" class="btn btn-success" value="Guardar">
-                            </div>
+
+                                </div></div>
+                           <!-- 
+                               </div>
+                                    <div class="form-row mt-3 d-md-block  ">
+                                    <input type="submit" class="btn btn-success" value="Guardar">
+                                    <input type="submit" class="btn btn-warning" value="Editar ">
+                                    <input type="submit" class="btn btn-danger" value="Eliminar ">
+                            </div>*/-->
+
+                            <table class="table">
+                            <label for="archivo_pdf">Convocatorias Disponibles</label>
+                                <thead>
+                                    <tr>
+
+                                        <th scope="col">#</th>x
+                                        <th scope="col">Nombre Convocatoria </th>
+                                        <th scope="col">Fecha de inicio</th>
+                                        <th scope="col">Fecha de finalizacion </th>
+                                        <th scope="col">Acciones </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <th scope="row">1</th>
+                                        <td>Estancias de investigación para académicos y científicos universitarios</td>
+                                        <td>Otto</td>
+                                        <td>@mdo</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">2</th>
+                                        <td>Becas de Investigación – Becas de Corto Plazo</td>
+                                        <td>Thornton</td>
+                                        <td>@fat</td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="row">3</th>
+                                        <td>Desafío Sostenible AES Mexico</td>
+                                        <td>the Bird</td>
+                                        <td>@twitter</td>
+                                    </tr>
+                                    
+                                </tbody>
+                                </table>
+                     
                         </form>
                     </div>
                 </div>

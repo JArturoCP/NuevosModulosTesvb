@@ -64,8 +64,10 @@
                                 </div>
                             </div>
 
-                            <div class="form-row mt-3">
+                            <div class="form-row mt-3 d-md-block ">
                                 <input type="submit" class="btn btn-success" value="Guardar">
+                                <input type="submit" class="btn btn-warning" value="Editar ">
+                                <input type="submit" class="btn btn-danger" value="Eliminar ">
                             </div>
                         </form>
                     </div>
