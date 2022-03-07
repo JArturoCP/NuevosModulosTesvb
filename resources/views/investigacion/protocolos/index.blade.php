@@ -35,13 +35,15 @@
                                         <option value="1">One</option>
                                         <option value="2">Two</option>
                                         <option value="3">Three</option>
-
                                 </div>
-                                    <div class="col">
+                            <div class="form-row mt-3">
+                                <div class="col">
                                         <label for="resumen">Resumen</label>
                                         <textarea id="resumen" name="resumen" class="form-control">
-                                    </textarea>
-                                    </div>
+                                        </textarea>
+                                </div>
+
+                            </div>
                             </div>
 
                             <div class="form-row mt-3">
