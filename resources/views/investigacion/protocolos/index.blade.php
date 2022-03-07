@@ -66,11 +66,63 @@
                                 </div>
                             </div>
 
-                            <div class="form-row mt-3 d-md-block ">
+                            <div class="form-row mx-3 d-md-block ">
                                 <input type="submit" class="btn btn-success" value="Guardar">
-                                <input type="submit" class="btn btn-warning" value="Editar ">
-                                <input type="submit" class="btn btn-danger" value="Eliminar ">
                             </div>
+                            <table class="table">
+                                <label for="archivo_pdf">Protocolos</label>
+                                <thead>
+                                <tr>
+
+                                    <th scope="col">Protocolo </th>
+                                    <th scope="col">Titulo</th>
+                                    <th scope="col">Fecha de inicio</th>
+                                    <th scope="col">Fecha de termino </th>
+                                    
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <th scope="row">1</th>
+                                    <td>Revision Bibliografica</td>
+                                    <td>07/03/2022</td>
+                                    <td> 20/03/2022</td>
+                                    <td>
+                                        <button type="button" class="btn btn-danger">Eliminar
+                                            <i class="bi bi-archive-fill"></i>
+                                        </button>
+                                    </td>
+                                    <td>
+                                         <input type="submit" class="btn btn-warning" value="Editar ">
+                                            <i class="bi bi-archive-fill"></i>
+                                        </button>
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                    <th scope="row">2</th>
+                                    <td>Planificacion del Estudio</td>
+                                    <td>01/04/2022</td>
+                                    <td>15/04/2022</td>
+                                    <td>
+                                        <button type="button" class="btn btn-danger">Eliminar
+                                            <i class="bi bi-archive-fill"></i>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <input type="submit" class="btn btn-warning" value="Editar ">
+                                        <i class="bi bi-archive-fill"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <i class="bi bi-eye-fill"></i>
+
+                                </tr>
+                                <i class="bi bi-eye-fill"></i>
+
+                                </tbody>
+                            </table>
                         </form>
                     </div>
                 </div>
