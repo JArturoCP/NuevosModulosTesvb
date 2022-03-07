@@ -9,7 +9,7 @@
         <form method="POST"
               action="{{ route('plan-estrategias.update', $planEstrategia->id_estrategias) }}"
               role="form" enctype="multipart/form-data">
-            <div class="modal-content">
+            <div class="modal- content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                     <h4 class="modal-title">Modificar Estrategias</h4>

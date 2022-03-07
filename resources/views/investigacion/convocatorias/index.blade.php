@@ -46,8 +46,9 @@
                                         <label class="custom-file-label" for="archivo_pdf">Selecciona un archivo</label>
                                     </div>
                                 </div>
-
-                                </div></div>
+                                </div>
+                                </div>
+                                
                            <!-- 
                                </div>
                                     <div class="form-row mt-3 d-md-block  ">
@@ -55,42 +56,60 @@
                                     <input type="submit" class="btn btn-warning" value="Editar ">
                                     <input type="submit" class="btn btn-danger" value="Eliminar ">
                             </div>*/-->
-
                             <table class="table">
-                            <label for="archivo_pdf">Convocatorias Disponibles</label>
+                                <label for="archivo_pdf">Convocatorias Disponibles </label>
                                 <thead>
-                                    <tr>
+                                <tr>
 
-                                        <th scope="col">#</th>x
-                                        <th scope="col">Nombre Convocatoria </th>
-                                        <th scope="col">Fecha de inicio</th>
-                                        <th scope="col">Fecha de finalizacion </th>
-                                        <th scope="col">Acciones </th>
-                                    </tr>
+                                    <th scope="col">#</th>x
+                                    <th scope="col">Concocatoria  </th>
+                                    <th scope="col">Fecha de inicio</th>
+                                    <th scope="col">Fecha de finalizacion </th>
+                                    
+                                </tr>
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <th scope="row">1</th>
-                                        <td>Estancias de investigación para académicos y científicos universitarios</td>
-                                        <td>Otto</td>
-                                        <td>@mdo</td>
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">2</th>
-                                        <td>Becas de Investigación – Becas de Corto Plazo</td>
-                                        <td>Thornton</td>
-                                        <td>@fat</td>
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">3</th>
-                                        <td>Desafío Sostenible AES Mexico</td>
-                                        <td>the Bird</td>
-                                        <td>@twitter</td>
-                                    </tr>
-                                    
+                                <tr>
+                                    <th scope="row">1</th>
+                                    <td>Convocatoria 2022 para Fomentar y Fortalecer las Vocaciones Científicas</td>
+                                    <td>15/07/2022</td>
+                                    <td> 26/09/2022</td>
+                                    <td>
+                                        <button type="button" class="btn btn-danger">Eliminar
+                                            <i class="bi bi-archive-fill"></i>
+                                        </button>
+                                    </td>
+                                    <td>
+                                         <input type="submit" class="btn btn-warning" value="Editar ">
+                                            <i class="bi bi-archive-fill"></i>
+                                        </button>
+                                    </td>
+
+                                </tr>
+                                <tr>
+                                    <th scope="row">2</th>
+                                    <td>Convocatoria 2022 Nacional para Fomentar y Fortalecer las Vocaciones Científicas.</td>
+                                    <td>10/2022</td>
+                                    <td>16/12/2022</td>
+                                    <td>
+                                        <button type="button" class="btn btn-danger">Eliminar
+                                            <i class="bi bi-archive-fill"></i>
+                                        </button>
+                                    </td>
+                                    <td>
+                                        <input type="submit" class="btn btn-warning" value="Editar ">
+                                        <i class="bi bi-archive-fill"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <i class="bi bi-eye-fill"></i>
+
+                                </tr>
+                                <i class="bi bi-eye-fill"></i>
+
                                 </tbody>
-                                </table>
-                     
+                            </table>
                         </form>
                     </div>
                 </div>
