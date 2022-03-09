@@ -21,6 +21,7 @@
                     <div class="card-body">
 
                         <form>
+
                             <div class="form-row mt-3">
                                 <div class="col">
                                 <label for="fecha_inicio">Fecha de inicio</label>
@@ -116,4 +117,4 @@
             </div>
         </div>
     </div>
-@endsection
+@endsection345

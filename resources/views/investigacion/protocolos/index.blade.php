@@ -32,7 +32,7 @@
                                     <label for="floatingSelect">Línea de Investigación</label>
                                     <select class="form-select" id="floatingSelect" aria-label="Floating label select example">
                                         <option selected>Selecciona una línea de Investigacion</option>
-                                        <option value="1">One</option>
+                                        <option value="1">Eldrich </option>
                                         <option value="2">Two</option>
                                         <option value="3">Three</option>
                                 </div>
