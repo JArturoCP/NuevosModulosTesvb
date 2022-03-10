@@ -1,9 +1,8 @@
 
-
 @extends('layouts.template')
 
 @section('template_title')
-    Convocatorias
+    productose
 @endsection
 
 @section('content')
@@ -23,6 +22,7 @@
                     <div class="card-body">
 
                         <form>
+                            
                             
                     
                         </form>
