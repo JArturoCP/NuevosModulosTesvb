@@ -5,7 +5,10 @@
 @endsection
 
 @section('content')
-    <div class="container-fluid">
+    
+
+
+<div class="container-fluid">
         <div class="row">
             <div class="col-sm-12">
                 <div class="card">
@@ -13,12 +16,46 @@
                         <div style="display: flex; justify-content: space-between; align-items: center;">
 
                             <span id="card_title">
-                                {{ __('Registrar Protocolo ') }}
+                                {{ __('Protocolos ') }}
+
                             </span>
+                            <button type="button" action="{{route('plan-productos.create')}}" data-toggle="modal"
+                                    data-target="#myModal" class="btn btn-success btn-rounded btn-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </button>
+
+
                         </div>
                     </div>
 
                     <div class="card-body">
+                        
+                        
+                    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+                            <div class="container-fluid">
+                                <a class="navbar-brand" href="#">Protocolos </a>
+                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                                <span class="navbar-toggler-icon"></span>
+                                </button>
+                                <div class="collapse navbar-collapse" id="navbarNav">
+                                <ul class="navbar-nav">
+                                    
+                                    <li class="nav-item">
+                                    <a class="nav-link" href="#">Evaluaciones</a>
+                                    </li>
+                                    <li class="nav-item">
+                                    <a class="nav-link" href="#">Evidencias</a>
+                                    </li>
+                                    
+                                </ul>
+                                </div>
+                            </div>
+                            </nav>
+
+
+
+
+ <!-- Custom fonts for this 
 
                         <form>
                             
@@ -70,9 +107,10 @@
                                 <div class="form-row mx-3 d-md-block ">
                                     <input type="submit" class="btn btn-success" value="Guardar">
                                 </div>
-
+template-->
                                 <table class="table">
                                     <label for="archivo_pdf">Protocolos</label>
+                                    
                                     <thead>
                                     <tr>
 
