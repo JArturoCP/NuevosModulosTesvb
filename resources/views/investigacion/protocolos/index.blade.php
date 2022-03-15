@@ -6,7 +6,7 @@
 
 @section('content')
     <div class="container-fluid">
-        <div class="row">
+    <div class="row">
             <div class="col-sm-12">
                 <div class="card">
                     <div class="card-header">
@@ -34,9 +34,9 @@
                                         <label for="floatingSelect">Línea de Investigación</label>
                                         <select class="form-select" id="floatingSelect" aria-label="Floating label select example">
                                             <option selected>Selecciona una línea de Investigacion</option>
-                                            <option value="1">Eldrich </option>
-                                            <option value="2">Two</option>
-                                            <option value="3">Three</option>
+                                            <option value="1">Sociedad y Cultura</option>
+                                            <option value="2">Educacion</option>
+                                            <option value="3">Filosofía</option>
                                     </div>
                                 <div class="form-row mt-3">
                                     <div class="col">
