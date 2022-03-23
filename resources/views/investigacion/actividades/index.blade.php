@@ -1,3 +1,4 @@
+
 @extends('layouts.template')
 
 @section('template_title')
@@ -57,6 +58,7 @@
                             <div class="form-row mt-3">
                                 <input type="submit" class="btn btn-success" value="Guardar">
                             </div>
+                            
                             <table class="table">
                                 <label for="archivo_pdf">Actividades registradas</label>
                                 <thead>

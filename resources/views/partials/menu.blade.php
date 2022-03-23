@@ -32,7 +32,10 @@
             <i class="fas fa-chess-knight"></i>
             <span>Estrategias</span></a>
     </li>
+
+
    <!--MENU de INVSTIGACION--->
+
     <li class="nav-item">
         <a class="nav-link" href="{{url("convocatoria_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
@@ -50,13 +53,13 @@
             <i class="fas fa-chess-knight"></i>
             <span>Actividades</span></a>
     </li>
+
+    <!-- produtos esperados -->
     <li class="nav-item">
-        <a class="nav-link" href="{{url("protocolos_investigacion")}}">
+        <a class="nav-link" href="{{url("productos_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
-            <span>Productos </span></a>
+            <span>Productos Esperados</span></a>
     </li>
-
-
 
 
 
