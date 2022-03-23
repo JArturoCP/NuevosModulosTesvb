@@ -21,6 +21,7 @@
     <div class="sidebar-heading">
         Interface
     </div>
+
     <!-- Nav Item - Charts -->
     <li class="nav-item">
         <a class="nav-link" href="plan-productos">
@@ -32,7 +33,7 @@
             <i class="fas fa-chess-knight"></i>
             <span>Estrategias</span></a>
     </li>
-
+    - Charts -->
 
    <!--MENU de INVSTIGACION--->
 
@@ -46,6 +47,16 @@
             <i class="fas fa-chess-knight"></i>
             <span>Registrar Protocolo</span></a>
     </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("protocolo_create")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Productos Esperados</span></a>
+    </li>
+
+
+
+
 
     <!-- inv_actividades-->
        <li class="nav-item">

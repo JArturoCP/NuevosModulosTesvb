@@ -1,3 +1,4 @@
+    <!--  jovenes -->
 @extends('layouts.template')
 
 @section('template_title')
@@ -5,24 +6,33 @@
 @endsection
 
 @section('content')
-<div class="row">
-            <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
+    <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <div style="display: flex; justify-content: space-between; align-items: center;">
 
-                            <span id="card_title">
-                                {{ __('Protocolos ') }}
+                                <span id="card_title">
+                                    {{ __('Protocolos') }}
+                                </span>
 
-                            </span>
-                            <button type="button" action="{{route('plan-productos.create')}}" data-toggle="modal"
-                                    data-target="#myModal" class="btn btn-success btn-rounded btn-icon">
+                                
+                                <button type="button"  data-toggle="modal" data-target="#modal_add_protocolo" class="btn btn-success btn-rounded btn-icon">
                                 <i class="fas fa-plus-circle"></i>
-                            </button>
-
-
+                                </button>
+                            </div>
                         </div>
-                    </div>
+                        @if ($message = Session::get('success'))
+                            <div class="alert alert-success">
+                                <p>{{ $message }}</p>
+                            </div>
+                        @endif
+                    
+
+
+
+
 
                     <div class="card-body">
                         
@@ -30,9 +40,13 @@
                     <nav class="navbar navbar-expand-lg navbar-light bg-light">
                             <div class="container-fluid">
                                 <a class="navbar-brand" href="#">Protocolos </a>
+
+
                                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                                 <span class="navbar-toggler-icon"></span>
                                 </button>
+
+
                                 <div class="collapse navbar-collapse" id="navbarNav">
                                 <ul class="navbar-nav">
                                     
@@ -166,4 +180,6 @@ template-->
             </div>
         </div>
     </div>
+@include("investigacion.protocolos.create")
+
 @endsection

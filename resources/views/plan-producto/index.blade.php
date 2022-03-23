@@ -1,3 +1,4 @@
+    <!--  feer-->
 @extends('layouts.template')
 
 @section('template_title')
@@ -17,7 +18,7 @@
                             </span>
 
 
-                            <button type="button" action="{{route('plan-productos.create')}}" data-toggle="modal"
+                            <button type="button" action="{{route('protocolos.create')}}" data-toggle="modal"
                                     data-target="#myModal" class="btn btn-success btn-rounded btn-icon">
                                 <i class="fas fa-plus-circle"></i>
                             </button>
@@ -86,6 +87,7 @@
 
 
     @include("plan-producto.create")
+
     @include("plan-producto.edit")
     <!--  MODAL AGREGAR-->
 

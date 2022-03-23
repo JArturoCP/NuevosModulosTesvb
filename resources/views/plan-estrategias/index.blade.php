@@ -17,7 +17,7 @@
                             </span>
 
                              
-                              <button type="button" action="{{route('plan-productos.create')}}" data-toggle="modal" data-target="#open_modal_add_e" class="btn btn-success btn-rounded btn-icon">
+                              <button type="button"  data-toggle="modal" data-target="#open_modal_add_e" class="btn btn-success btn-rounded btn-icon">
                               <i class="fas fa-plus-circle"></i>
                              </button>
                         </div>

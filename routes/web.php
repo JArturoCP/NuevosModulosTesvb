@@ -58,6 +58,7 @@ Route::get("lineas_investigacion",function(){
 Route::get("protocolos_investigacion",function(){
     return view("investigacion.protocolos.index");
 });
+
  
 Route::get("aspectos_investigacion",function(){
     return view("investigacion.aspectos.index");
