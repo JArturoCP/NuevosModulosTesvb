@@ -68,7 +68,7 @@
                                     <th scope="col">Actividad </th>
                                     <th scope="col">Fecha de inicio</th>
                                     <th scope="col">Fecha de termino </th>
-                                    
+
                                 </tr>
                                 </thead>
                                 <tbody>
