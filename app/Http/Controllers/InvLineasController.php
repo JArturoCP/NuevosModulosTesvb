@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\inv_lineas;
+use Illuminate\Http\Request;
+
+class InvLineasController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $lineas=inv_lineas::all();
+        return view('investigacion.lineas.index',compact('lineas'));
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        return view('investigacion.lineas.create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        $datosLineas = request()->except('_token');
+
+        inv_lineas::insert($datosLineas);
+         return redirect()->route('lineas.index');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\inv_lineas  $inv_lineas
+     * @return \Illuminate\Http\Response
+     */
+    public function show(inv_lineas $inv_lineas)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\inv_lineas  $inv_lineas
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(inv_lineas $inv_lineas)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\inv_lineas  $inv_lineas
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, inv_lineas $inv_lineas)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Models\inv_lineas  $inv_lineas
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(inv_lineas $linea)
+    {
+        $linea->delete();
+          return redirect('lineas');
+    }
+}

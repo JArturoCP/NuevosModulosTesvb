@@ -1,10 +1,10 @@
 
 
-    <div class="modal protocolo" id="mod_prot" role="dialog">
+    <div class="modal protocolo" id="myModal" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form method="POST" action="{{ route('plan-productos.store') }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('plan-producto.store') }}"  role="form" enctype="multipart/form-data">
             <div class="modal-content">
                
             <div class="modal-header">

@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\InvValoresController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -18,15 +18,17 @@ Route::get('/', function () {
 });
 
 Auth::routes();
-Route::resource('plan-productos',App\Http\Controllers\PlanProductoController::class);
+Route::resource('plan-producto',App\Http\Controllers\PlanProductoController::class);
 Route::resource('plan-subtemas',App\Http\Controllers\PlanSubtemaController::class);
 Route::resource('plan-estrategias',App\Http\Controllers\PlanEstrategiaController::class);
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
-Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-
+//Valores
+//Route::resource('valores_investigacion',App\Http\Controllers\InvValoresController::class);
+Route::resource('valores',App\Http\Controllers\InvValoresController::class);
+Route::resource('aspectos',App\Http\Controllers\AspectosController::class);
+Route::resource('lineas',App\Http\Controllers\InvLineasController::class);
+Route::resource('resultados',App\Http\Controllers\InvResultadosController::class);
 
 /****  RUTAS DE INVESTIGACION  *****/
 
@@ -50,24 +52,11 @@ Route::get("protocolosinv_investigacion",function(){
     return view("investigacion.evidencias.index");
 });
 
-Route::get("lineas_investigacion",function(){
-    return view("investigacion.lineas.index");
-});
+
 
 /// protocolos investigacion
 Route::get("protocolos_investigacion",function(){
     return view("investigacion.protocolos.index");
-});
-
- 
-Route::get("aspectos_investigacion",function(){
-    return view("investigacion.aspectos.index");
-});
-
-
-//// inv_valores
-Route::get("valores_investigacion",function(){
-    return view("investigacion.valores.index");
 });
 
 //// inv_investigadores

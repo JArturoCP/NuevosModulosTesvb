@@ -1,7 +1,7 @@
 @extends('layouts.template')
 
 @section('template_title')
-    Roles
+    valores
 @endsection
 
 @section('content')
@@ -13,30 +13,65 @@
                         <div style="display: flex; justify-content: space-between; align-items: center;">
 
                             <span id="card_title">
-                                {{ __('Roles') }}
+                                {{ __('Valores') }}
                             </span>
+                            <button type="button"  data-toggle="modal" data-target="#modal_valores" class="btn btn-success btn-rounded btn-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </button>
                         </div>
                     </div>
 
                     <div class="card-body">
+                       
+                        <table class="table table-light">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Descripcion</th>
+                                    <th>Acciones</th>
+                                    
+                                </tr>
+                            </thead>
 
-                        <form>
-                            <div class="form-row mt-3">
+                             <tbody>
 
-                            </div>
+                                @foreach ($valor as $valore)
 
-                            <div class="form-row mt-3">
-                                <div class="col">
-                                    <label for="descripcion_v">Descripcion</label>
-                                    <textarea id="descripcion_v" name="descripcion_v" class="form-control">
-                                        </textarea>
+                                <tr>
+                                                <td>{{ $loop->iteration}}</td>
+                                                <td>{{ $valore->descripcion_v }}</td>
 
-                                </div>
-                            </div>
-                        </form>
+                                                <td>
+                                                    <form action="{{route('valores.destroy',$valore->id_valor)}}" method="post">
+                                                    {{ csrf_field() }}
+                                                    {{ method_field('DELETE') }}
+
+                                                        <button data-toggle="tooltip" data-placement="left"
+                                                            title="Eliminar "
+                                                            type="submit"
+                                                            class="btn btn-danger btn-sm"><i
+                                                            class="fas fa-trash-alt"></i>
+                                                        </button>
+                                                    </form>
+                                        
+                                                    <a data-toggle="tooltip" data-placement="bottom"
+                                                        title="Editar"
+                                                        type="button"
+                                                        style="margin-left:40px;margin-top:-56px;width:35px;height:32px;"
+                                                        
+                                                        class="btn btn-sm btn-success"><i class="far fa-edit"></i>
+                                                    </a>  
+                                                </td>                    
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>     
+                       
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    @include("investigacion.valores.create")
+
 @endsection

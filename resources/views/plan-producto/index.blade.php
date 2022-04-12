@@ -18,7 +18,7 @@
                             </span>
 
 
-                            <button type="button" action="{{route('protocolos.create')}}" data-toggle="modal"
+                            <button type="button" action="{{route('plan-producto.create')}}" data-toggle="modal"
                                     data-target="#myModal" class="btn btn-success btn-rounded btn-icon">
                                 <i class="fas fa-plus-circle"></i>
                             </button>
@@ -57,7 +57,7 @@
 
                                         <td>
                                             <form
-                                                action="{{ route('plan-productos.destroy',$planProducto->id_productos) }}"
+                                                action="{{ route('plan-producto.destroy',$planProducto->id_productos) }}"
                                                 method="POST">
                                                 @csrf
                                                 @method('DELETE')
@@ -66,7 +66,7 @@
                                                         class="fas fa-trash-alt"></i></button>
                                             </form>
                                             <a type="button" style="width: 31px;   margin-left: 40%;margin-top: 10px"
-                                               href="{{ route('plan-productos.edit',$planProducto->id_productos) }}"
+                                               href="{{ route('plan-producto.edit',$planProducto->id_productos) }}"
                                                class="btn btn-sm btn-success"><i class="far fa-edit"></i> </a>
 
                                         </td>
@@ -113,7 +113,7 @@
                                    <div class="card card-default">
 
                                        <div class="card-body">
-                                           <form method="POST" action="{{ route('plan-productos.update', $planProducto->id_productos) }}"  role="form" enctype="multipart/form-data">
+                                           <form method="POST" action="{{ route('plan-producto.update', $planProducto->id_productos) }}"  role="form" enctype="multipart/form-data">
                                            {{ method_field('PATCH') }}
                                                @csrf
 
