@@ -29,61 +29,36 @@
                             </div>
                         @endif
  <!-- -->
-                                <table class="table">
-                                    <label for="archivo_pdf">Protocolos</label>
+                                    <div class="row">
+                                        <div class="col-sm-3">
+                                            <div class="card" style="width: 18rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Special title treatment</h5>
+                                                <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+                                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                                            </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <div class="card" style="width: 18rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Special title treatment</h5>
+                                                <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+                                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                                            </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-3">
+                                            <div class="card" style="width: 18rem;">
+                                            <div class="card-body">
+                                                <h5 class="card-title">Special title treatment</h5>
+                                                <p class="card-text">With supporting text below as a natural lead-in to additional content.</p>
+                                                <a href="#" class="btn btn-primary">Go somewhere</a>
+                                            </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                     
-                                    <thead>
-                                    <tr>
-
-                                        <th scope="col">Protocolo </th>
-                                        <th scope="col">Titulo</th>
-                                        <th scope="col">Fecha de inicio</th>
-                                        <th scope="col">Fecha de termino </th>
-                                        
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <tr>
-                                        <th scope="row">1</th>
-                                        <td>Revision Bibliografica</td>
-                                        <td>07/03/2022</td>
-                                        <td> 20/03/2022</td>
-                                        <td>
-                                            <button type="button" class="btn btn-danger">Eliminar
-                                                <i class="bi bi-archive-fill"></i>
-                                            </button>
-                                        </td>
-                                        <td>
-                                            <input type="submit" class="btn btn-warning" value="Editar ">
-                                                <i class="bi bi-archive-fill"></i>
-                                            </button>
-                                        </td>
-
-                                    </tr>
-                                    <tr>
-                                        <th scope="row">2</th>
-                                        <td>Planificacion del Estudio</td>
-                                        <td>01/04/2022</td>
-                                        <td>15/04/2022</td>
-                                        <td>
-                                            <button type="button" class="btn btn-danger">Eliminar
-                                                <i class="bi bi-archive-fill"></i>
-                                            </button>
-                                        </td>
-                                        <td>
-                                            <input type="submit" class="btn btn-warning" value="Editar ">
-                                            <i class="bi bi-archive-fill"></i>
-                                            </button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <i class="bi bi-eye-fill"></i>
-
-                                    </tr>
-                                    <i class="bi bi-eye-fill"></i>
-
-                                    </tbody>
-                                </table>
                             </div>
                         </form>
                     </div>

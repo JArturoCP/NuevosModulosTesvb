@@ -1,7 +1,7 @@
 @extends('layouts.template')
 
 @section('template_title')
-    Roles
+    Lineas
 @endsection
 
 @section('content')
@@ -13,45 +13,67 @@
                         <div style="display: flex; justify-content: space-between; align-items: center;">
 
                             <span id="card_title">
-                                {{ __('Roles') }}
+                                {{ __('Lineas') }}
                             </span>
+                            <button type="button"  data-toggle="modal" data-target="#modal_lineas" class="btn btn-success btn-rounded btn-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </button>
                         </div>
                     </div>
 
                     <div class="card-body">
+                       
+                        <table class="table table-light">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Descripcion</th>
+                                    <th>Carrera</th>
+                                    <th>Acciones</th>
+                                    
+                                </tr>
+                            </thead>
 
-                        <form>
-                            <div class="form-row mt-3">
+                             <tbody>
+                             
+                                @foreach ($lineas as $linea)
 
-                            </div>
+                                <tr>
+                                                <td>{{ $loop->iteration}}</td>
+                                                <td>{{ $linea->descripcion_l }}</td>
+                                                <td>{{ $linea->id_carrera }}</td>
 
-                            <div class="form-row mt-3">
-                                <div class="col">
-                                    <label for="descripcion_l">Descripcion</label>
-                                    <textarea id="descripcion_l" name="descripcion_l" class="form-control">
-                                        </textarea>
+                                                <td>
+                                                    <form action="{{route('lineas.destroy',$linea->id_linea)}}" method="post">
+                                                    {{ csrf_field() }}
+                                                    {{ method_field('DELETE') }}
 
-                                </div>
-                                <div class="col">
-                                    <label for="id_carrera">Carrera</label>
-                                    <div class="dropdown">
-                                        <button class="btn btn-secondary dropdown-toggle" type="button" id="id_carrera" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                            Elige la carrera
-                                        </button>
-                                        <div class="dropdown-menu" aria-labelledby="dropdownMenu2">
-                                            <button class="dropdown-item" type="button">Action</button>
-                                            <button class="dropdown-item" type="button">Another action</button>
-                                            <button class="dropdown-item" type="button">Something else here</button>
-                                        </div>
-                                    </div>
-
-                                </div>
-
-                            </div>
-                        </form>
+                                                        <button data-toggle="tooltip" data-placement="left"
+                                                            title="Eliminar "
+                                                            type="submit"
+                                                            class="btn btn-danger btn-sm"><i
+                                                            class="fas fa-trash-alt"></i>
+                                                        </button>
+                                                    </form>
+                                        
+                                                    <a data-toggle="tooltip" data-placement="bottom"
+                                                        title="Editar"
+                                                        type="button"
+                                                        style="margin-left:40px;margin-top:-56px;width:35px;height:32px;"
+                                                        
+                                                        class="btn btn-sm btn-success"><i class="far fa-edit"></i>
+                                                    </a>  
+                                                </td>                    
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>     
+                       
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    @include("investigacion.lineas.create")
+
 @endsection

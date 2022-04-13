@@ -26,7 +26,7 @@
 
     <!-- Nav Item - Charts 
     <li class="nav-item">
-        <a class="nav-link" href="plan-productos">
+        <a class="nav-link" href="plan-producto">
             <i class="fas fa-file-powerpoint"></i>
             <span>Productos Esperados</span></a>
     </li>
@@ -35,8 +35,8 @@
             <i class="fas fa-chess-knight"></i>
             <span>Estrategias</span></a>
     </li>
-    - Charts -->
-
+    
+   
    <!--INVSTIGACION--->
 
    <!--Roles --->
@@ -65,20 +65,37 @@
     </li>
 
 
+
+
     <li class="nav-item">
         <a class="nav-link" href="{{url("protocolos_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
-            <span>Registrar Protocolo</span></a>
+            <span>Protocolos</span></a>
     </li>
-
+    <!-- inv_valores-->
     <li class="nav-item">
-        <a class="nav-link" href="{{url("protocolo_create")}}">
+        <a class="nav-link" href="{{url("valores")}}">
             <i class="fas fa-chess-knight"></i>
-            <span>Productos Esperados</span></a>
+            <span>Valores</span></a>
     </li>
-
-
-
+    <!-- Aspectos-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("aspectos")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Aspectos</span></a>
+    </li>
+    <!-- Lineas-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("lineas")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Lineas</span></a>
+    </li>
+    <!-- Resultados-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("resultados")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Resultados</span></a>
+    </li>
 
 
     <!-- inv_actividades-->
@@ -87,6 +104,7 @@
             <i class="fas fa-chess-knight"></i>
             <span>Actividades</span></a>
     </li>
+
 
     <!-- produtos esperados -->
     <li class="nav-item">
@@ -100,6 +118,7 @@
 
 
     <!--Termina investigacion-->
+
 
     <!-- Nav Item - Pages Collapse Menu -->
 
