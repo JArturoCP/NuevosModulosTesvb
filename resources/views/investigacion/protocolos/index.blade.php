@@ -18,7 +18,7 @@
                                 </span>
 
                                 
-                                <button type="button"  data-toggle="modal" data-target="#modal_add_protocolo" class="btn btn-success btn-rounded btn-icon">
+                                <button type="button"  data-toggle="modal" data-target="#modal_rol" class="btn btn-success btn-rounded btn-icon">
                                 <i class="fas fa-plus-circle"></i>
                                 </button>
                             </div>
@@ -91,6 +91,6 @@
             </div>
         </div>
     </div>
-@include("investigacion.protocolos.create")
+@include("investigacion.roles.create")
 
 @endsection

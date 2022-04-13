@@ -14,6 +14,8 @@
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Dashboard</span></a>
     </li>
+
+    
     <!-- Divider -->
     <hr class="sidebar-divider">
 
@@ -22,7 +24,7 @@
         Interface
     </div>
 
-    <!-- Nav Item - Charts -->
+    <!-- Nav Item - Charts 
     <li class="nav-item">
         <a class="nav-link" href="plan-productos">
             <i class="fas fa-file-powerpoint"></i>
@@ -35,13 +37,34 @@
     </li>
     - Charts -->
 
-   <!--MENU de INVSTIGACION--->
+   <!--INVSTIGACION--->
+
+   <!--Roles --->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("roles")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Roles</span>
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("resultados")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Resultados</span>
+        </a>
+    </li>
+
+  
+
+
 
     <li class="nav-item">
         <a class="nav-link" href="{{url("convocatoria_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Cargar Convocatoria</span></a>
     </li>
+
+
     <li class="nav-item">
         <a class="nav-link" href="{{url("protocolos_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
@@ -76,7 +99,7 @@
 
 
 
-    <!--Termina Menu de investigacion-->
+    <!--Termina investigacion-->
 
     <!-- Nav Item - Pages Collapse Menu -->
 

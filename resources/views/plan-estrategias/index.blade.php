@@ -58,6 +58,7 @@
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('seguro?')"><i class="fas fa-trash-alt"></i></button>
                                                 </form>
+                                                
                                                 <a type="button"  href="{{ route('plan-estrategias.edit',$planEstrategia->id_estrategias) }}" class="btn btn-sm btn-success" ><i class="far fa-edit"></i> </a>
 
                                             </td>

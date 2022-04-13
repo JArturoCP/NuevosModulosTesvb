@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers;
 
 /*
 |--------------------------------------------------------------------------
@@ -17,18 +18,19 @@ Route::get('/', function () {
     return view('/auth/login');
 });
 
-Auth::routes();
-Route::resource('plan-productos',App\Http\Controllers\PlanProductoController::class);
-Route::resource('plan-subtemas',App\Http\Controllers\PlanSubtemaController::class);
-Route::resource('plan-estrategias',App\Http\Controllers\PlanEstrategiaController::class);
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
-Auth::routes();
+//Route::resource('plan-productos',App\Http\Controllers\PlanProductoController::class);
+//Route::resource('plan-subtemas',App\Http\Controllers\PlanSubtemaController::class);
+//Route::resource('plan-estrategias',App\Http\Controllers\PlanEstrategiaController::class);
+//Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 
 /****  RUTAS DE INVESTIGACION  *****/
+/*
 
 Route::get("convocatoria_investigacion",function(){
     return view("investigacion.convocatorias.index");
@@ -39,12 +41,8 @@ Route::get("evidencias_investigacion",function(){
     return view("investigacion.evidencias.index");
 });
 
-Route::get("roles_investigacion",function(){
-    return view("investigacion.roles.index");
-});
-Route::get("resultados_investigacion",function(){
-    return view("investigacion.resultados.index");
-});
+
+
 
 Route::get("protocolosinv_investigacion",function(){
     return view("investigacion.evidencias.index");
@@ -87,6 +85,12 @@ Route::get("actividades_investigacion",function(){
 
 
 //// inv_productos esperados 
+
 Route::get("productos_investigacion",function(){
     return view("investigacion.productose.index");
-});
+});*/
+
+////////// roles
+Route::resource('roles',App\Http\Controllers\InvRolesController::class);
+      
+Route::resource('resultados',App\Http\Controllers\InvResultadosController::class);
