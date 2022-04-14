@@ -17,7 +17,7 @@ Route::get('/', function () {
     return view('/auth/login');
 });
 
-//Auth::routes();
+Auth::routes();
 Route::resource('plan-producto',App\Http\Controllers\PlanProductoController::class);
 Route::resource('plan-subtemas',App\Http\Controllers\PlanSubtemaController::class);
 Route::resource('plan-estrategias',App\Http\Controllers\PlanEstrategiaController::class);
@@ -31,7 +31,7 @@ Route::resource('lineas',App\Http\Controllers\InvLineasController::class);
 Route::resource('resultados',App\Http\Controllers\InvResultadosController::class);
 
 /****  RUTAS DE INVESTIGACION  *****/
-/*
+
 
 Route::get("convocatoria_investigacion",function(){
     return view("investigacion.convocatorias.index");
@@ -72,13 +72,8 @@ Route::get("actividades_investigacion",function(){
 });
 
 
-//// inv_productos esperados 
-
-Route::get("productos_investigacion",function(){
-    return view("investigacion.productose.index");
-});*/
-
 ////////// roles
+
 Route::resource('roles',App\Http\Controllers\InvRolesController::class);
       
 Route::resource('resultados',App\Http\Controllers\InvResultadosController::class);

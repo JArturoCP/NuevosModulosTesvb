@@ -24,7 +24,7 @@
         Interface
     </div>
 
-    <!-- Nav Item - Charts 
+    
     <li class="nav-item">
         <a class="nav-link" href="plan-producto">
             <i class="fas fa-file-powerpoint"></i>
@@ -37,27 +37,8 @@
     </li>
     
    
-   <!--INVSTIGACION--->
-
-   <!--Roles --->
-    <li class="nav-item">
-        <a class="nav-link" href="{{url("roles")}}">
-            <i class="fas fa-chess-knight"></i>
-            <span>Roles</span>
-        </a>
-    </li>
-
-    <li class="nav-item">
-        <a class="nav-link" href="{{url("resultados")}}">
-            <i class="fas fa-chess-knight"></i>
-            <span>Resultados</span>
-        </a>
-    </li>
-
-  
-
-
-
+   
+   
     <li class="nav-item">
         <a class="nav-link" href="{{url("convocatoria_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
@@ -96,6 +77,12 @@
             <i class="fas fa-chess-knight"></i>
             <span>Resultados</span></a>
     </li>
+    <!-- Roles-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("roles")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Roles</span></a>
+    </li>
 
 
     <!-- inv_actividades-->
@@ -106,15 +93,7 @@
     </li>
 
 
-    <!-- produtos esperados -->
-    <li class="nav-item">
-        <a class="nav-link" href="{{url("productos_investigacion")}}">
-            <i class="fas fa-chess-knight"></i>
-            <span>Productos Esperados</span></a>
-    </li>
-
-
-
+    
 
 
     <!--Termina investigacion-->
