@@ -49,7 +49,7 @@
 
 
     <li class="nav-item">
-        <a class="nav-link" href="{{url("protocolos_investigacion")}}">
+        <a class="nav-link" href="{{url("protocolos")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Protocolos</span></a>
     </li>

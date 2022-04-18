@@ -29,32 +29,11 @@ Route::resource('valores',App\Http\Controllers\InvValoresController::class);
 Route::resource('aspectos',App\Http\Controllers\AspectosController::class);
 Route::resource('lineas',App\Http\Controllers\InvLineasController::class);
 Route::resource('resultados',App\Http\Controllers\InvResultadosController::class);
-
+Route::resource('protocolos',App\Http\Controllers\InvProtocolosController::class);
 /****  RUTAS DE INVESTIGACION  *****/
 
 
-Route::get("convocatoria_investigacion",function(){
-    return view("investigacion.convocatorias.index");
-});
 
-
-Route::get("evidencias_investigacion",function(){
-    return view("investigacion.evidencias.index");
-});
-
-
-
-
-Route::get("protocolosinv_investigacion",function(){
-    return view("investigacion.evidencias.index");
-});
-
-
-
-/// protocolos investigacion
-Route::get("protocolos_investigacion",function(){
-    return view("investigacion.protocolos.index");
-});
 
 //// inv_investigadores
 Route::get("investigadores_investigacion",function(){
