@@ -53,11 +53,30 @@
                                             <td>{{ $planEstrategia->estrategias }}</td>
                                              
                                             <td>
-                                                <form action="{{ route('plan-estrategias.destroy',$planEstrategia->id_estrategias) }}" method="POST">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('seguro?')"><i class="fas fa-trash-alt"></i></button>
-                                                </form>
+                                               
+                                                    
+                                                    <button type="button" style="width: 31px; margin-left: 40%;" class="btn btn-danger btn-sm" data-toggle = "modal" data-target = "#confirm-delete{{ $planEstrategia->id_estrategias }}" ><i class="fas fa-trash-alt">
+                                                    </i></button>
+                                                    <div class="modal fade" id="confirm-delete{{ $planEstrategia->id_estrategias }}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                                        <div class="modal-dialog">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    Eliminar Registro
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    Esta seguro de Eliminar este Registro?
+                                                                </div>
+                                                                <div class="modal-footer" >
+                                                                    <form action="{{ route('plan-estrategias.destroy',$planEstrategia->id_estrategias) }}" method="POST">
+                                                                        <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
+                                                                        {{ csrf_field() }}
+                                                                        {{ method_field('DELETE') }}
+                                                                        <button type="submit" class="btn btn-danger " >Eliminar</button>
+                                                                    </form>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                                 
                                                 <a type="button"  href="{{ route('plan-estrategias.edit',$planEstrategia->id_estrategias) }}" class="btn btn-sm btn-success" ><i class="far fa-edit"></i> </a>
 

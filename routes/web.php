@@ -30,6 +30,8 @@ Route::resource('aspectos',App\Http\Controllers\AspectosController::class);
 Route::resource('lineas',App\Http\Controllers\InvLineasController::class);
 Route::resource('resultados',App\Http\Controllers\InvResultadosController::class);
 Route::resource('protocolos',App\Http\Controllers\InvProtocolosController::class);
+Route::resource('convocatorias',App\Http\Controllers\InvConvocatoriasController::class);
+Route::resource('actividades',App\Http\Controllers\InvActividadesController::class);
 /****  RUTAS DE INVESTIGACION  *****/
 
 
@@ -40,15 +42,9 @@ Route::get("investigadores_investigacion",function(){
     return view("investigacion.investigadores.index");
 });
 
-//// inv_asignaeva
-Route::get("asignaeva_investigacion",function(){
-    return view("investigacion.asignaeva.index");
-});
 
-//// inv_actividades
-Route::get("actividades_investigacion",function(){
-    return view("investigacion.actividades.index");
-});
+
+
 
 
 ////////// roles

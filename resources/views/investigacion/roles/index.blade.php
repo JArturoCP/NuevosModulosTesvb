@@ -49,26 +49,29 @@
 
 
                                             <td>
-                                                <form action="{{route('roles.destroy',$rol->id_rol)}}" method="post">
-                                                    {{ csrf_field() }}
-                                                    {{ method_field('DELETE') }}
-
-                                                    <button data-toggle="tooltip" data-placement="left"
-                                                        title="Eliminar "
-                                                        type="submit"
-                                                        class="btn btn-danger btn-sm"><i
-                                                        class="fas fa-trash-alt"></i>
-                                                    </button>
-                                                </form>
-
+                                                <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{$rol->id_rol}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
+                                                <div class="modal fade" id="confirm-delete{{$rol->id_rol}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                Eliminar Registro
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                Esta seguro de Eliminar este Registro?
+                                                            </div>
+                                                            <div class="modal-footer" >
+                                                                <form action="{{route('roles.destroy',$rol->id_rol)}}" method="POST">
+                                                                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
+                                                                    {{ csrf_field() }}
+                                                                    {{ method_field('DELETE') }}
+                                                                    <button type="submit" class="btn btn-danger " >Eliminar</button>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                               
-
-                                                <a data-toggle="tooltip" data-placement="bottom"
-                                                    title="Editar"
-                                                    type="button"
-                                                    style="margin-left:40px;margin-top:-56px;width:35px;height:32px;"
-                                                   
-                                                    class="btn btn-sm btn-success"><i class="far fa-edit"></i>
+                                                <a data-toggle="tooltip" data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i>
                                                 </a>
                                             </td>
                                         </tr>

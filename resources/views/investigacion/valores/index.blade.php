@@ -27,7 +27,7 @@
                             <thead class="thead-light">
                                 <tr>
                                     <th>#</th>
-                                    <th>Descripcion</th>
+                                    <th>Descripción</th>
                                     <th>Acciones</th>
                                     
                                 </tr>
@@ -42,25 +42,28 @@
                                                 <td>{{ $valore->descripcion_v }}</td>
 
                                                 <td>
-                                                    <form action="{{route('valores.destroy',$valore->id_valor)}}" method="post">
-                                                    {{ csrf_field() }}
-                                                    {{ method_field('DELETE') }}
-
-                                                        <button data-toggle="tooltip" data-placement="left"
-                                                            title="Eliminar "
-                                                            type="submit"
-                                                            class="btn btn-danger btn-sm"><i
-                                                            class="fas fa-trash-alt"></i>
-                                                        </button>
-                                                    </form>
-                                        
-                                                    <a data-toggle="tooltip" data-placement="bottom"
-                                                        title="Editar"
-                                                        type="button"
-                                                        style="margin-left:40px;margin-top:-56px;width:35px;height:32px;"
-                                                        
-                                                        class="btn btn-sm btn-success"><i class="far fa-edit"></i>
-                                                    </a>  
+                                                    <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $valore->id_valor}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
+                                                    <div class="modal fade" id="confirm-delete{{ $valore->id_valor}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                                        <div class="modal-dialog">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    Eliminar Registro
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    Esta seguro de Eliminar este Registro?
+                                                                </div>
+                                                                <div class="modal-footer" >
+                                                                    <form action="{{route('valores.destroy',$valore->id_valor)}}" method="POST">
+                                                                        <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
+                                                                        {{ csrf_field() }}
+                                                                        {{ method_field('DELETE') }}
+                                                                        <button type="submit" class="btn btn-danger " >Eliminar</button>
+                                                                    </form>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <button type="button" data-toggle = "modal" data-target = "#modal-edit"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
                                                 </td>                    
                                 </tr>
                                 @endforeach
@@ -73,5 +76,6 @@
         </div>
     </div>
     @include("investigacion.valores.create")
+    @include("investigacion.valores.edit")
 
 @endsection

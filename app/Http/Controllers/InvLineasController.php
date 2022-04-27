@@ -25,6 +25,7 @@ class InvLineasController extends Controller
      */
     public function create()
     {
+        
         return view('investigacion.lineas.create');
     }
 

@@ -1,4 +1,4 @@
- <!--  jovenes -->
+ <!--  eldrich -->
  @extends('layouts.template')
 
 @section('template_title')
@@ -27,47 +27,77 @@
                             <div class="alert alert-success">
                                 <p>{{ $message }}</p>
                             </div>
-                        @endif
-                                <!-- -->
-                                <table class="table ">
-                                    <thead class="text-primary ">
-                                    <th>ID</th>
-                                    <th>Titulo</th>
-                                    
-                                    <th>Fecha de Inicio</th>
-                                    <th>Fecha de Termino</th>
-                                    <th>Clave de Registro</th>
-                                    <th class="text-right">Acciones</th>
-                                    </thead>
-                                    <tbody>
-                                    @foreach ($protocolos as $Protocolo)
-                                        <tr>
-                                        <td>{{ $Protocolo->id_protocolo}}</td>
-                                        <td>{{ $Protocolo->titulo }}</td>
-                                        
-                                        <td>{{ $Protocolo->f_inicio}}</td>
-                                        <td>{{ $Protocolo->f_fin}}</td>
-                                        <td>{{ $Protocolo->clave_registro}}</td>
-                                        
-                                        <td class="td-actions text-right">
+                        @endif                              
+                    <!--body-->
+                            <div class="card-body">
+                                    @if (session('success'))
+                                    <div class="alert alert-success" role="success">
+                                    {{ session('success') }}
+                                    </div>
+                                    @endif
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                        @foreach ($protocolos as $protocolo)
+                                            <div class="card card-user">
                                             
-                                            <a href="{{ route('protocolos.show', $Protocolo->id_protocolo) }}" class="btn btn-info" data-toggle="modal" data-target="#ModalPDF"><i class="material-icons">Ver</i></a>
-                                          
-                                            <a href="{{ route('protocolos.edit', $Protocolo->id_protocolo) }}" class="btn btn-warning"><i class="material-icons">editar</i></a>
+                                            <div class="card-body">
+                                            <center> 
+                                                <p class="card-text">
+                                                <div class="author">
+                                                    <a href="#">
+                                                       
+                                                    <img src="{{ asset('/images/a.jpg') }}" alt="image " class="avatar">
+                                                    
+                                                    <h5 class="title  mt-3">{{$protocolo->titulo}}</h5>
+                                                    </a>
+                                                    <p class="description "><br>
+                                                    <label  for="f_inicio">Fecha de Inicio</label>
+                                                    <br>{{$protocolo->f_inicio}}</p>
+                                                    <label for="f_inicio">Fecha de Termino</label>
+                                                    <br>{{$protocolo->f_fin}}</p>
+                                                </div>
+                                                </p>
+                                                <div class="card-description">
+                                                
+                                                </div>
+                                                </center>
+                                            </div>
                                             
-                                            <form action="{{ route('protocolos.destroy', $Protocolo->id_protocolo) }}" method="POST" style="display: inline-block;" onsubmit="return confirm('Seguro?')">
-                                            @csrf
-                                            @method('DELETE')
-                                                <button class="btn btn-danger" type="submit" rel="tooltip">
-                                                <i class="material-icons">delete</i>
-                                                </button>
-                                            </form>
+                                            <div class="card-footer">
+                                                <div class="button-container">
+                                                <!--Botones-->   
+                                                <a href="#" class="btn btn-info" data-toggle="modal" data-target="#ModalPDF"><i class="material-icons">pdf</i></a>
+                                                <a href="{{ route('protocolos.show', $protocolo->id_protocolo) }}" class="btn btn-info" ><i class="material-icons">Ver</i></a>
+                                                <a href="{{ route('protocolos.edit', $protocolo->id_protocolo) }}" data-toggle = "modal" data-target = "#modal-edit2" title="Editar" class="btn btn-warning"><i class="material-icons">editar</i></a>
                                             
-                                        </td>
-                                        </tr>
-                                    @endforeach
-                                    </tbody>
-                                </table>                 
+                                                <button type="button" rel="tooltip" data-toggle = "modal" data-target = "#confirm-delete{{ $protocolo->id_protocolo}}"  data-placement="left" title="Eliminar "  type="submit" class="btn btn-danger"><i class="material-icons">delete</i></button>
+                                                    <div class="modal fade" id="confirm-delete{{ $protocolo->id_protocolo}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                                        <div class="modal-dialog">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    Eliminar Registro
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    Esta seguro de Eliminar este Registro?
+                                                                </div>
+                                                                <div class="modal-footer" >
+                                                                    <form action="{{ route('protocolos.destroy', $protocolo->id_protocolo) }}" method="POST">
+                                                                        <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
+                                                                        {{ csrf_field() }}
+                                                                        {{ method_field('DELETE') }}
+                                                                        <button type="submit" class="btn btn-danger " >Eliminar</button>
+                                                                    </form>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                <!--FinBotones-->   
+                                            </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                </div><!--end card user-->  
+                                           
                             </div>
                         </form>
                     </div>
@@ -76,6 +106,34 @@
         </div>
     </div>
 @include("investigacion.protocolos.create")
-@include("investigacion.protocolos.show")
+@include("investigacion.protocolos.edit")
+<div class="modal fade" id="ModalPDF" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-fluid modal-notify modal-info" role="document">
+    <!--Content-->
+    <div class="modal-content">
+      <!--Header-->
+      @foreach ($protocolos as $protocolo)
+      <div class="modal-header">
+        @csrf
+        <p class="heading lead">{{ $protocolo->titulo }}</p>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true" class="white-text">&times;</span>
+        </button>
+      </div>
+      
+      <!--Body-->
+      <div class="modal-body">
 
+        <object class="PDFdoc" width="100%" height="500px" type="application/pdf" data="{{ asset('storage\files/2i83qBiD3yswTMwfBjEKBXKImHcPrHH8CONQQYno.pdf') }}"></object>
+      </div>
+      @endforeach
+      <!--Footer-->
+      <div class="modal-footer justify-content-center">
+        <a type="button" class="btn btn-info">Descargar <i class="far fa-file-pdf ml-1 text-white"></i></a>
+        <a type="button" class="btn btn-outline-info waves-effect" data-dismiss="modal">Cerrar <i class="fas fa-times ml-1"></i></a>
+      </div>
+    </div>
+    <!--/.Content-->
+  </div>
+</div>
 @endsection

@@ -32,20 +32,24 @@
 
                                                         {!! $errors->first('Resumen', '<div class="invalid-feedback">:message</p>') !!} 
 
-                                                        {{ Form::label('Linea') }}
-                                                        <input type="text" name="id_linea" class="form-control{{$errors->has('id_linea') ? ' is-invalid' : ''}}" placeholder="id_Linea">
-
-                                                        {!! $errors->first('Titulo', '<div class="invalid-feedback">:message</p>') !!}
-                                                        
-                                                        {{ Form::label('Investigador') }}
-                                                        <input type="text" name="id_investigador" class="form-control{{$errors->has('id_investigador') ? ' is-invalid' : ''}}" placeholder="id_Investigador">
-
-                                                        {!! $errors->first('Resumen', '<div class="invalid-feedback">:message</p>') !!} 
-
                                                         {{ Form::label('Clave de Registro') }}
                                                         <input type="text" name="clave_registro" class="form-control{{$errors->has('clave_registro') ? ' is-invalid' : ''}}" placeholder="Clave de Registro">
 
                                                         {!! $errors->first('Resumen', '<div class="invalid-feedback">:message</p>') !!} 
+                                                        <div class="form-row mt-3">
+                                                            <div class="col">
+                                                                {{ Form::label('Linea') }}
+                                                                <input type="text" name="id_linea" class="form-control{{$errors->has('id_linea') ? ' is-invalid' : ''}}" placeholder="id_linea">
+
+                                                                {!! $errors->first('Linea', '<div class="invalid-feedback">:message</p>') !!}
+                                                            </div>
+                                                            <div class="col">
+                                                                {{ Form::label('Investigador') }}
+                                                                <input type="text" name="id_investigador" class="form-control{{$errors->has('id_investigador') ? ' is-invalid' : ''}}" placeholder="id_investigador">
+
+                                                                {!! $errors->first('Fecha Final', '<div class="invalid-feedback">:message</p>') !!}
+                                                            </div>
+                                                        </div>
                                                         <div class="form-row mt-3">
                                                             <div class="col">
                                                                 {{ Form::label('Fecha de Inicio') }}
@@ -78,6 +82,7 @@
                     </section>
                 </div>   
                 <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>
             </div>

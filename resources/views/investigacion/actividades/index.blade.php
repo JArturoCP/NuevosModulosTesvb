@@ -1,4 +1,3 @@
-
 @extends('layouts.template')
 
 @section('template_title')
@@ -16,109 +15,73 @@
                             <span id="card_title">
                                 {{ __('Actividades') }}
                             </span>
+                            <button type="button"  data-toggle="modal" data-target="#modal_actividad" class="btn btn-success btn-rounded btn-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Cuerpo -->
                     <div class="card-body">
-
-                        <!-- formulario -->
-                        <form>
-
-                            <!-- Descripcion varchar -->
-                            <div class="mb-3">
-                                <label for="formGroupExampleInput" class="form-label">Descripcion</label>
-                                <input type="text" class="form-control" name="Descripcion" placeholder="Describe la actividad a realizar">
-                            </div>
-
-
-                            <!-- f_inicial -->
-                            <div class="form-row mt-3">
-                                <label for="formGroupExampleInput" class="form-label">Fecha de inicio</label>
-                                <div class="col">
-                                    <input type="date" class="form-control" name="fecha_inicio" placeholder="Fecha de inicio">
-                                </div>
-                                <!-- f_final -->
-                                <label for="formGroupExampleInput" class="form-label">Fecha de termino</label>
-                                <div class="col">
-                                    <input type="date" class="form-control" name="fecha_termino" placeholder="Fecha de Termino">
-                                </div>
-                            </div>
-
-
-                            <!-- Monto_solicitado -->
-                            <div class="input-group mt-3">
-                                <label for="formGroupExampleInput" class="form-label">Monto a solicitar </label>
-
-                                <span class="input-group-text mb-3 ">MXN$:</span>
-                                <input type="text" class="form-control" name="monto_solicitado">
-                            </div>
-
-                            <!-- boton guardar -->
-                            <div class="form-row mt-3">
-                                <input type="submit" class="btn btn-success" value="Guardar">
-                            </div>
-                            
-                            <table class="table">
-                                <label for="archivo_pdf">Actividades registradas</label>
-                                <thead>
+                       
+                        <table class="table table-light">
+                            <thead class="thead-light">
                                 <tr>
-
-                                    <th scope="col">#</th>x
-                                    <th scope="col">Actividad </th>
-                                    <th scope="col">Fecha de inicio</th>
-                                    <th scope="col">Fecha de termino </th>
-
+                                    <th>#</th>
+                                    <th>Descripción</th>
+                                    <th>Fecha de inicio</th>
+                                    <th>Fecha de finalizacion</th>
+                                    <th>Monto Solicitado</th>
+                                    <th>Acciones</th>
                                 </tr>
-                                </thead>
-                                <tbody>
+                            </thead>
+
+                             <tbody>
+                             
+                                @foreach ($actividades as $actividade)
+
                                 <tr>
-                                    <th scope="row">1</th>
-                                    <td>Determinación de problemática y solución</td>
-                                    <td>01/03/2022</td>
-                                    <td> 26/03/2022</td>
-                                    <td>
-                                        <button type="button" class="btn btn-danger">Eliminar
-                                            <i class="bi bi-archive-fill"></i>
-                                        </button>
-                                    </td>
-                                    <td>
-                                         <input type="submit" class="btn btn-warning" value="Editar ">
-                                            <i class="bi bi-archive-fill"></i>
-                                        </button>
-                                    </td>
-
+                                                
+                                                <td>{{ $actividade->id_actividad}}</td>
+                                                <td>{{ $actividade->descripcion}}</td>
+                                                <td>{{ $actividade->f_inicial}}</td>
+                                                <td>{{ $actividade->f_final}}</td>
+                                                <td>{{ $actividade->monto_solicitado}}</td>
+                                                
+                                                <td>
+                                                    <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $actividade->id_actividad}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
+                                                    <div class="modal fade" id="confirm-delete{{ $actividade->id_actividad}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                                        <div class="modal-dialog">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    Eliminar Registro
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    Esta seguro de Eliminar este Registro?
+                                                                </div>
+                                                                <div class="modal-footer" >
+                                                                    <form action="{{route('actividades.destroy',$actividade->id_actividad)}}" method="POST">
+                                                                        <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
+                                                                        {{ csrf_field() }}
+                                                                        {{ method_field('DELETE') }}
+                                                                        <button type="submit" class="btn btn-danger " >Eliminar</button>
+                                                                    </form>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                
+                                                    <a data-toggle="tooltip" data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i>   
+                                                </td>                    
                                 </tr>
-                                <tr>
-                                    <th scope="row">2</th>
-                                    <td>Estructura de requerimientos</td>
-                                    <td>01/04/2022</td>
-                                    <td>15/04/2022</td>
-                                    <td>
-                                        <button type="button" class="btn btn-danger">Eliminar
-                                            <i class="bi bi-archive-fill"></i>
-                                        </button>
-                                    </td>
-                                    <td>
-                                        <input type="submit" class="btn btn-warning" value="Editar ">
-                                        <i class="bi bi-archive-fill"></i>
-                                        </button>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <i class="bi bi-eye-fill"></i>
-
-                                </tr>
-                                <i class="bi bi-eye-fill"></i>
-
-                                </tbody>
-                            </table>
-
-                        </form>
+                                @endforeach
+                            </tbody>
+                        </table>     
+                       
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    @include("investigacion.actividades.create")
 
 @endsection

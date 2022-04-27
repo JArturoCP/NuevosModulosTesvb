@@ -1,80 +1,49 @@
-@extends('posts.layout')
-   
-@section('content')
-    <div class="row">
-        <div class="col-lg-12 margin-tb">
-            <div class="pull-left">
-                <h2>Edit Product</h2>
-            </div>
-            <div class="pull-right">
-                <a class="btn btn-primary" href="{{ route('valores.index') }}"> Back</a>
-            </div>
-        </div>
-    </div>
-   
-    @if ($errors->any())
-        <div class="alert alert-danger">
-            <strong>Whoops!</strong> There were some problems with your input.<br><br>
-            <ul>
-                @foreach ($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-  
-    <form action="{{ route('posts.update',$post->id) }}" method="POST">
-        @csrf
-        @method('PUT')
-   
-         <div class="row">
-            <div class="col-xs-12 col-sm-12 col-md-12">
-                <div class="form-group">
-                    <strong>Title:</strong>
-                    <input type="text" name="title" value="{{ $post->title }}" class="form-control" placeholder="Title">
-                </div>
-            </div>
-            <div class="col-xs-12 col-sm-12 col-md-12">
-                <div class="form-group">
-                    <strong>Description:</strong>
-                    <textarea class="form-control" style="height:150px" name="description" placeholder="Detail">{{ $post->description }}</textarea>
-                </div>
-            </div>
-            <div class="col-xs-12 col-sm-12 col-md-12 text-center">
-              <button type="submit" class="btn btn-primary">Submit</button>
-            </div>
-        </div>
-   
-    </form>
-@endsection
-resources/views/posts/show.blade.php
+     
+     
+    <div class="modal fade" id="modal-edit" role="dialog">
+    <div class="modal-dialog">
 
-@extends('posts.layout')
-  
-@section('content')
-    <div class="row">
-        <div class="col-lg-12 margin-tb">
-            <div class="pull-left">
-                <h2> Show Product</h2>
+        <!-- Modal content-->
+        <form method="POST"  action="{{url('/valores/'.$valore->id_valor) }}" role="form" enctype="multipart/form-data">
+            <div class="modal-content">
+               
+            <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Editar Valores</h4>
+                </div>
+
+                <div class="modal-body">
+                    <section class="content container-fluid">
+                        <div class="row">
+                            <div class="col-md-13">
+                                @includeif('partials.errors')
+                                <div class="card card-default">
+                                    <div class="card-body">
+                                            
+                                            <div class="box box-info padding-1">
+                                                <div class="box-body">
+                                                    <div class="form-group">
+                                                    {{ csrf_field() }}
+                                                        {{ method_field('PATCH') }}
+                                                        {{ Form::label('descripcion') }}
+                                                    
+                                                        <input type="text" name="descripcion_v" value="{{$valore->descripcion_v}}" class="form-control{{$errors->has('descripcion_v') ? ' is-invalid' : ''}}" placeholder="Descripcion">
+
+                                                        {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>   
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
             </div>
-            <div class="pull-right">
-                <a class="btn btn-primary" href="{{ route('posts.index') }}"> Back</a>
-            </div>
-        </div>
+        </form>
     </div>
-   
-    <div class="row">
-        <div class="col-xs-12 col-sm-12 col-md-12">
-            <div class="form-group">
-                <strong>Title:</strong>
-                {{ $post->title }}
-            </div>
-        </div>
-        <div class="col-xs-12 col-sm-12 col-md-12">
-            <div class="form-group">
-                <strong>Description:</strong>
-                {{ $post->description }}
-            </div>
-        </div>
-    </div>
-@endsection
+</div>

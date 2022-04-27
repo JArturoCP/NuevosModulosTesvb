@@ -103,6 +103,8 @@ class PlanProductoController extends Controller
      */
     public function destroy($id_productos)
     {
+
+        
         $planProducto = PlanProducto::find($id_productos)->delete();
 
         return redirect()->route('plan-producto.index')

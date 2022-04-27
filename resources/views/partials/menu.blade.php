@@ -35,18 +35,6 @@
             <i class="fas fa-chess-knight"></i>
             <span>Estrategias</span></a>
     </li>
-    
-   
-   
-   
-    <li class="nav-item">
-        <a class="nav-link" href="{{url("convocatoria_investigacion")}}">
-            <i class="fas fa-chess-knight"></i>
-            <span>Cargar Convocatoria</span></a>
-    </li>
-
-
-
 
     <li class="nav-item">
         <a class="nav-link" href="{{url("protocolos")}}">
@@ -58,6 +46,12 @@
         <a class="nav-link" href="{{url("valores")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Valores</span></a>
+    </li>
+    <!-- inv_convocatorias-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("convocatorias")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Cargar Convocatora</span></a>
     </li>
     <!-- Aspectos-->
     <li class="nav-item">
@@ -87,7 +81,7 @@
 
     <!-- inv_actividades-->
        <li class="nav-item">
-        <a class="nav-link" href="{{url("actividades_investigacion")}}">
+        <a class="nav-link" href="{{url("actividades")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Actividades</span></a>
     </li>

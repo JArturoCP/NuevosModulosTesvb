@@ -28,8 +28,7 @@
                                                 <div class="box-body">
                                                     <div class="form-group">
                                                         {{ Form::label('descripcion') }}
-                                                        <textarea id="descripcion_r" name="descripcion_r" class="form-control"></textarea>
-
+                                                        <input type="text" name="descripcion_r" class="form-control{{$errors->has('descripcion_r') ? ' is-invalid' : ''}}" placeholder="Descripcion">
                                                         {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>
                                                 </div>
@@ -41,6 +40,7 @@
                     </section>
                 </div>
                 <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-primary">Enviar</button>
                 </div>
             </div>

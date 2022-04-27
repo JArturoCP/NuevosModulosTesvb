@@ -28,8 +28,8 @@
 
                                                         {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
 
-                                                        {{ Form::label('Carrera') }}
-                                                        <input type="text" name="id_carrera" class="form-control{{$errors->has('id_carrera') ? ' is-invalid' : ''}}" placeholder="Carrera">
+                                                        {{ Form::label('id_carrera') }}
+                                                        <input type="text" name="id_carrera" class="form-control{{$errors->has('id_carrera') ? ' is-invalid' : ''}}" placeholder="id_carrera">
 
                                                         {!! $errors->first('carrera', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>
@@ -42,6 +42,7 @@
                     </section>
                 </div>   
                 <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>
             </div>

@@ -25,7 +25,7 @@ class InvProtocolosController extends Controller
      */
     public function create()
     {
-        return view('investigacion.protocolos.create');
+        return view('investigacion.protocolos.index');
     }
 
     /**
@@ -36,10 +36,15 @@ class InvProtocolosController extends Controller
      */
     public function store(Request $request)
     {
-        $datosProtocolos = request()->except('_token');
+        $name = $request->file('archivo_pdf')->getClientOriginalName();
+ 
+        $path =basename( $request->file('archivo_pdf')->store('public/files'));
+        //dd($name."<br>".$path);
 
-        inv_protocolos::insert($datosProtocolos);
-         return redirect()->route('protocolos.index');
+        $datosProtocolos = $request->all();
+
+        inv_protocolos::create($datosProtocolos);
+        return redirect()->route(route:'protocolos.index');
     }
 
     /**
@@ -48,9 +53,12 @@ class InvProtocolosController extends Controller
      * @param  \App\Models\inv_protocolos  $inv_protocolos
      * @return \Illuminate\Http\Response
      */
-    public function show(inv_protocolos $inv_protocolos)
+    public function show( inv_protocolos $protocolo)
     {
-        return view('investigacion.protocolos.show');
+       
+        return view('investigacion.protocolos.show',compact('protocolo'));
+
+        
     }
 
     /**
@@ -59,9 +67,11 @@ class InvProtocolosController extends Controller
      * @param  \App\Models\inv_protocolos  $inv_protocolos
      * @return \Illuminate\Http\Response
      */
-    public function edit(inv_protocolos $inv_protocolos)
+    public function edit(inv_protocolos $protocolo)
     {
-        //
+        $protocolo=inv_protocolos::findOrfail($id_protocolo);
+
+        return view('investigacion.protocolos.edit', compact('protocolo'));
     }
 
     /**
@@ -71,9 +81,10 @@ class InvProtocolosController extends Controller
      * @param  \App\Models\inv_protocolos  $inv_protocolos
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, inv_protocolos $inv_protocolos)
+    public function update(Request $request,inv_protocolos $protocolo)
     {
-        //
+        $protocolo->update($request->all());
+        return back();
     }
 
     /**

@@ -62,7 +62,9 @@ class InvValoresController extends Controller
      */
     public function edit(inv_valores $valore)
     {
-        //
+        $valore=inv_valores::findOrfail($id_valor);
+
+        return view('investigacion.valores.edit', compact('valore'));
     }
 
     /**
@@ -72,9 +74,13 @@ class InvValoresController extends Controller
      * @param  \App\Models\inv_valores  $inv_valores
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, inv_valores $valore)
+    public function update(Request $request, $id_valor)
     {
-        //
+        $datosValores = request()->except(['_token','_method']);
+        inv_valores::where('id_valor','=',$id_valor)->update($datosValores);
+
+        $valor=inv_valores::all();
+        return view('investigacion.valores.index',compact('valor'));
     }
 
     /**
