@@ -32,15 +32,11 @@
                                                    placeholder="nombre" value="{{$planUnidade->nombre}}">
                                             {!! $errors->first('nombre', '<div class="invalid-feedback">:message</p>') !!}
                                         </div>
-
                                         <div class="form-group">
-                                            {{ Form::label('Temario') }}
-                                            <input type="text" name="id_temarios"
+                                            <input type="text" name="id_temarios" hidden
                                                    class="form-control{{$errors->has('id_temarios') ? ' is-invalid' : ''}}"
                                                    placeholder="id_temarios" value="{{$planUnidade->id_temario}}"
                                                    disabled>
-
-
                                             {!! $errors->first('id_temarios', '<div class="invalid-feedback">:message</p>') !!}
                                         </div>
                                         <div class="form-group">
@@ -48,22 +44,16 @@
                                             <input type="text" name="competencia"
                                                    class="form-control{{$errors->has('competencia') ? ' is-invalid' : ''}}"
                                                    placeholder="competencia" value="{{$planUnidade->competencia}}">
-
                                             {!! $errors->first('competencia', '<div class="invalid-feedback">:message</p>') !!}
                                         </div>
-
                                     </div>
                                 </div>
-
-                            </div>
-                            <div class="alert alert-danger" role="alert">
-                                Pasar el id del temario sin pedirlo en el formulario y redireccionar al modal
                             </div>
                         </section>
                     </div>
                     <div class="modal-footer">
                         <button type="submit" class="btn btn-primary">Guardar</button>
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal" >Cerrar</button>
                     </div>
                 </div>
             </form>

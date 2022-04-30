@@ -44,7 +44,7 @@ class PlanTemario extends Model
         $datos_materia = GnralMaterias::join("plan_temarios", "gnral_materias.id_materia", "plan_temarios.id_materia")
             ->join("gnral_semestres", "gnral_materias.id_semestre", "gnral_semestres.id_semestre")
             ->where("gnral_materias.id_materia", $id_materia)
-            ->select("plan_temarios.id_temario", "gnral_materias.nombre", "gnral_semestres.descripcion", "plan_temarios.competencia_d",
+            ->select("plan_temarios.id_temario", "gnral_materias.nombre", "gnral_materias.unidades", "gnral_semestres.descripcion", "plan_temarios.competencia_d",
                 "plan_temarios.fuentes_i", "gnral_materias.id_materia")
             ->get();
         return $datos_materia;

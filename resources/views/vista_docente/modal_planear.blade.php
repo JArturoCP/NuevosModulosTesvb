@@ -1,4 +1,4 @@
-@extends('layouts.template')
+    @extends('layouts.template')
 @section('content')
     <span class="badge badge-pill badge-primary" style="float: right;margin-top: -35px; background: #43a1d2;">
         <label>{{$vista_docente[0]->nombre}}</label>
@@ -26,12 +26,14 @@
                         </td>
                     </tr>
                     <tr>
+                        @if(sizeof($fechas_no_laborales) >0)
                         <th scope="row">Fecha de Inicio de la primera sesión de clases</th>
                         <td> {{$fechas_no_laborales[0]}} </td>
                         <th scope="row">Fecha de Término de la última sesión de clases</th>
                         <td>{{$fechas_no_laborales[34]}}</td>
                         <th scope="row">Número de Sesiones de la asignatura</th>
                         <td>{{count($fechas_no_laborales)}}</td>
+                        @endif
                     </tr>
                     <tr>
                         <th scope="row" colspan="6">Referencias</th>

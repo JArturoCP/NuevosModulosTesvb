@@ -22,7 +22,7 @@ Route::resource('plan-estrategias', App\Http\Controllers\PlanEstrategiaControlle
 Route::resource('plan-productos', App\Http\Controllers\PlanProductoController::class);
 Route::resource('plan-encabezado', App\Http\Controllers\PlanEncabezadoController::class);
 Route::resource('reticulas', App\Http\Controllers\ReticulaController::class);
-Route::resource('vista_docentes', App\Http\Controllers\Vista_docenteController::class);
+Route::resource('vista_docentes', App\Http\Controllers\VistaDocenteController::class);
 Route::resource('plan-temarios', App\Http\Controllers\PlanTemarioController::class);
 Route::resource('plan-unidades', App\Http\Controllers\PlanUnidadeController::class);
 Route::resource('plan-subtemas', App\Http\Controllers\PlanSubtemaController::class);
@@ -32,8 +32,8 @@ Route::get("get_materias/{id_reticula}", [App\Http\Controllers\ReticulaControlle
 Route::get("getDatos_materia", [App\Http\Controllers\PlanTemarioController::class, 'getDatos']);
 Route::get("datos_materia", [App\Http\Controllers\PlanTemarioController::class, 'materias_datos()']);
 Route::get("get_datos_unidades", [App\Http\Controllers\PlanUnidadeController::class, 'get_datos_unidades']);
-Route::get("get_carreras/{id_carreras}", [App\Http\Controllers\Vista_docenteController::class, 'Listarcarrera']);
-Route::get("get_temario/{id_temario}", [App\Http\Controllers\Vista_docenteController::class, 'datos_matDoc']);
+Route::get("get_carreras/{id_carreras}", [App\Http\Controllers\VistaDocenteController::class, 'Listarcarrera']);
+Route::get("get_temario/{id_temario}", [App\Http\Controllers\VistaDocenteController::class, 'datos_matDoc']);
 Route::group(['middleware' => ['web']], function () {
     Route::resource('planeacion', App\Http\Controllers\PlaneacionController::class);
 });

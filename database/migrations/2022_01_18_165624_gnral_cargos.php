@@ -17,7 +17,6 @@ class GnralCargos extends Migration
             $table->bigIncrements('id_cargo');
             $table->string('cargo');
             $table->string('abre');
-
             $table->timestamps();
         });
     }

@@ -71,7 +71,6 @@ class PlanTemarioController extends Controller
     public function edit($id)
     {
         $planTemario = PlanTemario::find($id);
-
         return redirect("reticulas")
             ->with('edit', $planTemario);
 
@@ -86,9 +85,10 @@ class PlanTemarioController extends Controller
      */
     public function update(Request $request, PlanTemario $planTemario)
     {
+        request()->validate(PlanTemario::$rules);
         $planTemario->update($request->all());
-        return redirect()->route('reticulas.index')
-            ->with('success', 'Temario Actualizado Correctamente');
+        return $this->show($planTemario->id_materia);
+        //return redirect()->back()->with('success', 'Temario Actualizado Correctamente');
     }
 
     /**
@@ -104,11 +104,12 @@ class PlanTemarioController extends Controller
             ->with('success', 'Temario Eliminado Correctamente');
     }
 
-    public function show(Request $request, $id_materia)
+    public function show($id_materia)
     {
         $datos_mat = PlanTemario::datos_m($id_materia);
         $subtemas = PlanTemario::temas($id_materia);
         $planUnidades = PlanUnidade::porMat($id_materia);
+        //return compact('datos_mat','subtemas', 'planUnidades');
         return redirect()->back()->with(['showTemarios' => true, 'showSubtemas' => true, 'createUnidad' => true,
             'indexSubtemas' => true, "datos_subtemas" => $subtemas, "datos_materia" => $datos_mat, "unidades" => $planUnidades]);
     }

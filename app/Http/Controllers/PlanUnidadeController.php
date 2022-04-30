@@ -25,8 +25,10 @@ class PlanUnidadeController extends Controller
     public function store(Request $request)
     {
         $planUnidade = PlanUnidade::create($request->all());
-        return redirect()->route('plan-unidades.index')
-            ->with('success', 'PlanUnidade created successfully.');
+        $temario = PlanTemario::findOrFail($planUnidade->id_temario);
+        $temarioC = new PlanTemarioController();
+        return $temarioC->show($temario->id_materia);
+        //return redirect()->route('plan-unidades.index')->with('success', 'Plan Unidades created successfully.');
     }
 
     public function edit($id_unidad)
@@ -40,8 +42,9 @@ class PlanUnidadeController extends Controller
     public function update(Request $request, PlanUnidade $planUnidade)
     {
         $planUnidade->update($request->all());
-        return redirect()->route('reticulas.index')
-            ->with('success', 'PlanUnidade updated successfully');
+        $temario = PlanTemario::findOrFail($planUnidade->id_temario);
+        $temarioC = new PlanTemarioController();
+        return $temarioC->show($temario->id_materia);
     }
 
 
@@ -49,12 +52,12 @@ class PlanUnidadeController extends Controller
     {
         $planUnidade = PlanUnidade::find($id)->delete();
         return redirect()->route('plan-unidades.index')
-            ->with('success', 'PlanUnidade deleted successfully');
+            ->with('success', 'Plan Unidad deleted successfully');
     }
 
-    public function show(Request $request, $id_materia)
+    public function show($id_materia)
     {
-        $datos_mat1 = PlanTemario::datos_m($id_materia);
+         $datos_mat1 = PlanTemario::datos_m($id_materia);
         $subtemas1 = PlanTemario::temas($id_materia);
         return redirect()->back()->with(['showUnidad' => true, "datos_subtemas1" => $subtemas1, "datos_materia1" => $datos_mat1]);
     }

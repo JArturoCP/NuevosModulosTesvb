@@ -17,7 +17,6 @@ class GnralPeriodoCarreras extends Migration
             $table->bigIncrements('id_periodo_carrera');
             $table->integer('id_carrera');
             $table->integer('id_periodo');
-
             $table->timestamps();
         });
     }

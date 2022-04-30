@@ -21,6 +21,7 @@ class PlanProductoController extends Controller
      */
     public function index()
     {
+//return 'hola';
         $planProductos = PlanProducto::paginate();
         return view('plan-producto.index', compact('planProductos'))
             ->with('i', (request()->input('page', 1) - 1) * $planProductos->perPage());
@@ -46,9 +47,7 @@ class PlanProductoController extends Controller
     public function store(Request $request)
     {
         request()->validate(PlanProducto::$rules); //Investigar validaciones
-
         $planProducto = PlanProducto::create($request->all());
-
         return redirect()->route('plan-productos.index')
             ->with('success', 'Producto Esperado Creado Correctamente');
     }
@@ -61,11 +60,10 @@ class PlanProductoController extends Controller
      */
     public function show($id_productos)
     {
+
         $planProducto = PlanProducto::find($id_productos);
-
-        return view('plan-producto.show', compact('planProducto'));
+        return redirect("plan-productos")->with('show', $planProducto);
     }
-
     /**
      * Show the form for editing the specified resource.
      *
@@ -75,7 +73,6 @@ class PlanProductoController extends Controller
     public function edit($id_producto)
     {
         $planProducto = PlanProducto::find($id_producto);
-
         return redirect("plan-productos")
             ->with('edit', $planProducto);
     }
@@ -90,9 +87,7 @@ class PlanProductoController extends Controller
     public function update(Request $request, PlanProducto $planProducto)
     {
         request()->validate(PlanProducto::$rules);
-
         $planProducto->update($request->all());
-
         return redirect()->route('plan-productos.index')
             ->with('success', 'Producto Esperado Actualizado Correctamente');
     }
@@ -105,7 +100,6 @@ class PlanProductoController extends Controller
     public function destroy($id_productos)
     {
         $planProducto = PlanProducto::find($id_productos)->delete();
-
         return redirect()->route('plan-productos.index')
             ->with('success', 'Producto Esperado Eliminado Correctamente');
     }

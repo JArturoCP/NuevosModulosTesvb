@@ -1,4 +1,4 @@
-@if(session("showTemarios"))
+    @if(session("showTemarios"))
     @php $datos_mat=session()->get("datos_materia")@endphp
     @php $subtemas=session()->get("datos_subtemas")@endphp
     <div class="modal fade bd-example-modal-lg" id="modificar_temarios" tabindex="-1" role="dialog"
@@ -45,20 +45,20 @@
                                 <td colspan="1">
                                     <div class="alert alert-danger" role="alert">
                                         Mostrar el temario
-                                    </div>
+                                     </div>
                                 </td>
                                 <td colspan="4" style="text-align: center">
                                     <div class="mb-3">
-                                        <button type="button" class="btn btn-info btn-icon-split"
-                                                data-toggle="modal"
-                                                data-target="#crear_unidad">
-                                            <div data-toggle="tooltip" title="Agregar Unidad">
-                                                        <span class="icon text-white-50">
-                                                        <i class="far fa-edit"></i>
-                                                    </span>
-                                                <span class="text">Agregar Unidad</span>
-                                            </div>
-                                        </button>
+                                            <button type="button" class="btn btn-info btn-icon-split"
+                                                    data-toggle="modal"
+                                                    data-target="#crear_unidad">
+                                                <div data-toggle="tooltip" title="Agregar Unidad">
+                                                            <span class="icon text-white-50">
+                                                            <i class="far fa-edit"></i>
+                                                        </span>
+                                                    <span class="text">Agregar Unidad</span>
+                                                </div>
+                                            </button>
                                         <button type="button" class="btn btn-info btn-icon-split"
                                                 action="{{route('plan-unidades.create')}}" data-toggle="modal"
                                                 data-target="#myModal">
@@ -84,7 +84,7 @@
                             </tbody>
                         @endforeach
                     </table>
-                    <div class="accordion" id="accordionExample">
+                    <div class="accordion" id="accordionExample"  class="nav-link collapsed">
                         @foreach($subtemas as  $subtema)
                             <div class="accordion-item">
                                 <div class="card-header" id="headingOne">
@@ -137,7 +137,7 @@
                                                                 <button type="submit" data-toggle="tooltip"
                                                                         title="Eliminar Subtema"
                                                                         class="btn"
-                                                                        onclick="return confirm('Are you sure?')">
+                                                                        onclick="return confirm('desea elimniarlo?')">
                                                                     <i class="fas fa-trash"></i>
                                                                 </button>
                                                             </form>

@@ -20,7 +20,7 @@
                                             @foreach($gnral_reticulas as $gnral_reticula)
                                                 <a href="{{url("get_materias",$gnral_reticula ['id_reticula'])}}"
                                                    class="btn" data-toggle="tooltip"
-                                                   title="Consultar Materias de {{$gnral_reticula ['clave']}} ">
+                                                   title="Consultar Materias de {{$gnral_reticula ['clave']}}">
                                                     <li class="list-group-item list-group-item-action">{{$gnral_reticula ['clave']}}</li>
                                                 </a>
                                             @endforeach

@@ -18,7 +18,7 @@ class GnralCarreras extends Migration
             $table->string('nombre');
             $table->string('siglas');
             $table->string('color');
-
+            $table->integer('codigo_carrera');
             $table->timestamps();
         });
     }

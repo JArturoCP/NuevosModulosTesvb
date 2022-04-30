@@ -7,7 +7,7 @@ use App\Models\Planeacion;
 use App\Models\PlanEncabezado;
 use Illuminate\Http\Request;
 
-class Vista_docenteController extends Controller
+class VistaDocenteController extends Controller
 {
     protected $id_docente;
     protected $id_periodo;
@@ -31,10 +31,11 @@ class Vista_docenteController extends Controller
 
     protected function Listarcarrera($id_carrera)
     {
+
         $vista_docente = GnralMaterias::vista_docente($this->id_docente, $this->id_periodo);
         $materias_docente = GnralMaterias::materias_docente($this->id_docente, $this->id_periodo);
         $materias = PlanEncabezado::materias_docente($id_carrera);
-        $materias = $materias->groupBy('descripcion');
+        $materiasGrup = $materias->groupBy('descripcion');
         return view("vista_docente.planear", compact("vista_docente", "materias", "materias_docente"));
     }
 

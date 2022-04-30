@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\PlanTemarioController;
 use App\Models\PlanSubtema;
-
+use App\Models\PlanTemario;
 use App\Models\PlanUnidade;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -72,8 +73,7 @@ class PlanSubtemaController extends Controller
     public function edit($id_subtema)
     {
         $planSubtema = PlanSubtema::find($id_subtema);
-        return redirect()->back()
-            ->with(['editSubtema' => true, "subtema" => $planSubtema]);
+        return redirect()->back()->with(['editSubtema' => true, "subtema" => $planSubtema]);
         //return view('plan-subtemas.edit', compact('planSubtema'));
     }
 
@@ -87,8 +87,11 @@ class PlanSubtemaController extends Controller
     public function update(Request $request, PlanSubtema $planSubtema)
     {
         $planSubtema->update($request->all());
-        return redirect()->route('reticulas.index')
-            ->with('success', 'PlanSubtema updated successfully');
+        $planUnidad = PlanUnidade::findOrFail($planSubtema->id_unidad);
+        $plantemario = PlanTemario::findOrFail($planUnidad->id_temario);
+        $temario = new PlanTemarioController();
+        return $temario->show($plantemario->id_materia);
+        //return redirect()->route('reticulas.index')->with('success', 'PlanSubtema updated successfully');
     }
 
     /**
@@ -99,6 +102,7 @@ class PlanSubtemaController extends Controller
     public function destroy($id)
     {
         $planSubtema = PlanSubtema::find($id)->delete();
+
         return redirect()->route('plan-subtemas.index')
             ->with('success', 'PlanSubtema deleted successfully');
     }

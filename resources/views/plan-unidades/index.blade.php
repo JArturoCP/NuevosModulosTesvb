@@ -29,7 +29,6 @@
                                 <thead class="thead">
                                 <tr>
                                     <th>Unidad</th>
-                                    <th>Numero</th>
                                     <th>Nombre</th>
                                     <th>Id Temarios</th>
                                     <th>Competencia</th>
@@ -39,10 +38,9 @@
                                 <tbody>
                                 @foreach ($planUnidades as $planUnidade)
                                     <tr>
-                                        <td>{{ $planUnidade->id_unidad }}</td>
                                         <td>{{ $planUnidade->numero }}</td>
                                         <td>{{ $planUnidade->nombre }}</td>
-                                        <td>{{ $planUnidade->enlace }}</td>
+                                        <td>{{ $planUnidade->id_temario }}</td>
                                         <td>{{ $planUnidade->competencia }}</td>
                                         <td>
                                             <form action="{{ route('plan-unidades.destroy',$planUnidade->id_unidad) }}"

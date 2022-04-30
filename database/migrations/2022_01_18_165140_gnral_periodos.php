@@ -18,7 +18,7 @@ class GnralPeriodos extends Migration
             $table->string('periodo');
             $table->date('fecha_inicio');
             $table->date('fecha_termino');
-            $table->string('cliclo');
+            $table->string('ciclo');
             $table->integer('year');
             $table->string('siglas');
             $table->integer('estado');

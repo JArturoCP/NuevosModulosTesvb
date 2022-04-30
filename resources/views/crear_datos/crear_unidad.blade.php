@@ -23,8 +23,7 @@
                                         {!! $errors->first('numero', '<div class="invalid-feedback">:message</p>') !!}
                                     </div>
                                     <div class="form-group">
-                                        {{ Form::label('id_temario') }}
-                                        <input type="text" name="id_temario"
+                                        <input type="text" name="id_temario" hidden
                                                class="form-control{{$errors->has('id_temario') ? ' is-invalid' : ''}}"
                                                placeholder="id_temario"
                                                value="{{$datos_mat[0]->id_temario}}" readonly>

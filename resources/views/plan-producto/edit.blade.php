@@ -1,4 +1,4 @@
-@if(session("edit"))
+    @if(session("edit"))
     @php $planProducto=session()->get("edit") @endphp
     <div class="modal fade" id="open_modal_edit" role="dialog">
         <div class="modal-dialog">
@@ -12,7 +12,7 @@
                     <div class="modal-body">
                         <section class="content container-fluid">
                             <div>
-                                <div class="col-md-13">
+                                <div class="col-md-12">
                                     @includeif('partials.errors')
                                     @method('PATCH')
                                     @csrf
@@ -23,7 +23,8 @@
                                                 <textarea rows="15" type="text" name="descripcion"
                                                           class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}"
                                                           placeholder="Descripcion"
-                                                          value="{{$planProducto->descripcion}}">{{$planProducto->descripcion}}</textarea>
+                                                          value="{{$planProducto->descripcion}}">{{$planProducto->descripcion}}
+                                                      </textarea>
                                                 {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
                                             </div>
                                         </div>

@@ -3,7 +3,7 @@
     <div class="modal fade" id="modificar_referencias" role="dialog">
         <div class="modal-dialog">
             <form method="POST"
-                  action="{{ route('plan-temarios.update', $datos_mat[0]->id_materia) }}"
+                  action="{{ route('plan-temarios.update', $datos_mat[0]->id_temario) }}"
                   role="form" enctype="multipart/form-data">
                 <div class="modal-content">
                     <div class="modal-header">
