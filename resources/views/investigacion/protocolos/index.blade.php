@@ -107,6 +107,7 @@
     </div>
 @include("investigacion.protocolos.create")
 @include("investigacion.protocolos.edit")
+
 <div class="modal fade" id="ModalPDF" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-fluid modal-notify modal-info" role="document">
     <!--Content-->

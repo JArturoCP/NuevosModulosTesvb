@@ -67,33 +67,12 @@
                     </ul>
                 </div>
                  <!-- -->
-                 <table class="table-hover table-sm">
-                                    <thead class="text-primary ">
-                                    <th>ID</th>
-                                    
-                                    <th>Fecha de Inicio</th>
-                                    <th>Fecha de Termino</th>
-                                    <th>Titulo</th>
-                                    <th>Resumen</th>
-                                   
-                                    </thead>
-                                    <tbody>
-                                    
-                                        <tr>
-                                        <td>{{ $protocolo->id_protocolo}}</td>
-                                        <td>{{ $protocolo->f_inicio }}</td>
-                                        
-                                        <td>{{ $protocolo->f_fin}}</td>
-                                        <td>{{ $protocolo->titulo}}</td>
-                                        <td>{{ $protocolo->resumen}}</td>
-                                        
-                                        <td class="td-actions text-right">
-      
-                                        </td>
-                                        </tr>
-                                   
-                                    </tbody>
-                                </table>                 
+       
+                    <h5 class="title  mt-3">{{$protocolo->titulo}}</h5>
+                    <p class="card-text">{{ $protocolo->resumen}}</p>
+                    <p class="card-text">{{ $protocolo->f_inicio }}</p>       
+                    <p class="card-text">{{ $protocolo->f_fin }}</p>
+                                      
                 <a href="{{ route('protocolos.index')}}" data-placement="left" title="Regresar" class="btn btn-success" style="width: 95px;   margin-left: 90%;margin-top: 10px">Regresar</a>
                 </div>
             </div>
