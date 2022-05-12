@@ -36,65 +36,64 @@
                                     </div>
                                     @endif
                                     <div class="row">
-                                        <div class="col-md-4">
                                         @foreach ($protocolos as $protocolo)
+                                        <div class="col-md-4">
+
                                             <div class="card card-user">
-                                            
-                                            <div class="card-body">
-                                            <center> 
-                                                <p class="card-text">
-                                                <div class="author">
-                                                    <a href="#">
-                                                       
-                                                    <img src="{{ asset('/images/a.jpg') }}" alt="image " class="avatar">
-                                                    
-                                                    <h5 class="title  mt-3">{{$protocolo->titulo}}</h5>
-                                                    </a>
-                                                    <p class="description "><br>
-                                                    <label  for="f_inicio">Fecha de Inicio</label>
-                                                    <br>{{$protocolo->f_inicio}}</p>
-                                                    <label for="f_inicio">Fecha de Termino</label>
-                                                    <br>{{$protocolo->f_fin}}</p>
-                                                </div>
-                                                </p>
-                                                <div class="card-description">
                                                 
+                                                <div class="card-body">
+                                                
+                                                    <p class="card-text">
+                                                    <div class="author">
+                                                        <a href="{{ route('protocolos.show', $protocolo->id_protocolo) }}">
+                                            
+                                                        <h5 class="title  mt-3">{{$protocolo->titulo}}</h5>
+                                                        </a>
+                                                        <p class="description "><br>
+                                                        <label  for="f_inicio">Fecha de Inicio</label>
+                                                        <br>{{$protocolo->f_inicio}}</p>
+                                                        <label for="f_fin">Fecha de Termino</label>
+                                                        <br>{{$protocolo->f_fin}}</p>
+                                                        <label for="clave_registro">Clave de Registro</label>
+                                                        <br>{{$protocolo->clave_registro}}</p>
+                                                    </div>
+                                                    </p>  
                                                 </div>
-                                                </center>
-                                            </div>
-                                            
-                                            <div class="card-footer">
-                                                <div class="button-container">
-                                                <!--Botones-->   
-                                                <a href="#" class="btn btn-info" data-toggle="modal" data-target="#ModalPDF"><i class="material-icons">pdf</i></a>
-                                                <a href="{{ route('protocolos.show', $protocolo->id_protocolo) }}" class="btn btn-info" ><i class="material-icons">Ver</i></a>
-                                                <a href="{{ route('protocolos.edit', $protocolo->id_protocolo) }}" data-toggle = "modal" data-target = "#modal-edit2" title="Editar" class="btn btn-warning"><i class="material-icons">editar</i></a>
-                                            
-                                                <button type="button" rel="tooltip" data-toggle = "modal" data-target = "#confirm-delete{{ $protocolo->id_protocolo}}"  data-placement="left" title="Eliminar "  type="submit" class="btn btn-danger"><i class="material-icons">delete</i></button>
-                                                    <div class="modal fade" id="confirm-delete{{ $protocolo->id_protocolo}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-                                                        <div class="modal-dialog">
-                                                            <div class="modal-content">
-                                                                <div class="modal-header">
-                                                                    Eliminar Registro
-                                                                </div>
-                                                                <div class="modal-body">
-                                                                    Esta seguro de Eliminar este Registro?
-                                                                </div>
-                                                                <div class="modal-footer" >
-                                                                    <form action="{{ route('protocolos.destroy', $protocolo->id_protocolo) }}" method="POST">
-                                                                        <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
-                                                                        {{ csrf_field() }}
-                                                                        {{ method_field('DELETE') }}
-                                                                        <button type="submit" class="btn btn-danger " >Eliminar</button>
-                                                                    </form>
+                                                
+                                                <div class="card-footer">
+                                                    <div class="button-container">
+                                                    <!--Botones-->   
+                                                    <a href="#" class="btn btn-info" data-toggle="modal" data-target="#ModalPDF"><i class="material-icons">pdf</i></a>
+                                                    <a href="{{ route('protocolos.show', $protocolo->id_protocolo) }}" class="btn btn-info" ><i class="material-icons">Ver</i></a>
+                                                    <a href="{{ route('protocolos.edit', $protocolo->id_protocolo) }}" data-toggle = "modal" data-target = "#modal-edit2" title="Editar" class="btn btn-warning"><i class="material-icons">editar</i></a>
+                                                
+                                                    <button type="button" rel="tooltip" data-toggle = "modal" data-target = "#confirm-delete{{ $protocolo->id_protocolo}}"  data-placement="left" title="Eliminar "  type="submit" class="btn btn-danger"><i class="material-icons">delete</i></button>
+                                                        <div class="modal fade" id="confirm-delete{{ $protocolo->id_protocolo}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                                            <div class="modal-dialog">
+                                                                <div class="modal-content">
+                                                                    <div class="modal-header">
+                                                                        Eliminar Registro
+                                                                    </div>
+                                                                    <div class="modal-body">
+                                                                        Esta seguro de Eliminar este Registro?
+                                                                    </div>
+                                                                    <div class="modal-footer" >
+                                                                        <form action="{{ route('protocolos.destroy', $protocolo->id_protocolo) }}" method="POST">
+                                                                            <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
+                                                                            {{ csrf_field() }}
+                                                                            {{ method_field('DELETE') }}
+                                                                            <button type="submit" class="btn btn-danger " >Eliminar</button>
+                                                                        </form>
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
+                                                    <!--FinBotones-->   
                                                     </div>
-                                                <!--FinBotones-->   
-                                            </div>
-                                            @endforeach
+                                                </div>
                                         </div>
+                                    </div>
+                                            @endforeach
                                     </div>
                                 </div><!--end card user-->  
                                            

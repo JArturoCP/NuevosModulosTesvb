@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\inv_protocolos;
+
 use Illuminate\Http\Request;
 
 class InvProtocolosController extends Controller
