@@ -29,13 +29,13 @@
                                                     </div>
                                                     <div class="form-group">    
                                                         {{ Form::label('Monto Solicitado') }}
-                                                        <input type="text" name="monto_solicitado" class="form-control{{$errors->has('monto_solicitado') ? ' is-invalid' : ''}}" placeholder="Monto">
+                                                        <input type="text " name="monto_solicitado" class="form-control{{$errors->has('monto_solicitado') ? ' is-invalid' : ''}}" placeholder="Monto">
 
                                                         {!! $errors->first('Monto Solicitado', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>
                                                     <div class="form-group">   
                                                         {{ Form::label('id protocolo') }}
-                                                        <input type="text" name="id_protocolo" class="form-control{{$errors->has('id_protocolo') ? ' is-invalid' : ''}}" placeholder="id_protocolo">
+                                                        <input type="text " name="id_protocolo" class="form-control{{$errors->has('id_protocolo') ? ' is-invalid' : ''}}" placeholder="id_protocolo">
 
                                                         {!! $errors->first('id protocolo', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>

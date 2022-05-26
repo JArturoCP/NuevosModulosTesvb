@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\inv_protocolos;
-
+use App\Models\inv_lineas;
 use Illuminate\Http\Request;
+
 
 class InvProtocolosController extends Controller
 {
@@ -15,8 +16,13 @@ class InvProtocolosController extends Controller
      */
     public function index()
     {
+      //  SELECT inv_lineas.descripcion_l,inv_protocolos.titulo FROM inv_lineas,inv_protocolos WHERE 
+        //inv_protocolos.id_linea=inv_lineas.id_linea;
+        $datosLineas=inv_lineas::all();
+        //dd($datosLineas);
         $protocolos=inv_protocolos::all();
-        return view('investigacion.protocolos.index',compact('protocolos'));
+       
+        return view('investigacion.protocolos.index',compact('protocolos',"datosLineas"));
     }
 
     /**
@@ -37,6 +43,15 @@ class InvProtocolosController extends Controller
      */
     public function store(Request $request)
     {
+        //dd($request);
+        $request->validate([
+            'titulo' => 'required',
+            'resumen' => 'required',
+            'archivo_pdf' => 'required',
+            'f_inicio' => 'required',
+            'f_fin' => 'required',
+            'clave_registro' => 'required',
+        ]);
         $name = $request->file('archivo_pdf')->getClientOriginalName();
  
         $path =basename( $request->file('archivo_pdf')->store('public/files'));

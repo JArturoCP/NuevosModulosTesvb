@@ -1,4 +1,5 @@
 
+
     <div class="modal fade" id="modal_prot" role="dialog">
     <div class="modal-dialog">
 
@@ -10,7 +11,6 @@
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                     <h4 class="modal-title">Agregar Protocolo</h4>
                 </div>
-
                 <div class="modal-body">
                     <section class="content container-fluid">
                         <div class="row">
@@ -22,24 +22,44 @@
                                             <div class="box box-info padding-1">
                                                 <div class="box-body">
                                                     <div class="form-group">
-                                                        {{ Form::label('Titulo') }}
-                                                        <input type="text" name="titulo" class="form-control{{$errors->has('titulo') ? ' is-invalid' : ''}}" placeholder="Titulo">
+                                                    <label for="titulo">titulo</label>
+                                                    <input type="text" name="titulo" class="form-control{{$errors->has('titulo') ? ' is-invalid' : ''}}" placeholder="titulo">
 
-                                                        {!! $errors->first('Titulo', '<div class="invalid-feedback">:message</p>') !!}
-                                                        
-                                                        {{ Form::label('Resumen') }}
-                                                        <input type="text" name="resumen" class="form-control{{$errors->has('resumen') ? ' is-invalid' : ''}}" placeholder="Resumen">
+                                                    @if ($errors->has('titulo'))
+                                                        <span class="text-danger"> {{$errors->first('titulo')}}</span>
+                                                    @endif
+                                                    </div>
 
-                                                        {!! $errors->first('Resumen', '<div class="invalid-feedback">:message</p>') !!} 
+                                                    <div class="form-group">
+                                                    <label for="resumen">Resumen</label>
+                                                    <input type="text" name="resumen" class="form-control{{$errors->has('resumen') ? ' is-invalid' : ''}}" placeholder="resumen">
 
-                                                        {{ Form::label('Clave de Registro') }}
-                                                        <input type="text" name="clave_registro" class="form-control{{$errors->has('clave_registro') ? ' is-invalid' : ''}}" placeholder="Clave de Registro">
+                                                    @if ($errors->has('resumen'))
+                                                        <span class="text-danger"> {{$errors->first('resumen')}}</span>
+                                                    @endif
+                                                    </div>
+                                                    <div class="form-group">
 
-                                                        {!! $errors->first('Resumen', '<div class="invalid-feedback">:message</p>') !!} 
+                                                    <div class="form-group">
+                                                    <label for="clave_registro">Clave Registro</label>
+                                                    <input type="text" name="clave_registro" class="form-control{{$errors->has('clave_registro') ? ' is-invalid' : ''}}" placeholder="clave_registro">
+
+                                                    @if ($errors->has('clave_registro'))
+                                                        <span class="text-danger"> {{$errors->first('clave_registro')}}</span>
+                                                    @endif
+                                                    </div>
+                                                    <div class="form-group">
+                                                    
+                                                      
                                                         <div class="form-row mt-3">
                                                             <div class="col">
                                                                 {{ Form::label('Linea') }}
-                                                                <input type="text" name="id_linea" class="form-control{{$errors->has('id_linea') ? ' is-invalid' : ''}}" placeholder="id_linea">
+                                                                <select class="form-select" name="id_linea" aria-label="Default select example">
+                                                                <option value="" selected disable>Selecciona un valor</option>
+                                                                @foreach($datosLineas as $lineas)
+                                                                <option value="{{$lineas->id_linea}}">{{$lineas->descripcion_l}}</option>
+                                                                @endforeach
+                                                                    </select>
 
                                                                 {!! $errors->first('Linea', '<div class="invalid-feedback">:message</p>') !!}
                                                             </div>
@@ -69,7 +89,7 @@
                                                             <label for="archivo_pdf">Selecciona el archivo en PDF</label>
                                                             <div class="custom-file">
                                                                 <input type="file" class="custom-file-input"  name="archivo_pdf" >
-                                                                <label class="custom-file-label" for="archivo_pdf">Selecciona un archivo</label>
+                                                                <label class="custom-file-label" for="archivo_pdf">Selecciona el Archivo</label>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -89,3 +109,4 @@
         </form>
     </div>
 </div>
+

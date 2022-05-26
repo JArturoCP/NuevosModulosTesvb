@@ -90,3 +90,8 @@
         </form>
     </div>
 </div>
+@section("scripts")
+<script type="text/javascript">
+   new bootstrap.Modal(document.getElementById('modal-edit2')).show();///mandar llamar el modal de editar
+</script>
+@endsection

@@ -23,7 +23,7 @@ Route::resource('plan-subtemas',App\Http\Controllers\PlanSubtemaController::clas
 Route::resource('plan-estrategias',App\Http\Controllers\PlanEstrategiaController::class);
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
-//Valores
+
 //Route::resource('valores_investigacion',App\Http\Controllers\InvValoresController::class);
 Route::resource('valores',App\Http\Controllers\InvValoresController::class);
 Route::resource('aspectos',App\Http\Controllers\AspectosController::class);
@@ -32,23 +32,7 @@ Route::resource('resultados',App\Http\Controllers\InvResultadosController::class
 Route::resource('protocolos',App\Http\Controllers\InvProtocolosController::class);
 Route::resource('convocatorias',App\Http\Controllers\InvConvocatoriasController::class);
 Route::resource('actividades',App\Http\Controllers\InvActividadesController::class);
-/****  RUTAS DE INVESTIGACION  *****/
-
-
-
-
-//// inv_investigadores
-Route::get("investigadores_investigacion",function(){
-    return view("investigacion.investigadores.index");
-});
-
-
-
-
-
-
-////////// roles
-
+Route::resource('productose',App\Http\Controllers\InvProductoseController::class);
 Route::resource('roles',App\Http\Controllers\InvRolesController::class);
-      
-Route::resource('resultados',App\Http\Controllers\InvResultadosController::class);
+Route::resource('protprod',App\Http\Controllers\InvProtprodController::class);
+Route::resource('evidencias',App\Http\Controllers\InvEvidenciasController::class);

@@ -1,5 +1,5 @@
  <!--  eldrich -->
- @extends('layouts.template')
+@extends('layouts.template')
 
 @section('template_title')
     Registrar Protocolo
@@ -18,7 +18,7 @@
                                 </span>
 
                                 
-                                <button type="button"  data-toggle="modal" data-target="#modal_prot" class="btn btn-success btn-rounded btn-icon">
+                                <button type="button" title="Agregar Protocolo" data-toggle="modal" data-target="#modal_prot" class="btn btn-success btn-rounded btn-icon">
                                 <i class="fas fa-plus-circle"></i>
                                 </button>
                             </div>
@@ -41,7 +41,7 @@
 
                                             <div class="card card-user">
                                                 
-                                                <div class="card-body">
+                                                <div class="card-body" title="{{$protocolo->titulo}}">
                                                 
                                                     <p class="card-text">
                                                     <div class="author">
@@ -63,8 +63,8 @@
                                                 <div class="card-footer">
                                                     <div class="button-container">
                                                     <!--Botones-->   
-                                                    <a href="#" class="btn btn-info" data-toggle="modal" data-target="#ModalPDF"><i class="material-icons">pdf</i></a>
-                                                    <a href="{{ route('protocolos.show', $protocolo->id_protocolo) }}" class="btn btn-info" ><i class="material-icons">Ver</i></a>
+                                                    <a href="#" class="btn btn-info" data-toggle="modal" data-target="#ModalPDF" title="Ver PDF"><i class="material-icons">pdf</i></a>
+                                                    <a href="{{ route('protocolos.show', $protocolo->id_protocolo) }}" class="btn btn-info" title="Ver Protocolo" ><i class="material-icons">Ver</i></a>
                                                     <a href="{{ route('protocolos.edit', $protocolo->id_protocolo) }}" data-toggle = "modal" data-target = "#modal-edit2" title="Editar" class="btn btn-warning"><i class="material-icons">editar</i></a>
                                                 
                                                     <button type="button" rel="tooltip" data-toggle = "modal" data-target = "#confirm-delete{{ $protocolo->id_protocolo}}"  data-placement="left" title="Eliminar "  type="submit" class="btn btn-danger"><i class="material-icons">delete</i></button>
@@ -136,4 +136,25 @@
     <!--/.Content-->
   </div>
 </div>
+
+@if(session("modal-edit2"))
+@include("protocolos.edit")
+@endif
+
+@if(session("confirm-delete"))
+@include("protocolos.delete")
+@endif
+
+@if((Session::has("_old_input")))
+    @if(array_key_exists("_method",Session::get("_old_input")))
+        @include("protocolos.edit")
+    @else
+         @section("scripts")
+             <script type="text/javascript">
+                new bootstrap.Modal(document.getElementById('modal-edit2')).show();
+             </script>
+         @endsection
+    @endif
+@endif
+
 @endsection

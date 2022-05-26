@@ -36,7 +36,7 @@
                             </thead>
 
                              <tbody>
-                             
+                                
                                 @foreach ($actividades as $actividade)
 
                                 <tr>
@@ -45,7 +45,7 @@
                                                 <td>{{ $actividade->descripcion}}</td>
                                                 <td>{{ $actividade->f_inicial}}</td>
                                                 <td>{{ $actividade->f_final}}</td>
-                                                <td>{{ $actividade->monto_solicitado}}</td>
+                                                <td>${{ $actividade->monto_solicitado}}</td>
                                                 
                                                 <td>
                                                     <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $actividade->id_actividad}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>

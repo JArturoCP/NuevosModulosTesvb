@@ -28,7 +28,7 @@
     <li class="nav-item">
         <a class="nav-link" href="plan-producto">
             <i class="fas fa-file-powerpoint"></i>
-            <span>Productos Esperados</span></a>
+            <span>Productos Academicos</span></a>
     </li>
     <li class="nav-item">
         <a class="nav-link" href="plan-estrategias">
@@ -80,10 +80,31 @@
 
 
     <!-- inv_actividades-->
-       <li class="nav-item">
+    <li class="nav-item">
         <a class="nav-link" href="{{url("actividades")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Actividades</span></a>
+    </li>
+
+    <!-- inv_productose-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("productose")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Productose</span></a>
+    </li>
+
+    <!-- inv_evidencias-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("evidencias")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Evidencias</span></a>
+    </li>
+
+    <!-- inv_protprod-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("protprod")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Protprod</span></a>
     </li>
 
 
