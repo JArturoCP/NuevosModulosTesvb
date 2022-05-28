@@ -77,5 +77,5 @@
         </div>
     </div>
     @include("investigacion.aspectos.create")
-
+    @include("investigacion.aspectos.edit")
 @endsection

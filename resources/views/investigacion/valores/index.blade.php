@@ -76,6 +76,8 @@
         </div>
     </div>
     @include("investigacion.valores.create")
+  
     @include("investigacion.valores.edit")
+    
 
 @endsection

@@ -39,7 +39,7 @@ class InvActividadesController extends Controller
         $datosActividades = request()->except('_token');
 
         inv_actividades::insert($datosActividades);
-         return redirect()->route('actividades.index');
+         return redirect()->back();
     }
 
     /**
@@ -85,6 +85,6 @@ class InvActividadesController extends Controller
     public function destroy(inv_actividades $actividade)
     {
         $actividade->delete();
-        return redirect('actividades');
+        return redirect()->back();
     }
 }

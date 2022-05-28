@@ -22,11 +22,11 @@
                                             <div class="box box-info padding-1">
                                                 <div class="box-body">
                                                     <div class="form-group">
-                                                    <label for="titulo">titulo</label>
+                                                    <label for="titulo">Titulo</label>
                                                     <input type="text" name="titulo" class="form-control{{$errors->has('titulo') ? ' is-invalid' : ''}}" placeholder="titulo">
 
-                                                    @if ($errors->has('titulo'))
-                                                        <span class="text-danger"> {{$errors->first('titulo')}}</span>
+                                                    @if ($errors->has('Titulo'))
+                                                        <span class="text-danger"> {{$errors->first('Titulo')}}</span>
                                                     @endif
                                                     </div>
 
@@ -34,23 +34,21 @@
                                                     <label for="resumen">Resumen</label>
                                                     <input type="text" name="resumen" class="form-control{{$errors->has('resumen') ? ' is-invalid' : ''}}" placeholder="resumen">
 
-                                                    @if ($errors->has('resumen'))
-                                                        <span class="text-danger"> {{$errors->first('resumen')}}</span>
+                                                    @if ($errors->has('Resumen'))
+                                                        <span class="text-danger"> {{$errors->first('Resumen')}}</span>
                                                     @endif
                                                     </div>
-                                                    <div class="form-group">
-
-                                                    <div class="form-group">
-                                                    <label for="clave_registro">Clave Registro</label>
-                                                    <input type="text" name="clave_registro" class="form-control{{$errors->has('clave_registro') ? ' is-invalid' : ''}}" placeholder="clave_registro">
-
-                                                    @if ($errors->has('clave_registro'))
-                                                        <span class="text-danger"> {{$errors->first('clave_registro')}}</span>
-                                                    @endif
-                                                    </div>
-                                                    <div class="form-group">
                                                     
-                                                      
+                                                    <div class="form-group">
+                                                    <label for="clave_registro">Clave de Registro</label>
+                                                    <input type="text" name="clave_registro" class="form-control{{$errors->has('clave registro') ? ' is-invalid' : ''}}" placeholder="Clave de registro">
+
+                                                    @if ($errors->has('Resumen'))
+                                                        <span class="text-danger"> {{$errors->first('Clave')}}</span>
+                                                    @endif
+                                                    </div>
+
+                                                    <div class="form-group">
                                                         <div class="form-row mt-3">
                                                             <div class="col">
                                                                 {{ Form::label('Linea') }}
@@ -109,4 +107,18 @@
         </form>
     </div>
 </div>
+@if((Session::has("_old_input")))
+            <script>
+
+                $('#modal_prot').show();
+                $('#modal_prot').modal('show');
+
+                $( document ).ready(function() 
+                {
+                $('#modal_prot').modal('toggle')
+                });
+            </script>
+@endif 
+
+
 

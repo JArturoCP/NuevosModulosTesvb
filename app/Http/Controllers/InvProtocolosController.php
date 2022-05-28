@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\inv_protocolos;
 use App\Models\inv_lineas;
+use App\Models\inv_actividades;
 use Illuminate\Http\Request;
 
 
@@ -19,6 +20,7 @@ class InvProtocolosController extends Controller
       //  SELECT inv_lineas.descripcion_l,inv_protocolos.titulo FROM inv_lineas,inv_protocolos WHERE 
         //inv_protocolos.id_linea=inv_lineas.id_linea;
         $datosLineas=inv_lineas::all();
+        $datosActividades=inv_actividades::all();
         //dd($datosLineas);
         $protocolos=inv_protocolos::all();
        
@@ -32,7 +34,7 @@ class InvProtocolosController extends Controller
      */
     public function create()
     {
-        return view('investigacion.protocolos.index');
+        
     }
 
     /**
@@ -50,7 +52,7 @@ class InvProtocolosController extends Controller
             'archivo_pdf' => 'required',
             'f_inicio' => 'required',
             'f_fin' => 'required',
-            'clave_registro' => 'required',
+            
         ]);
         $name = $request->file('archivo_pdf')->getClientOriginalName();
  
@@ -58,6 +60,8 @@ class InvProtocolosController extends Controller
         //dd($name."<br>".$path);
 
         $datosProtocolos = $request->all();
+
+        $datosProtocolos["archivo_pdf"]=$path;
 
         inv_protocolos::create($datosProtocolos);
         return redirect()->route(route:'protocolos.index');
@@ -71,9 +75,13 @@ class InvProtocolosController extends Controller
      */
     public function show( inv_protocolos $protocolo)
     {
-       
-        return view('investigacion.protocolos.show',compact('protocolo'));
-
+        
+        $actividades=inv_actividades::all();
+        
+        return view('investigacion.protocolos.show',compact('actividades','protocolo'));
+        
+        
+        
         
     }
 
@@ -88,6 +96,7 @@ class InvProtocolosController extends Controller
         $protocolo=inv_protocolos::findOrfail($id_protocolo);
 
         return view('investigacion.protocolos.edit', compact('protocolo'));
+        
     }
 
     /**

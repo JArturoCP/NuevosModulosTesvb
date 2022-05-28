@@ -77,5 +77,6 @@
     </div>
     @include("investigacion.productose.create")
     @include("investigacion.productose.edit")
+    
 
 @endsection
