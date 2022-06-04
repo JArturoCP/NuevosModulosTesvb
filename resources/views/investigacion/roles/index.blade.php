@@ -71,8 +71,10 @@
                                                     </div>
                                                 </div>
                                               
-                                                <a data-toggle="tooltip" data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i>
-                                                </a>
+                                               
+                                                <button type="button" data-toggle = "modal" data-target = "modal-edit{{$rol->id_rol}}"  data-placement="bottom" title="Editar " type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
+                                                @include("investigacion.roles.edit")
+                                                
                                             </td>
                                         </tr>
                                 @endforeach

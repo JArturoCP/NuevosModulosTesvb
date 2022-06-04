@@ -5,6 +5,8 @@
 @endsection
 
 @section('content')
+<h1 class="h3 mb-0 text-gray-800">Lineas</h1>
+
     <div class="container-fluid">
         <div class="row">
             <div class="col-sm-12">
@@ -13,7 +15,7 @@
                         <div style="display: flex; justify-content: space-between; align-items: center;">
 
                             <span id="card_title">
-                                {{ __('Lineas') }}
+                                {{ __('Lineas de Investigacion') }}
                             </span>
                             <button type="button"  data-toggle="modal" data-target="#modal_lineas" class="btn btn-success btn-rounded btn-icon">
                                 <i class="fas fa-plus-circle"></i>
@@ -28,7 +30,6 @@
                                 <tr>
                                     <th>#</th>
                                     <th>Descripción</th>
-                                    <th>Carrera</th>
                                     <th>Acciones</th>
                                     
                                 </tr>
@@ -41,7 +42,7 @@
                                 <tr>
                                                 <td>{{ $loop->iteration}}</td>
                                                 <td>{{ $linea->descripcion_l }}</td>
-                                                <td>{{ $linea->id_carrera }}</td>
+                                              
 
                                                 <td>
                                                
@@ -67,7 +68,8 @@
                                                     </div>
                                                 </div>
                                               
-                                                <a data-toggle="tooltip" data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i> 
+                                                <button type="button" data-toggle = "modal" data-target = "#modal-edit{{ $linea->id_linea}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
+                                                    @include("investigacion.lineas.edit")
                                                 </td>                    
                                 </tr>
                                 @endforeach

@@ -5,7 +5,7 @@
         <!-- Modal content-->
         <form method="POST" action="{{ route('actividades.store') }}"  role="form" enctype="multipart/form-data">
             <div class="modal-content">
-               
+
             <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                     <h4 class="modal-title">Agregar Actividad</h4>
@@ -27,19 +27,26 @@
 
                                                         {!! $errors->first('Descripcion', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>
-                                                    <div class="form-group">    
+                                                    <div class="form-group">
                                                         {{ Form::label('Monto Solicitado') }}
                                                         <input type="text " name="monto_solicitado" class="form-control{{$errors->has('monto_solicitado') ? ' is-invalid' : ''}}" placeholder="Monto">
 
                                                         {!! $errors->first('Monto Solicitado', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>
-                                                    <div class="form-group">   
-                                                        {{ Form::label('id protocolo') }}
-                                                        <input type="text " name="id_protocolo" class="form-control{{$errors->has('id_protocolo') ? ' is-invalid' : ''}}" placeholder="id_protocolo">
 
-                                                        {!! $errors->first('id protocolo', '<div class="invalid-feedback">:message</p>') !!}
+                                                    <div class="form-group">
+                                                        <div class="form-row mt-3">
+                                                            <div class="col">
+
+                                                                <select class="form-select" name="id_protocolo" aria-label="Default select example">
+                                                                    <option value="" selected disable>Selecciona un protocolo</option>
+                                                                    <option value="{{$protocolo->id_protocolo}}">{{$protocolo->titulo}}</option>
+                                                                </select>
+                                                            </div>
+                                                        </div>
                                                     </div>
-                                                    <div class="form-group">      
+
+                                                    <div class="form-group">
                                                         <div class="form-row mt-3">
                                                             <div class="col">
                                                                 {{ Form::label('Fecha de Inicio') }}
@@ -53,8 +60,8 @@
 
                                                                 {!! $errors->first('Fecha Final', '<div class="invalid-feedback">:message</p>') !!}
                                                             </div>
-                                                            
-                                                        </div>                                                  
+
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -63,14 +70,14 @@
                             </div>
                         </div>
                     </section>
-                </div>   
+                </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>
             </div>
         </form>
-        
+
     </div>
-    
+
 </div>

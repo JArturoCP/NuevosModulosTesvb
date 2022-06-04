@@ -17,13 +17,13 @@ class InvProtocolosController extends Controller
      */
     public function index()
     {
-      //  SELECT inv_lineas.descripcion_l,inv_protocolos.titulo FROM inv_lineas,inv_protocolos WHERE 
+      //  SELECT inv_lineas.descripcion_l,inv_protocolos.titulo FROM inv_lineas,inv_protocolos WHERE
         //inv_protocolos.id_linea=inv_lineas.id_linea;
         $datosLineas=inv_lineas::all();
         $datosActividades=inv_actividades::all();
         //dd($datosLineas);
         $protocolos=inv_protocolos::all();
-       
+
         return view('investigacion.protocolos.index',compact('protocolos',"datosLineas"));
     }
 
@@ -34,7 +34,7 @@ class InvProtocolosController extends Controller
      */
     public function create()
     {
-        
+
     }
 
     /**
@@ -49,13 +49,13 @@ class InvProtocolosController extends Controller
         $request->validate([
             'titulo' => 'required',
             'resumen' => 'required',
-            'archivo_pdf' => 'required',
             'f_inicio' => 'required',
             'f_fin' => 'required',
-            
+            'archivo_pdf' => 'required','max:5120',
+
         ]);
         $name = $request->file('archivo_pdf')->getClientOriginalName();
- 
+
         $path =basename( $request->file('archivo_pdf')->store('public/files'));
         //dd($name."<br>".$path);
 
@@ -75,14 +75,11 @@ class InvProtocolosController extends Controller
      */
     public function show( inv_protocolos $protocolo)
     {
-        
-        $actividades=inv_actividades::all();
-        
-        return view('investigacion.protocolos.show',compact('actividades','protocolo'));
-        
-        
-        
-        
+
+        $actividades=inv_actividades::join("inv_protocolos","inv_protocolos.id_protocolo","inv_actividades.id_protocolo")
+            ->get();
+
+        return view("investigacion.protocolos.show",compact("protocolo","actividades"));
     }
 
     /**
@@ -96,7 +93,7 @@ class InvProtocolosController extends Controller
         $protocolo=inv_protocolos::findOrfail($id_protocolo);
 
         return view('investigacion.protocolos.edit', compact('protocolo'));
-        
+
     }
 
     /**
@@ -108,6 +105,14 @@ class InvProtocolosController extends Controller
      */
     public function update(Request $request,inv_protocolos $protocolo)
     {
+        $request->validate([
+            'titulo' => 'required',
+            'resumen' => 'required',
+            'f_inicio' => 'required',
+            'f_fin' => 'required',
+            'archivo_pdf' => 'required','max:5120',
+
+        ]);
         $protocolo->update($request->all());
         return back();
     }

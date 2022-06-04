@@ -5,6 +5,8 @@
 @endsection
 
 @section('content')
+<h1 class="h3 mb-0 text-gray-800">Actividades</h1>
+
     <div class="container-fluid">
         <div class="row">
             <div class="col-sm-12">
@@ -70,7 +72,8 @@
                                                         </div>
                                                     </div>
                                                 
-                                                    <a data-toggle="tooltip" data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i>   
+                                                    <button type="button" data-toggle = "modal" data-target = "#modal-edit{{ $actividade->id_actividad}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
+                                                    @include("investigacion.actividades.edit")
                                                 </td>                    
                                 </tr>
                                 @endforeach

@@ -1,6 +1,6 @@
      
      
-    <div class="modal fade" id="modal-edit" role="dialog">
+    <div class="modal fade" id="modal-edit{{$rol->id_rol}}" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->
@@ -9,7 +9,7 @@
                
             <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    <h4 class="modal-title">Editar Valores</h4>
+                    <h4 class="modal-title">Editar Roles</h4>
                 </div>
 
                 <div class="modal-body">

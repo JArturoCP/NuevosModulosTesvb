@@ -63,7 +63,8 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <button type="button" data-toggle = "modal" data-target = "#modal-edit"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
+                                                    <button type="button" data-toggle = "modal" data-target = "#modal-edit{{ $valore->id_valor}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
+                                                    @include("investigacion.valores.edit")
                                                 </td>                    
                                 </tr>
                                 @endforeach
@@ -77,7 +78,7 @@
     </div>
     @include("investigacion.valores.create")
   
-    @include("investigacion.valores.edit")
+    
     
 
 @endsection

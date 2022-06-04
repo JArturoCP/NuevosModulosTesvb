@@ -1,6 +1,6 @@
      
      
-    <div class="modal fade" id="modal-edit" role="dialog">
+    <div class="modal fade" id="modal-edit{{ $valore->id_valor}}" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->

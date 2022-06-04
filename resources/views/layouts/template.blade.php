@@ -132,12 +132,7 @@
     <!-- Custom scripts for all pages-->
     <script src="{{asset('js/sb-admin-2.min.js')}}"></script>
 
-    <script>
-            $(document).ready(function(){
-                $('#open_modal_edit').modal('show')
-
-            });
-        </script>
+    @stack("scripts")
 
 </body>
 

@@ -10,7 +10,8 @@
                         <button type="button" class="close" data-dismiss="modal">&times;</button>
                         <h4 class="modal-title">Editar Protocolo</h4>
                 </div>
-
+                <input type="hidden" name="id_protocolo" value="{{$protocolo->id_protocolo}}" >
+    
                 <div class="modal-body">
                     <section class="content container-fluid">
                         <div class="row">
@@ -69,13 +70,13 @@
                                                     </div>
                                                         
                                                     <div class="form-group"> 
-                                                            <div class="col">
-                                                                <label for="archivo_pdf">Selecciona el archivo en PDF</label>
-                                                                <div class="custom-file">
-                                                                    <input type="file" class="custom-file-input"  name="archivo_pdf" >
-                                                                    <label class="custom-file-label"  for="archivo_pdf">Selecciona un archivo</label>
-                                                                </div>
-                                                            </div>
+                                                         <div class="col">
+                                                            {{ Form::label('Archivo PDF') }}
+
+                                                            <input type="file" name="archivo_pdf"  class="form-control{{$errors->has('archivo_pdf') ? ' is-invalid' : ''}}" placeholder="archivo_pdf">
+                                                                
+                                                            {!! $errors->first('Archivo PDF', '<div class="invalid-feedback">:message</p>') !!}
+                                                        </div>
                                                     </div>
                                                       
                                                     

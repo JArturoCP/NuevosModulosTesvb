@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\inv_actividades;
+use App\Models\inv_protocolos;
 use Illuminate\Http\Request;
 
 class InvActividadesController extends Controller
@@ -25,7 +26,7 @@ class InvActividadesController extends Controller
      */
     public function create()
     {
-        return view('investigacion.activdades.create');
+
     }
 
     /**
@@ -51,6 +52,7 @@ class InvActividadesController extends Controller
     public function show(inv_actividades $inv_actividades)
     {
         //
+
     }
 
     /**
@@ -59,9 +61,11 @@ class InvActividadesController extends Controller
      * @param  \App\Models\inv_actividades  $inv_actividades
      * @return \Illuminate\Http\Response
      */
-    public function edit(inv_actividades $inv_actividades)
+    public function edit(inv_actividades $actividade)
     {
-        //
+        $actividade=inv_actividades::findOrfail($id_actividad);
+
+        return view('investigacion.actividades.edit', compact('actividade'));
     }
 
     /**
@@ -71,9 +75,13 @@ class InvActividadesController extends Controller
      * @param  \App\Models\inv_actividades  $inv_actividades
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, inv_actividades $inv_actividades)
+    public function update(Request $request, $id_actividad)
     {
-        //
+        $datosActividades = request()->except(['_token','_method']);
+        inv_actividades::where('id_actividad','=',$id_actividad)->update($datosActividades);
+
+        $actividades=inv_actividades::all();
+        return view('investigacion.actividades.index',compact('actividades'));
     }
 
     /**
