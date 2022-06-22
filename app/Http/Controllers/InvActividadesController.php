@@ -37,6 +37,12 @@ class InvActividadesController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'descripcion' => 'required',
+            'monto_solicitado' => 'required',
+            'f_inicial' => 'required|before_or_equal:f_final',
+            'f_final' => 'required|after_or_equal:f_inicial',
+        ]);
         $datosActividades = request()->except('_token');
 
         inv_actividades::insert($datosActividades);
@@ -81,7 +87,7 @@ class InvActividadesController extends Controller
         inv_actividades::where('id_actividad','=',$id_actividad)->update($datosActividades);
 
         $actividades=inv_actividades::all();
-        return view('investigacion.actividades.index',compact('actividades'));
+        return redirect()->back();
     }
 
     /**

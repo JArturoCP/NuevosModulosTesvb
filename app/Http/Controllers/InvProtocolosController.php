@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\inv_protocolos;
 use App\Models\inv_lineas;
 use App\Models\inv_actividades;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 
@@ -17,11 +18,14 @@ class InvProtocolosController extends Controller
      */
     public function index()
     {
-      //  SELECT inv_lineas.descripcion_l,inv_protocolos.titulo FROM inv_lineas,inv_protocolos WHERE
-        //inv_protocolos.id_linea=inv_lineas.id_linea;
+
         $datosLineas=inv_lineas::all();
-        $datosActividades=inv_actividades::all();
-        //dd($datosLineas);
+        //$datosLineas=inv_lineas::join("inv_protocolos","inv_lineas.id_linea","=","inv_protocolos.id_linea")
+          //  ->select("inv_lineas.descripcion_l")
+            //->get();
+        $Usuarios=User::join("inv_protocolos","inv_protocolos.id_investigador","=","users.id")
+            ->get();
+
         $protocolos=inv_protocolos::all();
 
         return view('investigacion.protocolos.index',compact('protocolos',"datosLineas"));
@@ -49,22 +53,22 @@ class InvProtocolosController extends Controller
         $request->validate([
             'titulo' => 'required',
             'resumen' => 'required',
-            'f_inicio' => 'required',
-            'f_fin' => 'required',
+            'f_inicio' => 'required|before_or_equal:f_fin',
+            'f_fin' => 'required|after_or_equal:f_inicio',
             'archivo_pdf' => 'required','max:5120',
 
         ]);
         $name = $request->file('archivo_pdf')->getClientOriginalName();
 
         $path =basename( $request->file('archivo_pdf')->store('public/files'));
-        //dd($name."<br>".$path);
+
 
         $datosProtocolos = $request->all();
 
         $datosProtocolos["archivo_pdf"]=$path;
 
         inv_protocolos::create($datosProtocolos);
-        return redirect()->route(route:'protocolos.index');
+        return redirect()->route('protocolos.index');
     }
 
     /**
@@ -77,6 +81,7 @@ class InvProtocolosController extends Controller
     {
 
         $actividades=inv_actividades::join("inv_protocolos","inv_protocolos.id_protocolo","inv_actividades.id_protocolo")
+
             ->get();
 
         return view("investigacion.protocolos.show",compact("protocolo","actividades"));
@@ -90,7 +95,7 @@ class InvProtocolosController extends Controller
      */
     public function edit(inv_protocolos $protocolo)
     {
-        $protocolo=inv_protocolos::findOrfail($id_protocolo);
+
 
         return view('investigacion.protocolos.edit', compact('protocolo'));
 

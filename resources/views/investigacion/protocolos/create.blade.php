@@ -22,24 +22,23 @@
                                             <div class="box box-info padding-1">
                                                 <div class="box-body">
                                                     <div class="form-group">
-                                                    <label for="titulo">Titulo del Proyecto</label>
-                                                    <input type="text" name="titulo" class="form-control{{$errors->has('titulo') ? ' is-invalid' : ''}}" placeholder="Titulo del Proyecto">
+                                                        <label for="titulo">Titulo del Proyecto</label>
+                                                        <input type="text" name="titulo" class="form-control{{$errors->has('titulo') ? ' is-invalid' : ''}}" placeholder="Titulo del Proyecto">
 
-                                                    @if ($errors->has('Titulo del Proyecto'))
-                                                        <span class="text-danger"> {{$errors->first('Titulo del Proyecto')}}</span>
-                                                    @endif
+                                                        @if ($errors->has('titulo'))
+                                                            <span class="text-danger"> {{$errors->first('titulo')}}</span>
+                                                        @endif
                                                     </div>
 
                                                     <div class="form-group">
                                                     <label for="resumen">Resumen</label>
-                                                    <input type="text" name="resumen" class="form-control{{$errors->has('resumen') ? ' is-invalid' : ''}}" placeholder="resumen">
+                                                        <textarea  type="text" name="resumen" class="form-control{{$errors->has('resumen') ? ' is-invalid' : ''}}" placeholder="Resumen" rows="3"></textarea>
 
-                                                    @if ($errors->has('Resumen'))
-                                                        <span class="text-danger"> {{$errors->first('Resumen')}}</span>
+
+                                                    @if ($errors->has('resumen'))
+                                                        <span class="text-danger"> {{$errors->first('resumen')}}</span>
                                                     @endif
                                                     </div>
-
-
 
                                                     <div class="form-group">
                                                         <div class="form-row mt-3">
@@ -51,8 +50,6 @@
                                                                     <option value="{{$lineas->id_linea}}">{{$lineas->descripcion_l}}</option>
                                                                     @endforeach
                                                                 </select>
-
-                                                                {!! $errors->first('Linea', '<div class="invalid-feedback">:message</p>') !!}
                                                             </div>
 
 
@@ -63,18 +60,33 @@
                                                                 {!! $errors->first('Fecha Final', '<div class="invalid-feedback">:message</p>') !!}
                                                             </div>
                                                         </div>
+                                                        <div class="form-group">
+                                                            <div class="form-row mt-3">
+                                                                <div class="col">
+
+                                                                    {{ Form::label('Investigador') }}
+                                                                    <select name="id_investigador" class="form-control{{$errors->has('id_investigador') ? ' is-invalid' : ''}}" placeholder="id_investigador"  readonly>
+                                                                        <option value="{{$protocolo->id_investigador}}" >{{$protocolo->name}}</option>
+                                                                    </select>
+
+                                                                </div>
+                                                            </div>
+                                                        </div>
                                                         <div class="form-row mt-3">
                                                             <div class="col">
                                                                 {{ Form::label('Fecha de Inicio') }}
-                                                                <input type="date" name="f_inicio" class="form-control{{$errors->has('f_inicio') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
-
-                                                                {!! $errors->first('Fecha de Inicio', '<div class="invalid-feedback">:message</p>') !!}
+                                                                <input type="date" min="2022-09-01" max="2023-02-28" name="f_inicio" class="form-control{{$errors->has('f_inicio') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
+                                                                @if($errors->has('f_inicio')) {{--creacion de un span en caso de existir error--}}
+                                                                <span class="text-danger">{{ $errors->first('f_inicio') }}</span>
+                                                                @endif
                                                             </div>
                                                             <div class="col">
                                                                 {{ Form::label('Fecha Final') }}
-                                                                <input type="date" name="f_fin" class="form-control{{$errors->has('f_fin') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
+                                                                <input type="date" min="2022-09-01" max="2023-02-28" name="f_fin" class="form-control{{$errors->has('f_fin') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
+                                                                @if($errors->has('f_fin')) {{--creacion de un span en caso de existir error--}}
+                                                                <span class="text-danger">{{ $errors->first('f_fin') }}</span>
+                                                                @endif
 
-                                                                {!! $errors->first('Fecha Final', '<div class="invalid-feedback">:message</p>') !!}
                                                             </div>
                                                         </div>
 
@@ -87,9 +99,7 @@
                                                             <input type="file" name="archivo_pdf"  class="form-control{{$errors->has('archivo_pdf') ? ' is-invalid' : ''}}" placeholder="archivo_pdf">
 
                                                             {!! $errors->first('Archivo PDF', '<div class="invalid-feedback">:message</p>') !!}
-
-                                                        </div>
-
+                                                         </div>
                                                     </div>
 
                                                     </div>

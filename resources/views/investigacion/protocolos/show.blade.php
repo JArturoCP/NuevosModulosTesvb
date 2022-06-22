@@ -5,6 +5,13 @@
 @endsection
 
 @section('content')
+    <ul class="breadcrumb">
+        <li><a href="{{ route('protocolos.index') }}">Home</a></li>
+        <li><a href=""></a></li>
+        <li><a href="#"></a></li>
+    </ul>
+    <h1 class="h3 mb-0 text-center text-gray-800 " style="font-size:22px;">{{$protocolo->titulo}}</h1>
+
     <!--Actividades -->
     <div class="container-fluid">
         <div class="row">
@@ -14,20 +21,20 @@
                         <div style="display: flex; justify-content: space-between; align-items: center;">
 
                             <span id="card_title">
-                                {{ __('Protocolos') }}
+                                {{ __('Protocolos Actividades') }}
                             </span>
                             <button type="button"  data-toggle="modal" data-target="#modal_actividad" class="btn btn-success btn-rounded btn-icon">
                                 <i class="fas fa-plus-circle"></i>
                             </button>
                         </div>
                     </div>
-
                     <div class="card-body">
+
                         <div class="form-group">
-                            <h5 class="title  mt-3">{{$protocolo->titulo}}</h5>
+                            <h5 class="title  mt-3">Resumen</h5>
                             <p class="card-text">{{ $protocolo->resumen}}</p>
-                            <p class="card-text">Fecha de Inicio: {{ $protocolo->f_inicio }}</p>
-                            <p class="card-text">Fecha de Termino: {{ $protocolo->f_fin }}</p>
+                            <p class="card-text">Fecha de Inicio: {{date("j-m-Y",strtotime($protocolo->f_inicio))}}</p>
+                            <p class="card-text">Fecha de Termino: {{date("j-m-Y",strtotime($protocolo->f_fin))}}</p>
                         </div>
                         <table class="table table-light">
                             <thead class="thead-light">
@@ -49,8 +56,8 @@
 
                                                 <td>{{ $actividade->id_actividad}}</td>
                                                 <td>{{ $actividade->descripcion}}</td>
-                                                <td placeholder="DD/MM/YYYY">{{ $actividade->f_inicial}}</td>
-                                                <td>{{ $actividade->f_final}}</td>
+                                                <td >{{date("j-m-Y",strtotime($actividade->f_inicial))}}</td>
+                                                <td>{{ date("j-m-Y",strtotime($actividade->f_final))}}</td>
                                                 <td>${{ $actividade->monto_solicitado}}</td>
 
                                                 <td>
@@ -90,5 +97,11 @@
         </div>
     </div>
    @include('investigacion.actividades.create')
-
+    @if($errors->any())
+        @push("scripts")
+            <script type="text/javascript">
+                new bootstrap.Modal(document.getElementById('modal_actividad{{old("id_actividad")}}')).show();
+            </script>
+        @endpush
+    @endif
 @endsection

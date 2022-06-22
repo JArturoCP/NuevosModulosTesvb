@@ -24,28 +24,28 @@
                     </div>
 
                     <div class="card-body">
-                       
+
                         <table class="table table-light">
                             <thead class="thead-light">
                                 <tr>
                                     <th>#</th>
                                     <th>Descripción</th>
                                     <th>Acciones</th>
-                                    
+
                                 </tr>
                             </thead>
 
                              <tbody>
-                             
+
                                 @foreach ($lineas as $linea)
 
                                 <tr>
                                                 <td>{{ $loop->iteration}}</td>
                                                 <td>{{ $linea->descripcion_l }}</td>
-                                              
+
 
                                                 <td>
-                                               
+
                                                 <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $linea->id_linea}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
                                                 <div class="modal fade" id="confirm-delete{{ $linea->id_linea}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
                                                     <div class="modal-dialog">
@@ -67,15 +67,15 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                              
-                                                <button type="button" data-toggle = "modal" data-target = "#modal-edit{{ $linea->id_linea}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
+
+                                                <button type="button" data-toggle = "modal" data-target = "#modal-edit-lineas{{ $linea->id_linea}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
                                                     @include("investigacion.lineas.edit")
-                                                </td>                    
+                                                </td>
                                 </tr>
                                 @endforeach
                             </tbody>
-                        </table>     
-                       
+                        </table>
+
                     </div>
                 </div>
             </div>
@@ -83,4 +83,11 @@
     </div>
     @include("investigacion.lineas.create")
 
+@if($errors->any())
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal_lineas{{old("id_linea")}}')).show();
+        </script>
+    @endpush
+@endif
 @endsection

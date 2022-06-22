@@ -24,7 +24,7 @@
                     </div>
 
                     <div class="card-body">
-                       
+
                         <table class="table table-light">
                             <thead class="thead-light">
                                 <tr>
@@ -38,17 +38,17 @@
                             </thead>
 
                              <tbody>
-                                
+
                                 @foreach ($actividades as $actividade)
 
                                 <tr>
-                                                
+
                                                 <td>{{ $actividade->id_actividad}}</td>
                                                 <td>{{ $actividade->descripcion}}</td>
                                                 <td>{{ $actividade->f_inicial}}</td>
-                                                <td>{{ $actividade->f_final}}</td>
-                                                <td>${{ $actividade->monto_solicitado}}</td>
-                                                
+                                                <td>{{ $actividade->f_final }}</td>
+                                                <td>{{ $actividade->monto_solicitado}}</td>
+
                                                 <td>
                                                     <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $actividade->id_actividad}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
                                                     <div class="modal fade" id="confirm-delete{{ $actividade->id_actividad}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
@@ -71,15 +71,15 @@
                                                             </div>
                                                         </div>
                                                     </div>
-                                                
+
                                                     <button type="button" data-toggle = "modal" data-target = "#modal-edit{{ $actividade->id_actividad}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
                                                     @include("investigacion.actividades.edit")
-                                                </td>                    
+                                                </td>
                                 </tr>
                                 @endforeach
                             </tbody>
-                        </table>     
-                       
+                        </table>
+
                     </div>
                 </div>
             </div>

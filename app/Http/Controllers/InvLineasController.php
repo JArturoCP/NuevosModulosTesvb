@@ -38,12 +38,13 @@ class InvLineasController extends Controller
      */
     public function store(Request $request)
     {
-        $datosLineas = request()->except('_token');
+        $request->validate([
+            'descripcion_l' => 'required|max:30',
+        ]);
 
+        $datosLineas = request()->except('_token');
         inv_lineas::insert($datosLineas);
          return redirect()->route('lineas.index');
-
-
     }
 
     /**
@@ -65,6 +66,7 @@ class InvLineasController extends Controller
      */
     public function edit(inv_lineas $linea)
     {
+
         $linea=inv_lineas::findOrfail($id_linea);
 
         return view('investigacion.lineas.edit', compact('linea'));
@@ -77,13 +79,18 @@ class InvLineasController extends Controller
      * @param  \App\Models\inv_lineas  $inv_lineas
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id_linea)
+    public function update(Request $request, $id_linea )
     {
+        $request->validate([
+            'descripcion_l' => 'required|max:30',
+        ]);
+
         $datosLineas = request()->except(['_token','_method']);
         inv_lineas::where('id_linea','=',$id_linea)->update($datosLineas);
 
         $lineas=inv_lineas::all();
         return view('investigacion.lineas.index',compact('lineas'));
+
     }
 
     /**

@@ -1,12 +1,12 @@
-     
-     
-    <div class="modal fade" id="modal-edit{{ $linea->id_linea}}" role="dialog">
+
+
+    <div class="modal fade" id="modal-edit-lineas{{ $linea->id_linea}}" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->
         <form method="POST"  action="{{url('/lineas/'.$linea->id_linea) }}" role="form" enctype="multipart/form-data">
             <div class="modal-content">
-               
+
             <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                     <h4 class="modal-title">Editar Lineas</h4>
@@ -19,17 +19,18 @@
                                 @includeif('partials.errors')
                                 <div class="card card-default">
                                     <div class="card-body">
-                                            
+
                                             <div class="box box-info padding-1">
                                                 <div class="box-body">
                                                     <div class="form-group">
                                                     {{ csrf_field() }}
                                                         {{ method_field('PATCH') }}
-                                                        {{ Form::label('descripcion') }}
-                                                    
-                                                        <input type="text" name="descripcion_l" value="{{$linea->descripcion_l}}" class="form-control{{$errors->has('descripcion_l') ? ' is-invalid' : ''}}" placeholder="Descripcion">
 
-                                                        {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
+                                                        {{ Form::label('descripcion') }}
+                                                        <input type="text" name="descripcion_l"  value="{{$linea->descripcion_l}}" class="form-control{{$errors->has('descripcion_l') ? ' is-invalid' : ''}}" placeholder="Descripcion">
+                                                        @if($errors->has('descripcion_l')) {{--creacion de un span en caso de existir error--}}
+                                                        <span class="text-danger">{{ $errors->first('descripcion_l') }}</span>
+                                                        @endif
                                                     </div>
                                                 </div>
                                             </div>
@@ -38,7 +39,7 @@
                             </div>
                         </div>
                     </section>
-                </div>   
+                </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
                     <button type="submit" class="btn btn-primary">Guardar</button>
