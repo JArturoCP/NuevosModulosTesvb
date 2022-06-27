@@ -38,38 +38,38 @@
             <i class="fas fa-chess-knight"></i>
             <span>Cargar Convocatoria</span></a>
     </li>
-    <li>class="nav-item">
+    <li class="nav-item">
     <a class="nav-link" href="{{url("evidencias_investigacion")}}">
         <i class="fas fa-chess-knight"></i>
         <span>Cargar Evidencias</span></a>
     </li>
 
-    <li>class="nav-item">
+    <li class="nav-item">
     <a class="nav-link" href="{{url("protocolosinv_investigacion")}}">
         <i class="fas fa-chess-knight"></i>
         <span>Protocolos Investigadores</span></a>
     </li>
-    <li>class="nav-item">
+    <li class="nav-item">
     <a class="nav-link" href="{{url("resultados_investigacion")}}">
         <i class="fas fa-chess-knight"></i>
         <span>Resultados</span></a>
     </li>
-    <li>class="nav-item">
+    <li class="nav-item">
     <a class="nav-link" href="{{url("roles_investigacion")}}">
         <i class="fas fa-chess-knight"></i>
         <span>Roles</span></a>
     </li>
-    <li>class="nav-item">
+    <li class="nav-item">
         <a class="nav-link" href="{{url("lineas_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Lineas de investigacion</span></a>
     </li>
-    <li>class="nav-item">
+    <li class="nav-item">
         <a class="nav-link" href="{{url("aspectos_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Aspectos</span></a>
     </li>
-    <li>class="nav-item">
+    <li class="nav-item">
         <a class="nav-link" href="{{url("protocolos_investigacion")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Registrar Protocolo</span></a>
@@ -104,7 +104,26 @@
             <span>Asignar Evaluacion</span></a>
     </li>
 
+     <!-- Jefes de departamento-->
+     <li class="nav-item">
+        <a class="nav-link" href="{{url("asignaeva_investigacion")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Asignar Evaluacion</span></a>
+    </li>
 
+    <li class="nav-item">
+        <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
+            <i class="fas fa-fw fa-cog"></i>
+            <span>Jefe de Departamento</span>
+        </a>
+        <div id="collapseTwo" class="collapse show" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <h6 class="collapse-header">Custom Components:</h6>
+                <a class="collapse-item" href="{{route('informes.index')}}">Crear informes</a>
+                {{-- <a class="collapse-item" href="cards.html">Cards</a> --}}
+            </div>
+        </div>
+    </li>
 
 
 

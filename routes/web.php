@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\InformeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,6 +22,7 @@ Auth::routes();
 Route::resource('plan-productos',App\Http\Controllers\PlanProductoController::class);
 Route::resource('plan-subtemas',App\Http\Controllers\PlanSubtemaController::class);
 Route::resource('plan-estrategias',App\Http\Controllers\PlanEstrategiaController::class);
+// Route::resource('informes',App\Http\Controllers\InformeController::class);
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Auth::routes();
@@ -79,4 +81,10 @@ Route::get("asignaeva_investigacion",function(){
 Route::get("actividades_investigacion",function(){
     return view("investigacion.actividades.index");
 });
+
+//// informes
+Route::group(['prefix' => 'informes'], function () {
+    Route::get('/index', [InformeController::class, 'index'])->name('informes.index');
+});
+
 
