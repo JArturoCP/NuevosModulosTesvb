@@ -8,114 +8,112 @@
   
 <div class="row">
 
-@foreach($informes as $informe)
-   
+    @foreach($informes as $informe)
+    
 
-        <div class="col-xl-6 col-md-6 mb-4">
-            <div class="card border-left-primary shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                Enero-Marzo</div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{$informe->descripcion}}</div>
-                            <div class="card-body" >
-                                <b>Fecha inicio:</b><p>{{$informe->fecha_inicio}}</p>
-                                
-                                <b>Fecha fin:</b><p>{{$informe->fecha_fin}}</p>
-
-                               
+            <div class="col-xl-6 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    Enero-Marzo</div>
+                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{$informe->descripcion}}</div>
+                                <div class="card-body" >
+                                    <b>Fecha inicio:</b><p>{{$informe->fecha_inicio}}</p>
+                                    <b>Fecha fin:</b><p>{{$informe->fecha_fin}}</p>
+                                </div>   
                             </div>
-                            <a href="#" class="btn btn-primary btn-icon-split btn-sm d-flex justify-content-end">
-                                <span class="text">Editar</span>
+                            <div class="col-auto">
+                                <i class="fas fa-calendar fa-2x text-gray-300"></i>
+                            </div>
+                        </div>
+                            <a href="#" class="btn btn-primary  float-right" data-toggle="modal" data-target="#exampleModalCenter">
+                                <span class="text ">Editar</span>
                             </a>
-                        </div>
-                        <div class="col-auto">
-                            <i class="fas fa-calendar fa-2x text-gray-300"></i>
-                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        {{-- <form method="post" action="{{ route('games.store') }}">
-            <div class="form-group">
-                @csrf
-                <label for="country_name">Game Name:</label>
-                <input type="text" class="form-control" name="name"/>
-            </div>
-            <div class="form-group">
-                <label for="cases">Price :</label>
-                <input type="text" class="form-control" name="price"/>
-            </div>
-            <button type="submit" class="btn btn-primary">Add Game</button>
-        </form> --}}
+            {{-- <form method="post" action="{{ route('games.store') }}">
+                <div class="form-group">
+                    @csrf
+                    <label for="country_name">Game Name:</label>
+                    <input type="text" class="form-control" name="name"/>
+                </div>
+                <div class="form-group">
+                    <label for="cases">Price :</label>
+                    <input type="text" class="form-control" name="price"/>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Game</button>
+            </form> --}}
 
-        {{-- <div class="col-xl-6 col-md-6 mb-4">
-            <div class="card border-left-primary shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                Abril-Junio</div>
+            {{-- <div class="col-xl-6 col-md-6 mb-4">
+                <div class="card border-left-primary shadow h-100 py-2">
+                    <div class="card-body">
+                        <div class="row no-gutters align-items-center">
+                            <div class="col mr-2">
+                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                    Abril-Junio</div>
+                                
+                                <div class="card-body">
                             
-                            <div class="card-body">
-                           
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <i class="fas fa-calendar fa-2x text-gray-300"></i>
                             </div>
                         </div>
-                        <div class="col-auto">
-                            <i class="fas fa-calendar fa-2x text-gray-300"></i>
-                        </div>
                     </div>
                 </div>
-            </div>
-        </div> --}}
+            </div> --}}
 
-@endforeach
+    @endforeach
 
 </div>
 
-{{-- <div class="row">
-    <div class="col-xl-6 col-md-6 mb-4">
-        <div class="card border-left-primary shadow h-100 py-2">
-            <div class="card-body">
-                <div class="row no-gutters align-items-center">
-                    <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                            Julio-Septiembre</div>
-                      
-                        <div class="card-body">
-                        
-                        </div>
-                    </div>
-                    <div class="col-auto">
-                        <i class="fas fa-calendar fa-2x text-gray-300"></i>
-                    </div>
+<!-- Button trigger modal -->
+{{-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">
+    Launch demo modal
+</button> --}}
+  
+  <!-- Modal -->
+<div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="row col-4">
+                    <h5 class="modal-title" id="exampleModalLongTitle">Editar datos de informe</h5>
+                    <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
                 </div>
             </div>
-        </div>
-    </div>
+            <div class="modal-body">
+                <form action="">
+                    <div class="row">
+                        <div class="col-6">
+                            <label for="date">Fecha de inicio:</label>
+                            <input type="date" name="date" id="date" class="form-control" style="width: 100%; display: inline;">
+                        </div>
+                        <div class="col-6">
+                            <label for="date">Fecha fin:</label>
+                            <input type="date" name="date" id="date" class="form-control" style="width: 100%; display: inline;">
+                        </div>
+                    </div>
+                    <label for="descripcion">Descripción</label>
+                    <textarea name="descripcion" id="descripcion" cols="50" rows="4"></textarea>
 
-    <div class="col-xl-6 col-md-6 mb-4">
-        <div class="card border-left-primary shadow h-100 py-2">
-            <div class="card-body">
-                <div class="row no-gutters align-items-center">
-                    <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                            Octubre-Diciembre</div>
-                        
-                        <div class="card-body">
-       
-                        </div>
-                    </div>
-                    <div class="col-auto">
-                        <i class="fas fa-calendar fa-2x text-gray-300"></i>
-                    </div>
-                </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-primary">Guardar</button>
             </div>
         </div>
     </div>
-</div> --}}
+</div>
+
 
 
 @endsection
