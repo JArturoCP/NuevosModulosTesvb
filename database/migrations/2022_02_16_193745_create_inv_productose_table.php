@@ -12,6 +12,8 @@ class CreateInvProductoseTable extends Migration
         Schema::create('inv_productose', function (Blueprint $table) {
             $table->increments('id_productose');
             $table->string('descripcion_pe', 250);
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 

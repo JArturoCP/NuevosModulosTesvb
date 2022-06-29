@@ -1,5 +1,7 @@
+
 <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
-    <!-- Sidebar - Brand -->
+
+<!-- Sidebar - Brand -->
     <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
         <div class="sidebar-brand-icon rotate-n-15">
             <i class="fas fa-school"></i>
@@ -14,6 +16,8 @@
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Dashboard</span></a>
     </li>
+
+
     <!-- Divider -->
     <hr class="sidebar-divider">
 
@@ -21,114 +25,109 @@
     <div class="sidebar-heading">
         Interface
     </div>
-    <!-- Nav Item - Charts -->
+
     <li class="nav-item">
-        <a class="nav-link" href="plan-productos">
-            <i class="fas fa-file-powerpoint"></i>
-            <span>Productos Esperados</span></a>
+        <a class="nav-link" href="{{url("protocolos")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Protocolos</span></a>
     </li>
+    <!-- Lineas-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("lineas")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Lineas</span></a>
+    </li>
+    <!-- inv_actividades-->
+
+    <li class="nav-item">
+        <a class="nav-link" href="plan-producto">
+            <i class="fas fa-file-powerpoint"></i>
+            <span>Productos Academicos</span></a>
+    </li>
+
+
+
     <li class="nav-item">
         <a class="nav-link" href="plan-estrategias">
             <i class="fas fa-chess-knight"></i>
             <span>Estrategias</span></a>
     </li>
-   <!--MENU de INVSTIGACION--->
-    <li class="nav-item">
-        <a class="nav-link" href="{{url("convocatoria_investigacion")}}">
-            <i class="fas fa-chess-knight"></i>
-            <span>Cargar Convocatoria</span></a>
-    </li>
-    <li class="nav-item">
-    <a class="nav-link" href="{{url("evidencias_investigacion")}}">
-        <i class="fas fa-chess-knight"></i>
-        <span>Cargar Evidencias</span></a>
-    </li>
 
     <li class="nav-item">
-    <a class="nav-link" href="{{url("protocolosinv_investigacion")}}">
-        <i class="fas fa-chess-knight"></i>
-        <span>Protocolos Investigadores</span></a>
-    </li>
-    <li class="nav-item">
-    <a class="nav-link" href="{{url("resultados_investigacion")}}">
-        <i class="fas fa-chess-knight"></i>
-        <span>Resultados</span></a>
-    </li>
-    <li class="nav-item">
-    <a class="nav-link" href="{{url("roles_investigacion")}}">
-        <i class="fas fa-chess-knight"></i>
-        <span>Roles</span></a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{{url("lineas_investigacion")}}">
+        <a class="nav-link" href="{{url("protocolos")}}">
             <i class="fas fa-chess-knight"></i>
-            <span>Lineas de investigacion</span></a>
+            <span>Protocolos</span></a>
     </li>
+    <!-- inv_valores-->
     <li class="nav-item">
-        <a class="nav-link" href="{{url("aspectos_investigacion")}}">
-            <i class="fas fa-chess-knight"></i>
-            <span>Aspectos</span></a>
-    </li>
-    <li class="nav-item">
-        <a class="nav-link" href="{{url("protocolos_investigacion")}}">
-            <i class="fas fa-chess-knight"></i>
-            <span>Registrar Protocolo</span></a>
-    </li>
-
-
-   <!-- inv_valores-->
-    <li class="nav-item">
-        <a class="nav-link" href="{{url("valores_investigacion")}}">
+        <a class="nav-link" href="{{url("valores")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Valores</span></a>
     </li>
-
-   <!-- inv_investigadores-->
-   <li class="nav-item">
-        <a class="nav-link" href="{{url("investigadores_investigacion")}}">
+    <!-- inv_convocatorias-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("convocatorias")}}">
             <i class="fas fa-chess-knight"></i>
-            <span>Investigadores</span></a>
+            <span>Cargar Convocatora</span></a>
+    </li>
+    <!-- Aspectos-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("aspectos")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Aspectos</span></a>
+    </li>
+    <!-- Lineas-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("lineas")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Lineas</span></a>
+    </li>
+    <!-- Resultados-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("resultados")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Resultados</span></a>
+    </li>
+    <!-- Roles-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("roles")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Roles</span></a>
     </li>
 
+
     <!-- inv_actividades-->
-       <li class="nav-item">
-        <a class="nav-link" href="{{url("actividades_investigacion")}}">
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("actividades")}}">
             <i class="fas fa-chess-knight"></i>
             <span>Actividades</span></a>
     </li>
 
-    <!-- inv_asignaeva-->
+    <!-- inv_productose-->
     <li class="nav-item">
-        <a class="nav-link" href="{{url("asignaeva_investigacion")}}">
+        <a class="nav-link" href="{{url("productose")}}">
             <i class="fas fa-chess-knight"></i>
-            <span>Asignar Evaluacion</span></a>
+            <span>Productose</span></a>
     </li>
 
-     <!-- Jefes de departamento-->
-     <li class="nav-item">
-        <a class="nav-link" href="{{url("asignaeva_investigacion")}}">
-            <i class="fas fa-chess-knight"></i>
-            <span>Asignar Evaluacion</span></a>
-    </li>
-
+    <!-- inv_evidencias-->
     <li class="nav-item">
-        <a class="nav-link" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" aria-controls="collapseTwo">
-            <i class="fas fa-fw fa-cog"></i>
-            <span>Jefe de Departamento</span>
-        </a>
-        <div id="collapseTwo" class="collapse show" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="">
-            <div class="bg-white py-2 collapse-inner rounded">
-                <h6 class="collapse-header">Custom Components:</h6>
-                <a class="collapse-item" href="{{route('informes.index')}}">Crear informes</a>
-                {{-- <a class="collapse-item" href="cards.html">Cards</a> --}}
-            </div>
-        </div>
+        <a class="nav-link" href="{{url("evidencias")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Evidencias</span></a>
+    </li>
+
+    <!-- inv_protprod-->
+    <li class="nav-item">
+        <a class="nav-link" href="{{url("protprod")}}">
+            <i class="fas fa-chess-knight"></i>
+            <span>Protprod</span></a>
     </li>
 
 
 
+    <!--Termina investigacion-->
 
-    <!--Termina Menu de investigacion-->
 
     <!-- Nav Item - Pages Collapse Menu -->
 
@@ -140,4 +139,5 @@
     <div class="text-center d-none d-md-inline">
         <button class="rounded-circle border-0" id="sidebarToggle"></button>
     </div>
+
 </ul>

@@ -10,13 +10,14 @@ class CreateInvAsignaevaTable extends Migration
     {
         Schema::create('inv_asignaeva', function (Blueprint $table) {
             $table->increments('id_asignaeva');
-            $table->integer('id_protocolo');
-            $table->integer('id_investigador');
+            $table->BigInteger('id_protocolo');
+            $table->BigInteger('id_investigador');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
-
+    
     public function down()
     {
         Schema::dropIfExists('inv_asignaeva');

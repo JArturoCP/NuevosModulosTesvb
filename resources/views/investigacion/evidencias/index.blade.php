@@ -1,7 +1,7 @@
 @extends('layouts.template')
 
 @section('template_title')
-    Convocatorias
+    Evidencias
 @endsection
 
 @section('content')
@@ -15,32 +15,69 @@
                             <span id="card_title">
                                 {{ __('Evidencias') }}
                             </span>
+                            <button type="button"  data-toggle="modal" data-target="#modal_evidencias" class="btn btn-success btn-rounded btn-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </button>
                         </div>
                     </div>
 
                     <div class="card-body">
-                        <form>
-                            <div class="form-row mt-3">
+                       
+                        <table class="table table-light">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Descripción</th>
+                                    <th>Acciones</th>
+                                    
+                                </tr>
+                            </thead>
 
-                                <div class="col">
-                                    <label for="Descripcion">Descripcion</label>
-                                    <textarea id="descripcion_ev" name="descripcion" class="form-control">
-                                    </textarea>
-                                <div class="col">
-                                <label for="id_producto">Producto</label>
-                                <textarea id="id_producto" name="id_producto" class="form-control">
-                                    </textarea>
+                             <tbody>
 
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="form-row mt-3">
-                                <input type="submit" class="btn btn-success" value="Guardar">
-                            </div>
-                        </form>
+                                @foreach ($evidencias as $evidencia)
+
+                                <tr>
+                                                <td>{{ $loop->iteration}}</td>
+                                                <td>{{ $evidencia->descripcion_ev}}</td>
+
+                                                <td>
+                                                    <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $evidencia->id_evidencia}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
+                                                    <div class="modal fade" id="confirm-delete{{ $evidencia->id_evidencia}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                                        <div class="modal-dialog">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    Eliminar Registro
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    Esta seguro de Eliminar este Registro?
+                                                                </div>
+                                                                <div class="modal-footer" >
+                                                                    <form action="{{route('evidencias.destroy',$evidencia->id_evidencia)}}" method="POST">
+                                                                        <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
+                                                                        {{ csrf_field() }}
+                                                                        {{ method_field('DELETE') }}
+                                                                        <button type="submit" class="btn btn-danger " >Eliminar</button>
+                                                                    </form>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <button type="button" data-toggle = "modal" data-target = "#modal-evidencias"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
+                                                </td>                    
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>     
+                       
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    @include("investigacion.evidencias.create")
+    @include("investigacion.evidencias.edit")
+   
+   
+
 @endsection

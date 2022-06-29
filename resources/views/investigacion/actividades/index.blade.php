@@ -5,6 +5,8 @@
 @endsection
 
 @section('content')
+<h1 class="h3 mb-0 text-gray-800">Actividades</h1>
+
     <div class="container-fluid">
         <div class="row">
             <div class="col-sm-12">
@@ -15,53 +17,74 @@
                             <span id="card_title">
                                 {{ __('Actividades') }}
                             </span>
+                            <button type="button"  data-toggle="modal" data-target="#modal_actividad" class="btn btn-success btn-rounded btn-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </button>
                         </div>
                     </div>
 
-                    <!-- Cuerpo -->
                     <div class="card-body">
-                         
-                    <!-- formulario -->
-                        <form>
 
-                            <!-- Descripcion varchar -->
-                            <div class="mb-3">
-                                <label for="formGroupExampleInput" class="form-label">Descripcion</label>
-                                <input type="text" class="form-control" name="Descripcion" placeholder="Describe la actividad a realizar">
-                            </div>
+                        <table class="table table-light">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Descripción</th>
+                                    <th>Fecha de inicio</th>
+                                    <th>Fecha de finalizacion</th>
+                                    <th>Monto Solicitado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
 
+                             <tbody>
 
-                             <!-- f_inicial -->
-                             <div class="form-row mt-3">
-                                <label for="formGroupExampleInput" class="form-label">Duracion</label> 
-                                <div class="col">
-                                    <input type="date" class="form-control" name="fecha_inicio" placeholder="Fecha de inicio">
-                                </div>
-                            <!-- f_final -->
-                                <div class="col">
-                                    <input type="date" class="form-control" name="fecha_termino" placeholder="Fecha de Termino">
-                                </div>
-                            </div>
-                            
+                                @foreach ($actividades as $actividade)
 
-                            <!-- Monto_solicitado --> 
-                            <div class="input-group mt-3">
-                                <label for="formGroupExampleInput" class="form-label">Monto a solicitar </label> 
-                                
-                                <span class="input-group-text mb-3 ">MXN$:</span>
-                                <input type="text" class="form-control" name="monto_solicitado">
-                            </div>
+                                <tr>
 
-                            <!-- boton guardar --> 
-                            <div class="form-row mt-3">
-                                <input type="submit" class="btn btn-success" value="Guardar">
-                            </div>
+                                                <td>{{ $actividade->id_actividad}}</td>
+                                                <td>{{ $actividade->descripcion}}</td>
+                                                <td>{{ $actividade->f_inicial}}</td>
+                                                <td>{{ $actividade->f_final }}</td>
+                                                <td>{{ $actividade->monto_solicitado}}</td>
 
-                        </form>
+                                                <td>
+                                                    <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $actividade->id_actividad}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
+                                                    <div class="modal fade" id="confirm-delete{{ $actividade->id_actividad}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                                        <div class="modal-dialog">
+                                                            <div class="modal-content">
+                                                                <div class="modal-header">
+                                                                    Eliminar Registro
+                                                                </div>
+                                                                <div class="modal-body">
+                                                                    Esta seguro de Eliminar este Registro?
+                                                                </div>
+                                                                <div class="modal-footer" >
+                                                                    <form action="{{route('actividades.destroy',$actividade->id_actividad)}}" method="POST">
+                                                                        <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
+                                                                        {{ csrf_field() }}
+                                                                        {{ method_field('DELETE') }}
+                                                                        <button type="submit" class="btn btn-danger " >Eliminar</button>
+                                                                    </form>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <button type="button" data-toggle = "modal" data-target = "#modal-edit{{ $actividade->id_actividad}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
+                                                    @include("investigacion.actividades.edit")
+                                                </td>
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    @include("investigacion.actividades.create")
 
 @endsection

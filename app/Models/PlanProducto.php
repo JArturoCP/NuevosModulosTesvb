@@ -29,9 +29,9 @@ class PlanProducto extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_productos','descripcion'];
+    
     protected $primaryKey = 'id_productos';
-
+    protected $fillable = ['descripcion'];
     public $incrementing = false;
 
 

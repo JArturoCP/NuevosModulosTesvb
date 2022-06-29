@@ -15,28 +15,68 @@
                             <span id="card_title">
                                 {{ __('Resultados') }}
                             </span>
+                            <button type="button"  data-toggle="modal" data-target="#modal_resultados" class="btn btn-success btn-rounded btn-icon">
+                                <i class="fas fa-plus-circle"></i>
+                            </button>
                         </div>
                     </div>
 
                     <div class="card-body">
-                        <form>
-                            <div class="form-row mt-3">
+                       
+                        <table class="table table-light">
+                            <thead class="thead-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Descripción</th>
+                                    <th>Acciones</th>
+                                    
+                                </tr>
+                            </thead>
 
-                                <div class="col">
-                                    <label for="Descripcion">Descripcion</label>
-                                    <textarea id="descripcion_ev" name="descripcion" class="form-control">
-                                    </textarea>
+                             <tbody>
 
-                                </div>
-                            </div>
-                            <div class="form-row mt-3">
-                                <input type="submit" class="btn btn-success" value="Guardar">
-                            </div>
-                        </form>
+                                @foreach ($resultados as $resultado)
+
+                                <tr>
+                                                <td>{{ $loop->iteration}}</td>
+                                                <td>{{ $resultado->descripcion_r }}</td>
+
+                                                <td>
+                                                   
+                                                <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $resultado->id_resultado}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
+                                                <div class="modal fade" id="confirm-delete{{ $resultado->id_resultado}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                                    <div class="modal-dialog">
+                                                        <div class="modal-content">
+                                                            <div class="modal-header">
+                                                                Eliminar Registro
+                                                            </div>
+                                                            <div class="modal-body">
+                                                                Esta seguro de Eliminar este Registro?
+                                                            </div>
+                                                            <div class="modal-footer" >
+                                                                <form action="{{route('resultados.destroy',$resultado->id_resultado)}}" method="POST">
+                                                                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
+                                                                    {{ csrf_field() }}
+                                                                    {{ method_field('DELETE') }}
+                                                                    <button type="submit" class="btn btn-danger " >Eliminar</button>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                              
+                                                <a data-toggle="tooltip" data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i>
+                                                </td>                    
+                                </tr>
+                                @endforeach
+                            </tbody>
+                        </table>     
+                       
                     </div>
                 </div>
             </div>
         </div>
     </div>
-@endsection
+    @include("investigacion.resultados.create")
 
+@endsection

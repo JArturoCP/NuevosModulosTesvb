@@ -11,13 +11,15 @@ class CreateInvAspevalTable extends Migration
     {
         Schema::create('inv_aspeval', function (Blueprint $table) {
             $table->increments('id_aspeval');
-            $table->integer('id_evaluacion');
-            $table->integer('id_aspecto');
-            $table->integer('id_valor');
+            $table->BigInteger('id_evaluacion');
+            $table->BigInteger('id_aspecto');
+            $table->BigInteger('id_valor');
             $table->text("comentario");
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
-
+///id big integer 
     
     public function down()
     {

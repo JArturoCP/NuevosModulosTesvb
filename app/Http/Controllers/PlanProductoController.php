@@ -48,7 +48,7 @@ class PlanProductoController extends Controller
 
         $planProducto = PlanProducto::create($request->all());
 
-        return redirect()->route('plan-productos.index')
+        return redirect()->route('plan-producto.index')
             ->with('success', 'Producto Esperado Creado Correctamente');
     }
 
@@ -92,7 +92,7 @@ class PlanProductoController extends Controller
 
         $planProducto->update($request->all());
 
-        return redirect()->route('plan-productos.index')
+        return redirect()->route('plan-producto.index')
             ->with('success', 'Producto Esperado Actualizado Correctamente');
     }
 
@@ -103,9 +103,11 @@ class PlanProductoController extends Controller
      */
     public function destroy($id_productos)
     {
+
+        
         $planProducto = PlanProducto::find($id_productos)->delete();
 
-        return redirect()->route('plan-productos.index')
+        return redirect()->route('plan-producto.index')
             ->with('success', 'Producto Esperado Eliminado Correctamente');
     }
 }

@@ -17,6 +17,7 @@ class CreateAspectosTable extends Migration
             $table->increments('id_aspecto');
             $table->string("descripcion_a",250);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

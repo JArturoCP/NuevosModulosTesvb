@@ -43,7 +43,7 @@ class PlanEstrategiaController extends Controller
         $planEstrategia = PlanEstrategia::create($request->all());
 
         return redirect()->route('plan-estrategias.index')
-            ->with('success', 'Estrategia Creada oCrrectamente!.');
+            ->with('success', 'Estrategia Creada Correctamente!.');
     }
 
     /**

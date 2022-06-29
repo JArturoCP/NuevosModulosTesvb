@@ -1,7 +1,7 @@
 @extends('layouts.template')
 
 @section('template_title')
-    Asignaeva
+    Roles
 @endsection
 
 @section('content')
@@ -13,21 +13,17 @@
                         <div style="display: flex; justify-content: space-between; align-items: center;">
 
                             <span id="card_title">
-                                {{ __('Asignar Evaluacion') }}
-                                </span>
+                                {{ __('Roles') }}
+                            </span>
                         </div>
                     </div>
 
                     <div class="card-body">
-                        <form>
 
-
-
-                        </form>
+                        fdsfsd
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
 @endsection

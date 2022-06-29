@@ -16,12 +16,14 @@ class CreateInvConvocatoriasTable extends Migration
         Schema::create('inv_convocatorias', function (Blueprint $table) {
             $table->increments('id_convocatoria');
             $table->date("fecha_inicio");
-            $table->date("fecha_termino");
+            $table->date("fecha_fin");
             $table->text("observaciones");
             $table->string("archivo_pdf",250);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
+    
 
     /**
      * Reverse the migrations.

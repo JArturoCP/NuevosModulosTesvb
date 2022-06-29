@@ -11,10 +11,12 @@ class CreateInvEvaluacionesTable extends Migration
     {
         Schema::create('inv_evaluaciones', function (Blueprint $table) {
             $table->increments('id_evaluacion');
-            $table->integer('id_asigna');
-            $table->integer('id_protocolo');
-            $table->date("fecha_inicio");
-            $table->integer('id_resultado');
+            $table->BigInteger('id_asignaeva');
+            $table->BigInteger('id_protocolo');
+            $table->date("fecha");
+            $table->BigInteger('id_resultado');
+            $table->timestamps();
+            $table->softDeletes();
         });
     }
 
