@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\inv_protprod;
+use App\Models\invProtprod;
 use Illuminate\Http\Request;
 
 class InvProtprodController extends Controller
@@ -15,7 +15,7 @@ class InvProtprodController extends Controller
     public function index()
     {
         //
-        $prot=inv_protprod::all();
+        $prot=invProtprod::all();
        return view('investigacion.protprod.index',compact('prot'));
     }
 
@@ -41,17 +41,17 @@ class InvProtprodController extends Controller
         //
         $datosProt = request()->except('_token');
 
-        inv_protprod::insert($datosProt);
+        invProtprod::insert($datosProt);
         return redirect()->route('protprod.index');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\inv_protprod  $inv_protprod
+     * @param  \App\Models\invProtprod  $inv_protprod
      * @return \Illuminate\Http\Response
      */
-    public function show(inv_protprod $protprod)
+    public function show(invProtprod $protprod)
     {
         //
     }
@@ -59,13 +59,13 @@ class InvProtprodController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\inv_protprod  $inv_protprod
+     * @param  \App\Models\invProtprod  $inv_protprod
      * @return \Illuminate\Http\Response
      */
-    public function edit(inv_protprod $protprod)
+    public function edit(invProtprod $protprod)
     {
         //
-        $protprod=inv_protprod::findOrfail($id_protprod);
+        $protprod=invProtprod::findOrfail($id_protprod);
 
         return view('investigacion.protprod.edit', compact('protprod'));
     }
@@ -74,26 +74,26 @@ class InvProtprodController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\inv_protprod  $inv_protprod
+     * @param  \App\Models\invProtprod  $inv_protprod
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id_protprod)
     {
         //
         $datosProt = request()->except(['_token','_method']);
-        inv_protprod::where('id_protprod','=',$id_protprod)->update($datosProt);
+        invProtprod::where('id_protprod','=',$id_protprod)->update($datosProt);
 
-        $prot=inv_protprod::all();
+        $prot=invProtprod::all();
         return view('investigacion.protprod.index',compact('prot'));
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\inv_protprod  $inv_protprod
+     * @param  \App\Models\invProtprod  $inv_protprod
      * @return \Illuminate\Http\Response
      */
-    public function destroy(inv_protprod $protprod)
+    public function destroy(invProtprod $protprod)
     {
         //
         $protprod->delete();

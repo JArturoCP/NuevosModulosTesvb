@@ -5,9 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class inv_protprod extends Model
+class InvProtprod extends Model
 {
     use HasFactory;
-    protected $table="inv_protprod";
+    protected $table="invProtprod";
     protected $primaryKey = 'id_protprod';
 }

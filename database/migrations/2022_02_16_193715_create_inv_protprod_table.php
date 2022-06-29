@@ -9,7 +9,7 @@ class CreateInvProtprodTable extends Migration
     
     public function up()
     {
-        Schema::create('inv_protprod', function (Blueprint $table) {
+        Schema::create('invProtprod', function (Blueprint $table) {
             $table->increments('id_protprod');
             $table->BigInteger('id_protocolo');
             $table->BigInteger('id_productoe');
@@ -23,6 +23,6 @@ class CreateInvProtprodTable extends Migration
     
     public function down()
     {
-        Schema::dropIfExists('inv_protprod');
+        Schema::dropIfExists('invProtprod');
     }
 }
