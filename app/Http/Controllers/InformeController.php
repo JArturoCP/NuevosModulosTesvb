@@ -36,7 +36,29 @@ class InformeController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'fecha_inicio' => 'required',
+            'fecha_fin' => 'required',
+            'descripcion' => 'required'
+        ]);
+        
+        // $informe = new Informe;
+        
+        // $informe->fecha_inicio = $request->feche_inicio;
+        // $informe->feche_fin = $request->fecha_fin;
+        // $informe->$descripcion = $request->descripcion;
+        // dd($request->descripcion);
+
+        // $informe->save();
+
+        Informe::create([
+            'fecha_inicio' => $request->fecha_inicio,
+            'fecha_fin' => $request->fecha_fin,
+            'descripcion' => $request->descripcion
+        ]);
+
+        return redirect()->back();
+        
     }
 
     /**

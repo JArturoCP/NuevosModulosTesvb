@@ -8,4 +8,5 @@ use Illuminate\Database\Eloquent\Model;
 class Informe extends Model
 {
     use HasFactory;
+    protected $fillable=['fecha_inicio','fecha_fin','descripcion'];
 }

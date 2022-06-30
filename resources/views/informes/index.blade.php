@@ -20,8 +20,8 @@
                                     Enero-Marzo</div>
                                 <div class="h5 mb-0 font-weight-bold text-gray-800">{{$informe->descripcion}}</div>
                                 <div class="card-body" >
-                                    <b>Fecha inicio:</b><p>{{$informe->fecha_inicio}}</p>
-                                    <b>Fecha fin:</b><p>{{$informe->fecha_fin}}</p>
+                                    <b>Fecha inicio</b><p>{{$informe->fecha_inicio}}</p>
+                                    <b>Fecha fin</b><p>{{$informe->fecha_fin}}</p>
                                 </div>   
                             </div>
                             <div class="col-auto">
@@ -72,12 +72,7 @@
 
 </div>
 
-<!-- Button trigger modal -->
-{{-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalCenter">
-    Launch demo modal
-</button> --}}
-  
-  <!-- Modal -->
+<!-- Modal -->
 <div class="modal fade" id="exampleModalCenter" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
@@ -89,31 +84,35 @@
                     </button>
                 </div>
             </div>
-            <div class="modal-body">
-                <form action="">
-                    <div class="row">
-                        <div class="col-6">
-                            <label for="date">Fecha de inicio:</label>
-                            <input type="date" name="date" id="date" class="form-control" style="width: 100%; display: inline;">
+            <form method="post" action="{{route('informes-trimestrales.store')}}">
+                @csrf
+                <div class="modal-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <label for="date">Fecha de inicio</label>
+                                <input type="date" name="fecha_inicio" id="fecha_inicio" class="form-control" style="width: 100%; display: inline;">
+                                @error('fecha_inicio') <div class="alert alert-danger">{{ $message }}</div> @enderror
+                            </div>
+                            <div class="col-6">
+                                <label for="date">Fecha fin</label>
+                                <input type="date" name="fecha_fin" id="fecha_fin" class="form-control" style="width: 100%; display: inline;">
+                                @error('fecha_fin') <div class="alert alert-danger">{{ $message }}</div> @enderror
+                            </div>
                         </div>
-                        <div class="col-6">
-                            <label for="date">Fecha fin:</label>
-                            <input type="date" name="date" id="date" class="form-control" style="width: 100%; display: inline;">
-                        </div>
-                    </div>
-                    <label for="descripcion">Descripción</label>
-                    <textarea name="descripcion" id="descripcion" cols="50" rows="4"></textarea>
+                        <br>
+                        <label for="descripcion">Descripción</label>
+                        <textarea name="descripcion" id="descripcion" cols="50" rows="4"></textarea>
+                        @error('descripcion') <div class="alert alert-danger">{{ $message }}</div> @enderror
 
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-                <button type="button" class="btn btn-primary">Guardar</button>
-            </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
-
 
 
 @endsection

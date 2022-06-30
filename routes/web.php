@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InvValoresController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -37,3 +38,4 @@ Route::resource('productose',App\Http\Controllers\InvProductoseController::class
 Route::resource('roles',App\Http\Controllers\InvRolesController::class);
 Route::resource('protprod',App\Http\Controllers\InvProtprodController::class);
 Route::resource('evidencias',App\Http\Controllers\InvEvidenciasController::class);
+Route::resource('informes-trimestrales',App\Http\Controllers\InformeController::class);
