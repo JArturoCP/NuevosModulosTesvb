@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Aspectos;
 use Illuminate\Http\Request;
+use Brian2694\Toastr\Facades\Toastr;
 
 class AspectosController extends Controller
 {
@@ -14,8 +15,11 @@ class AspectosController extends Controller
      */
     public function index()
     {
-        $aspecto=Aspectos::all();
-        return view('investigacion.aspectos.index',compact('aspecto'));
+        $aspectos = Aspectos::all();
+        $breadcrumbs = [
+            ['link' => '/home', 'name' => 'Inicio'],
+        ];
+        return view('investigacion.aspectos.index',['breadcrumbs' => $breadcrumbs, 'aspectos' => $aspectos]);
     }
 
     /**
@@ -36,9 +40,12 @@ class AspectosController extends Controller
      */
     public function store(Request $request)
     {
-        $datosAspectos = request()->except('_token');
+        if($request->descripcion_a){
+            $datosAspectos = request()->except('_token');
 
-         Aspectos::insert($datosAspectos);
+            Aspectos::insert($datosAspectos);
+            Toastr::success('Registro guardado correctamente','Exito');
+        }
          return redirect()->route('aspectos.index');
     }
 
@@ -85,6 +92,8 @@ class AspectosController extends Controller
     public function destroy(Aspectos $aspecto)
     {
         $aspecto->delete();
-          return redirect('aspectos');
+        Toastr::success('Registro eliminado correctamente','Exito');
+
+        return redirect('aspectos');
     }
 }

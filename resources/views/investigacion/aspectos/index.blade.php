@@ -1,81 +1,99 @@
 @extends('layouts.template')
 
 @section('template_title')
-    aspectos
+    Aspectos
+@endsection
+
+@section('css')
+    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" > 
 @endsection
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
+<div class="col-sm-12 col-md-12 text-right mb-2">
+    <button type="button"  data-toggle="modal" data-target="#modal_aspectos" class="btn btn-primary btn-rounded btn-icon">
+        <i class="fas fa-plus-circle"></i> Agregar
+    </button>
+</div>  
 
-                            <span id="card_title">
-                                {{ __('Aspectos') }}
-                            </span>
-                            <button type="button"  data-toggle="modal" data-target="#modal_aspectos" class="btn btn-success btn-rounded btn-icon">
-                                <i class="fas fa-plus-circle"></i>
-                            </button>
+<div class="content-wrapper m-4">
+    <table id="table-aspectos" class="table table-striped hover" style="width:100%">
+        <thead >
+            <tr>
+                <th class="text-center">#</th>
+                <th>Descripción</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach ($aspectos as $aspecto)
+            <tr>
+                <td class="text-center">{{ $loop->iteration}}</td>
+                <td>{{ $aspecto->descripcion_a }}</td>
+                <td>
+                    <div class="row justify-content-center">
+                        <div class="m-2">
+                            <form action="{{route('aspectos.destroy',$aspecto->id_aspecto)}}" method="POST" class="eliminar-aspecto">
+                                {{ csrf_field() }}
+                                {{ method_field('DELETE') }}
+                                <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                            </form>
+                        </div>
+                        <div class="m-2">
+                            <a data-toggle="tooltip" data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
+                                <i class="far fa-edit"></i>
+                            </a>
                         </div>
                     </div>
+                </td>                    
+            </tr>
+            @endforeach
+        </tbody>
+    </table>  
+</div>   
+@include("investigacion.aspectos.create")
+@include("investigacion.aspectos.edit")
 
-                    <div class="card-body">
-                       
-                        <table class="table table-light">
-                            <thead class="thead-light">
-                                <tr>
-                                    <th>#</th>
-                                    <th>Descripción</th>
-                                    <th>Acciones</th>
-                                    
-                                </tr>
-                            </thead>
+@endsection
 
-                             <tbody>
+@section('js')
+<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
+<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+{!! Toastr::message() !!}
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
 
-                                @foreach ($aspecto as $aspecto)
 
-                                <tr>
-                                                <td>{{ $loop->iteration}}</td>
-                                                <td>{{ $aspecto->descripcion_a }}</td>
+<script type="text/javascript">
+    $(document).ready( function () {
+        $('#table-aspectos').DataTable({
+            pageLength : 5,
+            lengthMenu: [[5, 10, 20, -1], [5, 10, 20, 'Todos']],
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/Spanish.json"
+            },
+        });
+    });
 
-                                                <td>
-                                                    <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $aspecto->id_aspecto}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
-                                                    <div class="modal fade" id="confirm-delete{{ $aspecto->id_aspecto}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-                                                        <div class="modal-dialog">
-                                                            <div class="modal-content">
-                                                                <div class="modal-header">
-                                                                    Eliminar Registro
-                                                                </div>
-                                                                <div class="modal-body">
-                                                                    Esta seguro de Eliminar este Registro?
-                                                                </div>
-                                                                <div class="modal-footer" >
-                                                                    <form action="{{route('aspectos.destroy',$aspecto->id_aspecto)}}" method="POST">
-                                                                        <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
-                                                                        {{ csrf_field() }}
-                                                                        {{ method_field('DELETE') }}
-                                                                        <button type="submit" class="btn btn-danger " >Eliminar</button>
-                                                                    </form>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                
-                                                    <a data-toggle="tooltip" data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i> 
-                                                </td>                    
-                                </tr>
-                                @endforeach
-                            </tbody>
-                        </table>     
-                       
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    @include("investigacion.aspectos.create")
-    @include("investigacion.aspectos.edit")
+    $('.eliminar-aspecto').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Esta seguro de eliminar este registro?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Eliminar'
+            }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
+    
+    
+</script>
 @endsection

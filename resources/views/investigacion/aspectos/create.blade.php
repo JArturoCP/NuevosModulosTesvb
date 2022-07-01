@@ -1,5 +1,5 @@
         <!--  MODAL AGREGAR  jovenes  -->
-        <div class="modal fade" id="modal_aspectos" role="dialog">
+<div class="modal fade" id="modal_aspectos" role="dialog">
     <div class="modal-dialog">
 <!-- Modal content-->
         <form method="POST" action="{{ route('aspectos.store') }}"  role="form" enctype="multipart/form-data">
