@@ -41,15 +41,6 @@ class InformeController extends Controller
             'fecha_fin' => 'required',
             'descripcion' => 'required'
         ]);
-        
-        // $informe = new Informe;
-        
-        // $informe->fecha_inicio = $request->feche_inicio;
-        // $informe->feche_fin = $request->fecha_fin;
-        // $informe->$descripcion = $request->descripcion;
-        // dd($request->descripcion);
-
-        // $informe->save();
 
         Informe::create([
             'fecha_inicio' => $request->fecha_inicio,
@@ -58,7 +49,6 @@ class InformeController extends Controller
         ]);
 
         return redirect()->back();
-        
     }
 
     /**
@@ -91,8 +81,22 @@ class InformeController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id)
-    {
-        //
+    { 
+        $request->validate([
+            'fecha_inicio' => 'required',
+            'fecha_fin' => 'required',
+            'descripcion' => 'required'
+        ]);
+
+        $informe = Informe::find($id);
+
+        $informe->update([
+        'fecha_inicio' => $request->fecha_inicio,
+        'fecha_fecha' => $request->fecha_fin,
+        'descripcion' => $request->descripcion
+        ]);
+
+        return redirect()->back();
     }
 
     /**
