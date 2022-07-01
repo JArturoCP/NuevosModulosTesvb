@@ -113,7 +113,7 @@
         </div>
     </div>
 
-@include("investigacion.protocolos.create")
+<!-- @include("investigacion.protocolos.create") -->
 
 @if($errors->any())
             @push("scripts")

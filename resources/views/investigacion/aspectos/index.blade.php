@@ -1,7 +1,7 @@
 @extends('layouts.template')
 
 @section('template_title')
-    Aspectos
+    aspectos
 @endsection
 
 @section('css')

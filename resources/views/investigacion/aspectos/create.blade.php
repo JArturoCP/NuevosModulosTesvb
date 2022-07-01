@@ -1,4 +1,4 @@
-        <!--  MODAL AGREGAR  jovenes  -->
+<!--  MODAL AGREGAR  jovenes  -->
 <div class="modal fade" id="modal_aspectos" role="dialog">
     <div class="modal-dialog">
 <!-- Modal content-->

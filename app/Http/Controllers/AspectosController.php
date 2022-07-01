@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Aspectos;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
+use Illuminate\Support\Facades\DB;
 
 class AspectosController extends Controller
 {
@@ -78,9 +79,16 @@ class AspectosController extends Controller
      * @param  \App\Models\Aspectos  $aspectos
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Aspectos $aspectos)
+    public function update(Request $request, $id_aspecto)
     {
-        //
+
+        $request->validate([
+            'descripcion_a'=>'required'
+        ]);
+    $aspecto=DB::table('aspectos')->where('id_aspecto',$id_aspecto)->update([
+        'descripcion_a'=> $request->descripcion_a
+    ]);
+    return redirect()->back();
     }
 
     /**
