@@ -1,6 +1,7 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\investigacion;
+
 
 use App\Models\inv_valores;
 use Illuminate\Http\Request;
