@@ -4,7 +4,7 @@ namespace App\Http\Controllers\investigacion;
 use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvLinea;
 use Brian2694\Toastr\Facades\Toastr;
-use App\Models\inv_valores;
+use App\Models\investigacion\inv_valores;
 use CreateInvLineasTable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -19,9 +19,13 @@ class InvLineaController extends Controller
      */
     public function index()
     {
-        $lineas=InvLinea::all();
-        return view('investigacion.lineas.index',compact('lineas'));
+        $aspectos = InvLinea::all();
+        $breadcrumbs = [
+            ['link' => '/home', 'name' => 'Inicio'],
+        ];
+        return view('investigacion.linea.index',['breadcrumbs' => $breadcrumbs, 'lineas' => $linea]);
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -45,7 +49,7 @@ class InvLineaController extends Controller
         if($request->descripcion_l){
             $datosLineas = request()->except('_token');
 
-            Linea::insert($datosLineas);
+            InvLinea::insert($datosLineas);
             Toastr::success('Registro guardado correctamente','Exito');
         }
          return redirect()->route('investigacion-linea.index');

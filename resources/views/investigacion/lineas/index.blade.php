@@ -30,7 +30,7 @@
 
                     <div class="card-body">
 
-                        <table class="table table-light">
+                        <table id="table-lineas" class="table table-striped hover" style="width:100%">>
                             <thead class="thead-light">
                                 <tr>
                                     <th>#</th>
