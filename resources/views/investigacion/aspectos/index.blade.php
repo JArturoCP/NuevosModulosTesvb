@@ -1,7 +1,7 @@
 @extends('layouts.template')
 
 @section('template_title')
-    aspectos
+    Aspectos
 @endsection
 
 @section('css')
@@ -18,7 +18,7 @@
 
 <div class="content-wrapper m-4">
     <table id="table-aspectos" class="table table-striped hover" style="width:100%">
-        <thead >
+        <thead>
             <tr>
                 <th class="text-center">#</th>
                 <th>Descripción</th>
@@ -34,16 +34,17 @@
                 <td>
                     <div class="row justify-content-center">
                         <div class="m-2">
-                            <form action="{{route('aspectos.destroy',$aspecto->id_aspecto)}}" method="POST" class="eliminar-aspecto">
-                                {{ csrf_field() }}
-                                {{ method_field('DELETE') }}
+                            <form action="{{route('investigacion-aspecto.destroy', $aspecto->id_aspecto )}}" method="POST" class="eliminar-aspecto">
+                                @csrf
+                                @method('DELETE')
                                 <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
                             </form>
                         </div>
                         <div class="m-2">
-                            <a data-toggle="tooltip" data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
+                            <button type="button" data-toggle = "modal" data-target = "#modal-edit-aspecto{{ $aspecto->id_aspecto}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
                                 <i class="far fa-edit"></i>
-                            </a>
+                            </button>
+                            @include("investigacion.aspectos.edit")
                         </div>
                     </div>
                 </td>                    
@@ -51,9 +52,9 @@
             @endforeach
         </tbody>
     </table>  
-</div>   
+</div>
+
 @include("investigacion.aspectos.create")
-@include("investigacion.aspectos.edit")
 
 @endsection
 
@@ -93,7 +94,6 @@
             }
         })
     });
-    
-    
 </script>
+
 @endsection

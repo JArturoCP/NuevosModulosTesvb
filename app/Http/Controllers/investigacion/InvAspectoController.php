@@ -31,7 +31,7 @@ class InvAspectoController extends Controller
      */
     public function create()
     {
-        return view('investigacion.aspectos.create');
+        //
     }
 
     /**
@@ -45,10 +45,10 @@ class InvAspectoController extends Controller
         if($request->descripcion_a){
             $datosAspectos = request()->except('_token');
 
-            Aspectos::insert($datosAspectos);
+            InvAspecto::insert($datosAspectos);
             Toastr::success('Registro guardado correctamente','Exito');
         }
-         return redirect()->route('investigacion-aspectos.index');
+         return redirect()->route('investigacion-aspecto.index');
     }
 
     /**
@@ -68,13 +68,9 @@ class InvAspectoController extends Controller
      * @param  \App\Models\investigacion\InvAspecto  $aspectos
      * @return \Illuminate\Http\Response
      */
-    public function edit(InvAspecto $id_aspecto)
+    public function edit(InvAspecto $investigacion_aspecto)
     {
-        $aspecto = InvAspecto::findOrfail($id_aspecto);
 
-    dd($aspecto);
-
-        return view('investigacion.aspectos.edit', compact('aspecto'));
     }
 
     /**
@@ -84,23 +80,12 @@ class InvAspectoController extends Controller
      * @param  \App\Models\investigacion\InvAspecto  $aspectos
      * @return \Illuminate\Http\Response
      */
-    // public function update(Request $request, $id_aspecto)
-    // {
-
-    //     $request->validate([
-    //         'descripcion_a'=>'required'
-    //     ]);
-    // $aspecto=DB::table('aspectos')->where('id_aspecto',$id_aspecto)->update([
-    //     'descripcion_a'=> $request->descripcion_a
-    // ]);
-    // return redirect()->back();
-    // }
-
-    public function update(Request $request, InvAspecto $aspecto)
+    public function update(Request $request, InvAspecto $investigacion_aspecto)
     {
-        request()->validate(InvAspecto::$rules);
+        $datosAspecto = request()->except(['_token','_method']);
 
-        $aspecto->update($request->all());
+        $investigacion_aspecto->update($datosAspecto);
+        Toastr::success('Registro editado correctamente','Exito');
 
         return redirect()->back();
     }
@@ -111,11 +96,9 @@ class InvAspectoController extends Controller
      * @param  \App\Models\InvAspecto  $aspectos
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvAspecto $aspecto)
+    public function destroy(InvAspecto $investigacion_aspecto)
     {
-        dd($aspecto);
-        $aspecto = InvAspecto::find($id)->delete();
-
+        $investigacion_aspecto->delete();
         Toastr::success('Registro eliminado correctamente','Exito');
 
         return redirect('investigacion-aspectos');
