@@ -29,21 +29,21 @@
         <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Investigaciones:</h6>
-                <a class="collapse-item" href="investigacion/actividades">Actividades</a>
-                <a class="collapse-item" href="investigacion/evidencias">Evidencias</a>
-                <a class="collapse-item" href="investigacion/productose">Productos</a>
-                <a class="collapse-item" href="investigacion/protocolos">Protocolos</a>
-                <a class="collapse-item" href="investigacion/protprod">Protprod</a>
-                <a class="collapse-item" href="investigacion/resultados">Resultados</a>
+                <a class="collapse-item" href="{{route('actividades.index')}}">Actividades</a>
+                <a class="collapse-item" href="{{route('evidencias.index')}}">Evidencias</a>
+                <a class="collapse-item" href="{{route('productose.index')}}">Productos</a>
+                <a class="collapse-item" href="{{route('protocolos.index')}}">Protocolos</a>
+                <a class="collapse-item" href="{{route('protprod.index')}}">Protprod</a>
+                <a class="collapse-item" href="{{route('resultados.index')}}">Resultados</a>
                 <h6 class="collapse-header">Administración:</h6>
-                <a class="collapse-item" href="investigacion/aspectos">Aspectos</a>
-                <a class="collapse-item" href="investigacion/convocatorias">Cargar convocatora</a>
-                <a class="collapse-item" href="investigacion/comite-investigacion">Comité investigación</a>
-                <a class="collapse-item" href="investigacion/informes-trimestrales">Informes trimestrales</a>
-                <a class="collapse-item" href="investigacion/lineas">Lineas</a>
-                <a class="collapse-item" href="investigacion/plan-producto">Productos academicos</a>
-                <a class="collapse-item" href="investigacion/roles">Roles</a>
-                <a class="collapse-item" href="investigacion/valores">Valores</a>
+                <a class="collapse-item" href="{{route('investigacion-aspecto.index')}}">Aspectos</a>
+                <a class="collapse-item" href="{{route('convocatorias.index')}}">Cargar convocatora</a>
+                <a class="collapse-item" href="{{route('investigacion-aspecto.index')}}">Comité investigación</a>
+                <a class="collapse-item" href="{{route('informes-trimestrales.index')}}">Informes trimestrales</a>
+                <a class="collapse-item" href="{{route('lineas.index')}}">Lineas</a>
+                <a class="collapse-item" href="{{route('plan-producto.index')}}">Productos academicos</a>
+                <a class="collapse-item" href="{{route('roles.index')}}">Roles</a>
+                <a class="collapse-item" href="{{route('investigacion-valores.index')}}">Valores</a>
             </div>
         </div>
     </li>
