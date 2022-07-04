@@ -10,6 +10,5 @@ class InvValor extends Model
     use HasFactory;
 
     protected $table = 'inv_valores';
-    
     protected $primaryKey = 'id_valor';
 }
