@@ -8,6 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class InvProtprod extends Model
 {
     use HasFactory;
-    protected $table="invProtprod";
+    protected $table="inv_protprod";
     protected $primaryKey = 'id_protprod';
 }

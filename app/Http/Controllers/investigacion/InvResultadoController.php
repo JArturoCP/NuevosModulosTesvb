@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers\investigacion;
 
-use App\Models\inv_resultados;
+use App\Models\InvResultado;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
-class InvResultadosController extends Controller
+class InvResultadoController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -15,7 +15,7 @@ class InvResultadosController extends Controller
      */
     public function index()
     {
-        $resultados=inv_resultados::all();
+        $resultados= InvResultado::all();
         return view('investigacion.resultados.index',compact('resultados'));
     }
 
@@ -39,17 +39,17 @@ class InvResultadosController extends Controller
     {
         $datosResultados = request()->except('_token');
 
-        inv_resultados::insert($datosResultados);
-         return redirect()->route('resultados.index');
+        InvResultado::insert($datosResultados);
+         return redirect()->route('investigacion-resultado.index');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\inv_resultados  $inv_resultados
+     * @param  \App\Models\InvResultado  $InvResultado
      * @return \Illuminate\Http\Response
      */
-    public function show(inv_resultados $inv_resultados)
+    public function show(InvResultado $investigacion_resultado)
     {
         //
     }
@@ -57,10 +57,10 @@ class InvResultadosController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\inv_resultados  $inv_resultados
+     * @param  \App\Models\InvResultado  $InvResultado
      * @return \Illuminate\Http\Response
      */
-    public function edit(inv_resultados $inv_resultados)
+    public function edit(InvResultado $investigacion_resultado)
     {
         //
     }
@@ -69,10 +69,10 @@ class InvResultadosController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\inv_resultados  $inv_resultados
+     * @param  \App\Models\InvResultado  $InvResultado
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, inv_resultados $inv_resultados)
+    public function update(Request $request, InvResultado $investigacion_resultado)
     {
         //
     }
@@ -80,12 +80,12 @@ class InvResultadosController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\inv_resultados  $inv_resultados
+     * @param  \App\Models\InvResultado  $InvResultado
      * @return \Illuminate\Http\Response
      */
-    public function destroy(inv_resultados $resultado)
+    public function destroy(InvResultado $investigacion_resultado)
     {
-        $resultado->delete();
-          return redirect('resultados');
+        $investigacion_resultado->delete();
+          return redirect('investigacion-resultado');
     }
 }

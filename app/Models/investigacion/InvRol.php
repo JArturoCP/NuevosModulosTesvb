@@ -5,8 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class inv_resultados extends Model
+class InvRoles extends Model
 {
     use HasFactory;
-    protected $primaryKey = 'id_resultado';
+    protected $table = "inv_roles";
+    protected $primaryKey ='id_rol';
+    
 }
