@@ -26,7 +26,7 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 // Route::group(['prefix' => 'investigacion','name' => 'investigacion.'], function () {
     //Route::resource('valores_investigacion',App\Http\Controllers\InvValoresController::class);
-    Route::resource('investigacion-valor', App\Http\Controllers\investigacion\InvValoresController::class);
+    Route::resource('investigacion-valor', App\Http\Controllers\investigacion\InvValorController::class);
     Route::resource('investigacion-aspecto', App\Http\Controllers\investigacion\InvAspectoController::class);
     Route::resource('lineas',App\Http\Controllers\Investigacion\InvLineasController::class);
     Route::resource('investigacion-resultado',App\Http\Controllers\Investigacion\InvResultadoController::class);
