@@ -13,7 +13,7 @@ class CreateAspectosTable extends Migration
      */
     public function up()
     {
-        Schema::create('aspectos', function (Blueprint $table) {
+        Schema::create('inv_aspectos', function (Blueprint $table) {
             $table->increments('id_aspecto');
             $table->string("descripcion_a",250);
             $table->timestamps();
@@ -24,10 +24,12 @@ class CreateAspectosTable extends Migration
     /**
      * Reverse the migrations.
      *
-     * @return void
+     * @return voa
+     * 
+     * 
      */
     public function down()
     {
-        Schema::dropIfExists('aspectos');
+        Schema::dropIfExists('inv_aspectos');
     }
 }

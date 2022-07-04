@@ -5,6 +5,7 @@ use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvLinea;
 use App\Models\inv_valores;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class InvLineaController extends Controller
 {

@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\investigacion;
 
 use App\Models\inv_productose;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class InvProductoseController extends Controller
 {
