@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\investigacion;
 use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvLinea;
+use Brian2694\Toastr\Facades\Toastr;
 use App\Models\inv_valores;
+use CreateInvLineasTable;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\DB;
+
 
 class InvLineaController extends Controller
 {
@@ -39,13 +42,13 @@ class InvLineaController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'descripcion_l' => 'required|max:30',
-        ]);
+        if($request->descripcion_l){
+            $datosLineas = request()->except('_token');
 
-        $datosLineas = request()->except('_token');
-        InvLinea::insert($datosLineas);
-         return redirect()->route('lineas.index');
+            Linea::insert($datosLineas);
+            Toastr::success('Registro guardado correctamente','Exito');
+        }
+         return redirect()->route('investigacion-linea.index');
     }
 
     /**
@@ -67,7 +70,6 @@ class InvLineaController extends Controller
      */
     public function edit(InvLinea $linea)
     {
-        dd('prueba');
         $linea=InvLinea::findOrfail($id_linea);
 
         return view('investigacion.lineas.edit', compact('linea'));
@@ -101,10 +103,10 @@ class InvLineaController extends Controller
      * @param  \App\Models\InvLinea $inv_lineas
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvLinea $linea)
+    public function destroy(InvLinea $investigacion_linea)
     {
-        $linea->delete();
-          return redirect('lineas');
+        $investigacion_linea->delete();
+          return redirect('investigacion-linea');
     }
 }
 

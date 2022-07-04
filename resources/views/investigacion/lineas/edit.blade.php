@@ -4,7 +4,7 @@
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form method="POST"  action="{{url('/lineas/'.$linea->id_linea) }}" role="form" enctype="multipart/form-data">
+        <form method="POST"  action="{{route('investigacion-linea.update',$linea->id_linea)}}" role="form" enctype="multipart/form-data">
 
             <div class="modal-content">
 
@@ -28,7 +28,7 @@
                                                         {{ method_field('PATCH') }}
 
                                                         {{ Form::label('descripcion') }}
-                                                        <input type="text" name="descripcion_l"  value="{{$linea->descripcion_l}}" class="form-control{{$errors->has('descripcion_l') ? ' is-invalid' : ''}}" placeholder="Descripcion">
+                                                        <input type="text" name="descripcion_l"  value="{{$linea->descripcion_l}}" class="form-control{{$errors->has('descripcion_l') ? ' is-invalid' : ''}}" placeholder="Escribe el texto*">
                                                         @if($errors->has('descripcion_l')) {{--creacion de un span en caso de existir error--}}
                                                         <span class="text-danger">{{ $errors->first('descripcion_l') }}</span>
                                                         @endif

@@ -40,7 +40,7 @@
                 <a class="collapse-item" href="{{route('convocatorias.index')}}">Cargar convocatora</a>
                 <a class="collapse-item" href="{{route('investigacion-aspecto.index')}}">Comité investigación</a>
                 <a class="collapse-item" href="{{route('informes-trimestrales.index')}}">Informes trimestrales</a>
-                <a class="collapse-item" href="{{route('lineas.index')}}">Lineas</a>
+                <a class="collapse-item" href="{{route('investigacion-linea.index')}}">Líneas</a>
                 <a class="collapse-item" href="{{route('plan-producto.index')}}">Productos academicos</a>
                 <a class="collapse-item" href="{{route('roles.index')}}">Roles</a>
                 <a class="collapse-item" href="{{route('investigacion-valores.index')}}">Valores</a>

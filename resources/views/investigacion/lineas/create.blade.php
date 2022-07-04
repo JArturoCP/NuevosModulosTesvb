@@ -4,7 +4,7 @@
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form method="POST" action="{{ route('lineas.store') }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('investigacion-linea.store') }}"  role="form" enctype="multipart/form-data">
         @csrf
             <div class="modal-content">
             <div class="modal-header">
