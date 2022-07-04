@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\investigacion;
 
+use App\Http\Controllers\Controller;
 use App\Models\inv_convocatorias;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;

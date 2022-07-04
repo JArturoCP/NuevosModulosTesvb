@@ -1,10 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\investigacion;
 
 use App\Models\inv_lineas;
 use App\Models\inv_valores;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class InvLineasController extends Controller
 {

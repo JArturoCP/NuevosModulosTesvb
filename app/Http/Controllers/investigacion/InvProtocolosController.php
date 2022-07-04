@@ -1,13 +1,13 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\investigacion;
 
 use App\Models\inv_protocolos;
 use App\Models\inv_lineas;
 use App\Models\inv_actividades;
 use App\Models\User;
 use Illuminate\Http\Request;
-
+use App\Http\Controllers\Controller;
 
 class InvProtocolosController extends Controller
 {

@@ -1,16 +1,16 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\investigacion;
 
 use App\Models\InvRoles;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class InvRolesController extends Controller
 {
 
     public function index()
     {
-        //
         $datos['roles']=InvRoles::paginate(10); 
         return view("investigacion.roles.index",$datos);
         

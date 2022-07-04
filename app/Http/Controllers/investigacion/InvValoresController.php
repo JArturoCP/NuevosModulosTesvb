@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers\investigacion;
 
-
-use App\Models\inv_valores;
+use App\Models\investigacion\inv_valores;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class InvValoresController extends Controller
 {
