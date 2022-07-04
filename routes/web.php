@@ -26,7 +26,7 @@ Route::group(['prefix' => 'investigacion'], function () {
     //Route::resource('valores_investigacion',App\Http\Controllers\InvValoresController::class);
     Route::resource('/valores', App\Http\Controllers\investigacion\InvValoresController::class);
     Route::resource('/aspectos', App\Http\Controllers\investigacion\InvAspectoController::class);
-    Route::resource('/lineas',App\Http\Controllers\Investigacion\InvLineasController::class);
+    Route::resource('/lineas',App\Http\Controllers\investigacion\InvLineaController::class);
     Route::resource('/resultados',App\Http\Controllers\Investigacion\InvResultadosController::class);
     Route::resource('/protocolos',App\Http\Controllers\Investigacion\InvProtocolosController::class);
     Route::resource('/convocatorias',App\Http\Controllers\Investigacion\InvConvocatoriasController::class);

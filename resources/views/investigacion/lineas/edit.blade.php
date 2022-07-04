@@ -5,11 +5,12 @@
 
         <!-- Modal content-->
         <form method="POST"  action="{{url('/lineas/'.$linea->id_linea) }}" role="form" enctype="multipart/form-data">
+
             <div class="modal-content">
 
             <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    <h4 class="modal-title">Editar Lineas</h4>
+                     <h5 class="modal-title" id="exampleModalLongTitle">Editar Líneas</h5>
+                    <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                 </div>
 
                 <div class="modal-body">

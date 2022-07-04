@@ -5,7 +5,7 @@
 @endsection
 
 @section('content')
-<h1 class="h3 mb-0 text-gray-800">Lineas</h1>
+<h1 class="h3 mb-0 text-gray-800">Líneas</h1>
 
     <div class="container-fluid">
         <div class="row">
