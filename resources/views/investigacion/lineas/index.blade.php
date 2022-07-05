@@ -10,7 +10,7 @@
 
 
 @section('content')
-<h1 class="h3 mb-0 text-gray-800">Líneas</h1>
+
 
     <div class="container-fluid">
         <div class="row">
@@ -30,12 +30,12 @@
 
                     <div class="card-body">
 
-                        <table id="table-lineas" class="table table-striped hover" style="width:100%">>
-                            <thead class="thead-light">
+                        <table id="table-lineas" class="table table-striped hover" style="width:100%">
+                            <thead>
                                 <tr>
-                                    <th>#</th>
-                                    <th>Descripción</th>
-                                    <th>Acciones</th>
+                                <th class="text-center">#</th>
+                                <th>Descripción</th>
+                                <th class="text-center">Acciones</th>
 
                                 </tr>
                             </thead>
@@ -59,22 +59,22 @@
                                                                 Eliminar Registro
                                                             </div>
                                                             <div class="modal-body">
-                                                                Esta seguro de Eliminar este Registro?
+                                                                Estas seguro? Se borrara de forma permanente
                                                             </div>
                                                             <div class="modal-footer" >
                                                                 <form action="{{route('investigacion-linea.destroy',$linea->id_linea)}}" method="POST">
                                                                     <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
                                                                     {{ csrf_field() }}
                                                                     {{ method_field('DELETE') }}
-                                                                    <button type="submit" class="btn btn-danger " >Eliminar</button>
+                                                                    <button type="submit" class="btn btn-danger " >Sí, Eliminar</button>
                                                                 </form>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
 
-                                                <button type="button" data-toggle = "modal" data-target = "#modal-edit-lineas{{ $linea->id_linea}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
-                                                    @include("investigacion.lineas.edit")
+                                                <button type="button" data-toggle = "modal" data-target = "#modal_edit_lineas{{ $linea->id_linea}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
+                                                     @include("investigacion.lineas.edit") 
                                                 </td>
                                 </tr>
                                 @endforeach
@@ -87,8 +87,14 @@
         </div>
     </div>
     @include("investigacion.lineas.create")
+   @if($errors->any())
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal_lineas{{old("id_linea")}}')).show();
+        </script>
+    @endpush
+@endif
 
-    
 @endsection
 
 @section('js')

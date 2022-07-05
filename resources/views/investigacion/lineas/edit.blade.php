@@ -1,6 +1,6 @@
 
 
-    <div class="modal fade" id="modal-edit-lineas{{ $linea->id_linea}}" role="dialog">
+    <div class="modal fade" id="modal_edit_lineas{{ $linea->id_linea}}" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->
@@ -29,6 +29,7 @@
 
                                                         {{ Form::label('descripcion') }}
                                                         <input type="text" name="descripcion_l"  value="{{$linea->descripcion_l}}" class="form-control{{$errors->has('descripcion_l') ? ' is-invalid' : ''}}" placeholder="Escribe el texto*">
+                                                        <!-- @error('descripcion_l')<div class="alert alert-danger">{{$message}}</div>@enderror -->
                                                         @if($errors->has('descripcion_l')) {{--creacion de un span en caso de existir error--}}
                                                         <span class="text-danger">{{ $errors->first('descripcion_l') }}</span>
                                                         @endif
@@ -49,3 +50,5 @@
         </form>
     </div>
 </div>
+
+

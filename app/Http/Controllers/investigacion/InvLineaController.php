@@ -19,11 +19,11 @@ class InvLineaController extends Controller
      */
     public function index()
     {
-        $aspectos = InvLinea::all();
+        $linea = InvLinea::all();
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
         ];
-        return view('investigacion.linea.index',['breadcrumbs' => $breadcrumbs, 'lineas' => $linea]);
+        return view('investigacion\lineas\index',['breadcrumbs' => $breadcrumbs, 'lineas' => $linea]);
     }
 
 
@@ -46,14 +46,30 @@ class InvLineaController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->descripcion_l){
-            $datosLineas = request()->except('_token');
+       
+        $request->validate([
+            'descripcion_l' => 'required|max:30',
+            'id_carrera' =>'required',
+        ]);
 
-            InvLinea::insert($datosLineas);
-            Toastr::success('Registro guardado correctamente','Exito');
-        }
-         return redirect()->route('investigacion-linea.index');
+        $datosLineas = request()->except(['_token','_method']);
+        InvLinea::insert($datosLineas);
+        Toastr::success('La línea ha sido registrada correctamente','Exito');
+        $lineas=InvLinea::all();
+        return view('investigacion.lineas.index',compact('lineas'));
+
     }
+
+    // {
+
+    //     if($request->descripcion_l){
+    //         $datosLineas = request()->except('_token');
+
+    //         InvLinea::insert($datosLineas);
+    //         Toastr::success('Registro guardado correctamente','Exito');
+    //     }
+    //      return redirect()->route('investigacion-linea.index');
+    // }
 
     /**
      * Display the specified resource.
@@ -95,7 +111,7 @@ class InvLineaController extends Controller
 
         $datosLineas = request()->except(['_token','_method']);
         InvLinea::where('id_linea','=',$id_linea)->update($datosLineas);
-
+        Toastr::success('La linea ha sido editada correctamente','Exito');
         $lineas=InvLinea::all();
         return view('investigacion.lineas.index',compact('lineas'));
 
@@ -107,10 +123,20 @@ class InvLineaController extends Controller
      * @param  \App\Models\InvLinea $inv_lineas
      * @return \Illuminate\Http\Response
      */
+
     public function destroy(InvLinea $investigacion_linea)
-    {
-        $investigacion_linea->delete();
-          return redirect('investigacion-linea');
+
+        {
+
+            if($investigacion_linea->descripcion_l){
+        
+            $linea=InvLinea::where('id_linea',$investigacion_linea->id_linea);
+            $linea->delete();
+            Toastr::success('La linea ha sido borrada correctamente','Exito');
+            }
+
+             return redirect()->route('investigacion-linea.index');
+        }
     }
-}
+
 

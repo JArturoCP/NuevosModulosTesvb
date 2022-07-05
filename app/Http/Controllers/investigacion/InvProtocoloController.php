@@ -19,16 +19,16 @@ class InvProtocolosController extends Controller
     public function index()
     {
 
-        $datosLineas=inv_lineas::all();
+        $datosLineas=inv_linea::all();
         //$datosLineas=inv_lineas::join("inv_protocolos","inv_lineas.id_linea","=","inv_protocolos.id_linea")
           //  ->select("inv_lineas.descripcion_l")
             //->get();
-        $Usuarios=User::join("inv_protocolos","inv_protocolos.id_investigador","=","users.id")
+        $Usuarios=User::join("inv_protocolo","inv_protocolo.id_investigador","=","users.id")
             ->get();
 
         $protocolos=inv_protocolos::all();
 
-        return view('investigacion.protocolos.index',compact('protocolos',"datosLineas"));
+        return view('investigacion.protocolo.index',compact('protocolos',"datosLineas"));
     }
 
     /**
