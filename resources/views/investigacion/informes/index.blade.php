@@ -79,7 +79,7 @@
                                 </button>
                             </div>
                         </div>
-                        <form method="POST" action="{{route('informes-trimestrales.update', $informe->id)}}">
+                        <form method="POST" action="{{route('investigacion-informe.update', $informe->id)}}">
                             
                             {{ csrf_field() }}
                             {{method_field('PATCH')}}
@@ -133,7 +133,7 @@
                     </button>
                 </div>
             </div>
-            <form method="post" action="{{route('informes-trimestrales.update',$)}}">
+            <form method="post" action="{{route('investigacion-informe.update',$)}}">
                 @csrf
                 <div class="modal-body">
                         <div class="row">

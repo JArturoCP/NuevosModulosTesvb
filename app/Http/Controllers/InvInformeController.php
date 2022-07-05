@@ -3,9 +3,9 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Informe;
+use App\Models\InvInforme;
 
-class InformeController extends Controller
+class InvInformeController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -14,8 +14,8 @@ class InformeController extends Controller
      */
     public function index()
     {
-        $informes = Informe::all();
-        return view('informes.index', compact('informes'));
+        $informes = InvInforme::all();
+        return view('investigacion.informes.index', compact('informes'));
     }
 
     /**
@@ -42,7 +42,7 @@ class InformeController extends Controller
             'descripcion' => 'required'
         ]);
 
-        Informe::create([
+        InvInforme::create([
             'fecha_inicio' => $request->fecha_inicio,
             'fecha_fin' => $request->fecha_fin,
             'descripcion' => $request->descripcion
@@ -88,7 +88,7 @@ class InformeController extends Controller
             'descripcion' => 'required'
         ]);
 
-        $informe = Informe::find($id);
+        $informe = InvInforme::find($id);
 
         $informe->update([
         'fecha_inicio' => $request->fecha_inicio,
