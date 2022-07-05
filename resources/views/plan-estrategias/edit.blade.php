@@ -51,7 +51,7 @@
                     </section>
                 </div>
                     <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary">Enviar</button>
+                    <button type="sumbtim" class="btn btn-primary">Enviar</button>
                 </div>
             </div>
         </form>

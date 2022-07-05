@@ -62,16 +62,8 @@
                                                         </div>
                                                         <div class="form-group">
                                                             <div class="form-row mt-3">
-                                                                <div class="col">
-
-                                                                    {{ Form::label('Investigador') }}
-                                                                    <select name="id_investigador" class="form-control{{$errors->has('id_investigador') ? ' is-invalid' : ''}}" placeholder="id_investigador"  readonly>
-                                                                        <option value="{{$protocolo->id_investigador}}" >{{$protocolo->name}}</option>
-                                                                    </select>
-
-                                                                </div>
                                                             </div>
-                                                        </div>
+                                                            </div>
                                                         <div class="form-row mt-3">
                                                             <div class="col">
                                                                 {{ Form::label('Fecha de Inicio') }}

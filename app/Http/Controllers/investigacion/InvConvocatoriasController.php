@@ -1,9 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\investigacion;
 
+use App\Http\Controllers\Controller;
 use App\Models\inv_convocatorias;
 use Illuminate\Http\Request;
+use Brian2694\Toastr\Facades\Toastr;
 
 class InvConvocatoriasController extends Controller
 {
@@ -39,7 +41,8 @@ class InvConvocatoriasController extends Controller
         $datosConvocatorias = request()->except('_token');
 
         inv_convocatorias::insert($datosConvocatorias);
-         return redirect()->route('convocatorias.index');
+        Toastr::success('Registro guardado correctamente','Exito');
+        return redirect()->route('convocatorias.index');
     }
 
     /**
@@ -85,6 +88,8 @@ class InvConvocatoriasController extends Controller
     public function destroy(inv_convocatorias $convocatoria)
     {
         $convocatoria->delete();
-          return redirect('convocatorias');
+        Toastr::success('Registro eliminado correctamente','Exito');
+        
+        return redirect('convocatorias');
     }
 }

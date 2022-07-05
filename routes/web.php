@@ -1,8 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\InvValoresController;
 
+use App\Http\Controllers\investigacion\InvAspectoController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -25,17 +25,19 @@ Route::resource('plan-estrategias',App\Http\Controllers\PlanEstrategiaController
 // Route::resource('informes',App\Http\Controllers\InformeController::class);
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
+// Route::group(['prefix' => 'investigacion','name' => 'investigacion.'], function () {
+    //Route::resource('valores_investigacion',App\Http\Controllers\InvValoresController::class);
+    Route::resource('investigacion-valor', App\Http\Controllers\investigacion\InvValorController::class);
+    Route::resource('investigacion-aspecto', App\Http\Controllers\investigacion\InvAspectoController::class);
+    Route::resource('lineas',App\Http\Controllers\Investigacion\InvLineasController::class);
+    Route::resource('investigacion-resultado',App\Http\Controllers\Investigacion\InvResultadoController::class);
+    Route::resource('protocolos',App\Http\Controllers\Investigacion\InvProtocolosController::class);
+    Route::resource('convocatorias',App\Http\Controllers\Investigacion\InvConvocatoriasController::class);
+    Route::resource('actividades',App\Http\Controllers\Investigacion\InvActividadesController::class);
+    Route::resource('productose',App\Http\Controllers\Investigacion\InvProductoseController::class);
+    Route::resource('investigacion-rol',App\Http\Controllers\Investigacion\InvRolController::class);
+    Route::resource('investigacion-protprod',App\Http\Controllers\Investigacion\InvProtProdController::class);
+    Route::resource('evidencias',App\Http\Controllers\Investigacion\InvEvidenciasController::class);
+    Route::resource('informes-trimestrales',App\Http\Controllers\Investigacion\InvEvidenciasController::class);
 
-//Route::resource('valores_investigacion',App\Http\Controllers\InvValoresController::class);
-Route::resource('valores',App\Http\Controllers\InvValoresController::class);
-Route::resource('aspectos',App\Http\Controllers\AspectosController::class);
-Route::resource('lineas',App\Http\Controllers\InvLineasController::class);
-Route::resource('resultados',App\Http\Controllers\InvResultadosController::class);
-Route::resource('protocolos',App\Http\Controllers\InvProtocolosController::class);
-Route::resource('convocatorias',App\Http\Controllers\InvConvocatoriasController::class);
-Route::resource('actividades',App\Http\Controllers\InvActividadesController::class);
-Route::resource('productose',App\Http\Controllers\InvProductoseController::class);
-Route::resource('roles',App\Http\Controllers\InvRolesController::class);
-Route::resource('protprod',App\Http\Controllers\InvProtprodController::class);
-Route::resource('evidencias',App\Http\Controllers\InvEvidenciasController::class);
-Route::resource('investigacion-informe',App\Http\Controllers\InvInformeController::class);
+// });

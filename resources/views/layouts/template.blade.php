@@ -14,6 +14,8 @@
         rel="stylesheet">
     <!-- Custom styles for this template-->
     <link href="{{asset('css/sb-admin-2.min.css')}}" rel="stylesheet">
+    @yield('css')
+
 </head>
 <body id="page-top">
     <!-- Page Wrapper -->
@@ -63,39 +65,33 @@
 
                 <!-- Begin Page Content -->
                 <div class="container-fluid">
-
-                    <!-- Page Heading -->
-                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                        <h1 class="h3 mb-0 text-gray-800"></h1>
-
+                    <div class="breadcrumb-wrapper">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item h5">@yield('template_title')</li>
+                            @if(@isset($breadcrumbs))
+                                @foreach ($breadcrumbs as $breadcrumb)
+                                <li class="breadcrumb-item">
+                                    @if(isset($breadcrumb['link']))
+                                        <a href="{{ $breadcrumb['link'] == 'javascript:void(0)' ? $breadcrumb['link']:url($breadcrumb['link']) }}">
+                                            {{$breadcrumb['name']}}
+                                        </a>
+                                    @else
+                                        {{$breadcrumb['name']}}
+                                    @endif
+                                </li>
+                                @endforeach
+                            @endif
+                        </ol>
                     </div>
 
                     <!-- Content Row -->
-                    <!-- partial -->
                     <div class="main-panel">
                         <div class="content-wrapper">
-                            <div class="row">
-                                <div class="col-md-12 grid-margin">
-                                    <div class="row">
-                                        <div class="col-12 col-xl-8 mb-4 mb-xl-0">
-
-                                            <main class="py-4">
-                                                @yield('content')
-                                            </main>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div>
-
+                            @yield('content')
                         </div>
-                        <!-- content-wrapper ends -->
-                        <!-- partial:partials/_footer.html -->
-
-                        <!-- partial -->
                     </div>
                 </div>
-                <!-- /.container-fluid -->
+                <!-- /.Content Row -->
 
             </div>
             <!-- End of Main Content -->
@@ -121,19 +117,16 @@
         <i class="fas fa-angle-up"></i>
     </a>
 
-    <!-- Logout Modal-->
-
-
     <!-- Bootstrap core JavaScript-->
     <script src="{{asset('libs/jquery/jquery.min.js')}}"></script>
     <script src="{{asset('libs/bootstrap/js/bootstrap.js')}}"></script>
-
 
     <!-- Custom scripts for all pages-->
     <script src="{{asset('js/sb-admin-2.min.js')}}"></script>
 
     @stack("scripts")
-
+    @yield('js')
+    
 </body>
 
 </html>

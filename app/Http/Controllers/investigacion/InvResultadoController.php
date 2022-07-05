@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\investigacion;
 
-use App\Models\Aspectos;
+use App\Models\InvResultado;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
-class AspectosController extends Controller
+class InvResultadoController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -14,8 +15,8 @@ class AspectosController extends Controller
      */
     public function index()
     {
-        $aspecto=Aspectos::all();
-        return view('investigacion.aspectos.index',compact('aspecto'));
+        $resultados= InvResultado::all();
+        return view('investigacion.resultados.index',compact('resultados'));
     }
 
     /**
@@ -25,7 +26,7 @@ class AspectosController extends Controller
      */
     public function create()
     {
-        return view('investigacion.aspectos.create');
+        return view('investigacion.resultados.create');
     }
 
     /**
@@ -36,19 +37,19 @@ class AspectosController extends Controller
      */
     public function store(Request $request)
     {
-        $datosAspectos = request()->except('_token');
+        $datosResultados = request()->except('_token');
 
-         Aspectos::insert($datosAspectos);
-         return redirect()->route('aspectos.index');
+        InvResultado::insert($datosResultados);
+         return redirect()->route('investigacion-resultado.index');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\Aspectos  $aspectos
+     * @param  \App\Models\InvResultado  $InvResultado
      * @return \Illuminate\Http\Response
      */
-    public function show(Aspectos $aspectos)
+    public function show(InvResultado $investigacion_resultado)
     {
         //
     }
@@ -56,10 +57,10 @@ class AspectosController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\Aspectos  $aspectos
+     * @param  \App\Models\InvResultado  $InvResultado
      * @return \Illuminate\Http\Response
      */
-    public function edit(Aspectos $aspectos)
+    public function edit(InvResultado $investigacion_resultado)
     {
         //
     }
@@ -68,10 +69,10 @@ class AspectosController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Aspectos  $aspectos
+     * @param  \App\Models\InvResultado  $InvResultado
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Aspectos $aspectos)
+    public function update(Request $request, InvResultado $investigacion_resultado)
     {
         //
     }
@@ -79,12 +80,12 @@ class AspectosController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\Aspectos  $aspectos
+     * @param  \App\Models\InvResultado  $InvResultado
      * @return \Illuminate\Http\Response
      */
-    public function destroy(Aspectos $aspecto)
+    public function destroy(InvResultado $investigacion_resultado)
     {
-        $aspecto->delete();
-          return redirect('aspectos');
+        $investigacion_resultado->delete();
+          return redirect('investigacion-resultado');
     }
 }

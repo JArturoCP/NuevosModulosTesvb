@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\investigacion;
 
-use App\Models\inv_valores;
+use App\Models\investigacion\InvValor;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
-class InvValoresController extends Controller
+class InvValorController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -14,7 +15,7 @@ class InvValoresController extends Controller
      */
     public function index()
     {
-        $valor=inv_valores::all();
+        $valor=InvValor::all();
         return view('investigacion.valores.index',compact('valor'));
     }
 
@@ -39,17 +40,17 @@ class InvValoresController extends Controller
     {
          $datosValores = request()->except('_token');
 
-         inv_valores::insert($datosValores);
-         return redirect()->route('valores.index');
+         InvValor::insert($datosValores);
+         return redirect()->route('investigacion_valor.index');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\inv_valores  $inv_valores
+     * @param  \App\Models\InvValor  $InvValor
      * @return \Illuminate\Http\Response
      */
-    public function show(inv_valores $valore)
+    public function show(InvValor $investigacion_valor)
     {
         //
     }
@@ -57,41 +58,41 @@ class InvValoresController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\inv_valores  $inv_valores
+     * @param  \App\Models\InvValor  $InvValor
      * @return \Illuminate\Http\Response
      */
-    public function edit(inv_valores $valore)
+    public function edit(InvValor $investigacion_valor)
     {
-        $valore=inv_valores::findOrfail($id_valor);
+        $investigacion_valor=InvValor::findOrfail($id_valor);
 
-        return view('investigacion.valores.edit', compact('valore'));
+        return view('investigacion.valores.edit', compact('investigacion_valor'));
     }
 
     /**
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\inv_valores  $inv_valores
+     * @param  \App\Models\InvValor  $InvValor
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id_valor)
     {
         $datosValores = request()->except(['_token','_method']);
-        inv_valores::where('id_valor','=',$id_valor)->update($datosValores);
+        InvValor::where('id_valor','=',$id_valor)->update($datosValores);
 
-        $valor=inv_valores::all();
+        $valor=InvValor::all();
         return view('investigacion.valores.index',compact('valor'));
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\inv_valores  $inv_valores
+     * @param  \App\Models\InvValor  $InvValor
      * @return \Illuminate\Http\Response
      */
-    public function destroy(inv_valores $valore)
+    public function destroy(InvValor $investigacion_valor)
     {
-          $valore->delete();
-          return redirect('valores');
+          $investigacion_valor->delete();
+          return redirect('investigacion-valor');
     }
 }

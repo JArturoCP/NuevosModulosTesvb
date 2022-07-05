@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\investigacion;
 
 use App\Models\inv_evidencias;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
 class InvEvidenciasController extends Controller
 {

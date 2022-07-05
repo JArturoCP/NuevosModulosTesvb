@@ -1,11 +1,12 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\investigacion;
 
-use App\Models\invProtprod;
+use App\Models\InvProtProd\investigacion;
 use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
 
-class InvProtprodController extends Controller
+class InvProtProdController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -15,7 +16,7 @@ class InvProtprodController extends Controller
     public function index()
     {
         //
-        $prot=invProtprod::all();
+        $prot=InvProtProd::all();
        return view('investigacion.protprod.index',compact('prot'));
     }
 
@@ -41,17 +42,17 @@ class InvProtprodController extends Controller
         //
         $datosProt = request()->except('_token');
 
-        invProtprod::insert($datosProt);
-        return redirect()->route('protprod.index');
+        InvProtProd::insert($datosProt);
+        return redirect()->route('investigacion-protprod.index');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\invProtprod  $inv_protprod
+     * @param  \App\Models\InvProtProd  $inv_protprod
      * @return \Illuminate\Http\Response
      */
-    public function show(invProtprod $protprod)
+    public function show(InvProtProd $investigacion_protprod)
     {
         //
     }
@@ -59,14 +60,13 @@ class InvProtprodController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\invProtprod  $inv_protprod
+     * @param  \App\Models\InvProtProd  $inv_protprod
      * @return \Illuminate\Http\Response
      */
-    public function edit(invProtprod $protprod)
+    public function edit(InvProtProd $investigacion_protprod)
     {
         //
-        $protprod=invProtprod::findOrfail($id_protprod);
-
+        $investigacion_protprod=InvProtProd::findOrfail($id_protprod);
         return view('investigacion.protprod.edit', compact('protprod'));
     }
 
@@ -74,29 +74,29 @@ class InvProtprodController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\invProtprod  $inv_protprod
+     * @param  \App\Models\InvProtProd  $inv_protprod
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id_protprod)
     {
         //
         $datosProt = request()->except(['_token','_method']);
-        invProtprod::where('id_protprod','=',$id_protprod)->update($datosProt);
+        InvProtProd::where('id_protprod','=',$id_protprod)->update($datosProt);
 
-        $prot=invProtprod::all();
+        $prot=InvProtProd::all();
         return view('investigacion.protprod.index',compact('prot'));
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\invProtprod  $inv_protprod
+     * @param  \App\Models\InvProtProd  $inv_protprod
      * @return \Illuminate\Http\Response
      */
-    public function destroy(invProtprod $protprod)
+    public function destroy(InvProtProd $investigacion_protprod)
     {
         //
-        $protprod->delete();
-        return redirect('protprod');
+        $investigacion_protprod->delete();
+        return redirect('investigacion-protprod');
     }
 }
