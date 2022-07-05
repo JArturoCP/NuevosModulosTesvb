@@ -38,6 +38,5 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
     Route::resource('investigacion-rol',App\Http\Controllers\Investigacion\InvRolController::class);
     Route::resource('investigacion-protprod',App\Http\Controllers\Investigacion\InvProtProdController::class);
     Route::resource('evidencias',App\Http\Controllers\Investigacion\InvEvidenciasController::class);
-    Route::resource('informes-trimestrales',App\Http\Controllers\Investigacion\InvEvidenciasController::class);
-
+    Route::resource('investigacion-informe',App\Http\Controllers\InvInformeController::class);
 // });

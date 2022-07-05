@@ -33,17 +33,17 @@
                 <a class="collapse-item" href="{{route('evidencias.index')}}">Evidencias</a>
                 <a class="collapse-item" href="{{route('productose.index')}}">Productos</a>
                 <a class="collapse-item" href="{{route('protocolos.index')}}">Protocolos</a>
-                <a class="collapse-item" href="{{route('protprod.index')}}">Protprod</a>
-                <a class="collapse-item" href="{{route('resultados.index')}}">Resultados</a>
+                <a class="collapse-item" href="{{route('investigacion-protprod.index')}}">Protprod</a>
+                <a class="collapse-item" href="{{route('investigacion-resultado.index')}}">Resultados</a>
                 <h6 class="collapse-header">Administración:</h6>
                 <a class="collapse-item" href="{{route('investigacion-aspecto.index')}}">Aspectos</a>
                 <a class="collapse-item" href="{{route('convocatorias.index')}}">Cargar convocatora</a>
                 <a class="collapse-item" href="{{route('investigacion-aspecto.index')}}">Comité investigación</a>
-                <a class="collapse-item" href="{{route('informes-trimestrales.index')}}">Informes trimestrales</a>
+                <a class="collapse-item" href="{{route('investigacion-informe.index')}}">Informes trimestrales</a>
                 <a class="collapse-item" href="{{route('lineas.index')}}">Lineas</a>
                 <a class="collapse-item" href="{{route('plan-producto.index')}}">Productos academicos</a>
-                <a class="collapse-item" href="{{route('roles.index')}}">Roles</a>
-                <a class="collapse-item" href="{{route('investigacion-valores.index')}}">Valores</a>
+                <a class="collapse-item" href="{{route('investigacion-rol.index')}}">Roles</a>
+                <a class="collapse-item" href="{{route('investigacion-valor.index')}}">Valores</a>
             </div>
         </div>
     </li>
