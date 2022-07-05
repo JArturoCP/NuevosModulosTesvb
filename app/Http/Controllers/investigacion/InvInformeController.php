@@ -1,9 +1,11 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\investigacion;
 
 use Illuminate\Http\Request;
-use App\Models\InvInforme;
+use App\Http\Controllers\Controller;
+use App\Models\investigacion\InvInforme;
+
 
 class InvInformeController extends Controller
 {
