@@ -2,7 +2,7 @@
 @extends('layouts.template')
 
 @section('template_title')
-    Registrar Protocolo
+    Registrar protocolo
 @endsection
 
 @section('content')
@@ -54,13 +54,13 @@
                                                         <h5 class="title  mt-3">{{$protocolo->titulo}}</h5>
                                                         </a>
                                                         <p class="description "><br>
-                                                        <label  for="f_inicio">Fecha de Inicio</label>
+                                                        <label  for="f_inicio">Fecha de inicio</label>
 
                                                         <br>{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</p>
-                                                        <label for="f_fin">Fecha de Termino</label>
+                                                        <label for="f_fin">Fecha de termino</label>
                                                         <br>{{date("j-m-Y",strtotime($protocolo->f_fin))}}</p>
 
-                                                        <label for="">Linea</label>
+                                                        <label for="">Línea</label>
                                                         <br  value="{{$protocolo->id_linea}}">{{$protocolo->descripcion_l}}</p>
 
                                                     </div>
@@ -80,10 +80,10 @@
                                                             <div class="modal-dialog">
                                                                 <div class="modal-content">
                                                                     <div class="modal-header">
-                                                                        Eliminar Registro
+                                                                        Eliminar registro
                                                                     </div>
                                                                     <div class="modal-body">
-                                                                        Esta seguro de Eliminar este Registro?
+                                                                        ¿Esta seguro de eliminar este registro? El protocolo se borrara de forma permanente
                                                                     </div>
                                                                     <div class="modal-footer" >
                                                                         <form action="{{ route('protocolos.destroy', $protocolo->id_protocolo) }}" method="POST">

@@ -1,7 +1,7 @@
 @extends('layouts.template')
 
 @section('template_title')
-    Lineas
+    Líneas
 @endsection
 @section('css')
     <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
@@ -59,7 +59,7 @@
                                                                 Eliminar Registro
                                                             </div>
                                                             <div class="modal-body">
-                                                                Estas seguro? Se borrara de forma permanente
+                                                                ¿Esta seguro de eliminar este registro? La línea se borrara de forma permanente
                                                             </div>
                                                             <div class="modal-footer" >
                                                                 <form action="{{route('investigacion-linea.destroy',$linea->id_linea)}}" method="POST">
@@ -87,13 +87,16 @@
         </div>
     </div>
     @include("investigacion.lineas.create")
-   @if($errors->any())
+    
+@if($errors->any())
     @push("scripts")
-        <script type="text/javascript">
-            new bootstrap.Modal(document.getElementById('modal_lineas{{old("id_linea")}}')).show();
-        </script>
+            <script type="text/javascript">
+                new bootstrap.Modal(document.getElementById('modal_lineas{{old("id_linea")}}')).show();
+                new bootstrap.Modal(document.getElementById('modal_edit_lineas{{old("id_linea")}}')).show();
+            </script>
     @endpush
 @endif
+
 
 @endsection
 

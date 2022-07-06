@@ -1,15 +1,17 @@
 <?php
 
 namespace App\Http\Controllers\investigacion;
-
-use App\Models\inv_protocolos;
-use App\Models\inv_lineas;
-use App\Models\inv_actividades;
-use App\Models\User;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use App\Models\investigacion\InvLinea;
+use App\Models\investigacion\InvActividades;
+use App\Models\User;
+use Brian2694\Toastr\Facades\Toastr;
+use CreateInvLineasTable;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
-class InvProtocolosController extends Controller
+
+class InvProtocoloController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -19,14 +21,14 @@ class InvProtocolosController extends Controller
     public function index()
     {
 
-        $datosLineas=inv_linea::all();
+        $datosLineas=InvLinea::all();
         //$datosLineas=inv_lineas::join("inv_protocolos","inv_lineas.id_linea","=","inv_protocolos.id_linea")
           //  ->select("inv_lineas.descripcion_l")
             //->get();
         $Usuarios=User::join("inv_protocolo","inv_protocolo.id_investigador","=","users.id")
             ->get();
 
-        $protocolos=inv_protocolos::all();
+        $protocolos=InvProtocolo::all();
 
         return view('investigacion.protocolo.index',compact('protocolos',"datosLineas"));
     }
@@ -67,20 +69,20 @@ class InvProtocolosController extends Controller
 
         $datosProtocolos["archivo_pdf"]=$path;
 
-        inv_protocolos::create($datosProtocolos);
+        InvProtocolo::create($datosProtocolos);
         return redirect()->route('protocolos.index');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\inv_protocolos  $inv_protocolos
+     * @param  \App\Models\InvProtocolo $InvProtocol
      * @return \Illuminate\Http\Response
      */
-    public function show( inv_protocolos $protocolo)
+    public function show( InvProtocolo $protocolo)
     {
 
-        $actividades=inv_actividades::join("inv_protocolos","inv_protocolos.id_protocolo","inv_actividades.id_protocolo")
+        $actividades=inv_actividades::join("InvProtocol","inv_protocolos.id_protocolo","inv_actividades.id_protocolo")
 
             ->get();
 
@@ -90,10 +92,10 @@ class InvProtocolosController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\inv_protocolos  $inv_protocolos
+     * @param  \App\Models\InvProtocol  $inv_protocolos
      * @return \Illuminate\Http\Response
      */
-    public function edit(inv_protocolos $protocolo)
+    public function edit(InvProtocolo$protocolo)
     {
 
 
@@ -108,7 +110,7 @@ class InvProtocolosController extends Controller
      * @param  \App\Models\inv_protocolos  $inv_protocolos
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request,inv_protocolos $protocolo)
+    public function update(Request $request,InvProtocolo $protocolo)
     {
         $request->validate([
             'titulo' => 'required',
@@ -125,10 +127,10 @@ class InvProtocolosController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\inv_protocolos  $inv_protocolos
+     * @param  \App\Models\InvProtocol $inv_protocolos
      * @return \Illuminate\Http\Response
      */
-    public function destroy(inv_protocolos $protocolo)
+    public function destroy(InvProtocol $protocolo)
     {
         $protocolo->delete();
           return redirect('protocolos');

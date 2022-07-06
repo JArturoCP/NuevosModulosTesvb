@@ -8,7 +8,7 @@
 
                 <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal">&times;</button>
-                        <h4 class="modal-title">Editar Protocolo</h4>
+                        <h4 class="modal-title">Editar protocolo</h4>
                 </div>
                 <input type="hidden" name="id_protocolo" value="{{$protocolo->id_protocolo}}" >
 
@@ -26,14 +26,14 @@
                                                         {{ csrf_field() }}
                                                         {{ method_field('PATCH') }}
                                                         {{ Form::label('Titulo') }}
-                                                        <input type="text" name="titulo" value="{{$protocolo->titulo}}" class="form-control{{$errors->has('titulo') ? ' is-invalid' : ''}}" placeholder="Titulo">
+                                                        <input type="text" name="titulo" value="{{$protocolo->titulo}}" class="form-control{{$errors->has('titulo') ? ' is-invalid' : ''}}" placeholder="Título*">
 
                                                         {!! $errors->first('Titulo', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>
 
                                                     <div class="form-group">
                                                         {{ Form::label('Resumen') }}
-                                                        <input type="text" name="resumen" value="{{$protocolo->resumen}}" class="form-control{{$errors->has('resumen') ? ' is-invalid' : ''}}" placeholder="Resumen">
+                                                        <input type="text" name="resumen" value="{{$protocolo->resumen}}" class="form-control{{$errors->has('resumen') ? ' is-invalid' : ''}}" placeholder="Resumen*">
 
                                                         {!! $errors->first('Resumen', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>

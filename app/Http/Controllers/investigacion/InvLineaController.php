@@ -111,7 +111,7 @@ class InvLineaController extends Controller
 
         $datosLineas = request()->except(['_token','_method']);
         InvLinea::where('id_linea','=',$id_linea)->update($datosLineas);
-        Toastr::success('La linea ha sido editada correctamente','Exito');
+        Toastr::success('La línea ha sido editada correctamente','Exito');
         $lineas=InvLinea::all();
         return view('investigacion.lineas.index',compact('lineas'));
 
@@ -132,7 +132,7 @@ class InvLineaController extends Controller
         
             $linea=InvLinea::where('id_linea',$investigacion_linea->id_linea);
             $linea->delete();
-            Toastr::success('La linea ha sido borrada correctamente','Exito');
+            Toastr::success('La línea ha sido borrada correctamente','Exito');
             }
 
              return redirect()->route('investigacion-linea.index');
