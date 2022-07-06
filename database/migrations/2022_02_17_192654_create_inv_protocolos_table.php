@@ -14,7 +14,7 @@ class CreateInvProtocolosTable extends Migration
     public function up()
     {
         Schema::create('inv_protocolos', function (Blueprint $table) {
-            $table->increments('id_protocolo');
+            $table->id('id_protocolo');
             $table->text("titulo");
             $table->text("resumen");
             $table->date("f_inicio");

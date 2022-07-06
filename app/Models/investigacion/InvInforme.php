@@ -8,5 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 class InvInforme extends Model
 {
     use HasFactory;
+    protected $primaryKey = "id_informe";
     protected $fillable = ['fecha_inicio','fecha_fin','descripcion'];
 }

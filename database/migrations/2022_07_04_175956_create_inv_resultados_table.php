@@ -14,7 +14,7 @@ class CreateInvResultadosTable extends Migration
     public function up()
     {
         Schema::create('inv_resultados', function (Blueprint $table) {
-            $table->increments('id_resultado');
+            $table->id('id_resultado');
             $table->string('descripciom_r');
             $table->timestamps();
         });
