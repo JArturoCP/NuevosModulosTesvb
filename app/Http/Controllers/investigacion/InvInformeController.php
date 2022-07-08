@@ -16,7 +16,7 @@ class InvInformeController extends Controller
      */
     public function index()
     {
-        $informes = InvInforme::all();
+        $informes = InvInforme::orderBy('fecha_inicio','DESC')->get();
         return view('investigacion.informes.index', compact('informes'));
     }
 
@@ -61,7 +61,7 @@ class InvInformeController extends Controller
      */
     public function show($id)
     {
-       // dd('hola kionda');
+       
     }
 
     /**
@@ -109,6 +109,8 @@ class InvInformeController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $informe = InvInforme::find($id);
+        $informe->delete();
+        return redirect()->back();
     }
 }

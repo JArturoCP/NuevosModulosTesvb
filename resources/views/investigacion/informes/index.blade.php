@@ -5,73 +5,104 @@
 @endsection
 
 @section('content')
-  
-<div class="row">
 
-    @foreach($informes as $informe)
+
+    <div class="row mb-3 float-right">
+        <button type="button" data-toggle="modal" data-target="" class="btn btn-success btn-rounded btn-icon" class="p-3 border bg-light">
+            <i class="fas fa-plus-circle"></i>
+        </button>
+    </div>
+
+    <div class="row">
     
-
-            <div class="col-xl-6 col-md-6 mb-4">
-                <div class="card border-left-primary shadow h-100 py-2">
-                    <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                    Enero-Marzo</div>
-                                <div class="h5 mb-0 font-weight-bold text-gray-800">{{$informe->descripcion}}</div>
-                                <div class="card-body" >
-                                    <b>Fecha inicio</b><p>{{$informe->fecha_inicio}}</p>
-                                    <b>Fecha fin</b><p>{{$informe->fecha_fin}}</p>
-                                </div>   
-                            </div>
-                            <div class="col-auto">
-                                <i class="fas fa-calendar fa-2x text-gray-300"></i>
-                            </div>
-                        </div>
-                            <a href="#" class="btn btn-primary  float-right" data-toggle="modal" data-target="#modal-edit-informe{{$informe->id_informe}}">
-                                <span class="text ">Editar</span>
-                            </a>
-                    </div>
-                </div>
-            </div>
-
-            {{-- <form method="post" action="{{ route('games.store') }}">
-                <div class="form-group">
-                    @csrf
-                    <label for="country_name">Game Name:</label>
-                    <input type="text" class="form-control" name="name"/>
-                </div>
-                <div class="form-group">
-                    <label for="cases">Price :</label>
-                    <input type="text" class="form-control" name="price"/>
-                </div>
-                <button type="submit" class="btn btn-primary">Add Game</button>
-            </form> --}}
-
-            {{-- <div class="col-xl-6 col-md-6 mb-4">
-                <div class="card border-left-primary shadow h-100 py-2">
-                    <div class="card-body">
-                        <div class="row no-gutters align-items-center">
-                            <div class="col mr-2">
-                                <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                    Abril-Junio</div>
-                                
-                                <div class="card-body">
-                            
+        @foreach($informes as $informe)
+        
+                <div class="col-xl-6 col-md-6 mb-4">
+                    <div class="card border-left-primary shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                        {{ $informe->fecha_inicio->formatLocalized('%B') }} - {{ $informe->fecha_fin->formatLocalized('%B') }}
+                                    </div>
+                                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{$informe->descripcion}}</div>
+                                    <div class="card-body" >
+                                        <b>Fecha inicio</b><p>{{ucwords($informe->fecha_inicio->formatLocalized('%A %d %B %Y'))}}</p>
+                                        <b>Fecha fin</b><p>{{ucwords($informe->fecha_fin->formatLocalized('%A %d %B %Y'))}}</p>
+                                    </div>   
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-calendar fa-2x text-gray-300"></i>
                                 </div>
                             </div>
-                            <div class="col-auto">
-                                <i class="fas fa-calendar fa-2x text-gray-300"></i>
+                            <div class="row float-right">
+                                <button type="button" data-toggle="modal" data-target="#confirm-delete{{ $informe->id_informe }}" title="Eliminar" class="btn btn-danger btn-sm float-right ml-2 mr-2"><i class="fas fa-trash-alt"></i></button>
+                                    <div class="modal fade" id="confirm-delete{{ $informe->id_informe }}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        Eliminar Registro
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        ¿Esta seguro de eliminar este registro? El informe será borrarado de forma permanente
+                                                    </div>
+                                                    <div class="modal-footer" >
+                                                        <form action="{{route('investigacion-informe.destroy',$informe->id_informe)}}" method="POST">
+                                                            <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
+                                                                {{ csrf_field() }}
+                                                                {{ method_field('DELETE') }}
+                                                            <button type="submit" class="btn btn-danger " >Sí, Eliminar</button>
+                                                            </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    </div>
+
+                                <a class="btn btn-primary mr-2" data-toggle="modal" data-target="#modal-edit-informe{{$informe->id_informe}}">
+                                    <span class="text ">Editar</span>
+                                </a>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div> --}}
-            @include("investigacion.informes.edit")
-            
-    @endforeach
+                {{-- <form method="post" action="{{ route('games.store') }}">
+                    <div class="form-group">
+                        @csrf
+                        <label for="country_name">Game Name:</label>
+                        <input type="text" class="form-control" name="name"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="cases">Price :</label>
+                        <input type="text" class="form-control" name="price"/>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Game</button>
+                </form> --}}
+    
+                {{-- <div class="col-xl-6 col-md-6 mb-4">
+                    <div class="card border-left-primary shadow h-100 py-2">
+                        <div class="card-body">
+                            <div class="row no-gutters align-items-center">
+                                <div class="col mr-2">
+                                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                        Abril-Junio</div>
+                                    
+                                    <div class="card-body">
+                                
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <i class="fas fa-calendar fa-2x text-gray-300"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> --}}
+                @include("investigacion.informes.edit")
+        @endforeach
+    
+    </div>
 
-</div>
+
 
 
 

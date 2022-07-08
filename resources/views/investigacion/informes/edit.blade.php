@@ -18,14 +18,14 @@
                         <div class="row">
                             <div class="col-6">
                                 <label for="date">Fecha de inicio</label>
-                                <input type="date" name="fecha_inicio" id="fecha_inicio" class="form-control" style="width: 100%; display: inline;">
+                                <input type="date" name="fecha_inicio" id="fecha_inicio" value="{{$informe->fecha_inicio->format('Y-m-d')}}" class="form-control" style="width: 100%; display: inline;">
                                 @if(old('id_informe')==$informe->id_informe)
                                     @error('fecha_inicio') <div class="alert alert-danger">{{ $message }}</div> @enderror
                                 @endif
                             </div>
                             <div class="col-6">
                                 <label for="date">Fecha fin</label>
-                                <input type="date" name="fecha_fin" id="fecha_fin" class="form-control" style="width: 100%; display: inline;">
+                                <input type="date" name="fecha_fin" id="fecha_fin" value="{{$informe->fecha_fin->format('Y-m-d')}}" class="form-control" style="width: 100%; display: inline;">
                                 @if(old('id_informe')==$informe->id_informe)
                                     @error('fecha_fin') <div class="alert alert-danger">{{ $message }}</div> @enderror
                                 @endif
@@ -33,7 +33,8 @@
                         </div>
                         <br>
                         <label for="descripcion">Descripción</label>
-                        <textarea name="descripcion" id="descripcion" cols="50" rows="4"></textarea>
+                        <textarea name="descripcion" id="descripcion" value="{{$informe->descripcion}}" cols="50" rows="4"> {{$informe->descripcion}} </textarea>
+                        {{-- <input type="text" name="descripcion" id="descripcion" value="{{$informe->descripcion}}" cols="50" rows="4"></textarea> --}}
                         @if(old('id_informe')==$informe->id_informe)
                             @error('descripcion') <div class="alert alert-danger">{{ $message }}</div> @enderror
                         @endif
