@@ -6,7 +6,7 @@
 @endsection
 
 @section('content')
-<h1 class="h3 mb-0 text-gray-800">Protocolos</h1>
+
 
     <div class="container-fluid">
             <div class="row">
@@ -20,7 +20,7 @@
                                 </span>
 
 
-                                <button type="button" title="Agregar Protocolo" data-toggle="modal" data-target="#modal_prot" class="btn btn-success btn-rounded btn-icon">
+                                <button type="button" title="Agregar nuevo protocolo" data-toggle="modal" data-target="#modal_prot" class="btn btn-success btn-rounded btn-icon">
                                 <i class="fas fa-plus-circle"></i>
                                 </button>
                             </div>
@@ -31,15 +31,23 @@
                             </div>
                         @endif
                     <!--body-->
-
-                            <div class="card-body"  >
-
+                            <div class="card-body"  >                            
                                     @if (session('success'))
                                     <div class="alert alert-success" role="success">
                                     {{ session('success') }}
                                     </div>
-                                    @endif
-                                    <div class="row">
+                                    @endif          
+                                    <table id="table-lineas" class="table table-striped hover" style="width:100%">
+                                        <thead>
+                                            <tr>
+                                            <th class="text-center">#</th>
+                                            <th>Descripción del protocolo</th>
+                                            <th class="text-center">Acciones</th>
+            
+                                            </tr>
+                                        </thead>
+            
+                                         <tbody>              
                                         @foreach ($protocolos as $protocolo)
                                         <div class="col-md-4">
 
@@ -49,9 +57,9 @@
 
                                                     <p class="card-text">
                                                     <div class="author">
-                                                        <a href="{{ route('protocolos.show', $protocolo->id_protocolo) }}">
+                                                        <a href="{{ route('protocolos.show', $protocolo -> $id_protocolo) }}">
 
-                                                        <h5 class="title  mt-3">{{$protocolo->titulo}}</h5>
+                                                        <h5 class="title  mt-3">{{$protocolo->$titulo}}</h5>
                                                         </a>
                                                         <p class="description "><br>
                                                         <label  for="f_inicio">Fecha de inicio</label>
@@ -92,19 +100,18 @@
                                                                             {{ method_field('DELETE') }}
                                                                             <button type="submit" class="btn btn-danger " >Eliminar</button>
                                                                         </form>
-                                                                    </div>
+                                                                    </div>                                                               
                                                                 </div>
                                                             </div>
                                                         </div>
-
                                                     </div>
-                                                </div>
+                                                </div>                                          
                                         </div>
                                     </div>
                                             @endforeach
                                     </div>
+                                </table>
                                 </div><!--end card user-->
-
                             </div>
                         </form>
                     </div>
@@ -113,7 +120,7 @@
         </div>
     </div>
 
-<!-- @include("investigacion.protocolos.create") -->
+@include("investigacion.protocolos.create")
 
 @if($errors->any())
             @push("scripts")
@@ -130,4 +137,46 @@
         </script>
     @endpush
 @endif
+@endsection
+
+
+@section('js')
+<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
+<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+{!! Toastr::message() !!}
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
+
+
+<script type="text/javascript">
+    $(document).ready( function () {
+        $('#table-protocolo').DataTable({
+            pageLength : 5,
+            lengthMenu: [[5, 10, 20, -1], [5, 10, 20, 'Todos']],
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/Spanish.json"
+            },
+        });
+    });
+
+    $('.eliminar-linea').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Esta seguro de eliminar este registro?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Eliminar'
+            }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
+    
+    
+</script>
 @endsection

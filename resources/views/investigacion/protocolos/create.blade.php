@@ -6,9 +6,8 @@
         <!-- Modal content-->
         <form method="POST" action="{{ route('protocolos.store') }}"  role="form" enctype="multipart/form-data">
             <div class="modal-content">
-
             <div class="modal-header">
-                    < <h5 class="modal-title" id="exampleModalLongTitle">Agregar nuevo</h5>
+                     <h5 class="modal-title" id="exampleModalLongTitle">Agregar nuevo protocolo</h5>
                     <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                 </div>
                 <div class="modal-body">
@@ -81,6 +80,7 @@
 
                                                             </div>
                                                         </div>
+                                                        
 
                                                     <div class="form-group">
 
@@ -104,7 +104,7 @@
                     </section>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-default" data-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>
             </div>

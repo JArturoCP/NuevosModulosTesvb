@@ -34,7 +34,7 @@
                             <thead>
                                 <tr>
                                 <th class="text-center">#</th>
-                                <th>Descripción</th>
+                                <th>Descripción de la línea</th>
                                 <th class="text-center">Acciones</th>
 
                                 </tr>
