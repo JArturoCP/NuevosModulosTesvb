@@ -14,4 +14,8 @@ class InvAspecto extends Model
     static $rules = [
 		'descripcion_a' => 'required',
     ];
+
+    public function aspectosValores(){
+      return $this->hasMany(InvAspeval::class, 'id_aspecto');
+  }
 }

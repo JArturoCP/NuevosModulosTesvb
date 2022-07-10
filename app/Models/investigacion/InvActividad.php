@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Models\investigacion;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class InvActividad extends Model
+{
+    use HasFactory;
+    protected $table="inv_actividades";
+    protected $primaryKey="id_actividad";
+    protected $fillable=['id_protocolo','descripcion','f_inicial','f_final','monto_solicitado'];
+
+    static $rules = [
+		'descripcion' => 'required',
+        'f_inicial' => 'required',
+        'f_final' => 'required',
+        'monto_solicitado' =>'required',
+    ];
+
+    public function protocolo(){
+        return $this->belongsTo(InvProtocolo::class, 'id_protocolo');
+    }
+}
