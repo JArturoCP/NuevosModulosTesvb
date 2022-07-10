@@ -3,7 +3,7 @@
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form method="POST" action="{{ route('actividades.store') }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('investigacion-actividad.store') }}"  role="form" enctype="multipart/form-data">
             <div class="modal-content">
 
             <div class="modal-header">
@@ -34,19 +34,6 @@
                                                         @if($errors->has('monto_solicitado')) {{--creacion de un span en caso de existir error--}}
                                                         <span class="text-danger">{{ $errors->first('monto_solicitado') }}</span>
                                                         @endif
-                                                    </div>
-
-                                                    <div class="form-group">
-                                                        <div class="form-row mt-3">
-                                                            <div class="col">
-
-                                                                <label for="estado_civil">Nombre Protocolo</label>
-                                                                <select name="id_protocolo" class="form-control{{$errors->has('id_protocolo') ? ' is-invalid' : ''}}" placeholder="Protocolo"  readonly>
-                                                                    <option value="{{$protocolo->id_protocolo}}" >{{$protocolo->titulo}}</option>
-                                                                </select>
-
-                                                            </div>
-                                                        </div>
                                                     </div>
 
                                                     <div class="form-group">
