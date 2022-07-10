@@ -14,7 +14,7 @@ class CreateInvConvocatoriasTable extends Migration
     public function up()
     {
         Schema::create('inv_convocatorias', function (Blueprint $table) {
-            $table->increments('id_convocatoria');
+            $table->bigIncrements('id_convocatoria');
             $table->date("fecha_inicio");
             $table->date("fecha_fin");
             $table->text("observaciones");

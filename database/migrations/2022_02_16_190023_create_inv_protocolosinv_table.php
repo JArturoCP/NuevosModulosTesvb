@@ -14,11 +14,21 @@ class CreateInvProtocolosinvTable extends Migration
     public function up()
     {
         Schema::create('inv_protocolosinvs', function (Blueprint $table) {
-            $table->increments('id_protocoloinv');
-            $table->BigInteger("id_protocolo");
-            $table->BigInteger("id_ivestigador");
+            $table->bigIncrements('id_protocoloinv');
+            $table->BigInteger('id_protocolo')->unsigned()->index();
+            $table->BigInteger('id_investigador')->unsigned()->index();
             $table->timestamps();
             $table->softDeletes();
+
+            $table->foreign('id_protocolo')
+                    ->references('id_protocolo')
+                    ->on('inv_protocolos')
+                    ->onDelete('cascade')->onUpdate('cascade');
+            $table->foreign('id_investigador')
+                    ->references('id_investigador')
+                    ->on('inv_investigadores')
+                    ->onDelete('cascade')->onUpdate('cascade');
+            
         });
     }
 

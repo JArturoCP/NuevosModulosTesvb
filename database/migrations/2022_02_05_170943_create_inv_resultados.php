@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateInvEvidenciasTable extends Migration
+class CreateInvResultados extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,11 @@ class CreateInvEvidenciasTable extends Migration
      */
     public function up()
     {
-        Schema::create('inv_evidencias', function (Blueprint $table) {
-            $table->increments('id_evidencia');
-            $table->string("descripcion_ev",250);
-            $table->BigInteger("id_producto");
+        Schema::create('inv_resultados', function (Blueprint $table) {
+            $table->bigIncrements('id_resultado');
+            $table->string("descripcion_r",250);
             $table->timestamps();
-            $table->softDeletes();
+            $table->softDeletes();           
         });
     }
 
@@ -29,6 +28,6 @@ class CreateInvEvidenciasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('inv_evidencias');
+        Schema::dropIfExists('inv_resultados');
     }
 }

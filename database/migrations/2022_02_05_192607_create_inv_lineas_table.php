@@ -4,21 +4,23 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateInvValoresTable extends Migration
+class CreateInvLineasTable extends Migration
 {
 
     public function up()
     {
-        Schema::create('inv_valores', function (Blueprint $table) {
-            $table->increments('id_valor');
-            $table->string('descripcion_v', 250);
+        Schema::create('inv_lineas', function (Blueprint $table) {
+            $table->bigIncrements('id_linea');
+            $table->string("descripcion_l",250);
+            $table->biginteger("id_carrera");
             $table->timestamps();
             $table->softDeletes();
         });
     }
 
+
     public function down()
     {
-        Schema::dropIfExists('inv_valores');
+        Schema::dropIfExists('invLineas');
     }
 }
