@@ -2,16 +2,16 @@
 
 namespace App\Http\Controllers\investigacion;
 
-use App\Models\InvRoles;
+use App\Models\InvRol;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
-class InvRolesController extends Controller
+class InvRolController extends Controller
 {
 
     public function index()
     {
-        $datos['roles']=InvRoles::paginate(10); 
+        $datos['roles']=InvRol::paginate(10); 
         return view("investigacion.roles.index",$datos);
         
     }
@@ -30,24 +30,24 @@ class InvRolesController extends Controller
 
         $datosRol=request()->except('_token');
 
-        invRoles::insert($datosRol);
+        InvRol::insert($datosRol);
 
-        return redirect('roles');
+        return redirect('investigacion-rol');
 
         
     }
 
 
-    public function show(InvRoles $invRoles)
+    public function show(InvRol $investigacion_rol)
     {
         //
     }
  
-    public function edit( $id_rol)
+    public function edit($id_rol)
     {
         //
         dd('dd');
-        $rol= InvRoles::findOrFaild($id_rol);
+        $rol= InvRol::findOrFaild($id_rol);
 
         return view('investigacion.roles.edit',compact('rol'));
 
@@ -55,7 +55,7 @@ class InvRolesController extends Controller
     }
 
 
-    public function update(Request $request, InvRoles $invRoles)
+    public function update(Request $request, InvRol $investigacion_rol)
     {
         //
     }
@@ -65,8 +65,8 @@ class InvRolesController extends Controller
     {
         
         
-        invRoles::destroy($id_rol);
-        return redirect('roles');
+        InvRol::destroy($id_rol);
+        return redirect('investigacion-rol');
     } 
 }
 
