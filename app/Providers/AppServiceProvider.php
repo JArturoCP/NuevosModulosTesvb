@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
+use Carbon\Carbon;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -25,6 +26,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
+        /* Funciones para generar fechas en español*/
+        Carbon::setLocale('es');
+        Carbon::setUTF8(true);
+        setlocale(LC_ALL, 'es_MX', 'es', 'ES');  
     }
 }
