@@ -14,17 +14,31 @@ class CreateInvProtocolosTable extends Migration
     public function up()
     {
         Schema::create('inv_protocolos', function (Blueprint $table) {
-            $table->id('id_protocolo');
+            $table->bigIncrements('id_protocolo');
             $table->text("titulo");
             $table->text("resumen");
             $table->date("f_inicio");
             $table->date("f_fin");
-            $table->biginteger("id_linea");
             $table->string("archivo_pdf",250);
-            $table->biginteger("id_investigador");
+            $table->biginteger("id_convocatoria")->unsigned()->index();
+            $table->biginteger("id_investigador")->unsigned()->index();
             $table->string("clave_registro",250);
             $table->timestamps();
             $table->softDeletes();
+
+            $table->foreign('id_linea')
+                    ->references("id_linea")
+                    ->on("inv_lineas")
+                    ->onDelete('cascade')->onUpdate('cascade');
+            $table->foreign('id_investigador')
+                    ->references("id_investigador")
+                    ->on("inv_investigadores")
+                    ->onDelete('cascade')->onUpdate('cascade');
+            $table->foreign('id_convocatoria')
+                    ->references("id_convocatoria")
+                    ->on("inv_convocatorias")
+                    ->onDelete('cascade')->onUpdate('cascade');
+            
         });
     }
 

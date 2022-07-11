@@ -1,13 +1,17 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\investigacion;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class InvResultado extends Model
 {
-    protected $table = 'inv_resultados';
-    protected $primaryKey = 'id_resultado';
     use HasFactory;
+    protected $table="inv_resultados";
+    protected $primaryKey = 'id_resultado';
+
+    public function evaluacion(){
+        return $this->hasOne(InvEvaluacion::class, 'id_evaluacion');
+    }
 }

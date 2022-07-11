@@ -1,10 +1,10 @@
 
 
-    <div class="modal fade" id="modal-edit{{ $actividade->id_actividad}}" role="dialog">
+    <div class="modal fade" id="modal-edit{{ $actividad->id_actividad}}" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form method="POST"  action="{{url('/actividades/'.$actividade->id_actividad)}}" role="form" enctype="multipart/form-data">
+        <form method="POST"  action="{{ route('investigacion-actividad.edit', $actividad->id_actividad) }}" role="form" enctype="multipart/form-data">
             <div class="modal-content">
 
             <div class="modal-header">
@@ -26,19 +26,19 @@
                                                     {{ csrf_field() }}
                                                     {{ method_field('PATCH') }}
                                                         {{ Form::label('Descripcion') }}
-                                                        <input type="text" name="descripcion" value="{{ $actividade->descripcion}}" class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}" placeholder="descripcion">
+                                                        <input type="text" name="descripcion" value="{{ $actividad->descripcion}}" class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}" placeholder="descripcion">
 
                                                         {!! $errors->first('Descripcion', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>
                                                     <div class="form-group">
                                                         {{ Form::label('Monto Solicitado') }}
-                                                        <input type="text " name="monto_solicitado" value="{{ $actividade->monto_solicitado}}" class="form-control{{$errors->has('monto_solicitado') ? ' is-invalid' : ''}}" placeholder="Monto">
+                                                        <input type="text " name="monto_solicitado" value="{{ $actividad->monto_solicitado}}" class="form-control{{$errors->has('monto_solicitado') ? ' is-invalid' : ''}}" placeholder="Monto">
 
                                                         {!! $errors->first('Monto Solicitado', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>
                                                     <div class="form-group">
                                                         {{ Form::label('id protocolo') }}
-                                                        <input type="text " name="id_protocolo" value="{{ $actividade->id_protocolo}}" class="form-control{{$errors->has('id_protocolo') ? ' is-invalid' : ''}}" placeholder="id_protocolo">
+                                                        <input type="text " name="id_protocolo" value="{{ $actividad->id_protocolo}}" class="form-control{{$errors->has('id_protocolo') ? ' is-invalid' : ''}}" placeholder="id_protocolo">
 
                                                         {!! $errors->first('id protocolo', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>
@@ -46,13 +46,13 @@
                                                         <div class="form-row mt-3">
                                                             <div class="col">
                                                                 {{ Form::label('Fecha de Inicio') }}
-                                                                <input type="date" name="f_inicial" value="{{ $actividade->f_inicial}}" class="form-control{{$errors->has('f_inicial') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
+                                                                <input type="date" name="f_inicial" value="{{ $actividad->f_inicial}}" class="form-control{{$errors->has('f_inicial') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
 
                                                                 {!! $errors->first('Fecha de Inicio', '<div class="invalid-feedback">:message</p>') !!}
                                                             </div>
                                                             <div class="col">
                                                                 {{ Form::label('Fecha Final') }}
-                                                                <input type="date" name="f_final" value="{{ $actividade->f_final}}" class="form-control{{$errors->has('f_final') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
+                                                                <input type="date" name="f_final" value="{{ $actividad->f_final}}" class="form-control{{$errors->has('f_final') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
 
                                                                 {!! $errors->first('Fecha Final', '<div class="invalid-feedback">:message</p>') !!}
                                                             </div>

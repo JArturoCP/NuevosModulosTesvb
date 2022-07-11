@@ -10,7 +10,7 @@ class CreateInvRolesTable extends Migration
     public function up()
     {
         Schema::create('inv_roles', function (Blueprint $table) {
-            $table->id('id_rol');
+            $table->bigIncrements('id_rol');
             $table->string("descripcion_r",250);
             $table->timestamps();
             $table->softDeletes();           

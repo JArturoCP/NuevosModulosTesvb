@@ -10,7 +10,7 @@ class CreateInvLineasTable extends Migration
     public function up()
     {
         Schema::create('inv_lineas', function (Blueprint $table) {
-            $table->id('id_linea');
+            $table->bigIncrements('id_linea');
             $table->string("descripcion_l",250);
             $table->biginteger("id_carrera");
             $table->timestamps();

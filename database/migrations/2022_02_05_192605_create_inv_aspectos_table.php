@@ -14,7 +14,7 @@ class CreateInvAspectosTable extends Migration
     public function up()
     {
         Schema::create('inv_aspectos', function (Blueprint $table) {
-            $table->increments('id_aspecto');
+            $table->bigIncrements('id_aspecto');
             $table->string("descripcion_a",250);
             $table->timestamps();
             $table->softDeletes();
