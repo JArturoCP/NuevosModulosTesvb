@@ -30,22 +30,22 @@ class InvProtocolo extends Model
         return $this->belongsToMany(InvInvestigador::class, 'inv_protocolosinvs', 'id_protocolo', 'id_investigador');
     }
 
-    //investigador responsable de protocolo
-    public function investigador(){
-        return $this->belongsTo(InvInvestigador::class, 'id_investigador');
-    }
-
-    public function asignacionEvaluacionInvestigadores()
+    public function asignacionEvaluacion()
     {
-        return $this->belongsToMany(InvInvestigador::class, 'inv_asignaeva', 'id_protocolo', 'id_investigador');
-    }
-
-    public function evaluaciones(){
-        return $this->hasMany(InvEvaluacion::class, 'id_evaluacion');
+        return $this->morphOne(InvAsignaeva::class, 'propietario');
     }
 
     public function convocatoria(){
         return $this->belongsTo(InvConvocatoria::class, 'id_convocatoria');
+    }
+
+    public function informeFinal(){
+        return $this->hasOne(InvInformeFinal::class, 'id_protocolo');
+    }
+
+    public function documento()
+    {
+        return $this->morphOne(InvDocumento::class, 'propietario');
     }
     
 
