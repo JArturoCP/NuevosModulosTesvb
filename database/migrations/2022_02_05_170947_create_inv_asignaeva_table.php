@@ -10,15 +10,12 @@ class CreateInvAsignaevaTable extends Migration
     {
         Schema::create('inv_asignaeva', function (Blueprint $table) {
             $table->bigIncrements('id_asignaeva');
-            $table->BigInteger('id_protocolo')->unsigned()->index();
+            $table->integer('id_propietario')->nullable()->unsigned();
+            $table->string('tipo_propietario');
             $table->BigInteger('id_investigador')->unsigned()->index();
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('id_protocolo')
-                    ->references('id_protocolo')
-                    ->on('inv_protocolos')
-                    ->onDelete('cascade')->onUpdate('cascade');
             $table->foreign('id_investigador')
                     ->references('id_investigador')
                     ->on('inv_investigadores')

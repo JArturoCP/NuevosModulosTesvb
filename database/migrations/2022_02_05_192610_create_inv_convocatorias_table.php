@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateInvResultadosTable extends Migration
+class CreateInvConvocatoriasTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,16 @@ class CreateInvResultadosTable extends Migration
      */
     public function up()
     {
-        Schema::create('inv_resultados', function (Blueprint $table) {
-            $table->id('id_resultado');
-            $table->string('descripciom_r');
+        Schema::create('inv_convocatorias', function (Blueprint $table) {
+            $table->bigIncrements('id_convocatoria');
+            $table->date("fecha_inicio");
+            $table->date("fecha_fin");
+            $table->text("observaciones");
             $table->timestamps();
+            $table->softDeletes();
         });
     }
+    
 
     /**
      * Reverse the migrations.
@@ -27,6 +31,6 @@ class CreateInvResultadosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('inv_resultados');
+        Schema::dropIfExists('inv_convocatorias');
     }
 }

@@ -12,9 +12,9 @@ class CreateInvInvestigadoresTable extends Migration
         Schema::create('inv_investigadores', function (Blueprint $table) 
         {
             $table->bigIncrements('id_investigador');
-            $table->integer('id_usuario')->default('0')->unsigned();
-            $table->biginteger('id_rol')->unsigned();
             $table->integer('id_periodo')->index();
+            $table->biginteger('id_rol')->unsigned();
+            $table->integer('id_usuario')->default('0')->unsigned();
             $table->timestamps();
             $table->softDeletes();
             
@@ -26,10 +26,6 @@ class CreateInvInvestigadoresTable extends Migration
                     ->references('id_rol')
                     ->on('inv_roles')
                     ->onDelete('cascade')->onUpdate('cascade');
-            // $table->foreign('id_periodo')
-            //         ->references('id_periodo')
-            //         ->on('gnral_periodos')
-            //         ->onDelete('cascade')->onUpdate('cascade');
         });
     }
 
