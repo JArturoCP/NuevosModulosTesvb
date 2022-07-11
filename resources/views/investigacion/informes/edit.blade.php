@@ -33,7 +33,7 @@
                         </div>
                         <br>
                         <label for="descripcion">Descripción</label>
-                        <textarea name="descripcion" id="descripcion" value="{{$informe->descripcion}}" cols="50" rows="4"> {{$informe->descripcion}} </textarea>
+                        <textarea name="descripcion" id="descripcion" cols="50" rows="4"> {{$informe->descripcion}} </textarea>
                         {{-- <input type="text" name="descripcion" id="descripcion" value="{{$informe->descripcion}}" cols="50" rows="4"></textarea> --}}
                         @if(old('id_informe')==$informe->id_informe)
                             @error('descripcion') <div class="alert alert-danger">{{ $message }}</div> @enderror

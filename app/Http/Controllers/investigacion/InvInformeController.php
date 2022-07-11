@@ -16,7 +16,7 @@ class InvInformeController extends Controller
      */
     public function index()
     {
-        $informes = InvInforme::orderBy('fecha_inicio','DESC')->get();
+        $informes = InvInforme::orderBy('fecha_inicio','ASC')->get();
         return view('investigacion.informes.index', compact('informes'));
     }
 
@@ -61,7 +61,7 @@ class InvInformeController extends Controller
      */
     public function show($id)
     {
-       
+
     }
 
     /**
@@ -89,15 +89,13 @@ class InvInformeController extends Controller
             'fecha_fin' => 'required',
             'descripcion' => 'required'
         ]);
-
-        $informe = InvInforme::find($id);
-
-        $informe->update([
-        'fecha_inicio' => $request->fecha_inicio,
-        'fecha_fecha' => $request->fecha_fin,
-        'descripcion' => $request->descripcion
+        
+        InvInforme::where('id_informe',$request->id_informe)->update([
+            'fecha_fin' => $request->fecha_fin,
+            'fecha_inicio' => $request->fecha_inicio,
+            'descripcion' => $request->descripcion
         ]);
-
+        
         return redirect()->back();
     }
 
