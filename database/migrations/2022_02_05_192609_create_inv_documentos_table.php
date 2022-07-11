@@ -15,8 +15,8 @@ class CreateInvDocumentosTable extends Migration
     {
         Schema::create('inv_documentos', function (Blueprint $table) {
             $table->bigIncrements('id_documento');
-            $table->integer('id_propietario')->nullable()->unsigned();
-            $table->string('tipo_propietario');
+            $table->integer('propietario_id')->nullable()->unsigned();
+            $table->string('propietario_type');
             $table->string('nombre',255);
             $table->string('mime')->nullable();
             $table->integer('size')->unsigned()->nullable();

@@ -14,7 +14,7 @@ class CreateInvInformesprotsTable extends Migration
     public function up()
     {
         Schema::create('inv_informesprots', function (Blueprint $table) {
-            $table->BigInteger('id_informeprot')->unsigned()->index();
+            $table->bigIncrements('id_informeprot');
             $table->bigInteger('id_protocolo')->unsigned()->index();
             $table->bigInteger('id_informe')->unsigned()->index();
             $table->date("fecha");
