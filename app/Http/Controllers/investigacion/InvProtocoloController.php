@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\investigacion;
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvLinea;
-use App\Models\investigacion\inv_actividades;
+use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -25,6 +25,7 @@ class InvProtocoloController extends Controller
         $protocolos=InvProtocolo::all();
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
+            
         ];
         return view('investigacion\protocolos\index',['breadcrumbs' => $breadcrumbs, 'protocolos' => $protocolos,'datosLineas'=>$datosLineas]);
     }
@@ -36,6 +37,7 @@ class InvProtocoloController extends Controller
      */
     public function create()
     {
+
 
     }
 
@@ -51,8 +53,8 @@ class InvProtocoloController extends Controller
         $request->validate([
             'titulo' => 'required',
             'resumen' => 'required',
-            'f_inicio' => 'required|before_or_equal:f_fin',
-            'f_fin' => 'required|after_or_equal:f_inicio',
+            'f_inicio' => 'required|before_or_equal:f_final',
+            'f_final' => 'required|after_or_equal:f_inicio',
             'archivo_pdf' => 'required','max:5120',
 
         ]);
@@ -78,7 +80,7 @@ class InvProtocoloController extends Controller
     public function show( InvProtocolo $protocolo)
     {
 
-        $actividades=inv_actividades::join("inv_protocolos","inv_protocolos.id_protocolo","inv_actividades.id_protocolo")
+        $actividades=InvActividad::join("inv_protocolos","inv_protocolos.id_protocolo","inv_actividades.id_protocolo")
 
             ->get();
 
@@ -112,7 +114,7 @@ class InvProtocoloController extends Controller
             'titulo' => 'required',
             'resumen' => 'required',
             'f_inicio' => 'required',
-            'f_fin' => 'required',
+            'f_final' => 'required',
             'archivo_pdf' => 'required','max:5120',
 
         ]);

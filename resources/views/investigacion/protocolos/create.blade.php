@@ -31,7 +31,7 @@
 
                                                     <div class="form-group">
                                                     <label for="resumen">Resumen</label>
-                                                        <textarea  type="text" name="resumen" class="form-control{{$errors->has('resumen') ? ' is-invalid' : ''}}" placeholder="Resumen" rows="3"></textarea>
+                                                        <textarea  type="text" name="resumen" class="form-control{{$errors->has('resumen') ? ' is-invalid' : ''}}" placeholder="Resumen*" rows="3"></textarea>
 
 
                                                     @if ($errors->has('resumen'))
@@ -73,7 +73,7 @@
                                                             </div>
                                                             <div class="col">
                                                                 {{ Form::label('Fecha Final') }}
-                                                                <input type="date" min="2022-09-01" max="2023-02-28" name="f_fin" class="form-control{{$errors->has('f_fin') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
+                                                                <input type="date" min="2022-09-01" max="2023-02-28" name="f_final" class="form-control{{$errors->has('f_final') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
                                                                 @if($errors->has('f_fin')) {{--creacion de un span en caso de existir error--}}
                                                                 <span class="text-danger">{{ $errors->first('f_fin') }}</span>
                                                                 @endif

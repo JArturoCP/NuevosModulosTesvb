@@ -37,17 +37,10 @@
                                     {{ session('success') }}
                                     </div>
                                     @endif          
-                                    <table id="table-lineas" class="table table-striped hover" style="width:100%">
-                                        <thead>
-                                            <tr>
-                                            <th class="text-center">#</th>
-                                            <th>Descripción del protocolo</th>
-                                            <th class="text-center">Acciones</th>
+                                    
             
-                                            </tr>
-                                        </thead>
-            
-                                         <tbody>              
+                                     <tbody>            
+          
                                         @foreach ($protocolos as $protocolo)
                                         <div class="col-md-4">
 
@@ -57,16 +50,16 @@
 
                                                     <p class="card-text">
                                                     <div class="author">
-                                                        <a href="{{ route('protocolos.show', $protocolo -> $id_protocolo) }}">
+                                                        <a href="{{ route('protocolos.show', $protocolo->id_protocolo) }}">
 
-                                                        <h5 class="title  mt-3">{{$protocolo->$titulo}}</h5>
+                                                        <h5 class="title  mt-3">{{$protocolo->titulo}}</h5>
                                                         </a>
                                                         <p class="description "><br>
                                                         <label  for="f_inicio">Fecha de inicio</label>
 
                                                         <br>{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</p>
-                                                        <label for="f_fin">Fecha de termino</label>
-                                                        <br>{{date("j-m-Y",strtotime($protocolo->f_fin))}}</p>
+                                                        <label for="f_final">Fecha de termino</label>
+                                                        <br>{{date("j-m-Y",strtotime($protocolo->f_final))}}</p>
 
                                                         <label for="">Línea</label>
                                                         <br  value="{{$protocolo->id_linea}}">{{$protocolo->descripcion_l}}</p>
@@ -110,7 +103,7 @@
                                     </div>
                                             @endforeach
                                     </div>
-                                </table>
+                               
                                 </div><!--end card user-->
                             </div>
                         </form>
