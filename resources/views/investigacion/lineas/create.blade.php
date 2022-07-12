@@ -4,7 +4,8 @@
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form method="POST" action="{{ route('lineas.store') }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('investigacion-linea.store') }}"  role="form" enctype="multipart/form-data">
+          
         @csrf
             <div class="modal-content">
             <div class="modal-header">
@@ -21,11 +22,13 @@
                         <div class="col-12">
                             <label for="date">Descripción</label>
                             <input type="text" name="descripcion_l" class="form-control{{$errors->has('descripcion_l') ? ' is-invalid' : ''}}" placeholder="Escribe el texto*">
+                            @error('descripcion_l')<div class="alert alert-danger">{{$message}}</div>@enderror
                         </div>
                     </div>
                     <label for="date">Id Carrera</label>
                             <input type="text" name="id_carrera" class="form-control{{$errors->has('id_carrera') ? ' is-invalid' : ''}}" placeholder="Escribe el texto*">
-                </form>
+                            @error('id_carrera')<div class="alert alert-danger">{{$message}}</div>@enderror
+                        </form>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
