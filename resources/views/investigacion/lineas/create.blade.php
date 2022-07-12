@@ -1,6 +1,6 @@
 
 
-    <div class="modal fade" id="modal_lineas" role="dialog">
+<div class="modal fade" id="modal_lineas" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->

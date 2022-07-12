@@ -16,7 +16,7 @@ class InvEvidenciasController extends Controller
     public function index()
     {
         //
-        $evidencias=inv_evidencias::all();
+        $evidencias = inv_evidencias::all();
        return view('investigacion.evidencias.index',compact('evidencias')); 
     }
 
