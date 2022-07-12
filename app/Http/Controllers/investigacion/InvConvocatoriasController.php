@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\investigacion;
 
 use App\Http\Controllers\Controller;
-use App\Models\inv_convocatorias;
+use App\Models\investigacion\InvConvocatoria;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 
@@ -16,7 +16,7 @@ class InvConvocatoriasController extends Controller
      */
     public function index()
     {
-        $convocatorias=inv_convocatorias::all();
+        $convocatorias=InvConvocatoria::all();
         return view('investigacion.convocatorias.index',compact('convocatorias'));
     }
 
@@ -40,7 +40,7 @@ class InvConvocatoriasController extends Controller
     {
         $datosConvocatorias = request()->except('_token');
 
-        inv_convocatorias::insert($datosConvocatorias);
+        InvConvocatoria::insert($datosConvocatorias);
         Toastr::success('Registro guardado correctamente','Exito');
         return redirect()->route('convocatorias.index');
     }
@@ -48,10 +48,10 @@ class InvConvocatoriasController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\inv_convocatorias  $inv_convocatorias
+     * @param  \App\Models\InvConvocatoria  $InvConvocatoria
      * @return \Illuminate\Http\Response
      */
-    public function show(inv_convocatorias $inv_convocatorias)
+    public function show(InvConvocatoria $InvConvocatoria)
     {
         return view('investigacion.convocatorias.show');
     }
@@ -59,10 +59,10 @@ class InvConvocatoriasController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\inv_convocatorias  $inv_convocatorias
+     * @param  \App\Models\InvConvocatoria  $InvConvocatoria
      * @return \Illuminate\Http\Response
      */
-    public function edit(inv_convocatorias $inv_convocatorias)
+    public function edit(InvConvocatoria $InvConvocatoria)
     {
         //
     }
@@ -71,10 +71,10 @@ class InvConvocatoriasController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\inv_convocatorias  $inv_convocatorias
+     * @param  \App\Models\InvConvocatoria  $InvConvocatoria
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, inv_convocatorias $inv_convocatorias)
+    public function update(Request $request, InvConvocatoria $InvConvocatoria)
     {
         //
     }
@@ -82,10 +82,10 @@ class InvConvocatoriasController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\inv_convocatorias  $inv_convocatorias
+     * @param  \App\Models\InvConvocatoria  $InvConvocatoria
      * @return \Illuminate\Http\Response
      */
-    public function destroy(inv_convocatorias $convocatoria)
+    public function destroy(InvConvocatoria $convocatoria)
     {
         $convocatoria->delete();
         Toastr::success('Registro eliminado correctamente','Exito');

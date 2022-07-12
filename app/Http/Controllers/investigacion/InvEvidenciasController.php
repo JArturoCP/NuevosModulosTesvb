@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\investigacion;
 
-use App\Models\inv_evidencias;
+use App\Models\investigacion\InvEvidencia;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
@@ -16,7 +16,7 @@ class InvEvidenciasController extends Controller
     public function index()
     {
         //
-        $evidencias = inv_evidencias::all();
+        $evidencias = InvEvidencia::all();
        return view('investigacion.evidencias.index',compact('evidencias')); 
     }
 
@@ -42,17 +42,17 @@ class InvEvidenciasController extends Controller
         //
         $datosEvidencia = request()->except('_token');
 
-        inv_evidencias::insert($datosEvidencia);
+        InvEvidencia::insert($datosEvidencia);
         return redirect()->route('evidencias.index');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\inv_evidencias  $inv_evidencias
+     * @param  \App\Models\InvEvidencia  $InvEvidencia
      * @return \Illuminate\Http\Response
      */
-    public function show(inv_evidencias $evidencia)
+    public function show(InvEvidencia $evidencia)
     {
         //
     }
@@ -60,13 +60,13 @@ class InvEvidenciasController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\inv_evidencias  $inv_evidencias
+     * @param  \App\Models\InvEvidencia  $InvEvidencia
      * @return \Illuminate\Http\Response
      */
-    public function edit(inv_evidencias $evidencia)
+    public function edit(InvEvidencia $evidencia)
     {
         //
-        $evidencia=inv_evidencias::findOrfail($id_evidencia);
+        $evidencia=InvEvidencia::findOrfail($id_evidencia);
 
         return view('investigacion.evidencias.edit', compact('evidencia'));
     }
@@ -75,26 +75,26 @@ class InvEvidenciasController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\inv_evidencias  $inv_evidencias
+     * @param  \App\Models\InvEvidencia  $InvEvidencia
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id_evidencia)
     {
         //
         $datosEvidencia = request()->except(['_token','_method']);
-        inv_evidencias::where('id_evidencia','=',$id_evidencia)->update($datosEvidencia);
+        InvEvidencia::where('id_evidencia','=',$id_evidencia)->update($datosEvidencia);
 
-        $evidencias=inv_evidencias::all();
+        $evidencias=InvEvidencia::all();
         return view('investigacion.evidencias.index',compact('evidencias'));
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\inv_evidencias  $inv_evidencias
+     * @param  \App\Models\InvEvidencia  $InvEvidencia
      * @return \Illuminate\Http\Response
      */
-    public function destroy(inv_evidencias $evidencia)
+    public function destroy(InvEvidencia $evidencia)
     {
         //
         $evidencia->delete();
