@@ -2,7 +2,7 @@
     <div class="modal-dialog">
         <!-- Modal content-->
      
-        <form method="POST"  action="{{route('resultados.update',$resultado->id_resultados) }}" role="form" enctype="multipart/form-data">
+        <form method="POST"  role="form" enctype="multipart/form-data">
             <div class="modal-content">
        
             <div class="modal-header">

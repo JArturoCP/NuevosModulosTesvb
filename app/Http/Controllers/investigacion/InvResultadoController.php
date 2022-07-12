@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\investigacion;
 
-use App\Models\InvResultado;
+use App\Models\investigacion\InvResultado;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
@@ -15,8 +15,12 @@ class InvResultadoController extends Controller
      */
     public function index()
     {
-        $resultados= InvResultado::all();
-        return view('investigacion.resultados.index',compact('resultados'));
+        $resultados = InvResultado::all();
+        $breadcrumbs = [
+            ['link' => '/home', 'name' => 'Inicio'],
+        ];
+        return view('investigacion.resultados.index',['breadcrumbs' => $breadcrumbs, 'resultados' => $resultados]);
+
     }
 
     /**
@@ -40,7 +44,7 @@ class InvResultadoController extends Controller
         $datosResultados = request()->except('_token');
 
         InvResultado::insert($datosResultados);
-         return redirect()->route('investigacion-resultado.index');
+        return redirect()->route('investigacion-resultado.index');
     }
 
     /**
@@ -85,6 +89,10 @@ class InvResultadoController extends Controller
      */
     public function destroy(InvResultado $investigacion_resultado)
     {
+        dd($investigacion_resultado->evaluaciones);
+        if($investigacion_resultado->whereHas('evaluaciones')){
+            dd("w");
+        }
         $investigacion_resultado->delete();
           return redirect('investigacion-resultado');
     }

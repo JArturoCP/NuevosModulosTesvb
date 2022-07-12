@@ -11,7 +11,7 @@ class InvResultado extends Model
     protected $table="inv_resultados";
     protected $primaryKey = 'id_resultado';
 
-    public function evaluacion(){
-        return $this->hasOne(InvEvaluacion::class, 'id_evaluacion');
+    public function evaluaciones(){
+        return $this->hasOne(InvEvaluacion::class, 'id_resultado');
     }
 }
