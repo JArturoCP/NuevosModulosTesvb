@@ -74,23 +74,23 @@ class InvProtocoloController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\inv_protocolos  $inv_protocolos
+     * @param  \App\Models\InvProtocolo  $InvProtocolo
      * @return \Illuminate\Http\Response
      */
     public function show( InvProtocolo $protocolo)
     {
 
-        $actividades=InvActividad::join("inv_protocolos","inv_protocolos.id_protocolo","inv_actividades.id_protocolo")
+        $actividades=InvActividad::join("InvProtocolo","InvProtocolo.id_protocolo","inv_actividades.id_protocolo")
 
             ->get();
 
-        return view("investigacion.protocolos.show",compact("protocolo","actividades"));
+        return view("investigacion.protocolo.show",compact("protocolo","actividades"));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\inv_protocolos  $inv_protocolos
+     * @param  \App\Models\InvProtocolo $inv_protocolos
      * @return \Illuminate\Http\Response
      */
     public function edit(InvProtocolo $protocolo)
@@ -105,7 +105,7 @@ class InvProtocoloController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\inv_protocolos  $inv_protocolos
+     * @param  \App\Models\InvProtocolo $iInvProtocolo
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request,InvProtocolo $protocolo)
@@ -125,7 +125,7 @@ class InvProtocoloController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\inv_protocolos  $inv_protocolos
+     * @param  \App\Models\InvProtocolo  $InvProtocolo
      * @return \Illuminate\Http\Response
      */
     public function destroy(InvProtocolo $protocolo)

@@ -50,7 +50,7 @@
 
                                                     <p class="card-text">
                                                     <div class="author">
-                                                        <a href="{{ route('protocolos.show', $protocolo->id_protocolo) }}">
+                                                        <a href="{{ route('investigacion-protocolo.show', $protocolo->id_protocolo) }}">
 
                                                         <h5 class="title  mt-3">{{$protocolo->titulo}}</h5>
                                                         </a>
@@ -72,7 +72,7 @@
                                                     <div class="button-container">
                                                     <!--Botones-->
                                                     <a href="{{ asset('storage/files/'.$protocolo->archivo_pdf)}}" class="btn btn-success" ><i class="material-icons" title="Ver PDF"><i class="fas fa-file"></i></i></a>
-                                                    <a href="{{ route('protocolos.show', $protocolo->id_protocolo) }}" class="btn btn-info" title="Agregar Actividades" ><i class="fas fa-clipboard"></i></a>
+                                                    <a href="{{ route('investigacion-protocolo.show', $protocolo->id_protocolo) }}" class="btn btn-info" title="Agregar Actividades" ><i class="fas fa-clipboard"></i></a>
                                                     <a href="#" data-toggle = "modal" data-target = "#modal-edit2{{$protocolo->id_protocolo}}" title="Editar" class="btn btn-warning"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
                                                     @include("investigacion.protocolos.edit")
                                                     <!--Modal Delete-->
@@ -87,7 +87,7 @@
                                                                         ¿Esta seguro de eliminar este registro? El protocolo se borrara de forma permanente
                                                                     </div>
                                                                     <div class="modal-footer" >
-                                                                        <form action="{{ route('protocolos.destroy', $protocolo->id_protocolo) }}" method="POST">
+                                                                        <form action="{{ route('investigacion-protocolo.destroy', $protocolo->id_protocolo) }}" method="POST">
                                                                             <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
                                                                             {{ csrf_field() }}
                                                                             {{ method_field('DELETE') }}
@@ -133,43 +133,3 @@
 @endsection
 
 
-@section('js')
-<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
-<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
-{!! Toastr::message() !!}
-<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
-<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
-
-
-<script type="text/javascript">
-    $(document).ready( function () {
-        $('#table-protocolo').DataTable({
-            pageLength : 5,
-            lengthMenu: [[5, 10, 20, -1], [5, 10, 20, 'Todos']],
-            "language": {
-                "url": "//cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/Spanish.json"
-            },
-        });
-    });
-
-    $('.eliminar-linea').submit(function(e){
-        e.preventDefault();
-        Swal.fire({
-            title: '¿Esta seguro de eliminar este registro?',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Eliminar'
-            }).then((result) => {
-            if (result.isConfirmed) {
-                this.submit();
-            }
-        })
-    });
-    
-    
-</script>
-@endsection

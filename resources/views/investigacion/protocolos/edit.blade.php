@@ -1,9 +1,9 @@
-<div class="modal fade" id="modal-edit2{{$protocolo->id_protocolo}}" role="dialog">
+<div class="modal fade" id="modal-edit{{$protocolo->id_protocolo}}" role="dialog">
     <div class="modal-dialog">
 
 
         <!-- Modal content-->
-        <form method="POST"  action="{{url('/protocolos/'.$protocolo->id_protocolo)}}" role="form" enctype="multipart/form-data">
+        <form method="POST"  action="{{url('investigacion-protocolo.edit'.$protocolo->id_protocolo)}}" role="form" enctype="multipart/form-data">
             <div class="modal-content">
 
                 <div class="modal-header">

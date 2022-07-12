@@ -6,7 +6,7 @@
 
 @section('content')
     <ul class="breadcrumb">
-        <li><a href="{{ route('protocolos.index') }}">Home</a></li>
+        <li><a href="{{ route('investigacion-protocolo.index') }}">Home</a></li>
         <li><a href=""></a></li>
         <li><a href="#"></a></li>
     </ul>
