@@ -1,0 +1,22 @@
+<?php
+
+namespace App\Models\investigacion;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class InvProductose extends Model
+{
+    use HasFactory;
+    protected $table="inv_productose";
+    protected $primaryKey = 'id_productose';
+
+    public function protocolos()
+    {
+        return $this->belongsToMany(InvProtocolo::class, 'inv_protprod', 'id_productoe', 'id_protocolo')->withPivot('fecha');
+    }
+
+    public function evidencias(){
+        return $this->hasMany(InvEvidencia::class, 'id_productose');
+    }
+}

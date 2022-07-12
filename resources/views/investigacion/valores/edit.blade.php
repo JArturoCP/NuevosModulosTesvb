@@ -1,5 +1,4 @@
-     
-     
+
     <div class="modal fade" id="modal-edit{{ $valore->id_valor}}" role="dialog">
     <div class="modal-dialog">
 
@@ -8,14 +7,17 @@
             <div class="modal-content">
                
             <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    <h4 class="modal-title">Editar Valores</h4>
+            <h5 class="modal-title" id="exampleModalLongTitle">Editar valor</h5>
+                    <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                 </div>
-
-                <div class="modal-body">
-                    <section class="content container-fluid">
-                        <div class="row">
-                            <div class="col-md-13">
+                <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <form action="">
+                    <div class="row">
+                        <div class="col-12">
                                 @includeif('partials.errors')
                                 <div class="card card-default">
                                     <div class="card-body">

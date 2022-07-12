@@ -31,8 +31,8 @@
                                                     <div class="form-group">
                                                         {{ Form::label('descripcion') }}
                                                         <input type="text" name="descripcion"
-                                                               class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}"
-                                                               placeholder="Descripcion" value="{{$planProducto->descripcion}}">
+                                                            class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}"
+                                                            placeholder="Descripcion" value="{{$planProducto->descripcion}}">
 
                                                         {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>

@@ -35,7 +35,7 @@
                                 </tr>
                             </thead>
 
-                             <tbody>
+                            <tbody>
 
                                 @foreach ($lineas as $linea)
 

@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models\investigacion;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class InvAsignaeva extends Model
+{
+    use HasFactory;
+    protected $table="inv_asignaeva";
+    protected $primaryKey="id_asignaeva";
+
+    public function investigador()
+    {
+        return $this->belongsTo(InvInvestigador::class, 'id_investigador');
+    }
+    
+    public function propietario()
+    {
+        return $this->morphTo();
+    }
+
+    public function evaluacion(){
+        return $this->hasOne(InvEvaluacion::class, 'id_asignaeva');
+    }
+
+}
