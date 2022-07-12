@@ -38,9 +38,11 @@ class InvInformeController extends Controller
      */
     public function store(Request $request)
     {
+        // dd($request->validar);
+
         $request->validate([
             'fecha_inicio' => 'required',
-            'fecha_fin' => 'required',
+            'fecha_fin' => ['required', 'after:fecha_inicio'],
             'descripcion' => 'required'
         ]);
 

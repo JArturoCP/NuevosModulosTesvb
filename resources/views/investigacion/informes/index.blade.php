@@ -70,38 +70,7 @@
                             </div>
                         </div>
                     </div>
-                    {{-- <form method="post" action="{{ route('games.store') }}">
-                        <div class="form-group">
-                            @csrf
-                            <label for="country_name">Game Name:</label>
-                            <input type="text" class="form-control" name="name"/>
-                        </div>
-                        <div class="form-group">
-                            <label for="cases">Price :</label>
-                            <input type="text" class="form-control" name="price"/>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Add Game</button>
-                    </form> --}}
-        
-                    {{-- <div class="col-xl-6 col-md-6 mb-4">
-                        <div class="card border-left-primary shadow h-100 py-2">
-                            <div class="card-body">
-                                <div class="row no-gutters align-items-center">
-                                    <div class="col mr-2">
-                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                            Abril-Junio</div>
-                                        
-                                        <div class="card-body">
-                                    
-                                        </div>
-                                    </div>
-                                    <div class="col-auto">
-                                        <i class="fas fa-calendar fa-2x text-gray-300"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div> --}}
+
                     @include("investigacion.informes.edit")
             @endforeach
         
@@ -111,11 +80,14 @@
 
 
 @if($errors->any())
-                @push("scripts")
-                    <script type="text/javascript">
-                        new bootstrap.Modal(document.getElementById('modal-edit-informe{{old("id_informe")}}')).show();
-                    </script>
-                @endpush
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-create-informe')).show();
+        </script>
+    @endpush
 @endif
 
+
 @endsection
+
+    
