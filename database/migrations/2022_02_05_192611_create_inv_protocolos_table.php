@@ -28,11 +28,11 @@ class CreateInvProtocolosTable extends Migration
             $table->foreign('id_linea')
                     ->references("id_linea")
                     ->on("inv_lineas")
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
             $table->foreign('id_convocatoria')
                     ->references("id_convocatoria")
                     ->on("inv_convocatorias")
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
             
         });
     }
