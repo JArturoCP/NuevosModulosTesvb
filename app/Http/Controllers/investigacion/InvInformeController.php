@@ -110,12 +110,8 @@ class InvInformeController extends Controller
      */
     public function destroy($id)
     {
-
-        // dd($id);
         InvInforme::where('id_informe',$id)->delete();
-        // $informe = InvInforme::find($id);
-        // $informe->delete();
-
+        
         Toastr::success('El informe ha sido eliminado correctamente','Exito');
         return redirect()->back();
     }
