@@ -22,4 +22,8 @@ class InvActividad extends Model
     public function protocolo(){
         return $this->belongsTo(InvProtocolo::class, 'id_protocolo');
     }
+
+    public function informe(){
+        return $this->belongsTo(InvInforme::class, 'id_informe');
+    }
 }

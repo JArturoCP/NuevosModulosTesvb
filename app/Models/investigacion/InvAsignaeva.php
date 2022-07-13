@@ -11,17 +11,18 @@ class InvAsignaeva extends Model
     protected $table="inv_asignaeva";
     protected $primaryKey="id_asignaeva";
 
-    public function protocolo()
-    {
-        return $this->belongsTo(InvProtocolo::class, 'id_protocolo');
-    }
     public function investigador()
     {
         return $this->belongsTo(InvInvestigador::class, 'id_investigador');
     }
-
-    public function protocolos(){
-        return $this->hasMany(InvProtocolo::class, 'id_linea');
-    }
     
+    public function propietario()
+    {
+        return $this->morphTo();
+    }
+
+    public function evaluacion(){
+        return $this->hasOne(InvEvaluacion::class, 'id_asignaeva');
+    }
+
 }

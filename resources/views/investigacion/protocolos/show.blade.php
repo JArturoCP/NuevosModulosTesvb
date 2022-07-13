@@ -6,7 +6,7 @@
 
 @section('content')
     <ul class="breadcrumb">
-        <li><a href="{{ route('protocolos.index') }}">Home</a></li>
+        <li><a href="{{ route('investigacion-protocolo.index') }}">Home</a></li>
         <li><a href=""></a></li>
         <li><a href="#"></a></li>
     </ul>
@@ -34,7 +34,7 @@
                             <h5 class="title  mt-3">Resumen</h5>
                             <p class="card-text">{{ $protocolo->resumen}}</p>
                             <p class="card-text">Fecha de Inicio: {{date("j-m-Y",strtotime($protocolo->f_inicio))}}</p>
-                            <p class="card-text">Fecha de Termino: {{date("j-m-Y",strtotime($protocolo->f_fin))}}</p>
+                            <p class="card-text">Fecha de Termino: {{date("j-m-Y",strtotime($protocolo->f_final))}}</p>
                         </div>
                         <table class="table table-light">
                             <thead class="thead-light">

@@ -27,10 +27,6 @@ class InvInvestigador extends Model
         return $this->belongsToMany(InvProtocolo::class, 'inv_protocolosinvs', 'id_investigador', 'id_protocolo');
     }
 
-    public function protocolo(){
-        return $this->hasOne(InvProtocolo::class, 'id_investigador');
-    }
-
     public function asignacionEvaluacionProtocolos()
     {
         return $this->belongsToMany(InvProtocolo::class, 'inv_asignaeva', 'id_investigador', 'id_protocolo');

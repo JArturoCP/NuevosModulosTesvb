@@ -11,6 +11,7 @@ class CreateInvActividadesTable extends Migration
         Schema::create('inv_actividades', function (Blueprint $table) {
             $table->bigIncrements('id_actividad');
             $table->bigInteger('id_protocolo')->unsigned()->index();
+            $table->bigInteger('id_informe')->unsigned()->index();
             $table->string('descripcion', 250);
             $table->date('f_inicial');
             $table->date('f_final');
@@ -21,7 +22,12 @@ class CreateInvActividadesTable extends Migration
             $table->foreign('id_protocolo')
                     ->references("id_protocolo")
                     ->on("inv_protocolos")
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
+            $table->foreign('id_informe')
+                    ->references("id_informe")
+                    ->on("inv_informes")
+                    ->onUpdate('cascade');
+
         });
     }
     

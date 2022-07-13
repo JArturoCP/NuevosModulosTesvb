@@ -23,11 +23,11 @@ class CreateInvProtocolosinvTable extends Migration
             $table->foreign('id_protocolo')
                     ->references('id_protocolo')
                     ->on('inv_protocolos')
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
             $table->foreign('id_investigador')
                     ->references('id_investigador')
                     ->on('inv_investigadores')
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
             
         });
     }

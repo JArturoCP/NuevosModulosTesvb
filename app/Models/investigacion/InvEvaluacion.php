@@ -16,11 +16,8 @@ class InvEvaluacion extends Model
         return $this->belongsTo(InvResultado::class, 'id_resultado');
     }
 
-    public function protocolo(){
-        return $this->belongsTo(InvProtocolo::class, 'id_protocolo');
-    }
-
-    public function asignacionEvaluacion(){
+    public function asignacionEvaluacion()
+    {
         return $this->belongsTo(InvAsignaeva::class, 'id_asignaeva');
     }
 }

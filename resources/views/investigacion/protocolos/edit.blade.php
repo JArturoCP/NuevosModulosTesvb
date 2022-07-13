@@ -1,14 +1,14 @@
-<div class="modal fade" id="modal-edit2{{$protocolo->id_protocolo}}" role="dialog">
+<div class="modal fade" id="modal-edit{{$protocolo->id_protocolo}}" role="dialog">
     <div class="modal-dialog">
 
 
         <!-- Modal content-->
-        <form method="POST"  action="{{url('/protocolos/'.$protocolo->id_protocolo)}}" role="form" enctype="multipart/form-data">
+        <form method="POST"  action="{{url('investigacion-protocolo.edit'.$protocolo->id_protocolo)}}" role="form" enctype="multipart/form-data">
             <div class="modal-content">
 
                 <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal">&times;</button>
-                        <h4 class="modal-title">Editar Protocolo</h4>
+                        <h4 class="modal-title">Editar protocolo</h4>
                 </div>
                 <input type="hidden" name="id_protocolo" value="{{$protocolo->id_protocolo}}" >
 
@@ -26,14 +26,14 @@
                                                         {{ csrf_field() }}
                                                         {{ method_field('PATCH') }}
                                                         {{ Form::label('Titulo') }}
-                                                        <input type="text" name="titulo" value="{{$protocolo->titulo}}" class="form-control{{$errors->has('titulo') ? ' is-invalid' : ''}}" placeholder="Titulo">
+                                                        <input type="text" name="titulo" value="{{$protocolo->titulo}}" class="form-control{{$errors->has('titulo') ? ' is-invalid' : ''}}" placeholder="Título*">
 
                                                         {!! $errors->first('Titulo', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>
 
                                                     <div class="form-group">
                                                         {{ Form::label('Resumen') }}
-                                                        <input type="text" name="resumen" value="{{$protocolo->resumen}}" class="form-control{{$errors->has('resumen') ? ' is-invalid' : ''}}" placeholder="Resumen">
+                                                        <input type="text" name="resumen" value="{{$protocolo->resumen}}" class="form-control{{$errors->has('resumen') ? ' is-invalid' : ''}}" placeholder="Resumen*">
 
                                                         {!! $errors->first('Resumen', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>
@@ -63,7 +63,7 @@
                                                             </div>
                                                             <div class="col">
                                                                 {{ Form::label('Fecha Final') }}
-                                                                <input type="date" name="f_fin" value="{{$protocolo->f_fin}}" class="form-control{{$errors->has('f_fin') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
+                                                                <input type="date" name="f_final" value="{{$protocolo->f_fin}}" class="form-control{{$errors->has('f_final') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
 
                                                                 {!! $errors->first('Fecha Final', '<div class="invalid-feedback">:message</p>') !!}
                                                             </div>
@@ -89,7 +89,7 @@
                     </section>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>
             </div>
