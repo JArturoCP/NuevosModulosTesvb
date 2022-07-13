@@ -28,7 +28,7 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 //Route::resource('valores_investigacion',App\Http\Controllers\InvValoresController::class);
 Route::resource('investigacion-valor',App\Http\Controllers\Investigacion\InvValorController::class);
-Route::resource('investigacion-aspecto',App\Http\Controllers\Investigacion\AspectoController::class);
+Route::resource('investigacion-aspecto',App\Http\Controllers\Investigacion\InvAspectoController::class);
 Route::resource('investigacion-linea',App\Http\Controllers\Investigacion\InvLineaController::class);
 Route::resource('investigacion-resultado',App\Http\Controllers\Investigacion\InvResultadoController::class);
 Route::resource('investigacion-protocolo',App\Http\Controllers\Investigacion\InvProtocolosController::class);
