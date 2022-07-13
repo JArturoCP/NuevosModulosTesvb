@@ -94,6 +94,7 @@ class InvResultadoController extends Controller
             dd("w");
         }
         $investigacion_resultado->delete();
-          return redirect('investigacion-resultado');
+        
+        return redirect('investigacion-resultado');
     }
 }

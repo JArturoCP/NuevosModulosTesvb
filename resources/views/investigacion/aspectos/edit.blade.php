@@ -3,10 +3,11 @@
         <form method="POST" action="{{route('investigacion-aspecto.update', $aspecto->id_aspecto) }}"  role="form" enctype="multipart/form-data">
             {{ csrf_field() }}
             {{ method_field('PATCH') }}
+            <input type="hidden" value="{{$aspecto->id_aspecto}}" name="id_aspecto">
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">
-                        <h5 class="modal-title" id="exampleModalLongTitle">Agregar nuevo aspecto</h5>
+                        <h5 class="modal-title" id="exampleModalLongTitle">Editar aspecto</h5>
                         <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -16,8 +17,10 @@
                     <div class="row">
                         <div class="col-12">
                             <label for="descripcion_a">Descripcion</label>
-                            <input type="text" name="descripcion_a" value="{{$aspecto->descripcion_a}}" class="form-control{{$errors->has('descripcion_a') ? ' is-invalid' : ''}}" placeholder="Escribe el texto*">
-                            {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
+                            <input type="text" name="descripcion_a" value="{{$aspecto->descripcion_a}}" class="form-control" placeholder="Escribe el texto*">
+                            @if(old("id_aspecto") == $aspecto->id_aspecto)
+                                @error('descripcion_a') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
                         </div>
                     </div>
                 </div>

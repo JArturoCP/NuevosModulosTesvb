@@ -20,11 +20,11 @@ class CreateInvAspevalTable extends Migration
             $table->foreign('id_aspecto')
                     ->references('id_aspecto')
                     ->on('inv_aspectos')
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
             $table->foreign('id_valor')
                     ->references('id_valor')
                     ->on('inv_valores')
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
         });
     }
     

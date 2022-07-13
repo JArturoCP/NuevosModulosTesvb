@@ -118,10 +118,10 @@ class InvActividadController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\InvActividad  $inv_actividades
+     * @param  \App\Models\InvActividad  $InvActividad
      * @return \Illuminate\Http\Response
      */
-    public function show(inv_actividades $inv_actividades)
+    public function show(InvActividad $InvActividad)
     {
         //
 
@@ -130,7 +130,7 @@ class InvActividadController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\InvActividad  $inv_actividades
+     * @param  \App\Models\InvActividad  $InvActividad
      * @return \Illuminate\Http\Response
      */
     public function edit(InvActividad $actividade)
@@ -144,22 +144,22 @@ class InvActividadController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\InvActividad  $inv_actividades
+     * @param  \App\Models\InvActividad  $InvActividad
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id_actividad)
     {
         $datosActividades = request()->except(['_token','_method']);
-        inv_actividades::where('id_actividad','=',$id_actividad)->update($datosActividades);
+        InvActividad::where('id_actividad','=',$id_actividad)->update($datosActividades);
 
-        $actividades=inv_actividades::all();
+        $actividades=InvActividad::all();
         return redirect()->back();
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\InvActividad  $inv_actividades
+     * @param  \App\Models\InvActividad  $InvActividad
      * @return \Illuminate\Http\Response
      */
     public function destroy(InvActividad $actividade)

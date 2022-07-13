@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers\investigacion;
+<<<<<<<< HEAD:app/Http/Controllers/investigacion/InvProtocolosController.php
 
 use App\Models\inv_protocolos;
 use App\Models\inv_lineas;
@@ -10,6 +11,15 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
 class InvProtocolosController extends Controller
+========
+use App\Models\investigacion\InvProtocolo;
+use App\Models\investigacion\InvLinea;
+use App\Models\investigacion\InvActividad;
+use App\Models\investigacion\User;
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+class InvProtocoloController extends Controller
+>>>>>>>> correcciones-codigo:app/Http/Controllers/investigacion/InvProtocoloController.php
 {
     /**
      * Display a listing of the resource.
@@ -17,18 +27,19 @@ class InvProtocolosController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index()
+    
     {
 
-        $datosLineas=inv_lineas::all();
+        $datosLineas=InvLinea::all();
         //$datosLineas=inv_lineas::join("inv_protocolos","inv_lineas.id_linea","=","inv_protocolos.id_linea")
           //  ->select("inv_lineas.descripcion_l")
             //->get();
-        $Usuarios=User::join("inv_protocolos","inv_protocolos.id_investigador","=","users.id")
-            ->get();
-
-        $protocolos=inv_protocolos::all();
-
-        return view('investigacion.protocolos.index',compact('protocolos',"datosLineas"));
+        $protocolos=InvProtocolo::all();
+        $breadcrumbs = [
+            ['link' => '/home', 'name' => 'Inicio'],
+            
+        ];
+        return view('investigacion\protocolos\index',['breadcrumbs' => $breadcrumbs, 'protocolos' => $protocolos,'datosLineas'=>$datosLineas]);
     }
 
     /**
@@ -38,6 +49,7 @@ class InvProtocolosController extends Controller
      */
     public function create()
     {
+
 
     }
 
@@ -53,8 +65,8 @@ class InvProtocolosController extends Controller
         $request->validate([
             'titulo' => 'required',
             'resumen' => 'required',
-            'f_inicio' => 'required|before_or_equal:f_fin',
-            'f_fin' => 'required|after_or_equal:f_inicio',
+            'f_inicio' => 'required|before_or_equal:f_final',
+            'f_final' => 'required|after_or_equal:f_inicio',
             'archivo_pdf' => 'required','max:5120',
 
         ]);
@@ -67,7 +79,7 @@ class InvProtocolosController extends Controller
 
         $datosProtocolos["archivo_pdf"]=$path;
 
-        inv_protocolos::create($datosProtocolos);
+        InvProtocolo::create($datosProtocolos);
         return redirect()->route('protocolos.index');
     }
 
@@ -77,10 +89,10 @@ class InvProtocolosController extends Controller
      * @param  \App\Models\inv_protocolos  $inv_protocolos
      * @return \Illuminate\Http\Response
      */
-    public function show( inv_protocolos $protocolo)
+    public function show( InvProtocolo $protocolo)
     {
 
-        $actividades=inv_actividades::join("inv_protocolos","inv_protocolos.id_protocolo","inv_actividades.id_protocolo")
+        $actividades=InvActividad::join("inv_protocolos","inv_protocolos.id_protocolo","inv_actividades.id_protocolo")
 
             ->get();
 
@@ -93,7 +105,7 @@ class InvProtocolosController extends Controller
      * @param  \App\Models\inv_protocolos  $inv_protocolos
      * @return \Illuminate\Http\Response
      */
-    public function edit(inv_protocolos $protocolo)
+    public function edit(InvProtocolo $protocolo)
     {
 
 
@@ -108,13 +120,13 @@ class InvProtocolosController extends Controller
      * @param  \App\Models\inv_protocolos  $inv_protocolos
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request,inv_protocolos $protocolo)
+    public function update(Request $request,InvProtocolo $protocolo)
     {
         $request->validate([
             'titulo' => 'required',
             'resumen' => 'required',
             'f_inicio' => 'required',
-            'f_fin' => 'required',
+            'f_final' => 'required',
             'archivo_pdf' => 'required','max:5120',
 
         ]);
@@ -128,7 +140,7 @@ class InvProtocolosController extends Controller
      * @param  \App\Models\inv_protocolos  $inv_protocolos
      * @return \Illuminate\Http\Response
      */
-    public function destroy(inv_protocolos $protocolo)
+    public function destroy(InvProtocolo $protocolo)
     {
         $protocolo->delete();
           return redirect('protocolos');

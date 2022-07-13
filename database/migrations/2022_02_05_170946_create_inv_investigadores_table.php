@@ -21,11 +21,11 @@ class CreateInvInvestigadoresTable extends Migration
             $table->foreign('id_usuario')
                     ->references('id')
                     ->on('users')
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
             $table->foreign('id_rol')
                     ->references('id_rol')
                     ->on('inv_roles')
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
         });
     }
 

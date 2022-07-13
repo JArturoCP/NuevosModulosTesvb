@@ -20,11 +20,11 @@ class CreateInvProtprodTable extends Migration
             $table->foreign('id_protocolo')
                     ->references('id_protocolo')
                     ->on('inv_protocolos')
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
             $table->foreign('id_productoe')
                     ->references('id_productose')
                     ->on('inv_productose')
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
         });
     }
 

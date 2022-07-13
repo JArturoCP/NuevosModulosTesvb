@@ -11,7 +11,7 @@
 
 @section('content')
 <div class="col-sm-12 col-md-12 text-right mb-2">
-    <button type="button"  data-toggle="modal" data-target="#modal_aspectos" class="btn btn-primary btn-rounded btn-icon">
+    <button type="button"  data-toggle="modal" data-target="#modal-aspecto" class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
 </div>  
@@ -55,6 +55,20 @@
 </div>
 
 @include("investigacion.aspectos.create")
+
+@if($errors->any() && old("id_aspecto"))
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-edit-aspecto{{old("id_aspecto")}}')).show();
+        </script>
+    @endpush
+@elseif($errors->any())
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-aspecto')).show();
+        </script>
+    @endpush
+@endif
 
 @endsection
 
