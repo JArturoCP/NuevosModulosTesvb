@@ -4,6 +4,10 @@
     Informes Trimestrales
 @endsection
 
+@section('css')
+    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" > 
+@endsection 
+
 @section('content')
 
 
@@ -40,30 +44,14 @@
                                         <i class="fas fa-calendar fa-2x text-gray-300"></i>
                                     </div>
                                 </div>
+                                    
                                 <div class="row float-right">
-                                    <button type="button" data-toggle="modal" data-target="#confirm-delete{{ $informe->id_informe }}" title="Eliminar" class="btn btn-danger btn-sm float-right ml-2 mr-2"><i class="fas fa-trash-alt"></i></button>
-                                        <div class="modal fade" id="confirm-delete{{ $informe->id_informe }}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-                                                <div class="modal-dialog">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            Eliminar Registro
-                                                        </div>
-                                                        <div class="modal-body">
-                                                            ¿Esta seguro de eliminar este registro? El informe será borrarado de forma permanente
-                                                        </div>
-                                                        <div class="modal-footer" >
-                                                            <form action="{{route('investigacion-informe.destroy',$informe->id_informe)}}" method="POST">
-                                                                <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
-                                                                    {{ csrf_field() }}
-                                                                    {{ method_field('DELETE') }}
-                                                                <button type="submit" class="btn btn-danger " >Sí, Eliminar</button>
-                                                                </form>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                        </div>
-        
-                                    <a class="btn btn-primary mr-2" data-toggle="modal" data-target="#modal-edit-informe{{$informe->id_informe}}">
+                                    <form action="{{route('investigacion-informe.destroy', $informe->id_informe )}}" method="POST" class="eliminar-informe">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="btn btn-danger float-right  mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                    </form>  
+                                    <a class="btn btn-primary mb-3 mr-2" data-toggle="modal" data-target="#modal-edit-informe{{$informe->id_informe}}">
                                         <span class="text ">Editar</span>
                                     </a>
                                 </div>
@@ -90,4 +78,31 @@
 
 @endsection
 
+@section('js')
+<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
+<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+{!! Toastr::message() !!}
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+
+<script type="text/javascript"> 
+
+    $('.eliminar-informe').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Esta seguro de eliminar este registro?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Eliminar'
+            }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
     
+    
+</script>
+@endsection
