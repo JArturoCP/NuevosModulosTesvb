@@ -23,7 +23,7 @@ class CreateInvEvidenciasTable extends Migration
             $table->foreign('id_productose')
                     ->references("id_productose")
                     ->on("inv_productose")
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
         });
     }
 

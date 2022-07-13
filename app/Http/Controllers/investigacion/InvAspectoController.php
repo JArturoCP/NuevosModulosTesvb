@@ -42,13 +42,18 @@ class InvAspectoController extends Controller
      */
     public function store(Request $request)
     {
-        if($request->descripcion_a){
-            $datosAspectos = request()->except('_token');
+        $customMessages = [
+            'descripcion_a.required' => 'El campo es obligatorio.',
+        ];
 
-            InvAspecto::insert($datosAspectos);
-            Toastr::success('Registro guardado correctamente','Exito');
-        }
-         return redirect()->route('investigacion-aspecto.index');
+        request()->validate(InvAspecto::$rules, $customMessages);
+        
+        $datosAspectos = request()->except('_token');
+
+        InvAspecto::insert($datosAspectos);
+        Toastr::success('Registro guardado correctamente','Exito');
+
+        return redirect()->route('investigacion-aspecto.index');
     }
 
     /**
@@ -82,6 +87,12 @@ class InvAspectoController extends Controller
      */
     public function update(Request $request, InvAspecto $investigacion_aspecto)
     {
+        $customMessages = [
+            'descripcion_a.required' => 'El campo es obligatorio.',
+        ];
+
+        request()->validate(InvAspecto::$rules, $customMessages);
+        
         $datosAspecto = request()->except(['_token','_method']);
 
         $investigacion_aspecto->update($datosAspecto);
@@ -98,10 +109,15 @@ class InvAspectoController extends Controller
      */
     public function destroy(InvAspecto $investigacion_aspecto)
     {
-        $investigacion_aspecto->delete();
-        Toastr::success('Registro eliminado correctamente','Exito');
-
-        return redirect('investigacion-aspectos');
+        if($investigacion_aspecto->aspectosValores->count() == '0')
+        {
+            $investigacion_aspecto->delete();
+            Toastr::success('Registro eliminado correctamente','Exito');
+        }
+        else {
+            Toastr::warning('El registro no puede ser eliminado, ya que se encuentran registros relacionados.');
+        }
+        return redirect('investigacion-aspecto');
     }
 
 }

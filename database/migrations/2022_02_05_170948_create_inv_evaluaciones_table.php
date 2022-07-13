@@ -21,11 +21,11 @@ class CreateInvEvaluacionesTable extends Migration
             $table->foreign('id_resultado')
                     ->references('id_resultado')
                     ->on('inv_resultados')
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
             $table->foreign('id_asignaeva')
                     ->references('id_asignaeva')
                     ->on('inv_asignaeva')
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
         });
     }
 

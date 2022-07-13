@@ -19,7 +19,7 @@ class CreateInvAsignaevaTable extends Migration
             $table->foreign('id_investigador')
                     ->references('id_investigador')
                     ->on('inv_investigadores')
-                    ->onDelete('cascade')->onUpdate('cascade');
+                    ->onUpdate('cascade');
         });
     }
 

@@ -1,8 +1,8 @@
-
-<div class="modal fade" id="modal_aspectos" role="dialog">
+<div class="modal fade" id="modal-aspecto" role="dialog">
     <div class="modal-dialog">
         <form method="POST" action="{{ route('investigacion-aspecto.store') }}"  role="form" enctype="multipart/form-data">
             @csrf
+            <input type="hidden" value="create" name="mode">
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">
@@ -16,12 +16,14 @@
                     <div class="row">
                         <div class="col-12">
                             <label for="descripcion_a">Descripcion</label>
-                            <input type="text" name="descripcion_a" class="form-control{{$errors->has('descripcion_a') ? ' is-invalid' : ''}}" placeholder="Descripcion ...">
-                            {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
+                            <input type="text" name="descripcion_a" id="descripcion_a" class="form-control" placeholder="Descripcion ...">
+                            @if(old("mode")=='create')
+                                @error('descripcion_a') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer">
+                <div class="modal-footer b-white">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>
