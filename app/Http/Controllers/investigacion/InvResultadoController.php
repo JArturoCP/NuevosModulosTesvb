@@ -5,6 +5,7 @@ namespace App\Http\Controllers\investigacion;
 use App\Models\investigacion\InvResultado;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Brian2694\Toastr\Facades\Toastr;
 
 class InvResultadoController extends Controller
 {
@@ -41,9 +42,17 @@ class InvResultadoController extends Controller
      */
     public function store(Request $request)
     {
-        $datosResultados = request()->except('_token');
+        $customMessages = [
+            'descripcion_a.required' => 'El campo es obligatorio.',
+        ];
 
-        InvResultado::insert($datosResultados);
+        request()->validate(InvResultado::$rules, $customMessages);
+        
+        $datosResultado = request()->except('_token', 'mode');
+
+        InvResultado::insert($datosResultado);
+        Toastr::success('Registro guardado correctamente','Exito');
+
         return redirect()->route('investigacion-resultado.index');
     }
 
@@ -78,7 +87,18 @@ class InvResultadoController extends Controller
      */
     public function update(Request $request, InvResultado $investigacion_resultado)
     {
-        //
+        $customMessages = [
+            'descripcion_a.required' => 'El campo es obligatorio.',
+        ];
+
+        request()->validate(InvResultado::$rules, $customMessages);
+        
+        $datosResultado = request()->except(['_token','_method']);
+
+        $investigacion_resultado->update($datosResultado);
+        Toastr::success('Registro editado correctamente','Exito');
+
+        return redirect()->back();
     }
 
     /**
@@ -89,12 +109,15 @@ class InvResultadoController extends Controller
      */
     public function destroy(InvResultado $investigacion_resultado)
     {
-        dd($investigacion_resultado->evaluaciones);
-        if($investigacion_resultado->whereHas('evaluaciones')){
-            dd("w");
+        if($investigacion_resultado->evaluaciones == null)
+        {
+            $investigacion_resultado->delete();
+            Toastr::success('Registro eliminado correctamente','Exito');
         }
-        $investigacion_resultado->delete();
-        
+        else {
+            Toastr::warning('El registro no puede ser eliminado, ya que se encuentran registros relacionados.');
+        }
         return redirect('investigacion-resultado');
+
     }
 }

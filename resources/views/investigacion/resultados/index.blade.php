@@ -11,12 +11,49 @@
 
 @section('content')
 <div class="col-sm-12 col-md-12 text-right mb-2">
-    <button type="button"  data-toggle="modal" data-target="#modal_resultado" class="btn btn-primary btn-rounded btn-icon">
+    <button type="button"  data-toggle="modal" data-target="#modal-resultado    " class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
-</div>  
+</div> 
 
-<div class="content-wrapper m-4">
+<div class="row"> 
+    @foreach ($resultados as $resultado)
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                <div class="row justify-content-end">
+                    <div class="mx-1">
+                        <button type="button" data-toggle = "modal" data-target = "#modal-edit-resultado{{ $resultado->id_resultado}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
+                            <i class="far fa-edit"></i>
+                        </button>
+                        @include("investigacion.resultados.edit")
+                    </div>
+                    <div class="mx-1">
+                        <form action="{{route('investigacion-resultado.destroy', $resultado->id_resultado )}}" method="POST" class="eliminar-aspecto">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                        </form>
+                    </div>
+                        
+                    </div>  
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Resultado
+                            </div>
+                            <div class="row no-gutters align-items-center">
+                                <div class="col-auto">
+                                    <div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">{{$resultado->descripcion_r}}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>       
+                </div>
+            </div>
+        </div>
+    @endforeach
+</div>
+    <!-- <div class="content-wrapper m-4">
     <table id="table-aspectos" class="table table-striped hover" style="width:100%">
         <thead>
             <tr>
@@ -52,9 +89,24 @@
             @endforeach
         </tbody>
     </table>  
-</div>
+</div> -->
 
 @include("investigacion.resultados.create")
+
+@if($errors->any() && old("id_resultado"))
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-edit-resultado{{old("id_resultado")}}')).show();
+        </script>
+    @endpush
+@elseif($errors->any())
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-resultado')).show();
+        </script>
+    @endpush
+@endif
+
 
 @endsection
 
