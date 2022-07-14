@@ -44,13 +44,18 @@
                                         <i class="fas fa-calendar fa-2x text-gray-300"></i>
                                     </div>
                                 </div>
-                                    
                                 <div class="row float-right">
-                                    <form action="{{route('investigacion-informe.destroy', $informe->id_informe )}}" method="POST" class="eliminar-informe">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-danger float-right  mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                                    </form>  
+                                    @if(count($informe->informesProtocolos)==0)
+                                        <form action="{{route('investigacion-informe.destroy', $informe->id_informe )}}" method="POST" class="eliminar-informe">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger float-right  mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                        </form>  
+                                    @else
+                                        <form class="eliminar-restringido">
+                                            <button type="submit"  class="btn btn-danger float-right  mb-3 mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                        </form>  
+                                    @endif
                                     <a class="btn btn-primary mb-3 mr-2" data-toggle="modal" data-target="#modal-edit-informe{{$informe->id_informe}}">
                                         <span class="text ">Editar</span>
                                     </a>
@@ -58,7 +63,6 @@
                             </div>
                         </div>
                     </div>
-
                     @include("investigacion.informes.edit")
             @endforeach
         
@@ -102,7 +106,21 @@
             }
         })
     });
-    
+
+    $('.eliminar-restringido').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: 'El informe no puede ser eliminado debido a que ya cuenta con documentos relacionados',
+            icon: 'warning',
+            showCancelButton: false,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
     
 </script>
 @endsection

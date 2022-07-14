@@ -14,6 +14,8 @@ class InvInformeController extends Controller
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
+     * Función que retorna la vista principal
+     * de infromes para Jefes de departamento 
      */
     public function index()
     {
@@ -36,6 +38,8 @@ class InvInformeController extends Controller
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
+     * Función para la validación y guardado de
+     * nuevos informes
      */
     public function store(Request $request)
     {
@@ -83,6 +87,8 @@ class InvInformeController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
+     * Función para la validación y actualización de
+     * informes
      */
     public function update(Request $request, $id)
     { 
@@ -98,7 +104,7 @@ class InvInformeController extends Controller
             'descripcion' => $request->descripcion
         ]);
 
-        Toastr::success('El informe ha sido registrada correctamente','Exito');
+        Toastr::success('El informe ha sido registrado correctamente','Exito');
         return redirect()->back();
     }
 
@@ -107,10 +113,15 @@ class InvInformeController extends Controller
      *
      * @param  int  $id
      * @return \Illuminate\Http\Response
+     * Función que elimina un informe
+     * Si el informe tiene informes de protocolo
+     * relacionados, este registro no puede ser eliminado
+     * La restricción para esta eliminacion se encuentra
+     * el el index.blade
      */
     public function destroy($id)
     {
-        InvInforme::where('id_informe',$id)->delete();
+        $informe = InvInforme::where('id_informe',$id)->delete();
         
         Toastr::success('El informe ha sido eliminado correctamente','Exito');
         return redirect()->back();
