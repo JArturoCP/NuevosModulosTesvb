@@ -11,93 +11,78 @@
 
 @section('content')
 
+<div class="col-sm-12 col-md-12 text-right mb-2">
+    <button type="button"  data-toggle="modal" data-target="#modal_lineas" class="btn btn-success btn-rounded btn-icon">
+        <i class="fas fa-plus-circle"></i>
+    </button> 
+</div>
+<div class="content-wrapper m-4">
+    <table id="table-lineas" class="table table-striped hover" style="width:100%">
+        <thead>
+            <tr>
+            <th class="text-center">#</th>
+            <th>Descripción de la línea</th>
+            <th class="text-center">Acciones</th>
 
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
+            </tr>
+        </thead>
 
-                            <span id="card_title">
-                                {{ __('Lineas de Investigacion') }}
-                            </span>
-                            <button type="button"  data-toggle="modal" data-target="#modal_lineas" class="btn btn-success btn-rounded btn-icon">
-                                <i class="fas fa-plus-circle"></i>
-                            </button>
-                        </div>
-                    </div>
+        <tbody>
 
-                    <div class="card-body">
+            @foreach ($lineas as $linea)
 
-                        <table id="table-lineas" class="table table-striped hover" style="width:100%">
-                            <thead>
-                                <tr>
-                                <th class="text-center">#</th>
-                                <th>Descripción de la línea</th>
-                                <th class="text-center">Acciones</th>
-
-                                </tr>
-                            </thead>
-
-                            <tbody>
-
-                                @foreach ($lineas as $linea)
-
-                                <tr>
-                                                <td>{{ $loop->iteration}}</td>
-                                                <td>{{ $linea->descripcion_l }}</td>
+            <tr>
+                            <td>{{ $loop->iteration}}</td>
+                            <td>{{ $linea->descripcion_l }}</td>
 
 
-                                                <td>
+                            <td>
 
-                                                <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $linea->id_linea}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
-                                                <div class="modal fade" id="confirm-delete{{ $linea->id_linea}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-                                                    <div class="modal-dialog">
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
-                                                                Eliminar Registro
-                                                            </div>
-                                                            <div class="modal-body">
-                                                                ¿Esta seguro de eliminar este registro? La línea se borrara de forma permanente
-                                                            </div>
-                                                            <div class="modal-footer" >
-                                                                <form action="{{route('investigacion-linea.destroy',$linea->id_linea)}}" method="POST">
-                                                                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
-                                                                    {{ csrf_field() }}
-                                                                    {{ method_field('DELETE') }}
-                                                                    <button type="submit" class="btn btn-danger " >Sí, Eliminar</button>
-                                                                </form>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
+                            <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $linea->id_linea}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
+                            <div class="modal fade" id="confirm-delete{{ $linea->id_linea}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            Eliminar Registro
+                                        </div>
+                                        <div class="modal-body">
+                                            ¿Esta seguro de eliminar este registro? La línea se borrara de forma permanente
+                                        </div>
+                                        <div class="modal-footer" >
+                                            <form action="{{route('investigacion-linea.destroy',$linea->id_linea)}}" method="POST">
+                                                <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
+                                                {{ csrf_field() }}
+                                                {{ method_field('DELETE') }}
+                                                <button type="submit" class="btn btn-danger " >Sí, Eliminar</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
-                                                <button type="button" data-toggle = "modal" data-target = "#modal_edit_lineas{{ $linea->id_linea}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
-                                                     @include("investigacion.lineas.edit") 
-                                                </td>
-                                </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    @include("investigacion.lineas.create")
+                            <button type="button" data-toggle = "modal" data-target = "#modal_edit_lineas{{ $linea->id_linea}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
+                                    @include("investigacion.lineas.edit") 
+                            </td>
+            </tr>
+            @endforeach
+        </tbody>
+    </table>
+</div>
+@include("investigacion.lineas.create")
     
-@if($errors->any())
+@if($errors->any() && old("id_linea"))
     @push("scripts")
-            <script type="text/javascript">
-                new bootstrap.Modal(document.getElementById('modal_lineas{{old("id_linea")}}')).show();
-                new bootstrap.Modal(document.getElementById('modal_edit_lineas{{old("id_linea")}}')).show();
-            </script>
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal_edit_lineas{{old("id_linea")}}')).show();
+        </script>
+    @endpush
+    @elseif($errors->any())
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal_lineas')).show();
+        </script>
     @endpush
 @endif
-
-
 @endsection
 
 @section('js')

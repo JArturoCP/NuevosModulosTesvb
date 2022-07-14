@@ -72,7 +72,7 @@
                                                                     Esta seguro de Eliminar este Registro?
                                                                 </div>
                                                                 <div class="modal-footer" >
-                                                                    <form action="{{route('actividades.destroy',$actividade->id_actividad)}}" method="POST">
+                                                                    <form action="{{route('investigacion-protocolo.destroy',$actividade->id_actividad)}}" method="POST">
                                                                         <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
                                                                         {{ csrf_field() }}
                                                                         {{ method_field('DELETE') }}
