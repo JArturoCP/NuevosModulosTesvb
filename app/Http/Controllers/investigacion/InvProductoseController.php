@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\investigacion;
 
-use App\Models\inv_productose;
+use App\Models\investigacion\InvProductose;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
@@ -15,7 +15,7 @@ class InvProductoseController extends Controller
      */
     public function index()
     {
-        $producto=inv_productose::all();
+        $producto=InvProductose::all();
        return view('investigacion.productose.index',compact('producto')); 
     }
 
@@ -41,17 +41,17 @@ class InvProductoseController extends Controller
         //
         $datosProducto = request()->except('_token');
 
-        inv_productose::insert($datosProducto);
+        InvProductose::insert($datosProducto);
         return redirect()->route('productose.index');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\inv_productose  $inv_productose
+     * @param  \App\Models\InvProductose  $InvProductose
      * @return \Illuminate\Http\Response
      */
-    public function show(inv_productose $productose)
+    public function show(InvProductose $productose)
     {
         //
     }
@@ -59,13 +59,13 @@ class InvProductoseController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\inv_productose  $inv_productose
+     * @param  \App\Models\InvProductose  $InvProductose
      * @return \Illuminate\Http\Response
      */
-    public function edit(inv_productose $productose)
+    public function edit(InvProductose $productose)
     {
         //
-        $productose=inv_productose::findOrfail($id_productose);
+        $productose=InvProductose::findOrfail($id_productose);
 
         return view('investigacion.productose.edit', compact('productose'));
     }
@@ -74,26 +74,26 @@ class InvProductoseController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\inv_productose  $inv_productose
+     * @param  \App\Models\InvProductose  $InvProductose
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id_produtose)
     {
         //
         $datosProducto = request()->except(['_token','_method']);
-        inv_productose::where('id_productose','=',$id_produtose)->update($datosProducto);
+        InvProductose::where('id_productose','=',$id_produtose)->update($datosProducto);
 
-        $producto=inv_productose::all();
+        $producto=InvProductose::all();
         return view('investigacion.productose.index',compact('producto'));
     }
 
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\inv_productose  $inv_productose
+     * @param  \App\Models\InvProductose  $InvProductose
      * @return \Illuminate\Http\Response
      */
-    public function destroy(inv_productose $productose)
+    public function destroy(InvProductose $productose)
     {
         //
         $productose->delete();
