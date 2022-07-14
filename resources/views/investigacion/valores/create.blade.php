@@ -1,10 +1,8 @@
-     
-     
-    <div class="modal fade" id="modal_valores" role="dialog">
+<div class="modal fade" id="modal_valores" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form method="POST" action="{{ route('valores.store') }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('investigacion-valor.store') }}"  role="form" enctype="multipart/form-data">
             @csrf
             <div class="modal-content">
             <div class="modal-header">

@@ -46,37 +46,37 @@ class InvActividadController extends Controller
 
 
 
-        dd(
-            $aspectoval->aspecto,
-            $aspectoval->valor,
-            $protocolo->linea,
-            $protocolo->convocatoria,
-            $protocolo->convocatoria->protocolos,
-            $protocolo->linea->carrera,
-            $protocolo->linea->carrera->lineas,
-            $rol->investigadores,
-            $usuario,
-            $usuario->investigador,
-            $usuario->investigador->periodo->investigadores,
-            $usuario->informacionPersonal,
-            $actividad->protocolo, 
-            $protocolo->actividades,
-            $protocolo->productosEsperados, 
-            $evidencia->productose, 
-            $productose->evidencias,
-            $productose->protocolos,
-            $protocolo->linea,
-            $linea->protocolos,
-            $protocolo->investigadores,
-            $protocolo->investigador->rol,
-            $protocolo->investigador,
-            $protocolo->investigador->asignacionEvaluacionProtocolos,
-            $asigna_eva->investigador,
-            $asigna_eva->protocolo,
-            $asigna_eva,
+        // dd(
+        //     $aspectoval->aspecto,
+        //     $aspectoval->valor,
+        //     $protocolo->linea,
+        //     $protocolo->convocatoria,
+        //     $protocolo->convocatoria->protocolos,
+        //     $protocolo->linea->carrera,
+        //     $protocolo->linea->carrera->lineas,
+        //     $rol->investigadores,
+        //     $usuario,
+        //     $usuario->investigador,
+        //     $usuario->investigador->periodo->investigadores,
+        //     $usuario->informacionPersonal,
+        //     $actividad->protocolo, 
+        //     $protocolo->actividades,
+        //     $protocolo->productosEsperados, 
+        //     $evidencia->productose, 
+        //     $productose->evidencias,
+        //     $productose->protocolos,
+        //     $protocolo->linea,
+        //     $linea->protocolos,
+        //     $protocolo->investigadores,
+        //     $protocolo->investigador->rol,
+        //     $protocolo->investigador,
+        //     $protocolo->investigador->asignacionEvaluacionProtocolos,
+        //     $asigna_eva->investigador,
+        //     $asigna_eva->protocolo,
+        //     $asigna_eva,
             
 
-        );
+        // );
 
 
         $actividades = InvActividad::all();
