@@ -1,50 +1,41 @@
 
 
-    <div class="modal fade" id="modal-edit-lineas{{ $linea->id_linea}}" role="dialog">
+    <div class="modal fade" id="modal_edit_lineas{{ $linea->id_linea}}" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form method="POST"  action="{{url('/lineas/'.$linea->id_linea) }}" role="form" enctype="multipart/form-data">
+        <form method="POST"  action="{{route('investigacion-linea.update',$linea->id_linea)}}" role="form" enctype="multipart/form-data">
+        <input type="hidden" value="{{$linea->id_linea}}" name="id_linea">   
             <div class="modal-content">
-
             <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    <h4 class="modal-title">Editar Lineas</h4>
+                <div class="row col-4">
+                <h5 class="modal-title" id="exampleModalLongTitle">Editar línea</h5>
+                        <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
                 </div>
-
-                <div class="modal-body">
-                    <section class="content container-fluid">
-                        <div class="row">
-                            <div class="col-md-13">
-                                @includeif('partials.errors')
-                                <div class="card card-default">
-                                    <div class="card-body">
-
-                                            <div class="box box-info padding-1">
-                                                <div class="box-body">
-                                                    <div class="form-group">
-                                                    {{ csrf_field() }}
+                <div class="modal-body p-5">
+                    <div class="row">
+                        <div class="col-12">
+                            <label for="descripcion_a">Descripcion</label>
+                            {{ csrf_field() }}
                                                         {{ method_field('PATCH') }}
 
                                                         {{ Form::label('descripcion') }}
-                                                        <input type="text" name="descripcion_l"  value="{{$linea->descripcion_l}}" class="form-control{{$errors->has('descripcion_l') ? ' is-invalid' : ''}}" placeholder="Descripcion">
-                                                        @if($errors->has('descripcion_l')) {{--creacion de un span en caso de existir error--}}
-                                                        <span class="text-danger">{{ $errors->first('descripcion_l') }}</span>
-                                                        @endif
-                                                    </div>
-                                                </div>
-                                            </div>
-                                    </div>
-                                </div>
-                            </div>
+                            <input type="text" name="descripcion_l" value="{{$linea->descripcion_l}}" class="form-control" placeholder="Escribe el texto*">
+                            @if(old("id_linea") == $linea->id_linea)
+                                @error('descripcion_l') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
                         </div>
-                    </section>
+                    </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>
             </div>
         </form>
     </div>
 </div>
+

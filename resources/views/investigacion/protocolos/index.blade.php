@@ -2,11 +2,11 @@
 @extends('layouts.template')
 
 @section('template_title')
-    Registrar Protocolo
+    Registrar protocolo
 @endsection
 
 @section('content')
-<h1 class="h3 mb-0 text-gray-800">Protocolos</h1>
+
 
     <div class="container-fluid">
             <div class="row">
@@ -20,7 +20,7 @@
                                 </span>
 
 
-                                <button type="button" title="Agregar Protocolo" data-toggle="modal" data-target="#modal_prot" class="btn btn-success btn-rounded btn-icon">
+                                <button type="button" title="Agregar nuevo protocolo" data-toggle="modal" data-target="#modal_prot" class="btn btn-success btn-rounded btn-icon">
                                 <i class="fas fa-plus-circle"></i>
                                 </button>
                             </div>
@@ -31,15 +31,16 @@
                             </div>
                         @endif
                     <!--body-->
-
-                            <div class="card-body"  >
-
+                            <div class="card-body"  >                            
                                     @if (session('success'))
                                     <div class="alert alert-success" role="success">
                                     {{ session('success') }}
                                     </div>
-                                    @endif
-                                    <div class="row">
+                                    @endif          
+                                    
+            
+                                     <tbody>            
+          
                                         @foreach ($protocolos as $protocolo)
                                         <div class="col-md-4">
 
@@ -49,18 +50,18 @@
 
                                                     <p class="card-text">
                                                     <div class="author">
-                                                        <a href="{{ route('protocolos.show', $protocolo->id_protocolo) }}">
+                                                        <a href="{{ route('investigacion-protocolo.show', $protocolo->id_protocolo) }}">
 
                                                         <h5 class="title  mt-3">{{$protocolo->titulo}}</h5>
                                                         </a>
                                                         <p class="description "><br>
-                                                        <label  for="f_inicio">Fecha de Inicio</label>
+                                                        <label  for="f_inicio">Fecha de inicio</label>
 
                                                         <br>{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</p>
-                                                        <label for="f_fin">Fecha de Termino</label>
-                                                        <br>{{date("j-m-Y",strtotime($protocolo->f_fin))}}</p>
+                                                        <label for="f_final">Fecha de termino</label>
+                                                        <br>{{date("j-m-Y",strtotime($protocolo->f_final))}}</p>
 
-                                                        <label for="">Linea</label>
+                                                        <label for="">Línea</label>
                                                         <br  value="{{$protocolo->id_linea}}">{{$protocolo->descripcion_l}}</p>
 
                                                     </div>
@@ -71,7 +72,7 @@
                                                     <div class="button-container">
                                                     <!--Botones-->
                                                     <a href="{{ asset('storage/files/'.$protocolo->archivo_pdf)}}" class="btn btn-success" ><i class="material-icons" title="Ver PDF"><i class="fas fa-file"></i></i></a>
-                                                    <a href="{{ route('protocolos.show', $protocolo->id_protocolo) }}" class="btn btn-info" title="Agregar Actividades" ><i class="fas fa-clipboard"></i></a>
+                                                    <a href="{{ route('investigacion-protocolo.show', $protocolo->id_protocolo) }}" class="btn btn-info" title="Agregar Actividades" ><i class="fas fa-clipboard"></i></a>
                                                     <a href="#" data-toggle = "modal" data-target = "#modal-edit2{{$protocolo->id_protocolo}}" title="Editar" class="btn btn-warning"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
                                                     @include("investigacion.protocolos.edit")
                                                     <!--Modal Delete-->
@@ -80,31 +81,30 @@
                                                             <div class="modal-dialog">
                                                                 <div class="modal-content">
                                                                     <div class="modal-header">
-                                                                        Eliminar Registro
+                                                                        Eliminar registro
                                                                     </div>
                                                                     <div class="modal-body">
-                                                                        Esta seguro de Eliminar este Registro?
+                                                                        ¿Esta seguro de eliminar este registro? El protocolo se borrara de forma permanente
                                                                     </div>
                                                                     <div class="modal-footer" >
-                                                                        <form action="{{ route('protocolos.destroy', $protocolo->id_protocolo) }}" method="POST">
+                                                                        <form action="{{ route('investigacion-protocolo.destroy', $protocolo->id_protocolo) }}" method="POST">
                                                                             <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
                                                                             {{ csrf_field() }}
                                                                             {{ method_field('DELETE') }}
                                                                             <button type="submit" class="btn btn-danger " >Eliminar</button>
                                                                         </form>
-                                                                    </div>
+                                                                    </div>                                                               
                                                                 </div>
                                                             </div>
                                                         </div>
-
                                                     </div>
-                                                </div>
+                                                </div>                                          
                                         </div>
                                     </div>
                                             @endforeach
                                     </div>
+                               
                                 </div><!--end card user-->
-
                             </div>
                         </form>
                     </div>
@@ -131,3 +131,5 @@
     @endpush
 @endif
 @endsection
+
+

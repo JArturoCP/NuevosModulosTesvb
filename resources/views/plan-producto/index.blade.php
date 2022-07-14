@@ -2,7 +2,7 @@
 @extends('layouts.template')
 
 @section('template_title')
-    Plan Producto
+    Plan Producto      
 @endsection
 
 @section('content')

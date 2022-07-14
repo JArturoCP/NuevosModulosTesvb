@@ -4,7 +4,7 @@
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form method="POST" action="{{ route('resultados.store') }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('investigacion-resultado.store') }}"  role="form" enctype="multipart/form-data">
             <div class="modal-content">
                
             <div class="modal-header">

@@ -4,12 +4,11 @@
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form method="POST" action="{{ route('protocolos.store') }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('investigacion-protocolo.store') }}"  role="form" enctype="multipart/form-data">
             <div class="modal-content">
-
             <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    <h4 class="modal-title">Agregar Protocolo</h4>
+                     <h5 class="modal-title" id="exampleModalLongTitle">Agregar nuevo protocolo</h5>
+                    <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                 </div>
                 <div class="modal-body">
                     <section class="content container-fluid">
@@ -22,8 +21,8 @@
                                             <div class="box box-info padding-1">
                                                 <div class="box-body">
                                                     <div class="form-group">
-                                                        <label for="titulo">Titulo del Proyecto</label>
-                                                        <input type="text" name="titulo" class="form-control{{$errors->has('titulo') ? ' is-invalid' : ''}}" placeholder="Titulo del Proyecto">
+                                                        <label for="titulo">Título del Proyecto</label>
+                                                        <input type="text" name="titulo" class="form-control{{$errors->has('titulo') ? ' is-invalid' : ''}}" placeholder="Título del proyecto*">
 
                                                         @if ($errors->has('titulo'))
                                                             <span class="text-danger"> {{$errors->first('titulo')}}</span>
@@ -32,7 +31,7 @@
 
                                                     <div class="form-group">
                                                     <label for="resumen">Resumen</label>
-                                                        <textarea  type="text" name="resumen" class="form-control{{$errors->has('resumen') ? ' is-invalid' : ''}}" placeholder="Resumen" rows="3"></textarea>
+                                                        <textarea  type="text" name="resumen" class="form-control{{$errors->has('resumen') ? ' is-invalid' : ''}}" placeholder="Resumen*" rows="3"></textarea>
 
 
                                                     @if ($errors->has('resumen'))
@@ -45,7 +44,7 @@
                                                             <div class="col">
                                                                 {{ Form::label('Linea') }}
                                                                 <select class="form-select" name="id_linea" aria-label="Default select example">
-                                                                    <option value="" selected disable>Selecciona un valor</option>
+                                                                    <option value="" selected disable>Selecciona una línea</option>
                                                                     @foreach($datosLineas as $lineas)
                                                                     <option value="{{$lineas->id_linea}}">{{$lineas->descripcion_l}}</option>
                                                                     @endforeach
@@ -55,23 +54,21 @@
 
                                                             <div class="col">
                                                                 {{ Form::label('Investigador') }}
-                                                                <input type="text" name="id_investigador" class="form-control{{$errors->has('id_investigador') ? ' is-invalid' : ''}}" placeholder="id_investigador">
+                                                                <select class="form-select" name="id_investigador" aria-label="Default select example">
+                                                                    <option value="" selected disable>Seleccionar investigador</option>
+                                                                    @foreach($datosLineas as $linea)
+                                                                    <option value="{{$linea->id_investigador}}">{{$linea->investigador}}</option>
+                                                                    @endforeach
+                                                                </select>
+                                                                {{-- <input type="text" name="id_investigador" class="form-control{{$errors->has('id_investigador') ? ' is-invalid' : ''}}" placeholder="id_investigador*">
 
-                                                                {!! $errors->first('Fecha Final', '<div class="invalid-feedback">:message</p>') !!}
+                                                                {!! $errors->first('Fecha Final', '<div class="invalid-feedback">:message</p>') !!} --}}
                                                             </div>
                                                         </div>
                                                         <div class="form-group">
                                                             <div class="form-row mt-3">
-                                                                <div class="col">
-
-                                                                    {{ Form::label('Investigador') }}
-                                                                    <select name="id_investigador" class="form-control{{$errors->has('id_investigador') ? ' is-invalid' : ''}}" placeholder="id_investigador"  readonly>
-                                                                        <option value="{{$protocolo->id_investigador}}" >{{$protocolo->name}}</option>
-                                                                    </select>
-
-                                                                </div>
                                                             </div>
-                                                        </div>
+                                                            </div>
                                                         <div class="form-row mt-3">
                                                             <div class="col">
                                                                 {{ Form::label('Fecha de Inicio') }}
@@ -81,14 +78,15 @@
                                                                 @endif
                                                             </div>
                                                             <div class="col">
-                                                                {{ Form::label('Fecha Final') }}
-                                                                <input type="date" min="2022-09-01" max="2023-02-28" name="f_fin" class="form-control{{$errors->has('f_fin') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
+                                                                {{ Form::label('Fecha Final') }}loguear 
+                                                                <input type="date" min="2022-09-01" max="2023-02-28" name="f_final" class="form-control{{$errors->has('f_final') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
                                                                 @if($errors->has('f_fin')) {{--creacion de un span en caso de existir error--}}
                                                                 <span class="text-danger">{{ $errors->first('f_fin') }}</span>
                                                                 @endif
 
                                                             </div>
                                                         </div>
+                                                        
 
                                                     <div class="form-group">
 
@@ -96,7 +94,7 @@
 
                                                             {{ Form::label('Archivo PDF') }}
 
-                                                            <input type="file" name="archivo_pdf"  class="form-control{{$errors->has('archivo_pdf') ? ' is-invalid' : ''}}" placeholder="archivo_pdf">
+                                                            <input type="file" name="archivo_pdf"  class="form-control{{$errors->has('archivo_pdf') ? ' is-invalid' : ''}}" placeholder="archivo_pdf*">
 
                                                             {!! $errors->first('Archivo PDF', '<div class="invalid-feedback">:message</p>') !!}
                                                          </div>
@@ -112,7 +110,7 @@
                     </section>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-default" data-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>
             </div>

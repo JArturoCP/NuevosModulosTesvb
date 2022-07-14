@@ -9,14 +9,22 @@ class CreateInvProtprodTable extends Migration
     
     public function up()
     {
-        Schema::create('invProtprod', function (Blueprint $table) {
-            $table->increments('id_protprod');
-            $table->BigInteger('id_protocolo');
-            $table->BigInteger('id_productoe');
+        Schema::create('inv_protprod', function (Blueprint $table) {
+            $table->bigIncrements('id_protprod');
+            $table->BigInteger('id_protocolo')->unsigned()->index();
+            $table->BigInteger('id_productoe')->unsigned()->index();
             $table->date("fecha");
             $table->timestamps();
             $table->softDeletes();
 
+            $table->foreign('id_protocolo')
+                    ->references('id_protocolo')
+                    ->on('inv_protocolos')
+                    ->onUpdate('cascade');
+            $table->foreign('id_productoe')
+                    ->references('id_productose')
+                    ->on('inv_productose')
+                    ->onUpdate('cascade');
         });
     }
 
