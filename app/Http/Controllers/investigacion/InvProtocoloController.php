@@ -68,7 +68,7 @@ class InvProtocoloController extends Controller
         $datosProtocolos["archivo_pdf"]=$path;
 
         InvProtocolo::create($datosProtocolos);
-        return redirect()->route('investigacion-general-protocolo.index');
+        return redirect()->route('investigacion-g-protocolo.index');
     }
 
     /**
@@ -130,6 +130,6 @@ class InvProtocoloController extends Controller
     public function destroy(InvProtocolo $protocolo)
     {
         $protocolo->delete();
-          return redirect('investigacion-general-protocolo.destroy');
+          return redirect('investigacion-g-protocolo.destroy');
     }
 }

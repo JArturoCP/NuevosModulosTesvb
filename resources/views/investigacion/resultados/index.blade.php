@@ -29,7 +29,7 @@
                         @include("investigacion.resultados.edit")
                     </div>
                     <div class="mx-1">
-                        <form action="{{route('investigacion-jefe-de-depertamento-resultado.destroy', $resultado->id_resultado )}}" method="POST" class="eliminar-aspecto">
+                        <form action="{{route('investigacion-jd-resultado.destroy', $resultado->id_resultado )}}" method="POST" class="eliminar-aspecto">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>

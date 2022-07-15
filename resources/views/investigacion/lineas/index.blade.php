@@ -49,7 +49,7 @@
                                             ¿Esta seguro de eliminar este registro? La línea se borrara de forma permanente
                                         </div>
                                         <div class="modal-footer" >
-                                            <form action="{{route('investigacion-jefe-de-departamento-linea.destroy',$linea->id_linea)}}" method="POST">
+                                            <form action="{{route('investigacion-jd-linea.destroy',$linea->id_linea)}}" method="POST">
                                                 <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
                                                 {{ csrf_field() }}
                                                 {{ method_field('DELETE') }}

@@ -9,7 +9,7 @@
                     </button>
                 </div>
             </div>
-            <form method="POST" action="{{route('investigacion-jefe-de-departamento-informe.update', $informe->id_informe)}}">
+            <form method="POST" action="{{route('investigacion-jd-informe.update', $informe->id_informe)}}">
                     <input type="hidden" value="{{$informe->id_informe}}" name="id_informe">
                 {{ csrf_field() }}
                 {{method_field('PATCH')}}

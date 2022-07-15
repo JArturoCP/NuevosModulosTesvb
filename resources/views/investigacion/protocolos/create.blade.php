@@ -4,7 +4,7 @@
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form method="POST" action="{{ route('investigacion-general-protocolo.store') }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('investigacion-g-protocolo.store') }}"  role="form" enctype="multipart/form-data">
             <div class="modal-content">
             <div class="modal-header">
                      <h5 class="modal-title" id="exampleModalLongTitle">Agregar nuevo protocolo</h5>

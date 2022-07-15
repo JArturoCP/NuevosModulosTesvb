@@ -34,7 +34,7 @@
                 <td>
                     <div class="row justify-content-center">
                         <div class="m-2">
-                            <form action="{{route('investigador-jefe-de-departamento-valor.destroy', $valor->id_valor )}}" method="POST" class="eliminar-valor">
+                            <form action="{{route('investigacion-jd-valor.destroy', $valor->id_valor )}}" method="POST" class="eliminar-valor">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>

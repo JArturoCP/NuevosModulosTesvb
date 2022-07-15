@@ -6,7 +6,7 @@
 
 @section('content')
     <ul class="breadcrumb">
-        <li><a href="{{ route('investigacion-general-protocolo.index') }}">Home</a></li>
+        <li><a href="{{ route('investigacion-g-protocolo.index') }}">Home</a></li>
         <li><a href=""></a></li>
         <li><a href="#"></a></li>
     </ul>
@@ -72,7 +72,7 @@
                                                                     Esta seguro de Eliminar este Registro?
                                                                 </div>
                                                                 <div class="modal-footer" >
-                                                                    <form action="{{route('investigacion-general-protocolo.destroy',$actividade->id_actividad)}}" method="POST">
+                                                                    <form action="{{route('investigacion-g-protocolo.destroy',$actividade->id_actividad)}}" method="POST">
                                                                         <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
                                                                         {{ csrf_field() }}
                                                                         {{ method_field('DELETE') }}

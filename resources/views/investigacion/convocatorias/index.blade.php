@@ -38,7 +38,7 @@
                 <td>
                     <div class="row justify-content-center">
                         <div class="m-2">
-                            <form action="{{route('investigacion-general-convocatoria.destroy',$convocatoria->id_convocatoria)}}" method="POST" class="eliminar-convocatoria">
+                            <form action="{{route('investigacion-g-convocatoria.destroy',$convocatoria->id_convocatoria)}}" method="POST" class="eliminar-convocatoria">
                                 {{ csrf_field() }}
                                 {{ method_field('DELETE') }}
                                 <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>

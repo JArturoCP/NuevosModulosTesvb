@@ -1,6 +1,6 @@
 <div class="modal fade" id="modal-comite" comitee="dialog">
     <div class="modal-dialog">
-        <form method="POST" action="{{ route('investigacion-jefe-de-departamento-comite.store') }}"  comitee="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('investigacion-jd-comite.store') }}"  comitee="form" enctype="multipart/form-data">
             @csrf
             <div class="modal-content">
                 <div class="modal-header">
