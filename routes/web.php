@@ -39,3 +39,5 @@ Route::resource('investigacion-rol',App\Http\Controllers\Investigacion\InvRolCon
 Route::resource('investigacion-protprod',App\Http\Controllers\Investigacion\InvProtprodController::class);
 Route::resource('investigacion-evidencia',App\Http\Controllers\Investigacion\InvEvidenciaController::class);
 Route::resource('investigacion-informe', App\Http\Controllers\investigacion\InvInformeController::class);
+Route::resource('investigacion-comite', App\Http\Controllers\Investigacion\InvComiteController::class);
+

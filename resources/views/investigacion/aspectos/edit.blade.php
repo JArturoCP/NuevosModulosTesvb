@@ -16,7 +16,7 @@
                 <div class="modal-body p-5">
                     <div class="row">
                         <div class="col-12">
-                            <label for="descripcion_a">Descripcion</label>
+                            <label for="descripcion_a">Descripción</label>
                             <input type="text" name="descripcion_a" value="{{$aspecto->descripcion_a}}" class="form-control" placeholder="Escribe el texto*">
                             @if(old("id_aspecto") == $aspecto->id_aspecto)
                                 @error('descripcion_a') <span class="text-danger">{{ $message }}</span> @enderror
@@ -24,7 +24,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="modal-footer">
+                <div class="modal-footer border-white">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>

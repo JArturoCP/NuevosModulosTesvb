@@ -4,79 +4,112 @@
     Resultados
 @endsection
 
+@section('css')
+    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" > 
+@endsection
+
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
+<div class="col-sm-12 col-md-12 text-right mb-2">
+    <button type="button"  data-toggle="modal" data-target="#modal-resultado    " class="btn btn-primary btn-rounded btn-icon">
+        <i class="fas fa-plus-circle"></i> Agregar
+    </button>
+</div> 
 
-                            <span id="card_title">
-                                {{ __('Resultados') }}
-                            </span>
-                            <button type="button"  data-toggle="modal" data-target="#modal_resultados" class="btn btn-success btn-rounded btn-icon">
-                                <i class="fas fa-plus-circle"></i>
-                            </button>
+<div class="row"> 
+    @foreach ($resultados as $resultado)
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                <div class="row justify-content-end">
+                    <div class="mx-1">
+                        <button type="button" data-toggle = "modal" data-target = "#modal-edit-resultado{{ $resultado->id_resultado}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
+                            <i class="far fa-edit"></i>
+                        </button>
+                        @include("investigacion.resultados.edit")
+                    </div>
+                    <div class="mx-1">
+                        <form action="{{route('investigacion-resultado.destroy', $resultado->id_resultado )}}" method="POST" class="eliminar-aspecto">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                        </form>
+                    </div>
+                        
+                    </div>  
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Resultado
+                            </div>
+                            <div class="row no-gutters align-items-center">
+                                <div class="col-auto">
+                                    <div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">{{$resultado->descripcion_r}}</div>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-
-                    <div class="card-body">
-                       
-                        <table class="table table-light">
-                            <thead class="thead-light">
-                                <tr>
-                                    <th>#</th>
-                                    <th>Descripción</th>
-                                    <th>Acciones</th>
-                                    
-                                </tr>
-                            </thead>
-
-                             <tbody>
-
-                                @foreach ($resultados as $resultado)
-
-                                <tr>
-                                                <td>{{ $loop->iteration}}</td>
-                                                <td>{{ $resultado->descripcion_r }}</td>
-
-                                                <td>
-                                                   
-                                                <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $resultado->id_resultados}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
-                                                <div class="modal fade" id="confirm-delete{{ $resultado->id_resultados}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-                                                    <div class="modal-dialog">
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
-                                                                Eliminar Registro
-                                                            </div>
-                                                            <div class="modal-body">
-                                                                Esta seguro de Eliminar este Registro?
-                                                            </div>
-                                                            <div class="modal-footer" >
-                                                                <form action="{{route('resultados.destroy',$resultado->id_resultados)}}" method="POST">
-                                                                    <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
-                                                                    {{ csrf_field() }}
-                                                                    {{ method_field('DELETE') }}
-                                                                    <button type="submit" class="btn btn-danger " >Eliminar</button>
-                                                                </form>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                              
-                                                <button type="button" data-toggle = "modal" data-target = "#modal_aspectos"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
-                                                    @include("investigacion.resultados.edit")             
-                                </tr>
-                                @endforeach
-                            </tbody>
-                        </table>     
-                       
-                    </div>
+                    </div>       
                 </div>
             </div>
         </div>
-    </div>
-    @include("investigacion.resultados.create")
+    @endforeach
+</div>
+
+@include("investigacion.resultados.create")
+
+@if($errors->any() && old("id_resultado"))
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-edit-resultado{{old("id_resultado")}}')).show();
+        </script>
+    @endpush
+@elseif($errors->any())
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-resultado')).show();
+        </script>
+    @endpush
+@endif
+
 
 @endsection
+
+@section('js')
+<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
+<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+{!! Toastr::message() !!}
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
+
+
+<script type="text/javascript">
+    $(document).ready( function () {
+        $('#table-aspectos').DataTable({
+            pageLength : 5,
+            lengthMenu: [[5, 10, 20, -1], [5, 10, 20, 'Todos']],
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/Spanish.json"
+            },
+        });
+    });
+
+    $('.eliminar-aspecto').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Esta seguro de eliminar este registro?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Eliminar'
+            }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
+</script>
+
+@endsection
+

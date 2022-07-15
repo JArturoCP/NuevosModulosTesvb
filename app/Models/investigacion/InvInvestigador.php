@@ -13,9 +13,14 @@ class InvInvestigador extends Model
     protected $table="inv_investigadores";
     protected $primaryKey="id_investigador";
 
+    static $rules = [
+		'id_periodo' => 'required',
+        'id_usuario' => 'required',
+    ];
+
     public function user()
     {
-        return $this->belongsTo(User::class, 'id');
+        return $this->belongsTo(User::class, 'id_usuario','id');
     }
 
     public function rol(){
@@ -27,9 +32,9 @@ class InvInvestigador extends Model
         return $this->belongsToMany(InvProtocolo::class, 'inv_protocolosinvs', 'id_investigador', 'id_protocolo');
     }
 
-    public function asignacionEvaluacionProtocolos()
+    public function asignacionEvaluacion()
     {
-        return $this->belongsToMany(InvProtocolo::class, 'inv_asignaeva', 'id_investigador', 'id_protocolo');
+        return $this->hasMany(InvAsignaeva::class,'id_investigador', 'id_investigador');
     }
 
     public function periodo(){

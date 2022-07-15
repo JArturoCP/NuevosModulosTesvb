@@ -10,13 +10,14 @@
                 </div>
             </div>
             <form method="POST" action="{{route('investigacion-informe.store')}}">
+                <input type="hidden" name="id_informe">
                 @csrf
                 <div class="modal-body">
                         <div class="row">
                             <div class="col-6">
                                 <label for="date">Fecha de inicio</label>
                                 <input type="date" name="fecha_inicio" id="fecha_inicio" class="form-control" style="width: 100%; display: inline;">
-                                        @error('fecha_inicio') <div class="alert alert-danger">{{ $message }}</div> @enderror
+                                    @error('fecha_inicio') <div class="alert alert-danger">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-6">
                                 <label for="date">Fecha fin</label>
