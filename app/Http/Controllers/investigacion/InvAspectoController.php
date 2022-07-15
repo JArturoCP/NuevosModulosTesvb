@@ -53,7 +53,7 @@ class InvAspectoController extends Controller
         InvAspecto::insert($datosAspectos);
         Toastr::success('Registro guardado correctamente','Exito');
 
-        return redirect()->route('investigacion-aspecto.index');
+        return redirect()->route('investigador-jefe-de-departamento-aspecto.index');
     }
 
     /**
@@ -117,7 +117,7 @@ class InvAspectoController extends Controller
         else {
             Toastr::warning('El registro no puede ser eliminado, ya que se encuentran registros relacionados.');
         }
-        return redirect('investigacion-aspecto');
+        return redirect('investigador-jefe-de-departamento-aspecto');
     }
 
 }

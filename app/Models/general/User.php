@@ -16,7 +16,7 @@ class User extends Model
         return $this->hasOne(GnralPersonal::class, 'tipo_usuario');
     }
 
-    public function investigador(){
-        return $this->hasOne(InvInvestigador::class, 'id_usuario');
+    public function rolesInvestigador(){
+        return $this->hasMany(InvInvestigador::class, 'id_usuario', 'id');
     }
 }

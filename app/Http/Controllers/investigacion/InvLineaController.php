@@ -68,7 +68,7 @@ class InvLineaController extends Controller
     //         InvLinea::insert($datosLineas);
     //         Toastr::success('Registro guardado correctamente','Exito');
     //     }
-    //      return redirect()->route('investigacion-linea.index');
+    //      return redirect()->route('investigacion-jefe-de-departamento-linea.index');
     // }
 
     /**
@@ -132,7 +132,7 @@ class InvLineaController extends Controller
             Toastr::success('La línea ha sido borrada correctamente','Exito');
             }
 
-             return redirect()->route('investigacion-linea.index');
+             return redirect()->route('investigacion-jefe-de-departamento-linea.index');
         }
     }
 

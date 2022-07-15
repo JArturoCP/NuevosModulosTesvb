@@ -1,9 +1,7 @@
 <div class="modal fade" id="modal_prot" role="dialog">
     <div class="modal-dialog">
         <!-- Modal content-->
-        <form method="POST" action="{{ route('investigacion-protocolo.store') }}"  role="form" enctype="multipart/form-data">
-            <input type="hidden" value="create" name="mode">
-            @csrf                     
+        <form method="POST" action="{{ route('investigacion-general-protocolo.store') }}"  role="form" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">
@@ -14,10 +12,18 @@
                     </div>
                 </div>  
                 <div class="modal-body">
-                    <div class="row">
-                        <div class="col-12">                       
-                            <label for="titulo">Título del Proyecto</label>
-                            <input type="text" name="titulo" class="form-control{{$errors->has('titulo') ? ' is-invalid' : ''}}" placeholder="Título del proyecto*">
+                    <section class="content container-fluid">
+                        <div class="row">
+                            <div class="col-md-13">
+                                @includeif('partials.errors')
+                                <div class="card card-default">
+                                    <div class="card-body">
+                                            @csrf
+                                            <div class="box box-info padding-1">
+                                                <div class="box-body">
+                                                    <div class="form-group">
+                                                        <label for="titulo">Título del proyecto</label>
+                                                        <input type="text" name="titulo" class="form-control{{$errors->has('titulo') ? ' is-invalid' : ''}}" placeholder="Título del proyecto*">
 
                             @if ($errors->has('titulo'))
                                 <span class="text-danger"> {{$errors->first('titulo')}}</span>

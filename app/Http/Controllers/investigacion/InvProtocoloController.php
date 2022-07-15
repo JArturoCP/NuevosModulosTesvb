@@ -64,8 +64,13 @@ class InvProtocoloController extends Controller
 
         // $datosProtocolos["archivo_pdf"]=$path;
 
-         InvProtocolo::create($datosProtocolos);
-        return redirect()->route('investigacion-protocolo.index');
+
+        $datosProtocolos = $request->all();
+
+        $datosProtocolos["archivo_pdf"]=$path;
+
+        InvProtocolo::create($datosProtocolos);
+        return redirect()->route('investigacion-general-protocolo.index');
     }
 
     /**
@@ -76,7 +81,6 @@ class InvProtocoloController extends Controller
      */
     public function show( InvProtocolo $protocolo)
     {
-
         $actividades=InvActividad::join("InvProtocolo","InvProtocolo.id_protocolo","inv_actividades.id_protocolo")
 
             ->get();
@@ -126,6 +130,6 @@ class InvProtocoloController extends Controller
     public function destroy(InvProtocolo $protocolo)
     {
         $protocolo->delete();
-          return redirect('investigacion-protocolo.destroy');
+          return redirect('investigacion-general-protocolo.destroy');
     }
 }

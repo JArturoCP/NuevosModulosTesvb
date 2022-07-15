@@ -60,10 +60,10 @@ class InvEvidenciaController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\InvEvidencia  $inv_evidencias
+     * @param  \App\Models\InvEvidencia  $InvEvidencia
      * @return \Illuminate\Http\Response
      */
-    public function edit(InvEvidencia $id_evidencia)
+    public function edit(InvEvidencia $evidencia)
     {
         //
         $evidencia=InvEvidencia::findOrfail($id_evidencia);

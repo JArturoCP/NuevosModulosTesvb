@@ -43,7 +43,7 @@ class InvProtProdController extends Controller
         $datosProt = request()->except('_token');
 
         InvProtProd::insert($datosProt);
-        return redirect()->route('investigacion-protprod.index');
+        return redirect()->route('investigacion-jefe-de-departamento-protprod.index');
     }
 
     /**
@@ -97,6 +97,6 @@ class InvProtProdController extends Controller
     {
         //
         $investigacion_protprod->delete();
-        return redirect('investigacion-protprod');
+        return redirect('investigacion-jefe-de-departamento-protprod');
     }
 }
