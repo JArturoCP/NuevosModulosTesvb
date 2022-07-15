@@ -21,7 +21,7 @@
                                             <div class="box box-info padding-1">
                                                 <div class="box-body">
                                                     <div class="form-group">
-                                                        <label for="titulo">Título del Proyecto</label>
+                                                        <label for="titulo">Título del proyecto</label>
                                                         <input type="text" name="titulo" class="form-control{{$errors->has('titulo') ? ' is-invalid' : ''}}" placeholder="Título del proyecto*">
 
                                                         @if ($errors->has('titulo'))
