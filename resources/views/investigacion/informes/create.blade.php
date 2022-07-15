@@ -4,7 +4,7 @@
             <div class="modal-header">
                 <div class="row col-4">
                     <h5 class="modal-title">Crear un nuevo informe</h5>
-                    <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
+                    <button type="button" id="button1" class="close col-3" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
                 </div>
@@ -12,7 +12,6 @@
             <form method="POST" action="{{route('investigacion-informe.store')}}">
                 <input type="hidden" name="id_informe">
                 @csrf
-
                 <div class="modal-body">
                         <div class="row">
                             <div class="col-6">

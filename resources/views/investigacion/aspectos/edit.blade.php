@@ -1,11 +1,9 @@
 <div class="modal fade" id="modal-edit-aspecto{{ $aspecto->id_aspecto }}" role="dialog">
     <div class="modal-dialog">
         <form method="POST" action="{{route('investigacion-aspecto.update', $aspecto->id_aspecto) }}"  role="form" enctype="multipart/form-data">
-            
             {{ csrf_field() }}
             {{ method_field('PATCH') }}
             <input type="hidden" value="{{$aspecto->id_aspecto}}" name="id_aspecto">
-            
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">

@@ -23,6 +23,7 @@
                             @if(old("id_valor") == $valor->id_valor)
                                 @error('descripcion_v') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
+
                         </div>
                     </div>
                 </div>

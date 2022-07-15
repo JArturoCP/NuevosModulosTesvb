@@ -21,7 +21,6 @@ class InvResultadoController extends Controller
             ['link' => '/home', 'name' => 'Inicio'],
         ];
         return view('investigacion.resultados.index',['breadcrumbs' => $breadcrumbs, 'resultados' => $resultados]);
-
     }
 
     /**

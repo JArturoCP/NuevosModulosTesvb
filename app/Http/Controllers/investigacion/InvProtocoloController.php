@@ -79,8 +79,7 @@ class InvProtocoloController extends Controller
      */
     public function show( InvProtocolo $protocolo)
     {
-
-        $actividades=InvActividad::join("inv_protocolos","inv_protocolos.id_protocolo","inv_actividades.id_protocolo")
+        $actividades=InvActividad::join("InvProtocolo","InvProtocolo.id_protocolo","inv_actividades.id_protocolo")
 
             ->get();
 
