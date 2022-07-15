@@ -1,48 +1,33 @@
-
-    <div class="modal fade" id="modal-edit{{ $valore->id_valor}}" role="dialog">
+<div class="modal fade" id="modal-edit-valor{{ $valor->id_valor }}" role="dialog">
     <div class="modal-dialog">
-
-        <!-- Modal content-->
-        <form method="POST"  action="{{url('/valores/'.$valore->id_valor) }}" role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{route('investigacion-valor.update', $valor->id_valor) }}"  role="form" enctype="multipart/form-data">
+            
+            {{ csrf_field() }}
+            {{ method_field('PATCH') }}
+            <input type="hidden" value="{{$valor->id_valor}}" name="id_valor">
+            
             <div class="modal-content">
-               
-            <div class="modal-header">
-            <h5 class="modal-title" id="exampleModalLongTitle">Editar valor</h5>
-                    <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
+                <div class="modal-header">
+                    <div class="row col-4">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Editar valor</h5>
+                        <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
                 </div>
-                <span aria-hidden="true">&times;</span>
-                    </button>
-                </div>
-            </div>
-            <div class="modal-body">
-                <form action="">
+                <div class="modal-body p-5">
                     <div class="row">
                         <div class="col-12">
-                                @includeif('partials.errors')
-                                <div class="card card-default">
-                                    <div class="card-body">
-                                            
-                                            <div class="box box-info padding-1">
-                                                <div class="box-body">
-                                                    <div class="form-group">
-                                                    {{ csrf_field() }}
-                                                        {{ method_field('PATCH') }}
-                                                        {{ Form::label('descripcion') }}
-                                                    
-                                                        <input type="text" name="descripcion_v" value="{{$valore->descripcion_v}}" class="form-control{{$errors->has('descripcion_v') ? ' is-invalid' : ''}}" placeholder="Descripcion">
-
-                                                        {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                    </div>
-                                </div>
-                            </div>
+                            <label for="descripcion_a">Descripción</label>
+                            <input type="text" name="descripcion_v" value="{{$valor->descripcion_v}}" class="form-control" placeholder="Escribe el texto*">
+                            @if(old("id_valor") == $valor->id_valor)
+                                @error('descripcion_v') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
                         </div>
-                    </section>
-                </div>   
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+                <div class="modal-footer border-white">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>
             </div>
