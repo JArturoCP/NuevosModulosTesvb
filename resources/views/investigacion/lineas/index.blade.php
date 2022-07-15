@@ -20,10 +20,10 @@
     <table id="table-lineas" class="table table-striped hover" style="width:100%">
         <thead>
             <tr>
-            <th class="text-center">#</th>
-            <th>Descripción de la línea</th>
-            <th class="text-center">Acciones</th>
-
+                <th class="text-center">#</th>
+                <th>Descripción de la línea</th>
+                <th class="text-center">Carrera</th>
+                <th class="text-center">Acciones</th>
             </tr>
         </thead>
 
@@ -32,37 +32,24 @@
             @foreach ($lineas as $linea)
 
             <tr>
-                            <td>{{ $loop->iteration}}</td>
-                            <td>{{ $linea->descripcion_l }}</td>
-
-
-                            <td>
-
-                            <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $linea->id_linea}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
-                            <div class="modal fade" id="confirm-delete{{ $linea->id_linea}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            Eliminar Registro
-                                        </div>
-                                        <div class="modal-body">
-                                            ¿Esta seguro de eliminar este registro? La línea se borrara de forma permanente
-                                        </div>
-                                        <div class="modal-footer" >
-                                            <form action="{{route('investigacion-linea.destroy',$linea->id_linea)}}" method="POST">
-                                                <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
-                                                {{ csrf_field() }}
-                                                {{ method_field('DELETE') }}
-                                                <button type="submit" class="btn btn-danger " >Sí, Eliminar</button>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
+                <td>{{ $loop->iteration}}</td>
+                <td>{{ $linea->descripcion_l }}</td>
+                <td>{{ $linea->carrera->nombre}}</td>
+                <td>
+                    <div class="row justify-content-center">
+                        <div class="m-2">
+                            <form action="{{route('investigacion-linea.destroy', $linea->id_linea )}}" method="POST" class="eliminar-linea">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                            </form>
+                        </div>
+                        <div class="m-2">
                             <button type="button" data-toggle = "modal" data-target = "#modal_edit_lineas{{ $linea->id_linea}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
-                                    @include("investigacion.lineas.edit") 
-                            </td>
+                            @include("investigacion.lineas.edit") 
+                        </div>
+                    </div>
+                </td>
             </tr>
             @endforeach
         </tbody>
@@ -114,7 +101,8 @@
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
             cancelButtonColor: '#d33',
-            confirmButtonText: 'Eliminar'
+            confirmButtonText: 'Eliminar',
+            cancelButtonText: 'Cancelar',
             }).then((result) => {
             if (result.isConfirmed) {
                 this.submit();

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\investigacion;
 use App\Http\Controllers\Controller;
+use App\Models\general\GnralCarrera;
 use App\Models\investigacion\InvLinea;
 use Brian2694\Toastr\Facades\Toastr;
 use App\Models\investigacion\inv_valores;
@@ -19,11 +20,12 @@ class InvLineaController extends Controller
      */
     public function index()
     {
-        $linea = InvLinea::all();
+        $lineas = InvLinea::all();
+        $carreras = GnralCarrera::all();
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
         ];
-        return view('investigacion\lineas\index',['breadcrumbs' => $breadcrumbs, 'lineas' => $linea]);
+        return view('investigacion\lineas\index',['breadcrumbs' => $breadcrumbs, 'lineas' => $lineas, 'carreras'=>$carreras ]);
     }
 
 
@@ -46,18 +48,15 @@ class InvLineaController extends Controller
      */
     public function store(Request $request)
     {
-        $customMessages = [
-            'descripcion_l.required' => 'El campo es obligatorio.',
-            'id_carrera.required'=>'El campo es obligatorio',
-        ];
+        
 
-        request()->validate(InvLinea::$rules, $customMessages);
+        request()->validate(InvLinea::$rules);
 
         $datosLineas = request()->except(['_token','_method','mode']);
         InvLinea::insert($datosLineas);
         Toastr::success('La línea ha sido registrada correctamente','Exito');
-        $lineas=InvLinea::all();
-        return view('investigacion.lineas.index',compact('lineas'));
+        
+        return redirect()->route('investigacion-linea.index');
 
     }
 
@@ -105,19 +104,13 @@ class InvLineaController extends Controller
      */
     public function update(Request $request, $id_linea )
     {
-       
-        $customMessages = [
-            'descripcion_l.required' => 'El campo es obligatorio.',
-            'id_carrera.required'=>'El campo es obligatorio',
-        ];
-
-        request()->validate(InvLinea::$rules, $customMessages);
+        request()->validate(InvLinea::$rules);
 
         $datosLineas = request()->except(['_token','_method']);
         InvLinea::where('id_linea','=',$id_linea)->update($datosLineas);
         Toastr::success('La línea ha sido editada correctamente','Exito');
-        $lineas=InvLinea::all();
-        return view('investigacion.lineas.index',compact('lineas'));
+    
+        return redirect()->route('investigacion-linea.index');
 
     }
 
