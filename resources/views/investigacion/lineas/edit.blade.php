@@ -4,7 +4,7 @@
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form method="POST"  action="{{route('investigacion-linea.update',$linea->id_linea)}}" role="form" enctype="multipart/form-data">
+        <form method="POST"  action="{{route('investigacion-jefe-de-departamento-linea.update',$linea->id_linea)}}" role="form" enctype="multipart/form-data">
         <input type="hidden" value="{{$linea->id_linea}}" name="id_linea">   
             <div class="modal-content">
             <div class="modal-header">

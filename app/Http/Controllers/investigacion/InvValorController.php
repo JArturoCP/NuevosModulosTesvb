@@ -48,7 +48,7 @@ class InvValorController extends Controller
         InvValor::insert($datosResultado);
         Toastr::success('Registro guardado correctamente','Exito');
 
-        return redirect()->route('investigacion-valor.index');
+        return redirect()->route('investigacion-jefe-de-departamento-valor.index');
     }
 
     /**
@@ -110,6 +110,6 @@ class InvValorController extends Controller
         else {
             Toastr::warning('El registro no puede ser eliminado, ya que se encuentran registros relacionados.');
         }
-        return redirect('investigacion-valor');
+        return redirect('investigador-jefe-de-departamento-valor');
     }
 }

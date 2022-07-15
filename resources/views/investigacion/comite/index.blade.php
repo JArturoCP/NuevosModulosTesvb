@@ -23,7 +23,7 @@
                 <div class="card-body">
                 <div class="row justify-content-end">
                     <div class="mx-1">
-                        <form action="{{route('investigacion-comite.destroy', $investigador->id_investigador )}}" method="POST" class="eliminar-comite">
+                        <form action="{{route('investigacion-jefe-de-departamento-comite.destroy', $investigador->id_investigador )}}" method="POST" class="eliminar-comite">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>

@@ -9,7 +9,7 @@
                     </button>
                 </div>
             </div>
-            <form method="POST" action="{{route('investigacion-informe.store')}}">
+            <form method="POST" action="{{route('investigacion-jefe-de-departamento-informe.store')}}">
                 <input type="hidden" name="id_informe">
                 @csrf
                 <div class="modal-body">

@@ -1,6 +1,6 @@
 <div class="modal fade" id="modal-valor" role="dialog">
     <div class="modal-dialog">
-        <form method="POST" action="{{ route('investigacion-valor.store') }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('investigador-jefe-de-departamento-valor.store') }}"  role="form" enctype="multipart/form-data">
             @csrf
             <input type="hidden" value="create" name="mode">
             <div class="modal-content">

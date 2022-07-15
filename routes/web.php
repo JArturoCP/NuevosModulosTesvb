@@ -27,17 +27,17 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 
 //Route::resource('valores_investigacion',App\Http\Controllers\InvValoresController::class);
-Route::resource('investigacion-valor',App\Http\Controllers\Investigacion\InvValorController::class);
-Route::resource('investigacion-aspecto',App\Http\Controllers\Investigacion\InvAspectoController::class);
-Route::resource('investigacion-linea',App\Http\Controllers\Investigacion\InvLineaController::class);
-Route::resource('investigacion-resultado',App\Http\Controllers\Investigacion\InvResultadoController::class);
-Route::resource('investigacion-protocolo',App\Http\Controllers\Investigacion\InvProtocoloController::class);
-Route::resource('investigacion-convocatoria',App\Http\Controllers\Investigacion\InvConvocatoriaController::class);
-Route::resource('investigacion-actividad',App\Http\Controllers\Investigacion\InvActividadController::class);
-Route::resource('investigacion-productose',App\Http\Controllers\Investigacion\InvProductoseController::class);
-Route::resource('investigacion-rol',App\Http\Controllers\Investigacion\InvRolController::class);
-Route::resource('investigacion-protprod',App\Http\Controllers\Investigacion\InvProtprodController::class);
-Route::resource('investigacion-evidencia',App\Http\Controllers\Investigacion\InvEvidenciaController::class);
-Route::resource('investigacion-informe', App\Http\Controllers\investigacion\InvInformeController::class);
-Route::resource('investigacion-comite', App\Http\Controllers\Investigacion\InvComiteController::class);
+Route::resource('investigacion-jefe-de-departamento-valor',App\Http\Controllers\Investigacion\InvValorController::class);
+Route::resource('investigacion-jefe-de-depeartamento-aspecto',App\Http\Controllers\Investigacion\InvAspectoController::class);
+Route::resource('investigacion-jefe-de-departamento-linea',App\Http\Controllers\Investigacion\InvLineaController::class);
+Route::resource('investigacion-jefe-de-depertamento-resultado',App\Http\Controllers\Investigacion\InvResultadoController::class);
+Route::resource('investigacion-general-protocolo',App\Http\Controllers\Investigacion\InvProtocoloController::class);
+Route::resource('investigacion-general-convocatoria',App\Http\Controllers\Investigacion\InvConvocatoriaController::class);
+Route::resource('investigacion-general-actividad',App\Http\Controllers\Investigacion\InvActividadController::class);
+Route::resource('investigacion-jefe-de-departamento-productos-esperados',App\Http\Controllers\Investigacion\InvProductoseController::class);
+Route::resource('investigacion-jefe-de-departamento-rol',App\Http\Controllers\Investigacion\InvRolController::class);
+Route::resource('investigacion-jefe-de-departamento-protprod',App\Http\Controllers\Investigacion\InvProtprodController::class);
+Route::resource('investigacion-jefe-de-departamento-evidencia',App\Http\Controllers\Investigacion\InvEvidenciaController::class);
+Route::resource('investigacion-jefe-de-departamento-informe', App\Http\Controllers\investigacion\InvInformeController::class);
+Route::resource('investigacion-jefe-de-departamento-comite', App\Http\Controllers\Investigacion\InvComiteController::class);
 

@@ -50,7 +50,7 @@
 
                                                     <p class="card-text">
                                                     <div class="author">
-                                                        <a href="{{ route('investigacion-protocolo.show', $protocolo->id_protocolo) }}">
+                                                        <a href="{{ route('investigacion-general-protocolo.show', $protocolo->id_protocolo) }}">
 
                                                         <h5 class="title  mt-3">{{$protocolo->titulo}}</h5>
                                                         </a>
@@ -72,7 +72,7 @@
                                                     <div class="button-container">
                                                     <!--Botones-->
                                                     <a href="{{ asset('storage/files/'.$protocolo->archivo_pdf)}}" class="btn btn-success" ><i class="material-icons" title="Ver PDF"><i class="fas fa-file"></i></i></a>
-                                                    <a href="{{ route('investigacion-protocolo.show', $protocolo->id_protocolo) }}" class="btn btn-info" title="Agregar Actividades" ><i class="fas fa-clipboard"></i></a>
+                                                    <a href="{{ route('investigacion-general-protocolo.show', $protocolo->id_protocolo) }}" class="btn btn-info" title="Agregar Actividades" ><i class="fas fa-clipboard"></i></a>
                                                     <a href="#" data-toggle = "modal" data-target = "#modal-edit2{{$protocolo->id_protocolo}}" title="Editar" class="btn btn-warning"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
                                                     @include("investigacion.protocolos.edit")
                                                     <!--Modal Delete-->
@@ -87,7 +87,7 @@
                                                                         ¿Esta seguro de eliminar este registro? El protocolo se borrara de forma permanente
                                                                     </div>
                                                                     <div class="modal-footer" >
-                                                                        <form action="{{ route('investigacion-protocolo.destroy', $protocolo->id_protocolo) }}" method="POST">
+                                                                        <form action="{{ route('investigacion-general-protocolo.destroy', $protocolo->id_protocolo) }}" method="POST">
                                                                             <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
                                                                             {{ csrf_field() }}
                                                                             {{ method_field('DELETE') }}

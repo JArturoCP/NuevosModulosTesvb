@@ -39,7 +39,7 @@ class InvRolController extends Controller
         InvRol::insert($datosResultado);
         Toastr::success('Registro guardado correctamente','Exito');
 
-        return redirect()->route('investigacion-rol.index');
+        return redirect()->route('investigacion-jefe-de-departamento-rol.index');
     }
 
 
@@ -81,7 +81,7 @@ class InvRolController extends Controller
         else {
             Toastr::warning('El registro no puede ser eliminado, ya que se encuentran registros relacionados.');
         }
-        return redirect('investigacion-rol');
+        return redirect('investigacion-jefe-de-departamento-rol');
     } 
 }
 
