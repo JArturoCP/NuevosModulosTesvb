@@ -29,7 +29,7 @@
                         @include("investigacion.roles.edit")
                     </div>
                     <div class="mx-1">
-                        <form action="{{route('investigacion-jefe-de-departamento-rol.destroy', $rol->id_rol )}}" method="POST" class="eliminar-rol">
+                        <form action="{{route('investigacion-jd-rol.destroy', $rol->id_rol )}}" method="POST" class="eliminar-rol">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>

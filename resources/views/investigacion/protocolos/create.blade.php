@@ -1,7 +1,7 @@
 <div class="modal fade" id="modal_prot" role="dialog">
     <div class="modal-dialog">
         <!-- Modal content-->
-        <form method="POST" action="{{ route('investigacion-general-protocolo.store') }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('investigacion-g-protocolo.store') }}"  role="form" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">

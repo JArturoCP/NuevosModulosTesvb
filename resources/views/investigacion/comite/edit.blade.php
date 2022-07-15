@@ -1,6 +1,6 @@
 <div class="modal fade" id="modal-edit-investigador{{ $investigador->id_ivestigador }}" investigadore="dialog">
     <div class="modal-dialog">
-        <form method="POST" action="{{route('investigacion-jefe-de-departamento-comite.update', $investigador->id_investigador) }}"  investigadore="form" enctype="multipart/form-data">
+        <form method="POST" action="{{route('investigacion-jd-comite.update', $investigador->id_investigador) }}"  investigadore="form" enctype="multipart/form-data">
             
             {{ csrf_field() }}
             {{ method_field('PATCH') }}
