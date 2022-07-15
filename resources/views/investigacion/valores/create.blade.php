@@ -28,20 +28,6 @@
                     <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>
             </div>
-            <div class="modal-body">
-                <form action="">
-                    <div class="row">
-                        <div class="col-12">
-                            <label for="date">Descripción</label>
-                            <input type="text" name="descripcion_v" class="form-control{{$errors->has('descripcion_v') ? ' is-invalid' : ''}}" placeholder="Escribe el texto">
-                        </div>
-                    </div>
-                </form>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-                <button type="submit" class="btn btn-primary">Guardar</button>
-            </div>
-        </div>
+        </form>
     </div>
 </div>
