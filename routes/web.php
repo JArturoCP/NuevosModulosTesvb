@@ -31,13 +31,14 @@ Route::resource('investigacion-jd-valor',App\Http\Controllers\Investigacion\InvV
 Route::resource('investigacion-jd-aspecto',App\Http\Controllers\Investigacion\InvAspectoController::class);
 Route::resource('investigacion-jd-linea',App\Http\Controllers\Investigacion\InvLineaController::class);
 Route::resource('investigacion-jd-resultado',App\Http\Controllers\Investigacion\InvResultadoController::class);
-Route::resource('investigacion-g-protocolo',App\Http\Controllers\Investigacion\InvProtocoloController::class);
-Route::resource('investigacion-g-convocatoria',App\Http\Controllers\Investigacion\InvConvocatoriaController::class);
-Route::resource('investigacion-g-actividad',App\Http\Controllers\Investigacion\InvActividadController::class);
+Route::resource('investigacion-gral-protocolo',App\Http\Controllers\Investigacion\InvProtocoloController::class);
+Route::resource('investigacion-gral-convocatoria',App\Http\Controllers\Investigacion\InvConvocatoriaController::class);
+Route::resource('investigacion-gral-actividad',App\Http\Controllers\Investigacion\InvActividadController::class);
 Route::resource('investigacion-jd-productose',App\Http\Controllers\Investigacion\InvProductoseController::class);
 Route::resource('investigacion-jd-rol',App\Http\Controllers\Investigacion\InvRolController::class);
 Route::resource('investigacion-jd-protprod',App\Http\Controllers\Investigacion\InvProtprodController::class);
 Route::resource('investigacion-jd-evidencia',App\Http\Controllers\Investigacion\InvEvidenciaController::class);
 Route::resource('investigacion-jd-informe', App\Http\Controllers\investigacion\InvInformeController::class);
 Route::resource('investigacion-jd-comite', App\Http\Controllers\Investigacion\InvComiteController::class);
+Route::resource('investigacion-jd-asignacionprot', App\Http\Controllers\Investigacion\InvAsignacionProtocoloController::class);
 
