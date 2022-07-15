@@ -6,7 +6,7 @@ use App\Models\investigacion\InvEvidencia;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
-class InvEvidenciasController extends Controller
+class InvEvidenciaController extends Controller
 {
     /**
      * Display a listing of the resource.

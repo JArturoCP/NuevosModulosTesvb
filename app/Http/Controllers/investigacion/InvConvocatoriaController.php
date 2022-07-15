@@ -7,7 +7,7 @@ use App\Models\investigacion\InvConvocatoria;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 
-class InvConvocatoriasController extends Controller
+class InvConvocatoriaController extends Controller
 {
     /**
      * Display a listing of the resource.

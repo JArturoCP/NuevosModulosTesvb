@@ -1,25 +1,15 @@
 <?php
 
 namespace App\Http\Controllers\investigacion;
-<<<<<<<< HEAD:app/Http/Controllers/investigacion/InvProtocolosController.php
 
-use App\Models\inv_protocolos;
-use App\Models\inv_lineas;
-use App\Models\inv_actividades;
-use App\Models\User;
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
-
-class InvProtocolosController extends Controller
-========
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvLinea;
 use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+
 class InvProtocoloController extends Controller
->>>>>>>> correcciones-codigo:app/Http/Controllers/investigacion/InvProtocoloController.php
 {
     /**
      * Display a listing of the resource.

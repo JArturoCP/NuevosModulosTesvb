@@ -53,43 +53,6 @@
         </div>
     @endforeach
 </div>
-    <!-- <div class="content-wrapper m-4">
-    <table id="table-aspectos" class="table table-striped hover" style="width:100%">
-        <thead>
-            <tr>
-                <th class="text-center">#</th>
-                <th>Descripción</th>
-                <th class="text-center">Acciones</th>
-            </tr>
-        </thead>
-
-        <tbody>
-            @foreach ($resultados as $resultado)
-            <tr>
-                <td class="text-center">{{ $loop->iteration}}</td>
-                <td>{{ $resultado->descripcion_r }}</td>
-                <td>
-                    <div class="row justify-content-center">
-                        <div class="m-2">
-                            <form action="{{route('investigacion-resultado.destroy', $resultado->id_resultado )}}" method="POST" class="eliminar-aspecto">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                            </form>
-                        </div>
-                        <div class="m-2">
-                            <button type="button" data-toggle = "modal" data-target = "#modal-edit-resultado{{ $resultado->id_resultado}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
-                                <i class="far fa-edit"></i>
-                            </button>
-                            @include("investigacion.resultados.edit")
-                        </div>
-                    </div>
-                </td>                    
-            </tr>
-            @endforeach
-        </tbody>
-    </table>  
-</div> -->
 
 @include("investigacion.resultados.create")
 

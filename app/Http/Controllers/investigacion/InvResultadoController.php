@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\investigacion;
 
 use App\Models\investigacion\InvResultado;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Brian2694\Toastr\Facades\Toastr;
+use Illuminate\Http\Request;
 
 class InvResultadoController extends Controller
 {
@@ -31,7 +31,7 @@ class InvResultadoController extends Controller
      */
     public function create()
     {
-        return view('investigacion.resultados.create');
+        //
     }
 
     /**
@@ -42,15 +42,11 @@ class InvResultadoController extends Controller
      */
     public function store(Request $request)
     {
-        $customMessages = [
-            'descripcion_a.required' => 'El campo es obligatorio.',
-        ];
-
-        request()->validate(InvResultado::$rules, $customMessages);
+        request()->validate(InvResultado::$rules);
         
         $datosResultado = request()->except('_token', 'mode');
 
-        InvResultado::insert($datosResultado);
+        InvResultado::create($datosResultado);
         Toastr::success('Registro guardado correctamente','Exito');
 
         return redirect()->route('investigacion-resultado.index');
@@ -87,11 +83,7 @@ class InvResultadoController extends Controller
      */
     public function update(Request $request, InvResultado $investigacion_resultado)
     {
-        $customMessages = [
-            'descripcion_a.required' => 'El campo es obligatorio.',
-        ];
-
-        request()->validate(InvResultado::$rules, $customMessages);
+        request()->validate(InvResultado::$rules);
         
         $datosResultado = request()->except(['_token','_method']);
 
@@ -118,6 +110,5 @@ class InvResultadoController extends Controller
             Toastr::warning('El registro no puede ser eliminado, ya que se encuentran registros relacionados.');
         }
         return redirect('investigacion-resultado');
-
     }
 }
