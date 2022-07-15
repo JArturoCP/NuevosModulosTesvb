@@ -37,7 +37,7 @@
                 <h6 class="collapse-header">Administración:</h6>
                 <a class="collapse-item" href="{{route('investigacion-aspecto.index')}}">Aspectos</a>
                 <a class="collapse-item" href="{{route('investigacion-convocatoria.index')}}">Cargar convocatora</a>
-                <a class="collapse-item" href="{{route('investigacion-aspecto.index')}}">Comité investigación</a>
+                <a class="collapse-item" href="{{route('investigacion-comite.index')}}">Comité investigación</a>
                 <a class="collapse-item" href="{{route('investigacion-informe.index')}}">Informes trimestrales</a>
                 <a class="collapse-item" href="{{route('investigacion-linea.index')}}">Lineas</a>
                 <a class="collapse-item" href="{{route('plan-producto.index')}}">Productos academicos</a>

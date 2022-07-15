@@ -22,5 +22,9 @@ class RolSeeder extends Seeder
         DB::table('inv_roles')->insert([
             'descripcion_r' => 'Comite Investigación',
         ]);
+        //rol_id = 3
+        DB::table('inv_roles')->insert([
+            'descripcion_r' => 'Investigador',
+        ]);
     }
 }
