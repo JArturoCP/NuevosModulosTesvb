@@ -66,6 +66,7 @@
                                                     <button type="button" data-toggle = "modal" data-target = "#modal-productose"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
                                                 </td>                    
                                 </tr>
+                                @include("investigacion.productose.edit")
                                 @endforeach
                             </tbody>
                         </table>     
@@ -76,7 +77,6 @@
         </div>
     </div>
     @include("investigacion.productose.create")
-    @include("investigacion.productose.edit")
     
 
 @endsection

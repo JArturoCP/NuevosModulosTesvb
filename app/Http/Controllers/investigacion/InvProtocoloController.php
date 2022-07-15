@@ -1,14 +1,12 @@
 <?php
 
 namespace App\Http\Controllers\investigacion;
-
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvLinea;
 use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
-
 class InvProtocoloController extends Controller
 {
     /**
@@ -70,13 +68,13 @@ class InvProtocoloController extends Controller
         $datosProtocolos["archivo_pdf"]=$path;
 
         InvProtocolo::create($datosProtocolos);
-        return redirect()->route('protocolos.index');
+        return redirect()->route('investigacion-protocolo.index');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\inv_protocolos  $inv_protocolos
+     * @param  \App\Models\InvProtocolo  $InvProtocolo
      * @return \Illuminate\Http\Response
      */
     public function show( InvProtocolo $protocolo)
@@ -86,13 +84,13 @@ class InvProtocoloController extends Controller
 
             ->get();
 
-        return view("investigacion.protocolos.show",compact("protocolo","actividades"));
+        return view("investigacion.protocolo.show",compact("protocolo","actividades"));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\inv_protocolos  $inv_protocolos
+     * @param  \App\Models\InvProtocolo $inv_protocolos
      * @return \Illuminate\Http\Response
      */
     public function edit(InvProtocolo $protocolo)
@@ -107,7 +105,7 @@ class InvProtocoloController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\inv_protocolos  $inv_protocolos
+     * @param  \App\Models\InvProtocolo $iInvProtocolo
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request,InvProtocolo $protocolo)
@@ -127,12 +125,12 @@ class InvProtocoloController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\inv_protocolos  $inv_protocolos
+     * @param  \App\Models\InvProtocolo  $InvProtocolo
      * @return \Illuminate\Http\Response
      */
     public function destroy(InvProtocolo $protocolo)
     {
         $protocolo->delete();
-          return redirect('protocolos');
+          return redirect('investigacion-protocolo.destroy');
     }
 }

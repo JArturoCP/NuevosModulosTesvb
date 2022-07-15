@@ -75,7 +75,7 @@ class InvEvidenciaController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\InvEvidencia  $InvEvidencia
+     * @param  \App\Models\InvEvidencia $InvEvidencia
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id_evidencia)

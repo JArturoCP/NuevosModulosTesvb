@@ -11,6 +11,11 @@ class InvLinea extends Model
     use HasFactory;
     protected $table="inv_lineas";
     protected $primaryKey = 'id_linea';
+    
+    static $rules = [
+		'descripcion_l' => 'required',
+        'id_carrera'=>'required',
+    ];
 
     public function protocolos(){
         return $this->hasMany(InvProtocolo::class, 'id_linea');

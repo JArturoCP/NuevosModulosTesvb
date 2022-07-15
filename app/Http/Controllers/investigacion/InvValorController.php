@@ -72,7 +72,9 @@ class InvValorController extends Controller
      */
     public function edit(InvValor $investigacion_valor)
     {
-        //
+        $investigacion_valor=InvValor::findOrfail($id_valor);
+
+        return view('investigacion.valores.edit', compact('investigacion_valor'));
     }
 
     /**

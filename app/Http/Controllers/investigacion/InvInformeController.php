@@ -4,6 +4,7 @@ namespace App\Http\Controllers\investigacion;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Brian2694\Toastr\Facades\Toastr;
 use App\Models\investigacion\InvInforme;
 
 
@@ -13,6 +14,8 @@ class InvInformeController extends Controller
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
+     * Función que retorna la vista principal
+     * de infromes para Jefes de departamento 
      */
     public function index()
     {
@@ -35,12 +38,14 @@ class InvInformeController extends Controller
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
+     * Función para la validación y guardado de
+     * nuevos informes
      */
     public function store(Request $request)
     {
         $request->validate([
-            'fecha_inicio' => 'required',
-            'fecha_fin' => 'required',
+            'fecha_inicio' => 'required|before:fecha_fin',
+            'fecha_fin' => 'required|after:fecha_inicio',
             'descripcion' => 'required'
         ]);
 
@@ -50,6 +55,7 @@ class InvInformeController extends Controller
             'descripcion' => $request->descripcion
         ]);
 
+        Toastr::success('El informe ha sido registrada correctamente','Exito');
         return redirect()->back();
     }
 
@@ -81,6 +87,8 @@ class InvInformeController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @param  int  $id
      * @return \Illuminate\Http\Response
+     * Función para la validación y actualización de
+     * informes
      */
     public function update(Request $request, $id)
     { 
@@ -95,7 +103,8 @@ class InvInformeController extends Controller
             'fecha_inicio' => $request->fecha_inicio,
             'descripcion' => $request->descripcion
         ]);
-        
+
+        Toastr::success('El informe ha sido registrado correctamente','Exito');
         return redirect()->back();
     }
 
@@ -104,11 +113,17 @@ class InvInformeController extends Controller
      *
      * @param  int  $id
      * @return \Illuminate\Http\Response
+     * Función que elimina un informe
+     * Si el informe tiene informes de protocolo
+     * relacionados, este registro no puede ser eliminado
+     * La restricción para esta eliminacion se encuentra
+     * el el index.blade
      */
     public function destroy($id)
     {
-        $informe = InvInforme::find($id);
-        $informe->delete();
+        $informe = InvInforme::where('id_informe',$id)->delete();
+        
+        Toastr::success('El informe ha sido eliminado correctamente','Exito');
         return redirect()->back();
     }
 }

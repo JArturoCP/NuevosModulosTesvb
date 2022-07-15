@@ -3,12 +3,12 @@
 
 
         <!-- Modal content-->
-        <form method="POST"  action="{{url('/protocolos/'.$protocolo->id_protocolo)}}" role="form" enctype="multipart/form-data">
+        <form method="POST"  action="{{url('investigacion-protocolo.edit'.$protocolo->id_protocolo)}}" role="form" enctype="multipart/form-data">
             <div class="modal-content">
 
                 <div class="modal-header">
-                        <button type="button" class="close" data-dismiss="modal">&times;</button>
-                        <h4 class="modal-title">Editar protocolo</h4>
+                    <h5 class="modal-title" id="exampleModalLongTitle">Editar protocolo</h5>
+                    <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                 </div>
                 <input type="hidden" name="id_protocolo" value="{{$protocolo->id_protocolo}}" >
 

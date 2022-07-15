@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers\investigacion;
 
-use App\Models\InvProtProd\investigacion;
+use App\Models\investigacion\InvProtProd;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 

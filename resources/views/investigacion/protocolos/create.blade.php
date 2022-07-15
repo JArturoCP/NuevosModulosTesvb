@@ -4,7 +4,7 @@
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form method="POST" action="{{ route('protocolos.store') }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('investigacion-protocolo.store') }}"  role="form" enctype="multipart/form-data">
             <div class="modal-content">
             <div class="modal-header">
                      <h5 class="modal-title" id="exampleModalLongTitle">Agregar nuevo protocolo</h5>
@@ -44,7 +44,7 @@
                                                             <div class="col">
                                                                 {{ Form::label('Linea') }}
                                                                 <select class="form-select" name="id_linea" aria-label="Default select example">
-                                                                    <option value="" selected disable>Selecciona un valor</option>
+                                                                    <option value="" selected disable>Selecciona una línea</option>
                                                                     @foreach($datosLineas as $lineas)
                                                                     <option value="{{$lineas->id_linea}}">{{$lineas->descripcion_l}}</option>
                                                                     @endforeach
@@ -54,9 +54,15 @@
 
                                                             <div class="col">
                                                                 {{ Form::label('Investigador') }}
-                                                                <input type="text" name="id_investigador" class="form-control{{$errors->has('id_investigador') ? ' is-invalid' : ''}}" placeholder="id_investigador*">
+                                                                <select class="form-select" name="id_investigador" aria-label="Default select example">
+                                                                    <option value="" selected disable>Seleccionar investigador</option>
+                                                                    @foreach($datosLineas as $linea)
+                                                                    <option value="{{$linea->id_investigador}}">{{$linea->investigador}}</option>
+                                                                    @endforeach
+                                                                </select>
+                                                                {{-- <input type="text" name="id_investigador" class="form-control{{$errors->has('id_investigador') ? ' is-invalid' : ''}}" placeholder="id_investigador*">
 
-                                                                {!! $errors->first('Fecha Final', '<div class="invalid-feedback">:message</p>') !!}
+                                                                {!! $errors->first('Fecha Final', '<div class="invalid-feedback">:message</p>') !!} --}}
                                                             </div>
                                                         </div>
                                                         <div class="form-group">
@@ -72,7 +78,7 @@
                                                                 @endif
                                                             </div>
                                                             <div class="col">
-                                                                {{ Form::label('Fecha Final') }}
+                                                                {{ Form::label('Fecha Final') }}loguear 
                                                                 <input type="date" min="2022-09-01" max="2023-02-28" name="f_final" class="form-control{{$errors->has('f_final') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
                                                                 @if($errors->has('f_fin')) {{--creacion de un span en caso de existir error--}}
                                                                 <span class="text-danger">{{ $errors->first('f_fin') }}</span>

@@ -4,6 +4,10 @@
     Informes Trimestrales
 @endsection
 
+@section('css')
+    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" > 
+@endsection 
+
 @section('content')
 
 
@@ -41,67 +45,24 @@
                                     </div>
                                 </div>
                                 <div class="row float-right">
-                                    <button type="button" data-toggle="modal" data-target="#confirm-delete{{ $informe->id_informe }}" title="Eliminar" class="btn btn-danger btn-sm float-right ml-2 mr-2"><i class="fas fa-trash-alt"></i></button>
-                                        <div class="modal fade" id="confirm-delete{{ $informe->id_informe }}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-                                                <div class="modal-dialog">
-                                                    <div class="modal-content">
-                                                        <div class="modal-header">
-                                                            Eliminar Registro
-                                                        </div>
-                                                        <div class="modal-body">
-                                                            ¿Esta seguro de eliminar este registro? El informe será borrarado de forma permanente
-                                                        </div>
-                                                        <div class="modal-footer" >
-                                                            <form action="{{route('investigacion-informe.destroy',$informe->id_informe)}}" method="POST">
-                                                                <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
-                                                                    {{ csrf_field() }}
-                                                                    {{ method_field('DELETE') }}
-                                                                <button type="submit" class="btn btn-danger " >Sí, Eliminar</button>
-                                                                </form>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                        </div>
-        
-                                    <a class="btn btn-primary mr-2" data-toggle="modal" data-target="#modal-edit-informe{{$informe->id_informe}}">
+                                    @if(count($informe->informesProtocolos)==0)
+                                        <form action="{{route('investigacion-informe.destroy', $informe->id_informe )}}" method="POST" class="eliminar-informe">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger float-right  mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                        </form>  
+                                    @else
+                                        <form class="eliminar-restringido">
+                                            <button type="submit"  class="btn btn-danger float-right  mb-3 mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                        </form>  
+                                    @endif
+                                    <a class="btn btn-primary mb-3 mr-2" data-toggle="modal" data-target="#modal-edit-informe{{$informe->id_informe}}">
                                         <span class="text ">Editar</span>
                                     </a>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    {{-- <form method="post" action="{{ route('games.store') }}">
-                        <div class="form-group">
-                            @csrf
-                            <label for="country_name">Game Name:</label>
-                            <input type="text" class="form-control" name="name"/>
-                        </div>
-                        <div class="form-group">
-                            <label for="cases">Price :</label>
-                            <input type="text" class="form-control" name="price"/>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Add Game</button>
-                    </form> --}}
-        
-                    {{-- <div class="col-xl-6 col-md-6 mb-4">
-                        <div class="card border-left-primary shadow h-100 py-2">
-                            <div class="card-body">
-                                <div class="row no-gutters align-items-center">
-                                    <div class="col mr-2">
-                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                            Abril-Junio</div>
-                                        
-                                        <div class="card-body">
-                                    
-                                        </div>
-                                    </div>
-                                    <div class="col-auto">
-                                        <i class="fas fa-calendar fa-2x text-gray-300"></i>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div> --}}
                     @include("investigacion.informes.edit")
             @endforeach
         
@@ -111,11 +72,55 @@
 
 
 @if($errors->any())
-                @push("scripts")
-                    <script type="text/javascript">
-                        new bootstrap.Modal(document.getElementById('modal-edit-informe{{old("id_informe")}}')).show();
-                    </script>
-                @endpush
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-create-informe')).show();
+        </script>
+    @endpush
 @endif
 
+
+@endsection
+
+@section('js')
+<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
+<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+{!! Toastr::message() !!}
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+
+<script type="text/javascript"> 
+
+    $('.eliminar-informe').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Esta seguro de eliminar este registro?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Eliminar'
+            }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
+
+    $('.eliminar-restringido').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: 'El informe no puede ser eliminado debido a que ya cuenta con documentos relacionados',
+            icon: 'warning',
+            showCancelButton: false,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
+    
+</script>
 @endsection

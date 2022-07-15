@@ -46,13 +46,14 @@ class InvLineaController extends Controller
      */
     public function store(Request $request)
     {
-       
-        $request->validate([
-            'descripcion_l' => 'required|max:30',
-            'id_carrera' =>'required',
-        ]);
+        $customMessages = [
+            'descripcion_l.required' => 'El campo es obligatorio.',
+            'id_carrera.required'=>'El campo es obligatorio',
+        ];
 
-        $datosLineas = request()->except(['_token','_method']);
+        request()->validate(InvLinea::$rules, $customMessages);
+
+        $datosLineas = request()->except(['_token','_method','mode']);
         InvLinea::insert($datosLineas);
         Toastr::success('La línea ha sido registrada correctamente','Exito');
         $lineas=InvLinea::all();
@@ -105,9 +106,12 @@ class InvLineaController extends Controller
     public function update(Request $request, $id_linea )
     {
        
-        $request->validate([
-            'descripcion_l' => 'required|max:30',
-        ]);
+        $customMessages = [
+            'descripcion_l.required' => 'El campo es obligatorio.',
+            'id_carrera.required'=>'El campo es obligatorio',
+        ];
+
+        request()->validate(InvLinea::$rules, $customMessages);
 
         $datosLineas = request()->except(['_token','_method']);
         InvLinea::where('id_linea','=',$id_linea)->update($datosLineas);
