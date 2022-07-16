@@ -11,6 +11,7 @@ class InvLinea extends Model
     use HasFactory;
     protected $table="inv_lineas";
     protected $primaryKey = 'id_linea';
+    protected $fillable = ['descripcion_l','id_carrera'];
     
     static $rules = [
 		'descripcion_l' => 'required',
