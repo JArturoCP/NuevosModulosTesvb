@@ -30,8 +30,8 @@
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Investigaciones:</h6>
                 <a class="collapse-item" href="{{route('investigacion-actividad.index')}}">Actividades</a>
-                <a class="collapse-item" href="{{route('investigacion-evidencia.index')}}">Evidencias</a>
-                <a class="collapse-item" href="{{route('investigacion-productose.index')}}">Productos</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-evidencia.index')}}">Evidencias</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos</a>
                 <a class="collapse-item" href="{{route('investigacion-protocolo.index')}}">Protocolos</a>
                 <a class="collapse-item" href="{{route('investigacion-protprod.index')}}">Protprod</a>
                 <h6 class="collapse-header">Administración:</h6>
@@ -40,7 +40,7 @@
                 <a class="collapse-item" href="{{route('investigacion-comite.index')}}">Comité investigación</a>
                 <a class="collapse-item" href="{{route('investigacion-informe.index')}}">Informes trimestrales</a>
                 <a class="collapse-item" href="{{route('investigacion-linea.index')}}">Lineas</a>
-                <a class="collapse-item" href="{{route('plan-producto.index')}}">Productos academicos</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos esperados</a>
                 <a class="collapse-item" href="{{route('investigacion-resultado.index')}}">Resultados</a>
                 <a class="collapse-item" href="{{route('investigacion-rol.index')}}">Roles</a>
                 <a class="collapse-item" href="{{route('investigacion-valor.index')}}">Valores</a>

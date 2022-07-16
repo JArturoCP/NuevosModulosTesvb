@@ -10,6 +10,11 @@ class InvProductose extends Model
     use HasFactory;
     protected $table="inv_productose";
     protected $primaryKey = 'id_productose';
+    protected $fillable = ['descripcion_pe'];
+
+    static $rules = [
+		'descripcion_pe' => 'required',
+    ];
 
     public function protocolos()
     {
