@@ -15,8 +15,8 @@
                 <div class="modal-body p-5">
                     <div class="row">
                         <div class="col-12">
-                            <label for="descripcion_r">Descripcion</label>
-                            <input type="text" name="descripcion_r" id="descripcion_r" class="form-control" placeholder="Descripcion ...">
+                            <label for="descripcion_r">Descripción <small class="text-danger">*</small></label>
+                            <input type="text" name="descripcion_r" id="descripcion_r" class="form-control" placeholder="Descripción ...">
                             @if(old("mode")=='create')
                                 @error('descripcion_r') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif

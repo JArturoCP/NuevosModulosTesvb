@@ -16,8 +16,8 @@
                 <div class="modal-body p-5">
                     <div class="row">
                         <div class="col-12">
-                            <label for="descripcion_ev">Descripcion</label>
-                            <input type="text" name="descripcion_ev" id="descripcion_ev" class="form-control" placeholder="Descripcion ...">
+                            <label for="descripcion_ev">Descripción <small class="text-danger">*</small></label>
+                            <input type="text" name="descripcion_ev" id="descripcion_ev" class="form-control" placeholder="Descripción ...">
                             @if(old("mode_evidencia")=='create_evidencia')
                                 @error('descripcion_ev') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
