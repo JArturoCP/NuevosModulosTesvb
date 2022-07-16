@@ -11,7 +11,7 @@
 
 @section('content')
 <div class="col-sm-12 col-md-12 text-right mb-2">
-    <button type="button"  data-toggle="modal" data-target="#modal_convocatoria" class="btn btn-primary btn-rounded btn-icon">
+    <button type="button"  data-toggle="modal" data-target="#modal-convocatoria" class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
 </div>
@@ -34,21 +34,9 @@
                 <td class="text-center">{{ $loop->iteration}}</td>
                 <td>{{ $convocatoria->observaciones}}</td>
                 <td class="text-center">{{ $convocatoria->fecha_inicio}}</td>
-                <td class="text-center">{{ $convocatoria->fecha_termino}}</td>
+                <td class="text-center">{{ $convocatoria->fecha_fin}}</td>
                 <td>
                     <div class="row justify-content-center">
-                        <div class="m-2">
-                            <form action="{{route('investigacion-g-convocatoria.destroy',$convocatoria->id_convocatoria)}}" method="POST" class="eliminar-convocatoria">
-                                {{ csrf_field() }}
-                                {{ method_field('DELETE') }}
-                                <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                            </form>
-                        </div>
-                        <div class="m-2">
-                            <a data-toggle="tooltip" data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
-                                <i class="far fa-edit"></i> 
-                            </a>
-                        </div>
                         <div class="m-2">
                             <a data-toggle="modal" data-target="#ModalPDF2" data-placement="bottom"
                                 title="Pdf"
@@ -56,6 +44,19 @@
                                 style="margin-left:5px;margin-top:0px;width:35px;height:31px;"
                                 class="btn btn-sm btn-primary"><i class="fas fa-file"></i>
                             </a>
+                        </div>
+                        <div class="m-2">
+                        <button type="button" data-toggle = "modal" data-target = "#modal-edit-convocatoria{{ $convocatoria->id_convocatoria}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
+                                <i class="far fa-edit"></i>
+                            </button>
+                            @include("investigacion.convocatorias.edit")
+                        </div>
+                        <div class="m-2">
+                            <form action="{{route('investigacion-g-convocatoria.destroy',$convocatoria->id_convocatoria)}}" method="POST" class="eliminar-convocatoria">
+                                {{ csrf_field() }}
+                                {{ method_field('DELETE') }}
+                                <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                            </form>
                         </div>
                     </div>
                 </td>                    
@@ -67,6 +68,20 @@
     
 @include("investigacion.convocatorias.create")
 @include("investigacion.convocatorias.pdf")
+
+@if($errors->any() && old("id_convocatoria"))
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-edit-convocatoria{{old("id_convocatoria")}}')).show();
+        </script>
+    @endpush
+@elseif($errors->any())
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-convocatoria')).show();
+        </script>
+    @endpush
+@endif
 
 @endsection
 

@@ -27,7 +27,7 @@ class InvConvocatoriaController extends Controller
      */
     public function create()
     {
-        return view('investigacion.convocatorias.create');
+        //
     }
 
     /**
@@ -38,11 +38,14 @@ class InvConvocatoriaController extends Controller
      */
     public function store(Request $request)
     {
-        $datosConvocatorias = request()->except('_token');
+        request()->validate(InvConvocatoria::$rules);
+
+        $datosConvocatorias = request()->except('_token', 'mode');
 
         InvConvocatoria::insert($datosConvocatorias);
         Toastr::success('Registro guardado correctamente','Exito');
-        return redirect()->route('convocatorias.index');
+
+        return redirect()->route('investigacion-g-convocatoria.index');
     }
 
     /**
@@ -53,7 +56,7 @@ class InvConvocatoriaController extends Controller
      */
     public function show(InvConvocatoria $InvConvocatoria)
     {
-        return view('investigacion.convocatorias.show');
+        //
     }
 
     /**
@@ -74,9 +77,16 @@ class InvConvocatoriaController extends Controller
      * @param  \App\Models\InvConvocatoria InvConvocatoria
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, InvConvocatoria $InvConvocatoria)
+    public function update(Request $request, InvConvocatoria $investigacion_g_convocatorium)
     {
-        //
+        request()->validate(InvConvocatoria::$rules);
+        
+        $datoConvocatoria = request()->except(['_token','_method', 'id_convocatoria']);
+
+        $investigacion_g_convocatorium->update($datoConvocatoria);
+        Toastr::success('Registro editado correctamente','Exito');
+
+        return redirect()->back();
     }
 
     /**
@@ -85,11 +95,16 @@ class InvConvocatoriaController extends Controller
      * @param  \App\Models\InvConvocatoria  $InvConvocatoria
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvConvocatoria $convocatoria)
+    public function destroy(InvConvocatoria $investigacion_g_convocatorium)
     {
-        $convocatoria->delete();
-        Toastr::success('Registro eliminado correctamente','Exito');
-        
-        return redirect('convocatorias');
+        if($investigacion_g_convocatorium->protocolos->count() == '0')
+        {
+            $investigacion_g_convocatorium->delete();
+            Toastr::success('Registro eliminado correctamente','Exito');
+        }
+        else {
+            Toastr::warning('El registro no puede ser eliminado, ya que se encuentran protocolos registros relacionados.');
+        }
+        return redirect('investigacion-g-convocatoria');
     }
 }
