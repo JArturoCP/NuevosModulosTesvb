@@ -48,7 +48,7 @@ class InvResultadoController extends Controller
         InvResultado::create($datosResultado);
         Toastr::success('Registro guardado correctamente','Exito');
 
-        return redirect()->route('investigacion-resultado.index');
+        return redirect()->route('investigacion-jd-resultado.index');
     }
 
     /**
@@ -108,6 +108,6 @@ class InvResultadoController extends Controller
         else {
             Toastr::warning('El registro no puede ser eliminado, ya que se encuentran registros relacionados.');
         }
-        return redirect('investigacion-resultado');
+        return redirect('investigacion-jd-resultado');
     }
 }

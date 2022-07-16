@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\investigacion;
 use App\Http\Controllers\Controller;
+use App\Models\general\GnralCarrera;
 use App\Models\investigacion\InvLinea;
 use Brian2694\Toastr\Facades\Toastr;
 use App\Models\investigacion\inv_valores;
@@ -19,11 +20,12 @@ class InvLineaController extends Controller
      */
     public function index()
     {
-        $linea = InvLinea::all();
+        $lineas = InvLinea::all();
+        $carreras = GnralCarrera::all();
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
         ];
-        return view('investigacion\lineas\index',['breadcrumbs' => $breadcrumbs, 'lineas' => $linea]);
+        return view('investigacion\lineas\index',['breadcrumbs' => $breadcrumbs, 'lineas' => $lineas, 'carreras'=>$carreras ]);
     }
 
 
@@ -35,7 +37,7 @@ class InvLineaController extends Controller
     public function create()
     {
 
-        return view('investigacion.lineas.create');
+        return view(' investigacion-jd-linea.create');
     }
 
     /**
@@ -46,18 +48,15 @@ class InvLineaController extends Controller
      */
     public function store(Request $request)
     {
-        $customMessages = [
-            'descripcion_l.required' => 'El campo es obligatorio.',
-            'id_carrera.required'=>'El campo es obligatorio',
-        ];
+        
 
-        request()->validate(InvLinea::$rules, $customMessages);
+        request()->validate(InvLinea::$rules);
 
         $datosLineas = request()->except(['_token','_method','mode']);
         InvLinea::insert($datosLineas);
         Toastr::success('La línea ha sido registrada correctamente','Exito');
-        $lineas=InvLinea::all();
-        return view('investigacion.lineas.index',compact('lineas'));
+        
+        return redirect()->route('investigacion-jd-linea.index');
 
     }
 
@@ -69,7 +68,7 @@ class InvLineaController extends Controller
     //         InvLinea::insert($datosLineas);
     //         Toastr::success('Registro guardado correctamente','Exito');
     //     }
-    //      return redirect()->route('investigacion-linea.index');
+    //      return redirect()->route('investigacion-jd-linea.index');
     // }
 
     /**
@@ -93,7 +92,7 @@ class InvLineaController extends Controller
     {
         $linea=InvLinea::findOrfail($id_linea);
 
-        return view('investigacion.lineas.edit', compact('linea'));
+        return view('investigacion-jd-linea.edit', compact('linea'));
     }
 
     /**
@@ -103,21 +102,16 @@ class InvLineaController extends Controller
      * @param  \App\Models\InvLinea  $inv_lineas
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id_linea )
+    public function update(Request $request, InvLinea $investigacion_jd_linea )
     {
-       
-        $customMessages = [
-            'descripcion_l.required' => 'El campo es obligatorio.',
-            'id_carrera.required'=>'El campo es obligatorio',
-        ];
+        request()->validate(InvLinea::$rules);
 
-        request()->validate(InvLinea::$rules, $customMessages);
-
-        $datosLineas = request()->except(['_token','_method']);
-        InvLinea::where('id_linea','=',$id_linea)->update($datosLineas);
+        $datosLinea = request()->except(['_token','_method', 'id_linea']);
+        
+        $investigacion_jd_linea->update($datosLinea);
         Toastr::success('La línea ha sido editada correctamente','Exito');
-        $lineas=InvLinea::all();
-        return view('investigacion.lineas.index',compact('lineas'));
+    
+        return redirect()->route('investigacion-jd-linea.index');
 
     }
 
@@ -128,18 +122,18 @@ class InvLineaController extends Controller
      * @return \Illuminate\Http\Response
      */
 
-    public function destroy(InvLinea $investigacion_linea)
+    public function destroy(InvLinea $investigacion_jd_linea)
 
         {
 
-            if($investigacion_linea->descripcion_l){
-        
-            $linea=InvLinea::where('id_linea',$investigacion_linea->id_linea);
-            $linea->delete();
+            if($investigacion_jd_linea->protocolos->count()=='0')
+            {        
+           
+            $investigacion_jd_linea->delete();
             Toastr::success('La línea ha sido borrada correctamente','Exito');
             }
 
-             return redirect()->route('investigacion-linea.index');
+             return redirect()->route('investigacion-jd-linea.index');
         }
     }
 

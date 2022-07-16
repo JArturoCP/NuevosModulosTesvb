@@ -46,7 +46,7 @@
                                 </div>
                                 <div class="row float-right">
                                     @if(count($informe->informesProtocolos)==0)
-                                        <form action="{{route('investigacion-informe.destroy', $informe->id_informe )}}" method="POST" class="eliminar-informe">
+                                        <form action="{{route('investigacion-jd-informe.destroy', $informe->id_informe )}}" method="POST" class="eliminar-informe">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-danger float-right  mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>

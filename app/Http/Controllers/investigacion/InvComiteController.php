@@ -62,7 +62,7 @@ class InvComiteController extends Controller
 
         Toastr::success('Registro guardado correctamente','Exito');
 
-        return redirect()->route('investigacion-comite.index');
+        return redirect()->route('investigacion-jd-comite.index');
     }
 
     /**
@@ -115,7 +115,7 @@ class InvComiteController extends Controller
         else {
             Toastr::warning('El registro no puede ser eliminado, ya que se encuentran registros relacionados.');
         }
-        return redirect('investigacion-comite');
+        return redirect('investigacion-jd-comite');
 
     }
 }

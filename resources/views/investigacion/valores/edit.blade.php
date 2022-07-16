@@ -1,6 +1,6 @@
 <div class="modal fade" id="modal-edit-valor{{ $valor->id_valor }}" role="dialog">
     <div class="modal-dialog">
-        <form method="POST" action="{{route('investigacion-valor.update', $valor->id_valor) }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{route('investigacion-jd-valor.update', $valor->id_valor) }}"  role="form" enctype="multipart/form-data">
             
             {{ csrf_field() }}
             {{ method_field('PATCH') }}
