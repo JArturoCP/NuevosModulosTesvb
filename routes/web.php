@@ -26,7 +26,6 @@ Route::resource('plan-estrategias',App\Http\Controllers\PlanEstrategiaController
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 
-//Route::resource('valores_investigacion',App\Http\Controllers\InvValoresController::class);
 Route::resource('investigacion-jd-valor',App\Http\Controllers\Investigacion\InvValorController::class);
 Route::resource('investigacion-jd-aspecto',App\Http\Controllers\Investigacion\InvAspectoController::class);
 Route::resource('investigacion-jd-linea',App\Http\Controllers\Investigacion\InvLineaController::class);
@@ -40,4 +39,3 @@ Route::resource('investigacion-jd-protprod',App\Http\Controllers\Investigacion\I
 Route::resource('investigacion-jd-evidencia',App\Http\Controllers\Investigacion\InvEvidenciaController::class);
 Route::resource('investigacion-jd-informe', App\Http\Controllers\investigacion\InvInformeController::class);
 Route::resource('investigacion-jd-comite', App\Http\Controllers\Investigacion\InvComiteController::class);
-
