@@ -15,23 +15,23 @@
                     <div class="modal-body p-5">
                         <div class="row">
                             <div class="col-12">
-                                <label for="descripcion_a">Descripcion</label>
+                                <label for="descripcion_a">Descripción<small class="text-danger">*</small> </label>                           
                                 {{ csrf_field() }}
                                 {{ method_field('PATCH') }}
-                                <input type="text" name="descripcion_l" value="{{$linea->descripcion_l}}" class="form-control" placeholder="Escribe el texto*">
+                                <input type="text" name="descripcion_l" value="{{$linea->descripcion_l}}" class="form-control" placeholder="Escribe el texto">
                                 @if(old("id_linea") == $linea->id_linea)
                                     @error('descripcion_l') <span class="text-danger">{{ $message }}</span> @enderror
                                 @endif
                             </div>
                             <div class="col-12">
-                                <label for="date">Carrera</label>
+                                <label for="date">Carrera<small class="text-danger">*</small> </label>  
                                 <select class="form-control" name="id_carrera" aria-label="Default select example">
                                     <option value="{{$linea->carrera_id}}" >{{$linea->carrera->nombre}}</option>
                                     @foreach($carreras as $carrera)
                                         <option value="{{$carrera->id_carrera}}">{{$carrera->nombre}}</option>
                                     @endforeach
                                 </select>
-                                @if (old("id_linea")=='$linea->id_linea')
+                                @if (old("id_linea") == $linea->id_linea)
                                     @error('id_carrera')<div class="text-danger">{{$message}}</div>@enderror
                                 @endif
                             </div>

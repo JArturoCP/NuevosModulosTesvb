@@ -1,5 +1,3 @@
-
-
 <div class="modal fade" id="modal_lineas" role="dialog">
     <div class="modal-dialog">
         <!-- Modal content-->
@@ -15,18 +13,18 @@
                     </button>
                 </div>
             </div>
-            <div class="modal-body">
+            <div class="modal-body p-5">
                 <form action="">
                     <div class="row">
                         <div class="col-12">
-                            <label for="date">Descripción</label>
-                            <input type="text" name="descripcion_l" class="form-control" placeholder="Escribe el texto*">
+                            <label for="date">Descripción<small class="text-danger">*</small> </label>  
+                            <input type="text" name="descripcion_l" class="form-control" placeholder="Escribe el texto">
                             @if (old("mode")=='create')
                                 @error('descripcion_l')<div class="text-danger">{{$message}}</div>@enderror
                             @endif
                         </div>
                     </div>
-                    <label for="date">Carrera</label>
+                    <label for="date">Carrera<small class="text-danger">*</small> </label>  
                     <select class="form-control" name="id_carrera" aria-label="Default select example">
                         <option value="" selected disable>Selecciona una carrera</option>
                         @foreach($carreras as $carrera)

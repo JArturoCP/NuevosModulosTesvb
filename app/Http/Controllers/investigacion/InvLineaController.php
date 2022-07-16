@@ -37,7 +37,7 @@ class InvLineaController extends Controller
     public function create()
     {
 
-        return view('investigacion.lineas.create');
+        return view(' investigacion-jd-linea.create');
     }
 
     /**
@@ -56,7 +56,7 @@ class InvLineaController extends Controller
         InvLinea::insert($datosLineas);
         Toastr::success('La línea ha sido registrada correctamente','Exito');
         
-        return redirect()->route('investigacion-linea.index');
+        return redirect()->route('investigacion-jd-linea.index');
 
     }
 
@@ -92,7 +92,7 @@ class InvLineaController extends Controller
     {
         $linea=InvLinea::findOrfail($id_linea);
 
-        return view('investigacion.lineas.edit', compact('linea'));
+        return view('investigacion-jd-linea.edit', compact('linea'));
     }
 
     /**
@@ -102,15 +102,16 @@ class InvLineaController extends Controller
      * @param  \App\Models\InvLinea  $inv_lineas
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id_linea )
+    public function update(Request $request, InvLinea $investigacion_jd_linea )
     {
         request()->validate(InvLinea::$rules);
 
-        $datosLineas = request()->except(['_token','_method']);
-        InvLinea::where('id_linea','=',$id_linea)->update($datosLineas);
+        $datosLinea = request()->except(['_token','_method', 'id_linea']);
+        
+        $investigacion_jd_linea->update($datosLinea);
         Toastr::success('La línea ha sido editada correctamente','Exito');
     
-        return redirect()->route('investigacion-linea.index');
+        return redirect()->route('investigacion-jd-linea.index');
 
     }
 
@@ -121,14 +122,14 @@ class InvLineaController extends Controller
      * @return \Illuminate\Http\Response
      */
 
-    public function destroy(InvLinea $investigacion_linea)
+    public function destroy(InvLinea $investigacion_jd_linea)
 
         {
 
-            if($investigacion_linea->descripcion_l){
-        
-            $linea=InvLinea::where('id_linea',$investigacion_linea->id_linea);
-            $linea->delete();
+            if($investigacion_jd_linea->protocolos->count()=='0')
+            {        
+           
+            $investigacion_jd_linea->delete();
             Toastr::success('La línea ha sido borrada correctamente','Exito');
             }
 
