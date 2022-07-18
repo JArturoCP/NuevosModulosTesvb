@@ -43,7 +43,7 @@ class InvRolController extends Controller
     }
 
 
-    public function show(InvRol $investigacion_rol)
+    public function show(InvRol $investigacion_jd_rol)
     {
         //
     }
@@ -54,7 +54,7 @@ class InvRolController extends Controller
     }
 
 
-    public function update(Request $request, InvRol $investigacion_rol)
+    public function update(Request $request, InvRol $investigacion_jd_rol)
     {
         $customMessages = [
             'descripcion_r.required' => 'El campo es obligatorio.',
@@ -64,18 +64,18 @@ class InvRolController extends Controller
         
         $datosResultado = request()->except(['_token','_method']);
 
-        $investigacion_rol->update($datosResultado);
+        $investigacion_jd_rol->update($datosResultado);
         Toastr::success('Registro editado correctamente','Exito');
 
         return redirect()->back();
     }
 
 
-    public function destroy(InvRol $investigacion_rol)    
+    public function destroy(InvRol $investigacion_jd_rol)    
     {
-        if($investigacion_rol->investigadores->count() == '0')
+        if($investigacion_jd_rol->investigadores->count() == '0')
         {
-            $investigacion_rol->delete();
+            $investigacion_jd_rol->delete();
             Toastr::success('Registro eliminado correctamente','Exito');
         }
         else {
