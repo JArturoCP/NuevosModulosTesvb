@@ -38,6 +38,9 @@
                 <td>
                     <div class="row justify-content-center">
                         <div class="m-2">
+                        <div id="app">
+                        <example-component></example-component>
+                        </div>
                             <a data-toggle="modal" data-target="#ModalPDF2" data-placement="bottom"
                                 title="Pdf"
                                 type="button"
@@ -67,7 +70,6 @@
 </div> 
     
 @include("investigacion.convocatorias.create")
-@include("investigacion.convocatorias.pdf")
 
 @if($errors->any() && old("id_convocatoria"))
     @push("scripts")
@@ -86,6 +88,7 @@
 @endsection
 
 @section('js')
+<script src="{{ mix('/js/app.js') }}"></script>
 <script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
 <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
 {!! Toastr::message() !!}
