@@ -16,7 +16,7 @@ class InvProtocolo extends Model
 		'titulo' => 'required',
         'resumen'=>'required',
         'f_inicio'=>'required',
-        'f_final'=>'required',
+        'f_fin'=>'required',
     ];
     public function actividades(){
         return $this->hasMany(InvActividad::class, 'id_protocolo');

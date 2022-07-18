@@ -1,11 +1,13 @@
 <?php
 
 namespace App\Http\Controllers\investigacion;
+
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvLinea;
 use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\User;
 use Illuminate\Http\Request;
+use Brian2694\Toastr\Facades\Toastr;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 
@@ -35,7 +37,7 @@ class InvProtocoloController extends Controller
     public function create()
     {
 
-
+        return view(' investigacion-jd-protocolo.create');
     }
 
     /**
@@ -46,30 +48,13 @@ class InvProtocoloController extends Controller
      */
     public function store(Request $request)
     {
+        
+        request()->validate(InvProtocolo::$rules);
 
-        $customMessages = [
-            'titulo.required' => 'El campo es obligatorio.',
-            'resumen.required' => 'El campo es obligatorio.',
-            'f_inicio.required' => 'El campo es obligatorio.',
-            'f_fin.required' => 'El campo es obligatorio.',
-           
-        ];
-
-        request()->validate(InvLinea::$rules, $customMessages);
-        $request->validate([
-           
-
-        ]);
-        $datosProtocolos = request()->except(['_token','_method']);
-
-        // $datosProtocolos["archivo_pdf"]=$path;
-
-
-        $datosProtocolos = $request->all();
-
-        $datosProtocolos["archivo_pdf"]=$path;
-
+        $datosProtocolos = request()->except(['_token','mode']);   
         InvProtocolo::create($datosProtocolos);
+        Toastr::success('El Protocolo se ha registrada correctamente','Exito');
+
         return redirect()->route('investigacion-g-protocolo.index');
     }
 

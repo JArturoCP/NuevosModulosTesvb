@@ -18,10 +18,8 @@
                                 <span id="card_title">
                                     {{ __('Protocolos') }}
                                 </span>
-
-
                                 <button type="button" title="Agregar nuevo protocolo" data-toggle="modal" data-target="#modal_prot" class="btn btn-success btn-rounded btn-icon">
-                                <i class="fas fa-plus-circle"></i>
+                                    <i class="fas fa-plus-circle"></i> Agregar
                                 </button>
                             </div>
                         </div>
@@ -59,7 +57,7 @@
 
                                                         <br>{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</p>
                                                         <label for="f_final">Fecha de termino</label>
-                                                        <br>{{date("j-m-Y",strtotime($protocolo->f_final))}}</p>
+                                                        <br>{{date("j-m-Y",strtotime($protocolo->f_fin))}}</p>
 
                                                         <label for="">Línea</label>
                                                         <br  value="{{$protocolo->id_linea}}">{{$protocolo->descripcion_l}}</p>
@@ -113,7 +111,7 @@
         </div>
     </div>
 
-<!-- @include("investigacion.protocolos.create") -->
+@include("investigacion.protocolos.create") 
 
 @if($errors->any())
             @push("scripts")
