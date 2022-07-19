@@ -6,6 +6,7 @@ use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvLinea;
 use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\User;
+use App\Models\investigacion\InvConvocatoria;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 use App\Http\Controllers\Controller;
@@ -26,7 +27,7 @@ class InvProtocoloController extends Controller
             ['link' => '/home', 'name' => 'Inicio'],
             
         ];
-        return view('investigacion\protocolos\index',['breadcrumbs' => $breadcrumbs, 'protocolos' => $protocolos,'datosLineas'=>$datosLineas]);
+        return view('investigacion.protocolos.index',['breadcrumbs' => $breadcrumbs, 'protocolos' => $protocolos,'datosLineas'=>$datosLineas]);
     }
 
     /**
@@ -36,8 +37,7 @@ class InvProtocoloController extends Controller
      */
     public function create()
     {
-
-        return view(' investigacion-jd-protocolo.create');
+        //
     }
 
     /**
@@ -51,7 +51,10 @@ class InvProtocoloController extends Controller
         
         request()->validate(InvProtocolo::$rules);
 
-        $datosProtocolos = request()->except(['_token','mode']);   
+        $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first();
+        $request->request->add(['id_convocatoria' => $convocatoria->id_convocatoria]);
+        $datosProtocolos = request()->except(['_token','mode']);
+
         InvProtocolo::create($datosProtocolos);
         Toastr::success('El Protocolo se ha registrada correctamente','Exito');
 
@@ -66,9 +69,7 @@ class InvProtocoloController extends Controller
      */
     public function show( InvProtocolo $protocolo)
     {
-        $actividades=InvActividad::join("InvProtocolo","InvProtocolo.id_protocolo","inv_actividades.id_protocolo")
-
-            ->get();
+        $actividades=InvActividad::join("InvProtocolo","InvProtocolo.id_protocolo","inv_actividades.id_protocolo")->get();
 
         return view("investigacion.protocolo.show",compact("protocolo","actividades"));
     }
@@ -81,10 +82,7 @@ class InvProtocoloController extends Controller
      */
     public function edit(InvProtocolo $protocolo)
     {
-
-
-        return view('investigacion.protocolos.edit', compact('protocolo'));
-
+        //
     }
 
     /**
@@ -112,9 +110,17 @@ class InvProtocoloController extends Controller
      * @param  \App\Models\InvProtocolo  $InvProtocolo
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvProtocolo $protocolo)
+    public function destroy(InvProtocolo $investigacion_g_protocolo)
     {
-        $protocolo->delete();
-          return redirect('investigacion-g-protocolo.destroy');
+        if($investigacion_g_protocolo->asignacionEvaluacion == null || $investigacion_g_protocolo->asignacionEvaluacion->evaluacion == null)
+        {
+            $investigacion_g_protocolo->delete();
+            Toastr::success('Protocolo eliminado correctamente','Exito');
+        }
+        else {
+            Toastr::warning('El protocolo no puede ser eliminado, ya que se encuentran validado.');
+        }
+        return redirect('investigacion-g-protocolo');
+
     }
 }
