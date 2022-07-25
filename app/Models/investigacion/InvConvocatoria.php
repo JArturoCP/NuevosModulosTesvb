@@ -21,4 +21,10 @@ class InvConvocatoria extends Model
     public function protocolos(){
         return $this->hasMany(InvProtocolo::class, 'id_convocatoria');
     }
+
+    public function documento()
+    {
+        return $this->morphOne(InvDocumento::class, 'propietario');
+
+    }
 }

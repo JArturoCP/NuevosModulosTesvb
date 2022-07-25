@@ -38,18 +38,14 @@
                 <td>
                     <div class="row justify-content-center">
                         <div class="m-2">
-                        <div id="app">
-                        <example-component></example-component>
-                        </div>
-                            <a data-toggle="modal" data-target="#ModalPDF2" data-placement="bottom"
-                                title="Pdf"
-                                type="button"
-                                style="margin-left:5px;margin-top:0px;width:35px;height:31px;"
-                                class="btn btn-sm btn-primary"><i class="fas fa-file"></i>
-                            </a>
+                            @include('investigacion.componentes.documentos', 
+                                ['modal' => 'documento-convocatoria-'.$convocatoria->id_convocatoria, 
+                                'propietario_id' => $convocatoria->id_convocatoria,
+                                'propietario_type' => 'App\Models\investigacion\InvConvocatoria',
+                                'propietario' => $convocatoria])
                         </div>
                         <div class="m-2">
-                        <button type="button" data-toggle = "modal" data-target = "#modal-edit-convocatoria{{ $convocatoria->id_convocatoria}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
+                            <button type="button" data-toggle = "modal" data-target = "#modal-edit-convocatoria{{ $convocatoria->id_convocatoria}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
                                 <i class="far fa-edit"></i>
                             </button>
                             @include("investigacion.convocatorias.edit")
@@ -75,6 +71,12 @@
     @push("scripts")
         <script type="text/javascript">
             new bootstrap.Modal(document.getElementById('modal-edit-convocatoria{{old("id_convocatoria")}}')).show();
+        </script>
+    @endpush
+@elseif($errors->any() && old("propietario_id"))
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('documento-convocatoria-{{old("propietario_id")}}')).show();
         </script>
     @endpush
 @elseif($errors->any())
@@ -122,7 +124,21 @@
             }
         })
     });
-    
-    
+
+    $('.eliminar-documento').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Esta seguro de eliminar este documento?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Eliminar'
+            }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
 </script>
 @endsection
