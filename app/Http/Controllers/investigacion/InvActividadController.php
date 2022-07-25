@@ -167,4 +167,14 @@ class InvActividadController extends Controller
         $actividade->delete();
         return redirect()->back();
     }
+
+    public function actividades(InvProtocolo $investigacion_g_protocolo){
+        $breadcrumbs = [
+
+            ['name' => $investigacion_g_protocolo->titulo],
+        ];
+        return view('investigacion.actividades.actividades-protocolo',['breadcrumbs' => $breadcrumbs, 'actividades' => $investigacion_g_protocolo->actividades]);
+
+
+    }
 }
