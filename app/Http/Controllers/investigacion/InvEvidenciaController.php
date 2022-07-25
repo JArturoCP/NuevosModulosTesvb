@@ -3,8 +3,9 @@
 namespace App\Http\Controllers\investigacion;
 
 use App\Models\investigacion\InvEvidencia;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Brian2694\Toastr\Facades\Toastr;
+use Illuminate\Http\Request;
 
 class InvEvidenciaController extends Controller
 {
@@ -16,8 +17,6 @@ class InvEvidenciaController extends Controller
     public function index()
     {
         //
-        $evidencias = InvEvidencia::all();
-       return view('investigacion.evidencias.index',compact('evidencias')); 
     }
 
     /**
@@ -28,7 +27,6 @@ class InvEvidenciaController extends Controller
     public function create()
     {
         //
-        return view('investigacion.evidencias.create');
     }
 
     /**
@@ -39,11 +37,14 @@ class InvEvidenciaController extends Controller
      */
     public function store(Request $request)
     {
-        //
-        $datosEvidencia = request()->except('_token');
+        request()->validate(InvEvidencia::$rules);
+        
+        $datosEvidencia = request()->except('_token', 'mode_evidencia');
 
         InvEvidencia::insert($datosEvidencia);
-        return redirect()->route('evidencias.index');
+        Toastr::success('Registro guardado correctamente','Exito');
+
+        return redirect()->route('investigacion-jd-productose.index');
     }
 
     /**
@@ -66,9 +67,6 @@ class InvEvidenciaController extends Controller
     public function edit(InvEvidencia $evidencia)
     {
         //
-        $evidencia=InvEvidencia::findOrfail($id_evidencia);
-
-        return view('investigacion.evidencias.edit', compact('evidencia'));
     }
 
     /**
@@ -81,11 +79,6 @@ class InvEvidenciaController extends Controller
     public function update(Request $request, $id_evidencia)
     {
         //
-        $datosEvidencia = request()->except(['_token','_method']);
-        InvEvidencia::where('id_evidencia','=',$id_evidencia)->update($datosEvidencia);
-
-        $evidencias=InvEvidencia::all();
-        return view('investigacion.evidencias.index',compact('evidencias'));
     }
 
     /**
@@ -94,10 +87,11 @@ class InvEvidenciaController extends Controller
      * @param  \App\Models\InvEvidencia  $InvEvidencia
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvEvidencia $evidencia)
+    public function destroy(InvEvidencia $investigacion_jd_evidencium)
     {
-        //
-        $evidencia->delete();
-        return redirect('evidencias');
+        $investigacion_jd_evidencium ->delete();
+        Toastr::success('Registro eliminado correctamente','Exito');
+
+        return redirect('investigacion-jd-productose');
     }
 }

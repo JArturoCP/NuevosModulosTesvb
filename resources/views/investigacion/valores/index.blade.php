@@ -34,17 +34,17 @@
                 <td>
                     <div class="row justify-content-center">
                         <div class="m-2">
+                            <button type="button" data-toggle = "modal" data-target = "#modal-edit-valor{{ $valor->id_valor}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
+                                <i class="far fa-edit"></i>
+                            </button>
+                            @include("investigacion.valores.edit")
+                        </div>
+                        <div class="m-2">
                             <form action="{{route('investigacion-jd-valor.destroy', $valor->id_valor )}}" method="POST" class="eliminar-valor">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
                             </form>
-                        </div>
-                        <div class="m-2">
-                            <button type="button" data-toggle = "modal" data-target = "#modal-edit-valor{{ $valor->id_valor}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
-                                <i class="far fa-edit"></i>
-                            </button>
-                            @include("investigacion.valores.edit")
                         </div>
                     </div>
                 </td>                    

@@ -7,6 +7,8 @@ use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\User;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+
 class InvProtocoloController extends Controller
 {
     /**
@@ -14,14 +16,9 @@ class InvProtocoloController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
-    
-    {
-
+    public function index()   
+    {       
         $datosLineas=InvLinea::all();
-        //$datosLineas=inv_lineas::join("inv_protocolos","inv_lineas.id_linea","=","inv_protocolos.id_linea")
-          //  ->select("inv_lineas.descripcion_l")
-            //->get();
         $protocolos=InvProtocolo::all();
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
@@ -49,18 +46,23 @@ class InvProtocoloController extends Controller
      */
     public function store(Request $request)
     {
-        //dd($request);
+
+        $customMessages = [
+            'titulo.required' => 'El campo es obligatorio.',
+            'resumen.required' => 'El campo es obligatorio.',
+            'f_inicio.required' => 'El campo es obligatorio.',
+            'f_fin.required' => 'El campo es obligatorio.',
+           
+        ];
+
+        request()->validate(InvLinea::$rules, $customMessages);
         $request->validate([
-            'titulo' => 'required',
-            'resumen' => 'required',
-            'f_inicio' => 'required|before_or_equal:f_final',
-            'f_final' => 'required|after_or_equal:f_inicio',
-            'archivo_pdf' => 'required','max:5120',
+           
 
         ]);
-        $name = $request->file('archivo_pdf')->getClientOriginalName();
+        $datosProtocolos = request()->except(['_token','_method']);
 
-        $path =basename( $request->file('archivo_pdf')->store('public/files'));
+        // $datosProtocolos["archivo_pdf"]=$path;
 
 
         $datosProtocolos = $request->all();
@@ -114,8 +116,6 @@ class InvProtocoloController extends Controller
             'resumen' => 'required',
             'f_inicio' => 'required',
             'f_final' => 'required',
-            'archivo_pdf' => 'required','max:5120',
-
         ]);
         $protocolo->update($request->all());
         return back();

@@ -105,11 +105,11 @@ class InvComiteController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvInvestigador $investigacion_comite)
+    public function destroy(InvInvestigador $investigacion_jd_comite)
     {
-        if($investigacion_comite->asignacionEvaluacion->count() == '0')
+        if($investigacion_jd_comite->asignacionEvaluacion->count() == '0')
         {
-            $investigacion_comite->delete();
+            $investigacion_jd_comite->delete();
             Toastr::success('Registro eliminado correctamente','Exito');
         }
         else {

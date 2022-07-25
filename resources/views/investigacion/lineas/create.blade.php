@@ -1,8 +1,5 @@
-
-
 <div class="modal fade" id="modal_lineas" role="dialog">
     <div class="modal-dialog">
-
         <!-- Modal content-->
         <form method="POST" action="{{ route('investigacion-jd-linea.store') }}"  role="form" enctype="multipart/form-data">
             <input type="hidden" value="create" name="mode">
@@ -16,31 +13,30 @@
                     </button>
                 </div>
             </div>
-            <div class="modal-body">
+            <div class="modal-body p-5">
                 <form action="">
                     <div class="row">
                         <div class="col-12">
-                            <label for="date">Descripción</label>
-                            <input type="text" name="descripcion_l" class="form-control" placeholder="Escribe el texto*">
+                            <label for="date">Descripción<small class="text-danger">*</small> </label>  
+                            <input type="text" name="descripcion_l" class="form-control" placeholder="Escribe el texto">
                             @if (old("mode")=='create')
                                 @error('descripcion_l')<div class="text-danger">{{$message}}</div>@enderror
                             @endif
                         </div>
                     </div>
-                    <label for="date">Id Carrera</label>
+                    <label for="date">Carrera<small class="text-danger">*</small> </label>  
                     <select class="form-control" name="id_carrera" aria-label="Default select example">
                         <option value="" selected disable>Selecciona una carrera</option>
-                        @foreach($lineas as $linea)
-                        <option value="{{$linea->id_carrera}}">{{$linea->carrera->nombre}}</option>
+                        @foreach($carreras as $carrera)
+                            <option value="{{$carrera->id_carrera}}">{{$carrera->nombre}}</option>
                         @endforeach
                     </select>
-                            {{-- <input type="text" name="id_carrera" class="form-control" placeholder="Escribe el texto*"> --}}
-                            @if (old("mode")=='create')
-                                @error('id_carrera')<div class="text-danger">{{$message}}</div>@enderror
-                            @endif
-                        </form>
+                    @if (old("mode")=='create')
+                        @error('id_carrera')<div class="text-danger">{{$message}}</div>@enderror
+                    @endif
+                </form>
             </div>
-            <div class="modal-footer">
+            <div class="modal-footer border-white">
                 <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                 <button type="submit" class="btn btn-primary">Guardar</button>
             </div>

@@ -40,7 +40,7 @@
                 <a class="collapse-item" href="{{route('investigacion-jd-comite.index')}}">Comité investigación</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-informe.index')}}">Informes trimestrales</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-linea.index')}}">Lineas</a>
-                <a class="collapse-item" href="{{route('plan-producto.index')}}">Productos academicos</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos esperados</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-resultado.index')}}">Resultados</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-rol.index')}}">Roles</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-valor.index')}}">Valores</a>
