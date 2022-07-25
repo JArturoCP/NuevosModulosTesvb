@@ -40,15 +40,13 @@
                                         @csrf
                                         <input type="hidden" name="id_protocolo" value="{{$protocolo->id_protocolo}}">
                                         <select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
-                                            <option selected> Seleccione una opción </option>
+                                            <option selected  disabled> Seleccione una opción </option>
                                             @foreach($investigadores as $investigador)
                                                 <option value="{{$investigador->id_investigador}}"> {{$investigador->user->informacionPersonal->nombre}} </option>
                                             @endforeach
                                         </select>
-                                       
-                                            @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
-                                        
-                                        {{-- @error('id_invstigador') <div class="alert alert-danger"> {{$message}} </div> @enderror --}}
+                                        @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
+    
                                         <button type="submit" class="btn btn-primary mt-3 mr-2 float-right">
                                             <span class="text ">Asignar</span>
                                         </button>
@@ -56,27 +54,6 @@
                                 </div>
                             </div>
                         </div>
-
-
-
-                        {{-- <select class="form-control" name="id_carrera" aria-label="Default select example">
-                            <option value="{{$linea->carrera_id}}" >{{$linea->carrera->nombre}}</option>
-                            @foreach($carreras as $carrera)
-                                <option value="{{$carrera->id_carrera}}">{{$carrera->nombre}}</option>
-                            @endforeach
-                        </select> --}}
-                    {{-- @endif --}}
-{{-- 
-                    <select class="form-control" name="id_carrera" aria-label="Default select example">
-                        <option value="{{$linea->carrera_id}}" >{{$linea->carrera->nombre}}</option>
-                        @foreach($carreras as $carrera)
-                            <option value="{{$carrera->id_carrera}}">{{$carrera->nombre}}</option>
-                        @endforeach
-                    </select>
-                    @if (old("id_linea") == $linea->id_linea)
-                        @error('id_carrera')<div class="text-danger">{{$message}}</div>@enderror
-                    @endif --}}
-
                 @endforeach
             </div>
         </div>

@@ -51,9 +51,6 @@ class InvAsignacionProtocoloController extends Controller
      */
     public function store(Request $request)
     {
-        //
-        // dd($request->id_protocolo);
-        // dd($request);
         $request->validate([
             'id_investigador' => 'required'
         ]); 
