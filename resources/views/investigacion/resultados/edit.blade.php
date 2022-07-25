@@ -18,7 +18,7 @@
                 <div class="modal-body p-5">
                     <div class="row">
                         <div class="col-12">
-                            <label for="descripcion_r">Descripción</label>
+                            <label for="descripcion_r">Descripción <small class="text-danger">*</small></label>
                             <input type="text" name="descripcion_r" value="{{$resultado->descripcion_r}}" class="form-control" placeholder="Escribe el texto*">
                             @if(old("id_resultado") == $resultado->id_resultado)
                                 @error('descripcion_r') <span class="text-danger">{{ $message }}</span> @enderror

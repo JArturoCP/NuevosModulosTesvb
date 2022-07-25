@@ -42,18 +42,14 @@ class InvAspectoController extends Controller
      */
     public function store(Request $request)
     {
-        $customMessages = [
-            'descripcion_a.required' => 'El campo es obligatorio.',
-        ];
-
-        request()->validate(InvAspecto::$rules, $customMessages);
+        request()->validate(InvAspecto::$rules);
         
-        $datosAspectos = request()->except('_token');
+        $datosAspectos = request()->except('_token', 'mode');
 
         InvAspecto::insert($datosAspectos);
         Toastr::success('Registro guardado correctamente','Exito');
 
-        return redirect()->route('investigador-jdd-aspecto.index');
+        return redirect()->route('investigacion-jd-aspecto.index');
     }
 
     /**
@@ -73,7 +69,7 @@ class InvAspectoController extends Controller
      * @param  \App\Models\investigacion\InvAspecto  $aspectos
      * @return \Illuminate\Http\Response
      */
-    public function edit(InvAspecto $investigacion_aspecto)
+    public function edit(InvAspecto $investigacion_jd_aspecto)
     {
 
     }
@@ -85,17 +81,13 @@ class InvAspectoController extends Controller
      * @param  \App\Models\investigacion\InvAspecto  $aspectos
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, InvAspecto $investigacion_aspecto)
+    public function update(Request $request, InvAspecto $investigacion_jd_aspecto)
     {
-        $customMessages = [
-            'descripcion_a.required' => 'El campo es obligatorio.',
-        ];
-
-        request()->validate(InvAspecto::$rules, $customMessages);
+        request()->validate(InvAspecto::$rules);
         
         $datosAspecto = request()->except(['_token','_method']);
 
-        $investigacion_aspecto->update($datosAspecto);
+        $investigacion_jd_aspecto->update($datosAspecto);
         Toastr::success('Registro editado correctamente','Exito');
 
         return redirect()->back();
@@ -107,17 +99,17 @@ class InvAspectoController extends Controller
      * @param  \App\Models\InvAspecto  $aspectos
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvAspecto $investigacion_aspecto)
+    public function destroy(InvAspecto $investigacion_jd_aspecto)
     {
-        if($investigacion_aspecto->aspectosValores->count() == '0')
+        if($investigacion_jd_aspecto->aspectosValores->count() == '0')
         {
-            $investigacion_aspecto->delete();
+            $investigacion_jd_aspecto->delete();
             Toastr::success('Registro eliminado correctamente','Exito');
         }
         else {
             Toastr::warning('El registro no puede ser eliminado, ya que se encuentran registros relacionados.');
         }
-        return redirect('investigador-jdd-aspecto');
+        return redirect('investigacion-jd-aspecto');
     }
 
 }

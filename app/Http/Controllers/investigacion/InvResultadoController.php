@@ -57,7 +57,7 @@ class InvResultadoController extends Controller
      * @param  \App\Models\InvResultado  $InvResultado
      * @return \Illuminate\Http\Response
      */
-    public function show(InvResultado $investigacion_resultado)
+    public function show(InvResultado $investigacion_jd_resultado)
     {
         //
     }
@@ -68,7 +68,7 @@ class InvResultadoController extends Controller
      * @param  \App\Models\InvResultado  $InvResultado
      * @return \Illuminate\Http\Response
      */
-    public function edit(InvResultado $investigacion_resultado)
+    public function edit(InvResultado $investigacion_jd_resultado)
     {
         //
     }
@@ -80,13 +80,13 @@ class InvResultadoController extends Controller
      * @param  \App\Models\InvResultado  $InvResultado
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, InvResultado $investigacion_resultado)
+    public function update(Request $request, InvResultado $investigacion_jd_resultado)
     {
         request()->validate(InvResultado::$rules);
         
         $datosResultado = request()->except(['_token','_method']);
 
-        $investigacion_resultado->update($datosResultado);
+        $investigacion_jd_resultado->update($datosResultado);
         Toastr::success('Registro editado correctamente','Exito');
 
         return redirect()->back();
@@ -98,11 +98,11 @@ class InvResultadoController extends Controller
      * @param  \App\Models\InvResultado  $InvResultado
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvResultado $investigacion_resultado)
+    public function destroy(InvResultado $investigacion_jd_resultado)
     {
-        if($investigacion_resultado->evaluaciones == null)
+        if($investigacion_jd_resultado->evaluaciones == null)
         {
-            $investigacion_resultado->delete();
+            $investigacion_jd_resultado->delete();
             Toastr::success('Registro eliminado correctamente','Exito');
         }
         else {

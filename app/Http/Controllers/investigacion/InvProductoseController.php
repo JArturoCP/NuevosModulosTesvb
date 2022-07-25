@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers\investigacion;
 
+use App\Models\investigacion\InvEvidencia;
 use App\Models\investigacion\InvProductose;
-use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Brian2694\Toastr\Facades\Toastr;
+use Illuminate\Http\Request;
+
 
 class InvProductoseController extends Controller
 {
@@ -15,8 +18,15 @@ class InvProductoseController extends Controller
      */
     public function index()
     {
-        $producto=InvProductose::all();
-       return view('investigacion.productose.index',compact('producto')); 
+        $productose = InvProductose::all();
+        $evidencias = InvEvidencia::all();
+        $breadcrumbs = [
+            ['link' => '/home', 'name' => 'Inicio'],
+        ];
+        return view('investigacion.productose.index',
+                    ['breadcrumbs' => $breadcrumbs, 
+                    'evidencias' => $evidencias,
+                    'productose' => $productose]);
     }
 
     /**
@@ -27,7 +37,6 @@ class InvProductoseController extends Controller
     public function create()
     {
         //
-        return view('investigacion.productose.create');
     }
 
     /**
@@ -38,11 +47,14 @@ class InvProductoseController extends Controller
      */
     public function store(Request $request)
     {
-        //
-        $datosProducto = request()->except('_token');
+        request()->validate(InvProductose::$rules);
+        
+        $datosProducto = request()->except('_token', 'mode');
 
         InvProductose::insert($datosProducto);
-        return redirect()->route('productose.index');
+        Toastr::success('Registro guardado correctamente','Exito');
+
+        return redirect()->route('investigacion-jd-productose.index');
     }
 
     /**
@@ -65,9 +77,6 @@ class InvProductoseController extends Controller
     public function edit(InvProductose $productose)
     {
         //
-        $productose=InvProductose::findOrfail($id_productose);
-
-        return view('investigacion.productose.edit', compact('productose'));
     }
 
     /**
@@ -77,14 +86,16 @@ class InvProductoseController extends Controller
      * @param  \App\Models\InvProductose  $InvProductose
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id_produtose)
+    public function update(Request $request, InvProductose $investigacion_jd_productose)
     {
-        //
+        request()->validate(InvProductose::$rules);
+        
         $datosProducto = request()->except(['_token','_method']);
-        InvProductose::where('id_productose','=',$id_produtose)->update($datosProducto);
+        $investigacion_jd_productose->update($datosProducto);
 
-        $producto=InvProductose::all();
-        return view('investigacion.productose.index',compact('producto'));
+        Toastr::success('Registro editado correctamente','Exito');
+
+        return redirect()->back();
     }
 
     /**
@@ -93,10 +104,16 @@ class InvProductoseController extends Controller
      * @param  \App\Models\InvProductose  $InvProductose
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvProductose $productose)
+    public function destroy(InvProductose $investigacion_jd_productose)
     {
-        //
-        $productose->delete();
-        return redirect('productose');
+        if($investigacion_jd_productose->evidencias->count() == '0' && $investigacion_jd_productose->protocolos->count() == '0')
+        {
+            $investigacion_jd_productose->delete();
+            Toastr::success('Registro eliminado correctamente','Exito');
+        }
+        else {
+            Toastr::warning('El registro no puede ser eliminado, ya que se encuentran registros relacionados.');
+        }
+        return redirect('investigacion-jd-productose');
     }
 }

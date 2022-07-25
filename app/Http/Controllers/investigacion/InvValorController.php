@@ -57,7 +57,7 @@ class InvValorController extends Controller
      * @param  \App\Models\InvValor  $InvValor
      * @return \Illuminate\Http\Response
      */
-    public function show(InvValor $investigacion_valor)
+    public function show(InvValor $investigacion_jd_valor)
     {
         //
     }
@@ -68,11 +68,9 @@ class InvValorController extends Controller
      * @param  \App\Models\InvValor  $InvValor
      * @return \Illuminate\Http\Response
      */
-    public function edit(InvValor $investigacion_valor)
+    public function edit(InvValor $investigacion_jd_valor)
     {
-        $investigacion_valor=InvValor::findOrfail($id_valor);
-
-        return view('investigacion.valores.edit', compact('investigacion_valor'));
+        //
     }
 
     /**
@@ -82,13 +80,13 @@ class InvValorController extends Controller
      * @param  \App\Models\InvValor  $InvValor
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, InvValor $investigacion_valor)
+    public function update(Request $request, InvValor $investigacion_jd_valor)
     {
         request()->validate(InvValor::$rules);
         
         $datosValor = request()->except(['_token','_method']);
 
-        $investigacion_valor->update($datosValor);
+        $investigacion_jd_valor->update($datosValor);
         Toastr::success('Registro editado correctamente','Exito');
 
         return redirect()->back();
@@ -100,11 +98,11 @@ class InvValorController extends Controller
      * @param  \App\Models\InvValor  $InvValor
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvValor $investigacion_valor)
+    public function destroy(InvValor $investigacion_jd_valor)
     {
-        if($investigacion_valor->aspectosValores->count() == '0')
+        if($investigacion_jd_valor->aspectosValores->count() == '0')
         {
-            $investigacion_valor->delete();
+            $investigacion_jd_valor->delete();
             Toastr::success('Registro eliminado correctamente','Exito');
         }
         else {

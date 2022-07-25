@@ -1,82 +1,124 @@
 @extends('layouts.template')
 
 @section('template_title')
-    productose
+    Productos esperados
+@endsection
+
+@section('css')
+    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" > 
 @endsection
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
+<div class="col-sm-12 col-md-12 text-right mb-2">
+    <button type="button"  data-toggle="modal" data-target="#modal-producto" class="btn btn-primary btn-rounded btn-icon">
+        <i class="fas fa-plus-circle"></i> Agregar
+    </button>
+</div>  
 
-                            <span id="card_title">
-                                {{ __('Productose') }}
-                            </span>
-                            <button type="button"  data-toggle="modal" data-target="#modal_productose" class="btn btn-success btn-rounded btn-icon">
-                                <i class="fas fa-plus-circle"></i>
+<div class="content-wrapper m-4">
+    <table id="table-productose" class="table table-striped hover" style="width:100%">
+        <thead>
+            <tr>
+                <th class="text-center">#</th>
+                <th>Descripción</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach ($productose as $producto)
+            <tr>
+                <td class="text-center">{{ $loop->iteration}}</td>
+                <td>{{ $producto->descripcion_pe }}</td>
+                <td>
+                    <div class="row justify-content-center">
+                        <div class="m-2">
+                            <button type="button" data-toggle = "modal" data-target = "#modal-evidencias-producto{{ $producto->id_productose}}"  data-placement="bottom" title="Evidencias" type="button" class="btn btn-sm btn-primary">
+                                <i class="far fa-file"></i>
                             </button>
+                            @include("investigacion.productose.evidencias")
+                        </div>
+                        <div class="m-2">
+                            <button type="button" data-toggle = "modal" data-target = "#modal-edit-producto{{ $producto->id_productose}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
+                                <i class="far fa-edit"></i>
+                            </button>
+                            @include("investigacion.productose.edit")
+                        </div>
+                        <div class="m-2">
+                            <form action="{{route('investigacion-jd-productose.destroy', $producto->id_productose )}}" method="POST" class="eliminar-producto">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                            </form>
                         </div>
                     </div>
+                    @include("investigacion.productose.create-evidencia")
+                </td>                    
+            </tr>
+            @endforeach
+        </tbody>
+    </table>  
+</div>
 
-                    <div class="card-body">
-                       
-                        <table class="table table-light">
-                            <thead class="thead-light">
-                                <tr>
-                                    <th>#</th>
-                                    <th>Descripción</th>
-                                    <th>Acciones</th>
-                                    
-                                </tr>
-                            </thead>
+@include("investigacion.productose.create")
 
-                             <tbody>
+@if($errors->any() && old("mode_evidencia"))
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-evidencia{{old("id_productose")}}')).show();
+        </script>
+    @endpush
+@elseif($errors->any() && old("id_productose"))
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-edit-producto{{old("id_productose")}}')).show();
+        </script>
+    @endpush
+@elseif($errors->any() && old("mode"))
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-producto')).show();
+        </script>
+    @endpush
+@endif
 
-                                @foreach ($producto as $productose)
+@endsection
 
-                                <tr>
-                                                <td>{{ $loop->iteration}}</td>
-                                                <td>{{ $productose->descripcion_pe }}</td>
+@section('js')
+<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
+<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+{!! Toastr::message() !!}
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
 
-                                                <td>
-                                                    <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $productose->id_productose}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
-                                                    <div class="modal fade" id="confirm-delete{{ $productose->id_productose}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-                                                        <div class="modal-dialog">
-                                                            <div class="modal-content">
-                                                                <div class="modal-header">
-                                                                    Eliminar Registro
-                                                                </div>
-                                                                <div class="modal-body">
-                                                                    Esta seguro de Eliminar este Registro?
-                                                                </div>
-                                                                <div class="modal-footer" >
-                                                                    <form action="{{route('productose.destroy',$productose->id_productose)}}" method="POST">
-                                                                        <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
-                                                                        {{ csrf_field() }}
-                                                                        {{ method_field('DELETE') }}
-                                                                        <button type="submit" class="btn btn-danger " >Eliminar</button>
-                                                                    </form>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <button type="button" data-toggle = "modal" data-target = "#modal-productose"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
-                                                </td>                    
-                                </tr>
-                                @include("investigacion.productose.edit")
-                                @endforeach
-                            </tbody>
-                        </table>     
-                       
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    @include("investigacion.productose.create")
-    
 
+<script type="text/javascript">
+    $(document).ready( function () {
+        $('#table-productose').DataTable({
+            pageLength : 5,
+            lengthMenu: [[5, 10, 20, -1], [5, 10, 20, 'Todos']],
+            "language": {
+                "url": "//cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/Spanish.json"
+            },
+        });
+    });
+    $('.eliminar-producto').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Esta seguro de eliminar este registro?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Eliminar'
+            }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
+</script>
 @endsection

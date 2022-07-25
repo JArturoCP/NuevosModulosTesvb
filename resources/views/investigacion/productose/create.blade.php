@@ -1,43 +1,30 @@
-     
-     
-    <div class="modal fade" id="modal_productose" role="dialog">
+<div class="modal fade" id="modal-producto" role="dialog">
     <div class="modal-dialog">
-
-        <!-- Modal content-->
         <form method="POST" action="{{ route('investigacion-jd-productose.store') }}"  role="form" enctype="multipart/form-data">
+            @csrf
+            <input type="hidden" value="create" name="mode">
             <div class="modal-content">
-               
-            <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    <h4 class="modal-title">Agregar Valores</h4>
+                <div class="modal-header">
+                    <div class="row col-4">
+                        <h5 class="modal-title" id="exampleModalLongTitle">Agregar nuevo producto</h5>
+                        <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
                 </div>
-
-                <div class="modal-body">
-                    <section class="content container-fluid">
-                        <div class="row">
-                            <div class="col-md-13">
-                                @includeif('partials.errors')
-                                <div class="card card-default">
-                                    <div class="card-body">
-                                            @csrf
-                                            <div class="box box-info padding-1">
-                                                <div class="box-body">
-                                                    <div class="form-group">
-                                                        {{ Form::label('descripcion') }}
-                                                        <input type="text" name="descripcion_pe" class="form-control{{$errors->has('descripcion_v') ? ' is-invalid' : ''}}" placeholder="Descripcion">
-
-                                                        {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                    </div>
-                                </div>
-                            </div>
+                <div class="modal-body p-5">
+                    <div class="row">
+                        <div class="col-12">
+                            <label for="descripcion_pe">Descripción <small class="text-danger">*</small></label>
+                            <input type="text" name="descripcion_pe" id="descripcion_pe" class="form-control" placeholder="Descripción ...">
+                            @if(old("mode")=='create')
+                                @error('descripcion_pe') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
                         </div>
-                    </section>
-                </div>   
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+                <div class="modal-footer border-white">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>
             </div>
