@@ -4,6 +4,7 @@ namespace App\Http\Controllers\investigacion;
 use App\Http\Controllers\Controller;
 
 use App\Models\investigacion\InvProtocolo;
+use App\Models\investigacion\InvAsignaeva;
 use App\Models\investigacion\InvInvestigador;
 use Brian2694\Toastr\Facades\Toastr;
 
@@ -18,7 +19,8 @@ class InvAsignacionProtocoloController extends Controller
      */
     public function index()
     {
-        $protocolos = InvProtocolo::all();
+        //Necesito solo los protocolos que no tienen evaluadores asignados
+        $protocolos = InvProtocolo::doesntHave('asignacionEvaluacion')->get();
         $investigadores = InvInvestigador::all();
 
         $breadcrumbs = [
@@ -50,6 +52,19 @@ class InvAsignacionProtocoloController extends Controller
     public function store(Request $request)
     {
         //
+        // dd($request->id_protocolo);
+        // dd($request);
+        $request->validate([
+            'id_investigador' => 'required'
+        ]); 
+
+        InvAsignaeva::create([
+            'propietario_id' => $request->id_protocolo,
+            'propietario_type' => 'App\Models\investigacion\InvProtocolo',
+            'id_investigador' => $request->id_investigador
+        ]);
+
+        return redirect()->back(); 
     }
 
     /**

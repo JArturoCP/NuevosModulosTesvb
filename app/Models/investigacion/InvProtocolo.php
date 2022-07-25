@@ -11,6 +11,7 @@ class InvProtocolo extends Model
     protected $table="inv_protocolos";
     protected $primaryKey="id_protocolo";
     protected $fillable=['titulo','resumen','f_inicio','f_fin','id_linea','clave_registro'];
+    protected $dates = ['f_inicio','f_fin'];
     
     static $rules = [
 		'titulo' => 'required',

@@ -24,7 +24,7 @@
         <div class="card-body">
             <div class="row">
                 @foreach($protocolos as $protocolo)
-                    @if(empty($protoloco->asignacionEvaluacion))
+                    {{-- @if(empty($protoloco->asignacionEvaluacion)) --}}
                         <div class="col-4">
                             <div class="card">
                                 <div class="card-header">
@@ -36,13 +36,19 @@
                                     <b>Línea</b><p>{{$protocolo->linea->descripcion_l}}</p>                        
                                     <b>Fecha inicio</b><p>{{ucwords($protocolo->f_inicio->formatLocalized('%A %d %B %Y'))}}</p>
                                     <b>Fecha termino</b><p>{{ucwords($protocolo->f_fin->formatLocalized('%A %d %B %Y'))}}</p>
-                                    <form action="" method="POST">
-                                        <select name="investigador" id="selectpicker" class="custom-select" data-style="btn-primary">
+                                    <form action="{{route('investigacion-jd-asignacionprot.store')}}" method="POST">
+                                        @csrf
+                                        <input type="hidden" name="id_protocolo" value="{{$protocolo->id_protocolo}}">
+                                        <select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
                                             <option selected> Seleccione una opción </option>
                                             @foreach($investigadores as $investigador)
-                                                <option value="{{$investigador->nombre}}"> {{$investigador->user->informacionPersonal->nombre}} </option>
+                                                <option value="{{$investigador->id_investigador}}"> {{$investigador->user->informacionPersonal->nombre}} </option>
                                             @endforeach
-                                        </select>   
+                                        </select>
+                                       
+                                            @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
+                                        
+                                        {{-- @error('id_invstigador') <div class="alert alert-danger"> {{$message}} </div> @enderror --}}
                                         <button type="submit" class="btn btn-primary mt-3 mr-2 float-right">
                                             <span class="text ">Asignar</span>
                                         </button>
@@ -50,7 +56,27 @@
                                 </div>
                             </div>
                         </div>
-                    @endif
+
+
+
+                        {{-- <select class="form-control" name="id_carrera" aria-label="Default select example">
+                            <option value="{{$linea->carrera_id}}" >{{$linea->carrera->nombre}}</option>
+                            @foreach($carreras as $carrera)
+                                <option value="{{$carrera->id_carrera}}">{{$carrera->nombre}}</option>
+                            @endforeach
+                        </select> --}}
+                    {{-- @endif --}}
+{{-- 
+                    <select class="form-control" name="id_carrera" aria-label="Default select example">
+                        <option value="{{$linea->carrera_id}}" >{{$linea->carrera->nombre}}</option>
+                        @foreach($carreras as $carrera)
+                            <option value="{{$carrera->id_carrera}}">{{$carrera->nombre}}</option>
+                        @endforeach
+                    </select>
+                    @if (old("id_linea") == $linea->id_linea)
+                        @error('id_carrera')<div class="text-danger">{{$message}}</div>@enderror
+                    @endif --}}
+
                 @endforeach
             </div>
         </div>
