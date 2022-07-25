@@ -4,6 +4,7 @@ namespace App\Http\Controllers\investigacion;
 use App\Http\Controllers\Controller;
 
 use App\Models\investigacion\InvProtocolo;
+use App\Models\investigacion\InvInvestigador;
 use Brian2694\Toastr\Facades\Toastr;
 
 use Illuminate\Http\Request;
@@ -18,13 +19,16 @@ class InvAsignacionProtocoloController extends Controller
     public function index()
     {
         $protocolos = InvProtocolo::all();
+        $investigadores = InvInvestigador::all();
 
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
         ];
         return view('investigacion.asignacion-protocolos.index',
                     ['breadcrumbs' => $breadcrumbs, 
-                    'protocolos' => $protocolos]);
+                    'protocolos' => $protocolos,
+                    'investigadores' => $investigadores
+                ]);
     }
 
     /**

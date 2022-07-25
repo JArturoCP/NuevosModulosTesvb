@@ -10,52 +10,53 @@
 @endsection
 
 @section('content')
-{{-- <div class="col-sm-12 col-md-12 text-right mb-2">
-    <button type="button"  data-toggle="modal" data-target="#modal-aspecto" class="btn btn-primary btn-rounded btn-icon">
-        <i class="fas fa-plus-circle"></i> Agregar
-    </button>
-</div>   --}}
 
-<div class="content-wrapper m-4">
-    <table id="table-aspectos" class="table table-striped hover" style="width:100%">
-        <thead>
-            <tr>
-                <th>#</th>
-                <th>Protocolo</th>
-                <th>Descripción</th>
-                <th>Asignar</th>
-            </tr>
-        </thead>
+<div class="container-fluid">
+    <div class="card">
+        <div class="card-header">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span id="card_title">
+                    {{ __('Listado de protocolos no asignados') }}
+                </span>
+            </div>
+        </div>
 
-        <tbody>
-            @foreach ($protocolos as $protocolo)
-                <tr>
-                    <td>{{ $loop->iteration}}</td>
-                    <td>{{ $protocolo->titulo }}</td>
-                    <td>{{ $protocolo->resumen }}</td>
-                    {{-- <td>
-                        <div class="row justify-content-center">
-                            <div class="m-2">
-                                <form action="{{route('investigacion-jd-aspecto.destroy', $aspecto->id_aspecto )}}" method="POST" class="eliminar-aspecto">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                                </form>
-                            </div>
-                            <div class="m-2">
-                                <button type="button" data-toggle = "modal" data-target = "#modal-edit-aspecto{{ $aspecto->id_aspecto}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
-                                    <i class="far fa-edit"></i>
-                                </button>
-                                @include("investigacion.aspectos.edit")
+        <div class="card-body">
+            <div class="row">
+                @foreach($protocolos as $protocolo)
+                    @if(empty($protoloco->asignacionEvaluacion))
+                        <div class="col-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <a href="{{ route('investigacion-g-protocolo.show', $protocolo->id_protocolo) }}">  
+                                        <h5 class="title  mt-3">{{$protocolo->titulo}}</h5>
+                                    </a>
+                                </div>
+                                <div class="card-body">
+                                    <b>Línea</b><p>{{$protocolo->linea->descripcion_l}}</p>                        
+                                    <b>Fecha inicio</b><p>{{ucwords($protocolo->f_inicio->formatLocalized('%A %d %B %Y'))}}</p>
+                                    <b>Fecha termino</b><p>{{ucwords($protocolo->f_fin->formatLocalized('%A %d %B %Y'))}}</p>
+                                    <form action="" method="POST">
+                                        <select name="investigador" id="selectpicker" class="custom-select" data-style="btn-primary">
+                                            <option selected> Seleccione una opción </option>
+                                            @foreach($investigadores as $investigador)
+                                                <option value="{{$investigador->nombre}}"> {{$investigador->user->informacionPersonal->nombre}} </option>
+                                            @endforeach
+                                        </select>   
+                                        <button type="submit" class="btn btn-primary mt-3 mr-2 float-right">
+                                            <span class="text ">Asignar</span>
+                                        </button>
+                                    </form>                                
+                                </div>
                             </div>
                         </div>
-                    </td>                     --}}
-                    <td>Aqui asignar</td>
-                </tr>
-            @endforeach
-        </tbody>
-    </table>  
+                    @endif
+                @endforeach
+            </div>
+        </div>
+    </div>
 </div>
+<br>
 
 {{-- @include("investigacion.aspectos.create") --}}
 
@@ -83,6 +84,8 @@
 <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
 <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/bootstrap-select.min.js"></script>
+
 
 
 <script type="text/javascript">
@@ -113,4 +116,9 @@
     });
 </script>
 
+{{-- <script type="text/javascript">
+    $('.selectpicker').selectpicker('setStyle', '');
+  </script>
+   --}}
 @endsection
+

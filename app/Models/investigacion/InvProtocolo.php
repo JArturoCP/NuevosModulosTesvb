@@ -11,7 +11,7 @@ class InvProtocolo extends Model
     protected $table="inv_protocolos";
     protected $primaryKey="id_protocolo";
     protected $fillable=['titulo','resumen','f_inicio','f_final','id_linea','archivo_pdf','id_investigador','clave_registro'];
-
+    protected $dates = ['f_inicio','f_fin'];
     public function actividades(){
         return $this->hasMany(InvActividad::class, 'id_protocolo');
     }
