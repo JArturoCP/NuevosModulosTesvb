@@ -34,7 +34,6 @@
                         </div>
                     </div>       
                 </div>
-
                 <div class="card-footer">
                     <div class="justify-content-end row">
                         <!--Botones-->
