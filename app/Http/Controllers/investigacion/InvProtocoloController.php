@@ -91,16 +91,17 @@ class InvProtocoloController extends Controller
      * @param  \App\Models\InvProtocolo $iInvProtocolo
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request,InvProtocolo $protocolo)
+    public function update(Request $request, InvProtocolo $investigacion_g_protocolo)
     {
-        $request->validate([
-            'titulo' => 'required',
-            'resumen' => 'required',
-            'f_inicio' => 'required',
-            'f_final' => 'required',
-        ]);
-        $protocolo->update($request->all());
-        return back();
+
+        request()->validate(InvProtocolo::$rules);
+
+        $datosProtocolo = request()->except(['_token','_method','id_protocolo']);
+        $investigacion_g_protocolo->update($datosProtocolo);
+
+        Toastr::success('Protocolo editado correctamente', 'Exito');
+
+        return redirect()->back();
     }
 
     /**

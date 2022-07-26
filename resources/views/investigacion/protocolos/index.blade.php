@@ -8,7 +8,7 @@
 @section('content')
 
 <div class="col-sm-12 col-md-12 text-right mb-2">
-    <button type="button"  data-toggle="modal" title="Agregar nuevo protocolo" data-toggle="modal" data-target="#modal_prot" class="btn btn-primary btn-rounded btn-icon">
+    <button type="button"  data-toggle="modal" title="Agregar nuevo protocolo" data-toggle="modal" data-target="#modal-protocolo" class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
 </div> 
@@ -19,9 +19,10 @@
                 <div  class="card-body" title="{{$protocolo->titulo}}">
                     <div class="row no-gutters align-items-center mt-2">
                         <div class="col mr-2">
-                            <a href="{{ route('investigacion-g-protocolo.show', $protocolo->id_protocolo) }}">
-                                <h5 class="title  my-3">{{$protocolo->titulo}}</h5>
-                            </a>
+                            <h4 class="title mt-3 text-primary">{{$protocolo->titulo}}</h4>
+                            <div class="text-md text-primary mb-1">Clave registro: 
+                                <span class="text-md mb-0 mr-3 text-secondary">{{$protocolo->clave_registro}}</span>
+                            </div>
                             <div class="text-md text-primary mb-1">Linea: 
                                 <span class="text-md mb-0 mr-3 text-secondary">{{$protocolo->linea->descripcion_l}}</span>
                             </div>
@@ -30,6 +31,9 @@
                             </div>
                             <div class="text-md  text-primary mb-1">Fecha termino: 
                                 <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($protocolo->f_fin))}}</span>
+                            </div>
+                            <div class="text-md  text-primary mb-1">Resumen: 
+                                <span class="text-md mb-0 mr-3  text-secondary">{{$protocolo->resumen}}</span>
                             </div>
                         </div>
                     </div>       
@@ -40,7 +44,7 @@
                         <a href="{{ asset('storage/files/'.$protocolo->archivo_pdf)}}" class="btn btn-success mx-1" ><i class="material-icons" title="Ver PDF"><i class="fas fa-file"></i></i></a>
                         <a href="{{ route('investigacion-g-protocolo.show', $protocolo->id_protocolo) }}" class="btn btn-info mx-1" title="Agregar Actividades" ><i class="fas fa-clipboard"></i></a>
                         @if($protocolo->asignacionEvaluacion == null || $protocolo->asignacionEvaluacion->evaluacion == null)
-                            <a href="#" data-toggle = "modal" data-target = "#modal-edit2{{$protocolo->id_protocolo}}" title="Editar" class="btn btn-warning mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
+                            <a href="#" data-toggle = "modal" data-target = "#modal-edit-{{$protocolo->id_protocolo}}" title="Editar" class="btn btn-warning mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
                             @include("investigacion.protocolos.edit")
                             <form action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}" method="POST" class="eliminar-protocolo">
                                 @csrf
@@ -57,22 +61,21 @@
 
 @include("investigacion.protocolos.create") 
 
-@if($errors->any())
+@if($errors->any() && old("id_protocolo"))
     @push("scripts")
         <script type="text/javascript">
-            new bootstrap.Modal(document.getElementById('modal-edit2{{old("id_protocolo")}}')).show();
+            new bootstrap.Modal(document.getElementById('modal-edit-{{old("id_protocolo")}}')).show();
+        </script>
+    @endpush
+@elseif($errors->any())
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-protocolo')).show();
         </script>
     @endpush
 @endif
 
-@if($errors->any())
-    @push("scripts")
-        <script type="text/javascript">
-            new bootstrap.Modal(document.getElementById('modal_prot{{old("id_protocolo")}}')).show();
-        </script>
-    @endpush
-@endif
-@endsection
+@endsection 
 
 @section('js')
 <script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
