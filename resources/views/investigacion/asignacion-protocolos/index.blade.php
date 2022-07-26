@@ -24,7 +24,6 @@
         <div class="card-body">
             <div class="row">
                 @foreach($protocolos as $protocolo)
-                    {{-- @if(empty($protoloco->asignacionEvaluacion)) --}}
                         <div class="col-4">
                             <div class="card">
                                 <div class="card-header">
@@ -60,22 +59,6 @@
     </div>
 </div>
 <br>
-
-{{-- @include("investigacion.aspectos.create") --}}
-
-{{-- @if($errors->any() && old("id_aspecto"))
-    @push("scripts")
-        <script type="text/javascript">
-            new bootstrap.Modal(document.getElementById('modal-edit-aspecto{{old("id_aspecto")}}')).show();
-        </script>
-    @endpush
-@elseif($errors->any())
-    @push("scripts")
-        <script type="text/javascript">
-            new bootstrap.Modal(document.getElementById('modal-aspecto')).show();
-        </script>
-    @endpush
-@endif --}}
 
 @endsection
 
@@ -119,9 +102,5 @@
     });
 </script>
 
-{{-- <script type="text/javascript">
-    $('.selectpicker').selectpicker('setStyle', '');
-  </script>
-   --}}
 @endsection
 
