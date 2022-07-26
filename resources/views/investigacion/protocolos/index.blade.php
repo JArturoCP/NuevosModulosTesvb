@@ -8,7 +8,7 @@
 @section('content')
 
 <div class="col-sm-12 col-md-12 text-right mb-2">
-    <button type="button"  data-toggle="modal" title="Agregar nuevo protocolo" data-toggle="modal" data-target="#modal_prot" class="btn btn-primary btn-rounded btn-icon">
+    <button type="button"  data-toggle="modal" title="Agregar nuevo protocolo" data-toggle="modal" data-target="#modal-protocolo" class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
 </div> 
@@ -19,9 +19,10 @@
                 <div  class="card-body" title="{{$protocolo->titulo}}">
                     <div class="row no-gutters align-items-center mt-2">
                         <div class="col mr-2">
-                            <a href="{{ route('investigacion-g-protocolo.show', $protocolo->id_protocolo) }}">
-                                <h5 class="title  my-3">{{$protocolo->titulo}}</h5>
-                            </a>
+                            <h4 class="title mt-3 text-primary">{{$protocolo->titulo}}</h4>
+                            <div class="text-md text-primary mb-1">Clave registro: 
+                                <span class="text-md mb-0 mr-3 text-secondary">{{$protocolo->clave_registro}}</span>
+                            </div>
                             <div class="text-md text-primary mb-1">Linea: 
                                 <span class="text-md mb-0 mr-3 text-secondary">{{$protocolo->linea->descripcion_l}}</span>
                             </div>
@@ -30,6 +31,9 @@
                             </div>
                             <div class="text-md  text-primary mb-1">Fecha termino: 
                                 <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($protocolo->f_fin))}}</span>
+                            </div>
+                            <div class="text-md  text-primary mb-1">Resumen: 
+                                <span class="text-md mb-0 mr-3  text-secondary">{{$protocolo->resumen}}</span>
                             </div>
                         </div>
                     </div>       
@@ -58,21 +62,47 @@
 
 @include("investigacion.protocolos.create") 
 
-@if($errors->any())
+@if($errors->any() && old("id_protocolo"))
     @push("scripts")
         <script type="text/javascript">
-            new bootstrap.Modal(document.getElementById('modal-edit2{{old("id_protocolo")}}')).show();
+            new bootstrap.Modal(document.getElementById('modal-edit-{{old("id_protocolo")}}')).show();
+        </script>
+    @endpush
+@elseif($errors->any())
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-protocolo')).show();
         </script>
     @endpush
 @endif
 
-@if($errors->any())
-    @push("scripts")
-        <script type="text/javascript">
-            new bootstrap.Modal(document.getElementById('modal_prot{{old("id_protocolo")}}')).show();
-        </script>
-    @endpush
-@endif
+@endsection 
+
+@section('js')
+<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
+<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+{!! Toastr::message() !!}
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+
+<script type="text/javascript">
+    $('.eliminar-protocolo').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Esta seguro de eliminar este registro?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Eliminar'
+            }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
+</script>
+
 @endsection
 
 @section('js')
@@ -101,6 +131,35 @@
 </script>
 
 @endsection
+
+@section('js')
+<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
+<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+{!! Toastr::message() !!}
+<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+
+<script type="text/javascript">
+    $('.eliminar-protocolo').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Esta seguro de eliminar este registro?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Eliminar'
+            }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
+</script>
+
+@endsection
+
+
 
 
 
