@@ -60,7 +60,6 @@ class InvProtocoloController extends Controller
             InvProtocolo::create($datosProtocolos);
             Toastr::success('El Protocolo se ha registrada correctamente','Exito');
         }
-
         return redirect()->route('investigacion-g-protocolo.index');
     }
 
