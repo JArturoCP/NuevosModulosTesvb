@@ -4,21 +4,11 @@ namespace App\Http\Controllers\investigacion;
 
 use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\InvProtocolo;
-use App\Models\investigacion\InvEvidencia;
-use App\Models\investigacion\InvProductose;
-use App\Models\investigacion\InvLinea;
-use App\Models\investigacion\InvInvestigador;
-use App\Models\investigacion\InvAsignaeva;
-use App\Models\investigacion\InvRol;
-use App\Models\investigacion\InvAspecto;
-use App\Models\investigacion\InvAspeVal;
-use App\Models\general\User;
-
-
-
-
+use App\Models\investigacion\InvInforme;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Brian2694\Toastr\Facades\Toastr;
+
 
 class InvActividadController extends Controller
 {
@@ -29,56 +19,6 @@ class InvActividadController extends Controller
      */
     public function index()
     {
-        $actividad = InvActividad::first();//
-        $protocolo = InvProtocolo::first();
-        $evidencia = InvEvidencia::first();
-        $productose = InvProductose::first();
-        $linea = InvLinea::first();
-        $investigador = InvInvestigador::first();
-        $asigna_eva = InvAsignaeva::first();
-        $usuario = User::first();
-        $rol = InvRol::first();
-        $aspecto = InvAspecto::first();
-        $aspectoval = InvAspeval::first();
-
-
-
-
-
-
-        // dd(
-        //     $aspectoval->aspecto,
-        //     $aspectoval->valor,
-        //     $protocolo->linea,
-        //     $protocolo->convocatoria,
-        //     $protocolo->convocatoria->protocolos,
-        //     $protocolo->linea->carrera,
-        //     $protocolo->linea->carrera->lineas,
-        //     $rol->investigadores,
-        //     $usuario,
-        //     $usuario->investigador,
-        //     $usuario->investigador->periodo->investigadores,
-        //     $usuario->informacionPersonal,
-        //     $actividad->protocolo, 
-        //     $protocolo->actividades,
-        //     $protocolo->productosEsperados, 
-        //     $evidencia->productose, 
-        //     $productose->evidencias,
-        //     $productose->protocolos,
-        //     $protocolo->linea,
-        //     $linea->protocolos,
-        //     $protocolo->investigadores,
-        //     $protocolo->investigador->rol,
-        //     $protocolo->investigador,
-        //     $protocolo->investigador->asignacionEvaluacionProtocolos,
-        //     $asigna_eva->investigador,
-        //     $asigna_eva->protocolo,
-        //     $asigna_eva,
-            
-
-        // );
-
-
         $actividades = InvActividad::all();
         $protocolos = InvProtocolo::all();
 
@@ -103,15 +43,17 @@ class InvActividadController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'descripcion' => 'required',
-            'monto_solicitado' => 'required',
-            'f_inicial' => 'required|before_or_equal:f_final',
-            'f_final' => 'required|after_or_equal:f_inicial',
-        ]);
-        $datosActividades = request()->except('_token');
+        
+        request()->validate(InvActividad::$rules);
+        $datosActividades = request()->except('_token','mode');
 
-        InvActividad::insert($datosActividades);
+        $informe = InvInforme::where('fecha_inicio' ,'<=', $request->f_inicial)->where('fecha_fin', '>=', $request->f_final)->first();
+
+        if($informe == null)
+            Toastr::warning('La actividad no puede ser registrada, ya que no se encuentran fechas de informes trimestrales válidas.');
+        else
+            InvActividad::create($datosActividades + ['id_informe' => $informe->id_informe]);
+
         return redirect()->back();
     }
 
@@ -147,12 +89,15 @@ class InvActividadController extends Controller
      * @param  \App\Models\InvActividad  $InvActividad
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id_actividad)
+    public function update(Request $request, InvActividad $investigacion_g_actividad)
     {
-        $datosActividades = request()->except(['_token','_method']);
-        InvActividad::where('id_actividad','=',$id_actividad)->update($datosActividades);
+        request()->validate(InvActividad::$rules);
+        
+        $datosActividad = request()->except(['_token','id_actividad']);
 
-        $actividades=InvActividad::all();
+        $investigacion_g_actividad->update($datosActividad);
+        Toastr::success('Actividad editada correctamente','Exito');
+
         return redirect()->back();
     }
 
@@ -162,9 +107,25 @@ class InvActividadController extends Controller
      * @param  \App\Models\InvActividad  $InvActividad
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvActividad $actividade)
+    public function destroy(InvActividad $investigacion_g_actividad)
     {
-        $actividade->delete();
+        if($investigacion_g_actividad->informeProtocolo() == null ){
+            $investigacion_g_actividad->delete();
+            Toastr::success('Actividad eliminada correctamente','Exito');
+        }
+        else
+            Toastr::warning('La actividad no puede ser eliminado, ya que se encuentran registrada en un reporte.');
+
         return redirect()->back();
+    }
+
+    public function actividades(InvProtocolo $investigacion_g_protocolo){
+        $breadcrumbs = [
+            ['link' => 'investigacion-g-protocolo', 'name' => 'Protocolos'],
+            ['name' => $investigacion_g_protocolo->titulo],
+        ];
+        return view('investigacion.actividades.actividades-protocolo',['protocolo' => $investigacion_g_protocolo,'breadcrumbs' => $breadcrumbs, 'actividades' => $investigacion_g_protocolo->actividades]);
+
+
     }
 }

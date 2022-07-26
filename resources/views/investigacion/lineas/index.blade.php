@@ -12,7 +12,7 @@
 @section('content')
 <div class="col-sm-12 col-md-12 text-right mb-2">
     <button type="button"  data-toggle="modal" data-target="#modal_lineas" class="btn btn-success btn-rounded btn-icon">
-        <i class="fas fa-plus-circle"></i>
+        <i class="fas fa-plus-circle"></i> Agregar
     </button> 
 </div>
 <div class="content-wrapper m-4">

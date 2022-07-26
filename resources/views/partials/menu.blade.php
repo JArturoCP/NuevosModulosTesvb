@@ -29,7 +29,7 @@
         <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Investigaciones:</h6>
-                <a class="collapse-item" href="{{route('investigacion-g-actividad.index')}}">Actividades</a>
+                <!-- <a class="collapse-item" href="{{route('investigacion-g-actividad.index')}}">Actividades</a> -->
                 <a class="collapse-item" href="{{route('investigacion-jd-evidencia.index')}}">Evidencias</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos</a>
                 <a class="collapse-item" href="{{route('investigacion-g-protocolo.index')}}">Protocolos</a>

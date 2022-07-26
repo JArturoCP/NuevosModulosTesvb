@@ -26,6 +26,7 @@ Route::resource('plan-estrategias',App\Http\Controllers\PlanEstrategiaController
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Route::post('investigacion-g-documento/{investigacion_g_documento}', [App\Http\Controllers\Investigacion\InvDocumentoController::class, 'download'])->name('investigacion-g-documento.download');
+Route::get('investigacion-g-actividades/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvActividadController::class, 'actividades'])->name('investigacion-g-actividades.protocolo');
 
 Route::resource('investigacion-jd-valor',App\Http\Controllers\Investigacion\InvValorController::class);
 Route::resource('investigacion-jd-aspecto',App\Http\Controllers\Investigacion\InvAspectoController::class);
