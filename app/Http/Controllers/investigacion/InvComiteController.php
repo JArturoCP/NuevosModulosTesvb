@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers\investigacion;
 
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 use App\Models\investigacion\InvInvestigador;
 use App\Models\general\GnralCarrera;
 use App\Models\general\GnralPeriodo;
-use App\Models\general\User;
+use App\Models\User;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 
 class InvComiteController extends Controller
@@ -117,5 +118,23 @@ class InvComiteController extends Controller
         }
         return redirect('investigacion-jd-comite');
 
+    }
+
+    public function evaluacionProtocolo(){
+        $user = Auth::user();
+
+        $protocolos =  Auth::user();
+        // dd($protocolos->rolesInvestigador->where('id_rol',2));
+        // dd($protocolos->rolesInvestigador->where($function($query[
+
+        // ])));
+
+        // $costo_id = Costo::where('programa_id', $getSeccion->modulo->programa_id)
+        //                 ->where(function ($query) {
+        //                     $query->where('tipo', '=', 'recursar modulo');
+        //                 })->first();
+
+
+        return view('investigacion.comite.evaluacion-protocolos');
     }
 }

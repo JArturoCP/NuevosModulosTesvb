@@ -12,7 +12,7 @@ use App\Models\investigacion\InvAsignaeva;
 use App\Models\investigacion\InvRol;
 use App\Models\investigacion\InvAspecto;
 use App\Models\investigacion\InvAspeVal;
-use App\Models\general\User;
+
 
 
 

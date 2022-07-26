@@ -27,8 +27,6 @@ class InvAsignacionProtocoloController extends Controller
         $protocolos = InvProtocolo::doesntHave('asignacionEvaluacion')->get();
         $investigadores = InvInvestigador::where('id_rol', 2)->get();
 
-        // dd($protocolos);
-
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
         ];

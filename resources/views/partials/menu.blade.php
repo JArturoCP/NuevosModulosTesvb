@@ -45,7 +45,7 @@
                 <a class="collapse-item" href="{{route('investigacion-jd-rol.index')}}">Roles</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-valor.index')}}">Valores</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de protocolos</a>
-                {{-- <a class="collapse-item" href="{{route('investigacion-r-revisionprot.index')}}">Revisión de protocolos</a> --}}
+                <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación de protocolos</a>
             </div>
         </div>
     </li>
