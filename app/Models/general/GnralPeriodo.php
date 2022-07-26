@@ -16,4 +16,9 @@ class GnralPeriodo extends Model
     {
         return $this->hasMany(InvInvestigador::class, 'id_periodo');
     }
+
+    public function carreras()
+    {
+        return $this->belongsToMany(GnralCarrera::class, 'gnral_periodo_carreras', 'id_periodo', 'id_carrera');
+    }
 }
