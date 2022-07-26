@@ -20,7 +20,14 @@ class InvInformeController extends Controller
     public function index()
     {
         $informes = InvInforme::orderBy('fecha_inicio','ASC')->get();
-        return view('investigacion.informes.index', compact('informes'));
+        $breadcrumbs = [
+            ['link' => '/home', 'name' => 'Inicio'],
+        ];
+        
+        return view('investigacion.informes.index', [
+            'breadcrumbs' => $breadcrumbs, 
+            'informes' => $informes
+        ]);
     }
 
     /**

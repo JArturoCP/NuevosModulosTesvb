@@ -67,20 +67,20 @@
                 <div class="container-fluid">
                     <div class="breadcrumb-wrapper">
                         <ol class="breadcrumb">
-                            <li class="breadcrumb-item h5">@yield('template_title')</li>
                             @if(@isset($breadcrumbs))
-                                @foreach ($breadcrumbs as $breadcrumb)
-                                <li class="breadcrumb-item">
-                                    @if(isset($breadcrumb['link']))
-                                        <a href="{{ $breadcrumb['link'] == 'javascript:void(0)' ? $breadcrumb['link']:url($breadcrumb['link']) }}">
-                                            {{$breadcrumb['name']}}
-                                        </a>
-                                    @else
-                                        {{$breadcrumb['name']}}
-                                    @endif
-                                </li>
-                                @endforeach
+                            @foreach ($breadcrumbs as $breadcrumb)
+                            <li class="breadcrumb-item">
+                                @if(isset($breadcrumb['link']))
+                                <a href="{{ $breadcrumb['link'] == 'javascript:void(0)' ? $breadcrumb['link']:url($breadcrumb['link']) }}">
+                                    {{$breadcrumb['name']}}
+                                </a>
+                                @else
+                                {{$breadcrumb['name']}}
+                                @endif
+                            </li>
+                            @endforeach
                             @endif
+                            <li class="breadcrumb-item h5">@yield('template_title')</li>
                         </ol>
                     </div>
 
