@@ -55,7 +55,7 @@ class InvProtocoloController extends Controller
         $datosProtocolos = request()->except(['_token','mode']);
 
         InvProtocolo::create($datosProtocolos);
-        Toastr::success('El Protocolo se ha registrada correctamente','Exito');
+        Toastr::success('El protocolo se ha registrada correctamente','Exito');
 
         return redirect()->route('investigacion-g-protocolo.index');
     }
