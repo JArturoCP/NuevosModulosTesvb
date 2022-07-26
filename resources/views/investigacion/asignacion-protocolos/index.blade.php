@@ -23,13 +23,20 @@
 
         <div class="card-body">
             <div class="row">
+
+                @if (count($protocolos)==null)
+                    <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                        <div class="card-body text-center">
+                            No hay protocolos por mostrar
+                        </div>
+                    </div>
+                @endif
+
                 @foreach($protocolos as $protocolo)
                         <div class="col-4">
                             <div class="card">
                                 <div class="card-header">
-                                    <a href="{{ route('investigacion-g-protocolo.show', $protocolo->id_protocolo) }}">  
-                                        <h5 class="title  mt-3">{{$protocolo->titulo}}</h5>
-                                    </a>
+                                    <h5 class="text-primary">{{$protocolo->titulo}}</h5>
                                 </div>
                                 <div class="card-body">
                                     <b>Línea</b><p>{{$protocolo->linea->descripcion_l}}</p>                        
@@ -71,36 +78,6 @@
 <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
 <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/bootstrap-select.min.js"></script>
-
-
-
-<script type="text/javascript">
-    $(document).ready( function () {
-        $('#table-aspectos').DataTable({
-            pageLength : 5,
-            lengthMenu: [[5, 10, 20, -1], [5, 10, 20, 'Todos']],
-            "language": {
-                "url": "//cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/Spanish.json"
-            },
-        });
-    });
-
-    $('.eliminar-aspecto').submit(function(e){
-        e.preventDefault();
-        Swal.fire({
-            title: '¿Esta seguro de eliminar este registro?',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Eliminar'
-            }).then((result) => {
-            if (result.isConfirmed) {
-                this.submit();
-            }
-        })
-    });
-</script>
 
 @endsection
 
