@@ -38,8 +38,8 @@
                 <div class="card-footer">
                     <div class="justify-content-end row">
                         <!--Botones-->
-                        <a href="{{ asset('storage/files/'.$protocolo->archivo_pdf)}}" class="btn btn-success mx-1" ><i class="material-icons" title="Ver PDF"><i class="fas fa-file"></i></i></a>
-                        <a href="{{ route('investigacion-g-protocolo.show', $protocolo->id_protocolo) }}" class="btn btn-info mx-1" title="Agregar Actividades" ><i class="fas fa-clipboard"></i></a>
+                        <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}" class="btn btn-success" ><i class="material-icons" title="Actividades"><i class="fas fa-clipboard"></i></i></a>
+                        <a href="{{ asset('storage/files/'.$protocolo->archivo_pdf)}}" class="btn btn-info mx-1" ><i class="material-icons" title="Ver PDF"><i class="fas fa-file-pdf"></i></i></a>
                         @if($protocolo->asignacionEvaluacion == null || $protocolo->asignacionEvaluacion->evaluacion == null)
                             <a href="#" data-toggle = "modal" data-target = "#modal-edit2{{$protocolo->id_protocolo}}" title="Editar" class="btn btn-warning mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
                             @include("investigacion.protocolos.edit")

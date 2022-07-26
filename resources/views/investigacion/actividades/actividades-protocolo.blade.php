@@ -11,7 +11,7 @@
 
 @section('content')
 <div class="col-sm-12 col-md-12 text-right mb-2">
-    <button type="button"  data-toggle="modal" data-target="#modal_aspectos" class="btn btn-primary btn-rounded btn-icon">
+    <button type="button"  data-toggle="modal" data-target="#modal-actividad" class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
 </div>  
@@ -20,50 +20,39 @@
     <table id="table-actividades" class="table table-striped hover" style="width:100%">
         <thead>
             <tr>
-                <th>#</th>
-                <th>Protocolo</th>
+                <th class="text-center">#</th>
                 <th>Descripción</th>
-                <th>Fecha de inicio</th>
-                <th>Fecha de finalizacion</th>
-                <th>Monto Solicitado</th>
-                <th>Acciones</th>
+                <th class="text-center">Fecha de inicio</th>
+                <th class="text-center">Fecha de finalizacion</th>
+                <th class="text-center">Monto Solicitado</th>
+                <th class="text-center">Acciones</th>
             </tr>
         </thead>
 
         <tbody>
             @foreach ($actividades as $actividad)
                 <tr>
-                    <td>{{ $actividad->id_actividad}}</td>
-                    <th>{{ $actividad->protocolo->titulo}}</th>
+                    <td class="text-center">{{ $actividad->id_actividad}}</td>
                     <td>{{ $actividad->descripcion}}</td>
-                    <td>{{ $actividad->f_inicial}}</td>
-                    <td>{{ $actividad->f_final }}</td>
-                    <td>{{ $actividad->monto_solicitado}}</td>
+                    <td class="text-center text-primary">{{ $actividad->f_inicial}}</td>
+                    <td class="text-center text-primary">{{ $actividad->f_final }}</td>
+                    <td class="text-center">$ {{ $actividad->monto_solicitado }}.00</td>
                     <td>
-                        <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $actividad->id_actividad}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
-                        <div class="modal fade" id="confirm-delete{{ $actividad->id_actividad}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-                            <div class="modal-dialog">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        Eliminar Registro
-                                    </div>
-                                    <div class="modal-body">
-                                        Esta seguro de Eliminar este Registro?
-                                    </div>
-                                    <div class="modal-footer" >
-                                        <form action="{{route('investigacion-g-actividad.destroy',$actividad->id_actividad)}}" method="POST">
-                                            <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
-                                            {{ csrf_field() }}
-                                            {{ method_field('DELETE') }}
-                                            <button type="submit" class="btn btn-danger " >Eliminar</button>
-                                        </form>
-                                    </div>
-                                </div>
+                        <div class="row justify-content-center">
+                            <div class="m-2">
+                                <button type="button" data-toggle = "modal" data-target = "#modal-edit{{ $actividad->id_actividad}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
+                                    <i class="far fa-edit"></i>
+                                </button>
+                                @include("investigacion.actividades.edit")
+                            </div>
+                            <div class="m-2">
+                                <form action="{{route('investigacion-g-actividad.destroy',$actividad->id_actividad)}}" method="POST" class="eliminar-actividad">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                </form>
                             </div>
                         </div>
-
-                        <button type="button" data-toggle = "modal" data-target = "#modal-edit{{ $actividad->id_actividad}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
-                        @include("investigacion.actividades.edit")
                     </td>
                 </tr>
             @endforeach
@@ -72,6 +61,20 @@
 </div>
 
 @include("investigacion.actividades.create")
+
+@if($errors->any() && old("id_actividad"))
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-edit{{old("id_actividad")}}')).show();
+        </script>
+    @endpush
+@elseif($errors->any())
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-actividad')).show();
+        </script>
+    @endpush
+@endif
 
 @endsection
 
