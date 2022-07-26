@@ -19,7 +19,7 @@ class InvProtocoloController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index()   
-    {       
+    {      
         $datosLineas=InvLinea::all();
         $protocolos=InvProtocolo::all();
         $breadcrumbs = [
@@ -47,15 +47,19 @@ class InvProtocoloController extends Controller
      */
     public function store(Request $request)
     {
-        
         request()->validate(InvProtocolo::$rules);
 
-        $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first();
-        $request->request->add(['id_convocatoria' => $convocatoria->id_convocatoria]);
-        $datosProtocolos = request()->except(['_token','mode']);
+        $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first(); //Busca la convocatoria en curso
 
-        InvProtocolo::create($datosProtocolos);
-        Toastr::success('El Protocolo se ha registrada correctamente','Exito');
+        if($convocatoria == null)//Si no se encuentra convocatoria disponible no es posible registrar un protocolo
+            Toastr::warning('El protocolo no puede ser registrado, ya que no encuentra una convocatoria abierta.');
+        else{
+            $request->request->add(['id_convocatoria' => $convocatoria->id_convocatoria]);
+            $datosProtocolos = request()->except(['_token','mode']);
+
+            InvProtocolo::create($datosProtocolos);
+            Toastr::success('El Protocolo se ha registrada correctamente','Exito');
+        }
 
         return redirect()->route('investigacion-g-protocolo.index');
     }

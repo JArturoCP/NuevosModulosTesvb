@@ -43,7 +43,7 @@
                         <!--Botones-->
                         <a href="{{ asset('storage/files/'.$protocolo->archivo_pdf)}}" class="btn btn-success mx-1" ><i class="material-icons" title="Ver PDF"><i class="fas fa-file"></i></i></a>
                         <a href="{{ route('investigacion-g-protocolo.show', $protocolo->id_protocolo) }}" class="btn btn-info mx-1" title="Agregar Actividades" ><i class="fas fa-clipboard"></i></a>
-                        @if($protocolo->asignacionEvaluacion == null || $protocolo->asignacionEvaluacion->evaluacion == null)
+                        @if($protocolo->asignacionEvaluacion == null)
                             <a href="#" data-toggle = "modal" data-target = "#modal-edit-{{$protocolo->id_protocolo}}" title="Editar" class="btn btn-warning mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
                             @include("investigacion.protocolos.edit")
                             <form action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}" method="POST" class="eliminar-protocolo">
