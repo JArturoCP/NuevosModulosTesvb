@@ -36,8 +36,8 @@
                             <div class="text-md  text-primary mb-1">Nombre: 
                                 <span class="text-md mb-0 mr-3  text-secondary">{{$investigador->user->informacionPersonal->nombre ?? 'w'}}</span>
                             </div>
-                            <div class="text-md  text-primary mb-1">Carrera: 
-                                <span class="text-md mb-0 mr-3  text-secondary">Carrera</span>
+                            <div class="text-md  text-primary mb-1">Carrera:
+                                <span class="text-md mb-0 mr-3  text-secondary">{{$investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre}}</span>
                             </div>
                             <div class="text-md text-primary mb-1">Periodo: 
                                 <span class="text-md mb-0 mr-3 text-secondary">{{$investigador->periodo->periodo}}</span>

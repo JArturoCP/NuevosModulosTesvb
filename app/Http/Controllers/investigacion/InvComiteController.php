@@ -5,6 +5,8 @@ namespace App\Http\Controllers\investigacion;
 use App\Models\investigacion\InvInvestigador;
 use App\Models\general\GnralCarrera;
 use App\Models\general\GnralPeriodo;
+use App\Models\general\GnralHorario;
+use App\Models\general\GnralPersonal;
 use App\Models\general\User;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;

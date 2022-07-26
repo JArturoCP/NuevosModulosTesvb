@@ -16,4 +16,9 @@ class GnralCarrera extends Model
     {
         return $this->hasMany(Invlinea::class, 'id_carrera');
     }
+
+    public function periodos()
+    {
+        return $this->belongsToMany(GnralPeriodo::class, 'gnral_periodo_carreras', 'id_carrera', 'id_periodo');
+    }
 }
