@@ -28,37 +28,43 @@
                         </div>
                         <div class="col-6 mt-2">
                             <label for="date">Fecha de inicio<small class="text-danger">*</small> </label>
-                            <input type="date" name="f_inicio" value="{{$protocolo->f_inicio}}" class="form-control" placeholder="DD/MM/YYYY">
-
-                            {!! $errors->first('Fecha de Inicio', '<div class="invalid-feedback">:message</p>') !!}
+                            <input type="date" name="f_inicio" value="{{old('id_protocolo') ??$protocolo->f_inicio}}" class="form-control" placeholder="DD/MM/YYYY">
+                            @if(old("id_protocolo")==$protocolo->id_protocolo)
+                                @error('f_inicio') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif                            
                         </div>
                         <div class="col-6 mt-2">
                             <label for="date"> Fecha fin<small class="text-danger">*</small> </label>
-                            <input type="date" name="f_fin" value="{{$protocolo->f_fin}}" class="form-control" placeholder="DD/MM/YYYY">
-
-                            {!! $errors->first('Fecha Final', '<div class="invalid-feedback">:message</p>') !!}
+                            <input type="date" name="f_fin" value="{{old('id_protocolo') ??$protocolo->f_fin}}" class="form-control" placeholder="DD/MM/YYYY">
+                            @if(old("id_protocolo")==$protocolo->id_protocolo)
+                                @error('f_fin') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif 
                         </div>
                         <div class="col-12 mt-2">
                             <label for="linea">Línea<small class="text-danger">*</small> </label>
                             <select class="form-control" name="id_linea" aria-label=".form-select-lg example">
-                                <option value="{{$protocolo->id_linea}}" selected disable>{{$protocolo->linea->descripcion_l}}</option>
+                                <option value="{{old('id_protocolo') ??$protocolo->id_linea}}" selected disable>{{$protocolo->linea->descripcion_l}}</option>
                                 @foreach($datosLineas as $lineas)
                                 <option value="{{$lineas->id_linea}}">{{$lineas->descripcion_l}}</option>
                                 @endforeach
                             </select>
-                            {!! $errors->first('Linea', '<div class="invalid-feedback">:message</p>') !!}
+                            @if(old("id_protocolo")==$protocolo->id_protocolo)
+                                @error('id_linea') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif 
                         </div>
                         <div class="col-12 mt-2">
                             <label for="clave_registro">Clave de registro<small class="text-danger">*</small> </label>
-                            <input type="text" name="clave_registro" value="{{$protocolo->clave_registro}}" class="form-control" placeholder="Clave registro">
+                            <input type="text" name="clave_registro" value="{{old('id_protocolo') ??$protocolo->clave_registro}}" class="form-control" placeholder="Clave registro">
+                            @if(old("id_protocolo")==$protocolo->id_protocolo)
+                                @error('clave_registro') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
                         </div>
                         <div class="col-12 mt-2">
                             <label for="resumen">Resumen<small class="text-danger">*</small> </label>
-                            <textarea  type="text" name="resumen" class="form-control" placeholder="Resumen" rows="3">{{$protocolo->resumen}}</textarea>
-                            @if ($errors->has('resumen'))
-                                <span class="text-danger"> {{$errors->first('resumen')}}</span>
+                            <textarea  type="text" name="resumen" value="{{old('id_protocolo') ??$protocolo->resumen}}" class="form-control" placeholder="Resumen" rows="3">{{$protocolo->resumen}}</textarea>
+                            @if(old("id_protocolo")==$protocolo->id_protocolo)
+                                @error('resumen') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
-                            {!! $errors->first('Resumen', '<div class="invalid-feedback">:message</p>') !!}
                         </div>
                     </div>
                 </div>
