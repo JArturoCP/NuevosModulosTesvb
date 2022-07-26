@@ -12,13 +12,21 @@
 
 
 <div class="card">
-    <div class="card-body">
+        <div class="card-header">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
 
-        <div class="row d-flex justify-content-end mb-3">
-            <button type="button" data-toggle="modal" data-target="#modal-create-informe" class="btn btn-success btn-rounded btn-icon mr-3" class="p-3 border bg-light">
-                <i class="fas fa-plus-circle"></i>
-            </button>
+                <span id="card_title">
+                    {{ __('Listado de Informes') }}
+                </span>
+
+                <button type="button" title="Agragar nuevo" data-toggle="modal" data-target="#modal-create-informe" class="btn btn-success btn-rounded btn-icon mr-3" class="p-3 border bg-light">
+                    <i class="fas fa-plus-circle"></i>
+                    Agregar informe
+                </button>
+            </div>
         </div>
+
+    <div class="card-body">
 
         @include('investigacion.informes.create')
         

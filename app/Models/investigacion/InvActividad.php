@@ -10,7 +10,7 @@ class InvActividad extends Model
     use HasFactory;
     protected $table="inv_actividades";
     protected $primaryKey="id_actividad";
-    protected $fillable=['id_protocolo','descripcion','f_inicial','f_final','monto_solicitado'];
+    protected $fillable=['id_protocolo','id_informe','descripcion','f_inicial','f_final','monto_solicitado'];
 
     static $rules = [
 		'descripcion' => 'required',
@@ -25,5 +25,9 @@ class InvActividad extends Model
 
     public function informe(){
         return $this->belongsTo(InvInforme::class, 'id_informe');
+    }
+
+    public function informeProtocolo(){
+        return InvInformesprot::where('id_protocolo', $this->protocolo->id_protocolo)->where('id_informe',$this->informe->id_informe)->first();
     }
 }

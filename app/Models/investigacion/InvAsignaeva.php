@@ -10,6 +10,7 @@ class InvAsignaeva extends Model
     use HasFactory;
     protected $table="inv_asignaeva";
     protected $primaryKey="id_asignaeva";
+    protected $fillable = ['propietario_id','propietario_type', 'id_investigador'];
 
     public function investigador()
     {
