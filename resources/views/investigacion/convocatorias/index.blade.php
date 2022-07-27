@@ -42,7 +42,9 @@
                                 ['modal' => 'documento-convocatoria-'.$convocatoria->id_convocatoria, 
                                 'propietario_id' => $convocatoria->id_convocatoria,
                                 'propietario_type' => 'App\Models\investigacion\InvConvocatoria',
-                                'propietario' => $convocatoria])
+                                'propietario' => $convocatoria,
+                                'class_boton' => 'btn-sm',
+                                'evaluacion' => false])
                         </div>
                         <div class="m-2">
                             <button type="button" data-toggle = "modal" data-target = "#modal-edit-convocatoria{{ $convocatoria->id_convocatoria}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">

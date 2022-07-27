@@ -1,24 +1,34 @@
 @if($propietario->documento)
-    <div class="dropdown">
-        <button class="btn btn-sm btn-primary" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            <i class="far fa-file"></i>    
-        </button>
-        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-            <form method="POST" action="{{ route('investigacion-g-documento.download', $propietario->documento->id_documento) }}">
-                {{ csrf_field() }}
-                <button type="submit" class="btn text-info dropdown-item" title="Descargar"><i class="far fa-file-pdf"></i>  Descargar</button>
-            </form>
-            <form  method="POST" action="{{ route('investigacion-g-documento.destroy', $propietario->documento->id_documento) }}" class="eliminar-documento">
-                {{ csrf_field() }}
-                {{ method_field('DELETE') }}
-                <button type="submit" class="btn text-danger dropdown-item" title="Eliminar"><i class="fas fa-trash-alt"></i>  Eliminar</button>
-            </form>
+    <!-- Si la instancia del propietario requiere evaluación, una ves asignada este documento no puede ser eliminado -->
+    @if($evaluacion && $propietario->asignacionEvaluacion != null)
+        <form method="POST" action="{{ route('investigacion-g-documento.download', $propietario->documento->id_documento) }}">
+            {{ csrf_field() }}
+            <button type="submit" class="btn btn-info mx-1 {{$class_boton ?? ''}}" title="Descargar"><i class="far fa-file-pdf"></i></button>
+        </form>
+    @else
+        <div class="dropdown">
+            <button type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn btn-info mx-1 {{$class_boton ?? ''}}">
+                <i class="far fa-file-pdf"></i>    
+            </button>
+
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                <form method="POST" action="{{ route('investigacion-g-documento.download', $propietario->documento->id_documento) }}">
+                    {{ csrf_field() }}
+                    <button type="submit" class="btn text-info dropdown-item" title="Descargar"><i class="far fa-file-pdf"></i>  Descargar</button>
+                </form>
+                <form  method="POST" action="{{ route('investigacion-g-documento.destroy', $propietario->documento->id_documento) }}" class="eliminar-documento">
+                    {{ csrf_field() }}
+                    {{ method_field('DELETE') }}
+                    <button type="submit" class="btn text-danger dropdown-item" title="Eliminar"><i class="fas fa-trash-alt"></i>  Eliminar</button>
+                </form>
+            </div>
         </div>
-    </div>
+    @endif
 @else
-    <button type="button" data-toggle = "modal" data-target = "#{{$modal}}"  data-placement="bottom" title="Documento" type="button" class="btn btn-sm btn-primary">
-        <i class="far fa-file"></i>
+    <button type="button" data-toggle = "modal" data-target = "#{{$modal}}"  data-placement="bottom" title="Documento" type="button" class="btn btn-info mx-1 {{$class_boton ?? ''}}">
+        <i class="far fa-file-pdf"></i>
     </button>
+
     <div class="modal fade" id='{{$modal}}' role="dialog">
         <div class="modal-dialog">
             <div class="modal-content">

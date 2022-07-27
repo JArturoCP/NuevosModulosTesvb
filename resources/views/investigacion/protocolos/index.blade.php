@@ -1,8 +1,12 @@
- <!--  eldrich -->
 @extends('layouts.template')
 
 @section('template_title')
     Registrar protocolo
+@endsection
+
+@section('css')
+    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" > 
 @endsection
 
 @section('content')
@@ -42,10 +46,21 @@
                 <div class="card-footer">
                     <div class="justify-content-end row">
                         <!--Botones-->
-                        <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}" class="btn btn-success" ><i class="material-icons" title="Actividades"><i class="fas fa-clipboard"></i></i></a>
-                        <a href="{{ asset('storage/files/'.$protocolo->archivo_pdf)}}" class="btn btn-info mx-1" ><i class="material-icons" title="Ver PDF"><i class="fas fa-file-pdf"></i></i></a>
+                        <a href="#" data-toggle = "modal" data-target = "#modal-investigadore-{{$protocolo->id_protocolo}}" title="Investigadores" class="btn btn-warning mx-1"><i class="material-icons"><i class="fas fa-users text-light"></i></i></a>
+                        @include("investigacion.protocolos.investigadores")
+                        <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}" class="btn btn-primary" ><i class="material-icons" title="Actividades"><i class="fas fa-clipboard"></i></i></a>
+
+                        <!--Componente documento-->
+                        @include('investigacion.componentes.documentos',
+                            ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
+                                'propietario_id' => $protocolo->id_protocolo,
+                                'propietario_type' => 'App\Models\investigacion\InvProtocolo',
+                                'propietario' => $protocolo,
+                                'evaluacion' => true])
+                        <!--End componente documento-->
+
                         @if($protocolo->asignacionEvaluacion == null || $protocolo->asignacionEvaluacion->evaluacion == null)
-                            <a href="#" data-toggle = "modal" data-target = "#modal-edit2{{$protocolo->id_protocolo}}" title="Editar" class="btn btn-warning mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
+                            <a href="#" data-toggle = "modal" data-target = "#modal-edit2{{$protocolo->id_protocolo}}" title="Editar" class="btn btn-success mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
                             @include("investigacion.protocolos.edit")
                             <form action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}" method="POST" class="eliminar-protocolo">
                                 @csrf
@@ -68,6 +83,12 @@
             new bootstrap.Modal(document.getElementById('modal-edit-{{old("id_protocolo")}}')).show();
         </script>
     @endpush
+@elseif($errors->any() && old("propietario_id"))
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('documento-convocatoria-{{old("propietario_id")}}')).show();
+        </script>
+    @endpush
 @elseif($errors->any())
     @push("scripts")
         <script type="text/javascript">
@@ -79,6 +100,7 @@
 @endsection 
 
 @section('js')
+<script src="{{ mix('/js/app.js') }}"></script>
 <script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
 <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
 {!! Toastr::message() !!}
@@ -101,22 +123,11 @@
             }
         })
     });
-</script>
 
-@endsection
-
-@section('js')
-<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
-<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
-{!! Toastr::message() !!}
-<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
-
-<script type="text/javascript">
-    $('.eliminar-protocolo').submit(function(e){
+    $('.eliminar-documento').submit(function(e){
         e.preventDefault();
         Swal.fire({
-            title: '¿Esta seguro de eliminar este registro?',
+            title: '¿Esta seguro de eliminar este documento?',
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
@@ -128,22 +139,11 @@
             }
         })
     });
-</script>
 
-@endsection
-
-@section('js')
-<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
-<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
-{!! Toastr::message() !!}
-<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
-
-<script type="text/javascript">
-    $('.eliminar-protocolo').submit(function(e){
+    $('.eliminar-investigador').submit(function(e){
         e.preventDefault();
         Swal.fire({
-            title: '¿Esta seguro de eliminar este registro?',
+            title: '¿Esta seguro de eliminar este documento?',
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
@@ -155,6 +155,7 @@
             }
         })
     });
+
 </script>
 
 @endsection
