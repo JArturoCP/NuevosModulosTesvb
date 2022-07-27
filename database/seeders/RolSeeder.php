@@ -14,17 +14,30 @@ class RolSeeder extends Seeder
      */
     public function run()
     {
-        //rol_id = 1
+        //id_rol = 1
         DB::table('inv_roles')->insert([
-            'descripcion_r' => 'Jefe de Departamento ',
+            'descripcion_r' => 'Jefe de Departamento',
         ]);
-        //rol_id = 2
+        //id_rol = 2
         DB::table('inv_roles')->insert([
             'descripcion_r' => 'Comite Investigación',
         ]);
-        //rol_id = 3
+        //id_rol = 3
         DB::table('inv_roles')->insert([
-            'descripcion_r' => 'Investigador',
+            'descripcion_r' => 'Responsable Investigador',
         ]);
+        //id_rol = 4
+        DB::table('inv_roles')->insert([
+            'descripcion_r' => 'Estudiante Investigador',
+        ]);
+        //id_rol = 5
+        DB::table('inv_roles')->insert([
+            'descripcion_r' => 'Docente Investigador',
+        ]);
+        //id_rol = 6
+        DB::table('inv_roles')->insert([
+            'descripcion_r' => 'Externo Investigador',
+        ]);
+
     }
 }
