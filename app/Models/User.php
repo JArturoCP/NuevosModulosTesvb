@@ -54,9 +54,6 @@ class User extends Authenticatable
         return $this->hasOne(GnralAlumno::class, 'id_usuario');
     }
 
-    public function investigadorExterno(){
-        return $this->hasOne(InvInvestigadorexterno::class, 'tipo_usuario');
-    }
 
     public function rolesInvestigador(){
         return $this->hasMany(InvInvestigador::class, 'id_usuario', 'id');
@@ -69,9 +66,6 @@ class User extends Authenticatable
                 break;
             case 2:
                 return $this->gnralPersonal();
-                break;
-            case 3:
-                return $this->investigadorExterno();
                 break;
         }
     }

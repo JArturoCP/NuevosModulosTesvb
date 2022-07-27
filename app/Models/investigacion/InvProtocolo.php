@@ -10,7 +10,7 @@ class InvProtocolo extends Model
     use HasFactory;
     protected $table="inv_protocolos";
     protected $primaryKey="id_protocolo";
-    protected $fillable=['id_convocatoria','titulo','resumen','f_inicio','f_fin','id_linea','clave_registro'];
+    protected $fillable=['id_convocatoria', 'id_investigador','titulo','resumen','f_inicio','f_fin','id_linea','clave_registro'];
     
     static $rules = [
 		'titulo' => 'required',
@@ -57,5 +57,9 @@ class InvProtocolo extends Model
 
     public function investigadorResponsable(){
         return $this->belongsTo(InvInvestigador::class, 'id_investigador');
+    }
+
+    public function investigadoresExternos(){
+        return $this->hasMany(InvInvestigadorexterno::class, 'id_protocolo');
     }
 }

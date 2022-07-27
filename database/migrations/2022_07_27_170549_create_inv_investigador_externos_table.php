@@ -15,14 +15,14 @@ class CreateInvInvestigadorExternosTable extends Migration
     {
         Schema::create('inv_investigadoresexternos', function (Blueprint $table) {
             $table->bigIncrements('id_invesigadorexterno');
-            $table->integer('tipo_usuario')->default('0')->unsigned();
+            $table->bigInteger('id_protocolo')->unsigned()->index();
             $table->string('nombre', 250);
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('tipo_usuario')
-                    ->references("id")
-                    ->on("users")
+            $table->foreign('id_protocolo')
+                    ->references("id_protocolo")
+                    ->on("inv_protocolos")
                     ->onUpdate('cascade');
         });
     }
