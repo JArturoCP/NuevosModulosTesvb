@@ -1,75 +1,65 @@
-
-
-    <div class="modal fade" id="modal-edit{{ $actividad->id_actividad}}" role="dialog">
+<div class="modal fade" id="modal-edit{{ $actividad->id_actividad}}" role="dialog">
     <div class="modal-dialog">
-
         <!-- Modal content-->
-        <form method="POST"  action="{{ route('investigacion-g-actividad.edit', $actividad->id_actividad) }}" role="form" enctype="multipart/form-data">
-            <div class="modal-content">
+        <form method="POST" action="{{ route('investigacion-g-actividad.update', $actividad->id_actividad) }}"  role="form" enctype="multipart/form-data">
+            {{ csrf_field() }}
+            {{ method_field('PATCH') }}
+            <input type="hidden" value="{{$actividad->id_actividad}}" name="id_actividad">
 
-            <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal">&times;</button>
-                    <h4 class="modal-title">Editar Actividades</h4>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="row col-4">
+                        <h5 class="modal-title">Editar Actividad</h4>
+                        <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
                 </div>
 
-                <div class="modal-body">
-                    <section class="content container-fluid">
-                        <div class="row">
-                            <div class="col-md-13">
-                                @includeif('partials.errors')
-                                <div class="card card-default">
-                                    <div class="card-body">
-
-                                            <div class="box box-info padding-1">
-                                                <div class="box-body">
-                                                <div class="form-group">
-                                                    {{ csrf_field() }}
-                                                    {{ method_field('PATCH') }}
-                                                        {{ Form::label('Descripcion') }}
-                                                        <input type="text" name="descripcion" value="{{ $actividad->descripcion}}" class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}" placeholder="descripcion">
-
-                                                        {!! $errors->first('Descripcion', '<div class="invalid-feedback">:message</p>') !!}
-                                                    </div>
-                                                    <div class="form-group">
-                                                        {{ Form::label('Monto Solicitado') }}
-                                                        <input type="text " name="monto_solicitado" value="{{ $actividad->monto_solicitado}}" class="form-control{{$errors->has('monto_solicitado') ? ' is-invalid' : ''}}" placeholder="Monto">
-
-                                                        {!! $errors->first('Monto Solicitado', '<div class="invalid-feedback">:message</p>') !!}
-                                                    </div>
-                                                    <div class="form-group">
-                                                        {{ Form::label('id protocolo') }}
-                                                        <input type="text " name="id_protocolo" value="{{ $actividad->id_protocolo}}" class="form-control{{$errors->has('id_protocolo') ? ' is-invalid' : ''}}" placeholder="id_protocolo">
-
-                                                        {!! $errors->first('id protocolo', '<div class="invalid-feedback">:message</p>') !!}
-                                                    </div>
-                                                    <div class="form-group">
-                                                        <div class="form-row mt-3">
-                                                            <div class="col">
-                                                                {{ Form::label('Fecha de Inicio') }}
-                                                                <input type="date" name="f_inicial" value="{{ $actividad->f_inicial}}" class="form-control{{$errors->has('f_inicial') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
-
-                                                                {!! $errors->first('Fecha de Inicio', '<div class="invalid-feedback">:message</p>') !!}
-                                                            </div>
-                                                            <div class="col">
-                                                                {{ Form::label('Fecha Final') }}
-                                                                <input type="date" name="f_final" value="{{ $actividad->f_final}}" class="form-control{{$errors->has('f_final') ? ' is-invalid' : ''}}" placeholder="DD/MM/YYYY">
-
-                                                                {!! $errors->first('Fecha Final', '<div class="invalid-feedback">:message</p>') !!}
-                                                            </div>
-
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                    </div>
+                <div class="modal-body p-5">
+                    <div class="row">
+                        <div class="col-6">
+                            <label for="f_inicial">Fecha inicial  <small class="text-danger">*</small> </label>
+                            <input type="date" name="f_inicial" class="form-control" value="{{ old('f_inicial') ?? $actividad->f_inicial}}">
+                            @if(old("id_actividad")==$actividad->id_actividad)
+                                @error('f_inicial') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
+                        </div>
+                        <div class="col-6">
+                            <label for="f_final">Fecha final  <small class="text-danger">*</small> </label>
+                            <input type="date" name="f_final" class="form-control" value="{{ old('f_final') ?? $actividad->f_final}}">
+                            @if(old("id_actividad")==$actividad->id_actividad)
+                                @error('f_final') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
+                        </div>
+                        <div class="col-12 mt-1">
+                            <label for="monto_solicitado">Monto solicitado <small class="text-danger">*</small> </label>
+                            <div class="input-group mb-3">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">$</span>
+                                </div>
+                                <input type="number" name="monto_solicitado" class="form-control" value="{{ old('monto_solicitado') ?? $actividad->monto_solicitado}}">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">.00</span>
                                 </div>
                             </div>
+                            @if(old("id_actividad")==$actividad->id_actividad)
+                                @error('monto_solicitado') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
                         </div>
-                    </section>
+                        <div class="col-12 mt-1">
+                            <label for="descripcion">Descripción <small class="text-danger">*</small> </label>
+                            <textarea name="descripcion" class="form-control" placeholder="Descripción">{{ old('descripcion') ?? $actividad->descripcion}}</textarea>
+                            @if(old("id_actividad")==$actividad->id_actividad)
+                                @error('descripcion') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
+                        </div>
+                    </div>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                
+                <div class="modal-footer border-white">
                     <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                 </div>
             </div>
         </form>

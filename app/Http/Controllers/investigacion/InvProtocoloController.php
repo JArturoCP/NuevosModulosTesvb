@@ -1,11 +1,13 @@
 <?php
-
 namespace App\Http\Controllers\investigacion;
+
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvLinea;
 use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\User;
+use App\Models\investigacion\InvConvocatoria;
 use Illuminate\Http\Request;
+use Brian2694\Toastr\Facades\Toastr;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 
@@ -17,14 +19,14 @@ class InvProtocoloController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index()   
-    {       
+    {      
         $datosLineas=InvLinea::all();
         $protocolos=InvProtocolo::all();
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
             
         ];
-        return view('investigacion\protocolos\index',['breadcrumbs' => $breadcrumbs, 'protocolos' => $protocolos,'datosLineas'=>$datosLineas]);
+        return view('investigacion.protocolos.index',['breadcrumbs' => $breadcrumbs, 'protocolos' => $protocolos,'datosLineas'=>$datosLineas]);
     }
 
     /**
@@ -34,8 +36,7 @@ class InvProtocoloController extends Controller
      */
     public function create()
     {
-
-
+        //
     }
 
     /**
@@ -46,30 +47,19 @@ class InvProtocoloController extends Controller
      */
     public function store(Request $request)
     {
+        request()->validate(InvProtocolo::$rules);
 
-        $customMessages = [
-            'titulo.required' => 'El campo es obligatorio.',
-            'resumen.required' => 'El campo es obligatorio.',
-            'f_inicio.required' => 'El campo es obligatorio.',
-            'f_fin.required' => 'El campo es obligatorio.',
-           
-        ];
+        $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first(); //Busca la convocatoria en curso
 
-        request()->validate(InvLinea::$rules, $customMessages);
-        $request->validate([
-           
+        if($convocatoria == null)//Si no se encuentra convocatoria disponible no es posible registrar un protocolo
+            Toastr::warning('El protocolo no puede ser registrado, ya que no encuentra una convocatoria abierta.');
+        else{
+            $request->request->add(['id_convocatoria' => $convocatoria->id_convocatoria]);
+            $datosProtocolos = request()->except(['_token','mode']);
 
-        ]);
-        $datosProtocolos = request()->except(['_token','_method']);
-
-        // $datosProtocolos["archivo_pdf"]=$path;
-
-
-        $datosProtocolos = $request->all();
-
-        $datosProtocolos["archivo_pdf"]=$path;
-
-        InvProtocolo::create($datosProtocolos);
+            InvProtocolo::create($datosProtocolos);
+            Toastr::success('El Protocolo se ha registrada correctamente','Exito');
+        }
         return redirect()->route('investigacion-g-protocolo.index');
     }
 
@@ -81,11 +71,7 @@ class InvProtocoloController extends Controller
      */
     public function show( InvProtocolo $protocolo)
     {
-        $actividades=InvActividad::join("InvProtocolo","InvProtocolo.id_protocolo","inv_actividades.id_protocolo")
-
-            ->get();
-
-        return view("investigacion.protocolo.show",compact("protocolo","actividades"));
+        //
     }
 
     /**
@@ -96,10 +82,7 @@ class InvProtocoloController extends Controller
      */
     public function edit(InvProtocolo $protocolo)
     {
-
-
-        return view('investigacion.protocolos.edit', compact('protocolo'));
-
+        //
     }
 
     /**
@@ -109,16 +92,17 @@ class InvProtocoloController extends Controller
      * @param  \App\Models\InvProtocolo $iInvProtocolo
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request,InvProtocolo $protocolo)
+    public function update(Request $request, InvProtocolo $investigacion_g_protocolo)
     {
-        $request->validate([
-            'titulo' => 'required',
-            'resumen' => 'required',
-            'f_inicio' => 'required',
-            'f_final' => 'required',
-        ]);
-        $protocolo->update($request->all());
-        return back();
+
+        request()->validate(InvProtocolo::$rules);
+
+        $datosProtocolo = request()->except(['_token','_method','id_protocolo']);
+        $investigacion_g_protocolo->update($datosProtocolo);
+
+        Toastr::success('Protocolo editado correctamente', 'Exito');
+
+        return redirect()->back();
     }
 
     /**
@@ -127,9 +111,17 @@ class InvProtocoloController extends Controller
      * @param  \App\Models\InvProtocolo  $InvProtocolo
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvProtocolo $protocolo)
+    public function destroy(InvProtocolo $investigacion_g_protocolo)
     {
-        $protocolo->delete();
-          return redirect('investigacion-g-protocolo.destroy');
+        if($investigacion_g_protocolo->asignacionEvaluacion == null || $investigacion_g_protocolo->asignacionEvaluacion->evaluacion == null)
+        {
+            $investigacion_g_protocolo->delete();
+            Toastr::success('Protocolo eliminado correctamente','Exito');
+        }
+        else {
+            Toastr::warning('El protocolo no puede ser eliminado, ya que se encuentran validado.');
+        }
+        return redirect('investigacion-g-protocolo');
+
     }
 }

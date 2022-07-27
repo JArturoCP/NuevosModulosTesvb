@@ -8,6 +8,8 @@ use App\Models\investigacion\InvInvestigador;
 use App\Models\general\GnralCarrera;
 use App\Models\general\GnralPeriodo;
 use App\Models\User;
+use App\Models\general\GnralHorario;
+use App\Models\general\GnralPersonal;
 use App\Http\Controllers\Controller;
 use Brian2694\Toastr\Facades\Toastr;
 

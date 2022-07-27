@@ -33,8 +33,8 @@
                         <div class="form-group">
                             <h5 class="title  mt-3">Resumen</h5>
                             <p class="card-text">{{ $protocolo->resumen}}</p>
-                            <p class="card-text">Fecha de Inicio: {{date("j-m-Y",strtotime($protocolo->f_inicio))}}</p>
-                            <p class="card-text">Fecha de Termino: {{date("j-m-Y",strtotime($protocolo->f_final))}}</p>
+                            <p class="card-text">Fecha de inicio: {{date("j-m-Y",strtotime($protocolo->f_inicio))}}</p>
+                            <p class="card-text">Fecha de termino: {{date("j-m-Y",strtotime($protocolo->f_fin))}}</p>
                         </div>
                         <table class="table table-light">
                             <thead class="thead-light">
@@ -43,7 +43,7 @@
                                     <th>Descripción</th>
                                     <th>Fecha de inicio</th>
                                     <th>Fecha de finalizacion</th>
-                                    <th>Monto Solicitado</th>
+                                    <th>Monto solicitado</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>

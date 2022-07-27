@@ -10,7 +10,6 @@ use CreateInvLineasTable;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
-
 class InvLineaController extends Controller
 {
     /**

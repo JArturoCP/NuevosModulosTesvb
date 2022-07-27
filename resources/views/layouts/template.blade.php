@@ -46,20 +46,16 @@
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                                 aria-labelledby="userDropdown">
                                 <a class="dropdown-item" href="{{ route('logout') }}"
-                                       onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
-                                        {{ __('Salir') }}
-                                    </a>
-
-                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                        @csrf
-                                    </form>
-
+                                    onclick="event.preventDefault();
+                                                    document.getElementById('logout-form').submit();">
+                                    {{ __('Salir') }}
+                                </a>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                    @csrf
+                                </form>
                             </div>
                         </li>
-
                     </ul>
-
                 </nav>
                 <!-- End of Topbar -->
 
@@ -68,19 +64,19 @@
                     <div class="breadcrumb-wrapper">
                         <ol class="breadcrumb">
                             @if(@isset($breadcrumbs))
-                            @foreach ($breadcrumbs as $breadcrumb)
-                            <li class="breadcrumb-item">
-                                @if(isset($breadcrumb['link']))
-                                <a href="{{ $breadcrumb['link'] == 'javascript:void(0)' ? $breadcrumb['link']:url($breadcrumb['link']) }}">
+                                @foreach ($breadcrumbs as $breadcrumb)
+                                <li class="breadcrumb-item">
+                                    @if(isset($breadcrumb['link']))
+                                    <a href="{{ $breadcrumb['link'] == 'javascript:void(0)' ? $breadcrumb['link']:url($breadcrumb['link']) }}">
+                                        {{$breadcrumb['name']}}
+                                    </a>
+                                    @else
                                     {{$breadcrumb['name']}}
-                                </a>
-                                @else
-                                {{$breadcrumb['name']}}
-                                @endif
-                            </li>
-                            @endforeach
+                                    @endif
+                                </li>
+                                @endforeach
                             @endif
-                            <li class="breadcrumb-item h5">@yield('template_title')</li>
+                            <li class="breadcrumb-item h7">@yield('template_title')</li>
                         </ol>
                     </div>
 
@@ -92,7 +88,6 @@
                     </div>
                 </div>
                 <!-- /.Content Row -->
-
             </div>
             <!-- End of Main Content -->
 
@@ -105,10 +100,8 @@
                 </div>
             </footer>
             <!-- End of Footer -->
-
         </div>
         <!-- End of Content Wrapper -->
-
     </div>
     <!-- End of Page Wrapper -->
 

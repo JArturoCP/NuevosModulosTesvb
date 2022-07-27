@@ -10,14 +10,14 @@ class InvProtocolo extends Model
     use HasFactory;
     protected $table="inv_protocolos";
     protected $primaryKey="id_protocolo";
-    protected $fillable=['titulo','resumen','f_inicio','f_fin','id_linea','clave_registro'];
-    protected $dates = ['f_inicio','f_fin'];
+    protected $fillable=['id_convocatoria','titulo','resumen','f_inicio','f_fin','id_linea','clave_registro'];
     
     static $rules = [
 		'titulo' => 'required',
         'resumen'=>'required',
         'f_inicio'=>'required',
-        'f_final'=>'required',
+        'f_fin'=>'required',
+        'clave_registro' => 'required'
     ];
     public function actividades(){
         return $this->hasMany(InvActividad::class, 'id_protocolo');
@@ -54,6 +54,4 @@ class InvProtocolo extends Model
     {
         return $this->morphOne(InvDocumento::class, 'propietario');
     }
-    
-
 }
