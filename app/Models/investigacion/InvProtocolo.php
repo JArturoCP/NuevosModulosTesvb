@@ -54,4 +54,8 @@ class InvProtocolo extends Model
     {
         return $this->morphOne(InvDocumento::class, 'propietario');
     }
+
+    public function investigadorResponsable(){
+        return $this->belongsTo(InvInvestigador::class, 'id_investigador');
+    }
 }
