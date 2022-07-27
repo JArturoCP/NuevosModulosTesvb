@@ -2,7 +2,6 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InvValoresController;
-
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -26,6 +25,7 @@ Route::resource('plan-estrategias',App\Http\Controllers\PlanEstrategiaController
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
 Route::post('investigacion-g-documento/{investigacion_g_documento}', [App\Http\Controllers\Investigacion\InvDocumentoController::class, 'download'])->name('investigacion-g-documento.download');
+Route::get('investigacion-r-evaluacionprot', [App\Http\Controllers\Investigacion\InvComiteController::class, 'evaluacionProtocolo'])->name('investigacion-r-evaluacionprot.evaluacionProtocolo');
 Route::get('investigacion-g-actividades/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvActividadController::class, 'actividades'])->name('investigacion-g-actividades.protocolo');
 
 Route::resource('investigacion-jd-valor',App\Http\Controllers\Investigacion\InvValorController::class);
@@ -43,3 +43,5 @@ Route::resource('investigacion-jd-informe', App\Http\Controllers\investigacion\I
 Route::resource('investigacion-jd-comite', App\Http\Controllers\Investigacion\InvComiteController::class);
 Route::resource('investigacion-jd-asignacionprot', App\Http\Controllers\Investigacion\InvAsignacionProtocoloController::class);
 Route::resource('investigacion-g-documento', App\Http\Controllers\Investigacion\InvDocumentoController::class);
+
+

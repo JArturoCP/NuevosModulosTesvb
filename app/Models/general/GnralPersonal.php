@@ -4,7 +4,7 @@ namespace App\Models\general;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\general\User;
+use App\Models\User;
 use App\Models\general\GnralCarrera;
 use App\Models\general\GnralPeriodo;
 
