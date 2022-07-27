@@ -15,6 +15,7 @@ class CreateInvProtocolosTable extends Migration
     {
         Schema::create('inv_protocolos', function (Blueprint $table) {
             $table->bigIncrements('id_protocolo');
+            $table->biginteger("id_investigador")->unsigned()->index();
             $table->biginteger("id_convocatoria")->unsigned()->index();
             $table->biginteger("id_linea")->unsigned()->index();
             $table->text("titulo");
@@ -25,6 +26,10 @@ class CreateInvProtocolosTable extends Migration
             $table->timestamps();
             $table->softDeletes();
 
+            $table->foreign('id_investigador')
+                    ->references("id_investigador")
+                    ->on("inv_investigadores")
+                    ->onUpdate('cascade');
             $table->foreign('id_linea')
                     ->references("id_linea")
                     ->on("inv_lineas")

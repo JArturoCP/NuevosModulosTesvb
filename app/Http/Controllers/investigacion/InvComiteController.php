@@ -23,7 +23,7 @@ class InvComiteController extends Controller
     public function index()
     {
         $comite_investigacion = InvInvestigador::where('id_rol','2')->get();
-        $investigadores = InvInvestigador::where('id_rol','3')->whereHas('user.informacionPersonal')->get();
+        $investigadores = InvInvestigador::where('id_rol','3')->get();
         $periodos = GnralPeriodo::orderBy('fecha_inicio', 'DESC')->get();
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],

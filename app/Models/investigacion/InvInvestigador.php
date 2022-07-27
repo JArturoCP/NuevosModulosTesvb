@@ -40,4 +40,8 @@ class InvInvestigador extends Model
     public function periodo(){
         return $this->belongsTo(GnralPeriodo::class, 'id_periodo');
     }
+
+    public function responsableProtocolos(){
+        return $this->hasMany(InvProtocolo::class, 'id_investigador');
+    }
 }
