@@ -31,6 +31,14 @@
         @include('investigacion.informes.create')
         
         <div class="row">
+
+            @if (count($informes)==null)
+            <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                <div class="card-body text-center">
+                    No hay informes por mostrar
+                </div>
+            </div>
+            @endif
         
             @foreach($informes as $informe)
             

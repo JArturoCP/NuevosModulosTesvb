@@ -25,7 +25,7 @@ class InvAsignacionProtocoloController extends Controller
     public function index()
     {
         $protocolos = InvProtocolo::doesntHave('asignacionEvaluacion')->get();
-        $investigadores = InvInvestigador::where('id_rol', 3)->get();
+        $investigadores = InvInvestigador::where('id_rol', 2)->get();
 
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
@@ -67,6 +67,8 @@ class InvAsignacionProtocoloController extends Controller
             'propietario_type' => 'App\Models\investigacion\InvProtocolo',
             'id_investigador' => $request->id_investigador
         ]);
+        
+        Toastr::success('El protocolo ha sido asignado correctamente','Exito');
 
         return redirect()->back(); 
     }

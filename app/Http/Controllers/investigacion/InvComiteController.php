@@ -2,14 +2,15 @@
 
 namespace App\Http\Controllers\investigacion;
 
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 use App\Models\investigacion\InvInvestigador;
 use App\Models\general\GnralCarrera;
 use App\Models\general\GnralPeriodo;
+use App\Models\User;
 use App\Models\general\GnralHorario;
 use App\Models\general\GnralPersonal;
-use App\Models\general\User;
 use App\Http\Controllers\Controller;
-use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 
 class InvComiteController extends Controller
@@ -119,5 +120,11 @@ class InvComiteController extends Controller
         }
         return redirect('investigacion-jd-comite');
 
+    }
+
+    public function evaluacionProtocolo(){
+
+
+        return view('investigacion.comite.evaluacion-protocolos');
     }
 }
