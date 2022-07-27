@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\investigacion\InvConvocatoria;
 use App\Models\investigacion\InvInvestigador;
 use App\Models\investigacion\InvRol;
+use App\Models\general\GnralPeriodo;
 use App\Models\investigacion\InvProtocolosinvs;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
@@ -22,7 +23,7 @@ class InvProtocoloController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function index()   
-    {      
+    {    
         $datosLineas = InvLinea::all();
         $protocolos = InvProtocolo::all();
         $roles = InvRol::whereNotIn('id_rol', [1,2,3])->get(); //Roles disponibles para asignar a un investigador
@@ -70,7 +71,28 @@ class InvProtocoloController extends Controller
             $request->request->add(['id_convocatoria' => $convocatoria->id_convocatoria]);
             $datosProtocolos = request()->except(['_token','mode']);
 
-            InvProtocolo::create($datosProtocolos);
+            $nuevo_protocolo = InvProtocolo::create($datosProtocolos);
+
+            /** Asignacion de protocolo a usuario **/
+            $periodo_en_curso = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
+            $investigador = Auth::user()->rolesInvestigador()->where('id_rol', '3')->where('id_periodo', $periodo_en_curso->id_periodo)->first();
+
+            //si el usuario no cuenta con un rol de investigador en el periodo en curso crea una instancia de investigador
+            if($investigador == null){
+                $investigador = new InvInvestigador;
+                $investigador->id_rol = 3;
+                $investigador->id_periodo = $periodo_en_curso->id_periodo;
+                $investigador->id_usuario = Auth::user()->id_usuario;
+                $investigador->save();
+            }
+            //Creacion de relacion protocolo-investigador
+            $protocolo_investigador = new InvProtocolosinvs;
+            $protocolo_investigador->id_investigador = $investigador->id_investigador;
+            $protocolo_investigador->id_protocolo = $nuevo_protocolo->id_protocolo;
+            $protocolo_investigador->save();
+
+            /** End asignacion de protocolo a usuario **/
+
             Toastr::success('El Protocolo se ha registrada correctamente','Exito');
         }
         return redirect()->route('investigacion-g-protocolo.index');

@@ -28,10 +28,10 @@
                             <tbody>
                                 @foreach($protocolo->investigadores as $investigador)
                                 <tr>
-                                    <td>{{$investigador->user->informacionPersonal->nombre}}</td>
+                                    <td>{{$investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados'}}</td>
                                     <td>{{$investigador->rol->descripcion_r}}</td>
-                                    @if($protocolo->asignacionEvaluacion == null)
-                                        <td>
+                                    <td>
+                                        @if($protocolo->asignacionEvaluacion == null && $investigador->id_rol != 3)
                                             <div class="row justify-content-center">
                                                 <form action="{{route('investigacion-g-protocolo.investigador-destroy', $protocolo->id_protocolo)}}" method="POST" class="eliminar-investigador">
                                                     @csrf
@@ -39,8 +39,8 @@
                                                     <button type="submit" class="btn btn-danger btn-sm mx-1" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
                                                 </form>
                                             </div>
-                                        </td>
-                                    @endif
+                                        @endif
+                                    </td>
                                 </tr>
                                 @endforeach
                             </tbody>
