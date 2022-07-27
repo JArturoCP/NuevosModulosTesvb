@@ -4,8 +4,11 @@ namespace App\Http\Controllers\investigacion;
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvLinea;
 use App\Models\investigacion\InvActividad;
-use App\Models\investigacion\User;
+use App\Models\User;
 use App\Models\investigacion\InvConvocatoria;
+use App\Models\investigacion\InvInvestigador;
+use App\Models\investigacion\InvRol;
+use App\Models\investigacion\InvProtocolosinvs;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 use App\Http\Controllers\Controller;
@@ -20,13 +23,23 @@ class InvProtocoloController extends Controller
      */
     public function index()   
     {      
-        $datosLineas=InvLinea::all();
-        $protocolos=InvProtocolo::all();
+        $datosLineas = InvLinea::all();
+        $protocolos = InvProtocolo::all();
+        $roles = InvRol::whereNotIn('id_rol', [1,2,3])->get(); //Roles disponibles para asignar a un investigador
+        $investigadores = InvInvestigador::whereNotIn('id_rol', [1,2,3])->whereHas('user.informacionPersonal')->get(); //Investigadores que no son de comite o investigadores
+        $usuarios = User::where('tipo_usuario','2')->get(); //Usuarios docentes
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
             
         ];
-        return view('investigacion.protocolos.index',['breadcrumbs' => $breadcrumbs, 'protocolos' => $protocolos,'datosLineas'=>$datosLineas]);
+        return view('investigacion.protocolos.index',
+            [   'breadcrumbs' => $breadcrumbs, 
+                'protocolos' => $protocolos,
+                'datosLineas'=>$datosLineas,
+                'roles' => $roles,
+                'usuarios' => $usuarios,
+                'investigadores' => $investigadores
+            ]);
     }
 
     /**
@@ -121,6 +134,32 @@ class InvProtocoloController extends Controller
         else {
             Toastr::warning('El protocolo no puede ser eliminado, ya que se encuentran validado.');
         }
+        return redirect('investigacion-g-protocolo');
+
+    }
+
+    public function investigadores(Request $request, InvProtocolo $investigacion_g_protocolo)
+    {
+        $request->request->add(['id_protocolo' => $investigacion_g_protocolo->id_protocolo]);
+
+        request()->validate(InvProtocolosinvs::$rules);
+
+        $datosInvestigador = request()->except(['_token','mode']);
+        InvProtocolosinvs::create($datosInvestigador);
+
+        Toastr::success('Investigador registrado correctamente','Exito');
+
+        return redirect('investigacion-g-protocolo');
+
+    }
+
+    public function investigadorDestroy(Request $request,InvProtocolo $investigacion_g_protocolo)
+    {
+        $investigador_protocolo = InvProtocolosinvs::where('id_protocolo',$investigacion_g_protocolo->id_protocolo)
+                                                    ->where('id_investigador', $request->id_investigador)->first();
+        $investigador_protocolo->delete();
+        Toastr::success('investigador eliminado correctamente','Exito');
+
         return redirect('investigacion-g-protocolo');
 
     }
