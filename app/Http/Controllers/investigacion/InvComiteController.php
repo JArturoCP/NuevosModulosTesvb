@@ -121,18 +121,6 @@ class InvComiteController extends Controller
     }
 
     public function evaluacionProtocolo(){
-        $user = Auth::user();
-
-        $protocolos =  Auth::user();
-        // dd($protocolos->rolesInvestigador->where('id_rol',2));
-        // dd($protocolos->rolesInvestigador->where($function($query[
-
-        // ])));
-
-        // $costo_id = Costo::where('programa_id', $getSeccion->modulo->programa_id)
-        //                 ->where(function ($query) {
-        //                     $query->where('tipo', '=', 'recursar modulo');
-        //                 })->first();
 
 
         return view('investigacion.comite.evaluacion-protocolos');
