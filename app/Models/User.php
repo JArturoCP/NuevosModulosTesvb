@@ -8,13 +8,9 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Models\general\GnralPersonal;
-<<<<<<< HEAD
-use App\Models\investigacion\InvInvestigador;
-=======
 use App\Models\general\GnralAlumno;
 use App\Models\investigacion\InvInvestigador;
 use App\Models\investigacion\InvInvestigadorexterno;
->>>>>>> dev-investigacion
 
 class User extends Authenticatable
 {
