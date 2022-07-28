@@ -54,26 +54,35 @@ class User extends Authenticatable
         return $this->hasOne(GnralAlumno::class, 'id_usuario');
     }
 
-    public function investigadorExterno(){
-        return $this->hasOne(InvInvestigadorexterno::class, 'tipo_usuario');
-    }
 
     public function rolesInvestigador(){
         return $this->hasMany(InvInvestigador::class, 'id_usuario', 'id');
     }
 
     public function informacionPersonal(){
-        switch ($this->tipo_usuario) {
-            case 1:
-                return $this->gnralAlumno();
-                break;
-            case 2:
-                return $this->gnralPersonal();
-                break;
-            case 3:
-                return $this->investigadorExterno();
-                break;
+        if ($this->tipo_usuario == 1) 
+            return $this->gnralAlumno();
+                
+        return $this->gnralPersonal();
+    }
+
+    /**
+     * Retorna el investigador si existe con el rol y periodo solicitado
+     */
+    public function investigador($id_rol, $id_periodo){
+
+        $investigador = $this->rolesInvestigador()->where('id_rol',$id_rol)->where('id_periodo',$id_periodo)->first();
+
+        //si el usuario no cuenta con un rol de investigador en el periodo en curso crea una instancia de investigador
+        if($investigador == null){
+            $investigador = new InvInvestigador;
+            $investigador->id_rol = $id_rol;
+            $investigador->id_periodo = $id_periodo;
+            $investigador->id_usuario = $this->id;
+            $investigador->save();
         }
+
+        return $investigador;
     }
 
 }

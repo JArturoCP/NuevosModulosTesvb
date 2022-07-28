@@ -10,63 +10,47 @@
 @endsection
 
 @section('content')
+    <div class="card-body">
+        <div class="row">
+            @if (count($protocolos)==null)
+                <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                    <div class="card-body text-center">
+                        No hay protocolos por mostrar
+                    </div>
+                </div>
+            @endif
 
-<div class="container-fluid">
-    <div class="card">
-        <div class="card-header">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span id="card_title">
-                    {{ __('Listado de protocolos no asignados') }}
-                </span>
-            </div>
-        </div>
+            @foreach($protocolos as $protocolo)
+                <div class="col-4">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="text-primary">{{$protocolo->titulo}}</h5>
+                        </div>
+                        <div class="card-body">
+                            <b>Línea</b><p>{{$protocolo->linea->descripcion_l}}</p>                        
+                            <b>Fecha inicio</b><p>{{ucwords($protocolo->f_inicio->formatLocalized('%A %d %B %Y'))}}</p>
+                            <b>Fecha termino</b><p>{{ucwords($protocolo->f_fin->formatLocalized('%A %d %B %Y'))}}</p>
+                            <form action="{{route('investigacion-jd-asignacionprot.store')}}" method="POST">
+                                @csrf
+                                <input type="hidden" name="id_protocolo" value="{{$protocolo->id_protocolo}}">
+                                <select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
+                                    <option selected  disabled> Seleccione una opción </option>
+                                    @foreach($investigadores as $investigador)
+                                        <option value="{{$investigador->id_investigador}}"> {{$investigador->user->informacionPersonal->nombre}} </option>
+                                    @endforeach
+                                </select>
+                                @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
 
-        <div class="card-body">
-            <div class="row">
-
-                @if (count($protocolos)==null)
-                    <div class="card col-12 mb-4 py-3 border-bottom-primary">
-                        <div class="card-body text-center">
-                            No hay protocolos por mostrar
+                                <button type="submit" class="btn btn-primary mt-3 mr-2 float-right">
+                                    <span class="text ">Asignar</span>
+                                </button>
+                            </form>                                
                         </div>
                     </div>
-                @endif
-
-                @foreach($protocolos as $protocolo)
-                        <div class="col-4">
-                            <div class="card">
-                                <div class="card-header">
-                                    <h5 class="text-primary">{{$protocolo->titulo}}</h5>
-                                </div>
-                                <div class="card-body">
-                                    <b>Línea</b><p>{{$protocolo->linea->descripcion_l}}</p>                        
-                                    <b>Fecha inicio</b><p>{{ucwords($protocolo->f_inicio->formatLocalized('%A %d %B %Y'))}}</p>
-                                    <b>Fecha termino</b><p>{{ucwords($protocolo->f_fin->formatLocalized('%A %d %B %Y'))}}</p>
-                                    <form action="{{route('investigacion-jd-asignacionprot.store')}}" method="POST">
-                                        @csrf
-                                        <input type="hidden" name="id_protocolo" value="{{$protocolo->id_protocolo}}">
-                                        <select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
-                                            <option selected  disabled> Seleccione una opción </option>
-                                            @foreach($investigadores as $investigador)
-                                                <option value="{{$investigador->id_investigador}}"> {{$investigador->user->informacionPersonal->nombre}} </option>
-                                            @endforeach
-                                        </select>
-                                        @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
-    
-                                        <button type="submit" class="btn btn-primary mt-3 mr-2 float-right">
-                                            <span class="text ">Asignar</span>
-                                        </button>
-                                    </form>                                
-                                </div>
-                            </div>
-                        </div>
-                @endforeach
-            </div>
+                </div>
+            @endforeach
         </div>
     </div>
-</div>
-<br>
-
 @endsection
 
 @section('js')

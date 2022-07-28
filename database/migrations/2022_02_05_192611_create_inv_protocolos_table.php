@@ -22,7 +22,7 @@ class CreateInvProtocolosTable extends Migration
             $table->text("resumen");
             $table->date("f_inicio");
             $table->date("f_fin");
-            $table->string("clave_registro",250);
+            $table->string("clave_registro",250)->nullable();
             $table->timestamps();
             $table->softDeletes();
 

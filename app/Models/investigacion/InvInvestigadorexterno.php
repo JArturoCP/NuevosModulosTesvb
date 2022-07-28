@@ -10,14 +10,14 @@ class InvInvestigadorexterno extends Model
     use HasFactory;
     protected $table="inv_investigadoresexternos";
     protected $primaryKey="id_investigadorexterno";
+    protected $fillable=['nombre','id_protocolo'];
 
     static $rules = [
 		'nombre' => 'required',
-        'tipo_usuario' => 'required',
+        'id_protocolo' => 'required',
     ];
 
-    public function user()
-    {
-        return $this->belongsTo(User::class, 'id');
+    public function protocolo(){
+        return $this->belongsTo(InvProtocolo::class, 'id_protocolo');
     }
 }
