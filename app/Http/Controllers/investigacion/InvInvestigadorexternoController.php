@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\investigacion;
 
 use App\Http\Controllers\Controller;
+use App\Models\investigacion\InvInvestigadorexterno;
 use Illuminate\Http\Request;
+use Brian2694\Toastr\Facades\Toastr;
 
 class InvInvestigadorexternoController extends Controller
 {
@@ -35,7 +37,14 @@ class InvInvestigadorexternoController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        request()->validate(InvInvestigadorexterno::$rules);
+        
+        $datosInvestigador = request()->except('_token');
+
+        InvInvestigadorexterno::create($datosInvestigador);
+        Toastr::success('Investigador guardado correctamente','Exito');
+
+        return redirect()->back();
     }
 
     /**
@@ -78,8 +87,11 @@ class InvInvestigadorexternoController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(InvInvestigadorexterno $investigacion_g_investigador_e)
     {
-        //
+        $investigacion_g_investigador_e->delete();
+        Toastr::success('Investigador eliminado correctamente','Exito');
+
+        return redirect()->back();
     }
 }

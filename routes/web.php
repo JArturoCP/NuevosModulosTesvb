@@ -45,5 +45,4 @@ Route::resource('investigacion-jd-informe', App\Http\Controllers\investigacion\I
 Route::resource('investigacion-jd-comite', App\Http\Controllers\Investigacion\InvComiteController::class);
 Route::resource('investigacion-jd-asignacionprot', App\Http\Controllers\Investigacion\InvAsignacionProtocoloController::class);
 Route::resource('investigacion-g-documento', App\Http\Controllers\Investigacion\InvDocumentoController::class);
-
-
+Route::resource('investigacion-g-investigador-e', App\Http\Controllers\Investigacion\InvInvestigadorexternoController::class);

@@ -24,7 +24,7 @@ class GnralPersonal extends Model
     }
 
     /**
-     * Funcion que regresa horario segun eñ periodo en curso.
+     * Funcion que regresa horario segun el periodo en curso.
      */
     public function horarioActual(){
 

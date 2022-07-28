@@ -16,11 +16,23 @@
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
 </div> 
+
 <div class="row content-wrapper"> 
     @foreach ($protocolos as $protocolo)
         <div class="col-md-4 mb-5">
             <div class="card card-user border-bottom-primary" >
                 <div  class="card-body" title="{{$protocolo->titulo}}">
+                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                    <div class="text-right ">
+                        @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
+                            <h5><span class="h2 p-2 text-white badge bg-primary">Aceptado</span></h5>
+                        @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
+                            <h5><span class="h2 p-2 text-white badge bg-warning">Aceptado con cambios</span></h5>
+                        @else
+                            <h5><span class="h2 p-2 text-white badge bg-danger">Rechazado</span></h5>
+                        @endif
+                    </div>
+                    @endif
                     <div class="row no-gutters align-items-center mt-2">
                         <div class="col mr-2">
                             <h4 class="title mt-3 text-primary">{{$protocolo->titulo}}</h4>
@@ -58,9 +70,8 @@
                                 'propietario' => $protocolo,
                                 'evaluacion' => true])
                         <!--End componente documento-->
-
-                        @if($protocolo->asignacionEvaluacion == null || $protocolo->asignacionEvaluacion->evaluacion == null)
-                            <a href="#" data-toggle = "modal" data-target = "#modal-edit2{{$protocolo->id_protocolo}}" title="Editar" class="btn btn-success mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
+                        @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
+                            <a href="#" data-toggle = "modal" data-target = "#modal-edit-{{$protocolo->id_protocolo}}" title="Editar" class="btn btn-success mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
                             @include("investigacion.protocolos.edit")
                             <form action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}" method="POST" class="eliminar-protocolo">
                                 @csrf
@@ -141,6 +152,22 @@
     });
 
     $('.eliminar-investigador').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Esta seguro de eliminar este documento?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Eliminar'
+            }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
+
+    $('.eliminar-investigador-externo').submit(function(e){
         e.preventDefault();
         Swal.fire({
             title: '¿Esta seguro de eliminar este documento?',

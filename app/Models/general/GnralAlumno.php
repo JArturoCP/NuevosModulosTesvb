@@ -15,4 +15,10 @@ class GnralAlumno extends Model
     {
         return $this->belongsTo(User::class, 'id');
     }
+
+    public function getnombreCompletoAttribute()
+    {
+        return $this->apaterno . " " . $this->amaterno . " " . $this->nombre;
+    }
+   
 }

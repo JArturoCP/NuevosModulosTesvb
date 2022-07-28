@@ -21,21 +21,21 @@
                     <div class="row">
                         <div class="col-12">
                             <label for="titulo">Título del proyecto<small class="text-danger">*</small> </label>
-                            <input type="text" name="titulo" value="{{old('id_protocolo') ?? $protocolo->titulo}}" class="form-control" placeholder="Título*">
+                            <input type="text" name="titulo" value="{{old('titulo') ?? $protocolo->titulo}}" class="form-control" placeholder="Título*">
                             @if(old("id_protocolo")==$protocolo->id_protocolo)
                                 @error('titulo') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
                         <div class="col-6 mt-2">
                             <label for="date">Fecha de inicio<small class="text-danger">*</small> </label>
-                            <input type="date" name="f_inicio" value="{{old('id_protocolo') ??$protocolo->f_inicio}}" class="form-control" placeholder="DD/MM/YYYY">
+                            <input type="date" name="f_inicio" value="{{old('f_inicio') ?? $protocolo->f_inicio}}" class="form-control" placeholder="DD/MM/YYYY">
                             @if(old("id_protocolo")==$protocolo->id_protocolo)
                                 @error('f_inicio') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif                            
                         </div>
                         <div class="col-6 mt-2">
                             <label for="date"> Fecha fin<small class="text-danger">*</small> </label>
-                            <input type="date" name="f_fin" value="{{old('id_protocolo') ??$protocolo->f_fin}}" class="form-control" placeholder="DD/MM/YYYY">
+                            <input type="date" name="f_fin" value="{{old('f_fin') ?? $protocolo->f_fin}}" class="form-control" placeholder="DD/MM/YYYY">
                             @if(old("id_protocolo")==$protocolo->id_protocolo)
                                 @error('f_fin') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif 
@@ -43,7 +43,7 @@
                         <div class="col-12 mt-2">
                             <label for="linea">Línea<small class="text-danger">*</small> </label>
                             <select class="form-control" name="id_linea" aria-label=".form-select-lg example">
-                                <option value="{{old('id_protocolo') ??$protocolo->id_linea}}" selected disable>{{$protocolo->linea->descripcion_l}}</option>
+                                <option value="{{old('id_linea') ?? $protocolo->id_linea}}" selected disable>{{$protocolo->linea->descripcion_l}}</option>
                                 @foreach($datosLineas as $lineas)
                                 <option value="{{$lineas->id_linea}}">{{$lineas->descripcion_l}}</option>
                                 @endforeach
@@ -53,15 +53,8 @@
                             @endif 
                         </div>
                         <div class="col-12 mt-2">
-                            <label for="clave_registro">Clave de registro<small class="text-danger">*</small> </label>
-                            <input type="text" name="clave_registro" value="{{old('id_protocolo') ??$protocolo->clave_registro}}" class="form-control" placeholder="Clave registro">
-                            @if(old("id_protocolo")==$protocolo->id_protocolo)
-                                @error('clave_registro') <span class="text-danger">{{ $message }}</span> @enderror
-                            @endif
-                        </div>
-                        <div class="col-12 mt-2">
                             <label for="resumen">Resumen<small class="text-danger">*</small> </label>
-                            <textarea  type="text" name="resumen" value="{{old('id_protocolo') ??$protocolo->resumen}}" class="form-control" placeholder="Resumen" rows="3">{{$protocolo->resumen}}</textarea>
+                            <textarea  type="text" name="resumen" value="{{old('resumen') ?? $protocolo->resumen}}" class="form-control" placeholder="Resumen" rows="3">{{$protocolo->resumen}}</textarea>
                             @if(old("id_protocolo")==$protocolo->id_protocolo)
                                 @error('resumen') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif

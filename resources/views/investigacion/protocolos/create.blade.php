@@ -49,13 +49,6 @@
                             @endif 
                         </div> 
                         <div class="col-12 mt-2">
-                            <label for="clave_registro">Clave de registro<small class="text-danger">*</small> </label>
-                            <input type="text" name="clave_registro" class="form-control" placeholder="Clave registro" value="{{old('clave_registro') ?? ''}}">
-                            @if(old("mode")=='create')
-                                @error('clave_registro') <span class="text-danger">{{ $message }}</span> @enderror
-                            @endif 
-                        </div>
-                        <div class="col-12 mt-2">
                             <label for="resumen">Resumen<small class="text-danger">*</small> </label>
                             <textarea  type="text" name="resumen" class="form-control" placeholder="Resumen" rows="3" value="{{old('resumen') ?? ''}}"></textarea>
                             @if(old("mode")=='create')
