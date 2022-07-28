@@ -63,6 +63,4 @@ class InvProtocolo extends Model
     public function investigadoresExternos(){
         return $this->hasMany(InvInvestigadorexterno::class, 'id_protocolo');
     }
-
-    
 }
