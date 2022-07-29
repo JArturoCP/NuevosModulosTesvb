@@ -5,6 +5,7 @@
             {{ csrf_field() }}
             {{ method_field('PATCH') }}
             <input type="hidden" value="{{$actividad->id_actividad}}" name="id_actividad">
+            <input type="hidden" value="{{$mes}}" name="mes">
 
             <div class="modal-content">
                 <div class="modal-header">

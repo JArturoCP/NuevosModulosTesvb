@@ -18,7 +18,7 @@ class InvProtocolo extends Model
 		'titulo' => 'required',
         'resumen'=>'required',
         'f_inicio'=>'required',
-        'f_fin'=>'required'
+        'f_fin'=>'required | after:f_inicio'
     ];
     public function actividades(){
         return $this->hasMany(InvActividad::class, 'id_protocolo');
@@ -62,5 +62,48 @@ class InvProtocolo extends Model
 
     public function investigadoresExternos(){
         return $this->hasMany(InvInvestigadorexterno::class, 'id_protocolo');
+    }
+
+    /**
+     * Actividades clasificadas por mes 
+     */ 
+    public function getactividadesPorMesesAttribute()
+    {
+        $meses = array("Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre");
+
+        $actividades = [];
+        $numeroDeMeses = $this->f_inicio->diff($this->f_fin);
+
+        for ($i = 0; $i <= $numeroDeMeses->m; $i++) {
+            //Regresa fecha proximo mes
+            $fechaProximoMes = strtotime ('+'.$i.' month', strtotime($this->f_inicio));
+            $mesEnEspañol = $meses[date('n', $fechaProximoMes)-1];
+
+            $actividades_mes = $this->actividades()->whereMonth('f_final', date('m', $fechaProximoMes))->get();
+
+            // Guarda actividades correspondientes al mes
+            $actividades[$mesEnEspañol]['actividades'] = $actividades_mes;
+            $actividades[$mesEnEspañol]['mes'] = $mesEnEspañol;
+            $actividades[$mesEnEspañol]['numero_actividades'] = $actividades_mes->count();
+            $actividades[$mesEnEspañol]['monto_total_solicitado'] =$actividades_mes->sum('monto_solicitado');
+        }
+
+        return $actividades;
+    }
+
+    /**
+     * Registro de actividades clasificadas por mes completo 
+     */ 
+    public function getactividadesPorMesesRegistradasAttribute()
+    {
+        $actividadesPorMeses = $this->actividadesPorMeses;
+        
+        foreach ($actividadesPorMeses as $mes){
+            if(count($mes['actividades']) == 0)
+                return false;
+        }
+
+        return true;
+
     }
 }
