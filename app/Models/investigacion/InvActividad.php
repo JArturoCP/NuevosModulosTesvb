@@ -13,10 +13,10 @@ class InvActividad extends Model
     protected $fillable=['id_protocolo','id_informe','descripcion','f_inicial','f_final','monto_solicitado'];
 
     static $rules = [
-		'descripcion' => 'required',
-        'f_inicial' => 'required',
-        'f_final' => 'required',
-        'monto_solicitado' =>'required',
+		'descripcion' =>  ['required'],
+        'f_inicial' =>  ['required', 'after_or_equal:fecha_inicio_protocolo', 'before_or_equal:fecha_fin_protocolo'],
+        'f_final'=> ['required', 'after:f_inicial', 'after_or_equal:fecha_inicio_protocolo', 'before_or_equal:fecha_fin_protocolo'],
+        'monto_solicitado' => ['required'],
     ];
 
     public function protocolo(){

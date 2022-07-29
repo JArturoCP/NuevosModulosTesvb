@@ -10,11 +10,38 @@
 @endsection
 
 @section('content')
-<div class="col-sm-12 col-md-12 text-right mb-2">
-    <button type="button"  data-toggle="modal" data-target="#modal_aspectos" class="btn btn-primary btn-rounded btn-icon">
-        <i class="fas fa-plus-circle"></i> Agregar
-    </button>
-</div>  
+
+<div class="row content-wrapper"> 
+    <!-- @foreach ($meses as $mes) -->
+        <div class="col-md-4 mb-5">
+            <div class="card card-user border-bottom-primary" >
+                <div  class="card-body" title="{{$mes}}">
+                    <!-- @if($mes->actividades == null) -->
+                    <div class="text-right ">
+                        <!-- @if($mes->actividades == null) -->
+                            <h5><span class="h2 p-2 text-white badge bg-warning">Sin actividades</span></h5>
+                        <!-- @endif -->
+                    </div>
+                    <!-- @endif -->
+                    <div class="row no-gutters align-items-center mt-2">
+                        <div class="col mr-2">
+                            <h4 class="title mt-3 text-primary">{{"$mes"}}</h4>
+                            <!-- <h4 class="title mt-3 text-primary">{{$mes}}</h4> -->
+                        </div>
+                    </div>       
+                </div>
+
+                <div class="card-footer">
+                    <div class="justify-content-end row">
+                        <!--Botones-->
+                        <a href="#" data-toggle = "modal" data-target = "#modal-actividades-$mes" title="Acividades" class="btn btn-warning mx-1"><i class="material-icons"><i class="fas fa-users text-light"></i></i></a>
+                    </div>
+                </div>                                          
+            </div>
+        </div>
+    <!-- @endforeach -->
+</div>
+
 
 <div class="content-wrapper m-4">
     <table id="table-actividades" class="table table-striped hover" style="width:100%">
