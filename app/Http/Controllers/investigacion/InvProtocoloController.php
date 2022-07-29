@@ -14,6 +14,7 @@ use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use DateTime;
 
 class InvProtocoloController extends Controller
 {
@@ -27,8 +28,8 @@ class InvProtocoloController extends Controller
         $datosLineas = InvLinea::all();
         $protocolos = InvProtocolo::all();
         $usuarios_alumnos = User::where('tipo_usuario',1)->get(); //Usuarios alumnos
-        $usuarios_docentes = User::where('tipo_usuario',2)->get(); //Usuarios docentes
-
+        $usuarios_docentes = User::where('tipo_usuario',2)->get(); //Usuarios docentes    
+    
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
             

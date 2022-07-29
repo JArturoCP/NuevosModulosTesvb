@@ -60,7 +60,14 @@
                         <!--Botones-->
                         <a href="#" data-toggle = "modal" data-target = "#modal-investigadore-{{$protocolo->id_protocolo}}" title="Investigadores" class="btn btn-warning mx-1"><i class="material-icons"><i class="fas fa-users text-light"></i></i></a>
                         @include("investigacion.protocolos.investigadores")
-                        <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}" class="btn btn-primary" ><i class="material-icons" title="Actividades"><i class="fas fa-clipboard"></i></i></a>
+
+                        <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}" class="btn btn-primary position-relative" >
+                            <i class="material-icons" title="Actividades"><i class="fas fa-clipboard"></i>
+                            @if($protocolo->actividadesPorMesesRegistradas == false)
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                            @endif
+                            </i>
+                        </a>
 
                         <!--Componente documento-->
                         @include('investigacion.componentes.documentos',
