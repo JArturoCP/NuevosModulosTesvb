@@ -15,20 +15,28 @@
                 <div class="modal-body">
                         <div class="row">
                             <div class="col-6">
-                                <label for="date">Fecha de inicio</label>
+                                <label for="date">Fecha de inicio <small class="text-danger">*</small></label>
                                 <input type="date" name="fecha_inicio" id="fecha_inicio" class="form-control" style="width: 100%; display: inline;">
                                     @error('fecha_inicio') <div class="alert alert-danger">{{ $message }}</div> @enderror
                             </div>
                             <div class="col-6">
-                                <label for="date">Fecha fin</label>
+                                <label for="date">Fecha fin <small class="text-danger">*</small></label>
                                 <input type="date" name="fecha_fin" id="fecha_fin"class="form-control" style="width: 100%; display: inline;">
                                     @error('fecha_fin') <div class="alert alert-danger">{{ $message }}</div> @enderror
                             </div>
                         </div>
                         <br>
-                        <label for="descripcion">Descripción</label>
-                        <textarea name="descripcion" id="descripcion" cols="50" rows="4"></textarea>
-                            @error('descripcion') <div class="alert alert-danger">{{ $message }}</div> @enderror
+                        <label for="id_tipo">Tipo  <small class="text-danger">*</small> </label>
+                        <select name="id_tipo" class="form-control">
+                            @foreach($tipos as $tipo)
+                                <option value="{{$tipo->id_tipo}}">{{$tipo->descripcion}}</option>
+                            @endforeach
+                        </select>
+                        @error('id_tipo') <div class="form-control alert alert-danger">{{ $message }}</div> @enderror
+                        <br>
+                        <label for="descripcion">Descripción <small class="text-danger">*</small></label>
+                        <textarea name="descripcion" class="form-control" id="descripcion" cols="50" rows="4"></textarea>
+                            @error('descripcion') <div class=" alert alert-danger">{{ $message }}</div> @enderror
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal" id="button1">Cerrar</button>

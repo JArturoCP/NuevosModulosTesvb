@@ -32,8 +32,17 @@
                             </div>
                         </div>
                         <br>
-                        <label for="descripcion">Descripción</label>
-                        <textarea name="descripcion" id="descripcion" cols="50" rows="4">{{$informe->descripcion}}</textarea>
+                        <label for="id_tipo">Tipo  <small class="text-danger">*</small> </label>
+                        <select name="id_tipo" class="form-control">
+                            <option value="{{old('id_tipo') ?? $informe->id_tipo}}" selected disable>{{$informe->tipo->descripcion}}</option>
+                            @foreach($tipos as $tipo)
+                                <option value="{{$tipo->id_tipo}}">{{$tipo->descripcion}}</option>
+                            @endforeach
+                        </select>
+                        @error('id_tipo') <div class="form-control alert alert-danger">{{ $message }}</div> @enderror
+                        <br>
+                        <label for="descripcion">Descripción <small class="text-danger">*</small></label>
+                        <textarea name="descripcion" class="form-control" id="descripcion" cols="50" rows="4">{{$informe->descripcion}}</textarea>
                         @if(old('id_informe')==$informe->id_informe)
                             @error('descripcion') <div class="alert alert-danger">{{ $message }}</div> @enderror
                         @endif

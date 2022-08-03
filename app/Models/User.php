@@ -90,9 +90,10 @@ class User extends Authenticatable
      */
     public function getregistroProtocoloPendienteAttribute()
     {
+        $registro = [];
+
         if($this->rolesInvestigador()->where('id_rol',3)->first() != null){
 
-            $registro = [];
             $protocolos = $this->rolesInvestigador()->where('id_rol',3)->first()->responsableProtocolos;
             
             foreach($protocolos as $protocolo)
@@ -117,8 +118,7 @@ class User extends Authenticatable
             return $registro;
         }
 
-        return false;
-
+        return $registro;
     }
 
 }
