@@ -18,7 +18,7 @@ class InvProductose extends Model
 
     public function protocolos()
     {
-        return $this->belongsToMany(InvProtocolo::class, 'inv_protprod', 'id_productoe', 'id_protocolo')->withPivot('fecha');
+        return $this->belongsToMany(InvProtocolo::class, 'inv_protprod', 'id_productoe', 'id_protocolo')->withPivot('fecha', 'id_protprod');
     }
 
     public function evidencias(){

@@ -29,14 +29,18 @@
                         <form method="POST" action="{{ route('investigacion-g-protocolo.investigadores', $protocolo->id_protocolo) }}"  role="form" enctype="multipart/form-data">
                             @csrf
                             <input type="hidden" value="5" name="id_rol">
+                            <input type="hidden" value="{{$protocolo->id_protocolo}}" name="id_protocolo">
 
                             <label>Docente investigador<small class="text-danger">*</small></label>
-                            <select class="form-control" name="id_usuario" aria-label="Default select example" value="{{old('id_usuario') ?? ''}}">
+                            <select class="form-control" name="id_investigador" aria-label="Default select example" value="{{old('id_investigador') ?? ''}}">
                                 <option value="" selected disable>Seleccione un investigador</option>
                                 @foreach($usuarios_docentes as $docente)
                                     <option value="{{$docente->id}}">{{$docente->informacionPersonal->nombre ?? 'Sin registro'}}</option>
                                 @endforeach
                             </select>
+                            @if(old("id_rol")=='5')
+                                @error('id_investigador') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
                             <div class="mt-2 justify-content-center row">
                                 <button type="submit" class="btn btn-default" data-dismiss="modal">Cancelar</button>
                                 <button type="submit" class="btn btn-primary">Guardar</button>
@@ -50,12 +54,15 @@
                             <input type="hidden" value="4" name="id_rol">
 
                             <label>Alumno investigador<small class="text-danger">*</small></label>
-                            <select class="form-control" name="id_usuario" aria-label="Default select example" value="{{old('id_usuario') ?? ''}}">
+                            <select class="form-control" name="id_investigador" aria-label="Default select example" value="{{old('id_investigador') ?? ''}}">
                                 <option value="" selected disable>Seleccione un investigador</option>
                                 @foreach($usuarios_alumnos as $alumno)
                                     <option value="{{$alumno->id}}">{{$alumno->informacionPersonal->nombreCompleto ?? 'Sin registro'}}</option>
                                 @endforeach
                             </select>
+                            @if(old("id_rol")=='4')
+                                @error('id_investigador') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
                             <div class="mt-2 justify-content-center row">
                                 <button type="submit" class="btn btn-default" data-dismiss="modal">Cancelar</button>
                                 <button type="submit" class="btn btn-primary">Guardar</button>
@@ -68,9 +75,13 @@
                             @csrf
 
                             <input type="hidden" value="{{$protocolo->id_protocolo}}" name="id_protocolo">
+                            <input type="hidden" value="investigador-externo" name="mode">
 
                             <label>Colaborador <small class="text-danger">*</small></label>
                             <input type="text" name="nombre" id="nombre" class="form-control" placeholder="Nombre">
+                            @if(old("mode")=='investigador-externo')
+                                @error('nombre') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
 
                             <div class="mt-2 justify-content-center row">
                                 <button type="submit" class="btn btn-default" data-dismiss="modal">Cancelar</button>

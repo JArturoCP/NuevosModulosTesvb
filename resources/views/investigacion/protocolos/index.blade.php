@@ -22,8 +22,8 @@
         <div class="col-md-4 mb-5">
             <div class="card card-user border-bottom-primary" >
                 <div  class="card-body" title="{{$protocolo->titulo}}">
-                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                     <div class="text-right ">
+                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                         @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
                             <h5><span class="h2 p-2 text-white badge bg-primary">Aceptado</span></h5>
                         @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
@@ -31,8 +31,11 @@
                         @else
                             <h5><span class="h2 p-2 text-white badge bg-danger">Rechazado</span></h5>
                         @endif
-                    </div>
+                    @else
+                        <h5><span class="h2 p-2 text-white badge bg-secondary">Registrado</span></h5>
                     @endif
+                    </div>
+
                     <div class="row no-gutters align-items-center mt-2">
                         <div class="col mr-2">
                             <h4 class="title mt-3 text-primary">{{$protocolo->titulo}}</h4>
@@ -58,7 +61,22 @@
                 <div class="card-footer">
                     <div class="justify-content-end row">
                         <!--Botones-->
-                        <a href="#" data-toggle = "modal" data-target = "#modal-investigadore-{{$protocolo->id_protocolo}}" title="Investigadores" class="btn btn-warning mx-1"><i class="material-icons"><i class="fas fa-users text-light"></i></i></a>
+                        <a href="#" data-toggle = "modal" data-target = "#modal-productos-esperados-{{$protocolo->id_protocolo}}" title="Productos esperados" class="btn btn-success position-relative mx-1">
+                            <i class="fas fa-bookmark text-light">
+                            @if($protocolo->productosEsperados->count() == 0)
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                            @endif
+                            </i>
+                        </a>
+                        @include("investigacion.protocolos.productos-esperados")
+
+                        <a href="#" data-toggle = "modal" data-target = "#modal-investigadores-{{$protocolo->id_protocolo}}" title="Investigadores" class="btn btn-warning position-relative mx-1">
+                            <i class="fas fa-users text-light">
+                            @if($protocolo->investigadores->count() == 0 )
+                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                            @endif
+                            </i>
+                        </a>
                         @include("investigacion.protocolos.investigadores")
 
                         <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}" class="btn btn-primary position-relative" >
@@ -77,6 +95,7 @@
                                 'propietario' => $protocolo,
                                 'evaluacion' => true])
                         <!--End componente documento-->
+
                         @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                             <a href="#" data-toggle = "modal" data-target = "#modal-edit-{{$protocolo->id_protocolo}}" title="Editar" class="btn btn-success mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
                             @include("investigacion.protocolos.edit")
@@ -95,7 +114,21 @@
 
 @include("investigacion.protocolos.create") 
 
-@if($errors->any() && old("id_protocolo"))
+@if($errors->any() && old("mode")=='producto-esperado-create'))   
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-productos-esperados-{{old("id_protocolo")}}')).show();
+            new bootstrap.Modal(document.getElementById('modal-productos-esperados')).show();
+        </script>
+    @endpush
+@elseif($errors->any() && (old("id_rol") || old("mode")=='investigador-externo'))   
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-investigadores-{{old("id_protocolo")}}')).show();
+            new bootstrap.Modal(document.getElementById('modal-investigador')).show();
+        </script>
+    @endpush
+@elseif($errors->any() && old("id_protocolo"))
     @push("scripts")
         <script type="text/javascript">
             new bootstrap.Modal(document.getElementById('modal-edit-{{old("id_protocolo")}}')).show();
@@ -105,6 +138,13 @@
     @push("scripts")
         <script type="text/javascript">
             new bootstrap.Modal(document.getElementById('documento-convocatoria-{{old("propietario_id")}}')).show();
+        </script>
+    @endpush
+@elseif($errors->any() && old("id_rol"))
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('modal-investigadores-{{old("id_protocolo")}}')).show();
+            new bootstrap.Modal(document.getElementById('modal-investigador')).show();
         </script>
     @endpush
 @elseif($errors->any())

@@ -28,14 +28,14 @@
                         </div>
                         <div class="col-6 mt-2">
                             <label for="date">Fecha de inicio<small class="text-danger">*</small> </label>
-                            <input type="date" name="f_inicio" value="{{old('f_inicio') ?? $protocolo->f_inicio}}" class="form-control" placeholder="DD/MM/YYYY">
+                            <input type="date" name="f_inicio" value="{{old('f_inicio') ?? $protocolo->f_inicio}}" class="form-control" placeholder="YYYY/MM/DD">
                             @if(old("id_protocolo")==$protocolo->id_protocolo)
                                 @error('f_inicio') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif                            
                         </div>
                         <div class="col-6 mt-2">
                             <label for="date"> Fecha fin<small class="text-danger">*</small> </label>
-                            <input type="date" name="f_fin" value="{{old('f_fin') ?? $protocolo->f_fin}}" class="form-control" placeholder="DD/MM/YYYY">
+                            <input type="date" name="f_fin" value="{{old('f_fin') ?? $protocolo->f_fin}}" class="form-control" placeholder="YYYY/MM/DD">
                             @if(old("id_protocolo")==$protocolo->id_protocolo)
                                 @error('f_fin') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif 

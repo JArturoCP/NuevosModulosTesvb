@@ -26,7 +26,7 @@ class InvProtocolo extends Model
 
     public function productosEsperados()
     {
-        return $this->belongsToMany(InvProductose::class, 'inv_protprod', 'id_protocolo', 'id_productoe')->withPivot('fecha');
+        return $this->belongsToMany(InvProductose::class, 'inv_protprod', 'id_protocolo', 'id_productoe')->withPivot('fecha', 'id_protprod');
     }
 
     public function linea(){
@@ -105,5 +105,12 @@ class InvProtocolo extends Model
 
         return true;
 
+    }
+
+    public function getregistroCmpletoAttribute()
+    {
+        if($this->investigadores->count() != 0 && $this->documento->count() != 0 && $this->productosEsperados->count() != 0 && $this->actividades->count() != 0)
+            return true;
+        return false;
     }
 }

@@ -60,9 +60,9 @@ class User extends Authenticatable
     }
 
     public function informacionPersonal(){
-        if ($this->tipo_usuario == 1) 
+        if ($this->tipo_usuario == 1)
             return $this->gnralAlumno();
-                
+
         return $this->gnralPersonal();
     }
 
@@ -83,6 +83,42 @@ class User extends Authenticatable
         }
 
         return $investigador;
+    }
+
+    /**
+     * Retorna arreglo con los elemtos faltantes a registrar
+     */
+    public function getregistroProtocoloPendienteAttribute()
+    {
+        if($this->rolesInvestigador()->where('id_rol',3)->first() != null){
+
+            $registro = [];
+            $protocolos = $this->rolesInvestigador()->where('id_rol',3)->first()->responsableProtocolos;
+            
+            foreach($protocolos as $protocolo)
+            {
+                if($protocolo->investigadores->count() == null || $protocolo->productosEsperados->count() == null || $protocolo->documento->count() == null || $protocolo->actividadesPorMesesRegistradas == false)
+                {
+                    $registro[$protocolo->titulo]['protocolo'] = $protocolo->titulo;
+
+                    if($protocolo->investigadores->count() == null)
+                        $registro[$protocolo->titulo]['investigadores'] = 'Investigadores';
+
+                    if($protocolo->productosEsperados->count() == null)
+                        $registro[$protocolo->titulo]['productos'] = 'Productos Esperados';
+                    
+                    if($protocolo->documento->count() == null)
+                        $registro[$protocolo->titulo]['documento'] = 'Cargar documento';
+
+                    if($protocolo->actividadesPorMesesRegistradas == false)
+                        $registro[$protocolo->titulo]['actividades'] = 'Actividades';
+                }
+            }
+            return $registro;
+        }
+
+        return false;
+
     }
 
 }

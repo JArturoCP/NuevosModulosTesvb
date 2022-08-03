@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\investigacion;
 
 use App\Models\investigacion\InvProtProd;
+use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 
@@ -16,8 +17,6 @@ class InvProtProdController extends Controller
     public function index()
     {
         //
-        $prot=InvProtProd::all();
-       return view('investigacion.protprod.index',compact('prot'));
     }
 
     /**
@@ -28,7 +27,6 @@ class InvProtProdController extends Controller
     public function create()
     {
         //
-        return view('investigacion.protprod.create');
     }
 
     /**
@@ -39,11 +37,14 @@ class InvProtProdController extends Controller
      */
     public function store(Request $request)
     {
-        //
-        $datosProt = request()->except('_token');
+        request()->validate(InvProtprod::$rules);
 
-        InvProtProd::insert($datosProt);
-        return redirect()->route('investigacion-jd-protprod.index');
+        $datosProt = request()->except('_token', 'mode');
+
+        InvProtprod::insert($datosProt);
+        Toastr::success('Producto registrado', 'Exito');
+
+        return redirect()->back();
     }
 
     /**
@@ -52,7 +53,7 @@ class InvProtProdController extends Controller
      * @param  \App\Models\InvProtProd  $inv_protprod
      * @return \Illuminate\Http\Response
      */
-    public function show(InvProtProd $investigacion_protprod)
+    public function show(InvProtProd $investigacion_g_protprod)
     {
         //
     }
@@ -63,11 +64,9 @@ class InvProtProdController extends Controller
      * @param  \App\Models\InvProtProd  $inv_protprod
      * @return \Illuminate\Http\Response
      */
-    public function edit(InvProtProd $investigacion_protprod)
+    public function edit(InvProtProd $investigacion_g_protprod)
     {
         //
-        $investigacion_protprod=InvProtProd::findOrfail($id_protprod);
-        return view('investigacion.protprod.edit', compact('protprod'));
     }
 
     /**
@@ -80,11 +79,6 @@ class InvProtProdController extends Controller
     public function update(Request $request, $id_protprod)
     {
         //
-        $datosProt = request()->except(['_token','_method']);
-        InvProtProd::where('id_protprod','=',$id_protprod)->update($datosProt);
-
-        $prot=InvProtProd::all();
-        return view('investigacion.protprod.index',compact('prot'));
     }
 
     /**
@@ -93,10 +87,12 @@ class InvProtProdController extends Controller
      * @param  \App\Models\InvProtProd  $inv_protprod
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvProtProd $investigacion_protprod)
+    public function destroy(InvProtProd $investigacion_g_protprod)
     {
-        //
-        $investigacion_protprod->delete();
-        return redirect('investigacion-jd-protprod');
+        $investigacion_g_protprod->delete();
+        Toastr::success('Producto eliminado correctamente','Exito');
+
+        return redirect()->back();
+
     }
 }

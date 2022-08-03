@@ -8,6 +8,7 @@ use App\Models\User;
 use App\Models\investigacion\InvConvocatoria;
 use App\Models\investigacion\InvInvestigador;
 use App\Models\investigacion\InvRol;
+use App\Models\investigacion\InvProductose;
 use App\Models\general\GnralPeriodo;
 use App\Models\investigacion\InvProtocolosinvs;
 use Illuminate\Http\Request;
@@ -27,8 +28,10 @@ class InvProtocoloController extends Controller
     {    
         $datosLineas = InvLinea::all();
         $protocolos = InvProtocolo::all();
+        $protocolos = InvProtocolo::all();
+        $productos_esperados = InvProductose::all();
         $usuarios_alumnos = User::where('tipo_usuario',1)->get(); //Usuarios alumnos
-        $usuarios_docentes = User::where('tipo_usuario',2)->get(); //Usuarios docentes    
+        $usuarios_docentes = User::where('tipo_usuario',2)->get(); //Usuarios docentes
     
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
@@ -39,7 +42,8 @@ class InvProtocoloController extends Controller
                 'protocolos' => $protocolos,
                 'datosLineas'=>$datosLineas,
                 'usuarios_alumnos' => $usuarios_alumnos,
-                'usuarios_docentes' => $usuarios_docentes
+                'usuarios_docentes' => $usuarios_docentes,
+                'productos_esperados' => $productos_esperados
             ]);
     }
 
@@ -142,7 +146,7 @@ class InvProtocoloController extends Controller
             Toastr::success('Protocolo eliminado correctamente','Exito');
         }
         else {
-            Toastr::warning('El protocolo no puede ser eliminado, ya que se encuentran validado.');
+            Toastr::warning('El protocolo no puede ser eliminado, ya que se encuentra en proceso de validación.');
         }
         return redirect('investigacion-g-protocolo');
 
@@ -150,9 +154,10 @@ class InvProtocoloController extends Controller
 
     public function investigadores(Request $request, InvProtocolo $investigacion_g_protocolo)
     {
-        $periodo = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
+        request()->validate(InvProtocolosinvs::$rules);
 
-        $investigador = User::find($request->id_usuario)->investigador($request->id_rol, $periodo->id_periodo);
+        $periodo = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
+        $investigador = User::find($request->id_investigador)->investigador($request->id_rol, $periodo->id_periodo);
 
         $datosInvestigador = ['id_protocolo' => $investigacion_g_protocolo->id_protocolo, 
                             'id_investigador' => $investigador->id_investigador];
