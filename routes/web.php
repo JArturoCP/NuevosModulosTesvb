@@ -39,7 +39,7 @@ Route::resource('investigacion-g-convocatoria',App\Http\Controllers\Investigacio
 Route::resource('investigacion-g-actividad',App\Http\Controllers\Investigacion\InvActividadController::class);
 Route::resource('investigacion-jd-productose',App\Http\Controllers\Investigacion\InvProductoseController::class);
 Route::resource('investigacion-jd-rol',App\Http\Controllers\Investigacion\InvRolController::class);
-Route::resource('investigacion-jd-protprod',App\Http\Controllers\Investigacion\InvProtprodController::class);
+Route::resource('investigacion-g-protprod',App\Http\Controllers\Investigacion\InvProtprodController::class);
 Route::resource('investigacion-jd-evidencia',App\Http\Controllers\Investigacion\InvEvidenciaController::class);
 Route::resource('investigacion-jd-informe', App\Http\Controllers\investigacion\InvInformeController::class);
 Route::resource('investigacion-jd-comite', App\Http\Controllers\Investigacion\InvComiteController::class);

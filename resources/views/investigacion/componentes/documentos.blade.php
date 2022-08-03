@@ -3,7 +3,9 @@
     @if($evaluacion && $propietario->asignacionEvaluacion != null)
         <form method="POST" action="{{ route('investigacion-g-documento.download', $propietario->documento->id_documento) }}">
             {{ csrf_field() }}
-            <button type="submit" class="btn btn-info mx-1 {{$class_boton ?? ''}}" title="Descargar"><i class="far fa-file-pdf"></i></button>
+            <button type="submit" class="btn btn-info mx-1 {{$class_boton ?? ''}}" title="Descargar">
+                <i class="far fa-file-pdf"></i>
+            </button>
         </form>
     @else
         <div class="dropdown">
@@ -25,8 +27,10 @@
         </div>
     @endif
 @else
-    <button type="button" data-toggle = "modal" data-target = "#{{$modal}}"  data-placement="bottom" title="Documento" type="button" class="btn btn-info mx-1 {{$class_boton ?? ''}}">
-        <i class="far fa-file-pdf"></i>
+    <button type="button" data-toggle = "modal" data-target = "#{{$modal}}"  data-placement="bottom" title="Documento" type="button" class="btn btn-info position-relative mx-1 {{$class_boton ?? ''}}">
+        <i class="far fa-file-pdf">
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+        </i>
     </button>
 
     <div class="modal fade" id='{{$modal}}' role="dialog">

@@ -1,4 +1,4 @@
-<div class="modal fade text-start" id="modal-investigadore-{{$protocolo->id_protocolo}}" tabindex="-1" aria-labelledby="modal-investigadore-{{$protocolo->id_protocolo}}" aria-hidden="true">
+<div class="modal fade text-start" id="modal-investigadores-{{$protocolo->id_protocolo}}" tabindex="-1" aria-labelledby="modal-investigadores-{{$protocolo->id_protocolo}}" aria-hidden="true">
     <div class="modal-dialog modal-dialog-scrollable modal-lg">
         <div class="modal-content">
             <div class="modal-header">
