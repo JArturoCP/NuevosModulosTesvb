@@ -10,80 +10,74 @@
 
 @section('content')
 
+<div class="col-sm-12 col-md-12 text-right mb-2">
+    <button type="button" title="Agragar nuevo" data-toggle="modal" data-target="#modal-create-informe" class="btn btn-primary btn-rounded btn-icon mr-3" class="p-3 border bg-light">
+        <i class="fas fa-plus-circle"></i>
+        Agregar informe
+    </button>
+</div>
 
-<div class="card">
-        <div class="card-header">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-
-                <span id="card_title">
-                    {{ __('Listado de Informes') }}
-                </span>
-
-                <button type="button" title="Agragar nuevo" data-toggle="modal" data-target="#modal-create-informe" class="btn btn-success btn-rounded btn-icon mr-3" class="p-3 border bg-light">
-                    <i class="fas fa-plus-circle"></i>
-                    Agregar informe
-                </button>
-            </div>
-        </div>
-
-    <div class="card-body">
-
-        @include('investigacion.informes.create')
+@include('investigacion.informes.create')
         
-        <div class="row">
-
-            @if (count($informes)==null)
-            <div class="card col-12 mb-4 py-3 border-bottom-primary">
-                <div class="card-body text-center">
-                    No hay informes por mostrar
-                </div>
-            </div>
-            @endif
-        
-            @foreach($informes as $informe)
-            
-                    <div class="col-xl-6 col-md-6 mb-4">
-                        <div class="card border-left-primary shadow h-100 py-2">
-                            <div class="card-body">
-                                <div class="row no-gutters align-items-center">
-                                    <div class="col mr-2">
-                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                            {{ $informe->fecha_inicio->formatLocalized('%B') }} - {{ $informe->fecha_fin->formatLocalized('%B') }}
-                                        </div>
-                                        <div class="h5 mb-0 font-weight-bold text-gray-800">{{$informe->descripcion}}</div>
-                                        <div class="card-body" >
-                                            <b>Fecha inicio</b><p>{{ucwords($informe->fecha_inicio->formatLocalized('%A %d %B %Y'))}}</p>
-                                            <b>Fecha fin</b><p>{{ucwords($informe->fecha_fin->formatLocalized('%A %d %B %Y'))}}</p>
-                                        </div>   
-                                    </div>
-                                    <div class="col-auto">
-                                        <i class="fas fa-calendar fa-2x text-gray-300"></i>
-                                    </div>
-                                </div>
-                                <div class="row float-right">
-                                    @if(count($informe->informesProtocolos)==0)
-                                        <form action="{{route('investigacion-jd-informe.destroy', $informe->id_informe )}}" method="POST" class="eliminar-informe">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn btn-danger float-right  mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                                        </form>  
-                                    @else
-                                        <form class="eliminar-restringido">
-                                            <button type="submit"  class="btn btn-danger float-right  mb-3 mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                                        </form>  
-                                    @endif
-                                    <a class="btn btn-primary mb-3 mr-2" data-toggle="modal" data-target="#modal-edit-informe{{$informe->id_informe}}">
-                                        <span class="text ">Editar</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    @include("investigacion.informes.edit")
-            @endforeach
-        
+<div class="row">
+    @if (count($informes)==null)
+    <div class="card col-12 mb-4 py-3 border-bottom-primary">
+        <div class="card-body text-center">
+            No hay informes por mostrar
         </div>
     </div>
+    @endif
+
+    @foreach($informes as $informe)
+        <div class="col-xl-4 col-md-4 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-right ">
+                        @if($informe->id_tipo == 1)
+                            <h5><span class="h2 p-2 text-white badge bg-primary">{{$informe->tipo->descripcion}}</span></h5>
+                        @elseif($informe->id_tipo == 2)
+                            <h5><span class="h2 p-2 text-white badge bg-info">{{$informe->tipo->descripcion}}</span></h5>
+                        @else
+                            <h5><span class="h2 p-2 text-white badge bg-secondary">{{$informe->tipo->descripcion}}</span></h5>
+                        @endif
+                    </div>
+                    <div class="row no-gutters align-items-center">
+                        <div class="col mr-2">
+                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                                {{ $informe->fecha_inicio->formatLocalized('%B') }} - {{ $informe->fecha_fin->formatLocalized('%B') }}
+                            </div>
+                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{$informe->descripcion}}</div>
+                            <div class="card-body" >
+                                <b>Fecha inicio</b><p>{{ucwords($informe->fecha_inicio->formatLocalized('%A %d %B %Y'))}}</p>
+                                <b>Fecha fin</b><p>{{ucwords($informe->fecha_fin->formatLocalized('%A %d %B %Y'))}}</p>
+                            </div>   
+                        </div>
+                        <div class="col-auto">
+                            <i class="fas fa-calendar fa-3x text-gray-300"></i>
+                        </div>
+                    </div>
+                    <div class="row float-right">
+                        <a class="btn btn-success mb-3 mr-2" data-toggle="modal" data-target="#modal-edit-informe{{$informe->id_informe}}">
+                            <span class="fas fa-edit"></span>
+                        </a>
+                        @if(count($informe->informesProtocolos)==0)
+                            <form action="{{route('investigacion-jd-informe.destroy', $informe->id_informe )}}" method="POST" class="eliminar-informe">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger float-right  mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                            </form>  
+                        @else
+                            <form class="eliminar-restringido">
+                                <button type="submit"  class="btn btn-danger float-right  mb-3 mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                            </form>  
+                        @endif
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+        @include("investigacion.informes.edit")
+    @endforeach        
 </div>
 
 

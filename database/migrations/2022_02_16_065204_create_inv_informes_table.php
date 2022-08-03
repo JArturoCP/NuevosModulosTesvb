@@ -15,10 +15,15 @@ class CreateInvInformesTable extends Migration
     {
         Schema::create('inv_informes', function (Blueprint $table) {
             $table->bigIncrements('id_informe');
+            $table->bigInteger('id_tipo')->unsigned()->index();
             $table->date('fecha_inicio');
             $table->date('fecha_fin');
             $table->timestamps();
             $table->string('descripcion')->nullable();
+
+            $table->foreign('id_tipo')
+                    ->references("id_tipo")
+                    ->on("inv_tipos");
         });
     }
 

@@ -45,21 +45,14 @@ class InvActividadController extends Controller
     {
         /** Fecha de inicio y fin de un protocolo para vaidar que las fechas de la actividad se encuentre dentro del rango */
         $protocolo = InvProtocolo::find($request->id_protocolo);
-        // dd($protocolo->f_inicio);
         $request->request->add(['fecha_inicio_protocolo' => $protocolo->f_inicio, 
                                 'fecha_fin_protocolo' => $protocolo->f_fin]);
         
         request()->validate(InvActividad::$rules);
         $datosActividades = request()->except('_token','mode','fecha_inicio_protocolo', 'fecha_fin_protocolo', 'mes');
 
-        $informe = InvInforme::where('fecha_inicio' ,'<=', $request->f_inicial)->where('fecha_fin', '>=', $request->f_final)->first();
-
-        if($informe == null)
-            Toastr::warning('La actividad no puede ser registrada, ya que no se encuentran fechas de informes trimestrales válidas.');
-        else{
-            InvActividad::create($datosActividades + ['id_informe' => $informe->id_informe]);
-            Toastr::success('Actividad guardada correctamente','Exito');
-        }
+        InvActividad::create($datosActividades);
+        Toastr::success('Actividad guardada correctamente','Exito');
 
         return redirect()->back();
     }

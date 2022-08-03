@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Brian2694\Toastr\Facades\Toastr;
 use App\Models\investigacion\InvInforme;
+use App\Models\investigacion\InvTipo;
 
 
 class InvInformeController extends Controller
@@ -20,13 +21,15 @@ class InvInformeController extends Controller
     public function index()
     {
         $informes = InvInforme::orderBy('fecha_inicio','ASC')->get();
+        $tipos = InvTipo::all();
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
         ];
         
         return view('investigacion.informes.index', [
             'breadcrumbs' => $breadcrumbs, 
-            'informes' => $informes
+            'informes' => $informes,
+            'tipos' => $tipos
         ]);
     }
 
@@ -53,12 +56,14 @@ class InvInformeController extends Controller
         $request->validate([
             'fecha_inicio' => 'required|before:fecha_fin',
             'fecha_fin' => 'required|after:fecha_inicio',
+            'id_tipo' => 'required',
             'descripcion' => 'required'
         ]);
 
         InvInforme::create([
             'fecha_inicio' => $request->fecha_inicio,
             'fecha_fin' => $request->fecha_fin,
+            'id_tipo' => $request->id_tipo,
             'descripcion' => $request->descripcion
         ]);
 
@@ -98,16 +103,18 @@ class InvInformeController extends Controller
      * informes
      */
     public function update(Request $request, $id)
-    { 
+    {
         $request->validate([
             'fecha_inicio' => 'required',
             'fecha_fin' => 'required',
+            'id_tipo' => 'required',
             'descripcion' => 'required'
         ]);
         
         InvInforme::where('id_informe',$request->id_informe)->update([
             'fecha_fin' => $request->fecha_fin,
             'fecha_inicio' => $request->fecha_inicio,
+            'id_tipo' => $request->id_tipo,
             'descripcion' => $request->descripcion
         ]);
 
