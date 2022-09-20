@@ -29,34 +29,51 @@
             <div id="content">
                 <!-- Topbar -->
                 <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
-                    <!-- Sidebar Toggle (Topbar) -->
-                    <a class="navbar-brand brand-logo mr-5" href="# "><img src="images/2.png" class="img1" alt="Tesvb" style="width:1500px;  height:50px;"/></a>
+                <!-- <div>
+                <img src="images/tesvb.jpg" class="img-fluid" alt="Tesvb"/>
+</div> -->
 
+                    <!-- Sidebar Toggle (Topbar) -->
                     <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
                         <i class="fa fa-bars"></i>
                     </button>
+
+                    <!-- Topbar Search -->
+                    <div class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search row">
+                        <img src="images/tesvb.jpg" class="img-fluid" alt="Tesvb" style="width:30%;  height:30%;"/>
+                    </div>
+                    <div class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search row">
+                        <div class="col-6">
+                            <img src="images/tesvb.jpg" class="img-fluid" alt="Tesvb" style="width:30%;  height:30%;"/>
+                        </div>
+                        <div class="col-6">
+                            <img src="images/tesvb.jpg" class="img-fluid" alt="Tesvb" style="width:30%;  height:30%;"/>
+                        </div>
+                    </div>
+
                     <!-- Topbar Navbar -->
                     <ul class="navbar-nav ml-auto">
-                        <!-- Nav Item - User Information -->
+                        <!-- Nav Item - Messages -->
+                        <li class="nav-item dropdown no-arrow mx-1">
+                            <!-- <img src="images/tesvb.jpg" class="img-fluid" alt="Tesvb"/> -->
+                        </li>
+
+                        <div class="topbar-divider d-none d-sm-block"></div>
+
                         <li class="nav-item dropdown no-arrow">
-                            <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" style="color:#62636b" aria-haspopup="true" aria-expanded="false" v-pre>
-                                Auth::user()->name
-                            </a>
-                            <!-- Dropdown - User Information -->
-                            <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
-                                aria-labelledby="userDropdown">
-                                <a class="dropdown-item" href="{{ route('logout') }}"
+                            <a class="btn" href="{{ route('logout') }}"
                                     onclick="event.preventDefault();
                                                     document.getElementById('logout-form').submit();">
-                                    {{ __('Salir') }}
-                                </a>
-                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                    @csrf
-                                </form>
-                            </div>
+                                Cerrar sesión <i class="fas fa-sign-out-alt mx-2"></i>  
+                            </a>
+                            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                @csrf
+                            </form>
                         </li>
                     </ul>
                 </nav>
+
+                
                 <!-- End of Topbar -->
 
                 <!-- Begin Page Content -->

@@ -19,10 +19,10 @@
 
 <div class="row content-wrapper"> 
     @foreach ($protocolos as $protocolo)
-        <div class="col-md-4 mb-5">
+        <div class="col-md-4 mb-5 ">
             <div class="card card-user border-bottom-primary" >
                 <div  class="card-body" title="{{$protocolo->titulo}}">
-                    <div class="text-right ">
+                    <div class="text-right">
                     @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                         @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
                             <h5><span class="h2 p-2 text-white badge bg-primary">Aceptado</span></h5>
@@ -58,7 +58,7 @@
                     </div>       
                 </div>
 
-                <div class="card-footer">
+                <div class="card-footer {{$protocolo->registroCmpleto ? '' : 'bg-gradient-danger'}}">
                     <div class="justify-content-end row">
                         <!--Botones-->
                         <a href="#" data-toggle = "modal" data-target = "#modal-productos-esperados-{{$protocolo->id_protocolo}}" title="Productos esperados" class="btn btn-success position-relative mx-1">

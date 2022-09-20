@@ -36,7 +36,7 @@
                                 <select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
                                     <option selected  disabled> Seleccione una opción </option>
                                     @foreach($investigadores as $investigador)
-                                        <option value="{{$investigador->id_investigador}}"> {{$investigador->user->informacionPersonal->nombre}} </option>
+                                        <option value="{{$investigador->id_investigador}}"> {{$investigador->user->informacionPersonal->nombre ??'Sin datos'}} </option>
                                     @endforeach
                                 </select>
                                 @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror

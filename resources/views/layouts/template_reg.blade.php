@@ -25,9 +25,10 @@
             <!-- partial:partials/_navbar.html -->
             <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
                 <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
-                    <a class="navbar-brand brand-logo mr-5" href="# "><img src="images/2.png" class="img1" alt="Tesvb" style="width:1720px; height:50px;"/></a>
+                    <a class="navbar-brand brand-logo mr-5" href="# "><img src="images/2.png" class="img1" alt="Tesvb" style="width:1700px; height:50px;"/></a>
                
                 </div>
+                dddddddddddddddddddddddddddddddddddddddddddddddddddddd
                 <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
 
                    
@@ -52,7 +53,7 @@
                                                         @else
                                                         <li class="nav-item dropdown">
                                                             <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                                                Auth::user()->name
+                                                                Auth::user()->name  fedgrd
                                                             </a>
 
                                                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">

@@ -107,8 +107,8 @@ class User extends Authenticatable
 
                     if($protocolo->productosEsperados->count() == null)
                         $registro[$protocolo->titulo]['productos'] = 'Productos Esperados';
-                    
-                    if($protocolo->documento->count() == null)
+                        
+                    if($protocolo->documento == null)
                         $registro[$protocolo->titulo]['documento'] = 'Cargar documento';
 
                     if($protocolo->actividadesPorMesesRegistradas == false)

@@ -94,7 +94,7 @@ class InvActividadController extends Controller
         $request->request->add(['fecha_inicio_protocolo' => $investigacion_g_actividad->protocolo->f_inicio->format('Y-m-d'), 
                                 'fecha_fin_protocolo' => $investigacion_g_actividad->protocolo->f_fin->format('Y-m-d')]);
 
-        dd(request()->validate(InvActividad::$rules));
+        // dd(request()->validate(InvActividad::$rules));
 
         $datosActividad = request()->except('_token','_method','id_actividad','fecha_inicio_protocolo', 'fecha_fin_protocolo');
 

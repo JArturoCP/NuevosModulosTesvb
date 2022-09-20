@@ -28,14 +28,14 @@
                         </div>
                         <div class="col-6 mt-2">
                             <label for="date">Fecha de inicio<small class="text-danger">*</small> </label>
-                            <input type="date" name="f_inicio" value="{{old('f_inicio') ?? $protocolo->f_inicio}}" class="form-control" placeholder="YYYY/MM/DD">
+                            <input type="date" name="f_inicio" id="f_inicio" value={{$protocolo->f_inicio}} class="form-control" style="width: 100%; display: inline;">
                             @if(old("id_protocolo")==$protocolo->id_protocolo)
                                 @error('f_inicio') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif                            
                         </div>
                         <div class="col-6 mt-2">
                             <label for="date"> Fecha fin<small class="text-danger">*</small> </label>
-                            <input type="date" name="f_fin" value="{{old('f_fin') ?? $protocolo->f_fin}}" class="form-control" placeholder="YYYY/MM/DD">
+                            <input type="date" name="protocolo->f_fin" id="protocolo->f_fin" value={{$protocolo->f_fin}} class="form-control" style="width: 100%; display: inline;">
                             @if(old("id_protocolo")==$protocolo->id_protocolo)
                                 @error('f_fin') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif 
@@ -43,9 +43,8 @@
                         <div class="col-12 mt-2">
                             <label for="linea">Línea<small class="text-danger">*</small> </label>
                             <select class="form-control" name="id_linea" aria-label=".form-select-lg example">
-                                <option value="{{old('id_linea') ?? $protocolo->id_linea}}" selected disable>{{$protocolo->linea->descripcion_l}}</option>
                                 @foreach($datosLineas as $lineas)
-                                <option value="{{$lineas->id_linea}}">{{$lineas->descripcion_l}}</option>
+                                <option value="{{$lineas->id_linea}}" {{$lineas->id_linea==$protocolo->id_linea?"selected":""}}>{{$lineas->descripcion_l}}</option>
                                 @endforeach
                             </select>
                             @if(old("id_protocolo")==$protocolo->id_protocolo)

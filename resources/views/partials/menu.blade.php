@@ -18,7 +18,7 @@
     </li>
 
     <hr class="sidebar-divider my-0">
-   
+
     <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
             aria-expanded="true" aria-controls="collapsePages">
@@ -51,7 +51,7 @@
     </li>
 
     <hr class="sidebar-divider my-0">
-    
+
     <!-- Sidebar Toggler (Sidebar) -->
     <div class="text-center d-none d-md-inline mt-4">
         <button class="rounded-circle border-0" id="sidebarToggle"></button>
