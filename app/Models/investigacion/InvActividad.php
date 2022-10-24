@@ -10,13 +10,15 @@ class InvActividad extends Model
     use HasFactory;
     protected $table="inv_actividades";
     protected $primaryKey="id_actividad";
-    protected $fillable=['id_protocolo','descripcion','f_inicial','f_final','monto_solicitado'];
+    protected $fillable=['id_protocolo','descripcion','f_inicial','f_final','monto_solicitado','etiqueta'];
 
     static $rules = [
 		'descripcion' =>  ['required'],
+        'etiqueta' =>  ['required'],
         'f_inicial' =>  ['required', 'after_or_equal:fecha_inicio_protocolo', 'before_or_equal:fecha_fin_protocolo'],
         'f_final'=> ['required', 'after:f_inicial', 'after_or_equal:fecha_inicio_protocolo', 'before_or_equal:fecha_fin_protocolo'],
-        'monto_solicitado' => ['required'],
+        'monto_solicitado' => [''],
+        'etiqueta' => ['required'],
     ];
 
     public function protocolo(){
@@ -24,6 +26,12 @@ class InvActividad extends Model
     }
 
     public function informeProtocolo(){
-        return InvInformesprot::where('id_protocolo', $this->protocolo->id_protocolo)->where('id_informe',$this->informe->id_informe)->first();
+       // dd($this->informe);
+        return InvInformesprot::where('id_protocolo', $this->protocolo->id_protocolo)->where('id_informe',$this->informe->id_informe??0)->first();
+    }
+    public function documento()
+    {
+        return $this->morphOne(InvDocumento::class, 'propietario');
+
     }
 }

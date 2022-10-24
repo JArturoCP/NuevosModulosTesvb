@@ -1,3 +1,4 @@
+
 <div class="modal fade" id="modal-edit{{ $actividad->id_actividad}}" role="dialog">
     <div class="modal-dialog">
         <!-- Modal content-->
@@ -5,12 +6,13 @@
             {{ csrf_field() }}
             {{ method_field('PATCH') }}
             <input type="hidden" value="{{$actividad->id_actividad}}" name="id_actividad">
-            <input type="hidden" value="{{$mes}}" name="mes">
+            <input type="hidden" value="{{$mes["mes"]}}" name="mes">
+
 
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">
-                        <h5 class="modal-title">Editar Actividad</h4>
+                        <h5 class="modal-title">Editar Actividad</h5>
                         <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -21,14 +23,14 @@
                     <div class="row">
                         <div class="col-6">
                             <label for="f_inicial">Fecha inicial  <small class="text-danger">*</small> </label>
-                            <input type="date" name="f_inicial" class="form-control" value="{{ old('f_inicial') ?? $actividad->f_inicial}}">
+                            <input type="date" name="f_inicial" class="form-control" value="{{ old('f_inicial') ?? $actividad->f_inicial}}"  readonly>
                             @if(old("id_actividad")==$actividad->id_actividad)
                                 @error('f_inicial') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
                         <div class="col-6">
                             <label for="f_final">Fecha final  <small class="text-danger">*</small> </label>
-                            <input type="date" name="f_final" class="form-control" value="{{ old('f_final') ?? $actividad->f_final}}">
+                            <input type="date" name="f_final" class="form-control" value="{{ old('f_final') ?? $actividad->f_final}}" readonly>
                             @if(old("id_actividad")==$actividad->id_actividad)
                                 @error('f_final') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
@@ -50,14 +52,21 @@
                         </div>
                         <div class="col-12 mt-1">
                             <label for="descripcion">Descripción <small class="text-danger">*</small> </label>
-                            <textarea name="descripcion" class="form-control" placeholder="Descripción">{{ old('descripcion') ?? $actividad->descripcion}}</textarea>
+                            <textarea id="autocomplete-edit{{$actividad->id_actividad}}" name="descripcion" class="form-control" placeholder="Descripción">{{ old('descripcion') ?? $actividad->descripcion}}</textarea>
                             @if(old("id_actividad")==$actividad->id_actividad)
                                 @error('descripcion') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
+                        <div class="col-12 mt-1">
+                            <label for="etiqueta">Evidencia Comprobatoria<small class="text-danger">*</small> </label>
+                            <input id="autocomplete{{$mes["codigo"]}}" name="etiqueta" class="form-control" placeholder="Evidencia" value="{{old('etiqueta') ?? $actividad->etiqueta }}">
+                            @if(old("id_actividad")==$actividad->id_actividad)
+                                @error('etiqueta') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
+                        </div>
                     </div>
                 </div>
-                
+
                 <div class="modal-footer border-white">
                     <button type="submit" class="btn btn-primary">Guardar</button>
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
@@ -66,3 +75,10 @@
         </form>
     </div>
 </div>
+@push("scripts")
+    <script type="text/javascript">
+        const ac_edit{{$actividad->id_actividad}} = new Autocomplete(document.getElementById('autocomplete-edit{{$actividad->id_actividad}}'), {
+            data: datasrc
+        });
+    </script>
+@endpush

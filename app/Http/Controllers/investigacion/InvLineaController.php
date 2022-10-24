@@ -47,14 +47,14 @@ class InvLineaController extends Controller
      */
     public function store(Request $request)
     {
-        
+
 
         request()->validate(InvLinea::$rules);
 
         $datosLineas = request()->except(['_token','_method','mode']);
         InvLinea::insert($datosLineas);
         Toastr::success('La línea ha sido registrada correctamente','Exito');
-        
+
         return redirect()->route('investigacion-jd-linea.index');
 
     }
@@ -106,10 +106,10 @@ class InvLineaController extends Controller
         request()->validate(InvLinea::$rules);
 
         $datosLinea = request()->except(['_token','_method', 'id_linea']);
-        
+
         $investigacion_jd_linea->update($datosLinea);
         Toastr::success('La línea ha sido editada correctamente','Exito');
-    
+
         return redirect()->route('investigacion-jd-linea.index');
 
     }
@@ -126,10 +126,13 @@ class InvLineaController extends Controller
         {
 
             if($investigacion_jd_linea->protocolos->count()=='0')
-            {        
-           
+            {
+
             $investigacion_jd_linea->delete();
             Toastr::success('La línea ha sido borrada correctamente','Exito');
+            }
+            else {
+                Toastr::warning('La linea no puede ser eliminada, ya que se encuentran registros relacionados.');
             }
 
              return redirect()->route('investigacion-jd-linea.index');

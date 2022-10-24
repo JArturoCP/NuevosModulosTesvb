@@ -6,12 +6,12 @@
 
 @section('css')
     <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" > 
+    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" >
 @endsection
 
 @section('content')
 
-<div class="row content-wrapper"> 
+<div class="row content-wrapper">
     <!-- @foreach ($meses as $mes) -->
         <div class="col-md-4 mb-5">
             <div class="card card-user border-bottom-primary" >
@@ -28,7 +28,7 @@
                             <h4 class="title mt-3 text-primary">{{"$mes"}}</h4>
                             <!-- <h4 class="title mt-3 text-primary">{{$mes}}</h4> -->
                         </div>
-                    </div>       
+                    </div>
                 </div>
 
                 <div class="card-footer">
@@ -36,7 +36,7 @@
                         <!--Botones-->
                         <a href="#" data-toggle = "modal" data-target = "#modal-actividades-$mes" title="Acividades" class="btn btn-warning mx-1"><i class="material-icons"><i class="fas fa-users text-light"></i></i></a>
                     </div>
-                </div>                                          
+                </div>
             </div>
         </div>
     <!-- @endforeach -->

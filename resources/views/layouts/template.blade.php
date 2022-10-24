@@ -14,6 +14,8 @@
         rel="stylesheet">
     <!-- Custom styles for this template-->
     <link href="{{asset('css/sb-admin-2.min.css')}}" rel="stylesheet">
+    <link href="{{asset('css/style.css')}}" rel="stylesheet">
+
     @yield('css')
 
 </head>
@@ -40,7 +42,7 @@
                         <!-- Nav Item - User Information -->
                         <li class="nav-item dropdown no-arrow">
                             <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" style="color:#62636b" aria-haspopup="true" aria-expanded="false" v-pre>
-                                Auth::user()->name
+                                {{Auth::user()->name}}
                             </a>
                             <!-- Dropdown - User Information -->
                             <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
@@ -111,15 +113,21 @@
     </a>
 
     <!-- Bootstrap core JavaScript-->
+    <script src="{{ mix('/js/app.js') }}"></script>
+
     <script src="{{asset('libs/jquery/jquery.min.js')}}"></script>
     <script src="{{asset('libs/bootstrap/js/bootstrap.js')}}"></script>
 
     <!-- Custom scripts for all pages-->
     <script src="{{asset('js/sb-admin-2.min.js')}}"></script>
+    <script src="//cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+    {!! Toastr::message() !!}
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="{{asset("js/autocomplete.js")}}"></script>
 
-    @stack("scripts")
     @yield('js')
-    
+    @stack("scripts")
+
 </body>
 
 </html>

@@ -24,7 +24,7 @@ class InvProductoseController extends Controller
             ['link' => '/home', 'name' => 'Inicio'],
         ];
         return view('investigacion.productose.index',
-                    ['breadcrumbs' => $breadcrumbs, 
+                    ['breadcrumbs' => $breadcrumbs,
                     'evidencias' => $evidencias,
                     'productose' => $productose]);
     }
@@ -48,13 +48,14 @@ class InvProductoseController extends Controller
     public function store(Request $request)
     {
         request()->validate(InvProductose::$rules);
-        
+
         $datosProducto = request()->except('_token', 'mode');
 
         InvProductose::insert($datosProducto);
         Toastr::success('Registro guardado correctamente','Exito');
 
         return redirect()->route('investigacion-jd-productose.index');
+
     }
 
     /**
@@ -89,7 +90,7 @@ class InvProductoseController extends Controller
     public function update(Request $request, InvProductose $investigacion_jd_productose)
     {
         request()->validate(InvProductose::$rules);
-        
+
         $datosProducto = request()->except(['_token','_method']);
         $investigacion_jd_productose->update($datosProducto);
 

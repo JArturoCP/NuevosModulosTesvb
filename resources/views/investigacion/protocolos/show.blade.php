@@ -26,6 +26,7 @@
                             <button type="button"  data-toggle="modal" data-target="#modal_actividad" class="btn btn-success btn-rounded btn-icon">
                                 <i class="fas fa-plus-circle"></i>
                             </button>
+
                         </div>
                     </div>
                     <div class="card-body">

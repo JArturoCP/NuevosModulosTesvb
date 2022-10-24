@@ -1,6 +1,6 @@
-<div class="modal fade" id="modal-productos-esperados" role="dialog">
+<div class="modal fade" id="modal-productos-esperados-create-{{$protocolo->id_protocolo}}" role="dialog">
     <div class="modal-dialog modal-dialog-centered">
-        <!-- Modal content-->        
+        <!-- Modal content-->
         <div class="modal-content">
             <div class="modal-header">
                 <div class="row col-4">
@@ -17,15 +17,18 @@
                     <input type="hidden" value="producto-esperado-create" name="mode">
                     <input type="hidden" value="{{$protocolo->id_protocolo}}" name="id_protocolo">
 
+                    <p class="text-primary">Fecha de inicio: {{date("j-m-Y",strtotime($protocolo->f_inicio))}}</p>
+                    <p class="text-primary">Fecha de termino: {{date("j-m-Y",strtotime($protocolo->f_fin))}}</p>
                     <label>Producto esperado<small class="text-danger">*</small></label>
                     <select class="form-control" name="id_productoe" aria-label="Default select example" value="{{old('id_protprod') ?? ''}}">
                         <option value="" selected disable>Seleccione un producto</option>
                         @foreach($productos_esperados as $producto)
-                            <option value="{{$producto->id_productose}}">{{$producto->descripcion_pe}}</option>
+                            <option value="{{$producto->id_productose}}"{{old('id_protprod') == $producto->id_protprod? "selected":""}}>{{$producto->descripcion_pe}}</option>
                         @endforeach
+
                     </select>
-                    @if(old("mode")=='producto-esperado-create')
-                        @error('id_protprod') <span class="text-danger">{{ $message }}</span> @enderror
+                    @if(old("mode")=='productos-esperados-create')
+                        @error('id_protprod') <span class="text-danger">{{ $message }}a</span> @enderror
                     @endif
 
                     <label class="mt-1" for="date">Fecha de entrega<small class="text-danger">*</small> </label>
@@ -38,7 +41,7 @@
                         <button type="submit" class="btn btn-primary">Guardar</button>
                     </div>
                 </form>
-            </div>  
+            </div>
         </div>
     </div>
 </div>

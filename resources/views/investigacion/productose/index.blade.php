@@ -6,7 +6,7 @@
 
 @section('css')
     <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" > 
+    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" >
 @endsection
 
 @section('content')
@@ -14,7 +14,7 @@
     <button type="button"  data-toggle="modal" data-target="#modal-producto" class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
-</div>  
+</div>
 
 <div class="content-wrapper m-4">
     <table id="table-productose" class="table table-striped hover" style="width:100%">
@@ -54,11 +54,11 @@
                         </div>
                     </div>
                     @include("investigacion.productose.create-evidencia")
-                </td>                    
+                </td>
             </tr>
             @endforeach
         </tbody>
-    </table>  
+    </table>
 </div>
 
 @include("investigacion.productose.create")

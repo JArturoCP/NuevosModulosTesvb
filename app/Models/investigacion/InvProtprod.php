@@ -13,9 +13,9 @@ class InvProtprod extends Model
     protected $fillable=['id_productoe', 'id_protocolo'];
 
     static $rules = [
-		'id_productoe' => 'required',
-        'id_protocolo'=>'required',
-        'fecha'=>'required'
+		'id_productoe' => ['required'],
+        'id_protocolo'=> ['required'],
+        'fecha'=> ['required', 'after_or_equal:Fecha_de_inicio', 'before_or_equal:Fecha_de_termino'],
     ];
 
     public function productose()

@@ -17,7 +17,7 @@
                             <label for="id_usuario">Investigador  <small class="text-danger">*</small> </label>
                             <select name="id_usuario" class="form-control">
                                 @foreach($investigadores as $investigador)
-                                    <option value="{{$investigador->user->id}}">{{$investigador->user->informacionPersonal->nombre ?? 'Sin nombre'}} - {{$investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre}}</option>
+                                    <option value="{{$investigador->user->id}}">{{$investigador->user->informacionPersonal->nombre ?? 'Sin nombre'}} - {{$investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre }}</option>
                                 @endforeach
                             </select>
                                 @error('id_investigador') <span class="text-danger">{{ $message }}</span> @enderror

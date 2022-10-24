@@ -1,6 +1,6 @@
 <div class="modal fade" id="modal-protocolo" role="dialog">
     <div class="modal-dialog">
-        <!-- Modal content-->        
+        <!-- Modal content-->
         <form method="POST" action="{{ route('investigacion-g-protocolo.store') }}"  role="form" enctype="multipart/form-data">
             <input type="hidden" value="create" name="mode">
             @csrf
@@ -8,58 +8,91 @@
                 <div class="modal-header">
                     <div class="row col-4">
                         <h5 class="modal-title" id="exampleModalLongTitle">Agregar nuevo protocolo</h5>
-                        <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
+                        <button type="button" class="close col-3"  data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
-                </div>  
+                </div>
                 <div class="modal-body p-5">
                     <div class="row">
+                        @if($convocatoria == null)
+                        <div class="alert alert-danger" role="alert">
+                        El protocolo no puede ser registrado, ya que no encuentra una convocatoria abierta.
+                        </div>
+                        @else
                         <div class="col-12 mt-2 mt-2">
+
                             <label for="titulo">Título del proyecto<small class="text-danger">*</small> </label>
-                            <input type="text" name="titulo" class="form-control" placeholder="Título del proyecto" value="{{old('titulo') ?? ''}}">
+                            <input type="text" name="titulo"  class="form-control" placeholder="Título del proyecto" value="{{old('titulo') ?? ''}}">
                             @if(old("mode")=='create')
                                 @error('titulo') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
-                        <div class="col-6 mt-2">                               
+                        <div class="col-6 mt-2">
                             <label for="date">Fecha de inicio<small class="text-danger">*</small> </label>
-                            <input type="date" min="2022-09-01" max="2023-02-28" name="f_inicio" class="form-control" placeholder="DD/MM/YYYY" value="{{old('f_inicio') ?? ''}}">
+                            <select class="form-control" name="f_inicio" aria-label="Default select example" value="{{old('f_inicio') ?? ''}}">
+                                @foreach($datesStart as $date)
+                                    <option value="{{$date}}" selected >{{$date}}</option>
+                                    @break
+                                @endforeach
+                            </select>
                             @if(old("mode")=='create')
                                 @error('f_inicio') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
+
+                            {{-- <input type="date" min="2022-09-01" max="2023-02-28" name="f_inicio" class="form-control" placeholder="DD/MM/YYYY" value="{{old('f_inicio') ?? ''}}">
+                            @if(old("mode")=='create')
+                                @error('f_inicio') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
+                            --}}
                         </div>
-                        <div class="col-6 mt-2">                           
+                        <div class="col-6 mt-2">
                             <label for="date"> Fecha fin<small class="text-danger">*</small> </label>
-                            <input type="date" min="2022-09-01" max="2023-02-28" name="f_fin" class="form-control" placeholder="DD/MM/YYYY" value="{{old('f_fin') ?? ''}}">
+                            <select class="form-control" name="f_fin" aria-label="Default select example" value="{{old('f_fin') ?? ''}}">
+                                <option value="" selected disabled>Selecciona una Fecha de Termino</option>
+
+                                @foreach($datesEnd as $date)
+                                    <option value="{{$date}}"{{old('f_fin') == $date? "selected":""}}>{{$date}}</option>
+                                @endforeach
+                            </select>
                             @if(old("mode")=='create')
                                 @error('f_fin') <span class="text-danger">{{ $message }}</span> @enderror
-                            @endif                         
+                            @endif
+
+                           {{-- <input type="date" min="2022-09-01" max="2023-02-28" name="f_fin" class="form-control" placeholder="DD/MM/YYYY" value="{{old('f_fin') ?? ''}}">
+                            @if(old("mode")=='create')
+                                @error('f_fin') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
+                            --}}
                         </div>
                         <div class="col-12 mt-2">
                             <label for="date">Linea<small class="text-danger">*</small> </label>
-                            <select class="form-control" name="id_linea" aria-label="Default select example" value="{{old('linea') ?? ''}}">
+                            <select class="form-control" name="id_linea" aria-label="Default select example" value="{{old('id_linea') ?? ''}}">
                                 <option value="" selected disable>Selecciona una línea</option>
                                 @foreach($datosLineas as $lineas)
-                                    <option value="{{$lineas->id_linea}}">{{$lineas->descripcion_l}}</option>
+                                    <option value="{{$lineas->id_linea}}"{{old('id_linea') == $lineas->id_linea? "selected":""}} >{{$lineas->descripcion_l}}</option>
                                 @endforeach
                             </select>
                             @if(old("mode")=='create')
                                 @error('id_linea') <span class="text-danger">{{ $message }}</span> @enderror
-                            @endif 
-                        </div> 
+                            @endif
+                        </div>
                         <div class="col-12 mt-2">
                             <label for="resumen">Resumen<small class="text-danger">*</small> </label>
                             <textarea  type="text" name="resumen" class="form-control" placeholder="Resumen" rows="3" value="{{old('resumen') ?? ''}}"></textarea>
                             @if(old("mode")=='create')
                                 @error('resumen') <span class="text-danger">{{ $message }}</span> @enderror
-                            @endif 
+                            @endif
                         </div>
+                        @endif
+
                     </div>
                 </div>
                 <div class="modal-footer border-white">
-                <button type="submit" class="btn btn-default" data-dismiss="modal">Cancelar</button>
-                <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="submit" class="btn btn-default" data-dismiss="modal" >Cancelar</button>
+                    @if($convocatoria != null)
+                     <button type="submit" class="btn btn-primary">Guardar</button>
+                    @endif
                 </div>
             </div>
         </form>

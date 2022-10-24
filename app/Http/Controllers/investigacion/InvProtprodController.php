@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\investigacion;
 
+use App\Models\investigacion\InvEvidencia;
+use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvProtProd;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
@@ -37,14 +39,24 @@ class InvProtProdController extends Controller
      */
     public function store(Request $request)
     {
+        $evidencia = InvEvidencia::all();
+
+        if($evidencia == null) {//Si no se encuentran evidencias validas en el producto esperado
+            Toastr::warning('El producto no puede ser agregado ya que no contiene evidencia valida');
+        }
+        /** Rango de Fechas Productos esperados protocolo */
+        $protocolo = InvProtocolo::find($request->id_protocolo);
+        $request->request->add(['Fecha_de_inicio' => $protocolo->f_inicio,
+                                'Fecha_de_termino' => $protocolo->f_fin]);
+
         request()->validate(InvProtprod::$rules);
 
-        $datosProt = request()->except('_token', 'mode');
+        $datosProt = request()->except('_token', 'mode', 'Fecha_de_inicio', 'Fecha_de_termino');
 
         InvProtprod::insert($datosProt);
         Toastr::success('Producto registrado', 'Exito');
 
-        return redirect()->back();
+        return redirect('investigacion-g-protocolo')->with(["open_modal_protprod"=>$protocolo->id_protocolo]);
     }
 
     /**
@@ -92,7 +104,7 @@ class InvProtProdController extends Controller
         $investigacion_g_protprod->delete();
         Toastr::success('Producto eliminado correctamente','Exito');
 
-        return redirect()->back();
+        return redirect('investigacion-g-protocolo')->with(["open_modal_protprod"=>$investigacion_g_protprod->id_protocolo]);
 
     }
 }

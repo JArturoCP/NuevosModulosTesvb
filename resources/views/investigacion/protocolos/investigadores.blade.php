@@ -12,7 +12,7 @@
             <div class="modal-body px-2 mb-3">
                 @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                     <div class="col-sm-12 col-md-12 text-right mb-2">
-                        <button type="button"  data-toggle="modal" data-target="#modal-investigador" class="btn btn-primary btn-rounded btn-icon">
+                        <button type="button" id="botonmodal"  data-toggle="modal" data-target="#modal-investigador-create-{{$protocolo->id_protocolo}}" class="btn btn-primary btn-rounded btn-icon">
                             <i class="fas fa-plus-circle"></i> Agregar
                         </button>
                     </div>
@@ -27,14 +27,14 @@
                         <table class="table table-striped mb-0">
                             <tbody>
                                 <tr>
-                                    <td>{{'Sin datos registrados'}}</td>
+                                    <td>{{Auth::user()->name}}</td>
                                     <td>{{$protocolo->investigadorResponsable->rol->descripcion_r}}</td>
                                     <td></td>
                                 </tr>
                                 @foreach($protocolo->investigadores as $investigador)
                                 <tr>
                                     <td>{{$investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados'}}</td>
-                                    <td>{{$investigador->rol->descripcion_r}}</td>
+                                    <td>{{$investigador->rol->descripcion_r}}/Colaborador</td>
                                     <td>
                                         @if(($protocolo->asignacionEvaluacion == null && $investigador->id_rol != 3) || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                                             <div class="row justify-content-center">
@@ -74,3 +74,26 @@
         </div>
     </div>
 </div>
+@push("scripts")
+
+    @if(Session::has("open_modal_investigadores"))
+        @if(Session::get("open_modal_investigadores")==$protocolo->id_protocolo)
+            <script type="text/javascript">
+                new bootstrap.Modal(document.getElementById('modal-investigadores-{{$protocolo->id_protocolo}}')).show();
+            </script>
+        @endif
+
+    @endif
+    <script type="text/javascript">
+        
+
+        $('#modal-investigador-create-{{$protocolo->id_protocolo}}').on('show.bs.modal', function (event) {
+            $("#modal-investigador-create-{{$protocolo->id_protocolo}} input").val("");
+            $("#modal-investigador-create-{{$protocolo->id_protocolo}} textarea").val("");
+            $("#modal-investigador-create-{{$protocolo->id_protocolo}} select").val("");
+            $("#modal-investigador-create-{{$protocolo->id_protocolo}} input[type='checkbox']").prop('checked', false).change();
+        });
+    </script>
+@endpush
+
+

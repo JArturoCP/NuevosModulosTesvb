@@ -80,7 +80,7 @@ class InvConvocatoriaController extends Controller
     public function update(Request $request, InvConvocatoria $investigacion_g_convocatorium)
     {
         request()->validate(InvConvocatoria::$rules);
-        
+
         $datoConvocatoria = request()->except(['_token','_method', 'id_convocatoria']);
 
         $investigacion_g_convocatorium->update($datoConvocatoria);

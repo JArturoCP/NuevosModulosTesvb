@@ -18,7 +18,7 @@
     </li>
 
     <hr class="sidebar-divider my-0">
-   
+
     <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
             aria-expanded="true" aria-controls="collapsePages">
@@ -30,7 +30,7 @@
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Investigaciones:</h6>
                 <!-- <a class="collapse-item" href="{{route('investigacion-g-actividad.index')}}">Actividades</a> -->
-                <a class="collapse-item" href="{{route('investigacion-jd-evidencia.index')}}">Evidencias</a>
+                <!--<a class="collapse-item" href="{{route('investigacion-jd-evidencia.index')}}">Evidencias</a> -->
                 <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos</a>
                 <a class="collapse-item" href="{{route('investigacion-g-protocolo.index')}}">Protocolos</a>
                 <!-- <a class="collapse-item" href="{{route('investigacion-g-protprod.index')}}">Protprod</a> -->
@@ -39,7 +39,7 @@
                 <a class="collapse-item" href="{{route('investigacion-g-convocatoria.index')}}">Cargar convocatora</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-comite.index')}}">Comité investigación</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-informe.index')}}">Informes trimestrales</a>
-                <a class="collapse-item" href="{{route('investigacion-jd-linea.index')}}">Lineas</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-linea.index')}}">Lineas de Investigación</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos esperados</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-resultado.index')}}">Resultados</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-rol.index')}}">Roles</a>
@@ -51,7 +51,7 @@
     </li>
 
     <hr class="sidebar-divider my-0">
-    
+
     <!-- Sidebar Toggler (Sidebar) -->
     <div class="text-center d-none d-md-inline mt-4">
         <button class="rounded-circle border-0" id="sidebarToggle"></button>

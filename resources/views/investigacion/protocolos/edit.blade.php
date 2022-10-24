@@ -1,7 +1,7 @@
 <div class="modal fade" id="modal-edit-{{$protocolo->id_protocolo}}" role="dialog">
     <div class="modal-dialog">
         <!-- Modal content-->
-        <form method="POST"  action="{{route('investigacion-g-protocolo.update',$protocolo->id_protocolo)}}" role="form" enctype="multipart/form-data">
+        <form method="POST"  action="{{route('investigacion-g-protocolo.update',$protocolo->id_protocolo)}}" role="form" enctype="multipart/form-data" class="editar">
 
             {{ csrf_field() }}
             {{ method_field('PATCH') }}
@@ -15,8 +15,8 @@
                         <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
-                    </div>        
-                </div>        
+                    </div>
+                </div>
                 <div class="modal-body p-5">
                     <div class="row">
                         <div class="col-12">
@@ -28,29 +28,41 @@
                         </div>
                         <div class="col-6 mt-2">
                             <label for="date">Fecha de inicio<small class="text-danger">*</small> </label>
-                            <input type="date" name="f_inicio" value="{{old('f_inicio') ?? $protocolo->f_inicio}}" class="form-control" placeholder="YYYY/MM/DD">
-                            @if(old("id_protocolo")==$protocolo->id_protocolo)
+                            <select class="form-control" name="f_inicio" aria-label="Default select example" value="{{old('f_inicio') ?? ''}}">
+                                @foreach($datesStart as $date)
+                                    <option value="{{$date}}" selected >{{$date}}</option>
+                                    @break
+                                @endforeach
+                            </select>
+                            @if(old("mode")=='create')
                                 @error('f_inicio') <span class="text-danger">{{ $message }}</span> @enderror
-                            @endif                            
+                            @endif
                         </div>
                         <div class="col-6 mt-2">
                             <label for="date"> Fecha fin<small class="text-danger">*</small> </label>
-                            <input type="date" name="f_fin" value="{{old('f_fin') ?? $protocolo->f_fin}}" class="form-control" placeholder="YYYY/MM/DD">
-                            @if(old("id_protocolo")==$protocolo->id_protocolo)
+                            <select class="form-control" name="f_fin" aria-label="Default select example" value="{{old('f_fin') ?? ''}}">
+                               {{-- <option value="{{old('f_fin') ?? $protocolo->f_fin}}" selected disabled>{{$protocolo->f_fin->format('d-m-Y')}}</option>--}}
+
+                                @foreach($datesEnd as $date)
+                                    {{$protocolo->f_fin->format('d-m-Y')==$date}}
+                                    <option value="{{$date}}" {{(old('f_fin') == $date)||($protocolo->f_fin->format('d-m-Y')==$date)? "selected":""}}>{{$date}}</option>
+                                @endforeach
+                            </select>
+                            @if(old("mode")=='create')
                                 @error('f_fin') <span class="text-danger">{{ $message }}</span> @enderror
-                            @endif 
+                            @endif
                         </div>
                         <div class="col-12 mt-2">
                             <label for="linea">Línea<small class="text-danger">*</small> </label>
                             <select class="form-control" name="id_linea" aria-label=".form-select-lg example">
-                                <option value="{{old('id_linea') ?? $protocolo->id_linea}}" selected disable>{{$protocolo->linea->descripcion_l}}</option>
+                              {{--  <option value="{{old('id_linea') ?? $protocolo->id_linea}}" selected disable>{{$protocolo->linea->descripcion_l}}</option>--}}
                                 @foreach($datosLineas as $lineas)
-                                <option value="{{$lineas->id_linea}}">{{$lineas->descripcion_l}}</option>
+                                <option value="{{$lineas->id_linea}}" {{(old('id_linea') == $date)||($protocolo->linea->descripcion_l==$lineas->id_linea)? "selected":""}}>{{$lineas->descripcion_l}}</option>
                                 @endforeach
                             </select>
                             @if(old("id_protocolo")==$protocolo->id_protocolo)
                                 @error('id_linea') <span class="text-danger">{{ $message }}</span> @enderror
-                            @endif 
+                            @endif
                         </div>
                         <div class="col-12 mt-2">
                             <label for="resumen">Resumen<small class="text-danger">*</small> </label>
@@ -61,7 +73,7 @@
                         </div>
                     </div>
                 </div>
-                    <div class="modal-footer">   
+                    <div class="modal-footer">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary">Guardar</button>
                 </div>

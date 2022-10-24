@@ -12,6 +12,7 @@ class CreateInvActividadesTable extends Migration
             $table->bigIncrements('id_actividad');
             $table->bigInteger('id_protocolo')->unsigned()->index();
             $table->string('descripcion', 250);
+            $table->string('etiqueta', 50);
             $table->date('f_inicial');
             $table->date('f_final');
             $table->double('monto_solicitado', 8 , 2);
@@ -24,7 +25,7 @@ class CreateInvActividadesTable extends Migration
                     ->onUpdate('cascade')->onDelete('cascade');
         });
     }
-    
+
     public function down()
     {
         Schema::dropIfExists('inv_actividades');

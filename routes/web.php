@@ -18,18 +18,22 @@ Route::get('/', function () {
 });
 
 Auth::routes();
+//Planeaciones
 Route::resource('plan-producto',App\Http\Controllers\PlanProductoController::class);
 Route::resource('plan-subtemas',App\Http\Controllers\PlanSubtemaController::class);
 Route::resource('plan-estrategias',App\Http\Controllers\PlanEstrategiaController::class);
 // Route::resource('informes',App\Http\Controllers\InformeController::class);
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-
+//investigacion View
 Route::post('investigacion-g-documento/{investigacion_g_documento}', [App\Http\Controllers\Investigacion\InvDocumentoController::class, 'download'])->name('investigacion-g-documento.download');
 Route::get('investigacion-r-evaluacionprot', [App\Http\Controllers\Investigacion\InvComiteController::class, 'evaluacionProtocolo'])->name('investigacion-r-evaluacionprot.evaluacionProtocolo');
 Route::get('investigacion-g-actividades/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvActividadController::class, 'actividades'])->name('investigacion-g-actividades.protocolo');
+
+Route::get('investigacion-g-pdf/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvActividadController::class, 'pdf'])->name('investigacion-g-pdf.protocolo');
 Route::post('investigacion-g-protocolo/investigador/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadores'])->name('investigacion-g-protocolo.investigadores');
 Route::post('investigacion-g-protocolo/investigador-destroy/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorDestroy'])->name('investigacion-g-protocolo.investigador-destroy');
 
+//Investigacion Controller
 Route::resource('investigacion-jd-valor',App\Http\Controllers\Investigacion\InvValorController::class);
 Route::resource('investigacion-jd-aspecto',App\Http\Controllers\Investigacion\InvAspectoController::class);
 Route::resource('investigacion-jd-linea',App\Http\Controllers\Investigacion\InvLineaController::class);

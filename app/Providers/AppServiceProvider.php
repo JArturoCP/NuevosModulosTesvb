@@ -29,6 +29,7 @@ class AppServiceProvider extends ServiceProvider
         /* Funciones para generar fechas en español*/
         Carbon::setLocale('es');
         Carbon::setUTF8(true);
-        setlocale(LC_ALL, 'es_MX', 'es', 'ES');  
+        setlocale(LC_ALL, 'es_MX', 'es', 'ES');
+
     }
 }

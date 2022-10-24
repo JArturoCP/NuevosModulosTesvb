@@ -20,6 +20,7 @@
                                     <th class="text-center">Fecha de inicio</th>
                                     <th class="text-center">Fecha de finalizacion</th>
                                     <th class="text-center">Monto Solicitado</th>
+                                    <th class="text-center">Evidencia Comprobatoria</th>
                                     <th class="text-center">
                                         @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                                             Acciones
@@ -35,30 +36,41 @@
                                         <td class="text-center text-primary">{{ $actividad->f_inicial}}</td>
                                         <td class="text-center text-primary">{{ $actividad->f_final }}</td>
                                         <td class="text-center">$ {{ $actividad->monto_solicitado }}.00</td>
+                                        <td class="text-center"> {{ $actividad->etiqueta}}</td>
                                         <td>
                                             @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                                                 <div class="row justify-content-center">
+                                                        {{--<div class="m-2 ">
+                                                            @include('investigacion.componentes.documentos-actividades',
+                                                                ['modal' => 'documento-actividades-'.$actividad->id_actividad,
+                                                                'propietario_id' => $actividad->id_actividad,
+                                                                'propietario_type' => 'App\Models\investigacion\InvActividad',
+                                                                'propietario' => $actividad,
+                                                                'class_boton' => 'btn-sm',
+                                                                'evaluacion' => false])
+                                                        </div>--}}
                                                     <div class="m-2">
                                                         <button type="button" data-toggle = "modal" data-target = "#modal-edit{{ $actividad->id_actividad}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
                                                             <i class="far fa-edit"></i>
                                                         </button>
-                                                        @include("investigacion.actividades.edit",['mes'=>$mes['mes']])
+                                                        @include("investigacion.actividades.edit",['mes'=>$mes])
                                                     </div>
                                                     <div class="m-2">
                                                         <form action="{{route('investigacion-g-actividad.destroy',$actividad->id_actividad)}}" method="POST" class="eliminar-actividad">
                                                             @csrf
                                                             @method('DELETE')
-                                                            <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                                            <button type="submit" class="btn btn-danger btn-sm " title="Eliminar"><i class="fas fa-trash-alt"></i></button>
                                                         </form>
                                                     </div>
+
                                                 </div>
                                             @endif
+
                                         </td>
                                     </tr>
                                 @endforeach
                             </tbody>
                         </table>
-
                     </div>
                 </div>
             </div>
@@ -75,3 +87,15 @@
         </div>
     </div>
 </div>
+
+{{--@if($errors->any() && old("propietario_id"))
+    @push("scripts")
+        <script type="text/javascript">
+            new bootstrap.Modal(document.getElementById('documento-convocatoria-{{old("propietario_id")}}')).show();
+        </script>
+    @endpush
+@endif--}}
+@section('js')
+    <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+
+@endsection

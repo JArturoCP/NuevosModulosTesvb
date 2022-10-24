@@ -6,18 +6,18 @@
 
 @section('css')
     <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" > 
+    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" >
 @endsection
 
 @section('content')
 
 <div class="col-sm-12 col-md-12 text-right mb-2">
-    <button type="button"  data-toggle="modal" title="Agregar nuevo protocolo" data-toggle="modal" data-target="#modal-protocolo" class="btn btn-primary btn-rounded btn-icon">
+    <button type="button" id="botonmodal_protocolo" data-toggle="modal" title="Agregar nuevo protocolo"  data-target="#modal-protocolo" class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
-</div> 
+</div>
 
-<div class="row content-wrapper"> 
+<div class="row content-wrapper">
     @foreach ($protocolos as $protocolo)
         <div class="col-md-4 mb-5">
             <div class="card card-user border-bottom-primary" >
@@ -34,33 +34,38 @@
                     @else
                         <h5><span class="h2 p-2 text-white badge bg-secondary">Registrado</span></h5>
                     @endif
+
                     </div>
 
                     <div class="row no-gutters align-items-center mt-2">
                         <div class="col mr-2">
                             <h4 class="title mt-3 text-primary">{{$protocolo->titulo}}</h4>
-                            <div class="text-md text-primary mb-1">Clave registro: 
+                            <div class="text-md text-primary mb-1">Clave registro:
                                 <span class="text-md mb-0 mr-3 text-secondary">{{$protocolo->clave_registro}}</span>
                             </div>
-                            <div class="text-md text-primary mb-1">Linea: 
+                            <div class="text-md text-primary mb-1">Linea:
                                 <span class="text-md mb-0 mr-3 text-secondary">{{$protocolo->linea->descripcion_l}}</span>
                             </div>
-                            <div class="text-md  text-primary mb-1">Fecha inicio: 
+                            <div class="text-md  text-primary mb-1">Fecha inicio:
                                 <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</span>
                             </div>
-                            <div class="text-md  text-primary mb-1">Fecha termino: 
+                            <div class="text-md  text-primary mb-1">Fecha termino:
                                 <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($protocolo->f_fin))}}</span>
                             </div>
-                            <div class="text-md  text-primary mb-1">Resumen: 
+                            <div class="text-md  text-primary mb-1">Resumen:
                                 <span class="text-md mb-0 mr-3  text-secondary">{{$protocolo->resumen}}</span>
                             </div>
                         </div>
-                    </div>       
+                    </div>
                 </div>
 
                 <div class="card-footer">
                     <div class="justify-content-end row">
                         <!--Botones-->
+                        <a href="#" data-toggle = "modal" data-target = "#modal-tarjeta-tecnica-{{$protocolo->id_protocolo}}" title="Tarjeta Técnica" class="btn btn-light position-relative mx-1">
+                            <i class="fas fa-tasks"></i>
+                        </a>
+                        @include("investigacion.protocolos.tarjeta-tecnica")
                         <a href="#" data-toggle = "modal" data-target = "#modal-productos-esperados-{{$protocolo->id_protocolo}}" title="Productos esperados" class="btn btn-success position-relative mx-1">
                             <i class="fas fa-bookmark text-light">
                             @if($protocolo->productosEsperados->count() == 0)
@@ -97,7 +102,7 @@
                         <!--End componente documento-->
 
                         @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
-                            <a href="#" data-toggle = "modal" data-target = "#modal-edit-{{$protocolo->id_protocolo}}" title="Editar" class="btn btn-success mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
+                            <a href="#" data-toggle = "modal" data-target = "#modal-edit-{{$protocolo->id_protocolo}}"  title="Editar" class="btn btn-success mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
                             @include("investigacion.protocolos.edit")
                             <form action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}" method="POST" class="eliminar-protocolo">
                                 @csrf
@@ -106,22 +111,22 @@
                             </form>
                         @endif
                     </div>
-                </div>                                          
+                </div>
             </div>
         </div>
     @endforeach
 </div>
 
-@include("investigacion.protocolos.create") 
-
-@if($errors->any() && old("mode")=='producto-esperado-create'))   
+@include("investigacion.protocolos.create")
+@section('validate')
+@if($errors->any() && old("mode")=='producto-esperado-create'))
     @push("scripts")
         <script type="text/javascript">
             new bootstrap.Modal(document.getElementById('modal-productos-esperados-{{old("id_protocolo")}}')).show();
-            new bootstrap.Modal(document.getElementById('modal-productos-esperados')).show();
+            new bootstrap.Modal(document.getElementById('modal-productos-esperados-create-{{old("id_protocolo")}}')).show();
         </script>
     @endpush
-@elseif($errors->any() && (old("id_rol") || old("mode")=='investigador-externo'))   
+@elseif($errors->any() && (old("id_rol") || old("mode")=='investigador-externo'))
     @push("scripts")
         <script type="text/javascript">
             new bootstrap.Modal(document.getElementById('modal-investigadores-{{old("id_protocolo")}}')).show();
@@ -154,16 +159,18 @@
         </script>
     @endpush
 @endif
+@error('documento')
+    @push("scripts")
+        <script type="text/javascript">
+            toastr["error"]("{{$message}}", "Atencion")
+        </script>
 
-@endsection 
+    @endpush
+@enderror
+@endsection
+@endsection
 
 @section('js')
-<script src="{{ mix('/js/app.js') }}"></script>
-<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
-<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
-{!! Toastr::message() !!}
-<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
 
 <script type="text/javascript">
     $('.eliminar-protocolo').submit(function(e){
@@ -176,6 +183,23 @@
             cancelButtonColor: '#d33',
             confirmButtonText: 'Eliminar'
             }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
+
+    $('.editar').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: 'Si modificas la vigencia del proyecto corres el ' +
+                'riesgo de que se borren los productos y actividades asignadas',
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Entendido'
+        }).then((result) => {
             if (result.isConfirmed) {
                 this.submit();
             }
@@ -230,8 +254,24 @@
         })
     });
 
-</script>
+    $(function(){
 
+        const $modal_protocolo = $('#modal-protocolo');
+        const $botonmodal_protocolo = $('#botonmodal_protocolo');
+
+        $botonmodal_protocolo.on('click',function (){
+            $modal_protocolo.modal('show');
+        });
+
+        $modal_protocolo.on('hidden.bs.modal', function (event) {
+            const $formulario = $modal_protocolo.find('form');
+            //console.log($formulario);
+            $formulario[0].reset();
+        });
+
+    });
+
+</script>
 @endsection
 
 

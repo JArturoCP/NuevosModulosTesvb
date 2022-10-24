@@ -2,23 +2,29 @@
 
 namespace App\Models\investigacion;
 
+use Carbon\CarbonPeriod;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Carbon\Carbon;
+
 
 class InvProtocolo extends Model
 {
     use HasFactory;
+    use SoftDeletes;
     protected $table="inv_protocolos";
     protected $primaryKey="id_protocolo";
     protected $fillable=['id_convocatoria', 'id_investigador','titulo','resumen','f_inicio','f_fin','id_linea'];
 
     protected $dates=['f_inicio','f_fin'];
-    
+
     static $rules = [
 		'titulo' => 'required',
-        'resumen'=>'required',
+        'resumen'=>'required|max:1000',
         'f_inicio'=>'required',
-        'f_fin'=>'required | after:f_inicio'
+        'f_fin'=>'required | after:f_inicio',
+        'id_linea'=>'required'
     ];
     public function actividades(){
         return $this->hasMany(InvActividad::class, 'id_protocolo');
@@ -65,39 +71,62 @@ class InvProtocolo extends Model
     }
 
     /**
-     * Actividades clasificadas por mes 
-     */ 
+     * Actividades clasificadas por mes
+     */
     public function getactividadesPorMesesAttribute()
     {
         $meses = array("Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre");
 
+        /*
+        $meses = collect();
+        $start_date = Carbon::parse("01-03-2023");
+        $end_date = Carbon::parse("28-02-2025");
+        $periodTwo = CarbonPeriod::create($start_date , $end_date);
+        foreach ($periodTwo as $date)
+        {
+            $first = $date->copy();
+            $first = ($first->firstOfMonth()->isweekDay()?$first:($first->addDay(1)->isweekDay()?$first:($first->addDay(1))));
+            if(($first->format("d-m-Y")==$date->format("d-m-Y")))
+                $meses->push( $date->format('F-Y'));
+        }
+*/
         $actividades = [];
         $numeroDeMeses = $this->f_inicio->diff($this->f_fin);
 
-        for ($i = 0; $i <= $numeroDeMeses->m; $i++) {
+        for ($i = 0; $i <= ($numeroDeMeses->m+($numeroDeMeses->y*12)); $i++) {
             //Regresa fecha proximo mes
             $fechaProximoMes = strtotime ('+'.$i.' month', strtotime($this->f_inicio));
-            $mesEnEspañol = $meses[date('n', $fechaProximoMes)-1];
-
-            $actividades_mes = $this->actividades()->whereMonth('f_final', date('m', $fechaProximoMes))->get();
+            $mesEnEspanol = $meses[date('n', $fechaProximoMes)-1]."-".date('Y', $fechaProximoMes);
+            $actividades_mes = $this->actividades()->whereMonth('f_final', date('m', $fechaProximoMes))
+                ->whereYear("f_final", date("Y", $fechaProximoMes))->get();
 
             // Guarda actividades correspondientes al mes
-            $actividades[$mesEnEspañol]['actividades'] = $actividades_mes;
-            $actividades[$mesEnEspañol]['mes'] = $mesEnEspañol;
-            $actividades[$mesEnEspañol]['numero_actividades'] = $actividades_mes->count();
-            $actividades[$mesEnEspañol]['monto_total_solicitado'] =$actividades_mes->sum('monto_solicitado');
-        }
+            $actividades[$mesEnEspanol]['actividades'] = $actividades_mes;
+            $actividades[$mesEnEspanol]['mes'] = $mesEnEspanol;
 
+            $actividades[$mesEnEspanol]['numero_actividades'] = $actividades_mes->count();
+            $actividades[$mesEnEspanol]['monto_total_solicitado'] =$actividades_mes->sum('monto_solicitado');
+            $actividades[$mesEnEspanol]['codigo'] = $fechaProximoMes;
+
+            $firstDay = Carbon::parse($fechaProximoMes)->firstOfMonth();
+            $firstDay = ($firstDay->isweekDay()?$firstDay:($firstDay->addDay(1)->isweekDay()?$firstDay:$firstDay->addDay(1)));
+
+            $lastDay = Carbon::parse($fechaProximoMes)->lastOfMonth();
+            $lastDay = ($lastDay->isWeekday()?$lastDay:($lastDay->subDay(1)->isweekDay()?$lastDay:$lastDay->subDay(1)));
+            $actividades[$mesEnEspanol]['f_inicio'] = $firstDay->format("Y-m-d");
+            $actividades[$mesEnEspanol]['f_fin'] = $lastDay->format("Y-m-d");
+
+        }
         return $actividades;
     }
 
     /**
-     * Registro de actividades clasificadas por mes completo 
-     */ 
+     * Registro de actividades clasificadas por mes completo
+     */
     public function getactividadesPorMesesRegistradasAttribute()
     {
         $actividadesPorMeses = $this->actividadesPorMeses;
-        
+
         foreach ($actividadesPorMeses as $mes){
             if(count($mes['actividades']) == 0)
                 return false;

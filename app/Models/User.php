@@ -95,10 +95,12 @@ class User extends Authenticatable
         if($this->rolesInvestigador()->where('id_rol',3)->first() != null){
 
             $protocolos = $this->rolesInvestigador()->where('id_rol',3)->first()->responsableProtocolos;
-            
+
+
             foreach($protocolos as $protocolo)
             {
-                if($protocolo->investigadores->count() == null || $protocolo->productosEsperados->count() == null || $protocolo->documento->count() == null || $protocolo->actividadesPorMesesRegistradas == false)
+               // dd($protocolo->documento);
+                if($protocolo->investigadores->count() == null || $protocolo->productosEsperados->count() == null || $protocolo->documento == null || $protocolo->actividadesPorMesesRegistradas == false)
                 {
                     $registro[$protocolo->titulo]['protocolo'] = $protocolo->titulo;
 
@@ -107,8 +109,8 @@ class User extends Authenticatable
 
                     if($protocolo->productosEsperados->count() == null)
                         $registro[$protocolo->titulo]['productos'] = 'Productos Esperados';
-                    
-                    if($protocolo->documento->count() == null)
+
+                    if($protocolo->documento == null)
                         $registro[$protocolo->titulo]['documento'] = 'Cargar documento';
 
                     if($protocolo->actividadesPorMesesRegistradas == false)

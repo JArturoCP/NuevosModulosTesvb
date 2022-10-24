@@ -12,7 +12,7 @@
             <div class="modal-body px-2 mb-3">
                 @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                     <div class="col-sm-12 col-md-12 text-right mb-2">
-                        <button type="button"  data-toggle="modal" data-target="#modal-productos-esperados" class="btn btn-primary btn-rounded btn-icon">
+                        <button type="button"  data-toggle="modal" data-target="#modal-productos-esperados-create-{{$protocolo->id_protocolo}}" class="btn btn-primary btn-rounded btn-icon">
                             <i class="fas fa-plus-circle"></i> Agregar
                         </button>
                     </div>
@@ -32,9 +32,9 @@
                                                 <button type="submit" class="btn btn-danger btn-sm mx-1" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
                                             </form>
                                         @endif
-                                </div>  
+                                </div>
                                 <div class="h5 mb-0 mr-3 font-weight-bold text-800">{{$producto->descripcion_pe}}</div>
-                                <p class="mb-0">Fecha de entrega: {{$producto->pivot->fecha}}</p>
+                                <p class="mb-">Fecha de entrega: {{date("d-m-Y",strtotime($producto->pivot->fecha))}}</p>
 
                                 <p class="mb-0">Evidencias validas:</p>
                                 <ul>
@@ -45,11 +45,24 @@
                             </div>
                         </div>
                     </div>
+
                     @empty
                         <p class="text-center">Sin registros por mostrar<p>
                     @endforelse
+
                 </div>
             </div>
         </div>
     </div>
 </div>
+@push("scripts")
+
+    @if(Session::has("open_modal_protprod"))
+        @if(Session::get("open_modal_protprod")==$protocolo->id_protocolo)
+            <script type="text/javascript">
+                new bootstrap.Modal(document.getElementById('modal-productos-esperados-{{$protocolo->id_protocolo}}')).show();
+            </script>
+        @endif
+
+    @endif
+@endpush
