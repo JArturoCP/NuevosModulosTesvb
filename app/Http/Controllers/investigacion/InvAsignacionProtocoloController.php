@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\investigacion;
 use App\Http\Controllers\Controller;
 
+use App\Models\investigacion\InvComite;
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvAsignaeva;
 use App\Models\investigacion\InvInvestigador;
@@ -24,16 +25,23 @@ class InvAsignacionProtocoloController extends Controller
      */
     public function index()
     {
-        $protocolos = InvProtocolo::doesntHave('asignacionEvaluacion')->get();
-        $investigadores = InvInvestigador::where('id_rol', 2)->get();
+        //$comite = InvInvestigador::where('id_rol','2')->get();
+        //$comite_count = $comite->asignacionEvaluacion->count();
+        $SinAsignar = InvProtocolo::doesntHave('asignacionEvaluacion')->get();
+        $protocolos = InvProtocolo::all();
+        $investigadores = InvComite::where('vigencia_fin','>=', now())->get();
 
+        //$investigadores = InvInvestigador::where('id_rol', 3)->get();
+        //dd($investigadores);
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
         ];
         return view('investigacion.asignacion-protocolos.index',
-                    ['breadcrumbs' => $breadcrumbs, 
+                    ['breadcrumbs' => $breadcrumbs,
                     'protocolos' => $protocolos,
-                    'investigadores' => $investigadores
+                    'SinAsignar' => $SinAsignar,
+                    'investigadores' => $investigadores,
+                    //'$comite_count' => $comite_count
                 ]);
     }
 
@@ -58,19 +66,20 @@ class InvAsignacionProtocoloController extends Controller
      */
     public function store(Request $request)
     {
+       // dd($request->all());
         $request->validate([
             'id_investigador' => 'required'
-        ]); 
+        ]);
 
         InvAsignaeva::create([
             'propietario_id' => $request->id_protocolo,
             'propietario_type' => 'App\Models\investigacion\InvProtocolo',
             'id_investigador' => $request->id_investigador
         ]);
-        
+
         Toastr::success('El protocolo ha sido asignado correctamente','Exito');
 
-        return redirect()->back(); 
+        return redirect()->back();
     }
 
     /**

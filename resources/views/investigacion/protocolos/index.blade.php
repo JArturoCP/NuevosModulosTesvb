@@ -19,10 +19,10 @@
 
 <div class="row content-wrapper">
     @foreach ($protocolos as $protocolo)
-        <div class="col-md-4 mb-5">
+        <div class="col-md-4 mb-5 ">
             <div class="card card-user border-bottom-primary" >
                 <div  class="card-body" title="{{$protocolo->titulo}}">
-                    <div class="text-right ">
+                    <div class="text-right">
                     @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                         @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
                             <h5><span class="h2 p-2 text-white badge bg-primary">Aceptado</span></h5>
@@ -59,13 +59,15 @@
                     </div>
                 </div>
 
-                <div class="card-footer">
+                <div class="card-footer {{--{{$protocolo->registroCmpleto ? '' : 'bg-gradient-danger'}}--}}">
                     <div class="justify-content-end row">
                         <!--Botones-->
                         <a href="#" data-toggle = "modal" data-target = "#modal-tarjeta-tecnica-{{$protocolo->id_protocolo}}" title="Tarjeta Técnica" class="btn btn-light position-relative mx-1">
                             <i class="fas fa-tasks"></i>
                         </a>
                         @include("investigacion.protocolos.tarjeta-tecnica")
+
+
                         <a href="#" data-toggle = "modal" data-target = "#modal-productos-esperados-{{$protocolo->id_protocolo}}" title="Productos esperados" class="btn btn-success position-relative mx-1">
                             <i class="fas fa-bookmark text-light">
                             @if($protocolo->productosEsperados->count() == 0)
@@ -84,6 +86,7 @@
                         </a>
                         @include("investigacion.protocolos.investigadores")
 
+
                         <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}" class="btn btn-primary position-relative" >
                             <i class="material-icons" title="Actividades"><i class="fas fa-clipboard"></i>
                             @if($protocolo->actividadesPorMesesRegistradas == false)
@@ -91,7 +94,7 @@
                             @endif
                             </i>
                         </a>
-
+                        {{--
                         <!--Componente documento-->
                         @include('investigacion.componentes.documentos',
                             ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
@@ -99,7 +102,7 @@
                                 'propietario_type' => 'App\Models\investigacion\InvProtocolo',
                                 'propietario' => $protocolo,
                                 'evaluacion' => true])
-                        <!--End componente documento-->
+                        <!--End componente documento-->--}}
 
                         @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                             <a href="#" data-toggle = "modal" data-target = "#modal-edit-{{$protocolo->id_protocolo}}"  title="Editar" class="btn btn-success mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
@@ -118,6 +121,8 @@
 </div>
 
 @include("investigacion.protocolos.create")
+
+
 @section('validate')
 @if($errors->any() && old("mode")=='producto-esperado-create'))
     @push("scripts")

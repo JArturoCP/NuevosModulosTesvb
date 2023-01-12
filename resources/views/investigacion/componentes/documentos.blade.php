@@ -3,7 +3,7 @@
     @if($evaluacion && $propietario->asignacionEvaluacion != null)
         <form method="POST" action="{{ route('investigacion-g-documento.download', $propietario->documento->id_documento) }}">
             {{ csrf_field() }}
-            <button type="submit" class="btn btn-info mx-1 {{$class_boton ?? ''}}" title="Descargar">
+            <button type="submit" class="btn btn-info mx-1 {{$class_boton ?? ''}}" title="Protocolo">
                 <i class="far fa-file-pdf"></i>
             </button>
         </form>
@@ -28,7 +28,7 @@
         </div>
     @endif
 @else
-    <button  data-toggle = "modal" data-target = "#{{$modal}}"  data-placement="bottom" title="Documento" type="button" class="btn btn-info position-relative mx-1 {{$class_boton ?? ''}}">
+    <button  data-toggle = "modal" data-target = "#{{$modal}}"  data-placement="bottom" title="Evidencia Comprobatoria" type="button" class="btn btn-info position-relative mx-1 {{$class_boton ?? ''}}">
         <i class="far fa-file-pdf">
             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
         </i>
@@ -39,7 +39,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">
-                        <h5 class="modal-title">Documento</h5>
+                        <h5 class="modal-title">Cargar Documento</h5>
                         <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>

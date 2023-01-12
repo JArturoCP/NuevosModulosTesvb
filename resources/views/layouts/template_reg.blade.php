@@ -17,22 +17,23 @@
 
     <!-- Styles -->
   <link href="{{ asset('css/sb-admin-2.min.css') }}" rel="stylesheet">
-  
+
 </head>
 <body>
-    
+
         <div class="container-scroller">
             <!-- partial:partials/_navbar.html -->
             <nav class="navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
                 <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
-                    <a class="navbar-brand brand-logo mr-5" href="# "><img src="images/2.png" class="img1" alt="Tesvb" style="width:1720px; height:50px;"/></a>
-               
+                    <a class="navbar-brand brand-logo mr-5" href="# "><img src="images/2.png" class="img1" alt="Tesvb" style="width:1700px; height:50px;"/></a>
+
                 </div>
+
                 <div class="navbar-menu-wrapper d-flex align-items-center justify-content-end">
 
-                   
+
                     <ul class="navbar-nav navbar-nav-right">
-                   
+
                             <li class="nav-item nav-profile dropdown">
                                     <div >
                                         <ul class="navbar-nav ml-auto">
@@ -52,7 +53,7 @@
                                                         @else
                                                         <li class="nav-item dropdown">
                                                             <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                                                Auth::user()->name
+                                                                Auth::user()->name  fedgrd
                                                             </a>
 
                                                             <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
@@ -67,9 +68,9 @@
                                                                 </form>
                                                             </div>
                                                         </li>
-                                                        
+
                                                 @endguest
-                                        </ul>   
+                                        </ul>
                                     </div>
                             </li>
                             </div>
@@ -77,32 +78,32 @@
             <main class="py-4">
             @yield('content')
         </main>
-            <footer class="footer">  
+            <footer class="footer">
                     <div class="media-container-row mbr-white" style="font-family:Roboto,'Opens Sans', sans-serif">
                             <div class="col-sm-6 copyright">
-                            <img class="tec_ed" src="images/tec_ed.png"  >   
-                          
+                            <img class="tec_ed" src="images/tec_ed.png"  >
+
                             <strong class="mbr-texto mbr-fonts-style display-7" style=" color:white">Institucion</strong>
                                 <p class="mbr-texto_2 mbr-fonts-style display-7" style=" color:white" >Tecnológico de Estudios Superiores Valle de Bravo | Gobierno Del Estado De México    </p>   <br><br>
-                            
+
                                 <strong class="mbr-texto mbr-fonts-style display-7" style=" color:white"> Dirección</strong>
-                                
+
                             <p class="mbr-texto_2 mbr-fonts-style display-7" style=" color:white">Km. 30, Carretera Federal Monumento Valle de Bravo, San Antonio de la Laguna, 51200 Valle de Bravo, Méx.<p><br>
-                            
-                            
+
+
                                 <p class="mbr-texto_3 mbr-fonts-style display-7" style=" color:white">Algunos Derechos Reservados 2011 Gobierno del Estado de México | Dudas y comentarios Webmaster</p>
                                  </div>
                         </div>
                     </div>
-             </footer> 
+             </footer>
             <!-- main-panel ends -->
-            </div>  
+            </div>
         </div>
-        
-               
 
-                
-                
+
+
+
+
 </body>
 
 </html>

@@ -6,7 +6,7 @@
 
 @section('css')
     <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" > 
+    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" >
 @endsection
 
 @section('content')
@@ -14,10 +14,11 @@
     <button type="button"  data-toggle="modal" data-target="#modal-comite" class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
-</div> 
+</div>
+En el controlador falta consultar los datos de manera dinamica de acuerdo al periodo
 
-<div class="row"> 
-    @foreach ($comite_investigacion as $investigador)
+<div class="row">
+   @foreach ($comite_investigacion as $investigador)
         <div class="col-xl-4 col-md-4 mb-4">
             <div class="card border-left-primary shadow h-100 py-2">
                 <div class="card-body">
@@ -27,29 +28,36 @@
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+
                         </form>
+
                     </div>
-                        
-                    </div>  
+                    <div class="mx-1">
+                        <button type="button" data-toggle = "modal" data-target = "#modal-edit-investigador{{ $investigador->id_ivestigador }}"  data-placement="bottom" title="Editar" class="btn btn-sm btn-success">
+                            <i class="far fa-edit"></i>
+                        </button>
+                    </div>
+
+                    </div>
                     <div class="row no-gutters align-items-center mt-2">
                         <div class="col mr-2">
-                            <div class="text-md  text-primary mb-1">Nombre: 
-                                <span class="text-md mb-0 mr-3  text-secondary">{{$investigador->user->informacionPersonal->nombre ?? 'w'}}</span>
+                            <div class="text-md  text-primary mb-1">Nombre:
+                                <span class="text-md mb-0 mr-3  text-secondary">{{$investigador->investigador->user->name ?? 'Sin registros'}}</span>
                             </div>
                             <div class="text-md  text-primary mb-1">Carrera:
-                                <span class="text-md mb-0 mr-3  text-secondary">{{$investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre}}</span>
+                                <span class="text-md mb-0 mr-3  text-secondary">{{$investigador->investigador ? $investigador->investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre : 'Sin registros'}}</span>
                             </div>
-                            <div class="text-md text-primary mb-1">Periodo: 
-                                <span class="text-md mb-0 mr-3 text-secondary">{{$investigador->periodo->periodo}}</span>
+                            <div class="text-md text-primary mb-1">Periodo:
+                                <span class="text-md mb-0 mr-3 text-secondary">{{$investigador->vigencia_inicio}} a {{$investigador->vigencia_fin}}</span>
                             </div>
                         </div>
-                    </div>       
+                    </div>
                 </div>
             </div>
         </div>
-    @endforeach
+   @endforeach
 </div>
-
+@include("investigacion.comite.edit")
 @include("investigacion.comite.create")
 
 @if($errors->any())
@@ -66,7 +74,6 @@
 @section('js')
 <script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
 <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
-{!! Toastr::message() !!}
 <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
 

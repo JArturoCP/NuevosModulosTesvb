@@ -28,6 +28,7 @@
                         </div>
                         <div class="col-6 mt-2">
                             <label for="date">Fecha de inicio<small class="text-danger">*</small> </label>
+
                             <select class="form-control" name="f_inicio" aria-label="Default select example" value="{{old('f_inicio') ?? ''}}">
                                 @foreach($datesStart as $date)
                                     <option value="{{$date}}" selected >{{$date}}</option>
@@ -35,11 +36,13 @@
                                 @endforeach
                             </select>
                             @if(old("mode")=='create')
+
                                 @error('f_inicio') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
                         <div class="col-6 mt-2">
                             <label for="date"> Fecha fin<small class="text-danger">*</small> </label>
+
                             <select class="form-control" name="f_fin" aria-label="Default select example" value="{{old('f_fin') ?? ''}}">
                                {{-- <option value="{{old('f_fin') ?? $protocolo->f_fin}}" selected disabled>{{$protocolo->f_fin->format('d-m-Y')}}</option>--}}
 
@@ -49,6 +52,7 @@
                                 @endforeach
                             </select>
                             @if(old("mode")=='create')
+
                                 @error('f_fin') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
@@ -58,6 +62,7 @@
                               {{--  <option value="{{old('id_linea') ?? $protocolo->id_linea}}" selected disable>{{$protocolo->linea->descripcion_l}}</option>--}}
                                 @foreach($datosLineas as $lineas)
                                 <option value="{{$lineas->id_linea}}" {{(old('id_linea') == $date)||($protocolo->linea->descripcion_l==$lineas->id_linea)? "selected":""}}>{{$lineas->descripcion_l}}</option>
+
                                 @endforeach
                             </select>
                             @if(old("id_protocolo")==$protocolo->id_protocolo)

@@ -17,14 +17,21 @@
                 <form action="">
                     <div class="row">
                         <div class="col-12">
-                            <label for="date">Descripción<small class="text-danger">*</small> </label>  
+                            <label for="date">Clave de la Linea<small class="text-danger">*</small> </label>
+                            <input type="text" name="clave_linea" class="form-control" placeholder="Escribe el texto">
+                            @if (old("mode")=='create')
+                                @error('clave_linea')<div class="text-danger">{{$message}}</div>@enderror
+                            @endif
+                        </div>
+                        <div class="col-12">
+                            <label for="date">Descripción<small class="text-danger">*</small> </label>
                             <input type="text" name="descripcion_l" class="form-control" placeholder="Escribe el texto">
                             @if (old("mode")=='create')
                                 @error('descripcion_l')<div class="text-danger">{{$message}}</div>@enderror
                             @endif
                         </div>
                     </div>
-                    <label for="date">Carrera<small class="text-danger">*</small> </label>  
+                    <label for="date">Carrera<small class="text-danger">*</small> </label>
                     <select class="form-control" name="id_carrera" aria-label="Default select example">
                         <option value="" selected disable>Selecciona una carrera</option>
                         @foreach($carreras as $carrera)

@@ -5,7 +5,7 @@
 @endsection
 @section('css')
     <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" > 
+    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" >
 @endsection
 
 
@@ -13,13 +13,14 @@
 <div class="col-sm-12 col-md-12 text-right mb-2">
     <button type="button"  data-toggle="modal" data-target="#modal_lineas" class="btn btn-success btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
-    </button> 
+    </button>
 </div>
 <div class="content-wrapper m-4">
     <table id="table-lineas" class="table table-striped hover" style="width:100%">
         <thead>
             <tr>
                 <th class="text-center">#</th>
+                <th>Clave de la Linea</th>
                 <th>Descripción de la línea</th>
                 <th class="text-center">Carrera</th>
                 <th class="text-center">Acciones</th>
@@ -30,6 +31,7 @@
             @foreach ($lineas as $linea)
             <tr>
                 <td>{{ $loop->iteration}}</td>
+                <td>{{ $linea->clave_linea }}</td>
                 <td>{{ $linea->descripcion_l }}</td>
                 <td>{{ $linea->carrera->nombre}}</td>
                 <td>
@@ -45,9 +47,9 @@
                             <button type="button" data-toggle = "modal" data-target = "#modal_edit_lineas{{ $linea->id_linea}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
                                 <i class="far fa-edit"></i>
                             </button>
-                            </div>  
-                            </div>                  
-                            @include("investigacion.lineas.edit") 
+                            </div>
+                            </div>
+                            @include("investigacion.lineas.edit")
                         </div>
                     </div>
                 </td>
@@ -58,7 +60,7 @@
 </div>
 
 @include("investigacion.lineas.create")
-    
+
 @if($errors->any() && old("id_linea"))
     @push("scripts")
         <script type="text/javascript">
@@ -78,7 +80,6 @@
 @section('js')
 <script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
 <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
-{!! Toastr::message() !!}
 <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
 <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
@@ -112,8 +113,8 @@
             }
         })
     });
-    
-    
+
+
 </script>
 @endsection
 

@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Schema;
 
 class CreateInvEvaluacionesTable extends Migration
 {
-    
+
     public function up()
     {
         Schema::create('inv_evaluaciones', function (Blueprint $table) {

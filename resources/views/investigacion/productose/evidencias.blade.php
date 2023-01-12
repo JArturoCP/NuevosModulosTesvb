@@ -14,10 +14,10 @@
                     <button type="button"  data-toggle="modal" data-target="#modal-evidencia{{$producto->id_productose}}" class="btn btn-primary btn-rounded btn-icon">
                         <i class="fas fa-plus-circle"></i> Agregar
                     </button>
-                </div> 
+                </div>
                 <div class="col-12 mt-3">
                     <div class="col-11 h5 mb-0 text-primary mb-2">
-                        Evidencias
+                        Documento comprobatorio
                     </div>
 
                     <div class="table-wrapper-scroll-y my-custom-scrollbar">

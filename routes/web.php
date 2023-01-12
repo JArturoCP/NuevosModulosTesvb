@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InvValoresController;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -27,11 +28,20 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 //investigacion View
 Route::post('investigacion-g-documento/{investigacion_g_documento}', [App\Http\Controllers\Investigacion\InvDocumentoController::class, 'download'])->name('investigacion-g-documento.download');
 Route::get('investigacion-r-evaluacionprot', [App\Http\Controllers\Investigacion\InvComiteController::class, 'evaluacionProtocolo'])->name('investigacion-r-evaluacionprot.evaluacionProtocolo');
+
+Route::get('investigacion-r-estructura/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'estructura'])->name('investigacion-r-estructura.evaluacionProtocolo');
+Route::post('investigacion-r-estructura/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'evaluador'])->name('investigacion-r-estructura.evaluacionSave');
+
+Route::get('investigacion-g-cronograma/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'cronograma'])->name('investigacion-g-cronograma.cronograma');
+
 Route::get('investigacion-g-actividades/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvActividadController::class, 'actividades'])->name('investigacion-g-actividades.protocolo');
 
 Route::get('investigacion-g-pdf/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvActividadController::class, 'pdf'])->name('investigacion-g-pdf.protocolo');
 Route::post('investigacion-g-protocolo/investigador/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadores'])->name('investigacion-g-protocolo.investigadores');
+Route::post('investigacion-g-protocolo/investigador-estudiante/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorestudiante'])->name('investigacion-g-protocolo.investigadorestudiante');
 Route::post('investigacion-g-protocolo/investigador-destroy/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorDestroy'])->name('investigacion-g-protocolo.investigador-destroy');
+Route::post('investigacion-g-protocolo/investigador-estudiante-destroy/{id_inv_estu}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorestudianteDestroy'])->name('investigacion-g-protocolo.investigador-estudiante-destroy');
+
 
 //Investigacion Controller
 Route::resource('investigacion-jd-valor',App\Http\Controllers\Investigacion\InvValorController::class);
@@ -50,3 +60,4 @@ Route::resource('investigacion-jd-comite', App\Http\Controllers\Investigacion\In
 Route::resource('investigacion-jd-asignacionprot', App\Http\Controllers\Investigacion\InvAsignacionProtocoloController::class);
 Route::resource('investigacion-g-documento', App\Http\Controllers\Investigacion\InvDocumentoController::class);
 Route::resource('investigacion-g-investigador-e', App\Http\Controllers\Investigacion\InvInvestigadorexternoController::class);
+

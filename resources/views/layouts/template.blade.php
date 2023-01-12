@@ -14,7 +14,7 @@
         rel="stylesheet">
     <!-- Custom styles for this template-->
     <link href="{{asset('css/sb-admin-2.min.css')}}" rel="stylesheet">
-    <link href="{{asset('css/style.css')}}" rel="stylesheet">
+    <link href="{{asset('style.css')}}" rel="stylesheet">
 
     @yield('css')
 
@@ -30,9 +30,9 @@
             <!-- Main Content -->
             <div id="content">
                 <!-- Topbar -->
-                <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                <nav class="navbar navbar-expand-sm bg-light">
                     <!-- Sidebar Toggle (Topbar) -->
-                    <a class="navbar-brand brand-logo mr-5" href="# "><img src="images/2.png" class="img1" alt="Tesvb" style="width:1500px;  height:50px;"/></a>
+                   {{-- <a class="navbar-brand brand-logo mr-5" href="# "><img src="images/2.png" class="img1" alt="Tesvb" style="width:1500px;  height:50px;"/></a>--}}
 
                     <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
                         <i class="fa fa-bars"></i>
@@ -50,11 +50,11 @@
                                 <a class="dropdown-item" href="{{ route('logout') }}"
                                     onclick="event.preventDefault();
                                                     document.getElementById('logout-form').submit();">
-                                    {{ __('Salir') }}
-                                </a>
-                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                    @csrf
-                                </form>
+                                Cerrar sesión <i class="fas fa-sign-out-alt mx-2"></i>
+                            </a>
+                            <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                @csrf
+                            </form>
                             </div>
                         </li>
                     </ul>
@@ -113,7 +113,7 @@
     </a>
 
     <!-- Bootstrap core JavaScript-->
-    <script src="{{ mix('/js/app.js') }}"></script>
+    {{--<script src="{{ mix('/js/app.js') }}"></script>--}}
 
     <script src="{{asset('libs/jquery/jquery.min.js')}}"></script>
     <script src="{{asset('libs/bootstrap/js/bootstrap.js')}}"></script>

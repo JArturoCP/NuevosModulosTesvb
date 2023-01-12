@@ -23,6 +23,7 @@ class CreateInvProtocolosTable extends Migration
             $table->date("f_inicio");
             $table->date("f_fin");
             $table->string("clave_registro",250)->nullable();
+            $table->boolean('estado')->default(0);
             $table->timestamps();
             $table->softDeletes();
 
@@ -38,7 +39,7 @@ class CreateInvProtocolosTable extends Migration
                     ->references("id_convocatoria")
                     ->on("inv_convocatorias")
                     ->onUpdate('cascade');
-            
+
         });
     }
 

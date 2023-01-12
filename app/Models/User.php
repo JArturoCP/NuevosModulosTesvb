@@ -2,8 +2,10 @@
 
 namespace App\Models;
 
+use App\Models\investigacion\InvEstudiante;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -14,8 +16,7 @@ use App\Models\investigacion\InvInvestigadorexterno;
 
 class User extends Authenticatable
 {
-    use HasApiTokens, HasFactory, Notifiable;
-
+    use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
     /**
      * The attributes that are mass assignable.
      *
@@ -25,6 +26,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'tipo_usuario',
     ];
 
     /**
@@ -58,7 +60,9 @@ class User extends Authenticatable
     public function rolesInvestigador(){
         return $this->hasMany(InvInvestigador::class, 'id_usuario', 'id');
     }
-
+    public function rolesEstudiante(){
+        return $this->hasMany(InvEstudiante::class, 'id_usuario', 'id');
+    }
     public function informacionPersonal(){
         if ($this->tipo_usuario == 1)
             return $this->gnralAlumno();
@@ -69,14 +73,28 @@ class User extends Authenticatable
     /**
      * Retorna el investigador si existe con el rol y periodo solicitado
      */
-    public function investigador($id_rol, $id_periodo){
+    public function investigador($id_periodo){
 
-        $investigador = $this->rolesInvestigador()->where('id_rol',$id_rol)->where('id_periodo',$id_periodo)->first();
+        $investigador = InvInvestigador::where('id_usuario',$this->id)->get();
 
         //si el usuario no cuenta con un rol de investigador en el periodo en curso crea una instancia de investigador
         if($investigador == null){
             $investigador = new InvInvestigador;
-            $investigador->id_rol = $id_rol;
+            //$investigador->id_rol = $id_rol;
+            $investigador->id_periodo = $id_periodo;
+            $investigador->id_usuario = $this->id;
+            $investigador->save();
+        }
+        return $investigador;
+    }
+    public function estudiante($id_periodo){
+
+        $investigador = $this->rolesEstudiante()->where('id_periodo',$id_periodo)->first();
+
+        //si el usuario no cuenta con un rol de investigador en el periodo en curso crea una instancia de investigador
+        if($investigador == null){
+            $investigador = new InvEstudiante();
+            //$investigador->id_rol = $id_rol;
             $investigador->id_periodo = $id_periodo;
             $investigador->id_usuario = $this->id;
             $investigador->save();
@@ -84,7 +102,6 @@ class User extends Authenticatable
 
         return $investigador;
     }
-
     /**
      * Retorna arreglo con los elemtos faltantes a registrar
      */
@@ -92,7 +109,7 @@ class User extends Authenticatable
     {
         $registro = [];
 
-        if($this->rolesInvestigador()->where('id_rol',3)->first() != null){
+        if($this->rolesInvestigador()->first() != null){
 
             $protocolos = $this->rolesInvestigador()->where('id_rol',3)->first()->responsableProtocolos;
 

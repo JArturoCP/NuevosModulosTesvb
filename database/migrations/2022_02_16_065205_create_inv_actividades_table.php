@@ -15,7 +15,7 @@ class CreateInvActividadesTable extends Migration
             $table->string('etiqueta', 50);
             $table->date('f_inicial');
             $table->date('f_final');
-            $table->double('monto_solicitado', 8 , 2);
+            $table->double('monto_solicitado', 8 , 2)->nullable();
             $table->timestamps();
             $table->softDeletes();
 

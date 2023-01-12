@@ -2,7 +2,7 @@
 <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
 <!-- Sidebar - Brand -->
-    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="home">
         <div class="sidebar-brand-icon rotate-n-15">
             <i class="fas fa-school"></i>
         </div>
@@ -36,14 +36,14 @@
                 <!-- <a class="collapse-item" href="{{route('investigacion-g-protprod.index')}}">Protprod</a> -->
                 <h6 class="collapse-header">Administración:</h6>
                 <a class="collapse-item" href="{{route('investigacion-jd-aspecto.index')}}">Aspectos</a>
-                <a class="collapse-item" href="{{route('investigacion-g-convocatoria.index')}}">Cargar convocatora</a>
-                <a class="collapse-item" href="{{route('investigacion-jd-comite.index')}}">Comité investigación</a>
-                <a class="collapse-item" href="{{route('investigacion-jd-informe.index')}}">Informes trimestrales</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-valor.index')}}">Valores</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-resultado.index')}}">Resultados</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-linea.index')}}">Lineas de Investigación</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos esperados</a>
-                <a class="collapse-item" href="{{route('investigacion-jd-resultado.index')}}">Resultados</a>
-                <a class="collapse-item" href="{{route('investigacion-jd-rol.index')}}">Roles</a>
-                <a class="collapse-item" href="{{route('investigacion-jd-valor.index')}}">Valores</a>
+                <a class="collapse-item" href="{{route('investigacion-g-convocatoria.index')}}">Cargar convocatora</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-comite.index')}}">Comité investigación</a>
+                {{--<a class="collapse-item" href="{{route('investigacion-jd-informe.index')}}">Informes trimestrales</a>--}}
+                {{--<a class="collapse-item" href="{{route('investigacion-jd-rol.index')}}">Roles</a>--}}
                 <a class="collapse-item" href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de protocolos</a>
                 <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación de protocolos</a>
             </div>

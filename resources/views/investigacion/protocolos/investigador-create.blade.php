@@ -47,10 +47,10 @@
                     </div>
                     {{--Alumno--}}
                     <div id="collapseAlumno{{$protocolo->id_protocolo}}" class="collapse col-md-12 mt-2" aria-labelledby="headingAlumno" data-parent="#accordion{{$protocolo->id_protocolo}}">
-                        <form method="POST" action="{{ route('investigacion-g-protocolo.investigadores', $protocolo->id_protocolo) }}"  role="form" enctype="multipart/form-data">
+                        <form method="POST" action="{{ route('investigacion-g-protocolo.investigadorestudiante', $protocolo->id_protocolo) }}"  role="form" enctype="multipart/form-data">
                             @csrf
                             <input type="hidden" value="4" name="id_rol">
-                            <input type="hidden" class="id_investigador" name="id_investigador">
+                            <input type="hidden" class="id_investigador" name="id_usuario">
 
                             <label>Alumno investigador<small class="text-danger">*</small></label>
 
@@ -96,22 +96,22 @@
 
 </div>
 @push("scripts")
-  <script type="text/javascript">
+    <script type="text/javascript">
 
-      $(document).ready(function(){
-          $("a[data-dismiss-modal=modal-investigador-create-{{$protocolo->id_protocolo}}").click(function(){
-              $("#modal-investigador-create-{{$protocolo->id_protocolo}}").modal("hide")
-          })
-      })
+        $(document).ready(function(){
+            $("a[data-dismiss-modal=modal-investigador-create-{{$protocolo->id_protocolo}}").click(function(){
+                $("#modal-investigador-create-{{$protocolo->id_protocolo}}").modal("hide")
+            })
+        })
 
 
-      var datasrcAlumno = [
-              @foreach($usuarios_alumnos as $alumno)
-          {label: '{{$alumno->informacionPersonal->nombreCompleto ?? 'Sin registro'}}', value: {{$alumno->id}}},
-          @endforeach
-      ];
+        var datasrcAlumno = [
+                @foreach($usuarios_alumnos as $alumno)
+            {label: '{{$alumno->informacionPersonal->nombreCompleto ?? 'Sin registro'}}', value: {{$alumno->id}}},
+            @endforeach
+        ];
 
-      //console.log(datasrcAlumno);
+        //console.log(datasrcAlumno);
 
         const input_alumno{{$protocolo->id_protocolo}} = new Autocomplete(document.getElementById('inputIdAlumno{{$protocolo->id_protocolo}}'), {
             onSelectItem: ({label, value}) => {
@@ -123,44 +123,44 @@
 
         });
 
-      var datasrcDocente = [
-              @foreach($usuarios_docentes as $docente)
-          {label: '{{$docente->informacionPersonal->nombre ?? 'Sin registro'}}', value: {{$docente->id}}},
-          @endforeach
-      ];
+        var datasrcDocente = [
+                @foreach($usuarios_docentes as $docente)
+            {label: '{{$docente->informacionPersonal->nombre ?? 'Sin registro'}}', value: {{$docente->id}}},
+            @endforeach
+        ];
         //console.log(datasrcDocente);
 
-      const input_docente{{$protocolo->id_protocolo}} = new Autocomplete(document.getElementById('inputIdDocente{{$protocolo->id_protocolo}}'), {
-          onSelectItem: ({label, value}) => {
-              $('.id_investigador').val(value);
-              //console.log("user selected:", label, value);
-          },
-          data: datasrcDocente,
-          //showValue: true,
+        const input_docente{{$protocolo->id_protocolo}} = new Autocomplete(document.getElementById('inputIdDocente{{$protocolo->id_protocolo}}'), {
+            onSelectItem: ({label, value}) => {
+                $('.id_investigador').val(value);
+                //console.log("user selected:", label, value);
+            },
+            data: datasrcDocente,
+            //showValue: true,
 
-      });
+        });
 
     </script>
 
-  {{--
-   <script type="text/javascript">
-        var datasrc = [
-                @foreach($usuarios_docentes as $docente)
-            {label: '{{$docente->informacionPersonal->nombre}}', value: '{{$docente->id}}'},
-            @endforeach
-        ]
-        console.log(datasrc);
+    {{--
+     <script type="text/javascript">
+          var datasrc = [
+                  @foreach($usuarios_docentes as $docente)
+              {label: '{{$docente->informacionPersonal->nombre}}', value: '{{$docente->id}}'},
+              @endforeach
+          ]
+          console.log(datasrc);
 
-        const ac_inv{{$protocolo->id_investigador}} = new Autocomplete(document.getElementById('autocomplete-inv{{$protocolo->id_investigador}}'), {
-            data: datasrc
-        });
-        const ac = new Autocomplete(document.getElementById('autocomplete_one'), {
-            data: datasrc
-        });
-        function myFunction() {
-            document.getElementById("myForm").reset();
-        }
-    </script>--}}
+          const ac_inv{{$protocolo->id_investigador}} = new Autocomplete(document.getElementById('autocomplete-inv{{$protocolo->id_investigador}}'), {
+              data: datasrc
+          });
+          const ac = new Autocomplete(document.getElementById('autocomplete_one'), {
+              data: datasrc
+          });
+          function myFunction() {
+              document.getElementById("myForm").reset();
+          }
+      </script>--}}
 @endpush
 
 

@@ -52,7 +52,8 @@
                         <span class="text-md mb-0 mr-3  text-secondary">$ {{$mes['monto_total_solicitado']}}</span>
                     </div>
                 </div>
-                    <div class="justify-content-end row m-2">
+                @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
+                <div class="justify-content-end row m-2">
                         <button type="button"  data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-5">
                             <i class="fas fa-plus-circle"></i> Agregar actividades
                         </button>
@@ -64,6 +65,8 @@
                         @endif
 
                     </div>
+                @endif
+
             </div>
         </div>
         @include("investigacion.actividades.create")

@@ -28,29 +28,33 @@
 
         <tbody>
             @foreach ($productose as $producto)
-            <tr>
-                <td class="text-center">{{ $loop->iteration}}</td>
-                <td>{{ $producto->descripcion_pe }}</td>
-                <td>
-                    <div class="row justify-content-center">
-                        <div class="m-2">
-                            <button type="button" data-toggle = "modal" data-target = "#modal-evidencias-producto{{ $producto->id_productose}}"  data-placement="bottom" title="Evidencias" type="button" class="btn btn-sm btn-primary">
-                                <i class="far fa-file"></i>
-                            </button>
-                            @include("investigacion.productose.evidencias")
-                        </div>
-                        <div class="m-2">
-                            <button type="button" data-toggle = "modal" data-target = "#modal-edit-producto{{ $producto->id_productose}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
-                                <i class="far fa-edit"></i>
-                            </button>
-                            @include("investigacion.productose.edit")
-                        </div>
-                        <div class="m-2">
-                            <form action="{{route('investigacion-jd-productose.destroy', $producto->id_productose )}}" method="POST" class="eliminar-producto">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                            </form>
+                <tr class="{{$producto->evidencias->count()}}">
+                    <td class="text-center">{{ $loop->iteration}}</td>
+                    <td>{{ $producto->descripcion_pe }}</td>
+                    <td>
+                        <div class="row justify-content-center">
+                            <div class="m-2">
+                                <a  data-toggle = "modal" data-target = "#modal-evidencias-producto{{ $producto->id_productose}}"  data-placement="bottom" title="Documento comprobatorio" type="button" class="btn btn-sm btn-primary position-relative mx-1">
+                                    <i class="fas fa-bookmark text-light">
+                                        @if($producto->evidencias->count() == 0)
+                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                        @endif
+                                    </i>
+                                </a>
+                                @include("investigacion.productose.evidencias")
+                            </div>
+                            <div class="m-2">
+                                <button type="button" data-toggle = "modal" data-target = "#modal-edit-producto{{ $producto->id_productose}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
+                                    <i class="far fa-edit"></i>
+                                </button>
+                                @include("investigacion.productose.edit")
+                            </div>
+                            <div class="m-2">
+                                <form action="{{route('investigacion-jd-productose.destroy', $producto->id_productose )}}" method="POST" class="eliminar-producto">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                </form>
                         </div>
                     </div>
                     @include("investigacion.productose.create-evidencia")
@@ -88,7 +92,7 @@
 @section('js')
 <script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
 <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
-{!! Toastr::message() !!}
+
 <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
 <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>

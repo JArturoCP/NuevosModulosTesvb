@@ -16,21 +16,26 @@
                     <table class="table table-striped mb-0">
                         <tbody>
                         <tr> Investigadores
-                            <td>{{Auth::user()->name}}</td>
-                            <td>{{$protocolo->investigadorResponsable->rol->descripcion_r}}</td>
+                            <td>{{$protocolo->investigadorResponsable->user->name}}</td>
+                            <td>Responsable</td>
                             <td></td>
                         </tr>
                         @foreach($protocolo->investigadores as $investigador)
                             <tr>
                                 <td>{{$investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados'}}</td>
-                                <td>{{$investigador->rol->descripcion_r}}/Colaborador</td>
-                                <td></td>
+                                <td>{{$investigador->user->tipo_usuario == 2 ?'Colaborador':'Estuadiante Colaborador'}}</td>
+                            </tr>
+                        @endforeach
+                        @foreach($protocolo->investigadorestudiante as $investigador)
+                            <tr>
+                                <td>{{$investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados'}}</td>
+                                <td>Estuadiante Colaborador</td>
                             </tr>
                         @endforeach
                         @foreach($protocolo->investigadoresExternos as $investigador)
                             <tr>
                                 <td>{{$investigador->nombre ?? 'Sin datos registrados'}}</td>
-                                <td>Colaborador</td>
+                                <td>Externo</td>
                             </tr>
                         @endforeach
 

@@ -4,10 +4,12 @@ namespace App\Models\investigacion;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class InvActividad extends Model
 {
     use HasFactory;
+    use SoftDeletes;
     protected $table="inv_actividades";
     protected $primaryKey="id_actividad";
     protected $fillable=['id_protocolo','descripcion','f_inicial','f_final','monto_solicitado','etiqueta'];

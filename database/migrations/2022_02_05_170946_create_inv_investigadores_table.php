@@ -13,7 +13,7 @@ class CreateInvInvestigadoresTable extends Migration
         {
             $table->bigIncrements('id_investigador');
             $table->integer('id_periodo')->index();
-            $table->biginteger('id_rol')->unsigned();
+            //$table->biginteger('id_rol')->unsigned();
             $table->bigInteger('id_usuario')->unsigned();
             $table->timestamps();
             $table->softDeletes();
@@ -22,10 +22,10 @@ class CreateInvInvestigadoresTable extends Migration
                     ->references('id')
                     ->on('users');
                     //->onUpdate('cascade');
-            $table->foreign('id_rol')
+            /*$table->foreign('id_rol')
                     ->references('id_rol')
                     ->on('inv_roles')
-                    ->onUpdate('cascade');
+                    ->onUpdate('cascade');*/
         });
     }
 

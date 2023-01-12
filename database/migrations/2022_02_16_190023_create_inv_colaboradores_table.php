@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateInvProtocolosinvTable extends Migration
+class CreateInvColaboradoresTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateInvProtocolosinvTable extends Migration
      */
     public function up()
     {
-        Schema::create('inv_protocolosinvs', function (Blueprint $table) {
+        Schema::create('inv_colaboradores', function (Blueprint $table) {
             $table->bigIncrements('id_protocoloinv');
             $table->BigInteger('id_protocolo')->unsigned()->index();
             $table->BigInteger('id_investigador')->unsigned()->index();
@@ -28,7 +28,7 @@ class CreateInvProtocolosinvTable extends Migration
                     ->references('id_investigador')
                     ->on('inv_investigadores')
                     ->onUpdate('cascade')->onDelete('cascade');
-            
+
         });
     }
 
@@ -39,6 +39,6 @@ class CreateInvProtocolosinvTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('inv_protocolosinv');
+        Schema::dropIfExists('inv_colaboradores');
     }
 }

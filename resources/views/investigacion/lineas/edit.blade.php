@@ -2,7 +2,7 @@
     <div class="modal-dialog">
         <!-- Modal content-->
         <form method="POST"  action="{{route('investigacion-jd-linea.update',$linea->id_linea)}}" role="form" enctype="multipart/form-data">
-        <input type="hidden" value="{{$linea->id_linea}}" name="id_linea">   
+        <input type="hidden" value="{{$linea->id_linea}}" name="id_linea">
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">
@@ -15,7 +15,16 @@
                     <div class="modal-body p-5">
                         <div class="row">
                             <div class="col-12">
-                                <label for="descripcion_a">Descripción<small class="text-danger">*</small> </label>                           
+                                <label for="cclave_linea">Clave de la Linea<small class="text-danger">*</small> </label>
+                                {{ csrf_field() }}
+                                {{ method_field('PATCH') }}
+                                <input type="text" name="clave_linea" value="{{$linea->clave_linea}}" class="form-control" placeholder="Escribe el texto">
+                                @if(old("id_linea") == $linea->id_linea)
+                                    @error('clave_linea') <span class="text-danger">{{ $message }}</span> @enderror
+                                @endif
+                            </div>
+                            <div class="col-12">
+                                <label for="descripcion_l">Descripción<small class="text-danger">*</small> </label>
                                 {{ csrf_field() }}
                                 {{ method_field('PATCH') }}
                                 <input type="text" name="descripcion_l" value="{{$linea->descripcion_l}}" class="form-control" placeholder="Escribe el texto">
@@ -24,9 +33,9 @@
                                 @endif
                             </div>
                             <div class="col-12">
-                                <label for="date">Carrera<small class="text-danger">*</small> </label>  
+                                <label for="date">Carrera<small class="text-danger">*</small> </label>
                                 <select class="form-control" name="id_carrera" aria-label="Default select example">
-                                    <option value="{{$linea->carrera_id}}" >{{$linea->carrera->nombre}}</option>
+                                    <option value="{{$linea->id_carrera}}" >{{$linea->carrera->nombre}}</option>
                                     @foreach($carreras as $carrera)
                                         <option value="{{$carrera->id_carrera}}">{{$carrera->nombre}}</option>
                                     @endforeach

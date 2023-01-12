@@ -14,22 +14,38 @@
                 <div class="modal-body p-5">
                     <div class="row">
                         <div class="col-12">
+                            <input type="hidden" class="id_investigador" name="id_investigador">
+
                             <label for="id_usuario">Investigador  <small class="text-danger">*</small> </label>
-                            <select name="id_usuario" class="form-control">
+                          {{--}}  <select name="id_usuario" class="form-control">
                                 @foreach($investigadores as $investigador)
                                     <option value="{{$investigador->user->id}}">{{$investigador->user->informacionPersonal->nombre ?? 'Sin nombre'}} - {{$investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre }}</option>
                                 @endforeach
-                            </select>
+                            </select>--}}
+
+                            <label for="id_usuario">Buscar Investigador <small class="text-danger">*</small> </label>
+                            <input  id="inputIdInvestigador"  name="id_usuario2" class="form-control" placeholder="Buscar" type="text"></input>
+
                                 @error('id_investigador') <span class="text-danger">{{ $message }}</span> @enderror
                         </div>
-                        <div class="col-12 mt-1">
-                            <label for="id_periodo">Periodo <small class="text-danger">*</small> </label>
-                            <select name="id_periodo" class="form-control">
-                                @foreach($periodos as $periodo)
-                                    <option value="{{$periodo->id_periodo}}">{{$periodo->periodo}}</option>
-                                @endforeach
-                            </select>
-                                @error('id_periodo') <span class="text-danger">{{ $message }}</span> @enderror
+                        <h3>
+                            <label>Vigencia</label>
+                        </h3>
+                        <div class="col-12 mt-2 mt-2">
+
+                            <label for="vigencia_inicio">Inicio de Vigencia<small class="text-danger">*</small> </label>
+                            <input type="date" name="vigencia_inicio"  class="form-control" placeholder="Inicio de Vigencia" value="{{old('vigencia_inicio') ?? ''}}">
+                            @if(old("mode")=='create')
+                                @error('vigencia_inicio') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
+                        </div>
+                        <div class="col-12 mt-2 mt-2">
+
+                            <label for="vigencia_fin">Fin de la Vigencia<small class="text-danger">*</small> </label>
+                            <input type="date" name="vigencia_fin"  class="form-control" placeholder="Fin de la Vigencia" value="{{old('vigencia_fin') ?? ''}}">
+                            @if(old("mode")=='create')
+                                @error('vigencia_fin') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -41,5 +57,22 @@
         </form>
     </div>
 </div>
+@push("scripts")
+<script type="text/javascript">
+    var datasrcInvestigador = [
+            @foreach($investigadores as $investigador)
+        {label: '{{$investigador->user->informacionPersonal->nombre ?? 'Sin nombre'}} - {{$investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre }}', value: {{$investigador->id_investigador}}},
+        @endforeach
+    ];
 
-
+    //console.log(datasrcInvestigador);
+    const input_Investigador = new Autocomplete(document.getElementById('inputIdInvestigador'), {
+        onSelectItem: ({label, value}) => {
+            $('.id_investigador').val(value);
+            //console.log("user selected:", label, value);
+        },
+        data: datasrcInvestigador,
+        //showValue: true,
+    });
+</script>
+@endpush

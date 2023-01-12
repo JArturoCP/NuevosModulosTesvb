@@ -16,6 +16,7 @@
                             <i class="fas fa-plus-circle"></i> Agregar
                         </button>
                     </div>
+
                     @include("investigacion.protocolos.investigador-create")
                 @endif
                 <div class="col-12 mt-3">
@@ -27,14 +28,14 @@
                         <table class="table table-striped mb-0">
                             <tbody>
                                 <tr>
-                                    <td>{{Auth::user()->name}}</td>
-                                    <td>{{$protocolo->investigadorResponsable->rol->descripcion_r}}</td>
+                                    <td>{{$protocolo->investigadorResponsable->user->name}}</td>
+                                    <td>Responsable</td>
                                     <td></td>
                                 </tr>
                                 @foreach($protocolo->investigadores as $investigador)
                                 <tr>
                                     <td>{{$investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados'}}</td>
-                                    <td>{{$investigador->rol->descripcion_r}}/Colaborador</td>
+                                    <td>Colaborador</td>
                                     <td>
                                         @if(($protocolo->asignacionEvaluacion == null && $investigador->id_rol != 3) || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                                             <div class="row justify-content-center">
@@ -48,10 +49,27 @@
                                     </td>
                                 </tr>
                                 @endforeach
+                                @foreach($protocolo->investigadorestudiante as $investigador)
+                                    <tr>
+                                        <td>{{$investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados'}}</td>
+                                        <td>Estudiante Colaborador</td>
+                                        <td>
+                                            @if(($protocolo->asignacionEvaluacion == null && $investigador->id_rol != 3) || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
+                                                <div class="row justify-content-center">
+                                                    <form action="{{route('investigacion-g-protocolo.investigador-estudiante-destroy', $investigador->id_inv_estu)}}" method="POST" class="eliminar-investigador">
+                                                        @csrf
+                                                        <input type="hidden" value="{{$investigador->id_investigador}}" name="id_investigador">
+                                                        <button type="submit" class="btn btn-danger btn-sm mx-1" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                                    </form>
+                                                </div>
+                                            @endif
+                                        </td>
+                                    </tr>
+                                @endforeach
                                 @foreach($protocolo->investigadoresExternos as $investigador)
                                 <tr>
                                     <td>{{$investigador->nombre ?? 'Sin datos registrados'}}</td>
-                                    <td>Colaborador</td>
+                                    <td>Externo</td>
                                     <td>
                                         @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
 
@@ -85,13 +103,13 @@
 
     @endif
     <script type="text/javascript">
-        
+
 
         $('#modal-investigador-create-{{$protocolo->id_protocolo}}').on('show.bs.modal', function (event) {
-            $("#modal-investigador-create-{{$protocolo->id_protocolo}} input").val("");
-            $("#modal-investigador-create-{{$protocolo->id_protocolo}} textarea").val("");
-            $("#modal-investigador-create-{{$protocolo->id_protocolo}} select").val("");
-            $("#modal-investigador-create-{{$protocolo->id_protocolo}} input[type='checkbox']").prop('checked', false).change();
+            //$("#modal-investigador-create-{{$protocolo->id_protocolo}} input").val("");
+            //$("#modal-investigador-create-{{$protocolo->id_protocolo}} textarea").val("");
+            //$("#modal-investigador-create-{{$protocolo->id_protocolo}} select").val("");
+            //$("#modal-investigador-create-{{$protocolo->id_protocolo}} input[type='checkbox']").prop('checked', false).change();
         });
     </script>
 @endpush

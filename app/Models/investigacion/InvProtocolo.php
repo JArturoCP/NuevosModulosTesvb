@@ -41,7 +41,11 @@ class InvProtocolo extends Model
 
     public function investigadores()
     {
-        return $this->belongsToMany(InvInvestigador::class, 'inv_protocolosinvs', 'id_protocolo', 'id_investigador');
+        return $this->belongsToMany(InvInvestigador::class, 'inv_colaboradores', 'id_protocolo', 'id_investigador')->whereNull('inv_colaboradores.deleted_at');
+    }
+    public function investigadorestudiante()
+    {
+        return $this->hasMany(InvEstudiante::class, 'id_protocolo','id_protocolo');
     }
 
     public function asignacionEvaluacion()
@@ -76,7 +80,6 @@ class InvProtocolo extends Model
     public function getactividadesPorMesesAttribute()
     {
         $meses = array("Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre");
-
         /*
         $meses = collect();
         $start_date = Carbon::parse("01-03-2023");
@@ -99,11 +102,9 @@ class InvProtocolo extends Model
             $mesEnEspanol = $meses[date('n', $fechaProximoMes)-1]."-".date('Y', $fechaProximoMes);
             $actividades_mes = $this->actividades()->whereMonth('f_final', date('m', $fechaProximoMes))
                 ->whereYear("f_final", date("Y", $fechaProximoMes))->get();
-
             // Guarda actividades correspondientes al mes
             $actividades[$mesEnEspanol]['actividades'] = $actividades_mes;
             $actividades[$mesEnEspanol]['mes'] = $mesEnEspanol;
-
             $actividades[$mesEnEspanol]['numero_actividades'] = $actividades_mes->count();
             $actividades[$mesEnEspanol]['monto_total_solicitado'] =$actividades_mes->sum('monto_solicitado');
             $actividades[$mesEnEspanol]['codigo'] = $fechaProximoMes;
