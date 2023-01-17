@@ -1,6 +1,6 @@
 @if(session("editUnidad"))
-    @php $planUnidade=session()->get("editunidad") @endphp
-    <div class="modal fade" id="open_modal_edit" role="dialog">
+    @php $planUnidade=session()->get("dataUnidad") @endphp
+    <div class="modal fade" id="open_modal_edit_unidad" role="dialog">
         <div class="modal-dialog">
             <!-- Modal content-->
             <form method="POST"
@@ -8,11 +8,11 @@
                   role="form" enctype="multipart/form-data">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">Modificar Unidad</h4>
+                        <h4 class="modal-title">Modificar unidad</h4>
                     </div>
                     <div class="modal-body">
                         <section class="content container-fluid">
-                            <div class="col-md-13">
+                            <div class="col-md-12">
                                 @includeif('partials.errors')
                                 @method('PATCH')
                                 @csrf
@@ -33,6 +33,7 @@
                                             {!! $errors->first('nombre', '<div class="invalid-feedback">:message</p>') !!}
                                         </div>
                                         <div class="form-group">
+                                            {{ Form::label('id_temarios') }}
                                             <input type="text" name="id_temarios" hidden
                                                    class="form-control{{$errors->has('id_temarios') ? ' is-invalid' : ''}}"
                                                    placeholder="id_temarios" value="{{$planUnidade->id_temario}}"
@@ -40,7 +41,7 @@
                                             {!! $errors->first('id_temarios', '<div class="invalid-feedback">:message</p>') !!}
                                         </div>
                                         <div class="form-group">
-                                            {{ Form::label('Competencia a desarrollar') }}
+                                            {{ Form::label('competencia') }}
                                             <input type="text" name="competencia"
                                                    class="form-control{{$errors->has('competencia') ? ' is-invalid' : ''}}"
                                                    placeholder="competencia" value="{{$planUnidade->competencia}}">

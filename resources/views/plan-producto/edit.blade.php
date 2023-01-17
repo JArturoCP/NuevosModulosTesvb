@@ -7,7 +7,7 @@
                   role="form" enctype="multipart/form-data">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">Modificar Producto Esperado</h4>
+                        <h4 class="modal-title">Modificar producto esperado</h4>
                     </div>
                     <div class="modal-body">
                         <section class="content container-fluid">

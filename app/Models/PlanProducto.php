@@ -32,7 +32,6 @@ class PlanProducto extends Model
      */
     protected $fillable = ['id_producto', 'descripcion'];
     protected $primaryKey = 'id_producto';
-
     public $incrementing = false;
 
 

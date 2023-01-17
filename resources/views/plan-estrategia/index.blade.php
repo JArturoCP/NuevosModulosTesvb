@@ -1,6 +1,6 @@
 @extends('layouts.template')
 @section('template_title')
-    Plan Estrategias
+    Plan estrategias
 @endsection
 @section('content')
     <div class="container-fluid">

@@ -34,7 +34,8 @@ class PlanSubtemaController extends Controller
     public function create()
     {
         $planSubtema = new PlanSubtema();
-        return view('plan-subtema.create', compact('planSubtema'));
+        return redirect()->back()->with(['showSubtemas' => true]);
+        //return view('plan-subtemas.create', compact('planSubtema'));
     }
 
     /**
@@ -45,10 +46,11 @@ class PlanSubtemaController extends Controller
      */
     public function store(Request $request)
     {
+        $id = $request->id_unidad;
         request()->validate(PlanSubtema::$rules);
         $planSubtema = PlanSubtema::create($request->all());
-        return redirect()->route('plan-subtemas.index')
-            ->with('success', 'PlanSubtema created successfully.');
+        return redirect()->back()->with(['success' => 'subtema agregado exitosamente', 'id' => $id]);
+        //return redirect()->route('plan-subtemas.index')->with('success', 'PlanSubtema created successfully.');
     }
 
     /**
@@ -87,10 +89,11 @@ class PlanSubtemaController extends Controller
     public function update(Request $request, PlanSubtema $planSubtema)
     {
         $planSubtema->update($request->all());
-        $planUnidad = PlanUnidade::findOrFail($planSubtema->id_unidad);
-        $plantemario = PlanTemario::findOrFail($planUnidad->id_temario);
-        $temario = new PlanTemarioController();
-        return $temario->show($plantemario->id_materia);
+        return redirect()->back();
+       // $planUnidad = PlanUnidade::findOrFail($planSubtema->id_unidad);
+        //$plantemario = PlanTemario::findOrFail($planUnidad->id_temario);
+        //$temario = new PlanTemarioController();
+        //return $temario->show($plantemario->id_materia);
         //return redirect()->route('reticulas.index')->with('success', 'PlanSubtema updated successfully');
     }
 
@@ -102,9 +105,13 @@ class PlanSubtemaController extends Controller
     public function destroy($id)
     {
         $planSubtema = PlanSubtema::find($id)->delete();
+        return redirect()->back();
+    }
 
-        return redirect()->route('plan-subtemas.index')
-            ->with('success', 'PlanSubtema deleted successfully');
+    public function createSubtema($id_unidad){
+        $planSubtema = new PlanSubtema();
+        $unidad = PlanUnidade::findOrFail($id_unidad);
+        return redirect()->back()->with(['showSubtemas' => true, 'unidad' => $unidad]);
     }
 
 }

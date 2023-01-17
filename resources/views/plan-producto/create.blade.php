@@ -4,7 +4,7 @@
         <form method="POST" action="{{ route('plan-productos.store') }}" role="form" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Agregar Producto Esperado</h4>
+                    <h4 class="modal-title">Agregar producto esperado</h4>
                 </div>
                 <div class="modal-body">
                     <section class="content container-fluid">

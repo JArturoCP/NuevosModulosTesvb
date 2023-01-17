@@ -4,7 +4,7 @@
         <form method="POST" action="{{ route('plan-unidades.store') }}" role="form" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Agregar Unidad </h4>
+                    <h4 class="modal-title">Agregar unidad </h4>
                 </div>
                 <div class="modal-body">
                     <section class="content container-fluid">
@@ -35,8 +35,7 @@
                                                     <select name="id_temario" class="form-control">
                                                         <option value="">---Selecciona El Temario---</option>
                                                         @foreach($planTemarios as $planTemario)
-                                                            <option class="form-group"
-                                                                    value="{{ $planTemario['id_temario']}}">{{$planTemario['enlace']}}</option>
+                                                            <option class="form-group" value="{{ $planTemario['id_temario']}}">{{$planTemario['enlace']}}</option>
                                                         @endforeach
                                                     </select>
                                                     {!! $errors->first('id_temarios', '<div class="invalid-feedback">:message</p>') !!}

@@ -1,13 +1,12 @@
-@if(session("indexSubtemas"))
+@if(session("crear_unidad"))
     @php $datos_mat=session()->get("datos_materia")@endphp
     @php $subtemas=session()->get("datos_subtemas")@endphp
-    <div class="modal fade" id="crear_unidad" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-         aria-hidden="true">
+    <div class="modal fade" id="open_modal_edit" role="dialog">
         <div class="modal-dialog modal-dialog-xl" role="document">
             <form method="POST" action="{{ route('plan-unidades.store') }}" role="form" enctype="multipart/form-data">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">Agregar Unidad</h4>
+                        <h4 class="modal-title">Agregar unidad</h4>
                     </div>
                     <div class="modal-body">
                         <section class="content container-fluid">
@@ -17,7 +16,7 @@
                                 <div class="box-body">
                                     <div class="form-group">
                                         {{ Form::label('numero') }}
-                                        <input type="text" name="numero"
+                                        <input type="number" name="numero"
                                                class="form-control{{$errors->has('numero') ? ' is-invalid' : ''}}"
                                                placeholder="numero">
                                         {!! $errors->first('numero', '<div class="invalid-feedback">:message</p>') !!}
@@ -37,17 +36,10 @@
                                         {!! $errors->first('nombre', '<div class="invalid-feedback">:message</p>') !!}
                                     </div>
                                     <div class="form-group">
-                                        {{ Form::label('Competencia de la unidad') }}
-                                        <textarea type="text" name="competencia"
-                                                  class="form-control{{$errors->has('competencia') ? ' is-invalid' : ''}}"
-                                                  placeholder="competencia">
-                                                    </textarea>
-                                        {!! $errors->first('competencia', '<div class="invalid-feedback">:message</p>') !!}
+                                        {{ Form::label("competencia","Competencia de la unidad") }}
+                                        <textarea placeholder="competencia" type="text" name="competencia" class="form-control{{$errors->has('competencia') ? ' is-invalid' : ''}}"></textarea>
                                     </div>
                                 </div>
-                            </div>
-                            <div class="alert alert-danger" role="alert">
-                                Pasar el id del temario sin pedirlo en el formulario
                             </div>
                         </section>
                     </div>
@@ -60,4 +52,3 @@
         </div>
     </div>
 @endif
-

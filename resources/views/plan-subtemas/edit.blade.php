@@ -7,20 +7,25 @@
                   role="form" enctype="multipart/form-data">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">Modificar Subtema</h4>
+                        <h4 class="modal-title">Modificar subtema</h4>
                     </div>
                     <div class="modal-body">
                         <section class="content container-fluid">
-                            <div class="box box-info padding-1">
-                                @method('PATCH')
-                                @csrf
-                                <div class="box-body">
-                                    <div class="form-group">
-                                        <input type="text" name="descripcion"
-                                               class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}"
-                                               placeholder="descripcion"
-                                               value="{{$planSubtema->descripcion}}">
-                                        {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
+                            <div>
+                                <div class="col-md-12">
+                                    @includeif('partials.errors')
+                                    @method('PATCH')
+                                    @csrf
+                                    <div class="box box-info padding-1">
+                                        <div class="box-body">
+                                            <div class="form-group">
+                                                <input type="text" name="descripcion"
+                                                       class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}"
+                                                       placeholder="descripcion"
+                                                       value="{{$planSubtema->descripcion}}">
+                                                {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -28,7 +33,11 @@
                     </div>
                     <div class="modal-footer">
                         <button type="submit" class="btn btn-primary">Guardar</button>
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal"
+                        data-toggle="collapse"
+                        data-target="#collapse{{$planSubtema->id_unidad}}" aria-expanded="true"
+                        aria-controls="collapseOne"
+                        >Cerrar</button>
                     </div>
                 </div>
             </form>

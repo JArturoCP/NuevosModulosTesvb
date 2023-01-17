@@ -39,8 +39,8 @@ class PlanDiasNoLaborale extends Model
 
     protected function fechas_no_laborales()
     {
-        $startDate = Carbon::createFromFormat('Y-m-d', '2021-09-01');
-        $endDate = Carbon::createFromFormat('Y-m-d', '2022-01-14');
+        $startDate = Carbon::createFromFormat('d-m-y', '01-09-2021');
+        $endDate = Carbon::createFromFormat('d-m-Y', '14-01-2022');
         $noLaborables = collect(PlanDiasNoLaborale::where("id_periodo", 24)
             ->select("fecha")
             ->get()->pluck("fecha"));  ///revisar
@@ -62,7 +62,7 @@ class PlanDiasNoLaborale extends Model
         $dateRange = CarbonPeriod::create($startDate, $endDate)->forEach(function (Carbon $date) use ($days, $diasClase, $noLaborables) {
             // echo $date->toDateString();
             if (!$date->isWeekend() && $diasClase->contains($date->locale('es_ES')->dayName) && !$noLaborables->contains($date->toDateString()))
-                $days->push($date->toDateString());
+                $days->push(Carbon::createFromFormat('Y-m-d', $date->toDateString())->format('d-m-Y'));
         });
         return $days;
     }

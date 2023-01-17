@@ -1,6 +1,6 @@
     @if(session("showTemarios"))
-    @php $datos_mat=session()->get("datos_materia")@endphp
-    @php $subtemas=session()->get("datos_subtemas")@endphp
+    @php $datos_mat=session()->get("datos_materia")->first(); @endphp
+    {{--@php $subtemas=session()->get("datos_subtemas")@endphp--}}
     <div class="modal fade bd-example-modal-lg" id="modificar_temarios" tabindex="-1" role="dialog"
          aria-labelledby="myLargeModalLabel" aria-hidden="true">
         <div class="modal-dialog  modal-xl ">
@@ -10,33 +10,32 @@
                 </div>
                 <div class="modal-body">
                     <table class="table table-bordered">
-                        @foreach($datos_mat as $datos_ma)
                             <tr>
                                 <th scope="col">Materia</th>
-                                <td>{{ $datos_ma->nombre }}</td>
+                                <td>{{ $datos_mat->nombre }}</td>
                                 <th scope="col">Semestre</th>
-                                <td colspan="3"> {{ $datos_ma->descripcion }}</td>
+                                <td colspan="3"> {{ $datos_mat->descripcion }}</td>
                             </tr>
                             <tbody>
                             <tr>
                                 <th scope="row">Competencia</th>
-                                <td colspan="5">{{ $datos_ma->competencia_d }}
+                                <td colspan="5">{{ $datos_mat->competencia_d }}
                                     <button
                                         type="button" class="btn" data-toggle="modal"
                                         data-target="#modificar_competencia">
                                         <i class="far fa-edit" data-toggle="tooltip"
-                                           title="Cargar competencia de  {{ $datos_ma->nombre }} "></i>
+                                           title="Cargar competencia de  {{ $datos_mat->nombre }} "></i>
                                     </button>
                                 </td>
                             </tr>
                             <tr>
                                 <th scope="row">Referencias</th>
                                 <td colspan="5">
-                                    {{ $datos_ma->fuentes_i }}
+                                    {{ $datos_mat->fuentes_i }}
                                     <button type="button" class="btn" data-toggle="modal"
                                             data-target="#modificar_referencias">
                                         <i class="far fa-edit" data-toggle="tooltip"
-                                           title="Cargar Referencias de  {{ $datos_ma->nombre }} "></i>
+                                           title="Cargar Referencias de  {{ $datos_mat->nombre }} "></i>
                                     </button>
                                 </td>
                             </tr>
@@ -49,16 +48,16 @@
                                 </td>
                                 <td colspan="4" style="text-align: center">
                                     <div class="mb-3">
-                                            <button type="button" class="btn btn-info btn-icon-split"
-                                                    data-toggle="modal"
-                                                    data-target="#crear_unidad">
-                                                <div data-toggle="tooltip" title="Agregar Unidad">
-                                                            <span class="icon text-white-50">
-                                                            <i class="far fa-edit"></i>
-                                                        </span>
-                                                    <span class="text">Agregar Unidad</span>
-                                                </div>
-                                            </button>
+                                        <button type="button" class="btn btn-info btn-icon-split"
+                                                data-toggle="modal"
+                                                data-target="#crear_unidad">
+                                            <div data-toggle="tooltip" title="Agregar Unidad">
+                                                        <span class="icon text-white-50">
+                                                        <i class="far fa-edit"></i>
+                                                    </span>
+                                                <span class="text">Agregar Unidad</span>
+                                            </div>
+                                        </button>
                                         <button type="button" class="btn btn-info btn-icon-split"
                                                 action="{{route('plan-unidades.create')}}" data-toggle="modal"
                                                 data-target="#myModal">
@@ -69,8 +68,7 @@
                                                 <span class="text">Cargar Temario</span>
                                             </div>
                                         </button>
-                                        <a type="button" class="btn btn-info btn-icon-split" data-toggle="modal"
-                                           data-target="#Addsubtema">
+                                        <a type="button" data-toggle="modal" data-target="#Addsubtema" class="btn btn-info btn-icon-split">
                                             <div data-toggle="tooltip" title="Agregar Subtema">
                                                          <span class="icon text-white-50">
                                                              <i class="far fa-edit"></i>
@@ -82,10 +80,9 @@
                                 </td>
                             </tr>
                             </tbody>
-                        @endforeach
                     </table>
                     <div class="accordion" id="accordionExample"  class="nav-link collapsed">
-                        @foreach($subtemas as  $subtema)
+                        @foreach($datos_mat->temas($datos_mat->id_materia) as  $subtema)
                             <div class="accordion-item">
                                 <div class="card-header" id="headingOne">
                                     <h5 class="mb-0">
@@ -150,6 +147,7 @@
                                     </div>
                                 </div>
                             </div>
+
                         @endforeach
                     </div>
                 </div>

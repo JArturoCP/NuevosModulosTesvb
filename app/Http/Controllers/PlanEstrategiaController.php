@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PlanEstrategia;
+use App\Models\PlanProducto;
 use Exception;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -31,7 +32,8 @@ class PlanEstrategiaController extends Controller
     public function create()
     {
         $planEstrategia = new PlanEstrategia();
-        return view('plan-estrategia.create', compact('planEstrategia'));
+        return redirect()->back()->with(['CreaEstra' => true]);
+        //return view('plan-producto.create');
     }
 
     /**
@@ -43,11 +45,10 @@ class PlanEstrategiaController extends Controller
     public function store(Request $request)
     {
         request()->validate(PlanEstrategia::$rules);
-
         $planEstrategia = PlanEstrategia::create($request->all());
-
-        return redirect()->route('plan-estrategias.index')
-            ->with('success', 'Estrategia Creada oCrrectamente!.');
+        return redirect()->action([PlaneacionController::class, 'editPlaneacion'],['id_temario' => $request->id_temario, 'id_unidad'=>$request->id_unidad]);
+        //return redirect()->back();
+        //return redirect()->route('plan-estrategias.index')->with('success', 'Estrategia Creada oCrrectamente!.');
     }
 
     /**

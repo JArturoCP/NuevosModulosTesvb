@@ -1,9 +1,9 @@
-@if(session("showTemarios"))
+@if(session("cargaPDF"))
     @php $datos_mat=session()->get("datos_materia")@endphp
-    <div class="modal fade" id="myModal" role="dialog">
+    <div class="modal fade" id="open_modal_cargaPDF" role="dialog">
         <div class="modal-dialog">
             <form method="POST"
-                  action="{{ route('plan-temarios.update', $datos_mat[0]->id_materia) }}"
+                  action="{{ route('guardarPDF', $datos_mat[0]->id_materia) }}"
                   role="form" enctype="multipart/form-data">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -13,22 +13,24 @@
                         <section class="content container-fluid">
                             <div class="col-md-12">
                                 @includeif('partials.errors')
-                                @method('PATCH')
+                                @method('POST')
                                 @csrf
                                 <div class="box box-info padding-1">
                                     <div class="box-body">
                                         <div class="form-group">
-                                            <input rows="15" accept="image/jpeg,image/png/pdf/docx" multiple type="file"
-                                                   name="enlace"
-                                                   class="form-control{{$errors->has('enlace') ? ' is-invalid' : ''}}"
-                                                   placeholder="enlace"
-                                                   value="{{$datos_mat[0]->enlace}}">{{$datos_mat[0]->enlace}}</input>
+                                            <input type="text" name="id_temario" hidden
+                                               class="form-control{{$errors->has('id_temario') ? ' is-invalid' : ''}}"
+                                               placeholder="id_temario"
+                                               value="{{$datos_mat[0]->id_temario}}" readonly>
+
+                                            <input rows="15" accept="application/pdf" multiple type="file"
+                                               name="enlace"
+                                               class="form-control{{$errors->has('enlace') ? ' is-invalid' : ''}}"
+                                               placeholder="enlace"
+                                               value="{{$datos_mat[0]->enlace}}">{{$datos_mat[0]->enlace}}
+                                            </input>
                                             {!! $errors->first('enlace', '<div class="invalid-feedback">:message</p>') !!}
                                         </div>
-                                    </div>
-                                    <div class="alert alert-danger" role="alert">
-                                        Cargar el archivo en el formato correcto, ya que solo carga archivos img, jpg,
-                                        jpeg y png
                                     </div>
                                 </div>
                             </div>

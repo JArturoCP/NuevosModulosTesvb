@@ -20,6 +20,7 @@ class PlanUnidade extends Model
         return $this::join("plan_temarios", "plan_temarios.id_temario", "plan_unidades.id_temario")->paginate();
     }
 
+    // EN PROCESO, AUN NO SABEMOS QUE HACE XD
     protected function porMat($id_temario)
     {
         $datos_materia = PlanUnidade::join("plan_temarios", "plan_temarios.id_temario", "plan_unidades.id_temario")

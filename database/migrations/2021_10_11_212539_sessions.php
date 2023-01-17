@@ -13,7 +13,9 @@ class Sessions extends Migration
      */
     public function up()
     {
-        //
+        Schema::table('sessions', function (Blueprint $table) {
+            $table->longtext('payload')->change();
+        });
     }
 
     /**

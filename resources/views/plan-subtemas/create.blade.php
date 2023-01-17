@@ -8,7 +8,7 @@
             <form method="POST" action="{{ route('plan-subtemas.store') }}" role="form" enctype="multipart/form-data">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">Agregar Subtema</h4>
+                        <h4 class="modal-title">Agregar subtema</h4>
                     </div>
                     <div class="modal-body">
                         <section class="content container-fluid">
@@ -23,10 +23,11 @@
                                                     <div class="form-group">
                                                         <select name="id_unidad" class="form-control">
                                                             <option value="">---Selecciona la Unidad---</option>
+                                                            @if(isset($planUnidades))
                                                             @foreach($planUnidades as $planUnidade)
-                                                                <option class="form-group"
-                                                                        value="{{ $planUnidade ['id_unidad'] }}">{{$planUnidade ['nombre']}}</option>
+                                                                <option class="form-group" value="{{ $planUnidade ['id_unidad'] }}"> {{$planUnidade ['nombre']}} </option>
                                                             @endforeach
+                                                            @endif
                                                         </select>
                                                     </div>
                                                     <div class="form-group">
@@ -46,7 +47,8 @@
                     </div>
                     <div class="modal-footer">
                         <button type="submit" class="btn btn-primary">Guardar</button>
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal"
+                        >Cerrar</button>
                     </div>
                 </div>
             </form>

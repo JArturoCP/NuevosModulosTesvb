@@ -92,6 +92,37 @@
     });
 </script>
 <script>
+    $(document).ready(function () {
+        $('#open_modal_cargaPDF').modal('show')
+
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('#open_modal_comp').modal('show')
+
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('#open_modal_estrategia').modal('show')
+
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('#open_modal_edit_unidad').modal('show')
+
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('#open_modal_ref').modal('show')
+
+    });
+</script>
+
+<script>
     function openCity(evt, cityName) {
         // Declare all variables
         var i, tabcontent, tablinks;

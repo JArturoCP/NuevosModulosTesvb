@@ -5,7 +5,7 @@
             <form method="POST" action="{{ route('plan-productos.destroy', $planProducto->id_producto) }}">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">¿Eliminar Producto Esperado?</h4>
+                        <h4 class="modal-title">¿Eliminar producto esperado?</h4>
                     </div>
                     <div class="modal-body">
                         <section class="content container-fluid">

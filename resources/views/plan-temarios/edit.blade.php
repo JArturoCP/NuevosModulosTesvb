@@ -8,7 +8,7 @@
                   role="form" enctype="multipart/form-data">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">Modificar Temario</h4>
+                        <h4 class="modal-title">Modificar temario</h4>
                     </div>
                     <div class="modal-body">
                         <section class="content container-fluid">
