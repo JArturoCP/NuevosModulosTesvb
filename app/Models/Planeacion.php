@@ -46,11 +46,8 @@ class Planeacion extends Model
     {
         $startDate = Carbon::createFromFormat('d-m-Y', '01-09-2021');
         $endDate = Carbon::createFromFormat('d-m-Y', '14-01-2022');
-        //return $days;
         $noLaborables = collect(PlanDiasNoLaborale::where("id_periodo", $id_periodo)
-            ->select("fecha")
-            ->get()->pluck("fecha"));  ///revisar
-        //return $noLaborables;
+            ->select("fecha")->get()->pluck("fecha"));
         $diasClase = collect(GnralMaterias::join("gnral_materias_perfiles", "gnral_materias_perfiles.id_materia", "gnral_materias.id_materia")
             ->join("gnral_horas_profesores", "gnral_materias_perfiles.id_materia_perfil", "gnral_horas_profesores.id_materia_perfil")
             ->join("hrs_rhps", "hrs_rhps.id_hrs_profesor", "gnral_horas_profesores.id_hrs_profesor")
@@ -62,12 +59,10 @@ class Planeacion extends Model
             ->where("gnral_periodo_carreras.id_periodo", $id_periodo)//24
             ->where("gnral_horas_profesores.grupo", 1)
             ->where("gnral_periodo_carreras.id_periodo_carrera", $id_periodo_carrera)//275
-            //->groupBy("dia")
             ->select("hrs_semanas.dia")
             ->get()->pluck("dia"));
         $days = collect([]);
         $dateRange = CarbonPeriod::create($startDate, $endDate)->forEach(function (Carbon $date) use ($days, $diasClase, $noLaborables) {
-             //echo $date->toDateString();
             if (!$date->isWeekend() && $diasClase->contains($date->locale('es_ES')->dayName) && !$noLaborables->contains($date->toDateString()))
                 $days->push(Carbon::createFromFormat('Y-m-d', $date->toDateString())->format('d-m-Y'));
         });
@@ -87,13 +82,6 @@ protected function actividades_sesion($id_temario, $id_periodo, $id_carrera, $gr
         ->where("plan_encabezado.id_carrera", $id_carrera)
         ->where("plan_encabezado.grupo", $grupo)
         ->select('plan_secuencia_didacticas.fecha_sesion as fecha','plan_unidades.numero as unidad', 'plan_secuencia_didacticas.horas_practica', 'plan_secuencia_didacticas.horas_teoria')
-        //->selectRaw('sum(plan_secuencia_didacticas.horas_practica) as total_P')
-        //->selectRaw('sum(plan_secuencia_didacticas.horas_teoria) as total_t')
-        //->orderBy('fecha_sesion', 'asc')
-        //->select("plan_unidades.numero as unidad", "plan_secuencia_didacticas.fecha_sesion as fecha")
-        //->selectRaw('(plan_secuencia_didacticas.horas_teoria) as horas_teoria')
-
-        //->orderBy('fecha_sesion', 'asc')
         ->distinct()->get()
         ->groupBy('unidad');
         return $ses;

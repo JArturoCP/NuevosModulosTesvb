@@ -27,7 +27,6 @@ class ProyectoPracticaController extends Controller
     {
         $unidad = PlanUnidade::findOrFail($request->unidad);
         return redirect()->back()->with(['proyectoPractica'=>true, 'unidad'=>$unidad, 'grupo'=>$request->grupo]);
-
     }
     /**
      * Store a newly created resource in storage.

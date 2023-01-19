@@ -38,19 +38,21 @@ class VistaDocenteController extends Controller
 
     public function datos_matDoc(Request $request, $id_temario, $grupo)//get temario
     {
-       // dd(session()->all());
-        //return $request->grupo;
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia); // datos de materia
         $subtemas =PlanTemario::temas($temario->id_materia);
-        $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo')); // datos de docente Nombre, Carrera, Periodo, Id_Periodo
-        $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'),  session('id_docente'), $grupo);//id_personal,materia,descripcion,grupo,competencia_d,fuentes_i, id_temario
-        //return $datos_materia_docente;
-        $fechas_no_laborales = Planeacion::fechas_no_laborales( session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));// fechas es de planeacion
-        //dd($fechas_no_laborales);
+        $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo'));
+        $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'),  session('id_docente'), $grupo);
+        $fechas_no_laborales = Planeacion::fechas_no_laborales( session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));
         $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
-        //return $sesion;
+        $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
+        $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
+        $pp = Planeacion::proyectoPractica($id_temario, $grupo);
+        $productos_sesion = Planeacion::productos_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
+        $subtemas_sesion = Planeacion::subtemas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
+        $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
+        $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         foreach($sesion as $ss){
             $total_p = 0;
             $total_t = 0;
@@ -64,13 +66,6 @@ class VistaDocenteController extends Controller
             $ss['total_t'] = $total_t;
             $ss['total_p'] = $total_p;
         }
-        //return $sesion;
-        // $contenido = Plan_sistema_evaluacion::where(['id_unidad'=>$unidades[0]])->get();
-        //$sist_eval = Plan_sistema_evaluacion::where(['id_temario'=>$id_temario, 'grupo'=>$request->grupo])->get();
-        $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
-        $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
-        $pp = Planeacion::proyectoPractica($id_temario, $grupo);
-        //return $pp;
         foreach ($fecha_eva as $key => $fecha ) {
             foreach ($fecha as $key => $f) {
                 $fecha_eval = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
@@ -81,25 +76,12 @@ class VistaDocenteController extends Controller
                 $f['fecha_entrega'] = $fechaa_ent;
             }
         }
-
-        //  return $evaluacion;
-        //return $contenido;
-        //return $sesion;
-        //return $request->grupo;
-        //return $fechas_sesion;
-        $productos_sesion = Planeacion::productos_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
-        $subtemas_sesion = Planeacion::subtemas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
-        $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
-        $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
-
         foreach ($fechas_sesion as $key => $fecha ) {
             foreach ($fecha as $key => $f) {
                 $fechaa = Carbon::createFromFormat('Y-m-d', $f->fecha_sesion)->format('d-m-Y');
                 $f['fecha_sesion'] = $fechaa;
             }
         }
-
-
         foreach ($productos_sesion as $key => $producto) {
             foreach ($producto as $key => $p) {
                 $fecha = Carbon::createFromFormat('Y-m-d', $p->fecha_sesion)->format('d-m-Y');
@@ -118,13 +100,6 @@ class VistaDocenteController extends Controller
                 $e['fecha_sesion'] = $fecha;
             }
         }
-
-        //return $fechas_no_laborales;
-        //return $fechas_sesion;
-        //return compact(['sesion', 'fechas_sesion']);
-        //return compact(['sesion', 'productos_sesion', 'subtemas_sesion', 'estrategias_sesion']);
-
-        ///return $planEncabezado;
         if (count($planEncabezado)==0) {
             $encabezado = PlanEncabezado::firstOrCreate([
                 'id_carrera' => session('id_carrera'),
@@ -137,7 +112,6 @@ class VistaDocenteController extends Controller
         }
 
         return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas"));
-        //return compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado");
     }
 
 }

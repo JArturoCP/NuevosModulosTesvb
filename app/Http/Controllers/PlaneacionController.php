@@ -29,9 +29,7 @@ class PlaneacionController extends Controller
     protected function edit(Request $request, $id_temario)
     {
         $temario = PlanTemario::findOrFail($id_temario);
-        //return $temario;
         $temas = PlanTemario::temasPlaneacion($temario->id_materia);
-        //return $temas;
         return redirect()->back()->with(['temas_doc' => true, "subtema" => $temas]);
     }
     protected function sistemaEva(Request $request, $id_unidad, $grupo){
@@ -41,7 +39,6 @@ class PlaneacionController extends Controller
         ->get();
         return redirect()->back()->with(['sistema'=>true, 'id_unidad'=> $id_unidad, 'grupo'=>$grupo, 'unidad'=>$unidad, 'ponderacion' => $ponderacion]);
     }
-
     protected function fechaEva(Request $request,$id_unidad, $grupo){
         $unidad = PlanUnidade::findOrFail($id_unidad);
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));
@@ -52,7 +49,6 @@ class PlaneacionController extends Controller
                 $fecha_eval = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
                 $fecha_rev = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
                 $fechaa_ent = Carbon::createFromFormat('Y-m-d', $f->fecha_entrega)->format('d-m-Y');
-
                 $f['fecha_evaluacion'] = $fecha_eval;
                 $f['fecha_revision'] = $fecha_rev;
                 $f['fecha_entrega'] = $fechaa_ent;
@@ -64,7 +60,6 @@ class PlaneacionController extends Controller
                 $f['fecha_sesion'] = $fechaa;
             }
         }
-
         return redirect()->back()->with(['fecha_eva'=>true, 'id_unidad'=> $id_unidad, 'grupo'=>$grupo, 'fechas_disp'=>$fechas_no_laborales, 'fechas_no_disp'=>$fechas_sesion, 'unidad'=> $unidad, "fecha_evaluacion_no_disp"=> $fecha_evaluacion_no_disp]);
     }
 
@@ -90,12 +85,9 @@ class PlaneacionController extends Controller
                 $f['fecha_sesion'] = $fechaa;
             }
         }
-
         return redirect()->back()->with(['edit_fecha_eva'=>true, 'id_unidad'=> $id_unidad, 'grupo'=>$grupo, 'fechas_disp'=>$fechas_no_laborales, 'fechas_no_disp'=>$fechas_sesion, 'unidad'=> $unidad, "fecha_evaluacion_no_disp"=> $fecha_evaluacion_no_disp]);
     }
     protected function editPlanea (Request $request,$id_temario, $id_unidad, $grupo){
-        //return $id_unidad;
-       // dd($request);
         $temario = PlanTemario::findOrFail($id_temario);
         $temas = PlanTemario::temasPlaneacion($temario->id_materia, $id_unidad);
         $estrategias = PlanEstrategia::all();
@@ -106,7 +98,6 @@ class PlaneacionController extends Controller
         $estra_sesion = Planeacion::estrategias_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
         $prod_sesion = Planeacion::productos_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
-
         foreach ($fecha_eva as $key => $fecha ) {
             foreach ($fecha as $key => $f) {
                 $fecha_eval = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
@@ -118,10 +109,6 @@ class PlaneacionController extends Controller
                 $f['fecha_entrega'] = $fechaa_ent;
             }
         }
-        //return compact(['sub_sesion', 'temas']);
-        //return $temas;
-        //$fechas_sesion = Planeacion::fechas_sesion($id_temario, $this->id_periodo, session('id_carrera'), $grupo);
-        //return compact([ 'prod_sesion', 'sub_sesion', 'estra_sesion']
         foreach ($temas[0]['unidades'] as $key => $value) {
             $value['select'] = false;
         }
@@ -131,7 +118,6 @@ class PlaneacionController extends Controller
                 $f['fecha_sesion'] = $fechaa;
             }
         }
-        //return $fechas_sesion;
         foreach ($temas[0]['unidades'] as $key => $value) {
             foreach ($sub_sesion as $key => $s) {
                 if ($s->subtema == $value->descripcion) {
@@ -142,24 +128,12 @@ class PlaneacionController extends Controller
         $temas_doc=true;
         $subtema=$temas;
         $fecha_eva_no=$fecha_eva;
-        //return $temas;
-    //dd(session()->all());
-        return redirect()->back()->with(compact('temas_doc' , "subtema",
-                                        "estrategias", "productos" ,
-                                        "fechas_no_laborales" ,
-                                        "fechas_sesion", 'sub_sesion' ,
-                                        'estra_sesion', 'prod_sesion',
-                                        'fecha_eva_no'));
+        return redirect()->back()->with(compact('temas_doc' , "subtema", "estrategias", "productos" ,"fechas_no_laborales"
+                                                ,"fechas_sesion", 'sub_sesion' ,'estra_sesion', 'prod_sesion','fecha_eva_no'));
     }
 
     protected function store(Request $request){
-     $v = $request->validate([
-            'fecha' => 'required',
-            'subtemaSelected' => 'required',
-            'estrategiaSelected' => 'required',
-            'productoSelected' => 'required',
-            'tipoDeHora' => 'required'
-        ]);
+     $v = $request->validate(['fecha' => 'required','subtemaSelected' => 'required', 'estrategiaSelected' => 'required', 'productoSelected' => 'required','tipoDeHora' => 'required']);
         $request['fecha'] = Carbon::createFromFormat('d-m-Y', $request->fecha)->format('Y-m-d');
         if ($request->tipoDeHora == 1) {
             $hora_teo = 1;
@@ -175,7 +149,6 @@ class PlaneacionController extends Controller
             'fecha_sesion' => $request->fecha,
             'numero_sesion' => $request->numeroSesion
         ]);
-
         foreach($request->subtemaSelected as $subtema){
             $planSubSesion = PlanSubSesion::create([
                 'id_secuencia'    => $idPlnSecDidact,
@@ -202,9 +175,10 @@ class PlaneacionController extends Controller
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia);
         $unidades = PlanTemario::temas($temario->id_unidad);
-        // datos de materia
         $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo')); // datos de docente Nombre, Carrera, Periodo, Id_Periodo
-        $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'), session('id_docente'), $grupo);//id_personal,materia,descripcion,grupo,competencia_d,fuentes_i, id_temario
+        $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'),session('id_carrera'),
+session('id_docente'), $grupo);
+
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));// fechas es de planeacion
         $planEncabezado = PlanEncabezado::where(['id_personal'=> session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         $sesion = Planeacion::actividades_sesion2($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
@@ -215,7 +189,6 @@ class PlaneacionController extends Controller
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
         $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
         $pp = Planeacion::proyectoPractica($id_temario, $grupo);
-        //return $contenido;
         foreach ($fecha_eva as $key => $fecha ) {
             foreach ($fecha as $key => $f) {
                 $fecha_eval = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
@@ -226,7 +199,6 @@ class PlaneacionController extends Controller
                 $f['fecha_entrega'] = $fechaa_ent;
             }
         }
-
         foreach ($sesion as $key => $ses) {
             foreach ($ses as $key => $s) {
                 $fecha = Carbon::createFromFormat('Y-m-d', $s->fecha_sesion)->format('d-m-Y');
@@ -257,7 +229,6 @@ class PlaneacionController extends Controller
                 $e['fecha_sesion'] = $fecha;
             }
         }
-
         if (count($planEncabezado)==0) {
             $encabezado = PlanEncabezado::create([
                 'id_carrera' => session('id_carrera'),
@@ -268,13 +239,10 @@ class PlaneacionController extends Controller
             ]);
             $planEncabezado = PlanEncabezado::where(['id_personal'=> session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         }
+    $pdf = PDF::loadView('planeacion.genera_pdf', compact("datos_materia_docente", "fechas_no_laborales",
+ "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "fecha_eva", "contenido", "pp","unidades"));
 
-
-        //return view('planeacion.genera_pdf', compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion"));
-        //
-        $pdf = PDF::loadView('planeacion.genera_pdf', compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "fecha_eva", "contenido", "pp", "unidades")); //carga la vista para generar el pdf con la informacion en el compact
         $pdf->set_paper('a4', 'landscape');
         return $pdf->stream('prueba'); //genera la vista del pdf
-        //return $pdf->download('planeacion.pdf'); //realiza la descarga automaticamente
     }
 }

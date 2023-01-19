@@ -69,12 +69,7 @@ class PlansecuenciaDidacticaController extends Controller
             'ponderacion'   =>$request->ponderacionConvivir,
             'eje'           =>'4'
         ]);
-
-        $proyectoPractica = PlanProyectoPractica::where(
-            'id_unidad' , $request->id_unidad,
-        )->where('grupo',  $request->grupo)
-        ->update(['ponderacion' => $request->ponderacionHacer ]);
-
+        $proyectoPractica = PlanProyectoPractica::where('id_unidad' , $request->id_unidad,)->where('grupo',  $request->grupo)->update(['ponderacion' => $request->ponderacionHacer ]);
          return redirect()->back();
     }
 
