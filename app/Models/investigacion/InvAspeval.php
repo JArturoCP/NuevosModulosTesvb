@@ -13,6 +13,7 @@ class InvAspeval extends Model
     use SoftDeletes;
     protected $table="inv_aspeval";
     protected $primaryKey="id_aspeval";
+    protected $fillable=["id_aspecto","id_valor","comentario","id_evaluacion"];
 
     public function aspecto(){
         return $this->belongsTo(InvAspecto::class, 'id_aspecto');

@@ -36,7 +36,7 @@ class InvProtocoloController extends Controller
         $protocolos = InvProtocolo::all();
         $productos_esperados = InvProductose::all();
         $usuarios_alumnos = User::where('tipo_usuario', 1)->get(); //Usuarios alumnos
-        $usuarios_docentes = User::where('tipo_usuario', 2)->get(); //Usuarios docentes
+        $usuarios_docentes = InvInvestigador::getInvestigadores(); //Usuarios docentes
         $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first(); //Busca la convocatoria en curso
         $productos_evidencia = InvProductose::join('inv_evidencias','inv_productose.id_productose',"inv_evidencias.id_evidencia")->where("inv_productose.descripcion_pe")->select('descripcion_ev')->get();;
         //dd($protocolos->investigadores);
@@ -203,14 +203,15 @@ class InvProtocoloController extends Controller
 
     public function investigadores(Request $request, InvProtocolo $investigacion_g_protocolo)
     {
-        //dd($request->id_investigador);
+
         request()->validate(InvColaborador::$rules);
         $periodo = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
 
-        $investigador = User::find($request->id_investigador)->investigador($request->id_rol, $periodo->id_periodo);
+        //$investigador = User::find($request->id_investigador)->investigador($request->id_rol, $periodo->id_periodo);
         $datosInvestigador = ['id_protocolo' => $investigacion_g_protocolo->id_protocolo,
-                            'id_investigador' => $investigador->id_investigador,
+                            'id_investigador' => $request->id_investigador,
                             ];
+        //dd($investigacion_g_protocolo);
         InvColaborador::firstOrCreate($datosInvestigador);
 
         Toastr::success('Investigador registrado correctamente','Exito');
@@ -246,8 +247,8 @@ class InvProtocoloController extends Controller
     {
         //dd($request->all());
         //dd($investigacion_g_protocolo->id_protocolo);
-        $investigador_protocolo = InvColaborador::where('id_protocolo',1)
-                                                    ->where('id_investigador',7)->first();
+        $investigador_protocolo = InvColaborador::where('id_protocolo', $investigacion_g_protocolo->id_protocolo)
+                                                    ->where('id_investigador',$request->id_investigador)->first();
         //dd($investigador_protocolo);
         $investigador_protocolo->delete();
         Toastr::success('investigador eliminado correctamente','Exito');

@@ -102,16 +102,16 @@
 
     @endsection
 
-@section('js')
+@push('scripts')
     <script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
     <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
-    {!! Toastr::message() !!}
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
     <script src="{{asset("js/autocomplete.js")}}"></script>
 
 
     <script type="text/javascript">
+        console.log('Okey');
         var datasrc = [
                 @foreach($actividades_lista as $actividad)
             {label: '{{$actividad->descripcion}}', value: '{{$actividad->descripcion}}'},
@@ -122,7 +122,6 @@
         const ac1{{$mes["codigo"]}} = new Autocomplete(document.getElementById('autocomplete{{$mes["codigo"]}}'), {
             data: datasrc
         });
-
         @endforeach
         $('.eliminar-actividad').submit(function(e){
             e.preventDefault();
@@ -141,5 +140,5 @@
         });
     </script>
 
-@endsection
+@endpush
 

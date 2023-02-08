@@ -22,14 +22,14 @@
                     </div>
 
                     <div class="card-body">
-                       
+
                         <table class="table table-light">
                             <thead class="thead-light">
                                 <tr>
                                     <th>#</th>
                                     <th>Fecha</th>
                                     <th>Acciones</th>
-                                    
+
                                 </tr>
                             </thead>
 
@@ -64,18 +64,18 @@
                                                         </div>
                                                     </div>
                                                     <button type="button" data-toggle = "modal" data-target = "#modal-protprod"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
-                                                </td>                    
+                                                </td>
                                 </tr>
                                 @endforeach
                             </tbody>
-                        </table>     
-                       
+                        </table>
+
                     </div>
                 </div>
             </div>
         </div>
     </div>
     @include("investigacion.productose.create")
-    
+
 
 @endsection

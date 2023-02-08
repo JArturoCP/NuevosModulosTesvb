@@ -17,6 +17,7 @@
     <link href="{{asset('style.css')}}" rel="stylesheet">
 
     @yield('css')
+    @yield('js')
 
 </head>
 <body id="page-top">
@@ -119,13 +120,13 @@
     <script src="{{asset('libs/bootstrap/js/bootstrap.js')}}"></script>
 
     <!-- Custom scripts for all pages-->
+
     <script src="{{asset('js/sb-admin-2.min.js')}}"></script>
     <script src="//cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
     {!! Toastr::message() !!}
     <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="{{asset("js/autocomplete.js")}}"></script>
 
-    @yield('js')
     @stack("scripts")
 
 </body>

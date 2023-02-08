@@ -28,7 +28,7 @@
 
         <tbody>
             @foreach ($valores as $valor)
-            <tr>
+            <tr class="table-sm">
                 <td class="text-center">{{ $loop->iteration}}</td>
                 <td>{{ $valor->descripcion_v }}</td>
                 <td>

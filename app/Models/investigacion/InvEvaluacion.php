@@ -12,7 +12,7 @@ class InvEvaluacion extends Model
     use SoftDeletes;
     protected $table="inv_evaluaciones";
     protected $primaryKey="id_evaluacion";
-    protected $fillable=["id_asignaeva","id_resultado","comentarios","comentarios","fecha"];
+    protected $fillable=["id_asignaeva","id_resultado","comentario","fecha"];
 
     public function resultado(){
         return $this->belongsTo(InvResultado::class, 'id_resultado');

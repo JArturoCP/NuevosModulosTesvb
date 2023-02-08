@@ -25,11 +25,19 @@ class InvAsignacionProtocoloController extends Controller
      */
     public function index()
     {
+
         //$comite = InvInvestigador::where('id_rol','2')->get();
         //$comite_count = $comite->asignacionEvaluacion->count();
         $SinAsignar = InvProtocolo::doesntHave('asignacionEvaluacion')->get();
         $protocolos = InvProtocolo::all();
+        //dd($protocolos);
+
         $investigadores = InvComite::where('vigencia_fin','>=', now())->get();
+        $investi = InvComite::where('vigencia_fin','>=', now())->first();
+
+        //dd($investigadores);
+
+        $inv = InvInvestigador::find($investi->investigador);
 
         //$investigadores = InvInvestigador::where('id_rol', 3)->get();
         //dd($investigadores);
@@ -41,6 +49,7 @@ class InvAsignacionProtocoloController extends Controller
                     'protocolos' => $protocolos,
                     'SinAsignar' => $SinAsignar,
                     'investigadores' => $investigadores,
+                    'inv' => $inv,
                     //'$comite_count' => $comite_count
                 ]);
     }
@@ -66,19 +75,26 @@ class InvAsignacionProtocoloController extends Controller
      */
     public function store(Request $request)
     {
-       // dd($request->all());
+        $investi = InvComite::where('vigencia_fin','>=', now())->first();
+        //dd($investigadores);
+        $inv = InvInvestigador::find($investi->investigador)->first();
         $request->validate([
             'id_investigador' => 'required'
         ]);
 
-        InvAsignaeva::create([
-            'propietario_id' => $request->id_protocolo,
-            'propietario_type' => 'App\Models\investigacion\InvProtocolo',
-            'id_investigador' => $request->id_investigador
-        ]);
+        if($inv->id_investigador == $request->id_investigador){
+            InvAsignaeva::create([
+                'propietario_id' => $request->id_protocolo,
+                'propietario_type' => 'App\Models\investigacion\InvProtocolo',
+                'id_investigador' => $request->id_investigador
+            ]);
+            Toastr::success('El protocolo ha sido asignado correctamente','Exito');
 
-        Toastr::success('El protocolo ha sido asignado correctamente','Exito');
-
+        }
+        else{
+            Toastr::warning('El registro no puede ser completado, el responsable del proyecto no puede ser el revisior');
+        }
+       // dd($request->all());
         return redirect()->back();
     }
 

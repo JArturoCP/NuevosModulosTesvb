@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Carbon\Carbon;
+use Illuminate\Validation\Rule;
 
 
 class InvProtocolo extends Model
@@ -20,7 +21,8 @@ class InvProtocolo extends Model
     protected $dates=['f_inicio','f_fin'];
 
     static $rules = [
-		'titulo' => 'required',
+		'titulo' => 'required ',
+        // Titulo unico *|unique:inv_protocolos,titulo,NULL,id_protocolo,deleted_at,NULL
         'resumen'=>'required|max:1000',
         'f_inicio'=>'required',
         'f_fin'=>'required | after:f_inicio',

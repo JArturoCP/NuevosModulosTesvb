@@ -57,14 +57,14 @@
                                 <i class="far fa-calendar-alt"></i>
                             </a>
                             <!--Componente documento-->
-                            @include('investigacion.componentes.documentos',
-                                ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
-                                    'propietario_id' => $protocolo->id_protocolo,
-                                    'propietario_type' => 'App\Models\investigacion\InvProtocolo',
-                                    'propietario' => $protocolo,
-                                    'evaluacion' => true])
-                            <!--End componente documento-->
 
+                                @include('investigacion.componentes.documentos',
+                                    ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
+                                        'propietario_id' => $protocolo->id_protocolo,
+                                        'propietario_type' => 'App\Models\investigacion\InvProtocolo',
+                                        'propietario' => $protocolo,
+                                        'evaluacion' => true])
+                                <!--End componente documento-->
                         </div>
                     </div>
                 </div>
@@ -98,7 +98,7 @@
                                     </tbody>
                                 </table>
                                 {{--<h5 ><span class="badge-primary ">Pertinencia y otros aspectos relevantes</span></h5>--}}
-                                <h5 ><span class="badge-primary ">RESULTADO DE LA EVALUACION</span></h5>
+                                <h5 ><span class="badge-primary ">RESULTADO DE LA EVALUACIÓN</span></h5>
 
                                 <div class="text-dark m-sm-3">
                                     @foreach ($resultados as $resultado)

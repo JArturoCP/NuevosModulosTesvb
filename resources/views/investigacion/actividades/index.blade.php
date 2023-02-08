@@ -10,7 +10,7 @@
 @endsection
 
 @section('content')
-
+{{--
 <div class="row content-wrapper">
     <!-- @foreach ($meses as $mes) -->
         <div class="col-md-4 mb-5">
@@ -67,27 +67,11 @@
                     <td>{{ $actividad->f_final }}</td>
                     <td>{{ $actividad->monto_solicitado}}</td>
                     <td>
-                        <button type="button" data-toggle = "modal" data-target = "#confirm-delete{{ $actividad->id_actividad}}"  data-placement="left" title="Eliminar " type="submit" class="btn btn-danger btn-sm"><i class="fas fa-trash-alt"></i></button>
-                        <div class="modal fade" id="confirm-delete{{ $actividad->id_actividad}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
-                            <div class="modal-dialog">
-                                <div class="modal-content">
-                                    <div class="modal-header">
-                                        Eliminar Registro
-                                    </div>
-                                    <div class="modal-body">
-                                        Esta seguro de Eliminar este Registro?
-                                    </div>
-                                    <div class="modal-footer" >
-                                        <form action="{{route('investigacion-g-actividad.destroy',$actividad->id_actividad)}}" method="POST">
-                                            <button type="button" class="btn btn-primary" data-dismiss="modal">Cancelar</button>
-                                            {{ csrf_field() }}
-                                            {{ method_field('DELETE') }}
-                                            <button type="submit" class="btn btn-danger " >Eliminar</button>
-                                        </form>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        <form action="{{route('investigacion-g-actividad.destroy',$actividad->id_actividad)}}" method="POST" class="eliminar-actividad">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" title="Eliminar " class="btn btn-danger mx-1"><i class="fas fa-trash"></i></button>
+                        </form>
 
                         <button type="button" data-toggle = "modal" data-target = "#modal-edit{{ $actividad->id_actividad}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success"><i class="far fa-edit"></i></button>
                         @include("investigacion.actividades.edit")
@@ -97,7 +81,7 @@
         </tbody>
     </table>
 </div>
-
+--}}
 @include("investigacion.actividades.create")
 
 @endsection
@@ -132,7 +116,7 @@
             confirmButtonColor: '#3085d6',
             cancelButtonColor: '#d33',
             confirmButtonText: 'Eliminar'
-            }).then((result) => {
+        }).then((result) => {
             if (result.isConfirmed) {
                 this.submit();
             }

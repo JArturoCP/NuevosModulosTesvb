@@ -43,6 +43,7 @@ Route::post('investigacion-g-protocolo/investigador-destroy/{investigacion_g_pro
 Route::post('investigacion-g-protocolo/investigador-estudiante-destroy/{id_inv_estu}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorestudianteDestroy'])->name('investigacion-g-protocolo.investigador-estudiante-destroy');
 
 
+
 //Investigacion Controller
 Route::resource('investigacion-jd-valor',App\Http\Controllers\Investigacion\InvValorController::class);
 Route::resource('investigacion-jd-aspecto',App\Http\Controllers\Investigacion\InvAspectoController::class);

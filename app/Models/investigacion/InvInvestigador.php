@@ -25,7 +25,14 @@ class InvInvestigador extends Model
     {
         return $this->belongsTo(User::class, 'id_usuario','id');
     }
-
+    static function getInvestigadores(){
+       return self::join('inv_protocolos','inv_protocolos.id_investigador', 'inv_investigadores.id_investigador')
+            ->where('inv_protocolos.f_inicio','<=', date("Y-m-d"))
+            ->where('inv_protocolos.f_fin','>=',date("Y-m-d"))
+            ->select('inv_investigadores.id_investigador','inv_investigadores.id_usuario')
+            ->distinct('inv_investigadores.id_investigador')
+            ->get()->except(['deleted_at']);
+    }
     public function responsable(){
         return $this;
     }

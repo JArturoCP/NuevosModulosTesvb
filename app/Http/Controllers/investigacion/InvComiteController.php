@@ -6,6 +6,7 @@ use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\InvAspecto;
 use App\Models\investigacion\InvAspeval;
 use App\Models\investigacion\InvComite;
+use App\Models\investigacion\InvDocumento;
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvProtprod;
 use App\Models\investigacion\InvResultado;
@@ -35,10 +36,7 @@ class InvComiteController extends Controller
     public function index()
     {
         $comite_investigacion = InvComite::where('vigencia_fin','>=', now())->get();
-        $investigadores =  InvInvestigador::join('inv_protocolos','inv_protocolos.id_investigador', 'inv_investigadores.id_investigador')
-            ->where('inv_protocolos.f_inicio','<=', date("Y-m-d"))
-            ->where('inv_protocolos.f_fin','>=',date("Y-m-d"))
-            ->get();
+        $investigadores =  InvInvestigador::getInvestigadores();
 
         $periodos = GnralPeriodo::where('fecha_inicio', '<>', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->get();
 
@@ -159,10 +157,9 @@ class InvComiteController extends Controller
      */
     public function destroy(InvComite $investigacion_jd_comite)
     {
-        if($investigacion_jd_comite->asignacionEvaluacion->count() == '0')
+        if($investigacion_jd_comite->asignacionEvaluacion->count() == 0)
         {
             //dd($investigacion_jd_comite);
-
             //dd($investigacion_jd_comite->asignacionEvaluacion->count());
             $investigacion_jd_comite->delete();
             Toastr::success('Registro eliminado correctamente','Exito');
@@ -176,13 +173,13 @@ class InvComiteController extends Controller
 
     public function evaluacionProtocolo(){
         $comite_investigacion = InvComite::where('vigencia_fin','>=', now())->get();
+        $protocolos = InvProtocolo::all();// condicion para mostrar protocolos
 
-        $protocolos = InvProtocolo::all();// condicion para mostrar protocolos asignados
         $investigadores = InvComite::where('vigencia_fin','>=', now())->get();
 
 
         return view('investigacion.comite.evaluacion-protocolos',
-                ['protocolos' => $protocolos,
+            ['protocolos' => $protocolos,
                     'investigadores' => $investigadores,
                     'comite_investigacion' => $comite_investigacion
             ]);
@@ -192,20 +189,22 @@ class InvComiteController extends Controller
        // dd("hola");
         $evaluacion = InvEvaluacion::all();
         $resultados = InvResultado::all();
+        //$documento = InvDocumento::select('propietario_id');
         $aspectos = InvAspecto::all();
         $valor = InvValor::all();
+        //dd($documento);
         return view('investigacion.comite.estructura',
             ['protocolo' => $investigacion_g_protocolo,
                 'evaluacion' => $evaluacion,
                 'resultados' => $resultados,
                 'aspectos' => $aspectos,
                 'valor' => $valor,
+                //'documento' => $documento,
             ]);
 
     }
     public function evaluador(Request $request, InvProtocolo $investigacion_g_protocolo){
-        $valor = InvValor::all();
-
+        //dd($request->all());
 
         $data = $request->validate([
             "aspecto"    => "required|array|min:22",
@@ -222,16 +221,19 @@ class InvComiteController extends Controller
         $evaluacione = InvEvaluacion::firstOrCreate([
             'id_asignaeva' => $request->campo_oculto,
             'id_resultado' => $request->resultado_final,
-            'comentarios' => $request->comentarios,
+            'comentario' => $request->comentarios,
             'fecha' => now()]);
-        foreach($valor as $valore){
+        foreach($request->aspecto as $key => $valore){
          //Aspectos a Evaluar del protocolo
         $Aspeval = InvAspeval::firstOrCreate([
-            'id_aspecto' => $request->aspecto,
-            'id_valor' => $request->$valore->id_valor,
-            'comentario' => $request->comentario]);
+            'id_aspecto' => $key,
+            'id_valor' => $valore,
+            'comentario' => $request->comentario[$key],
+            'id_evaluacion' => $evaluacione->id_evaluacion,
+            ]);
         }
-        return view('investigacion.comite.evaluacion-protocolos');
+        return redirect()->route('investigacion-r-evaluacionprot.evaluacionProtocolo');
+        //return view('investigacion.comite.evaluacion-protocolos');
 
     }
     public function cronograma(InvProtocolo $investigacion_g_protocolo)

@@ -125,7 +125,7 @@
 
         var datasrcDocente = [
                 @foreach($usuarios_docentes as $docente)
-            {label: '{{$docente->informacionPersonal->nombre ?? 'Sin registro'}}', value: {{$docente->id}}},
+            {label: '{{$docente->user->informacionPersonal->nombre ?? 'Sin registro'}}', value: {{$docente->id_investigador}}},
             @endforeach
         ];
         //console.log(datasrcDocente);

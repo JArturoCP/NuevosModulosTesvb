@@ -104,7 +104,7 @@ class InvActividadController extends Controller
         //Info
         $pdf->SetFont('Arial', '', 7.5);
         $pdf->Cell(0, 5,utf8_decode("Nombre del Proyecto: ".$investigacion_g_protocolo->titulo), 0, 11);
-        $pdf->Cell(0, 5, utf8_decode("Docente: ".auth()->user()->name), 0, 11);
+        $pdf->Cell(0, 5, utf8_decode("Docente: ".$investigacion_g_protocolo->investigadorResponsable->user->name), 0, 11);
         $pdf->Cell(0, 5,"Fecha de inicio: ". $investigacion_g_protocolo->f_inicio->format('d-m-Y'),0,11);
         $pdf->Cell(0, 5,utf8_decode("Fecha de término: "). $investigacion_g_protocolo->f_fin->format('d-m-Y'), 0, 11);
         $pdf->Cell(0, 5,$count_act==0 ? 'Sin actividades':($count_act==(count($actividades_por_mes))?'Actividades Completas':'Actividades Faltantes'), 0, 11);
@@ -197,6 +197,7 @@ class InvActividadController extends Controller
                 $pdf->setXY(10,$pdf->getY()-$setY);
                 $pdf->cell(8,$setY,$i,1,0,0);
                 $pdf->setX(58);
+
                 for($i=1;$i<=12;$i++)
                 {
                     $pdf->Cell(9, $setY, ($i==$producto->mes?'X':''), 1, 0, 0);
@@ -205,7 +206,7 @@ class InvActividadController extends Controller
                 $i++;
             }
 
-            $pdf->Ln(20);
+            $pdf->Ln(15);
 
         }
 // Posición: a 1,5 cm del final

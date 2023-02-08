@@ -46,7 +46,7 @@
                                     @foreach ($investigadores as $investigador)
                                             @if ($protocolo->asignacionEvaluacion == true)
                                                 @if($protocolo->asignacionEvaluacion->id_investigador==$investigador->id_investigador)
-                                                    <b>Evaluador responsable</b><p>{{$investigador->user->informacionPersonal->nombre }}</p>
+                                                    <b>Evaluador responsable</b><p>{{$investigador->investigador->user->name ?? 'Sin registros'}}</p>
                                                 @endif
                                             @endif
                                         @endforeach

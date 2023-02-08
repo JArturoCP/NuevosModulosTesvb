@@ -28,13 +28,13 @@
 
         <tbody>
             @foreach ($aspectos as $aspecto)
-            <tr>
+            <tr class="table-sm">
                 <td class="text-center">{{ $loop->iteration}}</td>
                 <td>{{ $aspecto->descripcion_a }}</td>
                 <td>
                     <div class="row justify-content-center">
                         <div class="m-2">
-                            <button type="button" data-toggle = "modal" data-target = "#modal-edit-aspecto{{ $aspecto->id_aspecto}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
+                            <button data-toggle = "modal" data-target = "#modal-edit-aspecto{{ $aspecto->id_aspecto}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
                                 <i class="far fa-edit"></i>
                             </button>
                             @include("investigacion.aspectos.edit")

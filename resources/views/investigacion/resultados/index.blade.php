@@ -6,7 +6,7 @@
 
 @section('css')
     <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" > 
+    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" >
 @endsection
 
 @section('content')
@@ -14,44 +14,45 @@
     <button type="button"  data-toggle="modal" data-target="#modal-resultado    " class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
-</div> 
+</div>
 
-<div class="row"> 
-    @foreach ($resultados as $resultado)
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-info shadow h-100 py-2">
-                <div class="card-body">
-                <div class="row justify-content-end">
-                    <div class="mx-1">
-                        <button type="button" data-toggle = "modal" data-target = "#modal-edit-resultado{{ $resultado->id_resultado}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
-                            <i class="far fa-edit"></i>
-                        </button>
-                        @include("investigacion.resultados.edit")
-                    </div>
-                    <div class="mx-1">
-                        <form action="{{route('investigacion-jd-resultado.destroy', $resultado->id_resultado )}}" method="POST" class="eliminar-aspecto">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                        </form>
-                    </div>
-                        
-                    </div>  
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Resultado
-                            </div>
-                            <div class="row no-gutters align-items-center">
-                                <div class="col-auto">
-                                    <div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">{{$resultado->descripcion_r}}</div>
-                                </div>
-                            </div>
+
+<div class="content-wrapper m-4">
+    <table id="table-valores" class="table table-striped hover" style="width:100%">
+        <thead>
+        <tr>
+            <th class="text-center">#</th>
+            <th>Descripción</th>
+            <th class="text-center">Acciones</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        @foreach ($resultados as $resultado)
+            <tr class="table-sm">
+                <td class="text-center">{{ $loop->iteration}}</td>
+                <td>{{ $resultado->descripcion_r }}</td>
+                <td>
+                    <div class="row justify-content-center">
+                        <div class="m-2">
+                            <button type="button" data-toggle = "modal" data-target = "#modal-edit-resultado{{ $resultado->id_resultado}}"  data-placement="bottom" title="Editar"  class="btn btn-sm btn-success">
+                                <i class="far fa-edit"></i>
+                            </button>
+                            @include("investigacion.resultados.edit")
                         </div>
-                    </div>       
-                </div>
-            </div>
-        </div>
-    @endforeach
+                        <div class="m-2">
+                            <form action="{{route('investigacion-jd-resultado.destroy', $resultado->id_resultado )}}" method="POST" class="eliminar-aspecto">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                            </form>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        @endforeach
+        </tbody>
+    </table>
 </div>
 
 @include("investigacion.resultados.create")

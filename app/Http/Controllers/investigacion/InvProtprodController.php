@@ -101,6 +101,7 @@ class InvProtProdController extends Controller
      */
     public function destroy(InvProtProd $investigacion_g_protprod)
     {
+        //dd($investigacion_g_protprod);
         $investigacion_g_protprod->delete();
         Toastr::success('Producto eliminado correctamente','Exito');
 

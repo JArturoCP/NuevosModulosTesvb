@@ -77,6 +77,11 @@
 </div>
 @push("scripts")
     <script type="text/javascript">
+        var datasrc = [
+                @foreach($actividades_lista as $actividad_lista)
+            {label: '{{$actividad_lista->descripcion}}', value: '{{$actividad_lista->descripcion}}'},
+            @endforeach
+        ]
         const ac_edit{{$actividad->id_actividad}} = new Autocomplete(document.getElementById('autocomplete-edit{{$actividad->id_actividad}}'), {
             data: datasrc
         });

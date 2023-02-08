@@ -1,6 +1,6 @@
 @if($propietario->documento)
     <!-- Si la instancia del propietario requiere evaluación, una ves asignada este documento no puede ser eliminado -->
-    @if($evaluacion && $propietario->asignacionEvaluacion != null)
+    @if($evaluacion && $propietario->asignacionEvaluacion != null )
         <form method="POST" action="{{ route('investigacion-g-documento.download', $propietario->documento->id_documento) }}">
             {{ csrf_field() }}
             <button type="submit" class="btn btn-info mx-1 {{$class_boton ?? ''}}" title="Protocolo">
@@ -9,15 +9,15 @@
         </form>
     @else
         <div class=" dropdown">
-            <button type="button" id="dropdownMenuButton-2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn btn-info mx-1 dropdown-toggle {{$class_boton ?? ''}}">
+            <button type="button" id="dropdownMenuButton-{{$propietario->documento->id_documento}}" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn btn-info mx-1 dropdown-toggle {{$class_boton ?? ''}}">
                 <i class="far fa-file-pdf"></i>
             </button>
 
 
-            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton-2">
+            <div class="dropdown-menu" aria-labelledby="dropdownMenuButton-{{$propietario->documento->id_documento}}">
                 <form method="POST" action="{{ route('investigacion-g-documento.download', $propietario->documento->id_documento) }}">
                     {{ csrf_field() }}
-                    <button type="submit" class="btn text-info dropdown-item" title="Descargar"><i class="far fa-file-pdf"></i>  Descargar</button>
+                    <button type="submit" class="btn text-info dropdown-item" title="Descargar"><i class="far fa-file-pdf"></i>Descargar</button>
                 </form>
                 <form  method="POST" action="{{ route('investigacion-g-documento.destroy', $propietario->documento->id_documento) }}" class="eliminar-documento">
                     {{ csrf_field() }}
@@ -28,12 +28,13 @@
         </div>
     @endif
 @else
-    <button  data-toggle = "modal" data-target = "#{{$modal}}"  data-placement="bottom" title="Evidencia Comprobatoria" type="button" class="btn btn-info position-relative mx-1 {{$class_boton ?? ''}}">
-        <i class="far fa-file-pdf">
-            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
-        </i>
-    </button>
-
+    {{--@if($propietario->documento || isset($registro))--}}
+        <button  data-toggle = "modal" data-target = "#{{$modal}}"  data-placement="bottom" title="Protocolo" type="button" class="btn btn-info position-relative mx-1 {{$class_boton ?? ''}}">
+            <i class="far fa-file-pdf">
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+            </i>
+        </button>
+    {{--@endif--}}
     <div class="modal fade" id='{{$modal}}' role="dialog">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -74,6 +75,15 @@
         </div>
     </div>
 @endif
+@section('js')
+    <script src="{{ mix('/js/app.js') }}"></script>
+    <script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
+    <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
+    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
+@endsection
 @push ("scripts")
     <script type="text/javascript">
         function validarExt()

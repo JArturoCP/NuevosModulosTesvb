@@ -36,7 +36,19 @@
                     @endif
 
                     </div>
-
+                    @if($protocolo->productosEsperados->count() == 0)
+                        <h5><span class="h2 p-2 text-white badge bg-danger">Incompleto</span></h5>
+                    @else
+                        @if($protocolo->investigadores->count() == 0 )
+                            <h5><span class="h2 p-2 text-white badge bg-danger">Incompleto</span></h5>
+                        @else
+                            @if($protocolo->documento == null)
+                                <h5><span class="h2 p-2 text-white badge bg-danger">Incompleto</span></h5>
+                            @else
+                                <h5><span class="h2 p-2 text-white badge bg-success">Completo</span></h5>
+                            @endif
+                        @endif
+                    @endif
                     <div class="row no-gutters align-items-center mt-2">
                         <div class="col mr-2">
                             <h4 class="title mt-3 text-primary">{{$protocolo->titulo}}</h4>
@@ -58,6 +70,7 @@
                         </div>
                     </div>
                 </div>
+
 
                 <div class="card-footer {{--{{$protocolo->registroCmpleto ? '' : 'bg-gradient-danger'}}--}}">
                     <div class="justify-content-end row">
@@ -94,16 +107,17 @@
                             @endif
                             </i>
                         </a>
-                        {{--
+
                         <!--Componente documento-->
                         @include('investigacion.componentes.documentos',
                             ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
                                 'propietario_id' => $protocolo->id_protocolo,
                                 'propietario_type' => 'App\Models\investigacion\InvProtocolo',
                                 'propietario' => $protocolo,
-                                'evaluacion' => true])
-                        <!--End componente documento-->--}}
+                                'evaluacion' => true,
+                                'registro' => true])
 
+                        <!--End componente documento-->
                         @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                             <a href="#" data-toggle = "modal" data-target = "#modal-edit-{{$protocolo->id_protocolo}}"  title="Editar" class="btn btn-success mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
                             @include("investigacion.protocolos.edit")
@@ -175,7 +189,7 @@
 @endsection
 @endsection
 
-@section('js')
+@push('scripts')
 
 <script type="text/javascript">
     $('.eliminar-protocolo').submit(function(e){
@@ -277,7 +291,7 @@
     });
 
 </script>
-@endsection
+@endpush
 
 
 

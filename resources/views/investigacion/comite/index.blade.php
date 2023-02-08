@@ -15,7 +15,7 @@
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
 </div>
-En el controlador falta consultar los datos de manera dinamica de acuerdo al periodo
+{{--En el controlador falta consultar los datos de manera dinamica de acuerdo al periodo--}}
 
 <div class="row">
    @foreach ($comite_investigacion as $investigador)
@@ -24,11 +24,10 @@ En el controlador falta consultar los datos de manera dinamica de acuerdo al per
                 <div class="card-body">
                 <div class="row justify-content-end">
                     <div class="mx-1">
-                        <form action="{{route('investigacion-jd-comite.destroy', $investigador->id_investigador )}}" method="POST" class="eliminar-comite">
+                        <form action="{{route('investigacion-jd-comite.destroy', $investigador->id_comite )}}" method="POST" class="eliminar-comite">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-
                         </form>
 
                     </div>
@@ -36,6 +35,7 @@ En el controlador falta consultar los datos de manera dinamica de acuerdo al per
                         <button type="button" data-toggle = "modal" data-target = "#modal-edit-investigador{{ $investigador->id_ivestigador }}"  data-placement="bottom" title="Editar" class="btn btn-sm btn-success">
                             <i class="far fa-edit"></i>
                         </button>
+                        @include("investigacion.comite.edit")
                     </div>
 
                     </div>
@@ -57,7 +57,6 @@ En el controlador falta consultar los datos de manera dinamica de acuerdo al per
         </div>
    @endforeach
 </div>
-@include("investigacion.comite.edit")
 @include("investigacion.comite.create")
 
 @if($errors->any())

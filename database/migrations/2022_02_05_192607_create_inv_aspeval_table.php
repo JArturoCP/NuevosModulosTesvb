@@ -6,14 +6,14 @@ use Illuminate\Support\Facades\Schema;
 
 class CreateInvAspevalTable extends Migration
 {
-    
+
     public function up()
     {
         Schema::create('inv_aspeval', function (Blueprint $table) {
             $table->bigIncrements('id_aspeval');
             $table->BigInteger('id_aspecto')->unsigned()->index();
             $table->BigInteger('id_valor')->unsigned()->index();
-            $table->text("comentario");
+            $table->text("comentario")->nullable();
             $table->timestamps();
             $table->softDeletes();
 
@@ -27,7 +27,7 @@ class CreateInvAspevalTable extends Migration
                     ->onUpdate('cascade');
         });
     }
-    
+
     public function down()
     {
         Schema::dropIfExists('inv_aspeval');
