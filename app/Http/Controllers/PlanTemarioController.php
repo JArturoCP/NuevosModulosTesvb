@@ -40,7 +40,7 @@ class PlanTemarioController extends Controller
     public function crearUnidad($id_materia){
         $datos_mat = PlanTemario::datos_m($id_materia);
         $planUnidades = PlanUnidade::porMat($id_materia);
-        $unidad = new PlanUnidade();
+        $unidades = new PlanUnidade();
         return redirect()->back()->with(['crear_unidad' => true,"datos_materia" => $datos_mat, "unidades" => $planUnidades]);
     }
 

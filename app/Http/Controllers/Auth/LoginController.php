@@ -85,7 +85,7 @@ class LoginController extends Controller
         return $this->sendFailedLoginResponse($request);
     }
     private function createSessions(){
-
+        /*dd("okey");*/
         session(['id_docente' => 5,
             'id_periodo'=>24,
             'id_carrera'=>2,

@@ -19,6 +19,7 @@ class ReticulaController extends Controller
     {
         $gnral_reticulas = GnralReticula::all()->where('id_carrera', session('id_carrera'));
         return view('reticulas.index', compact('gnral_reticulas'));
+
     }
 
     protected function getMaterias(Request $request, $id_reticula)
