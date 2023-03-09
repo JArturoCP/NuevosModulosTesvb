@@ -62,7 +62,7 @@
 			opacity: 0.5;
 		}
 	</style>
-	<title>Planeacion</title>
+	<title>Planeacion </title>
 
 </head>
 <body>
@@ -79,7 +79,7 @@
 	<main>
 	<table class="page-break" style="padding-top: 30px; padding-bottom: 50px; ">
 		<tr>
-			<th  colspan="6">CUADERNO DE PLANEACIÓN DIDÁCTICA</th>
+			<th  colspan="6">PLANEACIÓN DIDÁCTICA</th>
 		</tr>
 		<tr>
 			<td style="width: 25%;" class="color-body" >Programa de Estudio:</td>
@@ -88,8 +88,6 @@
 		<tr>
 			<td style="width: 25%;" class="color-body">Periodo: </td>
 			<td>{{$vista_docente[0]->periodo}}</td>
-			<td class="color-body">Semestre </td>
-			<td>{{$datos_materia_docente[0]->descripcion}}</td>
 			<td class="color-body">Grupo: </td>
 			<td>{{$datos_materia_docente[0]->grupo}}</td>
 		</tr>
@@ -116,13 +114,13 @@
 			<td style="text-align: center;">{{$fechas_no_laborales[$num_sesiones]}}</td>
 		</tr>
 		<tr>
-			<td class="color-body">Fecha de entrega del Cuaderno de Planeación Didáctica </td>
+			<td class="color-body">Fecha de entrega de Planeación Didáctica </td>
 			<td></td>
 			<td class="color-body">Firma del Docente</td>
 			<td colspan="3"></td>
 		</tr>
 		<tr style=" height: 150px;">
-			<td class="color-body">Firma de Aceptación del Cuaderno de Planeación Didáctica por la Jefatura</td>
+			<td class="color-body">Firma de Autorizacion de Planeación Didáctica por la Jefatura</td>
 			<td ></td>
 			<td class="color-body">Sello de la Jefatura</td>
 			<td colspan="3"></td>
@@ -135,7 +133,7 @@
 		</tr>
 		<tr style="text-align: center;">
 			<td class="color-body" rowspan="2">Tema (Unidades)</td>
-			<td class="color-body" colspan="3">Fechas</td>
+			<td class="color-body" colspan="3">Fechas(dia/mes/año)</td>
 			<td class="color-body" rowspan="2">Sello y/o Firma de Servicios Escolares</td>
 			<td class="color-body" rowspan="2">Índice de Reprobación</td>
 		</tr>

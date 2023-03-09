@@ -24,9 +24,9 @@
     @endif
    <table class="table table-bordered">
             <tr>
-                <th scope="col">Materia</th>
+                <th scope="col">Programa</th>
                 <td>{{ $datos_mat[0]->nombre }}</td>
-                <th scope="col">Semestre</th>
+                <th scope="col">Semestre </th>
                 <td colspan="3"> {{ $datos_mat[0]->descripcion }}</td>
             </tr>
             <tbody>
