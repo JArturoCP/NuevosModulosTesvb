@@ -119,6 +119,11 @@ class PlanTemarioController extends Controller
           //  'indexSubtemas' => true, "datos_materia" => $datos_mat, "unidades" => $planUnidades]);
             //'indexSubtemas' => true, "datos_subtemas" => $subtemas, "datos_materia" => $datos_mat, "unidades" => $planUnidades]);
     }
+    public function cargaNumSesiones($id_materia){
+        $datos_mat = PlanTemario::datos_m($id_materia);
+        $planTemario = new PlanTemario();
+        return redirect()->back()->with(['showTemarios' => true, "datos_materia" => $datos_mat]);
+    }
 
     public function cargaCompetencia($id_materia){
         $datos_mat = PlanTemario::datos_m($id_materia);

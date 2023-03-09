@@ -15,10 +15,14 @@ class VistaDocenteController extends Controller
 {
     public function index(Request $request)
     {
+        //return "prueba";
         $vista_docente = GnralMaterias::vista_docente( session('id_docente'),session('id_periodo'));
         $materias_carrera = GnralMaterias::materias_carrera( session('id_docente'), session('id_periodo'));
         $materias_carrera;
+        //return $vista_docente;
+
         return view('vista_docente.index', compact('vista_docente', 'materias_carrera'));
+
     }
 
     protected function Listarcarrera(Request $request, $id_carrera)
@@ -108,7 +112,7 @@ class VistaDocenteController extends Controller
                 'grupo' => $grupo,
                 'id_personal' =>  session('id_docente')
             ]);
-            $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
+            //$planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         }
 
         return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas"));
