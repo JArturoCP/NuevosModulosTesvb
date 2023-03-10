@@ -30,27 +30,25 @@
             <div class="card-body">
                 <table class="table table-bordered">
                     <tr>
-                        <th scope="col">Materia</th>
+                        <th scope="col" colspan="2">Materia</th>
                         <td>{{$datos_materia_docente[0]->materia}}</td>
-                        <th scope="col">Semestre</th>
-                        <td>{{$datos_materia_docente[0]->descripcion}}</td>
-                        <th scope="col">Grupo</th>
+                        <th scope="col" colspan="2">Grupo</th>
                         <td>{{$datos_materia_docente[0]->grupo}} </td>
                     </tr>
                     <tbody>
                     <tr>
                         <th scope="row">Competencia</th>
-                        <td colspan="5">{{$datos_materia_docente[0]->competencia_d}}
-                        </td>
+                        <td colspan="5">{{$datos_materia_docente[0]->competencia_d}}</td>
                     </tr>
                     <tr>
                         @if(sizeof($fechas_no_laborales) >0)
+                            <th scope="row">Número de Sesiones de la asignatura</th>
+                            <td>{{count($fechas_no_laborales)}}</td>
                             <th scope="row">Fecha de Inicio de la primera sesión de clases</th>
                             <td> {{$fechas_no_laborales[0]}} </td>
                             <th scope="row">Fecha de Término de la última sesión de clases</th>
                             <td>{{$fechas_no_laborales[34]}}</td>
-                            <th scope="row">Número de Sesiones de la asignatura</th>
-                            <td>{{count($fechas_no_laborales)}}</td>
+
                         @endif
                     </tr>
                     <tr>
@@ -261,9 +259,13 @@
                                                         <tr class="borde">
                                                             <th colspan="4" class="borde" style="text-align: center; background-color: #A6A6A6;">SISTEMA DE EVALUACIÓN</th>
                                                         </tr>
+                                                        <tr class="borde" style="text-align: center; background-color: #A6A6A6; ">
+                                                            <th class="borde"  colspan="4" >Ejes</th>
+                                                        </tr>
                                                         <tr class="borde" style="text-align: center; background-color: #D9D9D9; ">
-                                                            <td class="borde" width="15%" >Ejes</td>
-                                                            <td class="borde" width="35%">Competencia</td>
+
+                                                            <td class="borde" width="35%">Unidad</td>
+                                                            <td style=" background-color: #D9D9D9;" class="borde">ser</td>
                                                             <td class="borde" width="25%">Factores y/o Criterios de Evaluación</td>
                                                             <td class="borde" width="25%" >Ponderación</td>
                                                         </tr>
@@ -271,8 +273,8 @@
                                                             @if($c->id_unidad == $subtema[0]->id_unidad)
                                                                     @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 1)
                                                                     <tr class="borde" style="text-align: center;">
-                                                                        <td style=" background-color: #D9D9D9;" class="borde">ser</td>
-                                                                        <td class="borde" rowspan="4" style="text-align: justify;">{{$c->competenciaG}}</td>
+
+                                                                        <td class="borde" rowspan="2" style="text-align: center;">{{$c->id_unidad == $subtema[0]->id_unidad && $c->eje == 1}}</td> /*Esto va dentro de este campo{{$c->competenciaG}}*/
                                                                         <td class="borde" >{{$c->factor}}</td>
                                                                         <td class="borde" style="text-align: center;" >{{$c->ponderacion}}%</td>
                                                                     </tr>
@@ -353,16 +355,18 @@
                             <tr class="borde" style="text-align: center;">
                                 <td style="background-color: #D9D9D9;" class="borde" width="10%">No. de Proyecto /Práctica</td>
                                 <td style="background-color: #D9D9D9;" class="borde" width="25%">Unidad</td>
+                                <td style="background-color: #D9D9D9;" class="borde" width="25%">Nombre del proyecto y/o practica</td>
                                 <td style="background-color: #D9D9D9;" class="borde" width="50%">Competencia</td>
-                                <td style="background-color: #D9D9D9;" class="borde" width="15%">Ponderación</td>
+
                             </tr>
                             @foreach($pp as $pu)
                                 @foreach($pu as $p)
                                     <tr>
                                         <td style="text-align: center;" class="borde">{{$num_pp = $num_pp + 1}}</td>
                                         <td style=" padding-left: 30px; text-align: justify;" class="borde">{{$p->numero}}.- {{$p->nombre}}</td>
+                                        <td style="text-align: justify; padding: 10px;" class="borde">NOMBRE Y DESCRIPCION DE LAS PRACTICAS</td>
                                         <td style="text-align: justify; padding: 10px;" class="borde">{{$p->competenciaU}}</td>
-                                        <td style="text-align: center;" class="borde">{{$p->ponderacion}}%</td>
+
                                     </tr>
                                 @endforeach
                             @endforeach
