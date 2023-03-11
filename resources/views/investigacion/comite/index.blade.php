@@ -45,7 +45,12 @@
                                 <span class="text-md mb-0 mr-3  text-secondary">{{$investigador->investigador->user->name ?? 'Sin registros'}}</span>
                             </div>
                             <div class="text-md  text-primary mb-1">Carrera:
-                                <span class="text-md mb-0 mr-3  text-secondary">{{$investigador->investigador ? $investigador->investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre : 'Sin registros'}}</span>
+
+                                <span class="text-md mb-0 mr-3  text-secondary">{{$investigador->investigador ?(
+                                    $investigador->investigador->user->informacionPersonal->horarioActual()?
+                                         $investigador->investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre
+                                         :'Sin horario actual')
+                                         : 'Sin horario actual'}}</span>
                             </div>
                             <div class="text-md text-primary mb-1">Periodo:
                                 <span class="text-md mb-0 mr-3 text-secondary">{{$investigador->vigencia_inicio}} a {{$investigador->vigencia_fin}}</span>

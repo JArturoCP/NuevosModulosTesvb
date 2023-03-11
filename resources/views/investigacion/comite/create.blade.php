@@ -61,7 +61,7 @@
 <script type="text/javascript">
     var datasrcInvestigador = [
             @foreach($investigadores as $investigador)
-        {label: '{{$investigador->user->informacionPersonal->nombre ?? 'Sin nombre'}} - {{$investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre }}', value: {{$investigador->id_investigador}}},
+        {label: '{{$investigador->user->informacionPersonal->nombre ?? 'Sin nombre'}} -{{  $investigador->user->informacionPersonal->horarioActual()?$investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre:"Sin horario actual" }}', value: {{$investigador->id_investigador}}},
         @endforeach
     ];
 
