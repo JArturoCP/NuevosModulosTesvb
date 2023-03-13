@@ -26,7 +26,7 @@
         <div id="content">
             <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
                 <a class="navbar-brand brand-logo mr-5" href="# "><img src="images/2.png" class="img1" alt=""
-                 style="width:800px;  height:50px;"/></a>
+                 style="width:800px;  height:70px;"/></a>
                 <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
                     <i class="fa fa-bars"></i>
                 </button>

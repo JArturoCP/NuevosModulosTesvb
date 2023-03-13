@@ -1,9 +1,7 @@
 @extends('layouts.template')
 @section('content')
     @if(isset($vista_docente[0]))
-    <span class="badge badge-pill badge-primary"
 
-    </span>
     @endif
     <div>
         <div>
