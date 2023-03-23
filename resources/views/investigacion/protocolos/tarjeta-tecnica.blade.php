@@ -22,6 +22,7 @@
                         </tr>
                         @foreach($protocolo->investigadores as $investigador)
                             <tr>
+                                
                                 <td>{{$investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados'}}</td>
                                 <td>{{$investigador->user->tipo_usuario == 2 ?'Colaborador':'Estuadiante Colaborador'}}</td>
                             </tr>

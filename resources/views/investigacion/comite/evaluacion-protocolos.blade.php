@@ -48,23 +48,53 @@
                                                 @if($protocolo->asignacionEvaluacion->id_investigador==$investigador->id_investigador)
                                                     <b>Evaluador responsable</b><p>{{$investigador->investigador->user->name ?? 'Sin registros'}}</p>
                                                 @endif
+                                                
                                             @endif
+                                            
                                         @endforeach
+                                        {{--<div class="col-12 d-flex justify-content-center">
+                                            <button type="submit" class="btn btn-primary mt-3 mr-2 float-right" title="Evaluar Protocolo">Evaluar   </button>
+                                            <br>
+                                        </div>--}}
+                                        <a href="#evaluacion" role="button" class="btn btn-large btn-primary" data-toggle="modal">Evaluar</a><br>
+                                        <div id="evaluacion" class="modal fade">
+                                            <div class="modal-dialog">
+                                                <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+                                                            <h4 class="modal-title">Evaluacion de Protocolos</h4>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <p>Título del proyecto:</p>
+                                                        <p>Nombre del investigador:</p>
+                                                        </p>Periodo de vigencia del proyecto: </p>
+                                                        <p class="text-warning"><small>Aqui van notas </small></p>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                                                        <button type="button" class="btn btn-danger">Eliminar</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
                                         @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                                                 @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
-                                                    <h5><span class="h2 p-2 text-white badge bg-primary">Aceptado</span></h5>
+                                                    <br><h5><span class="h2 p-2 text-white badge bg-primary">Aceptado</span></h5>
                                                 @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
-                                                    <h5><span class="h2 p-2 text-white badge bg-warning">Aceptado con cambios</span></h5>
+                                                    <br><h5><span class="h2 p-2 text-white badge bg-warning">Aceptado con cambios</span></h5>
                                                 @else
-                                                    <h5><span class="h2 p-2 text-white badge bg-danger">Rechazado</span></h5>
+                                                    <br><h5><span class="h2 p-2 text-white badge bg-danger">Rechazado</span></h5>
                                                 @endif
                                         @else
                                             @if ($protocolo->asignacionEvaluacion == true)
                                                 <a href="{{ route('investigacion-r-estructura.evaluacionProtocolo', $protocolo->id_protocolo) }}" class="btn btn-primary mt-3 mr-2 float-right" >
                                                     <i class="material-icons" title="Evaluar Protocolo">Evaluar</i>
+                                                    
                                                 </a>
+                                                
                                             @else
-                                                <h5><span class="h2 p-2 text-white badge bg-danger">No existe encargado de evaluacion</span></h5>
+                                                <br><h5><span class="h2 p-2 text-white badge bg-danger">No existe encargado de evaluacion</span></h5>
                                             @endif
                                         @endif
                                     </div>
