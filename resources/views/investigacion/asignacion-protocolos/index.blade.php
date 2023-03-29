@@ -65,7 +65,8 @@
                                                      <option value="{{$investigador->id_investigador}}"> {{$investigador->user->informacionPersonal->nombre ??'Sin datos'}} </option>
                                                  @endforeach
                                              </select>--}}
-                                            <input  id="inputIdInvestigador"  name="id_investigador2" class="form-control" placeholder="Buscar" type="text"></input>
+
+                                            <input  id="inputIdInvestigador"  name="id_investigador" class="form-control" placeholder="Buscar" type="text"></input>
 
                                             @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
 
@@ -146,14 +147,14 @@
                                             <input type="hidden" class="id_investigador" name="id_investigador">
 
                                             <input type="hidden" name="id_protocolo" value="{{$protocoloe->id_protocolo}}">
-                                            {{--<select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
-                                                 <option selected  disabled> Seleccione una opción </option>
-                                                 @foreach($investigadores as $investigador)
-                                                     <option value="{{$investigador->id_investigador}}"> {{$investigador->user->informacionPersonal->nombre ??'Sin datos'}} </option>
-                                                 @endforeach
-                                             </select>--}}
+                                            <select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
+                                                <option selected  disabled> Seleccione un Encargado </option>
+                                                @foreach($investigadores as $investigador)
+                                                    <option value="{{$investigador->id_investigador}}"> {{$investigador->user->informacionPersonal->nombre ??'Sin datos'}} </option>
+                                                @endforeach
+                                            </select>
 
-                                            <input   name="id_investigador2" class="form-control inputIdInvestigador"  placeholder="Buscar" type="text"></input>
+                                            {{--<input   name="id_investigador2" class="form-control inputIdInvestigador"  placeholder="Buscar" type="text"></input>--}}
 
                                             @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
 
