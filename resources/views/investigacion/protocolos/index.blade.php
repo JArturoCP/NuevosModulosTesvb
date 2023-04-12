@@ -34,7 +34,7 @@
                     @else
                         <h5><span class="h2 p-2 text-white badge bg-secondary">Registrado</span></h5>
                     @endif
-                    
+
                     </div>
                     @if($protocolo->productosEsperados->count() == 0)
                         <h5><span class="h2 p-2 text-white badge bg-danger">Incompleto</span></h5>
@@ -63,12 +63,11 @@
                             </div>
                             <div class="text-md  text-primary mb-1">Fecha termino:
                                 <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($protocolo->f_fin))}}</span>
-                                
                             </div>
                             <div class="text-md  text-primary mb-1">Resumen:
                                 <span class="text-md mb-0 mr-3  text-secondary">{{$protocolo->resumen}}</span>
                             </div>
-                            
+                        </div>
                     </div>
                 </div>
 
@@ -293,8 +292,3 @@
 
 </script>
 @endpush
-
-
-
-
-
