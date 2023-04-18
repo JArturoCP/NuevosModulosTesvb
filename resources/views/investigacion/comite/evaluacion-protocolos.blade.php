@@ -22,7 +22,7 @@
         </div>
 
         <div class="card-body">
-             <div class="row">
+            <div class="row">
 
                 @if (count($protocolos)==null)
                     <div class="card col-12 mb-4 py-3 border-bottom-primary">
@@ -48,15 +48,15 @@
                                                 @if($protocolo->asignacionEvaluacion->id_investigador==$investigador->id_investigador)
                                                     <b>Evaluador responsable</b><p>{{$investigador->investigador->user->name ?? 'Sin registros'}}</p>
                                                 @endif
-                                                
+
                                             @endif
-                                            
+
                                         @endforeach
                                         {{--<div class="col-12 d-flex justify-content-center">
                                             <button type="submit" class="btn btn-primary mt-3 mr-2 float-right" title="Evaluar Protocolo">Evaluar   </button>
                                             <br>
                                         </div>--}}
-                                        <a href="#evaluacion" role="button" class="btn btn-large btn-primary" data-toggle="modal">Evaluar</a><br>
+
                                         <div id="evaluacion" class="modal fade">
                                             <div class="modal-dialog">
                                                 <div class="modal-content">
@@ -84,16 +84,18 @@
                                                 @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
                                                     <br><h5><span class="h2 p-2 text-white badge bg-warning">Aceptado con cambios</span></h5>
                                                 @else
+                                                <a href="#evaluacion" role="button" class="btn btn-large btn-primary" data-toggle="modal">Evaluar</a><br>
                                                     <br><h5><span class="h2 p-2 text-white badge bg-danger">Rechazado</span></h5>
                                                 @endif
                                         @else
                                             @if ($protocolo->asignacionEvaluacion == true)
                                                 <a href="{{ route('investigacion-r-estructura.evaluacionProtocolo', $protocolo->id_protocolo) }}" class="btn btn-primary mt-3 mr-2 float-right" >
                                                     <i class="material-icons" title="Evaluar Protocolo">Evaluar</i>
-                                                    
+
                                                 </a>
-                                                
+
                                             @else
+                                            <a href="#evaluacion" role="button" class="btn btn-large btn-primary" data-toggle="modal">Evaluar</a><br>
                                                 <br><h5><span class="h2 p-2 text-white badge bg-danger">No existe encargado de evaluacion</span></h5>
                                             @endif
                                         @endif

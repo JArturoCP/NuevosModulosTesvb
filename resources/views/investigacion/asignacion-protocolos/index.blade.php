@@ -53,20 +53,20 @@
                                     <b>Fecha termino</b><p>{{ucwords($protocolo->f_fin->formatLocalized('%A %d %B %Y'))}}</p>
                                     <b>Investigador responsable</b><p>{{$protocolo->investigadorResponsable->user->name ?? 'Sin datos registrados'}}</p>
 
-                                    @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2 ))
+                                    @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado ==10000000 ))
                                         <form action="{{route('investigacion-jd-asignacionprot.store')}}" method="POST">
                                             @csrf
                                             <input type="hidden" class="id_investigador" name="id_investigador">
 
                                             <input type="hidden" name="id_protocolo" value="{{$protocolo->id_protocolo}}">
-                                            {{-- <select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
+                                            {{-- <select class="form-control" name="id_investigador" id="inputIdInvestigador" data-style="btn-primary">
                                                  <option selected  disabled> Seleccione una opción </option>
                                                  @foreach($investigadores as $investigador)
                                                      <option value="{{$investigador->id_investigador}}"> {{$investigador->user->informacionPersonal->nombre ??'Sin datos'}} </option>
                                                  @endforeach
                                              </select>--}}
 
-                                            <input  id="inputIdInvestigador"  name="id_investigador" class="form-control" placeholder="Buscar" type="text"></input>
+                                             <input  id="id_investigador"  name="id_investigador" class="form-control" placeholder="Buscar" type="text"></input>
 
                                             @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
 
