@@ -44,8 +44,11 @@ class Planeacion extends Model
     }
     protected function fechas_no_laborales($id_docente, $id_periodo, $id_periodo_carrera)
     {
+
         $startDate = Carbon::createFromFormat('d-m-Y', '01-09-2021');
         $endDate = Carbon::createFromFormat('d-m-Y', '14-01-2022');
+
+
         $noLaborables = collect(PlanDiasNoLaborale::where("id_periodo", $id_periodo)
             ->select("fecha")->get()->pluck("fecha"));
         $diasClase = collect(GnralMaterias::join("gnral_materias_perfiles", "gnral_materias_perfiles.id_materia", "gnral_materias.id_materia")
@@ -124,6 +127,7 @@ protected function actividades_sesion($id_temario, $id_periodo, $id_carrera, $gr
         ->select("plan_secuencia_didacticas.fecha_sesion" ,"plan_unidades.numero as unidad", "plan_secuencia_didacticas.id_secuencia")
         ->orderBy('fecha_sesion', 'asc')
         ->distinct()->get()->groupBy('unidad');
+         //dd ($fechas);
         return $fechas;
     }
 

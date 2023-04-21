@@ -97,31 +97,31 @@
                                 <tbody>
                                 <tr>
                                     <th scope="row" >Numero Estudiantes</th>
-                                    <td colspan="4"></td>
+                                    <td colspan="4">20</td>
                                     <th scope="row" >Hombres</th>
-                                    <td ></td>
+                                    <td >10</td>
                                     <th scope="row" >Mujeres</th>
-                                    <td></td>
+                                    <td>10</td>
                                 </tr>
                                 <tr>
                                     <th scope="row">Indice de aprovechamiento de asignaturas por grupo, del periodo anterior o puntaje del examen de ingreso</th>
-                                   <td colspan="9"></td>
+                                   <td colspan="9">81%</td>
                                 </tr>
                                 <tr>
                                     <th scope="row">Numero de Estudiantes en curso de repetición</th>
-                                    <td colspan="4"></td>
+                                    <td colspan="4">16</td>
                                     <th scope="row">Numero de estudiantes en curso especial</th>
-                                    <td colspan="4"></td>
+                                    <td colspan="4">6</td>
                                 </tr>
                                 <tr>
                                     <th scope="row">Numero de Estudiantes con Discapacidad</th>
-                                    <td colspan="4"></td>
+                                    <td colspan="4">2</td>
                                     <th scope="row">Tipo de Discapacidad</th>
-                                    <td colspan="4"></td>
+                                    <td colspan="4">Motriz</td>
                                 </tr>
                                 <tr>
                                     <th scope="row">Resultados y Analisis de la Evaluacion Diagnostica</th>
-                                    <td colspan="4"></td>
+                                    <td colspan="4">26 alumnos evaluados</td>
                                 </tr>
                                 </tbody>
                             </table>
@@ -302,7 +302,7 @@
                                                         </tr>
                                                         <tr class="borde" style="text-align: center; background-color: #D9D9D9; ">
 
-                                                            <th class="borde" width="35%">Unidad</th>
+                                                            <th class="borde" width="35%">Unidad </th>
                                                             <th style=" background-color: #D9D9D9;" class="borde">ser</th>
                                                             <th style="background-color: #D9D9D9" class="borde">convivir</th>
                                                             <th style="background-color: #D9D9D9" class="borde">Saber</th>
@@ -311,41 +311,29 @@
                                                         </tr>
                                                         @foreach($contenido[$subtema[0]->id_unidad] as $c)
                                                             @if($c->id_unidad == $subtema[0]->id_unidad)
-                                                                    @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 1)
-                                                                    <tr class="borde" style="text-align: center;">
-                                                                        <td class="borde" rowspan="2" style="text-align: center;">{{$c->id_unidad == $subtema[0]->id_unidad && $c->eje == 1}}</td> /*Esto va dentro de este campo{{$c->competenciaG}}*/
-                                                                        <td class="borde" >{{$c->factor}}</td>
-                                                                        <td class="borde" style="text-align: center;" >{{$c->ponderacion}}%</td>
-                                                                    </tr>
-                                                                    @endif
-                                                                    @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 2)
-                                                                    <tr class="borde" style="text-align: center;">
+                                                                @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 1)
+                                                                <tr>
+                                                                    <td class="borde" style="text-align: center">1</td>
+                                                                    <td class="borde" style="text-align: center" >10%</td>
+                                                                    <td class="borde" style="text-align: center">20%</td>
+                                                                    <td class="borde" style="text-align: center">30%</td>
+                                                                    <td class="borde" style="text-align: center">40%</td>
+                                                                    <td class="borde" style="text-align: center">100%</td>
 
-                                                                        <td class="borde">{{$c->factor}}</td>
-                                                                        <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
-                                                                    </tr>
-                                                                    @endif
-                                                                    @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 3)
-                                                                    <tr class="borde" style="text-align: center;">
-
-                                                                        <td class="borde">{{$c->factor}}</td>
-                                                                        <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
-                                                                    </tr>
-                                                                    @endif
-                                                                    @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 4)
-                                                                    <tr class="borde" style="text-align: center;">
-                                                                        <td class="borde">{{$c->factor}}</td>
-                                                                        <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
-                                                                    </tr>
-                                                                    @endif
+                                                                </tr>
+                                                                @endif
                                                             @endif
+
                                                         @endforeach
-                                                        <tr class="borde">
-                                                            <td class="borde" style="text-align: right; padding-right: 144px;" colspan="3">100%</td>
+                                                        <tr>
+                                                            <td class="borde" style="text-align: center;background-color: #D9D9D9">Adaptacion Curricular:</td>
+                                                            <td style="text-align: center"></td>
                                                         </tr>
-                                                        <tr class="borde">
-                                                            <td class="borde" style="background-color: #D9D9D9;"  colspan="1">Control de Cambios </td>
-                                                            <td class="borde" colspan="3"></td>
+                                                        <tr>
+                                                            <td class="borde" style="text-align: center;background-color: #D9D9D9">Elaboro:</td>
+                                                            <td  class="borde" style="text-align: center"></td>
+                                                            <td class="borde" style="text-align: center;background-color: #D9D9D9">Autorizo:</td>
+                                                            <td class="borde" colspan="4" style="text-align: center"></td>
                                                         </tr>
                                                     </table>
 
@@ -398,10 +386,10 @@
                             </tr>
                             @foreach($pp as $pu)
                                 @foreach($pu as $p)
-                                    <tr>
-                                        <td style="text-align: center;" class="borde">{{$num_pp = $num_pp + 1}}</td>
-                                        <td style=" padding-left: 30px; text-align: justify;" class="borde">{{$p->numero}}.- {{$p->nombre}}</td>
-                                        <td style="text-align: justify; padding: 10px;" class="borde">NOMBRE Y DESCRIPCION DE LAS PRACTICAS</td>
+                                    <tr class="borde" style="text-align: center">
+                                        <td style="text-align: center;" class="borde" >{{$num_pp = $num_pp + 1}}</td>
+                                        <td style=" padding-left: 30px; text-align: center;" class="borde">{{$p->numero}}</td>
+                                        <td style="text-align: justify; padding: 30px;" class="borde">{{$p->nombre}}</td>
                                         <td style="text-align: justify; padding: 10px;" class="borde">{{$p->competenciaU}}</td>
 
                                     </tr>

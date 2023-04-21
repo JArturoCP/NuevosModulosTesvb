@@ -86,12 +86,12 @@ class PlanTemarioController extends Controller
      */
     public function update(Request $request, PlanTemario $planTemario)
     {
-        return $request;
+        //return $request;//ESTO TE RETORNA DATOS DEL REQUEST NO ACTIVAR
         request()->validate(PlanTemario::$rules);
         $planTemario->update($request->all());
-        return redirect()->back();
+        //return redirect()->back();
         //return $this->show($planTemario->id_materia);
-        //return redirect()->back()->with('success', 'Temario Actualizado Correctamente');
+        return redirect()->back()->with('success', 'Temario Actualizado Correctamente');
     }
 
     /**

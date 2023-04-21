@@ -77,55 +77,39 @@
 		<p>FO-TESVB-54 V.1 01/07/2019 </p>
 	</footer>
 	<main>
-	<table class="page-break" style="padding-top: 30px; padding-bottom: 50px; ">
-		<tr>
-			<th  colspan="6">PLANEACIÓN DIDÁCTICA</th>
-		</tr>
-		<tr>
-			<td style="width: 25%;" class="color-body" >Programa de Estudio:</td>
-			<td colspan="5">{{$vista_docente[0]->carrera}}</td>
-		</tr>
-		<tr>
-			<td style="width: 25%;" class="color-body">Periodo: </td>
-			<td>{{$vista_docente[0]->periodo}}</td>
-			<td class="color-body">Grupo: </td>
-			<td>{{$datos_materia_docente[0]->grupo}}</td>
-		</tr>
-		<tr>
-			<td class="color-body">Asignatura:</td>
-			<td colspan="5">{{$datos_materia_docente[0]->materia}}</td>
-		</tr>
-		<tr>
-			<td class="color-body">Nombre del Docente:</td>
-			<td colspan="5">{{$vista_docente[0]->nombre}}</td>
-		</tr>
-		<tr>
-			<th colspan="6">Competencia  Específica de la Asignatura:</th>
-		</tr>
-		<tr>
-			<td colspan="6" style="text-align: justify; padding: 5px;">{{$datos_materia_docente[0]->competencia_d}}</td>
-		</tr>
-		<tr>
-			<td class="color-body">Número de Sesiones de la asignatura</td>
-			<td style="text-align: center;"  >{{count($fechas_no_laborales)}}</td>
-			<td class="color-body">Fecha de Inicio de la primera sesión de clases</td>
-			<td style="text-align: center;">{{$fechas_no_laborales[0]}}</td>
-			<td class="color-body">Fecha de Término de la última sesión de clases</td>
-			<td style="text-align: center;">{{$fechas_no_laborales[$num_sesiones]}}</td>
-		</tr>
-		<tr>
-			<td class="color-body">Fecha de entrega de Planeación Didáctica </td>
-			<td></td>
-			<td class="color-body">Firma del Docente</td>
-			<td colspan="3"></td>
-		</tr>
-		<tr style=" height: 150px;">
-			<td class="color-body">Firma de Autorizacion de Planeación Didáctica por la Jefatura</td>
-			<td ></td>
-			<td class="color-body">Sello de la Jefatura</td>
-			<td colspan="3"></td>
-		</tr>
-	</table>
+        <table class="table table-bordered">
+            <tr>
+                <th scope="col" colspan="2">Materia</th>
+                <td>{{$datos_materia_docente[0]->materia}}</td>
+                <th scope="col" colspan="2">Grupo</th>
+                <td>{{$datos_materia_docente[0]->grupo}} </td>
+            </tr>
+            <tbody>
+            <tr>
+                <th scope="row">Competencia</th>
+                <td colspan="5">{{$datos_materia_docente[0]->competencia_d}}</td>
+            </tr>
+            <tr>
+                @if(sizeof($fechas_no_laborales) >0)
+                    <th scope="row">Número de Sesiones de la asignatura</th>
+                    <td>{{count($fechas_no_laborales)}}</td>
+                    <th scope="row">Fecha de Inicio de la primera sesión de clases</th>
+                    <td> {{$fechas_no_laborales[0]}} </td>
+                    <th scope="row">Fecha de Término de la última sesión de clases</th>
+                    <td>{{$fechas_no_laborales[34]}}</td>
+
+                @endif
+            </tr>
+            <tr>
+                <th scope="row" colspan="6">Referencias</th>
+            </tr>
+            <tr>
+                <td colspan="6">{{$datos_materia_docente[0]->fuentes_i}}
+
+                </td>
+            </tr>
+            </tbody>
+        </table>
 
 	<table class="page-break">
 		<tr>

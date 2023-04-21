@@ -207,8 +207,8 @@ session('id_docente'), $grupo);
         }
         foreach ($fechas_sesion as $key => $fecha ) {
             foreach ($fecha as $key => $f) {
-                $fechaa = Carbon::createFromFormat('Y-m-d', $f->fecha_sesion)->format('d-m-Y');
-                $f['fecha_sesion'] = $fechaa;
+                $fecha = Carbon::createFromFormat('Y-m-d', $f->fecha_sesion)->format('d-m-Y');
+                $f['fecha_sesion'] = $fecha;
             }
         }
         foreach ($productos_sesion as $key => $producto) {

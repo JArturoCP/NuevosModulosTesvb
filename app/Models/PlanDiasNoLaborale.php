@@ -39,9 +39,9 @@ class PlanDiasNoLaborale extends Model
 
     protected function fechas_no_laborales()
     {
-        $startDate = Carbon::createFromFormat('d-m-y', '01-09-2021');
-        $endDate = Carbon::createFromFormat('d-m-Y', '14-01-2022');
-        $noLaborables = collect(PlanDiasNoLaborale::where("id_periodo", 24)
+        $startDate = Carbon::createFromFormat('d-m-y', '01-03-2023');
+        $endDate = Carbon::createFromFormat('d-m-Y', '31-08-2023');
+        $noLaborables = collect(PlanDiasNoLaborale::where("id_periodo", 27)
             ->select("fecha")
             ->get()->pluck("fecha"));  ///revisar
         $diasClase = collect(GnralMaterias::join("gnral_materias_perfiles", "gnral_materias_perfiles.id_materia", "gnral_materias.id_materia")
@@ -52,7 +52,7 @@ class PlanDiasNoLaborale extends Model
             ->join("gnral_periodo_carreras", "gnral_periodo_carreras.id_periodo_carrera", "gnral_horarios.id_periodo_carrera")
             ->where("gnral_horarios.id_personal", 5)
             ->where("gnral_materias.id_materia", 1772)
-            ->where("gnral_periodo_carreras.id_periodo", 24)
+            ->where("gnral_periodo_carreras.id_periodo", 27)
             ->where("gnral_horas_profesores.grupo", 1)
             ->where("gnral_periodo_carreras.id_periodo_carrera", 275)
             ->groupBy("dia")
