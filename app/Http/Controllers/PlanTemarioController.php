@@ -16,6 +16,13 @@ class PlanTemarioController extends Controller
      *
      * @return Response
      */
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Plan_Temario|Crear-Plan_Temario|Editar-Plan_Temario|Borrar-Plan_Temario',['only' => ['index']]);
+        $this->middleware('permission:Crear-Plan_Temario', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Plan_Temario', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Plan_Temario', ['only' => ['destroy']]);
+    }
     public function index()
     {
 
@@ -86,7 +93,7 @@ class PlanTemarioController extends Controller
      */
     public function update(Request $request, PlanTemario $planTemario)
     {
-        return $request;
+        //return $request;
         request()->validate(PlanTemario::$rules);
         $planTemario->update($request->all());
         return redirect()->back();

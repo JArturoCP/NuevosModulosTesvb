@@ -11,7 +11,13 @@ use App\Models\User;
 use Illuminate\Http\Request;
 class ReticulaController extends Controller
 {
-
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Retícula|crear-Retícula|editar-Retícula|borrar-Retícula',['only' => ['index']]);
+        $this->middleware('permission:crear-Retícula', ['only' => ['create','store']]);
+        $this->middleware('permission:editar-Retícula', ['only' => ['edit','update']]);
+        $this->middleware('permission:borrar-Retícula', ['only' => ['destroy']]);
+    }
     public function create(){
     }
 

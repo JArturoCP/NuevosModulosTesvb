@@ -18,6 +18,13 @@ class PlanSubtemaController extends Controller
      *
      * @return Response
      */
+    function __construct()
+    {
+        $this->middleware('permission:ver-Plan_Subtema|crear-Plan_Subtema|editar-Plan_Subtema|borrar-Plan_Subtema',['only' => ['index']]);
+        $this->middleware('permission:crear-Plan_Subtema', ['only' => ['create','store']]);
+        $this->middleware('permission:editar-Plan_Subtema', ['only' => ['edit','update']]);
+        $this->middleware('permission:borrar-Plan_Subtema', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $planSubtemas = PlanSubtema::getAll();
