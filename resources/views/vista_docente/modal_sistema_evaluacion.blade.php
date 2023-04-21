@@ -16,16 +16,19 @@ $ponde = session()->get('ponderacion');
                     	<input type="number" name="grupo" value="{{$grupo}}" hidden>
                     	<table class="table" style="table-layout: fixed;">
                     		<tr>
-                    			<th colspan="4" style="text-align: center;">Sistema de evaluación</th>
+                    			<th colspan="4" style="text-align: center;">Criterios de evaluación</th>
                     		</tr>
                     		<tr>
-                    			<td>eje</td>
-                    			<td>Competencia</td>
-                    			<td>factor</td>
-                    			<td>ponderacion</td>
+                    			<td>ejes</td>
+
                     		</tr>
                     		<tr>
+                                <th>UNIDAD</th>
                     			<td>Ser</td>
+                                <td>Convivir</td>
+                                <td>Saber</td>
+                                <th>Hacer</th>
+                                <th>Total</th>
                     			<td rowspan="4" style="text-align: justify; vertical-align: middle; border: 1px solid black;">{{$unidad->competencia}}</td>
                     			<td>
                     				<textarea rows="4" cols="25" name="factorSer" required></textarea>

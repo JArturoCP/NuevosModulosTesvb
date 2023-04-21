@@ -88,6 +88,44 @@
                         @endforeach
                     </table>
                     --}}
+                    <div class="w3-container">
+                        <div class="card-body">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th colspan="9" class="borde" style="text-align: center">Analisis de Contexto.</th>
+                                </tr>
+                                <tbody>
+                                <tr>
+                                    <th scope="row" >Numero Estudiantes</th>
+                                    <td colspan="4"></td>
+                                    <th scope="row" >Hombres</th>
+                                    <td ></td>
+                                    <th scope="row" >Mujeres</th>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Indice de aprovechamiento de asignaturas por grupo, del periodo anterior o puntaje del examen de ingreso</th>
+                                   <td colspan="9"></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Numero de Estudiantes en curso de repetición</th>
+                                    <td colspan="4"></td>
+                                    <th scope="row">Numero de estudiantes en curso especial</th>
+                                    <td colspan="4"></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Numero de Estudiantes con Discapacidad</th>
+                                    <td colspan="4"></td>
+                                    <th scope="row">Tipo de Discapacidad</th>
+                                    <td colspan="4"></td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Resultados y Analisis de la Evaluacion Diagnostica</th>
+                                    <td colspan="4"></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                            <div>
                     <div class="accordion" id="accordionExample"  class="nav-link collapsed">
                         @foreach($subtemas as $key=>$subtema)
                             <div class="accordion-item">
@@ -257,23 +295,24 @@
                                             @if(count($contenido) > 0 && isset($contenido[$subtema[0]->id_unidad]))
                                                     <table class="borde">
                                                         <tr class="borde">
-                                                            <th colspan="4" class="borde" style="text-align: center; background-color: #A6A6A6;">SISTEMA DE EVALUACIÓN</th>
+                                                            <th colspan="7" class="borde" style="text-align: center; background-color: #A6A6A6;">CRITERIOS DE EVALUACIÓN</th>
                                                         </tr>
                                                         <tr class="borde" style="text-align: center; background-color: #A6A6A6; ">
-                                                            <th class="borde"  colspan="4" >Ejes</th>
+                                                            <th class="borde"  colspan="7" >Ejes</th>
                                                         </tr>
                                                         <tr class="borde" style="text-align: center; background-color: #D9D9D9; ">
 
-                                                            <td class="borde" width="35%">Unidad</td>
-                                                            <td style=" background-color: #D9D9D9;" class="borde">ser</td>
-                                                            <td class="borde" width="25%">Factores y/o Criterios de Evaluación</td>
-                                                            <td class="borde" width="25%" >Ponderación</td>
+                                                            <th class="borde" width="35%">Unidad</th>
+                                                            <th style=" background-color: #D9D9D9;" class="borde">ser</th>
+                                                            <th style="background-color: #D9D9D9" class="borde">convivir</th>
+                                                            <th style="background-color: #D9D9D9" class="borde">Saber</th>
+                                                            <th style="background-color: #D9D9D9" class="borde">Hacer</th>
+                                                            <th style="background-color: #D9D9D9" class="borde">Total</th>
                                                         </tr>
                                                         @foreach($contenido[$subtema[0]->id_unidad] as $c)
                                                             @if($c->id_unidad == $subtema[0]->id_unidad)
                                                                     @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 1)
                                                                     <tr class="borde" style="text-align: center;">
-
                                                                         <td class="borde" rowspan="2" style="text-align: center;">{{$c->id_unidad == $subtema[0]->id_unidad && $c->eje == 1}}</td> /*Esto va dentro de este campo{{$c->competenciaG}}*/
                                                                         <td class="borde" >{{$c->factor}}</td>
                                                                         <td class="borde" style="text-align: center;" >{{$c->ponderacion}}%</td>
@@ -281,21 +320,20 @@
                                                                     @endif
                                                                     @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 2)
                                                                     <tr class="borde" style="text-align: center;">
-                                                                        <td class="borde" style=" background-color: #D9D9D9;">Conocer</td>
+
                                                                         <td class="borde">{{$c->factor}}</td>
                                                                         <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
                                                                     </tr>
                                                                     @endif
                                                                     @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 3)
                                                                     <tr class="borde" style="text-align: center;">
-                                                                        <td class="borde" style=" background-color: #D9D9D9;">Hacer</td>
+
                                                                         <td class="borde">{{$c->factor}}</td>
                                                                         <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
                                                                     </tr>
                                                                     @endif
                                                                     @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 4)
                                                                     <tr class="borde" style="text-align: center;">
-                                                                        <td class="borde" style=" background-color: #D9D9D9;">Convivir</td>
                                                                         <td class="borde">{{$c->factor}}</td>
                                                                         <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
                                                                     </tr>
@@ -303,7 +341,6 @@
                                                             @endif
                                                         @endforeach
                                                         <tr class="borde">
-                                                            <td class="borde" style="background-color: #D9D9D9;" colspan="1">Total</td>
                                                             <td class="borde" style="text-align: right; padding-right: 144px;" colspan="3">100%</td>
                                                         </tr>
                                                         <tr class="borde">
