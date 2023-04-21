@@ -150,7 +150,7 @@
                                             <select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
                                                 <option selected  disabled> Seleccione un Encargado </option>
                                                 @foreach($investigadores as $investigador)
-                                                    <option value="{{$investigador->id_investigador}}"> {{$investigador->user->informacionPersonal->nombre ??'Sin datos'}} </option>
+                                                    <option value="{{$investigador->id_investigador}}"> {{$investigador->id_investigador ??'Sin datos'}} </option>
                                                 @endforeach
                                             </select>
 
