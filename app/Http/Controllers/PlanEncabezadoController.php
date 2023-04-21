@@ -20,6 +20,13 @@ class PlanEncabezadoController extends Controller
      *
      * @return Response
      */
+    function __construct()
+    {
+        $this->middleware('permission:ver-Plan_Encabezado|crear-Plan_Encabezado|editar-Plan_Encabezado|borrar-Plan_Encabezado',['only' => ['index']]);
+        $this->middleware('permission:crear-Plan_Encabezado', ['only' => ['create','store']]);
+        $this->middleware('permission:editar-Plan_Encabezado', ['only' => ['edit','update']]);
+        $this->middleware('permission:borrar-Plan_Encabezado', ['only' => ['destroy']]);
+    }
     public function index(Request $request)
     {
         $planEncabezados = PlanEncabezado::paginate();

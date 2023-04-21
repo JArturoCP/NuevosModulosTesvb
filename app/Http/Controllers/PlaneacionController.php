@@ -26,6 +26,13 @@ use PDF;
 
 class PlaneacionController extends Controller
 {
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Planeacion|crear-Planeacion|Editar-Planeacion|Borrar-Planeacion',['only' => ['index']]);
+        $this->middleware('permission:Crear-Planeacion', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Planeacion', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Planeacion', ['only' => ['destroy']]);
+    }
     protected function edit(Request $request, $id_temario)
     {
         $temario = PlanTemario::findOrFail($id_temario);

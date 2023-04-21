@@ -25,6 +25,9 @@ class AuthServiceProvider extends ServiceProvider
     {
         $this->registerPolicies();
 
-        //
+        Gate::after(function ($user, $ability) {
+            return $user->hasRole('SuperAdmin'); // note this returns boolean
+        });
+
     }
 }
