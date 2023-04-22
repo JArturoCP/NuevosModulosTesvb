@@ -50,13 +50,11 @@
                                                 @endif
 
                                             @endif
-
-                                        @endforeach
-                                        <div class="col-12 d-flex justify-content-center">
-                                            <button type="submit" class="btn btn-primary mt-3 mr-2 float-right" title="Evaluar Protocolo">Evaluar   </button>
+                                    @endforeach
+                                        {{--  <div class="col-12 d-flex justify-content-center">
+                                            <button type="submit" class="btn btn-primary mt-3 mr-2 float-right" title="Evaluar Protocolo">Evaluar</button>
                                             <br>
-                                        </div>
-
+                                        </div>--}}
                                         @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                                                 @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
                                                     <br><h5><span class="h2 p-2 text-white badge bg-primary">Aceptado</span></h5>
