@@ -12,9 +12,13 @@
 @section('content')
 
 <div class="col-sm-12 col-md-12 text-right mb-2">
+@if($convocatoria == true)
+<div class="col-sm-12 col-md-12 text-right mb-2">
     <button type="button" id="botonmodal_protocolo" data-toggle="modal" title="Agregar nuevo protocolo"  data-target="#modal-protocolo" class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
+</div>
+@endif
 </div>
 
 <div class="row content-wrapper">
