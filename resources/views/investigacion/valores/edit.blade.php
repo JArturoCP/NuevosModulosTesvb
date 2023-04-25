@@ -9,7 +9,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">
-                        <h5 class="modal-title" id="exampleModalLongTitle">Editar valor</h5>
+                        <h5 class="modal-title" id="exampleModalLongTitle">Editar Valor</h5>
                         <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>

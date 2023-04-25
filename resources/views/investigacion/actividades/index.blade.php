@@ -19,7 +19,7 @@
                     <!-- @if($mes->actividades == null) -->
                     <div class="text-right ">
                         <!-- @if($mes->actividades == null) -->
-                            <h5><span class="h2 p-2 text-white badge bg-warning">Sin actividades</span></h5>
+                            <h5><span class="h2 p-2 text-white badge bg-warning">Sin Actividades</span></h5>
                         <!-- @endif -->
                     </div>
                     <!-- @endif -->
@@ -50,8 +50,8 @@
                 <th>#</th>
                 <th>Protocolo</th>
                 <th>Descripción</th>
-                <th>Fecha de inicio</th>
-                <th>Fecha de finalizacion</th>
+                <th>Fecha de Inicio</th>
+                <th>Fecha de Finalizacion</th>
                 <th>Monto Solicitado</th>
                 <th>Acciones</th>
             </tr>

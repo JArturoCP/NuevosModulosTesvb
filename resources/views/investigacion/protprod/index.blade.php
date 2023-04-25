@@ -50,7 +50,7 @@
                                                                     Eliminar Registro
                                                                 </div>
                                                                 <div class="modal-body">
-                                                                    Esta seguro de Eliminar este Registro?
+                                                                    Esta Seguro de Eliminar Este Registro?
                                                                 </div>
                                                                 <div class="modal-footer" >
                                                                     <form action="{{route('protprod.destroy',$protprod->id_protprod)}}" method="POST">

@@ -21,7 +21,7 @@
             <tr>
                 <th class="text-center">#</th>
                 <th>Clave de la Linea</th>
-                <th>Descripción de la línea</th>
+                <th>Descripción de la Línea</th>
                 <th class="text-center">Carrera</th>
                 <th class="text-center">Acciones</th>
             </tr>

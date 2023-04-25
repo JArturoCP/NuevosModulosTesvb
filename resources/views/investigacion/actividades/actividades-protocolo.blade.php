@@ -40,7 +40,7 @@
                             <div class="h4 mb-0 mr-3 text-primary">{{$mes['mes']}}</div>
                         </div>
                     </div>
-                    <div class="text-md  text-primary my-1">Numero de actividades:
+                    <div class="text-md  text-primary my-1">Numero de Actividades:
                         <span class="text-md mb-0 mr-3  text-secondary">{{$mes['numero_actividades']}}</span>
                         <i class="fas fa-bookmark text-light">
                             @if(count($mes['actividades']) == 0)
@@ -48,14 +48,14 @@
                             @endif
                         </i>
                     </div>
-                    <div class="text-md  text-primary my-1">Monto total solicitado:
+                    <div class="text-md  text-primary my-1">Monto Total Solicitado:
                         <span class="text-md mb-0 mr-3  text-secondary">$ {{$mes['monto_total_solicitado']}}</span>
                     </div>
                 </div>
                 @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                 <div class="justify-content-end row m-2">
                         <button type="button"  data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-5">
-                            <i class="fas fa-plus-circle"></i> Agregar actividades
+                            <i class="fas fa-plus-circle"></i> Agregar Actividades
                         </button>
                         @if(count($mes['actividades']) > 0)
                             <button type="button"  data-toggle="modal" title="Actividades"  data-target="#modal-actividades-{{$mes['mes']}}" class="btn btn-primary btn-rounded btn-icon">

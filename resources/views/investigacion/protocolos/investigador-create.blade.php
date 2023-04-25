@@ -4,7 +4,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="row col-4">
-                    <h5 class="modal-title" id="exampleModalLongTitle" >Agregar nuevo investigador</h5>
+                    <h5 class="modal-title" id="exampleModalLongTitle" >Agregar Nuevo Investigador</h5>
                     <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -52,7 +52,7 @@
                             <input type="hidden" value="4" name="id_rol">
                             <input type="hidden" class="id_investigador" name="id_usuario">
 
-                            <label>Alumno investigador<small class="text-danger">*</small></label>
+                            <label>Alumno Investigador<small class="text-danger">*</small></label>
 
                             @if(old("id_rol")=='4')
                                 @error('id_investigador') <span class="text-danger">{{ $message }}</span> @enderror

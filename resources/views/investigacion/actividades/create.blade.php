@@ -20,21 +20,21 @@
                 <div class="modal-body p-5">
                     <div class="row">
                         <div class="col-6">
-                            <label for="f_inicial">Fecha inicial  <small class="text-danger">*</small> </label>
+                            <label for="f_inicial">Fecha Inicial  <small class="text-danger">*</small> </label>
                             <input type="text" name="f_inicial" class="form-control" value="{{$mes['f_inicio']}}" readonly>
                             @if(old("mode")=='create')
                                 @error('f_inicial') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
                         <div class="col-6">
-                            <label for="f_final">Fecha final  <small class="text-danger">*</small> </label>
+                            <label for="f_final">Fecha Final  <small class="text-danger">*</small> </label>
                             <input type="text" name="f_final" class="form-control" value="{{$mes['f_fin']}}" readonly>
                             @if(old("mode")=='create')
                                 @error('f_final') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
                         <div class="col-12 mt-1">
-                            <label for="monto_solicitado">Monto solicitado <small class="text-danger"></small> </label>
+                            <label for="monto_solicitado">Monto Solicitado <small class="text-danger"></small> </label>
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text">$</span>

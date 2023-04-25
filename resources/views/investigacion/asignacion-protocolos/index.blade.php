@@ -26,7 +26,7 @@
             @if (count($protocolos)==null)
                 <div class="card col-12 mb-4 py-3 border-bottom-primary">
                     <div class="card-body text-center">
-                        No hay protocolos por mostrar
+                        No Hay Protocolos Por Mostrar
                     </div>
                 </div>
             @endif
@@ -60,7 +60,7 @@
 
                                             <input type="hidden" name="id_protocolo" value="{{$protocolo->id_protocolo}}">
                                             {{-- <select class="form-control" name="id_investigador" id="inputIdInvestigador" data-style="btn-primary">
-                                                 <option selected  disabled> Seleccione una opción </option>
+                                                 <option selected  disabled> Seleccione Una Opción </option>
                                                  @foreach($investigadores as $investigador)
                                                      <option value="{{$investigador->id_investigador}}"> {{$investigador->user->informacionPersonal->nombre ??'Sin datos'}} </option>
                                                  @endforeach
@@ -79,7 +79,7 @@
                                         @foreach ($investigadores as $investigador)
                                             @if ($protocolo->asignacionEvaluacion == true)
                                                 @if($protocolo->asignacionEvaluacion->id_investigador==$investigador->id_investigador)
-                                                    <b>Encargado de la revisión</b><p>{{$investigador->investigador->user->name ?? 'Sin registros'}}</p>
+                                                    <b>Encargado de la Revisión</b><p>{{$investigador->investigador->user->name ?? 'Sin registros'}}</p>
                                                 @endif
                                             @endif
                                         @endforeach
@@ -102,7 +102,7 @@
             @if (count($SinAsignar)==null)
                 <div class="card col-12 mb-4 py-3 border-bottom-primary">
                     <div class="card-body text-center">
-                        No hay protocolos por mostrar
+                        No Hay Protocolos Por Mostrar
                     </div>
                 </div>
             @endif
@@ -126,9 +126,9 @@
                             </div>
                             <div class="card-body">
                                 <b>Línea</b><p>{{$protocoloe->linea->descripcion_l}}</p>
-                                <b>Fecha inicio</b><p>{{ucwords($protocoloe->f_inicio->formatLocalized('%A %d %B %Y'))}}</p>
-                                <b>Fecha termino</b><p>{{ucwords($protocoloe->f_fin->formatLocalized('%A %d %B %Y'))}}</p>
-                                <b>Investigador responsable</b><p>{{$protocoloe->investigadorResponsable->user->name ?? 'Sin datos registrados'}}</p>
+                                <b>Fecha Inicio</b><p>{{ucwords($protocoloe->f_inicio->formatLocalized('%A %d %B %Y'))}}</p>
+                                <b>Fecha Termino</b><p>{{ucwords($protocoloe->f_fin->formatLocalized('%A %d %B %Y'))}}</p>
+                                <b>Investigador Responsable</b><p>{{$protocoloe->investigadorResponsable->user->name ?? 'Sin Datos Registrados'}}</p>
 
 
 
@@ -137,10 +137,10 @@
                                         <h5><span class="h2 p-2 text-white badge bg-danger">Faltan Productos Esperados</span></h5>
                                     @else
                                         @if($protocolo->investigadores->count() == 0 )
-                                            <h5><span class="h2 p-2 text-white badge bg-danger">No existen investigadores</span></h5>
+                                            <h5><span class="h2 p-2 text-white badge bg-danger">No Existen Investigadores</span></h5>
                                         @else
                                             @if($protocolo->documento == null)
-                                                <h5><span class="h2 p-2 text-white badge bg-danger">Falta documento del protocolo</span></h5>
+                                                <h5><span class="h2 p-2 text-white badge bg-danger">Falta Documento Del Protocolo</span></h5>
                                             @else
                                                 <form action="{{route('investigacion-jd-asignacionprot.store')}}" method="POST">
                                             @csrf
@@ -150,7 +150,7 @@
                                             <select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
                                                 <option selected  disabled> Seleccione un Encargado </option>
                                                 @foreach($investigadores as $investigador)
-                                                    <option value="{{$investigador->id_investigador}}"> {{$investigador->id_investigador ??'Sin datos'}} </option>
+                                                    <option value="{{$investigador->id_investigador}}"> {{$investigador->id_investigador ??'Sin Datos'}} </option>
                                                 @endforeach
                                             </select>
 
@@ -194,7 +194,7 @@
             <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h5 class="modal-title" id="exampleModalLongTitle">Ficha técnica</h5>
+                        <h5 class="modal-title" id="exampleModalLongTitle">Ficha Técnica</h5>
                         <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -209,7 +209,7 @@
                                     @if ($protocolo->asignacionEvaluacion == true)
                                         @if($protocolo->asignacionEvaluacion->id_investigador==$investigador->id_investigador)
                                             <td>{{$investigador->investigador->user->name}}</td>
-                                            <td>Investigador encargado de la revisión</td>
+                                            <td>Investigador Encargado de la Revisión</td>
                                             @break
                                         @endif
                                     @endif
@@ -223,7 +223,7 @@
 
                             <tr>Protocolos Asignados
                                 <td>Numero de Protocolos</td>
-                                <td>{{count($investigador->asignacionEvaluacion) ?? 'Sin datos registrados'}}</td>
+                                <td>{{count($investigador->asignacionEvaluacion) ?? 'Sin Datos Registrados'}}</td>
                             </tr>
 
                             </tbody>

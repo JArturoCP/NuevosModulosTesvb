@@ -34,9 +34,9 @@
                                         @endif
                                 </div>
                                 <div class="h5 mb-0 mr-3 font-weight-bold text-800">{{$producto->descripcion_pe}}</div>
-                                <p class="mb-">Fecha de entrega: {{date("d-m-Y",strtotime($producto->pivot->fecha))}}</p>
+                                <p class="mb-">Fecha de Entrega: {{date("d-m-Y",strtotime($producto->pivot->fecha))}}</p>
 
-                                <p class="mb-0">Evidencias validas:</p>
+                                <p class="mb-0">Evidencias Validas:</p>
                                 <ul>
                                 @foreach($producto->evidencias as $evidencia)
                                     <li>{{$evidencia->descripcion_ev}}</li>
@@ -47,7 +47,7 @@
                     </div>
 
                     @empty
-                        <p class="text-center">Sin registros por mostrar<p>
+                        <p class="text-center">Sin Registros Por Mostrar<p>
                     @endforelse
 
                 </div>
