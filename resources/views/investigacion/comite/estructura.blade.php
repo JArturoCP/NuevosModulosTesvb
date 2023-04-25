@@ -37,13 +37,13 @@
                     @endif
                 </div>
                 <div class="col-10 offset-1">
-                    <div class="text-md text-primary mb-1">Título del proyecto:
+                    <div class="text-md text-primary mb-1">Título del Proyecto:
                         <span class="text-md mb-0 mr-3 text-secondary">{{$protocolo->titulo}}</span>
                     </div>
-                    <div class="text-md text-primary mb-1">Nombre del investigador:
+                    <div class="text-md text-primary mb-1">Nombre del Investigador:
                         <span class="text-md mb-0 mr-3 text-secondary">{{Auth::user()->name}}</span>
                     </div>
-                    <div class="text-md text-primary mb-1">Periodo de vigencia:
+                    <div class="text-md text-primary mb-1">Periodo de Vigencia:
                         <span class="text-md mb-0 mr-3 text-secondary">{{date("d-m-Y",strtotime($protocolo->f_inicio))}} al {{date("d-m-Y",strtotime($protocolo->f_fin))}}</span>
                     </div>
                     <div class="card-footer">
@@ -74,7 +74,7 @@
                         <div class="row">
                         <div class="col-10 offset-1">
                             <div class="form-group">
-                                <h5 ><span class="badge-primary ">Estructura del protocolo</span></h5>
+                                <h5 ><span class="badge-primary ">Estructura del Protocolo</span></h5>
                                 <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion["id_asignaeva"]}}">
                                 <table id="table-esctructura" class="table table-bordered">
                                     <thead>
@@ -97,7 +97,7 @@
                                     @endforeach
                                     </tbody>
                                 </table>
-                                {{--<h5 ><span class="badge-primary ">Pertinencia y otros aspectos relevantes</span></h5>--}}
+                                {{--<h5 ><span class="badge-primary ">Pertinencia y Otros Aspectos Relevantes</span></h5>--}}
                                 <h5 ><span class="badge-primary ">RESULTADO DE LA EVALUACIÓN</span></h5>
 
                                 <div class="text-dark m-sm-3">

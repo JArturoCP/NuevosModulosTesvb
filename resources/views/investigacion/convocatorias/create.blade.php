@@ -25,14 +25,14 @@
                             @endif
                         </div>
                         <div class="col-6 mt-1">
-                            <label for="fecha_inicio">Fecha inicio  <small class="text-danger">*</small> </label>
+                            <label for="fecha_inicio">Fecha Inicio  <small class="text-danger">*</small> </label>
                             <input type="date" name="fecha_inicio" class="form-control">
                             @if(old("mode")=='create')
                                 @error('fecha_inicio') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
                         <div class="col-6 mt-1">
-                            <label for="fecha_fin">Fecha fin  <small class="text-danger">*</small> </label>
+                            <label for="fecha_fin">Fecha Fin  <small class="text-danger">*</small> </label>
                             <input type="date" name="fecha_fin" class="form-control">
                             @if(old("mode")=='create')
                                 @error('fecha_fin') <span class="text-danger">{{ $message }}</span> @enderror

@@ -4,7 +4,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="row col-4">
-                    <h5 class="modal-title" id="exampleModalLongTitle">Agregar nuevo producto esperado</h5>
+                    <h5 class="modal-title" id="exampleModalLongTitle">Agregar Nuevo Producto Esperado</h5>
                     <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                     </button>
@@ -17,11 +17,11 @@
                     <input type="hidden" value="producto-esperado-create" name="mode">
                     <input type="hidden" value="{{$protocolo->id_protocolo}}" name="id_protocolo">
 
-                    <p class="text-primary">Fecha de inicio: {{date("j-m-Y",strtotime($protocolo->f_inicio))}}</p>
-                    <p class="text-primary">Fecha de termino: {{date("j-m-Y",strtotime($protocolo->f_fin))}}</p>
-                    <label>Producto esperado<small class="text-danger">*</small></label>
+                    <p class="text-primary">Fecha de Inicio: {{date("j-m-Y",strtotime($protocolo->f_inicio))}}</p>
+                    <p class="text-primary">Fecha de Termino: {{date("j-m-Y",strtotime($protocolo->f_fin))}}</p>
+                    <label>Producto Esperado<small class="text-danger">*</small></label>
                     <select class="form-control" name="id_productoe" aria-label="Default select example" value="{{old('id_protprod') ?? ''}}">
-                        <option value="" selected disable>Seleccione un producto</option>
+                        <option value="" selected disable>Seleccione un Producto</option>
                         @foreach($productos_esperados as $producto)
                             <option value="{{$producto->id_productose}}"{{old('id_protprod') == $producto->id_protprod? "selected":""}}>{{$producto->descripcion_pe}}</option>
                         @endforeach
@@ -31,7 +31,7 @@
                         @error('id_protprod') <span class="text-danger">{{ $message }}a</span> @enderror
                     @endif
 
-                    <label class="mt-1" for="date">Fecha de entrega<small class="text-danger">*</small> </label>
+                    <label class="mt-1" for="date">Fecha de Entrega<small class="text-danger">*</small> </label>
                     <input type="date" name="fecha" class="form-control" placeholder="YYYY/MM/DD" value="{{old('fecha') ?? ''}}">
                     @if(old("mode")=='producto-esperado-create')
                         @error('fecha') <span class="text-danger">{{ $message }}</span> @enderror

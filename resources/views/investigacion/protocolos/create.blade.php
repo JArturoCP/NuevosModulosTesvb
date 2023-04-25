@@ -7,7 +7,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">
-                        <h5 class="modal-title" id="exampleModalLongTitle">Agregar nuevo protocolo</h5>
+                        <h5 class="modal-title" id="exampleModalLongTitle">Agregar Nuevo Protocolo</h5>
                         <button type="button" class="close col-3"  data-dismiss="modal" aria-label="Close">
                         <span aria-hidden="true">&times;</span>
                         </button>
@@ -22,14 +22,14 @@
                         @else
                         <div class="col-12 mt-2 mt-2">
 
-                            <label for="titulo">Título del proyecto<small class="text-danger">*</small> </label>
+                            <label for="titulo">Título del Proyecto<small class="text-danger">*</small> </label>
                             <input type="text" name="titulo"  class="form-control" placeholder="Título del proyecto" value="{{old('titulo') ?? ''}}">
                             @if(old("mode")=='create')
                                 @error('titulo') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
                         <div class="col-6 mt-2">
-                            <label for="date">Fecha de inicio<small class="text-danger">*</small> </label>
+                            <label for="date">Fecha de Inicio<small class="text-danger">*</small> </label>
                             <select class="form-control" name="f_inicio" aria-label="Default select example" value="{{old('f_inicio') ?? ''}}">
                                 @foreach($datesStart as $date)
                                     <option value="{{$date}}" selected >{{$date}}</option>
@@ -47,7 +47,7 @@
                             --}}
                         </div>
                         <div class="col-6 mt-2">
-                            <label for="date"> Fecha fin<small class="text-danger">*</small> </label>
+                            <label for="date"> Fecha Fin<small class="text-danger">*</small> </label>
                             <select class="form-control" name="f_fin" aria-label="Default select example" value="{{old('f_fin') ?? ''}}">
                                 <option value="" selected disabled>Selecciona una Fecha de Termino</option>
 
@@ -68,7 +68,7 @@
                         <div class="col-12 mt-2">
                             <label for="date">Linea<small class="text-danger">*</small> </label>
                             <select class="form-control" name="id_linea" aria-label="Default select example" value="{{old('id_linea') ?? ''}}">
-                                <option value="" selected disable>Selecciona una línea</option>
+                                <option value="" selected disable>Selecciona Una Línea</option>
                                 @foreach($datosLineas as $lineas)
                                     <option value="{{$lineas->id_linea}}"{{old('id_linea') == $lineas->id_linea? "selected":""}} >{{$lineas->descripcion_l}}</option>
                                 @endforeach

@@ -22,8 +22,8 @@
             <tr>
                 <th class="text-center">#</th>
                 <th>Convocatoria</th>
-                <th class="text-center">Fecha de inicio</th>
-                <th class="text-center">Fecha de finalizacion</th>
+                <th class="text-center">Fecha de Inicio</th>
+                <th class="text-center">Fecha de Finalizacion</th>
                 <th class="text-center">Acciones</th>
             </tr>
         </thead>

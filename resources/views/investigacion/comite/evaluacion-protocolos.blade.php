@@ -16,7 +16,7 @@
         <div class="card-header">
             <div style="display: flex; justify-content: space-between; align-items: center;">
                 <span id="card_title">
-                    {{ __('Listado de protocolos a evaluar') }}
+                    {{ __('Listado de Protocolos a Evaluar') }}
                 </span>
             </div>
         </div>
@@ -27,7 +27,7 @@
                 @if (count($protocolos)==null)
                     <div class="card col-12 mb-4 py-3 border-bottom-primary">
                         <div class="card-body text-center">
-                            No hay protocolos por mostrar
+                            No Hay Protocolos Por Mostrar
                         </div>
                     </div>
                 @endif
@@ -46,7 +46,7 @@
                                     @foreach ($investigadores as $investigador)
                                             @if ($protocolo->asignacionEvaluacion == true)
                                                 @if($protocolo->asignacionEvaluacion->id_investigador==$investigador->id_investigador)
-                                                    <b>Evaluador responsable</b><p>{{$investigador->investigador->user->name ?? 'Sin registros'}}</p>
+                                                    <b>Evaluador Responsable</b><p>{{$investigador->investigador->user->name ?? 'Sin registros'}}</p>
                                                 @endif
 
                                             @endif

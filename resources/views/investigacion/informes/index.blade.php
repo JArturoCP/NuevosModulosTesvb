@@ -13,7 +13,7 @@
 <div class="col-sm-12 col-md-12 text-right mb-2">
     <button type="button" title="Agragar nuevo" data-toggle="modal" data-target="#modal-create-informe" class="btn btn-primary btn-rounded btn-icon mr-3" class="p-3 border bg-light">
         <i class="fas fa-plus-circle"></i>
-        Agregar informe
+        Agregar Informe
     </button>
 </div>
 
@@ -23,7 +23,7 @@
     @if (count($informes)==null)
     <div class="card col-12 mb-4 py-3 border-bottom-primary">
         <div class="card-body text-center">
-            No hay informes por mostrar
+            No Hay Informes Por Mostrar
         </div>
     </div>
     @endif
@@ -48,8 +48,8 @@
                             </div>
                             <div class="h5 mb-0 font-weight-bold text-gray-800">{{$informe->descripcion}}</div>
                             <div class="card-body" >
-                                <b>Fecha inicio</b><p>{{ucwords($informe->fecha_inicio->formatLocalized('%A %d %B %Y'))}}</p>
-                                <b>Fecha fin</b><p>{{ucwords($informe->fecha_fin->formatLocalized('%A %d %B %Y'))}}</p>
+                                <b>Fecha Inicio</b><p>{{ucwords($informe->fecha_inicio->formatLocalized('%A %d %B %Y'))}}</p>
+                                <b>Fecha Fin</b><p>{{ucwords($informe->fecha_fin->formatLocalized('%A %d %B %Y'))}}</p>
                             </div>   
                         </div>
                         <div class="col-auto">

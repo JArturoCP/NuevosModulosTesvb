@@ -17,7 +17,7 @@
                 </div>
                 <div class="col-12 mt-3">
                     <div class="col-11 h5 mb-0 text-primary mb-2">
-                        Documento comprobatorio
+                        Documento Comprobatorio
                     </div>
 
                     <div class="table-wrapper-scroll-y my-custom-scrollbar">

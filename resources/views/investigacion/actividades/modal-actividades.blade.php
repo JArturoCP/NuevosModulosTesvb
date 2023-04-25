@@ -17,8 +17,8 @@
                                 <tr>
                                     <th class="text-center">#</th>
                                     <th>Descripción</th>
-                                    <th class="text-center">Fecha de inicio</th>
-                                    <th class="text-center">Fecha de finalizacion</th>
+                                    <th class="text-center">Fecha de Inicio</th>
+                                    <th class="text-center">Fecha de Finalizacion</th>
                                     <th class="text-center">Monto Solicitado</th>
                                     <th class="text-center">Evidencia Comprobatoria</th>
                                     <th class="text-center">

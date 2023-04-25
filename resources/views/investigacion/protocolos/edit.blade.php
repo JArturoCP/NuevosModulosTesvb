@@ -20,14 +20,14 @@
                 <div class="modal-body p-5">
                     <div class="row">
                         <div class="col-12">
-                            <label for="titulo">Título del proyecto<small class="text-danger">*</small> </label>
+                            <label for="titulo">Título del Proyecto<small class="text-danger">*</small> </label>
                             <input type="text" name="titulo" value="{{old('titulo') ?? $protocolo->titulo}}" class="form-control" placeholder="Título*">
                             @if(old("id_protocolo")==$protocolo->id_protocolo)
                                 @error('titulo') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
                         <div class="col-6 mt-2">
-                            <label for="date">Fecha de inicio<small class="text-danger">*</small> </label>
+                            <label for="date">Fecha de Inicio<small class="text-danger">*</small> </label>
 
                             <select class="form-control" name="f_inicio" aria-label="Default select example" value="{{old('f_inicio') ?? ''}}">
                                 @foreach($datesStart as $date)
@@ -41,7 +41,7 @@
                             @endif
                         </div>
                         <div class="col-6 mt-2">
-                            <label for="date"> Fecha fin<small class="text-danger">*</small> </label>
+                            <label for="date"> Fecha Fin<small class="text-danger">*</small> </label>
 
                             <select class="form-control" name="f_fin" aria-label="Default select example" value="{{old('f_fin') ?? ''}}">
                                {{-- <option value="{{old('f_fin') ?? $protocolo->f_fin}}" selected disabled>{{$protocolo->f_fin->format('d-m-Y')}}</option>--}}

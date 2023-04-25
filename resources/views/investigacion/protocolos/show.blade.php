@@ -42,9 +42,9 @@
                                 <tr>
                                     <th>#</th>
                                     <th>Descripción</th>
-                                    <th>Fecha de inicio</th>
-                                    <th>Fecha de finalizacion</th>
-                                    <th>Monto solicitado</th>
+                                    <th>Fecha de Inicio</th>
+                                    <th>Fecha de Finalizacion</th>
+                                    <th>Monto Solicitado</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
@@ -70,7 +70,7 @@
                                                                     Eliminar Registro
                                                                 </div>
                                                                 <div class="modal-body">
-                                                                    Esta seguro de Eliminar este Registro?
+                                                                    Esta Seguro de Eliminar este Registro?
                                                                 </div>
                                                                 <div class="modal-footer" >
                                                                     <form action="{{route('investigacion-g-protocolo.destroy',$actividade->id_actividad)}}" method="POST">
