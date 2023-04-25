@@ -59,6 +59,14 @@
                             @endif
                             <div class="col-12 mt-1">
                                 <label for="id_investigador">Buscar Alumno <small class="text-danger">*</small> </label>
+ {{--
+                                <select class="form-control" name="name_investigador" id="inputAlumno {{ $protocolo->id_protocolo }}" data-style="btn-primary">
+                                    <option selected  disabled>Seleccione Alumno</option>
+                                    @foreach($protocolos as $protocolo)
+                                        <option value="{{$protocolo->id_protoolo}}"> {{$protocolo->id_protocolo ??'Sin datos'}} </option>
+                                    @endforeach
+                                </select>
+--}}
                                 <input  id="inputIdAlumno{{$protocolo->id_protocolo}}" name="name_investigador" class="form-control" placeholder="Buscar" type="text"></input>
 
                             </div>

@@ -33,7 +33,13 @@ class InvProtocoloController extends Controller
     public function index()
     {
         $datosLineas = InvLinea::all();
-        $protocolos = InvProtocolo::all();
+        //$protocolos = InvProtocolo::all();
+        $protocolos= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+                        ->join("users","inv_investigadores.id_usuario","users.id")
+                        ->where("users.id",auth()->user()->id)
+                        ->select("inv_protocolos.*")
+                        ->get();
+
         $productos_esperados = InvProductose::all();
         $usuarios_alumnos = User::where('tipo_usuario', 1)->get(); //Usuarios alumnos
         $usuarios_docentes = InvInvestigador::getInvestigadores(); //Usuarios docentes
@@ -104,14 +110,19 @@ class InvProtocoloController extends Controller
             Toastr::warning('El protocolo no puede ser registrado, ya que no encuentra una convocatoria abierta.');
         else{
             /** Asignacion de protocolo a usuario **/
+
             $periodo_en_curso = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
+
             $investigador = Auth::user()->investigador($periodo_en_curso->id_periodo)->first();
+
             //dd($investigador);
 
             //Creacion de protocolo
             $request->request->add(['id_convocatoria' => $convocatoria->id_convocatoria,
                                     'id_investigador' => $investigador->id_investigador]);
+
             $datosProtocolos = request()->except(['_token','mode']);
+           //dd($datosProtocolos);
 
             $nuevo_protocolo = InvProtocolo::create($datosProtocolos);
             /** End asignacion de protocolo a usuario **/
@@ -178,6 +189,7 @@ class InvProtocoloController extends Controller
      */
     public function destroy(InvProtocolo $investigacion_g_protocolo)
     {
+
         $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first(); //Busca la convocatoria en curso
 
         /*if($investigacion_g_protocolo->asignacionEvaluacion == null || $investigacion_g_protocolo->asignacionEvaluacion->evaluacion == null && $convocatoria = null)
@@ -190,7 +202,7 @@ class InvProtocoloController extends Controller
         }*/
         if($convocatoria = null)
         {
-            Toastr::warning('El protocolo no puede ser eliminado, ya que ya se ah cerrado la convocatoria');
+            Toastr::warning('El protocolo no puede ser eliminado, ya que ya se ha cerrado la convocatoria');
 
         }
         else {

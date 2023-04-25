@@ -128,7 +128,7 @@
                             <form action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}" method="POST" class="eliminar-protocolo">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" title="Eliminar " class="btn btn-danger mx-1"><i class="fas fa-trash"></i></button>
+                                <button type="submit" title="Eliminar" class="btn btn-danger"><i class="fas fa-trash"></i></button>
                             </form>
                         @endif
                     </div>
@@ -194,7 +194,6 @@
 @endsection
 
 @push('scripts')
-
 <script type="text/javascript">
     $('.eliminar-protocolo').submit(function(e){
         e.preventDefault();

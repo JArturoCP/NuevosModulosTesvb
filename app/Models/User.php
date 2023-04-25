@@ -75,16 +75,24 @@ class User extends Authenticatable
      */
     public function investigador($id_periodo){
 
-        $investigador = InvInvestigador::where('id_usuario',$this->id)->get();
-
+        $investigador = InvInvestigador::where('id_usuario',$this->id)->where("id_periodo",$id_periodo)->get();
         //si el usuario no cuenta con un rol de investigador en el periodo en curso crea una instancia de investigador
-        if($investigador == null){
-            $investigador = new InvInvestigador;
+        //$investigador=null;
+        if($investigador == null||count($investigador)==0){
+            //dd("ok");
+            $investigador = InvInvestigador::create([
+                "id_periodo"=>$id_periodo,
+                "id_usuario"=>$this->id
+            ]);
             //$investigador->id_rol = $id_rol;
-            $investigador->id_periodo = $id_periodo;
-            $investigador->id_usuario = $this->id;
-            $investigador->save();
+
+            //return $investigador;
+//dd($investigador);
         }
+        //dd($investigador);
+        $investigador = InvInvestigador::where('id_usuario',$this->id)->where("id_periodo",$id_periodo)->get();
+
+
         return $investigador;
     }
     public function estudiante($id_periodo){
