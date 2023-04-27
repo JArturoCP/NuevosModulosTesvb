@@ -147,14 +147,14 @@
                                             <input type="hidden" class="id_investigador" name="id_investigador">
 
                                             <input type="hidden" name="id_protocolo" value="{{$protocoloe->id_protocolo}}">
-                                            <select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
+                                            {{--<select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
                                                 <option selected  disabled> Seleccione un Encargado </option>
                                                 @foreach($investigadores as $investigador)
-                                                    <option value="{{$investigador->id_investigador}}"> {{$investigador->id_investigador ??'Sin Datos'}} </option>
+                                                    <option value="{{$investigador->id_usuario}}"> {{$investigador->id_usuario ??'Sin Datos'}} </option>
                                                 @endforeach
-                                            </select>
+                                            </select>--}}
 
-                                            {{--<input   name="id_investigador2" class="form-control inputIdInvestigador"  placeholder="Buscar" type="text"></input>--}}
+                                            <input   name="id_investigador2" class="form-control inputIdInvestigador"  placeholder="Buscar" type="text"></input>
 
                                             @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
 

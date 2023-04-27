@@ -28,10 +28,18 @@ class InvAsignacionProtocoloController extends Controller
 
         //$comite = InvInvestigador::where('id_rol','2')->get();
         //$comite_count = $comite->asignacionEvaluacion->count();
-        $SinAsignar = InvProtocolo::doesntHave('asignacionEvaluacion')->get();
-        $protocolos = InvProtocolo::all();
-        //dd($protocolos);
-
+        $SinAsignar = InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+            ->join("users","inv_investigadores.id_usuario","users.id")
+            ->where("users.id",auth()->user()->id)
+            ->select("inv_protocolos.*")
+            ->get();
+        //$protocolos = InvProtocolo::all();
+        $protocolos= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+            ->join("users","inv_investigadores.id_usuario","users.id")
+            ->where("users.id",auth()->user()->id)
+            ->select("inv_protocolos.*")
+            ->get();
+        //dd($protocolos)
         $investigadores = InvComite::where('vigencia_fin','>=', now())->get();
         $investi = InvComite::where('vigencia_fin','>=', now())->first();
 
