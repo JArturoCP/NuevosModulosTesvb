@@ -4,71 +4,67 @@
     active
 @endsection
 @section("content")
-    <div class="py-1">
-        <div class="container col-12">
-            <div class="row">
-                <div class="d-flex justify-content-center card">
-                    <div class="card-body">
-                        <div class="py-3">
-                            <div class="container">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <h1>Tabla Usuarios<br></h1>
-                                            </div>
-
-                                            <div class="my-1 col-10">
-                                                <a href="{{route('usuarios.create')}}" class="btn btn-primary">Agregar Usuario</a>
-                                            </div>
-
-
-                                            <div class="row py-1">
-                                                <div class="col-md-12">
-                                                    <div class="table-responsive">
-                                                        <table class="table table-bordered ">
-                                                            <thead class="thead-dark">
-                                                            <tr>
-                                                                <th>Nombre</th>
-                                                                <th>Correo</th>
-                                                                <th>Rol</th>
-                                                                <th>Acciones</th>
-                                                            </tr>
-                                                            </thead>
-                                                            <tbody>
-                                                            @foreach($usuarios as $datos)
-                                                                <tr>
-                                                                    <td>{{$datos->name}}</td>
-                                                                    <td>{{$datos->email}}</td>
-                                                                    <td>@if(!empty($datos->getRoleNames()))
-                                                                            @foreach($datos->getRoleNames() as $rolName)
-                                                                                <h5>{{$rolName}}</h5>
-                                                                            @endforeach
-                                                                        @endif
-                                                                    </td>
-                                                                    <td>
-                                                                        <button style="background: green"><a href="{{route('usuarios.edit',$datos->id)}}" class="btn btn-sm" style="background: green"><font color="white">Editar</font></a></button>
-                                                                        <form method="POST" action="{{route('usuarios.destroy',$datos->id)}}">
-                                                                            @csrf
-                                                                            @method('delete')
-                                                                            <button style="background: #e74a3a">
-                                                                                <a class="btn btn-danger btn-sm">Borrar</a>
-                                                                            </button>
-                                                                        </form>
-
-                                                                    </td>
-                                                                </tr>
-                                                              @endforeach
-                                                            </tbody>
-                                                        </table>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+    <div class="w3-container">
+        <div class="w3-card-4 " style="width:100%;">
+            <header class="w3-container" style="background-color: #1a386a">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h1 style="color:white;font-size: 1.75rem;">Usuarios</h1>
+                    <a href="{{route('usuarios.create')}}" class="btn btn-primary"><i data-toggle="tooltip"
+                                                                                      data-placement="top" title="Nuevo Usuario" class="fas fa-plus-circle"></i>
+                    </a>
+                </div>
+            </header>
+            <div class="w3-container">
+                @if ($message = Session::get('success'))
+                    <div class="alert alert-success">
+                        <p>{{ $message }}</p>
+                    </div>
+                @endif
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table  ">
+                            <thead class="thead">
+                            <tr>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Rol</th>
+                                <th>Acciones</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach($usuarios as $datos)
+                                <tr>
+                                    <td>{{$datos->name}}</td>
+                                    <td>{{$datos->email}}</td>
+                                    <td>@if(!empty($datos->getRoleNames()))
+                                            @foreach($datos->getRoleNames() as $rolName)
+                                                <h5>{{$rolName}}</h5>
+                                            @endforeach
+                                        @endif
+                                    </td>
+                                    <td style="display: flex">
+                                        <a data-toggle="tooltip" data-placement="bottom"
+                                           title="Editar usuario"
+                                           type="button"
+                                           href="{{route('usuarios.edit',$datos->id)}}"
+                                           class="btn btn-sm btn-success"><i class="far fa-edit"></i>
+                                        </a>
+                                        <form method="POST" action="{{route('usuarios.destroy',$datos->id)}}" style="width: auto">
+                                            @csrf
+                                            @method('delete')
+                                            <button data-toggle="tooltip" data-placement="left"
+                                                    title="Eliminar usuario"
+                                                    type="submit"
+                                                    class="btn btn-danger btn-sm" style="margin-left: 10px">
+                                                <i class="fas fa-trash-alt">
+                                                </i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
             </div>

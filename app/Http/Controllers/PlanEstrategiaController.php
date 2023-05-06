@@ -18,7 +18,7 @@ class PlanEstrategiaController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Ver-Plan_Estrategia|crear-Plan_Estrategia|editar-Plan_Estrategia|borrar-Plan_Estrategia',['only' => ['index']]);
+        $this->middleware('permission:Ver-Plan_Estrategia|Crear-Plan_Estrategia|Editar-Plan_Estrategia|Borrar-Plan_Estrategia',['only' => ['index']]);
         $this->middleware('permission:Crear-Plan_Estrategia', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Plan_Estrategia', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Plan_Estrategia', ['only' => ['destroy']]);

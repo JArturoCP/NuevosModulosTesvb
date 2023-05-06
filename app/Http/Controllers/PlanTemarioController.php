@@ -93,11 +93,6 @@ class PlanTemarioController extends Controller
      */
     public function update(Request $request, PlanTemario $planTemario)
     {
-<<<<<<< HEAD
-        //return $request;//ESTO TE RETORNA DATOS DEL REQUEST NO ACTIVAR
-=======
-        //return $request;
->>>>>>> c1da0685992baeebc77219b314d70f1659aca101
         request()->validate(PlanTemario::$rules);
         $planTemario->update($request->all());
         //return redirect()->back();

@@ -33,7 +33,6 @@
     <div class="sidebar-heading">
         Planeacion
     </div>
-
     <li class="nav-item">
         <a class="nav-link" href="{{url('reticulas')}}">
             <i class="fas fa-fw fa-table"></i>

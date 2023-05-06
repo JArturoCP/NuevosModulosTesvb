@@ -43,7 +43,7 @@ Route::get("datos_materia", [\App\Http\Controllers\PlanTemarioController::class,
 Route::get("get_datos_unidades", [App\Http\Controllers\PlanUnidadeController::class, 'get_datos_unidades']);
 Route::get("get_carreras/{id_carreras}", [\App\Http\Controllers\VistaDocenteController::class, 'Listarcarrera']);
 Route::resource('plan-estrategias', PlanEstrategiaController::class);
-Route::resource('planeacion', \App\Http\Controllers\PlaneacionController::class);
+Route::resource('planeacion', PlaneacionController::class);
 Route::resource('ProyectoPractica', ProyectoPracticaController::class);
 
 
