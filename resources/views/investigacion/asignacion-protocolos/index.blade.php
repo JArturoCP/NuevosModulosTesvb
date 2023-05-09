@@ -32,7 +32,6 @@
             @endif
             <div class="row pt-5">
                 @foreach($protocolos as $protocolo)
-
                         @if($protocolo->asignacionEvaluacion == true)
                         <div class="col-4 " >
                             <div class="card " >
@@ -52,8 +51,8 @@
                                     <b>Fecha inicio</b><p>{{ucwords($protocolo->f_inicio->formatLocalized('%A %d %B %Y'))}}</p>
                                     <b>Fecha termino</b><p>{{ucwords($protocolo->f_fin->formatLocalized('%A %d %B %Y'))}}</p>
                                     <b>Investigador responsable</b><p>{{$protocolo->investigadorResponsable->user->name ?? 'Sin datos registrados'}}</p>
-
-                                    @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado ==10000000 ))
+                                    @if($protocolo->asginaEvaluacion)
+                                  {{--  @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado ==1 ))--}}
                                         <form action="{{route('investigacion-jd-asignacionprot.store')}}" method="POST">
                                             @csrf
                                             <input type="hidden" class="id_investigador" name="id_investigador">
@@ -168,9 +167,13 @@
                                     @endif
                                 @else
                                     @foreach ($investigadores as $investigador)
+                                        {{--dd($investigador)--}}
                                         @if ($protocoloe->asignacionEvaluacion == true)
+                                            {{--dd($protocoloe->asignacionEvaluacion->id_investigador==$investigador->id_investigador)--}}
                                             @if($protocoloe->asignacionEvaluacion->id_investigador==$investigador->id_investigador)
-                                                <b>Encargado</b><p>{{$investigador->user->informacionPersonal->nombre }}</p>
+                                                {{--dd($investigador->user->informacionPersonal)--}}
+                                                {{--$investigador->user->informacionPersonal->nombre--}}
+                                                <b>Encargado de la Revisión</b><p>{{ $investigador->investigador->user->name}}</p>
                                             @endif
                                         @endif
                                     @endforeach

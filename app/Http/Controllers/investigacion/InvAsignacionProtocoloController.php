@@ -28,16 +28,22 @@ class InvAsignacionProtocoloController extends Controller
 
         //$comite = InvInvestigador::where('id_rol','2')->get();
         //$comite_count = $comite->asignacionEvaluacion->count();
-        $SinAsignar = InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
-            ->join("users","inv_investigadores.id_usuario","users.id")
-            ->where("users.id",auth()->user()->id)
+        $protocolos = InvProtocolo::join("inv_asignaeva","inv_asignaeva.propietario_id","=","inv_protocolos.id_protocolo")//propietario_id=id_protocolo
+
+        //join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+
+            //->join("users","inv_investigadores.id_usuario","users.id")
+            //->where("users.id",auth()->user()->id)
             ->select("inv_protocolos.*")
             ->get();
         //$protocolos = InvProtocolo::all();
-        $protocolos= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
-            ->join("users","inv_investigadores.id_usuario","users.id")
-            ->where("users.id",auth()->user()->id)
-            ->select("inv_protocolos.*")
+        $SinAsignar= InvProtocolo::whereNotIn("id_protocolo",InvAsignaeva::all()->pluck("propietario_id"))//propietario_id=id_protocolo
+
+        //join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+
+        //->join("users","inv_investigadores.id_usuario","users.id")
+        //->where("users.id",auth()->user()->id)
+        ->select("inv_protocolos.*")
             ->get();
         //dd($protocolos)
         $investigadores = InvComite::where('vigencia_fin','>=', now())->get();
