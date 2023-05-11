@@ -9,6 +9,7 @@
             <header class="w3-container" style="background-color: #1a386a">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <h1 style="color:white;font-size: 1.75rem;">Usuarios</h1>
+                    <input type="text" id="buscador" placeholder="Buscar usuario...">
                     <a href="{{route('usuarios.create')}}" class="btn btn-primary"><i data-toggle="tooltip"
                                                                                       data-placement="top" title="Nuevo Usuario" class="fas fa-plus-circle"></i>
                     </a>
@@ -70,4 +71,26 @@
             </div>
         </div>
     </div>
+    <script>
+        const buscador = document.getElementById('buscador');
+        const tabla = document.querySelector('table tbody');
+
+        buscador.addEventListener('keyup', function(e) {
+            const term = e.target.value.toLowerCase();
+            const filas = tabla.getElementsByTagName('tr');
+
+            Array.from(filas).forEach(function(fila) {
+                const nombre = fila.getElementsByTagName('td')[0].textContent.toLowerCase();
+                const email = fila.getElementsByTagName('td')[1].textContent.toLowerCase();
+                const rol = fila.getElementsByTagName('td')[2].textContent.toLowerCase();
+                const coincide = nombre.indexOf(term) > -1 || email.indexOf(term) > -1 || rol.indexOf(term) > -1;
+
+                if (coincide) {
+                    fila.style.display = '';
+                } else {
+                    fila.style.display = 'none';
+                }
+            });
+        });
+    </script>
 @endsection

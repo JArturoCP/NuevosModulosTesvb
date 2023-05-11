@@ -48,7 +48,7 @@
                             <tr>
                                 <td>{{$unidad->numero}}.- {{$unidad->nombre}}</td>
                                 <td>
-                                    <select id="fechaEva" name="fecha_eva" id="select" onchange ="fecha();">
+                                    <select id="fechaEva" name="fecha_eva" id="select" onchange ="setNextDate()">
                                         <option >Seleccione una fecha</option>
                                         @foreach($array as $a)
                                             <option value="{{$a}}">{{$a}}</option>
@@ -56,16 +56,16 @@
                                     </select>
                                 </td>
                                 <td>
-                                    <select id="fechaRev" name="fecha_rev" id="select" disabled onchange="fecha2();">
-                                        <option >Seleccione una fecha</option>
+                                    <select id="fechaRev" name="fecha_rev" id="select" style="pointer-events: none">
+                                        <option ></option>
                                         @foreach($array as $a)
                                             <option value="{{$a}}">{{$a}}</option>
                                         @endforeach
                                     </select>
                                 </td>
                                 <td>
-                                    <select id="fechaEnt" name="fecha_entrega" id="select" disabled>
-                                        <option >Seleccione una fecha</option>
+                                    <select id="fechaEnt" name="fecha_entrega" id="select" style="pointer-events: none">
+                                        <option ></option>
                                         @foreach($array as $a)
                                             <option value="{{$a}}">{{$a}}</option>
                                         @endforeach
@@ -86,24 +86,23 @@
     </div>
 @endif
 <script type="text/javascript">
-    function fecha() {
-        var f1 = document.getElementById('fechaEva').selectedIndex;
-        var f2 = document.getElementById('fechaRev');
-        $("#fechaRev option").prop('disabled', false);
-        for (var i = 0; i <= f1; i++) {
-            f2.options[i].disabled =true;
-        }
-        f2.disabled = false;
-    }
+    function setNextDate() {
+        var select1 = document.getElementById("fechaEva");
+        var select2 = document.getElementById("fechaRev");
+        var select3 = document.getElementById("fechaEnt");
 
-    function fecha2() {
-        var f2 = document.getElementById('fechaRev').selectedIndex;
-        var f3 = document.getElementById('fechaEnt');
-        $("#fechaEnt option").prop('disabled', false);
-        for (var i = 0; i <= f2; i++) {
-            f3.options[i].disabled =true;
+        var index = select1.selectedIndex;
+        if (index < select1.options.length - 1) {
+            select2.value = select1.options[index + 1].value;
+        } else {
+            select2.value = "";
         }
-        f3.disabled = false;
+        var index = select2.selectedIndex;
+        if (index < select2.options.length - 1) {
+            select3.value = select2.options[index + 1].value;
+        } else {
+            select3.value = "";
+        }
     }
     function fechasIgual() {
         var f1 = document.getElementById('fechaEva').selectedIndex;
@@ -119,3 +118,14 @@
         }
     }
 </script>
+<style>
+    select {
+        -webkit-appearance: none; /* para eliminar la flecha en Chrome, Safari y Opera */
+        -moz-appearance: none; /* para eliminar la flecha en Firefox */
+        appearance: none; /* para eliminar la flecha en IE y Edge */
+        padding: 0 20px; /* para dar espacio para mostrar el texto seleccionado */
+        border: none; /* para eliminar el borde predeterminado */
+        background-color: #f2f2f2; /* para dar un color de fondo al campo */
+        cursor: pointer; /* para mostrar el cursor de selección al pasar sobre el campo */
+    }
+</style>
