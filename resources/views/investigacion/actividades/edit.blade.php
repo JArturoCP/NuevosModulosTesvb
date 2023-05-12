@@ -36,7 +36,7 @@
                             @endif
                         </div>
                         <div class="col-12 mt-1">
-                            <label for="monto_solicitado">Monto solicitado <small class="text-danger">*</small> </label>
+                            <label for="monto_solicitado">Monto Solicitado <small class="text-danger">*</small> </label>
                             <div class="input-group mb-3">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text">$</span>

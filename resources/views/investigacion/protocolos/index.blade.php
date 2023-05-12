@@ -1,7 +1,7 @@
 @extends('layouts.template')
 
 @section('template_title')
-    Registrar protocolo
+    Registrar Protocolo
 @endsection
 
 @section('css')

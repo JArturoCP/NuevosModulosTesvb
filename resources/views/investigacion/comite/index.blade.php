@@ -1,7 +1,7 @@
 @extends('layouts.template')
 
 @section('template_title')
-    Comite investigación
+    Comite Investigación
 @endsection
 
 @section('css')
@@ -49,8 +49,8 @@
                                 <span class="text-md mb-0 mr-3  text-secondary">{{$investigador->investigador ?(
                                     $investigador->investigador->user->informacionPersonal->horarioActual()?
                                          $investigador->investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre
-                                         :'Sin horario actual')
-                                         : 'Sin horario actual'}}</span>
+                                         :'Sin Horario Actual')
+                                         : 'Sin Horario Actual'}}</span>
                             </div>
                             <div class="text-md text-primary mb-1">Periodo:
                                 <span class="text-md mb-0 mr-3 text-secondary">{{$investigador->vigencia_inicio}} a {{$investigador->vigencia_fin}}</span>

@@ -6,12 +6,12 @@
             <button type="button" class="close" data-dismiss="alert" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
             </button>
-            <h4 class="alert-heading">Completa el registro de tus protocolos!</h4>
-            <p>Los protocolos requiren de tu atención completa el registro en el apartado de <strong>Protocolos</strong>.</p>
+            <h4 class="alert-heading">Completa el Registro de Tus Protocolos!</h4>
+            <p>Los Protocolos Requiren de Tu Atención Completa el Registro en el Apartado de <strong>Protocolos</strong>.</p>
             <hr>
            {{-- @foreach(Auth::user()->registroProtocoloPendiente as $protocolo)
 
-                <p class="mb-0">El protocolo <strong>{{$protocolo['protocolo'] }}</strong> tiene pendiente por capturar: </p>
+                <p class="mb-0">El Protocolo <strong>{{$protocolo['protocolo'] }}</strong> Tiene Pendiente Por Capturar: </p>
                 <ul>
                     @isset( $protocolo['investigadores'])
                         <li>{{$protocolo['investigadores'] }}</li>

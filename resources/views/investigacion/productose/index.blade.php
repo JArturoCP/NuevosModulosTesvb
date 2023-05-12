@@ -1,7 +1,7 @@
 @extends('layouts.template')
 
 @section('template_title')
-    Productos esperados
+    Productos Esperados
 @endsection
 
 @section('css')
