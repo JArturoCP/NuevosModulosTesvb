@@ -16,7 +16,7 @@
                                     <div class="box-body">
                                         <div class="form-group">
                                             {{ Form::label('Producto esperado') }}
-                                            <textarea  rows="15" type="text" name="descripcion"
+                                            <textarea  rows="15" type="texto" name="descripcion"
                                                       class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}"
                                                       placeholder="Producto esperado">
                                                         </textarea>

@@ -18,13 +18,7 @@ class PlansecuenciaDidacticaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    function __construct()
-    {
-        $this->middleware('permission:ver-Plan_Secuencia_Didactica|crear-Plan_Secuencia_Didactica|editar-Plan_Secuencia_Didactica|borrar-Plan_Secuencia_Didactica',['only' => ['index']]);
-        $this->middleware('permission:crear-Plan_Secuencia_Didactica', ['only' => ['create','store']]);
-        $this->middleware('permission:editar-Plan_Secuencia_Didactica', ['only' => ['edit','update']]);
-        $this->middleware('permission:borrar-Plan_Secuencia_Didactica', ['only' => ['destroy']]);
-    }
+
     public function index()
     {
         //

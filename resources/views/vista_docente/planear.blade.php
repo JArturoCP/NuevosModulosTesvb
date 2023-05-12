@@ -8,7 +8,6 @@
             <li class="breadcrumb-item active" aria-current="page">Página Actual</li>
         </ol>
     </nav>
-
     <div class="w3-card-4 " style="max-width: 1000rem;">
         <header class="w3-container" style="background-color: #1a386a">
             <h1 style="color:white;font-size: 1.75rem;">Asignaturas del Programas De Estudio</h1>
