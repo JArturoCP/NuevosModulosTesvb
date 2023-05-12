@@ -61,8 +61,8 @@
                                                 </div>
                                             </div>
                                         </div>
-                                        <div class="form-group">
-                                            <button type="submit" class="btn btn-primary btn-user btn-block">
+                                        <div class="text-center" style="margin-bottom: 5px">
+                                            <button type="submit" class="btn btn-primary btn-user btn-block" style="align-items: center">
                                                 {{ __('Entrar') }}
                                             </button>
                                         </div>

@@ -34,7 +34,7 @@
                             <tbody>
                             @foreach ($planProductos as $planProducto)
                                 <tr>
-                                    <td>{{ $planProducto->id_producto }}</td>
+                                    <td>{{ $loop->iteration }}</td>
                                     <td>{{ $planProducto->descripcion }}</td>
                                     <td>
 

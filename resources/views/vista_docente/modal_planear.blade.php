@@ -293,51 +293,72 @@
                                                 </tbody>
                                             </table>
                                             @if(count($contenido) > 0 && isset($contenido[$subtema[0]->id_unidad]))
-                                                    <table class="borde">
-                                                        <tr class="borde">
-                                                            <th colspan="7" class="borde" style="text-align: center; background-color: #A6A6A6;">CRITERIOS DE EVALUACIÓN</th>
-                                                        </tr>
-                                                        <tr class="borde" style="text-align: center; background-color: #A6A6A6; ">
-                                                            <th class="borde"  colspan="7" >Ejes</th>
-                                                        </tr>
-                                                        <tr class="borde" style="text-align: center; background-color: #D9D9D9; ">
+                                                <table class="borde">
+                                                    <tr class="borde">
+                                                        <th colspan="8" class="borde" style="text-align: center; background-color: #A6A6A6;">Criterios de evaluacion</th>
+                                                    </tr>
+                                                    <tr class="borde" style="text-align: center; background-color: #A6A6A6; ">
+                                                        <th class="borde" colspan="5">Ejes</th>
+                                                        <th class="borde" width="10%">Ponderación</th>
 
-                                                            <th class="borde" width="35%">Unidad </th>
-                                                            <th style=" background-color: #D9D9D9;" class="borde">ser</th>
-                                                            <th style="background-color: #D9D9D9" class="borde">convivir</th>
-                                                            <th style="background-color: #D9D9D9" class="borde">Saber</th>
-                                                            <th style="background-color: #D9D9D9" class="borde">Hacer</th>
-                                                            <th style="background-color: #D9D9D9" class="borde">Total</th>
-                                                        </tr>
-                                                        @foreach($contenido[$subtema[0]->id_unidad] as $c)
-                                                            @if($c->id_unidad == $subtema[0]->id_unidad)
-                                                                @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 1)
-                                                                <tr>
-                                                                    <td class="borde" style="text-align: center">1</td>
-                                                                    <td class="borde" style="text-align: center" >10%</td>
-                                                                    <td class="borde" style="text-align: center">20%</td>
-                                                                    <td class="borde" style="text-align: center">30%</td>
-                                                                    <td class="borde" style="text-align: center">40%</td>
-                                                                    <td class="borde" style="text-align: center">100%</td>
+                                                    </tr>
+                                                    <tr class="borde" style="text-align: center; background-color: #D9D9D9; ">
+                                                        <td class="borde" width="25%">Unidad</td>
+                                                        <td class="borde">Ser</td>
+                                                        <td class="borde">Conocer</td>
+                                                        <td class="borde">Hacer</td>
+                                                        <td class="borde">Convivir</td>
+                                                        <td class="borde" style="text-align: center;">%</td>
 
+                                                    </tr>
+                                                    @foreach($contenido[$subtema[0]->id_unidad] as $c)
+                                                        @if($c->id_unidad == $subtema[0]->id_unidad)
+                                                            @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 1)
+                                                                <tr class="borde" style="text-align: center;">
+                                                                    <td class="borde" rowspan="4" style="text-align: justify;">{{$c->unidad}}</td>
+                                                                    <td class="borde">{{$c->factor}}</td>
+                                                                    <td class="borde"></td>
+                                                                    <td class="borde"></td>
+                                                                    <td class="borde"></td>
+                                                                    <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
                                                                 </tr>
-                                                                @endif
                                                             @endif
-
-                                                        @endforeach
-                                                        <tr>
-                                                            <td class="borde" style="text-align: center;background-color: #D9D9D9">Adaptacion Curricular:</td>
-                                                            <td style="text-align: center"></td>
-                                                        </tr>
-                                                        <tr>
-                                                            <td class="borde" style="text-align: center;background-color: #D9D9D9">Elaboro:</td>
-                                                            <td  class="borde" style="text-align: center"></td>
-                                                            <td class="borde" style="text-align: center;background-color: #D9D9D9">Autorizo:</td>
-                                                            <td class="borde" colspan="4" style="text-align: center"></td>
-                                                        </tr>
-                                                    </table>
-
+                                                            @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 2)
+                                                                <tr class="borde" style="text-align: center;">
+                                                                    <td class="borde"></td>
+                                                                    <td class="borde">{{$c->factor}}</td>
+                                                                    <td class="borde"></td>
+                                                                    <td class="borde"></td>
+                                                                    <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
+                                                                </tr>
+                                                            @endif
+                                                            @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 3)
+                                                                <tr class="borde" style="text-align: center;">
+                                                                    <td class="borde"></td>
+                                                                    <td class="borde"></td>
+                                                                    <td class="borde">{{$c->factor}}</td>
+                                                                    <td class="borde"></td>
+                                                                    <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
+                                                                </tr>
+                                                            @endif
+                                                                @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 4)
+                                                                    <tr class="borde" style="text-align: center;">
+                                                                        <td class="borde"></td>
+                                                                        <td class="borde"></td>
+                                                                        <td class="borde"></td>
+                                                                        <td class="borde">{{$c->factor}}</td>
+                                                                        <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
+                                                                    </tr>
+                                                                @endif
+                                                        @endif
+                                                    @endforeach
+                                                    <tr class="borde">
+                                                        <th colspan="5" class="borde" style="text-align: center; background-color: #A6A6A6;">Total:</th>
+                                                        <th colspan="2" class="borde" style="text-align: center">100%</th>
+                                                    </tr>
+                                                </table>
                                             @endif
+
 
 
                                         </div>

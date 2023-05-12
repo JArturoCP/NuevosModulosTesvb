@@ -1,72 +1,69 @@
 @if(session("sistema"))
-@php
-$id_unidad = session()->get("id_unidad");
-$grupo= session()->get("grupo");
-$unidad = session()->get("unidad");
-$ponde = session()->get('ponderacion');
-@endphp
-<div class="modal fade bd-example-modal-lg" id="unidad_subtema" tabindex="-1" role="dialog"
+    @php
+        $id_unidad = session()->get("id_unidad");
+        $grupo= session()->get("grupo");
+        $unidad = session()->get("unidad");
+        $ponde = session()->get('ponderacion');
+    @endphp
+    <div class="modal fade bd-example-modal-lg" id="unidad_subtema" tabindex="-1" role="dialog"
          aria-labelledby="myLargeModalLabel" aria-hidden="true">
         <div class="modal-dialog  modal-xl ">
             <form method="POST" action="{{ route('plan-sec-did.store')}}" role="form" onsubmit="return validar()" enctype="multipart/form-data" id="form" class="verificar">
                 @csrf
                 <div class="modal-content">
                     <div class="modal-body">
-                    	<input type="number" name="id_unidad" value="{{$id_unidad}}" hidden>
-                    	<input type="number" name="grupo" value="{{$grupo}}" hidden>
-                    	<table class="table" style="table-layout: fixed;">
-                    		<tr>
-                    			<th colspan="4" style="text-align: center;">Criterios de evaluación</th>
-                    		</tr>
-                    		<tr>
-                    			<td>ejes</td>
-
-                    		</tr>
-                    		<tr>
-                                <th>UNIDAD</th>
-                    			<td>Ser</td>
+                        <input type="number" name="id_unidad" value="{{$id_unidad}}" hidden>
+                        <input type="number" name="grupo" value="{{$grupo}}" hidden>
+                        <table class="table" style="table-layout: fixed;">
+                            <tr>
+                                <th colspan="4" style="text-align: center;">Criterios de Evaluacion</th>
+                            </tr>
+                            <tr>
+                                <td>ejes</td>
+                                <td>Competencia</td>
+                                <td>factor</td>
+                                <td>ponderacion</td>
+                            </tr>
+                            <tr>
+                                <td>Ser</td>
+                                <td rowspan="4" style="text-align: justify; vertical-align: middle; border: 1px solid black;">{{$unidad->competencia}}</td>
+                                <td>
+                                    <textarea rows="4" cols="25" name="factorSer" required></textarea>
+                                </td>
+                                <td>
+                                    <input id="p1" type="number" name="ponderacionSer" required>
+                                </td>
+                            </tr>
+                            <tr>
                                 <td>Convivir</td>
-                                <td>Saber</td>
-                                <th>Hacer</th>
-                                <th>Total</th>
-                    			<td rowspan="4" style="text-align: justify; vertical-align: middle; border: 1px solid black;">{{$unidad->competencia}}</td>
-                    			<td>
-                    				<textarea rows="4" cols="25" name="factorSer" required></textarea>
-                    			</td>
-                    			<td>
-                    				<input id="p1" type="number" name="ponderacionSer" required>
-                    			</td>
-                    		</tr>
-                    		<tr>
-                    			<td>Conocer</td>
 
-                    			<td>
-                    				<textarea rows="4" cols="25" name="factorConocer" required></textarea>
-                    			</td>
-                    			<td>
-                    				<input id="p2" type="number" name="ponderacionConocer" required >
-                    			</td>
-                    		</tr>
-                    		<tr>
-                    			<td>Hacer</td>
-                    			<td>
-                    				<textarea rows="4" cols="25" name="factorHacer" required>Practica y/o proyecto</textarea>
-                    			</td>
-                    			<td>
-                    				<input id="p3" type="number" name="ponderacionHacer" required value="{{$ponde[0]->ponderacion}}">
-                    			</td>
-                    		</tr>
-                    		<tr>
-                    			<td>Convivir</td>
-                    			<td>
-                    				<textarea rows="4" cols="25" name="factorConvivir" required></textarea>
-                    			</td>
-                    			<td>
-                    				<input id="p4" type="number" name="ponderacionConvivir" required >
-                    			</td>
+                                <td>
+                                    <textarea rows="4" cols="25" name="factorConvivir" required></textarea>
+                                </td>
+                                <td>
+                                    <input id="p2" type="number" name="ponderacionConvivir" required >
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Saber</td>
+                                <td>
+                                    <textarea rows="4" cols="25" name="factorSaber" required></textarea>
+                                </td>
+                                <td>
+                                    <input id="p3" type="number" name="ponderacionSaber" required value="{{$ponde[0]->ponderacion}}">
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Hacer</td>
+                                <td>
+                                    <textarea rows="4" cols="25" name="factorHacer" required></textarea>
+                                </td>
+                                <td>
+                                    <input id="p4" type="number" name="ponderacionHacer" required >
+                                </td>
                                 <input type="text" id="csrf" value="{{csrf_token()}}" hidden>
-                    		</tr>
-                    	</table>
+                            </tr>
+                        </table>
 
                     </div>
                     <div class="modal-footer">
@@ -78,6 +75,9 @@ $ponde = session()->get('ponderacion');
         </div>
     </div>
 @endif
+
+
+
 {{--
 
 <script type="text/javascript">

@@ -58,22 +58,22 @@ class PlansecuenciaDidacticaController extends Controller
         $plan_sis_eva = plan_sistema_evaluacion::create([
             'id_unidad'     => $request->id_unidad,
             'grupo'         => $request->grupo,
-            'factor'        =>$request->factorConocer,
-            'ponderacion'   =>$request->ponderacionConocer,
+            'factor'        =>$request->factorConvivir,
+            'ponderacion'   =>$request->ponderacionConvivir,
             'eje'           =>'2'
         ]);
          $plan_sis_eva = plan_sistema_evaluacion::create([
             'id_unidad'     => $request->id_unidad,
             'grupo'         => $request->grupo,
-            'factor'        =>$request->factorHacer,
-            'ponderacion'   =>$request->ponderacionHacer,
+            'factor'        =>$request->factorSaber,
+            'ponderacion'   =>$request->ponderacionSaber,
             'eje'           =>'3'
         ]);
           $plan_sis_eva = plan_sistema_evaluacion::create([
             'id_unidad'     => $request->id_unidad,
             'grupo'         => $request->grupo,
-            'factor'        =>$request->factorConvivir,
-            'ponderacion'   =>$request->ponderacionConvivir,
+            'factor'        =>$request->factorHacer,
+            'ponderacion'   =>$request->ponderacionHacer,
             'eje'           =>'4'
         ]);
         $proyectoPractica = PlanProyectoPractica::where('id_unidad' , $request->id_unidad,)->where('grupo',  $request->grupo)->update(['ponderacion' => $request->ponderacionHacer ]);
