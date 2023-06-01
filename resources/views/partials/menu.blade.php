@@ -33,6 +33,8 @@
                 <!--<a class="collapse-item" href="{{route('investigacion-jd-evidencia.index')}}">Evidencias</a> -->
 
                 <a class="collapse-item" href="{{route('investigacion-g-protocolo.index')}}">Protocolos</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de Protocolos</a>
+                <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación de Protocolos</a>
                 <!-- <a class="collapse-item" href="{{route('investigacion-g-protprod.index')}}">Protprod</a> -->
                 <h6 class="collapse-header">Administración:</h6>
                 <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos</a>
@@ -45,8 +47,7 @@
                 <a class="collapse-item" href="{{route('investigacion-jd-comite.index')}}">Comité de Investigación</a>
                 {{--<a class="collapse-item" href="{{route('investigacion-jd-informe.index')}}">Informes Trimestrales</a>--}}
                 {{--<a class="collapse-item" href="{{route('investigacion-jd-rol.index')}}">Roles</a>--}}
-                <a class="collapse-item" href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de Protocolos</a>
-                <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación de Protocolos</a>
+
             </div>
         </div>
     </li>

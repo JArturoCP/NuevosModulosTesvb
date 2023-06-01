@@ -32,6 +32,8 @@ Route::get('investigacion-r-evaluacionprot', [App\Http\Controllers\Investigacion
 Route::get('investigacion-r-estructura/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'estructura'])->name('investigacion-r-estructura.evaluacionProtocolo');
 Route::post('investigacion-r-estructura/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'evaluador'])->name('investigacion-r-estructura.evaluacionSave');
 
+Route::get('investigacion-r-resultados-estructura/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'resultadosestructura'])->name('investigacion-r-resultados-estructura.evaluacionProtocolo');
+
 Route::get('investigacion-g-cronograma/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'cronograma'])->name('investigacion-g-cronograma.cronograma');
 
 Route::get('investigacion-g-actividades/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvActividadController::class, 'actividades'])->name('investigacion-g-actividades.protocolo');

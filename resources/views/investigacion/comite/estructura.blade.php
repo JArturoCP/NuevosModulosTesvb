@@ -11,6 +11,7 @@
 
 @section('content')
 
+
     <div class="container-fluid">
             <div class="card">
             <div class="card-header">
@@ -57,14 +58,19 @@
                                 <i class="far fa-calendar-alt"></i>
                             </a>
                             <!--Componente documento-->
-
+                            @if('investigacion.componentes.documentos' != 'investigacion.componentes.documentos')
                                 @include('investigacion.componentes.documentos',
-                                    ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
-                                        'propietario_id' => $protocolo->id_protocolo,
-                                        'propietario_type' => 'App\Models\investigacion\InvProtocolo',
-                                        'propietario' => $protocolo,
-                                        'evaluacion' => true])
+                                     ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
+                                         'propietario_id' => $protocolo->id_protocolo,
+                                         'propietario_type' => 'App\Models\investigacion\InvProtocolo',
+                                         'propietario' => $protocolo,
+                                         'evaluacion' => true])
+                            @else
+                                <h4>hola</h4>
+                            @endif
+
                                 <!--End componente documento-->
+
                         </div>
                     </div>
                 </div>
@@ -92,6 +98,9 @@
                                             @foreach($valor as $valore)
                                                 <td> <label class="form-check-label" ><input class="form-check-input-center" type="radio" name="aspecto[{{$aspecto->id_aspecto}}]"  value="{{$valore->id_valor}}" {{old("aspecto.".$aspecto->id_aspecto)==$valore->id_valor ? 'checked' : ''}}></label></td>
                                             @endforeach
+                                            @foreach($aspeval as $aspev)
+                                            @endforeach
+
                                             <td> <label class="form-label"><textarea class="form-control" type="text"  name="comentario[{{$aspecto->id_aspecto}}]" >{{old("comentario.".$aspecto->id_aspecto)}}</textarea></label></td>
                                         </tr>
                                     @endforeach
@@ -103,14 +112,14 @@
                                 <div class="text-dark m-sm-3">
                                     @foreach ($resultados as $resultado)
                                         <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="resultado_final" value="{{$resultado->id_resultado}}" {{old('resultado-final') == $resultado->id_resultado ?  "checked":""}}>
+                                            <input class="form-check-input" type="radio" name="resultado_final" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
                                             <label class="form-check-label" for="flexRadioDefault1">
                                                 {{$resultado->descripcion_r}}
                                             </label>
                                         </div>
                                     @endforeach
                                         <div class="form-floating">
-                                                <textarea class="form-control" type="text" name="comentarios"  style="height: 100px">{{old('comentarios')}}</textarea>
+                                                <textarea class="form-control" type="text" name="comentarios"  style="height: 100px">{{old('comentarios')?old('comentarios'):($protocolo->asignacionEvaluacion->evaluacion?$protocolo->asignacionEvaluacion->evaluacion->comentario:"")}}</textarea>
                                                 <label for="floatingTextarea2">Comentarios</label>
                                         </div>
                                 </div>

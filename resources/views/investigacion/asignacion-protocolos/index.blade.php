@@ -1,3 +1,4 @@
+
 @extends('layouts.template')
 
 @section('template_title')
@@ -5,12 +6,16 @@
 @endsection
 
 @section('css')
+
     <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" >
+
+    <meta charset="utf-8">
 @endsection
 
 @section('content')
     <!-- Nav pills -->
+    <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
     <ul class="nav nav-pills">
         <li class="nav-item">
             <a class="nav-link active" data-toggle="pill" href="#tabAsignado">Asignados</a>
@@ -47,11 +52,12 @@
                                     </div>
                                 </div>
                                 <div class="card-body">
+                                    <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
                                     <b>Línea</b><p>{{$protocolo->linea->descripcion_l}}</p>
                                     <b>Fecha inicio</b><p>{{ucwords($protocolo->f_inicio->formatLocalized('%A %d %B %Y'))}}</p>
                                     <b>Fecha termino</b><p>{{ucwords($protocolo->f_fin->formatLocalized('%A %d %B %Y'))}}</p>
                                     <b>Investigador responsable</b><p>{{$protocolo->investigadorResponsable->user->name ?? 'Sin datos registrados'}}</p>
-                                    @if($protocolo->asginaEvaluacion)
+                                    @if($protocolo->asginaEvaluacion)+++++
                                   {{--  @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado ==1 ))--}}
                                         <form action="{{route('investigacion-jd-asignacionprot.store')}}" method="POST">
                                             @csrf

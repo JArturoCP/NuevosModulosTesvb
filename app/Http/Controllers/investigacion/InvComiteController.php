@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\investigacion;
 
 use App\Models\investigacion\InvActividad;
+use App\Models\investigacion\InvAsignaeva;
 use App\Models\investigacion\InvAspecto;
 use App\Models\investigacion\InvAspeval;
 use App\Models\investigacion\InvComite;
@@ -189,6 +190,7 @@ class InvComiteController extends Controller
        // dd("hola");
         $evaluacion = InvEvaluacion::all();
         $resultados = InvResultado::all();
+        $aspeval = InvAspeval::all();
         //$documento = InvDocumento::select('propietario_id');
         $aspectos = InvAspecto::all();
         $valor = InvValor::all();
@@ -198,11 +200,33 @@ class InvComiteController extends Controller
                 'evaluacion' => $evaluacion,
                 'resultados' => $resultados,
                 'aspectos' => $aspectos,
+                'aspeval'=> $aspeval,
                 'valor' => $valor,
                 //'documento' => $documento,
             ]);
 
     }
+    public function resultadosestructura(Request $request, InvProtocolo $investigacion_g_protocolo){
+        // dd("hola");
+        $evaluacion = InvEvaluacion::all();
+        $resultados = InvResultado::all();
+        $aspeval = InvAspeval::all();
+        //$documento = InvDocumento::select('propietario_id');
+        $aspectos = InvAspecto::all();
+        $valor = InvValor::all();
+        //dd($documento);
+        return view('investigacion.comite.resultados-estructura',
+            ['protocolo' => $investigacion_g_protocolo,
+                'evaluacion' => $evaluacion,
+                'resultados' => $resultados,
+                'aspectos' => $aspectos,
+                'aspeval'=> $aspeval,
+                'valor' => $valor,
+                //'documento' => $documento,
+            ]);
+
+    }
+
     public function evaluador(Request $request, InvProtocolo $investigacion_g_protocolo){
         //dd($request->all());
 
