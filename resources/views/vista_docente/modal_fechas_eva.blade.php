@@ -16,6 +16,7 @@
                 array_push($fechas_no_disp, $value->fecha_sesion);
             }
         }
+        $fechas_evaluacion=$fechas_no_disp;
         foreach($fecha_evaluacion_no_disp as $fechas){
             foreach($fechas as $f){
                 array_push($fechas_no_disp, $f->fecha_evaluacion);
@@ -24,7 +25,8 @@
             }
         }
 
-        $array = array_diff($fechas_semestre, $fechas_no_disp);
+        $array = array_diff($fechas_semestre, $fechas_evaluacion);
+        $fechas_evaluacion=array_diff($fechas_semestre,$fechas_evaluacion);
     @endphp
     <div class="modal fade bd-example-modal-lg" id="unidad_subtema" tabindex="-1" role="dialog"
          aria-labelledby="myLargeModalLabel" aria-hidden="true">
@@ -50,7 +52,7 @@
                                 <td>
                                     <select id="fechaEva" name="fecha_eva" id="select" onchange ="setNextDate()">
                                         <option >Seleccione una fecha</option>
-                                        @foreach($array as $a)
+                                        @foreach($fechas_evaluacion as $a)
                                             <option value="{{$a}}">{{$a}}</option>
                                         @endforeach
                                     </select>
@@ -58,7 +60,7 @@
                                 <td>
                                     <select id="fechaRev" name="fecha_rev" id="select" style="pointer-events: none">
                                         <option ></option>
-                                        @foreach($array as $a)
+                                        @foreach($fechas_evaluacion as $a)
                                             <option value="{{$a}}">{{$a}}</option>
                                         @endforeach
                                     </select>
@@ -66,7 +68,7 @@
                                 <td>
                                     <select id="fechaEnt" name="fecha_entrega" id="select" style="pointer-events: none">
                                         <option ></option>
-                                        @foreach($array as $a)
+                                        @foreach($fechas_evaluacion as $a)
                                             <option value="{{$a}}">{{$a}}</option>
                                         @endforeach
                                     </select>

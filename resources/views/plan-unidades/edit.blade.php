@@ -32,9 +32,9 @@
                                                    placeholder="nombre" value="{{$planUnidade->nombre}}">
                                             {!! $errors->first('nombre', '<div class="invalid-feedback">:message</p>') !!}
                                         </div>
-                                        <div class="form-group">
+                                        <div class="form-group" hidden="">
                                             {{ Form::label('id_temarios') }}
-                                            <input type="text" name="id_temarios" hidden
+                                            <input type="text" name="id_temarios" hidden=""
                                                    class="form-control{{$errors->has('id_temarios') ? ' is-invalid' : ''}}"
                                                    placeholder="id_temarios" value="{{$planUnidade->id_temario}}"
                                                    disabled>

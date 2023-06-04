@@ -13,13 +13,7 @@ class ProyectoPracticaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    function __construct()
-    {
-        $this->middleware('permission:ver-Proyecto_Practica|crear-Proyecto_Practica|editar-Proyecto_Practica|borrar-Proyecto_Practica',['only' => ['index']]);
-        $this->middleware('permission:crear-Proyecto_Practica', ['only' => ['create','store']]);
-        $this->middleware('permission:editar-Proyecto_Practica', ['only' => ['edit','update']]);
-        $this->middleware('permission:borrar-Proyecto_Practica', ['only' => ['destroy']]);
-    }
+
     public function index()
     {
         //

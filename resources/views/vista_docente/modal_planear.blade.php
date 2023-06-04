@@ -418,8 +418,37 @@
                             @endforeach
                         </table>
                     </div>
-
                 @endif
+
+                            <div style="padding: 20px;">
+                                <table style="border-collapse: collapse; width: 100%; height: 154px;" border="1">
+                                    <tbody>
+                                    <tr style="height: 22px;">
+                                        <th class="borde" colspan="4" style="text-align: center; background-color: #A6A6A6;">SECUENCIA DE CONTROL ADMINISTRATIVO</th>
+                                    </tr>
+                                    <tr style="height: 44px;">
+                                        <th class="borde" style="width: 25%; height: 66px;background-color: #D9D9D9;text-align: center" rowspan="2">Tema<br>(Unidades)</th>
+                                        <th class="borde" colspan="4" style="text-align: center; background-color: #D9D9D9;">Evaluacion</th>
+                                    </tr>
+                                    <tr style="height: 22px;">
+                                        <td style="height: 22px; width: 24.9476%;text-align: center; background-color: #D9D9D9">Evaluación:</td>
+                                        <td style="width: 24.9476%; height: 22px;text-align: center; background-color: #D9D9D9">Realimentación de la<br>evaluación a los estudiantes:</td>
+                                        <td style="width: 24.9476%; height: 22px;text-align: center; background-color: #D9D9D9">Registro de calificaciones al<br>Sistema de Gestión Institucional:</td>
+                                    </tr>
+                                    @foreach($fecha_eva  as $fe)
+                                        @foreach($fe as $x)
+                                    <tr style="height: 22px;">
+                                        <td style="width: 25%; height: 22px;text-align: center">{{ App\Helpers\NumberHelper::romanNumeral($x->numero) }} - {{$x->nombre}}</td>
+                                        <td style="width: 24.9476%; height: 22px;text-align: center">{{$x->fecha_evaluacion}}</td>
+                                        <td style="width: 24.9476%; height: 22px;text-align: center">{{$x->fecha_revision}}</td>
+                                        <td style="width: 24.9476%; height: 22px;text-align: center">{{$x->fecha_entrega}}</td>
+                                    </tr>
+                                        @endforeach
+                                    @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+
                 @if (!($num_ses === count($fechas_no_laborales)) )
                     <div style="padding: 20px; text-align: center;">
                         <a type="button" target= "_blank" data-toggle="tooltip" title="Imprimir planeación a revisión" href="{{route('downloadPdf',[$datos_materia_docente[0]->id_temario, $datos_materia_docente[0]->grupo])}}"class="btn btn-info btn-icon-split">
