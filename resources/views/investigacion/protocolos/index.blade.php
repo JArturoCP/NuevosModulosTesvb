@@ -27,6 +27,7 @@
             <div class="card card-user border-bottom-primary" >
                 <div  class="card-body" title="{{$protocolo->titulo}}">
                     <div class="text-right">
+
                     @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                         @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
                             <h5><span class="h2 p-2 text-white badge bg-primary">Aceptado</span></h5>
@@ -40,19 +41,19 @@
                     @endif
 
                     </div>
-                    @if($protocolo->productosEsperados->count() == 0)
+                    {{--@if($protocolo->productosEsperados->count()==0)
+                    @endif--}}
+
+                    @if($protocolo->productosEsperados->count() == 0&&$protocolo->investigadores->count() == 0&&$protocolo->documento == null)
+                        <h5><span class="h2 p-2 text-white badge bg-danger">Incompleto</span></h5>
+                    @elseif($protocolo->actividadesPorMesesRegistradas==false)
                         <h5><span class="h2 p-2 text-white badge bg-danger">Incompleto</span></h5>
                     @else
-                        @if($protocolo->investigadores->count() == 0 )
-                            <h5><span class="h2 p-2 text-white badge bg-danger">Incompleto</span></h5>
-                        @else
-                            @if($protocolo->documento == null)
-                                <h5><span class="h2 p-2 text-white badge bg-danger">Incompleto</span></h5>
-                            @else
-                                <h5><span class="h2 p-2 text-white badge bg-success">Completo</span></h5>
-                            @endif
-                        @endif
+                        <h5><span class="h2 p-2 text-white badge bg-success">Completo</span></h5>
                     @endif
+                    {{--@dd($protocolo->actividadesPorMesesRegistradas)--}}
+
+
                     <div class="row no-gutters align-items-center mt-2">
                         <div class="col mr-2">
                             <h4 class="title mt-3 text-primary">{{$protocolo->titulo}}</h4>

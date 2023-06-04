@@ -58,18 +58,14 @@
                                 <i class="far fa-calendar-alt"></i>
                             </a>
                             <!--Componente documento-->
-                            @if('investigacion.componentes.documentos' != 'investigacion.componentes.documentos')
-                                @include('investigacion.componentes.documentos',
+
+                               {{----}} @include('investigacion.componentes.documentos',
                                      ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
                                          'propietario_id' => $protocolo->id_protocolo,
                                          'propietario_type' => 'App\Models\investigacion\InvProtocolo',
                                          'propietario' => $protocolo,
                                          'evaluacion' => true])
-                            @else
-                                <h4>hola</h4>
-                            @endif
-
-                                <!--End componente documento-->
+                            <!--End componente documento-->
 
                         </div>
                     </div>
