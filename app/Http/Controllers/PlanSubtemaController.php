@@ -41,8 +41,8 @@ class PlanSubtemaController extends Controller
     public function create()
     {
         $planSubtema = new PlanSubtema();
-        return redirect()->back()->with(['showSubtemas' => true]);
-        //return view('plan-subtemas.create', compact('planSubtema'));
+        //return redirect()->back()->with(['showSubtemas' => true]);
+        return view('plan-subtemas.create', compact('planSubtema'));
     }
 
     /**

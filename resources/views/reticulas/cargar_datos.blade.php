@@ -71,7 +71,7 @@
                                         <a type="button" data-toggle="modal" data-target="#Addsubtema" class="btn btn-info btn-icon-split">
                                             <div data-toggle="tooltip" title="Agregar Subtema">
                                                          <span class="icon text-white-50">
-                                                             <i class="far fa-edit"></i>
+                                                             <i class="far fa-edit">{{route('plan-subtemas.create',$subtema->$id_subtema)}}</i>
                                                          </span>
                                                 <span class="text">Agregar Subtema</span>
                                             </div>
@@ -134,7 +134,7 @@
                                                                 <button type="submit" data-toggle="tooltip"
                                                                         title="Eliminar Subtema"
                                                                         class="btn"
-                                                                        onclick="return confirm('desea elimniarlo?')">
+                                                                        onclick="return confirm('desea eliminarlo?')">
                                                                     <i class="fas fa-trash"></i>
                                                                 </button>
                                                             </form>
