@@ -28,7 +28,7 @@
                 <div  class="card-body" title="{{$protocolo->titulo}}">
                     <div class="text-right">
 
-                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                    {{--@if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                         @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
                             <h5><span class="h2 p-2 text-white badge bg-primary">Aceptado</span></h5>
                         @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
@@ -38,18 +38,18 @@
                         @endif
                     @else
                         <h5><span class="h2 p-2 text-white badge bg-secondary">Registrado</span></h5>
-                    @endif
+                    @endif--}}
 
                     </div>
                     {{--@if($protocolo->productosEsperados->count()==0)
                     @endif--}}
 
                     @if($protocolo->productosEsperados->count() == 0&&$protocolo->investigadores->count() == 0&&$protocolo->documento == null)
-                        <h5><span class="h2 p-2 text-white badge bg-danger">Incompleto</span></h5>
+                        <h5><span class="h2 p-2 text-white badge bg-danger">Registro Incompleto</span></h5>
                     @elseif($protocolo->actividadesPorMesesRegistradas==false)
-                        <h5><span class="h2 p-2 text-white badge bg-danger">Incompleto</span></h5>
+                        <h5><span class="h2 p-2 text-white badge bg-danger">Registro Incompleto</span></h5>
                     @else
-                        <h5><span class="h2 p-2 text-white badge bg-success">Completo</span></h5>
+                        <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
                     @endif
                     {{--@dd($protocolo->actividadesPorMesesRegistradas)--}}
 
