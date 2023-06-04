@@ -16,10 +16,20 @@
                                     <div class="box-body">
                                         <div class="form-group">
                                             {{ Form::label('Producto esperado') }}
-                                            <textarea  rows="15" type="texto" name="descripcion"
-                                                      class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}"
-                                                      placeholder="Producto esperado">
-                                                        </textarea>
+                                            <textarea rows="8" type="texto" name="descripcion" class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}" placeholder="Producto esperado" onclick="setCursorToStart(this)" data-first-click="true">
+                                            </textarea>
+
+                                            <script>
+                                                function setCursorToStart(element) {
+                                                    if (element.getAttribute("data-first-click") === "true") {
+                                                        element.focus();
+                                                        element.setSelectionRange(0, 0);
+                                                        element.setAttribute("data-first-click", "false");
+                                                    }
+                                                }
+                                            </script>
+
+
                                             {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
                                         </div>
                                     </div>

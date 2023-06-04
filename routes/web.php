@@ -54,7 +54,7 @@ Route::get("crea_referencia/{id_materia}", [\App\Http\Controllers\PlanTemarioCon
 Route::get("Carga_PDF/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'cargaPDF'])->name('cargaPDF');
 Route::POST("guardar_PDF", [\App\Http\Controllers\PlanTemarioController::class, 'guardarPDF'])->name('guardarPDF');
 Route::get("verPDF/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'verPDF'])->name('verPDF');
-Route::get("crear_subtema/{id_unidad}", [\App\Http\Controllers\PlanTemarioController::class, 'createSubtema'])->name('createSubtema');
+Route::get("crear_subtema/{id_unidad}", [\App\Http\Controllers\PlanSubtemaController::class, 'createSubtema'])->name('createSubtema');
 Route::get("editaPDF/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'editaPDF'])->name('editaPDF');
 Route::resource('ControlAdmin', PlanControlAdminController::class);
 Route::get("crear_unidad/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'crearUnidad'])->name('creaunidad');

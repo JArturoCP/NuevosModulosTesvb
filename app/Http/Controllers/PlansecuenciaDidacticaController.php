@@ -42,31 +42,35 @@ class PlansecuenciaDidacticaController extends Controller
      */
     public function store(Request $request)
     {
+        $factorSer = implode(', ', $request->input('factorSer'));
         $plan_sis_eva = plan_sistema_evaluacion::create([
             'id_unidad'     => $request->id_unidad,
             'grupo'         => $request->grupo,
-            'factor'        => $request->factorSer,
+            'factor'        => $factorSer,
             'ponderacion'   => $request->ponderacionSer,
             'eje'           =>'1'
         ]);
+        $factorConvivir = implode(', ', $request->input('factorConvivir'));
         $plan_sis_eva = plan_sistema_evaluacion::create([
             'id_unidad'     => $request->id_unidad,
             'grupo'         => $request->grupo,
-            'factor'        =>$request->factorConvivir,
+            'factor'        =>$factorConvivir,
             'ponderacion'   =>$request->ponderacionConvivir,
             'eje'           =>'2'
         ]);
+        $factorSaber = implode(', ', $request->input('factorSaber'));
          $plan_sis_eva = plan_sistema_evaluacion::create([
             'id_unidad'     => $request->id_unidad,
             'grupo'         => $request->grupo,
-            'factor'        =>$request->factorSaber,
+            'factor'        =>$factorSaber,
             'ponderacion'   =>$request->ponderacionSaber,
             'eje'           =>'3'
         ]);
+        $factorHacer = implode(', ', $request->input('factorHacer'));
           $plan_sis_eva = plan_sistema_evaluacion::create([
             'id_unidad'     => $request->id_unidad,
             'grupo'         => $request->grupo,
-            'factor'        =>$request->factorHacer,
+            'factor'        =>$factorHacer,
             'ponderacion'   =>$request->ponderacionHacer,
             'eje'           =>'4'
         ]);

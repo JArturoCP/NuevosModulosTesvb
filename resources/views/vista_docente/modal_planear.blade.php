@@ -16,7 +16,7 @@
         <label>{{$vista_docente[0]->nombre}}</label>
         {{$vista_docente[0]->periodo}}
     </span>
-    <div class="w3-card-4 " style="max-width: 1000rem;">
+    <div class="w3-card-4 " style="max-width: 100rem;">
         <header class="w3-container" style="background-color: #1a386a">
             <h1 style="color:white;font-size: 1.75rem;">PLANEACION DE {{$datos_materia_docente[0]->materia}}</h1>
         </header>
@@ -104,7 +104,7 @@
                                     <td>10</td>
                                 </tr>
                                 <tr>
-                                    <th scope="row">Indice de aprovechamiento de asignaturas por grupo, del periodo anterior o puntaje del examen de ingreso</th>
+                                    <th scope="row">Indice de aprovechamiento de asignaturas por grupo del periodo anterior o puntaje del examen de ingreso</th>
                                    <td colspan="9">81%</td>
                                 </tr>
                                 <tr>
@@ -295,12 +295,11 @@
                                             @if(count($contenido) > 0 && isset($contenido[$subtema[0]->id_unidad]))
                                                 <table class="borde">
                                                     <tr class="borde">
-                                                        <th colspan="8" class="borde" style="text-align: center; background-color: #A6A6A6;">Criterios de evaluacion</th>
+                                                        <th colspan="6" class="borde" style="text-align: center; background-color: #A6A6A6;">SISTEMA DE EVALUACIÓN</th>
                                                     </tr>
                                                     <tr class="borde" style="text-align: center; background-color: #A6A6A6; ">
-                                                        <th class="borde" colspan="5">Ejes</th>
+                                                        <th class="borde" colspan="5">Criterios de evaluación</th>
                                                         <th class="borde" width="10%">Ponderación</th>
-
                                                     </tr>
                                                     <tr class="borde" style="text-align: center; background-color: #D9D9D9; ">
                                                         <td class="borde" width="25%">Unidad</td>
@@ -309,13 +308,12 @@
                                                         <td class="borde">Hacer</td>
                                                         <td class="borde">Convivir</td>
                                                         <td class="borde" style="text-align: center;">%</td>
-
                                                     </tr>
                                                     @foreach($contenido[$subtema[0]->id_unidad] as $c)
                                                         @if($c->id_unidad == $subtema[0]->id_unidad)
                                                             @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 1)
                                                                 <tr class="borde" style="text-align: center;">
-                                                                    <td class="borde" rowspan="4" style="text-align: justify;">{{$c->unidad}}</td>
+                                                                    <td class="borde" rowspan="4" style="text-align: center;">{{$c->numero}}</td>
                                                                     <td class="borde">{{$c->factor}}</td>
                                                                     <td class="borde"></td>
                                                                     <td class="borde"></td>
@@ -325,7 +323,7 @@
                                                             @endif
                                                             @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 2)
                                                                 <tr class="borde" style="text-align: center;">
-                                                                    <td class="borde"></td>
+                                                                    <td class="borde" style=" background-color: #D9D9D9;"></td>
                                                                     <td class="borde">{{$c->factor}}</td>
                                                                     <td class="borde"></td>
                                                                     <td class="borde"></td>
@@ -334,11 +332,11 @@
                                                             @endif
                                                             @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 3)
                                                                 <tr class="borde" style="text-align: center;">
-                                                                    <td class="borde"></td>
+                                                                    <td class="borde" style=" background-color: #D9D9D9;"></td>
                                                                     <td class="borde"></td>
                                                                     <td class="borde">{{$c->factor}}</td>
                                                                     <td class="borde"></td>
-                                                                    <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
+                                                                    <td class="borde">{{$c->ponderacion}}</td>
                                                                 </tr>
                                                             @endif
                                                                 @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 4)
@@ -352,10 +350,6 @@
                                                                 @endif
                                                         @endif
                                                     @endforeach
-                                                    <tr class="borde">
-                                                        <th colspan="5" class="borde" style="text-align: center; background-color: #A6A6A6;">Total:</th>
-                                                        <th colspan="2" class="borde" style="text-align: center">100%</th>
-                                                    </tr>
                                                 </table>
                                             @endif
 

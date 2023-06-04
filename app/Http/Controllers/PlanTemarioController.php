@@ -1,8 +1,10 @@
 <?php
 namespace App\Http\Controllers;
 use App\Models\GnralMaterias;
+use App\Models\PlanSubtema;
 use App\Models\PlanTemario;
 use App\Models\PlanUnidade;
+use App\Http\Controllers\PlanSubtemaController;
 use Exception;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -50,6 +52,8 @@ class PlanTemarioController extends Controller
         $unidades = new PlanUnidade();
         return redirect()->back()->with(['crear_unidad' => true,"datos_materia" => $datos_mat, "unidades" => $planUnidades]);
     }
+
+
 
     /**
      * Store a newly created resource in storage.

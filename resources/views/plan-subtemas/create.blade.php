@@ -1,4 +1,4 @@
-@if(session("createUnidad"))
+@if(session("createSubtema"))
     @php $datos_mat=session()->get("datos_materia")@endphp
     @php $subtemas=session()->get("datos_subtemas")@endphp
     @php $planUnidades=session()->get("unidades")@endphp
