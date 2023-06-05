@@ -10,7 +10,10 @@
 @endsection
 
 @section('content')
-
+    <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="es"
+          xml:lang="es">
 <div class="container-fluid">
     <div class="card">
         <div class="card-header">
@@ -70,37 +73,40 @@
                                             <button type="submit" class="btn btn-primary mt-3 mr-2 float-right" title="Evaluar Protocolo">Evaluar</button>
                                             <br>
                                         </div>--}}
-                                        @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                                        {{--@if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                                             @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
                                                 <a href="{{ route('investigacion-r-estructura.evaluacionProtocolo', $protocolo->id_protocolo) }}" class="btn btn-primary mt-3 mr-2 float-right" >
                                                     <i class="material-icons" title="Evaluar Protocolo">Evaluar</i>
                                                 </a>
                                             @endif
-                                        @endif
+                                        @endif--}}
 
 
                                         @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
-                                                @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
-                                                    <br><h5><span class="h2 p-2 text-white badge bg-success">Aceptado</span></h5>
-                                                @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
-                                                    <br><h5><span class="h2 p-2 text-white badge bg-warning">Aceptado con cambios</span></h5>
-                                                @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 3)
-                                                    <br><h5><span class="h2 p-2 text-white badge bg-danger">Rechazado</span></h5>
-                                                @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 4)
-                                                    <br><h5><span class="h2 p-2 text-white badge bg-info">Corregido</span></h5>
-                                                @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 5)
-                                                    <br><h5><span class="h2 p-2 text-white badge bg-secondary">Registro inconpleto</span></h5
-                                                @else
-                                                    <br><h5><span class="h2 p-2 text-white badge bg-primary">Registro completo</span></h5>
-                                                @endif
+                                            @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
+                                                <br><h5><span class="h2 p-2 text-white badge bg-success">Aceptado</span></h5>
+                                            @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
+                                                <br><h5><span class="h2 p-2 text-white badge bg-warning">Aceptado con cambios</span></h5>
+                                            @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 3)
+                                                <br><h5><span class="h2 p-2 text-white badge bg-danger">Rechazado</span></h5>
+                                            @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 4)
+                                                <br><h5><span class="h2 p-2 text-white badge bg-info">Corregido</span></h5>
+                                            @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 5)
+                                                <br><h5><span class="h2 p-2 text-white badge bg-secondary">Registro inconpleto</span></h5
+                                            @else
+                                                <br><h5><span class="h2 p-2 text-white badge bg-primary">Registro completo</span></h5>
+                                            @endif
                                         @else
-                                            @if ($protocolo->asignacionEvaluacion == true)
+                                            @if ($protocolo->asignacionEvaluacion == false)
+                                                <br><h5><span class="h2 p-2 text-white badge bg-danger">No existe encargado de evaluacion</span></h5>
+                                            @elseif($protocolo->productosEsperados->count() == 0&&$protocolo->investigadores->count() == 0&&$protocolo->documento == null)
+                                                <h5><span class="h2 p-2 text-white badge bg-danger">El registro no se ha completado</span></h5>
+                                            @elseif($protocolo->actividadesPorMesesRegistradas==false)
+                                                <h5><span class="h2 p-2 text-white badge bg-danger">El registro no se ha completado</span></h5>
+                                            @else
                                                 <a href="{{ route('investigacion-r-estructura.evaluacionProtocolo', $protocolo->id_protocolo) }}" class="btn btn-primary mt-3 mr-2 float-right" >
                                                     <i class="material-icons" title="Evaluar Protocolo">Evaluar</i>
                                                 </a>
-
-                                            @else
-                                                <br><h5><span class="h2 p-2 text-white badge bg-danger">No existe encargado de evaluacion</span></h5>
                                             @endif
                                         @endif
                                     </div>
@@ -108,7 +114,6 @@
                             </div>
                         </div>
                 @endforeach
-
             </div>
         </div>
     </div>
