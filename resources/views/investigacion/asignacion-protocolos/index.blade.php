@@ -158,14 +158,23 @@
                                                     <option value="{{$investigador->id_usuario}}"> {{$investigador->id_usuario ??'Sin Datos'}} </option>
                                                 @endforeach
                                             </select>--}}
+                                                    {{--@dd($protocolo->actividadesPorMesesRegistradas)--}}
+                                                    @if($protocolo->productosEsperados->count() == 0&&$protocolo->investigadores->count() == 0&&$protocolo->documento == null)
+                                                        <h5><span class="h2 p-2 text-white badge bg-danger">No se ha completado el registro</span></h5>
+                                                    @elseif($protocolo->actividadesPorMesesRegistradas==false)
+                                                        <h5><span class="h2 p-2 text-white badge bg-danger">No se ha completado el registro</span></h5>
+                                                    @else
+<!--                                                        <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>-->
+                                                        <b>Encargado de la Revisión</b>
+                                                        <input   name="id_investigador2" class="form-control inputIdInvestigador"  placeholder="Buscar" type="text"></input>
 
-                                            <input   name="id_investigador2" class="form-control inputIdInvestigador"  placeholder="Buscar" type="text"></input>
+                                                        @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
 
-                                            @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
+                                                        <button type="submit" class="btn btn-primary mt-3 mr-2 float-right">
+                                                            <span class="text ">Asignar</span>
+                                                        </button>
+                                                    @endif
 
-                                            <button type="submit" class="btn btn-primary mt-3 mr-2 float-right">
-                                                <span class="text ">Asignar</span>
-                                            </button>
 
                                         </form>
                                             @endif

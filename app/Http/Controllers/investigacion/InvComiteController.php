@@ -174,7 +174,11 @@ class InvComiteController extends Controller
 
     public function evaluacionProtocolo(){
         $comite_investigacion = InvComite::where('vigencia_fin','>=', now())->get();
-        $protocolos = InvProtocolo::all();// condicion para mostrar protocolos
+        $protocolos= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+            ->join("users","inv_investigadores.id_usuario","users.id")
+            ->where("users.id",auth()->user()->id)
+            ->select("inv_protocolos.*")
+            ->get();// condicion para mostrar protocolos
 
         $investigadores = InvComite::where('vigencia_fin','>=', now())->get();
 
