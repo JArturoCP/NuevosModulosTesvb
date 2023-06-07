@@ -1,6 +1,7 @@
 @extends('layouts.template')
-@section("template_title")
-    Factores
+
+@section("libros")
+    active
 @endsection
 @section("content")
     <div class="w3-container">
@@ -58,7 +59,4 @@
             </div>
         </div>
     </div>
-    @include('Vista_administrador.CreateFactores')
-
-
 @endsection
