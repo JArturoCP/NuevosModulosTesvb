@@ -138,14 +138,14 @@
 
 
                                 @if($protocoloe->asignacionEvaluacion == null || ($protocoloe->asignacionEvaluacion->evaluacion && $protocoloe->asignacionEvaluacion->evaluacion->id_resultado == 2 ))
-                                    @if($protocolo->productosEsperados->count() == 0)
+                                    @if($protocoloe->productosEsperados->count() == 0)
                                         <h5><span class="h2 p-2 text-white badge bg-danger">Faltan Productos Esperados</span></h5>
                                     @else
 
-                                        @if($protocolo->investigadores->count() == 1 )
+                                        @if($protocoloe->investigadores->count() == 1 )
                                             <h5><span class="h2 p-2 text-white badge bg-danger">No Existen Investigadores</span></h5>
                                         @else
-                                            @if($protocolo->documento == null)
+                                            @if($protocoloe->documento == null)
                                                 <h5><span class="h2 p-2 text-white badge bg-danger">Falta Documento Del Protocolo</span></h5>
                                             @else
                                                 <form action="{{route('investigacion-jd-asignacionprot.store')}}" method="POST">
