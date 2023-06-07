@@ -7,6 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use App\Models\gnral_factores;
+use Illuminate\Support\Facades\DB;
 
 
 class FactoresController extends Controller
@@ -60,9 +61,10 @@ class FactoresController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id_factor)
+    public function show($id)
     {
-       //
+        $factores = gnral_factores::find($id);
+        return redirect("factores")->with('show', $factores);
     }
 
     /**
@@ -73,7 +75,8 @@ class FactoresController extends Controller
      */
     public function edit($id)
     {
-
+        $factores = gnral_factores::find($id);
+        return view('Vista_administrador.EditFactores',compact('factores'));
     }
 
     /**
@@ -85,7 +88,14 @@ class FactoresController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $this->validate($request, [
+            'desc_factor' => 'required',
+        ]);
+        $factore = gnral_factores::find($id);
+        $factore-> desc_factor = $request->input('desc_factor');
+        $factore->save();
 
+        return redirect()->route('factores.index');
     }
 
     /**
@@ -94,9 +104,12 @@ class FactoresController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id_factor)
+    public function destroy($id)
     {
-        gnral_factores::find($id_factor)->delete();
+        //DB::table("gnral_factores")->where('id_factor',$id)->delete();
+        //return redirect()->route('factores.index');
+        DB::table("gnral_factores")->where('id_factor',$id)->delete();
         return redirect()->route('factores.index');
+
     }
 }

@@ -32,16 +32,16 @@
                                     <td>{{$f->desc_factor}}</td>
                                     <td style="display: flex">
                                         <a data-toggle="tooltip" data-placement="bottom"
-                                           title="Editar factor"
+                                           title="Editar eje"
                                            type="button"
-                                           href=""
+                                           href="{{route('factores.edit',$f->id_factor)}}"
                                            class="btn btn-sm btn-success"><i class="far fa-edit"></i>
                                         </a>
-
-                                        <form method="POST" action="">
-
+                                        <form method="POST" action="{{route('factores.destroy',$f->id_factor)}}">
+                                            @csrf
+                                            @method('delete')
                                             <button data-toggle="tooltip" data-placement="left"
-                                                    title="Eliminar factor"
+                                                    title="Eliminar eje"
                                                     type="submit"
                                                     class="btn btn-danger btn-sm" style="margin-left: 10px">
                                                 <i class="fas fa-trash-alt">
