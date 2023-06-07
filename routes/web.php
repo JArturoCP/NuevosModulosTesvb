@@ -37,6 +37,7 @@ Route::resource('plan-temarios', PlanTemarioController::class);
 Route::resource('plan-unidades', PlanUnidadeController::class);
 Route::resource('plan-subtemas', PlanSubtemaController::class);
 Route::resource('plan-sec-did', PlanSecuenciaDidacticaController::class);
+Route::resource('ejes', GnralEjesController::class);
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get("get_materias/{id_reticula}", [\App\Http\Controllers\ReticulaController::class, 'getMaterias']);
 Route::get("getDatos_materia", [\App\Http\Controllers\PlanTemarioController::class, 'getDatos']);

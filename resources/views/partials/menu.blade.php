@@ -31,6 +31,13 @@
                     <a class="collapse-item" href="{{url('factores')}}">Factores</a>
                 </div>
         </div>
+        <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                {{-- <h6 class="collapse-header">Custom Components:</h6>--}}
+                <a class="collapse-item" style="text-align: center" href="{{url('ejes')}}">Ejes</a>
+
+            </div>
+        </div>
     </li>
     <hr class="sidebar-divider">
     <div class="sidebar-heading">
