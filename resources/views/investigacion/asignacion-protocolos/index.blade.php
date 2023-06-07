@@ -141,7 +141,8 @@
                                     @if($protocolo->productosEsperados->count() == 0)
                                         <h5><span class="h2 p-2 text-white badge bg-danger">Faltan Productos Esperados</span></h5>
                                     @else
-                                        @if($protocolo->investigadores->count() == 0 )
+
+                                        @if($protocolo->investigadores->count() == 1 )
                                             <h5><span class="h2 p-2 text-white badge bg-danger">No Existen Investigadores</span></h5>
                                         @else
                                             @if($protocolo->documento == null)

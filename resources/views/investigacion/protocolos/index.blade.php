@@ -132,6 +132,7 @@
                                 <button type="submit" title="Eliminar" class="btn btn-danger"><i class="fas fa-trash"></i></button>
                             </form>
                         @endif
+
                     </div>
                 </div>
             </div>
