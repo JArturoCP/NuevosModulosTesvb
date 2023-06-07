@@ -32,6 +32,7 @@ Route::resource('plan-productos', PlanProductoController::class);
 Route::resource('plan-encabezado', PlanEncabezadoController::class);
 Route::resource('reticulas',ReticulaController::class);
 Route::resource('vista_docentes',VistaDocenteController::class);
+Route::resource('factores',FactoresController::class);
 Route::resource('plan-temarios', PlanTemarioController::class);
 Route::resource('plan-unidades', PlanUnidadeController::class);
 Route::resource('plan-subtemas', PlanSubtemaController::class);

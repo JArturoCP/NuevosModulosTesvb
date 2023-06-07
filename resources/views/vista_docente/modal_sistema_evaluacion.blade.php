@@ -67,6 +67,7 @@
                                     <div class="checkbox-group">
                                         <label><input type="checkbox" name="factorSaber[]" value="ABP">ABP</label>
                                         <label><input type="checkbox" name="factorSaber[]" value="Examen">Examen</label>
+
                                     </div>
                                 </td>
                                 <td>
