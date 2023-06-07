@@ -73,7 +73,8 @@ class VistaDocenteController extends Controller
             $ss['total_t'] = $total_t;
             $ss['total_p'] = $total_p;
         }
-        foreach ($fecha_eva as $key => $fecha ) {
+        foreach ($fecha_eva as $key => $fecha )
+        {
             foreach ($fecha as $key => $f) {
                 $fecha_eval = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
                 $fecha_rev = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
@@ -119,7 +120,6 @@ class VistaDocenteController extends Controller
         }
 
        // dd("ok");
-
         return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas"));
     }
 
