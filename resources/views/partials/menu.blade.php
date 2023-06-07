@@ -19,14 +19,17 @@
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos"
            aria-expanded="true" aria-controls="collapseProductos">
             <i class="fas fa-layer-group"></i>
-            <span>Productos Esperados</span>
+            <span>Administrador</span>
         </a>
-        <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+        <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             <div class="bg-white py-2 collapse-inner rounded">
                {{-- <h6 class="collapse-header">Custom Components:</h6>--}}
                 <a class="collapse-item" href="{{url('plan-productos')}}">Productos Esperados</a>
 
             </div>
+                <div class="bg-white py-2 collapse-inner rounded" style="text-align: center">
+                    <a class="collapse-item" href="{{url('factores')}}">Factores</a>
+                </div>
         </div>
         <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
