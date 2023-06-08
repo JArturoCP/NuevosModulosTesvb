@@ -1,25 +1,34 @@
-@if(session("factor"))
+@extends('layouts.template')
 
-@endif
-<div class="modal fade" id="myModal" role="dialog">
-    <div class="modal-dialog modal-dialog-centered">
+@section("libros")
+    active
+@endsection
+@section("content")
+<div class="w3-container" id="myModal" role="dialog">
+    <div class="w3-card-4">
+        <header class="w3-container" style="background-color: #1a386a">
+            <div style="display: flex;justify-content: space-between; align-items: center">
+                <h1 style="color: white;font-size: 1.75rem;">Nuevo Factor</h1>
+            </div>
+        </header>
         <!-- Modal content-->
         <form method="POST" action="{{ route('factores.store') }}" role="form" enctype="multipart/form-data">
-            <div class="modal-content">
-                <div class="modal-header bg-navy">
-                    <h4 class="modal-title text-white">Agregar Factor</h4>
-                </div>
-                <div class="modal-body">
+            <div class="w3-container">
+                <div class="card-body" style="justify-content: center">
                     <section class="content container-fluid">
                         <div class="row">
                             <div class="col-md-12">
                                 @includeif('partials.errors')
                                 @csrf
-                                <div class="card">
-                                    <div class="card-body">
-                                        <div class="form-group">
+                                <div class="w3-container"style="justify-content: center">
+                                    <div class="card-body" style="justify-content: center">
+                                        <div class="form-group;"style="width: 300px">
                                             <label for="desc_factor">Factor</label>
                                             {!! Form::text('desc_factor', null, ['class' => 'form-control']) !!}
+                                        </div>
+                                        <div class="form-group" style="width: 300px">
+                                            <label for="">Ejes</label>
+                                            {!! Form::select('descripcion[]', $ejes,[], array('class' => 'form-control')) !!}
                                         </div>
                                     </div>
                                 </div>
@@ -35,28 +44,6 @@
         </form>
     </div>
 </div>
-<style>
-/* Estilos para el card */
-.card {
-border-radius: 10px;
-box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-padding: 20px;
-}
+@endsection
 
-.modal-content {
-    border-radius: 10px;
-}
-
-.modal-body td {
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    padding: 8px;
-    font-weight: bold;
-    font-style: italic;
-}
-.modal-header
-{
-    text-align: center;
-}
-</style>
 

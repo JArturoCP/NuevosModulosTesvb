@@ -1,6 +1,7 @@
 @extends('layouts.template')
-@section("template_title")
-    Factores
+
+@section("libros")
+    active
 @endsection
 @section("content")
     <div class="w3-container">
@@ -21,6 +22,7 @@
                             <tr>
                                 <th>#</th>
                                 <th>Factores</th>
+                                <th>Ejes</th>
                                 <th>Acciones</th>
                             </tr>
                             </thead>
@@ -30,6 +32,7 @@
 
                                     <td>{{$loop->iteration}}</td>
                                     <td>{{$f->desc_factor}}</td>
+                                    <td>{{f->id_eje}}</td>
                                     <td style="display: flex">
                                         <a data-toggle="tooltip" data-placement="bottom"
                                            title="Editar eje"
@@ -58,7 +61,4 @@
             </div>
         </div>
     </div>
-    @include('Vista_administrador.CreateFactores')
-
-
 @endsection
