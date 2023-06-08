@@ -26,6 +26,10 @@
                                             <label for="desc_factor">Factor</label>
                                             {!! Form::text('desc_factor', null, ['class' => 'form-control']) !!}
                                         </div>
+                                        <div class="form-group" style="width: 300px">
+                                            <label for="">Ejes</label>
+                                            {!! Form::select('descripcion[]', $ejes,[], array('class' => 'form-control')) !!}
+                                        </div>
                                     </div>
                                 </div>
                             </div>

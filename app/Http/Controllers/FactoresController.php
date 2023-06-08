@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use App\Models\gnral_factores;
 use Illuminate\Support\Facades\DB;
+use App\Models\gnral_ejes;
 
 
 class FactoresController extends Controller
@@ -34,7 +35,8 @@ class FactoresController extends Controller
     public function create()
     {
         $factores = new gnral_factores();
-        return view('Vista_administrador.CreateFactores', compact('factores'));
+        $ejes = gnral_ejes::pluck('descripcion','descripcion')->all();
+        return view('Vista_administrador.CreateFactores', compact('factores','ejes'));
 
     }
 
@@ -47,9 +49,13 @@ class FactoresController extends Controller
     public function store(Request $request)
     {
         $this->validate($request, [
-            'desc_factor' => 'required|unique:gnral_factores,desc_factor',
+            'desc_factor',
+            'descripcion',
         ]);
         $factores = gnral_factores::create(['desc_factor' =>$request->input('desc_factor')]);
+        //$ejes = $request::all();
+        //$factores = gnral_factores::create();
+        $factores->assignEje($request->input('id'));
         return redirect()->route('factores.index')
             ->with('success', 'Factor Creado Correctamente');
 
@@ -76,7 +82,9 @@ class FactoresController extends Controller
     public function edit($id)
     {
         $factores = gnral_factores::find($id);
-        return view('Vista_administrador.EditFactores',compact('factores'));
+        $ejes = gnral_ejes::pluck('descripcion','descripcion')->all();
+        $factoresejes = $factores->ejes->pluck('desc_factor','descripcion')->all();
+        return view('Vista_administrador.EditFactores',compact('factores','ejes','factoresejes'));
     }
 
     /**
@@ -90,9 +98,11 @@ class FactoresController extends Controller
     {
         $this->validate($request, [
             'desc_factor' => 'required',
+            'descripcion' => 'required',
         ]);
         $factore = gnral_factores::find($id);
         $factore-> desc_factor = $request->input('desc_factor');
+        $factore->assignEje($request->input('id_eje'));
         $factore->save();
 
         return redirect()->route('factores.index');
