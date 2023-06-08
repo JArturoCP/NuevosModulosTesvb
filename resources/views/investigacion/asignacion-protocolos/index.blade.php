@@ -142,7 +142,7 @@
                                         <h5><span class="h2 p-2 text-white badge bg-danger">Faltan Productos Esperados</span></h5>
                                     @else
 
-                                        @if($protocoloe->investigadores->count() == 1 )
+                                        @if($protocoloe->investigadores->count() == 0 )
                                             <h5><span class="h2 p-2 text-white badge bg-danger">No Existen Investigadores</span></h5>
                                         @else
                                             @if($protocoloe->documento == null)
@@ -160,9 +160,9 @@
                                                 @endforeach
                                             </select>--}}
                                                     {{--@dd($protocolo->actividadesPorMesesRegistradas)--}}
-                                                    @if($protocolo->productosEsperados->count() == 0&&$protocolo->investigadores->count() == 0&&$protocolo->documento == null)
+                                                    @if($protocoloe->productosEsperados->count() == 0&&$protocolo->investigadores->count() == 0&&$protocolo->documento == null)
                                                         <h5><span class="h2 p-2 text-white badge bg-danger">No se ha completado el registro</span></h5>
-                                                    @elseif($protocolo->actividadesPorMesesRegistradas==false)
+                                                    @elseif($protocoloe->actividadesPorMesesRegistradas==false)
                                                         <h5><span class="h2 p-2 text-white badge bg-danger">No se ha completado el registro</span></h5>
                                                     @else
 <!--                                                        <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>-->
