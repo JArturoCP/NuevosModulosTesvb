@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\gnral_ejes;
 use Exception;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -33,8 +34,9 @@ class FactoresController extends Controller
      */
     public function create()
     {
-        $factores = new gnral_factores();
-        return view('Vista_administrador.CreateFactores', compact('factores'));
+        //$factores = new gnral_factores();
+        $ejes = gnral_factores::pluck('desc_factor','id_eje');
+        return view('Vista_administrador.CreateFactores', compact('ejes'));
 
     }
 

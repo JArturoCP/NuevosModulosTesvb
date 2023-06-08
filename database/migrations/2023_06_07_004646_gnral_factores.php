@@ -13,13 +13,14 @@ class GnralFactores extends Migration
      */
     public function up()
     {
-        Schema::create('gnral_factores',function (Blueprint $table) {
+        Schema::create('gnral_factores', function (Blueprint $table) {
             $table->bigIncrements('id_factor');
             $table->string('desc_factor');
-            $table->integer('id_eje');
+            $table->integer('id_eje')->nullable(); // Agregar ->nullable()
             $table->timestamps();
         });
     }
+
 
     /**
      * Reverse the migrations.
