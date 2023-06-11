@@ -8,7 +8,7 @@
         <div class="w3-card-4 " style="width:100%;">
             <header class="w3-container" style="background-color: #1a386a">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <h1 style="color:white;font-size: 1.75rem;">Ejes</h1>
+                    <h1 style="color:white;font-size: 1.75rem;">Ejes de Evaluación</h1>
                     <a href="{{route('ejes.create')}}" class="btn btn-primary">
                         <i data-toggle="tooltip" data-placement="top" title="Nuevo Eje" class="fas fa-plus-circle"></i></a>
                 </div>
@@ -25,7 +25,7 @@
                             <thead class="thead">
                             <tr>
                                 <th>#</th>
-                                <th>descripcion del eje</th>
+                                <th>Eje</th>
                                 <th>Acciones</th>
                             </tr>
                             </thead>

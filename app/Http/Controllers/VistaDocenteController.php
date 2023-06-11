@@ -123,4 +123,30 @@ class VistaDocenteController extends Controller
         return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas"));
     }
 
+    public function createAnalisis(Request $request)
+    {
+        // Obtener los datos del formulario
+        $num_estudiantes = $request->input('num_estudiantes');
+        $estudiantes_hombre = $request->input('estudiantes_hombre');
+        $estudiantes_mujeres = $request->input('estudiantes_mujeres');
+        $indice_aprovechamiento = $request->input('indice_aprovechamiento');
+        $estudiantes_repeticion = $request->input('estudiantes_repeticion');
+        $estudiantes_especial = $request->input('estudiantes_especial');
+        $resultados_evaluacion = $request->input('resultados_evaluacion');
+
+        // Crear el análisis de contexto en la base de datos
+        $analisis = GnralAnalisis::create([
+            'num_estudiantes' => $num_estudiantes,
+            'estudiantes_hombre' => $estudiantes_hombre,
+            'estudiantes_mujeres' => $estudiantes_mujeres,
+            'indice_aprovechamiento' => $indice_aprovechamiento,
+            'estudiantes_repeticion' => $estudiantes_repeticion,
+            'estudiantes_especial' => $estudiantes_especial,
+            'resultados_evaluacion' => $resultados_evaluacion,
+        ]);
+
+        // Redirigir a la vista donde se mostrarán los datos
+        return redirect()->route('vista_docente.modal_planear', ['analisis' => $analisis->id]);
+    }
+
 }

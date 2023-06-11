@@ -38,6 +38,7 @@ Route::resource('plan-unidades', PlanUnidadeController::class);
 Route::resource('plan-subtemas', PlanSubtemaController::class);
 Route::resource('plan-sec-did', PlanSecuenciaDidacticaController::class);
 Route::resource('ejes', GnralEjesController::class);
+Route::resource('Analisis_contexto', gnral_analisisController::class);
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get("get_materias/{id_reticula}", [\App\Http\Controllers\ReticulaController::class, 'getMaterias']);
 Route::get("getDatos_materia", [\App\Http\Controllers\PlanTemarioController::class, 'getDatos']);
@@ -63,6 +64,7 @@ Route::get("crear_unidad/{id_materia}", [\App\Http\Controllers\PlanTemarioContro
 Route::get('planeacion/download-pdf/{id_temario}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'downloadPdf'])->name('downloadPdf');
 Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');
 Route::get('sistemaEvaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'sistemaEva'])->name('createSisEva');
+Route::get('analisisContexto/{id_unidad}/{grupo}',[App\Http\Controllers\VistaDocenteController::class, 'createAnalisis']);
 Route::get('fecha_evaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'fechaEva'])->name('CreateFechaEva');
 });
 

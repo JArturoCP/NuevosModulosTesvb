@@ -28,7 +28,7 @@
                                         </div>
                                         <div class="form-group" style="width: 300px">
                                             <label for="">Ejes</label>
-                                            {!! Form::select('descripcion[]', $ejes,[], array('class' => 'form-control')) !!}
+                                            {!! Form::select('ejes', $ejes,[], ['class' => 'form-control',"placeholder"=>"seleccione un valor"]) !!}
                                         </div>
                                     </div>
                                 </div>

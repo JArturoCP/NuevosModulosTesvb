@@ -32,7 +32,7 @@
 
                                     <td>{{$loop->iteration}}</td>
                                     <td>{{$f->desc_factor}}</td>
-                                    <td>{{f->id_eje}}</td>
+                                    <td>{{$f->getEjes->descripcion??'Sin eje'}}</td>
                                     <td style="display: flex">
                                         <a data-toggle="tooltip" data-placement="bottom"
                                            title="Editar eje"
