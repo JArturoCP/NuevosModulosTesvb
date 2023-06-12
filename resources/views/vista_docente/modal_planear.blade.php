@@ -442,7 +442,7 @@
                             <tr class="borde" style="text-align: center;">
                                 <td style="background-color: #D9D9D9;" class="borde" width="10%">No. de Proyecto /Práctica</td>
                                 <td style="background-color: #D9D9D9;" class="borde" width="25%">Unidad</td>
-                                <td style="background-color: #D9D9D9;" class="borde" width="25%">Nombre del proyecto y/o practica</td>
+                                <td style="background-color: #D9D9D9;" class="borde" width="25%">Descripcion de Proyecto y/0 Practica</td>
                                 <td style="background-color: #D9D9D9;" class="borde" width="50%">Competencia</td>
 
                             </tr>
@@ -451,7 +451,7 @@
                                     <tr class="borde" style="text-align: center">
                                         <td style="text-align: center;" class="borde" >{{$num_pp = $num_pp + 1}}</td>
                                         <td style=" padding-left: 30px; text-align: center;" class="borde">{{$p->numero}}</td>
-                                        <td style="text-align: justify; padding: 30px;" class="borde">{{$p->nombre}}</td>
+                                        <td style="text-align: justify; padding: 30px;" class="borde">{{$p->desc_proyecto}}</td>
                                         <td style="text-align: justify; padding: 10px;" class="borde">{{$p->competenciaU}}</td>
 
                                     </tr>

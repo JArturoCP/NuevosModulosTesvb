@@ -14,4 +14,9 @@ class gnral_factores extends Model
     protected $primaryKey = 'id_factor';
     protected $fillable = ['id_factor','desc_factor','id_eje'];
 
+    public  function  getEjes()
+    {
+        return $this->hasOne(gnral_ejes::class,'id','id_eje');
+    }
+
 }

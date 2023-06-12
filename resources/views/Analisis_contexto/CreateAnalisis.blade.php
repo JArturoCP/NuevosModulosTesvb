@@ -1,13 +1,9 @@
-@if(session("analisis_con"))
-    @php
-        $id_materia = 1; // ID de la materia
-        $id_status_materia = 1; // ID del estado de la materia
-        $id_tipo_curso = 1; // ID del tipo de curso
-        $id_periodo = 1; // ID del periodo
-        $grupo = 'A'; // Grupo
+@extends('layouts.template')
 
-
-    @endphp
+@section("libros")
+    active
+@endsection
+@section("content")
     <style>
         .modal-content {
             border-radius: 10px;
@@ -31,23 +27,18 @@
                 <div class="modal-header" style="background-color: #1a386a; color: white; border-bottom: none; text-align: center">
                     <h5 class="modal-title" id="myLargeModalLabel" style="text-align: center">Criterios de Evaluación</h5>
                 </div>
-                <form method="POST" action="{{ route('plan-sec-did.store') }}" role="form" onsubmit="return validar()" enctype="multipart/form-data" id="form" class="verificar">
+                <form method="POST" action="{{ route('gnral_analisis.store') }}" role="form" onsubmit="return validar()" enctype="multipart/form-data" id="form" class="verificar">
                     @csrf
                     <div class="modal-body w1-container" style="background-color: white; font-family: sans-serif;">
-                        <input type="number" name="id_unidad" value="{{$id_unidad}}" hidden>
-                        <input type="number" name="grupo" value="{{$grupo}}" hidden>
+                        <input type="number" name="id_analisis" value="{{$id_analisis}}" hidden>
                         <table class="table" style="table-layout: initial">
                             <tr>
                                 <td>Numero Estudiantes</td>
-                                <td colspan="2"><input type="text" name="numero_estudiantes" required></td>
+                                <td colspan="2"><input type="text" name="num_estudiantes" required></td>
                                 <td>Hombres</td>
-                                <td><input type="text" name="hombres" required></td>
+                                <td><input type="text" name="estudiantes_hombre" required></td>
                                 <td>Mujeres</td>
-                                <td><input type="text" name="mujeres" required></td>
-                            </tr>
-                            <tr>
-                                <td>Indice de aprovechamiento de asignaturas por grupo del periodo anterior o puntaje del examen de ingreso</td>
-                                <td colspan="6"><input type="text" name="indice_aprovechamiento" required></td>
+                                <td><input type="text" name="estudiantes_mujeres" required></td>
                             </tr>
                             <tr>
                                 <td>Numero de Estudiantes en curso de repetición</td>
@@ -56,17 +47,17 @@
                                 <td colspan="3"><input type="text" name="estudiantes_especial" required></td>
                             </tr>
                             <tr>
-                                <td>Resultados y Analisis de la Evaluacion Diagnostica</td>
-                                <td colspan="6"><input type="text" name="resultados_evaluacion" required></td>
+                                <td>Resultados y Análisis de la Evaluación Diagnóstica</td>
+                                <td colspan="6"><input type="text" name="resul_evaluacion_diag" required></td>
                             </tr>
                         </table>
                     </div>
                     <div class="modal-footer">
-                        <button id="guardar" type="submit" class="btn btn-primary verificar">Guardar</button>
+                        <button type="submit" class="btn btn-primary verificar">Guardar</button>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
-@endif
+@endsection

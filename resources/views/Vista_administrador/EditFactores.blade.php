@@ -8,7 +8,7 @@
         <div class="w3-card-4 " style="width:100%;">
             <header class="w3-container" style="background-color: #1a386a">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <h1 style="color:white;font-size: 1.75rem;">Actulizar Descripción Del Eje</h1>
+                    <h1 style="color:white;font-size: 1.75rem;">Actualizar Factor</h1>
                     <button onclick="window.history.back()" class="btn btn-secondary">Regresar</button>
                 </div>
             </header>
@@ -18,14 +18,14 @@
                     <div class="row">
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <div class="form-group">
-                                <label for="desc_factor">Descripción</label>
+                                <label for="desc_factor">Nombre Factor</label>
                                 {!! Form::text('desc_factor', null, array('class' => 'form-control')) !!}
                             </div>
                         </div>
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <div class="form-group">
-                                <label for="">Roles</label>
-                                {!! Form::select('roles[]',$ejes,[], array('class' => 'form-control')) !!}
+                                <label for="">Ejes</label>
+                                {!! Form::select('descripcion[]', $ejes,[], array('class' => 'form-control')) !!}
                             </div>
                         </div>
                         <div class="col-xs-12 col-sm-12 col-md-10 my-1 text-center">

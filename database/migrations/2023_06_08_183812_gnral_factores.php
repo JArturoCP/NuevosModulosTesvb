@@ -16,7 +16,11 @@ class GnralFactores extends Migration
         Schema::create('gnral_factores', function (Blueprint $table) {
             $table->Increments('id_factor');
             $table->string('desc_factor');
+<<<<<<< HEAD:database/migrations/2023_06_08_183812_gnral_factores.php
+            $table->integer('id_eje')->nullable();
+=======
             $table->integer('id_eje')->nullable(); // Agregar ->nullable()
+>>>>>>> e04025e618224b1a5c16df1e851db24a271b20a1:database/migrations/2023_06_07_163114_gnral_factores.php
             $table->timestamps();
         });
     }

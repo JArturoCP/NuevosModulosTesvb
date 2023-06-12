@@ -19,10 +19,11 @@ $unidad = session()->get("unidad");
                     		<tr>
                     			<td>Unidad</td>
                     			<td>Competencia</td>
+                                <td>Descripción del Proyecto.</td>
                     			<td>ponderacion</td>
                     		</tr>
                     		<tr>
-                    			<td rowspan="4" style="text-align: justify; vertical-align: middle;">{{$unidad->numero}}.- {{$unidad->nombre}}</td>
+                    			<td rowspan="4" style="text-align: justify; vertical-align: middle;">{{$unidad->desc_proyecto}}</td>
                     			<td rowspan="4" style="text-align: justify; vertical-align: middle;">{{$unidad->competencia}}</td>
                     			<td style="vertical-align: middle;"><input type="number" name="ponderacion" required></td>
                     		</tr>

@@ -18,4 +18,6 @@ class gnral_ejes extends Model
     protected $primaryKey = 'id';
     public $incrementing = false;
 
+
+
 }
