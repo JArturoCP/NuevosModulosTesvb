@@ -28,11 +28,12 @@
                             </thead>
                             <tbody>
                             @foreach($factores as $f)
+
                                 <tr>
 
                                     <td>{{$loop->iteration}}</td>
                                     <td>{{$f->desc_factor}}</td>
-                                    <td>{{f->id_eje}}</td>
+                                    <td></td>
                                     <td style="display: flex">
                                         <a data-toggle="tooltip" data-placement="bottom"
                                            title="Editar eje"
@@ -53,6 +54,7 @@
                                         </form>
                                     </td>
                                 </tr>
+
                             @endforeach
                             </tbody>
                         </table>

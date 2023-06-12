@@ -12,6 +12,6 @@ class gnral_factores extends Model
 
     protected $table = 'gnral_factores';
     protected $primaryKey = 'id_factor';
-    protected $fillable = ['desc_factor','id_eje'];
+    protected $fillable = ['id_factor','desc_factor','id_eje'];
 
 }
