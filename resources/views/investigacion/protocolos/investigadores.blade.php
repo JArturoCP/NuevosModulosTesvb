@@ -37,7 +37,7 @@
                                     <td>{{$investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados'}}</td>
                                     <td>Colaborador</td>
                                     <td>
-                                        @if(($protocolo->asignacionEvaluacion == null && $investigador->id_rol != 3) || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
+                                        {{--@if(($protocolo->asignacionEvaluacion == null && $investigador->id_rol != 3) || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                                             <div class="row justify-content-center">
                                                 <form action="{{route('investigacion-g-protocolo.investigador-destroy', $protocolo->id_protocolo)}}" method="POST" class="eliminar-investigador">
                                                     @csrf
@@ -45,7 +45,7 @@
                                                     <button type="submit" class="btn btn-danger btn-sm mx-1" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
                                                 </form>
                                             </div>
-                                        @endif
+                                        @endif--}}
                                     </td>
                                 </tr>
                                 @endforeach

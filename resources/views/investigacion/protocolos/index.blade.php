@@ -44,9 +44,13 @@
                     {{--@if($protocolo->productosEsperados->count()==0)
                     @endif--}}
 
-                    @if($protocolo->productosEsperados->count() == 0&&$protocolo->investigadores->count() == 0&&$protocolo->documento == null)
+                    @if($protocolo->productosEsperados->count() == 0)
                         <h5><span class="h2 p-2 text-white badge bg-danger">Registro Incompleto</span></h5>
                     @elseif($protocolo->actividadesPorMesesRegistradas==false)
+                        <h5><span class="h2 p-2 text-white badge bg-danger">Registro Incompleto</span></h5>
+                    @elseif($protocolo->documento == null)
+                        <h5><span class="h2 p-2 text-white badge bg-danger">Registro Incompleto</span></h5>
+                    @elseif($protocolo->investigadores->count() == 0)
                         <h5><span class="h2 p-2 text-white badge bg-danger">Registro Incompleto</span></h5>
                     @else
                         <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
@@ -75,7 +79,22 @@
                         </div>
                     </div>
                 </div>
-
+                <!--Boton Enviar a evaluacion-->
+                @if($protocolo->productosEsperados->count() == 0)
+                    <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar" style="background-color:#6610f2;" disabled="disabled"><i class="fas">Enviar</i></button>
+                @elseif($protocolo->actividadesPorMesesRegistradas==false)
+                    <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar" style="background-color:#6610f2;" disabled="disabled"><i class="fas">Enviar</i></button>
+                @elseif($protocolo->documento == null)
+                    <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar" style="background-color:#6610f2;" disabled="disabled"><i class="fas">Enviar</i></button>
+                @elseif($protocolo->investigadores->count() == 0)
+                    <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar" style="background-color:#6610f2;" disabled="disabled"><i class="fas">Enviar</i></button>
+                @else
+                    <form action="" class="enviar-a-evaluacion">
+                        @csrf
+                        <input type="hidden" value="" >
+                        <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
+                    </form>
+                @endif
 
                 <div class="card-footer {{--{{$protocolo->registroCmpleto ? '' : 'bg-gradient-danger'}}--}}">
                     <div class="justify-content-end row">
@@ -124,14 +143,17 @@
 
                         <!--End componente documento-->
                         @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
+{{--
                             <a href="#" data-toggle = "modal" data-target = "#modal-edit-{{$protocolo->id_protocolo}}"  title="Editar" class="btn btn-success mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
+--}}
                             @include("investigacion.protocolos.edit")
                             <form action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}" method="POST" class="eliminar-protocolo">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" title="Eliminar" class="btn btn-danger"><i class="fas fa-trash"></i></button>
+<!--                                <button type="submit" title="Eliminar" class="btn btn-danger"><i class="fas fa-trash"></i></button>-->
                             </form>
                         @endif
+
 
                     </div>
                 </div>
@@ -278,6 +300,22 @@
         })
     });
 
+    $('.enviar-a-evaluacion').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Esta seguro de enviar su protocolo a evaluacion?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Enviar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
+
     $(function(){
 
         const $modal_protocolo = $('#modal-protocolo');
@@ -294,6 +332,8 @@
         });
 
     });
+
+
 
 </script>
 @endpush
