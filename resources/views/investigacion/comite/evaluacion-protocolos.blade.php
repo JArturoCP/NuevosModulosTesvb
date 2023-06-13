@@ -87,9 +87,9 @@
                                             @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 3)
                                                 <br><h5><span class="h2 p-2 text-white badge bg-danger">Rechazado</span></h5>
                                             @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 4)
-                                                <br><h5><span class="h2 p-2 text-white badge bg-info">Corregido</span></h5>
+                                                <br><h5><span class="h2 p-2 text-white badge bg-info">En correcciones</span></h5>
                                             @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 5)
-                                                <br><h5><span class="h2 p-2 text-white badge bg-secondary">Registro inconpleto</span></h5
+                                                <br><h5><span class="h2 p-2 text-white badge bg-secondary">Correccion</span></h5
                                             @else
                                                 <br><h5><span class="h2 p-2 text-white badge bg-primary">Registro completo</span></h5>
                                             @endif

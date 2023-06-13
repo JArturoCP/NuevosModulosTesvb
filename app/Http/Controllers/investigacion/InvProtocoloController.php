@@ -8,6 +8,7 @@ use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvLinea;
 use App\Models\investigacion\InvActividad;
 use App\Models\User;
+use App\Models\investigacion\InvAsignaeva;
 use App\Models\investigacion\InvConvocatoria;
 use App\Models\investigacion\InvInvestigador;
 use App\Models\investigacion\InvRol;
@@ -33,12 +34,13 @@ class InvProtocoloController extends Controller
     public function index()
     {
         $datosLineas = InvLinea::all();
+        $SinAsignar= InvProtocolo::whereNotIn("id_protocolo",InvAsignaeva::all()->pluck("propietario_id"));
         //$protocolos = InvProtocolo::all();
         $protocolos= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
                         ->join("users","inv_investigadores.id_usuario","users.id")
                         ->where("users.id",auth()->user()->id)
                         ->select("inv_protocolos.*")
-                        ->get();
+                        ->get()/*whereNotIn("id_protocolo",InvAsignaeva::all()->pluck("propietario_id"))*/;
 
         $productos_esperados = InvProductose::all();
         $usuarios_alumnos = User::where('tipo_usuario', 1)->get(); //Usuarios alumnos
@@ -80,6 +82,7 @@ class InvProtocoloController extends Controller
                 'datosLineas'=>$datosLineas,
                 'usuarios_alumnos' => $usuarios_alumnos,
                 'usuarios_docentes' => $usuarios_docentes,
+                'SinAsignar' => $SinAsignar,
                 'productos_esperados' => $productos_esperados
             ],compact("datesEnd","datesStart",'convocatoria'));
     }

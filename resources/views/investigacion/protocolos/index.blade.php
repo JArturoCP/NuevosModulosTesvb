@@ -28,30 +28,40 @@
                 <div  class="card-body" title="{{$protocolo->titulo}}">
                     <div class="text-right">
 
-                    {{--@if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                         @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
                             <h5><span class="h2 p-2 text-white badge bg-primary">Aceptado</span></h5>
                         @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
                             <h5><span class="h2 p-2 text-white badge bg-warning">Aceptado con cambios</span></h5>
-                        @else
+                        @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 3)
                             <h5><span class="h2 p-2 text-white badge bg-danger">Rechazado</span></h5>
+                        @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 4)
+                            <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En correciones</span></h5>
+                        @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 5)
+                            <h5><span class="h2 p-2 text-white badge bg-success">Correcion</span></h5>
+                        @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 6)
+                            <h5><span class="h2 p-2 text-white badge bg-success">Registro completo</span></h5>
+                        @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 7)
+                            <h5><span class="h2 p-2 text-white badge bg-secondary">Registro incompleto</span></h5>
+                        @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 8)
+                            <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
                         @endif
                     @else
-                        <h5><span class="h2 p-2 text-white badge bg-secondary">Registrado</span></h5>
-                    @endif--}}
+
+                    @endif
 
                     </div>
                     {{--@if($protocolo->productosEsperados->count()==0)
                     @endif--}}
 
                     @if($protocolo->productosEsperados->count() == 0)
-                        <h5><span class="h2 p-2 text-white badge bg-danger">Registro Incompleto</span></h5>
+                        <h5><span class="h2 p-2 text-white badge btn-secondary">Registro Incompleto</span></h5>
                     @elseif($protocolo->actividadesPorMesesRegistradas==false)
-                        <h5><span class="h2 p-2 text-white badge bg-danger">Registro Incompleto</span></h5>
+                        <h5><span class="h2 p-2 text-white badge btn-secondary">Registro Incompleto</span></h5>
                     @elseif($protocolo->documento == null)
-                        <h5><span class="h2 p-2 text-white badge bg-danger">Registro Incompleto</span></h5>
+                        <h5><span class="h2 p-2 text-white badge btn-secondary">Registro Incompleto</span></h5>
                     @elseif($protocolo->investigadores->count() == 0)
-                        <h5><span class="h2 p-2 text-white badge bg-danger">Registro Incompleto</span></h5>
+                        <h5><span class="h2 p-2 text-white badge btn-secondary">Registro Incompleto</span></h5>
                     @else
                         <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
                     @endif
@@ -79,22 +89,36 @@
                         </div>
                     </div>
                 </div>
+
+
                 <!--Boton Enviar a evaluacion-->
                 @if($protocolo->productosEsperados->count() == 0)
-                    <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar" style="background-color:#6610f2;" disabled="disabled"><i class="fas">Enviar</i></button>
-                @elseif($protocolo->actividadesPorMesesRegistradas==false)
-                    <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar" style="background-color:#6610f2;" disabled="disabled"><i class="fas">Enviar</i></button>
-                @elseif($protocolo->documento == null)
-                    <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar" style="background-color:#6610f2;" disabled="disabled"><i class="fas">Enviar</i></button>
-                @elseif($protocolo->investigadores->count() == 0)
-                    <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar" style="background-color:#6610f2;" disabled="disabled"><i class="fas">Enviar</i></button>
-                @else
-                    <form action="" class="enviar-a-evaluacion">
-                        @csrf
-                        <input type="hidden" value="" >
-                        <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
+                    <form action="" class="">
+                    <button type="submit" class="btn text-white float-right mx-1 m-2" title="Faltan productos" style="background-color:#6610f2;" disabled><i class="fas">Enviar</i></button>
                     </form>
+                @elseif($protocolo->actividadesPorMesesRegistradas==false)
+                    <form action="" class="">
+                    <button type="submit" class="btn text-white float-right mx-1 m-2" title="Faltan actividades" style="background-color:#6610f2;" disabled><i class="fas">Enviar</i></button>
+                    </form>
+                @elseif($protocolo->documento == null)
+                    <form action="" class="">
+                    <button type="submit" class="btn text-white float-right mx-1 m-2" title="Falta documento" style="background-color:#6610f2;" disabled><i class="fas">Enviar</i></button>
+                    </form>
+                @elseif($protocolo->investigadores->count() == 0)
+                    <form action="" class="">
+                    <button type="submit" class="btn text-white float-right mx-1 m-2" title="Faltan investigadores" style="background-color:#6610f2;" disabled><i class="fas">Enviar</i></button>
+                    </form>
+                @else
+                   {{-- @if($resultado->id_resultado==3)--}}
+                    <form action="" class="enviar-a-evaluacion">
+                        <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
+                    </form>
+                    {{--@endif--}}
                 @endif
+
+<!--                <button type="submit" id="table-esctructura" class="btn btn-primary">
+                    <span class="text ">Guardar</span>
+                    </button>-->
 
                 <div class="card-footer {{--{{$protocolo->registroCmpleto ? '' : 'bg-gradient-danger'}}--}}">
                     <div class="justify-content-end row">
@@ -143,14 +167,12 @@
 
                         <!--End componente documento-->
                         @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
-{{--
                             <a href="#" data-toggle = "modal" data-target = "#modal-edit-{{$protocolo->id_protocolo}}"  title="Editar" class="btn btn-success mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
---}}
                             @include("investigacion.protocolos.edit")
                             <form action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}" method="POST" class="eliminar-protocolo">
                                 @csrf
                                 @method('DELETE')
-<!--                                <button type="submit" title="Eliminar" class="btn btn-danger"><i class="fas fa-trash"></i></button>-->
+                                <button type="submit" title="Eliminar" class="btn btn-danger"><i class="fas fa-trash"></i></button>
                             </form>
                         @endif
 

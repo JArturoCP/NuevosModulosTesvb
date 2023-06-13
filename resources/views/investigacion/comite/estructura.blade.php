@@ -107,12 +107,14 @@
 
                                 <div class="text-dark m-sm-3">
                                     @foreach ($resultados as $resultado)
+                                        @if($resultado->id_resultado<=3)
                                         <div class="form-check">
                                             <input class="form-check-input" type="radio" name="resultado_final" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
                                             <label class="form-check-label" for="flexRadioDefault1">
                                                 {{$resultado->descripcion_r}}
                                             </label>
                                         </div>
+                                        @endif
                                     @endforeach
                                         <div class="form-floating">
                                                 <textarea class="form-control" type="text" name="comentarios"  style="height: 100px">{{old('comentarios')?old('comentarios'):($protocolo->asignacionEvaluacion->evaluacion?$protocolo->asignacionEvaluacion->evaluacion->comentario:"")}}</textarea>
