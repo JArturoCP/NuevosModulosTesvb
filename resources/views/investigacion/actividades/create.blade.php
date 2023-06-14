@@ -56,8 +56,9 @@
                             @endif
                         </div>
                         <div class="col-12 mt-1">
+                            
                             <label for="etiqueta">Evidencia Comprobatoria<small class="text-danger">*</small> </label>
-                            <input id="autocomplete{{$mes["codigo"]}}" name="etiqueta" class="form-control" placeholder="Evidencia" value="{{ old('Evidencia') }}">
+                            <<input maxlength="50" id="autocomplete{{$mes["codigo"]}}" name="etiqueta" class="form-control" placeholder="Evidencia" value="{{ old('Evidencia') }}">
                             @if(old("mode")=='create')
                                 @error('etiqueta') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
