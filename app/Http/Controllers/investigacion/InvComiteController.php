@@ -231,6 +231,7 @@ class InvComiteController extends Controller
 
     }
 
+
     public function evaluador(Request $request, InvProtocolo $investigacion_g_protocolo){
         //dd($request->all());
 

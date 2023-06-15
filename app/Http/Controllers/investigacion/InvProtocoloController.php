@@ -2,6 +2,7 @@
 namespace App\Http\Controllers\investigacion;
 
 use App\Models\investigacion\InvEstudiante;
+use App\Models\investigacion\InvEvaluacion;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use App\Models\investigacion\InvProtocolo;
@@ -133,6 +134,16 @@ class InvProtocoloController extends Controller
             Toastr::success('El Protocolo se ha registrada correctamente','Exito');
         }
         return redirect()->route('investigacion-g-protocolo.index');
+
+    }
+
+    public function enviarevaluacion(InvProtocolo $investigacion_g_protocolo)
+    {
+        $evaluacion = InvEvaluacion::firstOrCreate([
+            'id_resultado' => 6,
+            'fecha' => now()]);
+        dd($evaluacion);
+        return view('investigacion-g-protocolo.index');
 
     }
 

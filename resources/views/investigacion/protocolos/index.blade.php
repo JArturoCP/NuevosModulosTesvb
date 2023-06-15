@@ -110,7 +110,7 @@
                     </form>
                 @else
                    {{-- @if($resultado->id_resultado==3)--}}
-                    <form action="" class="enviar-a-evaluacion">
+                    <form action="{{route('investigacion-g-protocolo.enviarevaluacion', $protocolo->id_protocolo )}}" class="enviar-a-evaluacion">
                         <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
                     </form>
                     {{--@endif--}}
