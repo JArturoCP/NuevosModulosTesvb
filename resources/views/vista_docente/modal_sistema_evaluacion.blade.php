@@ -86,6 +86,7 @@
                                 <td>
                                     <input id="p4" type="number" name="ponderacionHacer" required>
                                 </td>
+
                                 <input type="text" id="csrf" value="{{csrf_token()}}" hidden>
                             </tr>
                         </table>

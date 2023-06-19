@@ -41,7 +41,7 @@
     </li>
     <hr class="sidebar-divider">
     <div class="sidebar-heading">
-        Planeacion
+        Planeación
     </div>
     <li class="nav-item">
         <a class="nav-link" href="{{url('reticulas')}}">
@@ -51,7 +51,7 @@
     <li class="nav-item">
         <a class="nav-link" href="{{url('vista_docentes')}}">
             <i class="fas fa-fw fa-table"></i>
-            <span>Docentes</span></a>
+            <span>Planear</span></a>
     </li>
     <li class="nav-item">
         <a class="nav-link" href="{{url('roles')}}">
