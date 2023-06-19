@@ -86,9 +86,9 @@ class LoginController extends Controller
     }
     private function createSessions(){
         /*dd("okey");*/
-        session(['id_docente' =>5,
+        session(['id_docente' =>288,
             'id_periodo'=>24,
-            'id_carrera'=>2,
+            'id_carrera'=>8,
             'id_periodo_carrera'=>275]);
         Session::save();
     }
