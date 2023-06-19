@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\PlanProyectoPractica;
 use App\Models\PlanUnidade;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class ProyectoPracticaController extends Controller
 {
@@ -16,7 +17,7 @@ class ProyectoPracticaController extends Controller
 
     public function index()
     {
-        //
+        $planProyectoPracticas = PlanProyectoPractica::all();
     }
 
     /**
@@ -37,11 +38,14 @@ class ProyectoPracticaController extends Controller
      */
     public function store(Request $request)
     {
-        $proyectoPractica = PlanProyectoPractica::create([
-            'id_unidad' => $request->id_unidad,
-            'grupo' => $request->grupo,
-            'ponderacion' => $request->ponderacion
+        $request->validate([
+            'id_unidad' => 'required',
+            'grupo' => 'required',
+            'ponderacion' => 'required',
         ]);
+
+        PlanProyectoPractica::create($request->all());
+
         return redirect()->back();
     }
 
@@ -74,9 +78,16 @@ class ProyectoPracticaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, PlanProyectoPractica $planProyectoPractica)
     {
-        //
+        $request->validate([
+            'id_unidad' => 'required',
+            'grupo' => 'required',
+            'ponderacion' => 'required',
+        ]);
+
+        $planProyectoPractica->update($request->all());
+        return redirect()->back();
     }
 
     /**
@@ -87,6 +98,10 @@ class ProyectoPracticaController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $planProyectoPractica = DB::table('plan_proyecto_practicas')->where('id_plan_proyecto_practica', $id)->delete();
+
+        return redirect()->back();
     }
+
+
 }

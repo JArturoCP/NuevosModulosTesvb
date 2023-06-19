@@ -326,7 +326,7 @@
                                                                         @csrf
                                                                         @method('DELETE')
                                                                         <button type="submit" data-toggle="tooltip"
-                                                                                title="Eliminar Subtema"
+                                                                                title="Eliminar Evaluacion"
                                                                                 class="btn"
                                                                                 onclick="return confirm('desea elimniarlo?')">
                                                                             <i class="fas fa-trash"></i>
@@ -343,6 +343,12 @@
                                                 <table class="borde">
                                                     <tr class="borde">
                                                         <th colspan="6" class="borde" style="text-align: center; background-color: #A6A6A6;">SISTEMA DE EVALUACIÓN</th>
+                                                        <a data-toggle="tooltip" data-placement="bottom"
+                                                           title="Editar evaluacion"
+                                                           type="button"
+                                                           href="{{route('createSisEva',[$subtema[0]->id_unidad,$datos_materia_docente[0]->grupo])}}"
+                                                           class="btn btn-sm btn-success"><i class="far fa-edit"></i>
+                                                        </a>
                                                     </tr>
                                                     <tr class="borde" style="text-align: center; background-color: #A6A6A6; ">
                                                         <th class="borde" colspan="5">Criterios de evaluación</th>
@@ -394,6 +400,7 @@
                                                                         <td class="borde">{{$c->factor}}</td>
                                                                         <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
                                                                     </tr>
+
                                                                 @endif
                                                         @endif
                                                     @endforeach
@@ -444,7 +451,7 @@
                                 <td style="background-color: #D9D9D9;" class="borde" width="25%">Unidad</td>
                                 <td style="background-color: #D9D9D9;" class="borde" width="25%">Descripcion de Proyecto y/0 Practica</td>
                                 <td style="background-color: #D9D9D9;" class="borde" width="50%">Competencia</td>
-
+                                <td style="background-color: #D9D9D9;" class="borde" width="50%">Acciones</td>
                             </tr>
                             @foreach($pp as $pu)
                                 @foreach($pu as $p)
@@ -453,7 +460,19 @@
                                         <td style=" padding-left: 30px; text-align: center;" class="borde">{{$p->numero}}</td>
                                         <td style="text-align: justify; padding: 30px;" class="borde">{{$p->desc_proyecto}}</td>
                                         <td style="text-align: justify; padding: 10px;" class="borde">{{$p->competenciaU}}</td>
-
+                                        <td>
+                                            <form method="POST" action="{{route('ProyectoPractica.destroy',$p->id_plan_proyecto_practica)}}">
+                                                @csrf
+                                                @method('delete')
+                                                <button data-toggle="tooltip" data-placement="left"
+                                                        title="Eliminar proyecto/practica"
+                                                        type="submit"
+                                                        class="btn btn-danger btn-sm" style="margin-left: 10px">
+                                                    <i class="fas fa-trash-alt">
+                                                    </i>
+                                                </button>
+                                            </form>
+                                        </td>
                                     </tr>
                                 @endforeach
                             @endforeach
