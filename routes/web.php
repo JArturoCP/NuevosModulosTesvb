@@ -32,7 +32,7 @@ Route::get('investigacion-r-evaluacionprot', [App\Http\Controllers\Investigacion
 Route::get('investigacion-r-estructura/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'estructura'])->name('investigacion-r-estructura.evaluacionProtocolo');
 Route::post('investigacion-r-estructura/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'evaluador'])->name('investigacion-r-estructura.evaluacionSave');
 
-Route::post('investigacion-g-protocolo/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'enviarevaluacion'])->name('investigacion-g-protocolo.enviarevaluacion');
+Route::post('investigacion-g-protocolo/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'resultadosestructura'])->name('investigacion-r-estructura.resultadosestructura');
 
 Route::get('investigacion-r-resultados-estructura/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'resultadosestructura'])->name('investigacion-r-resultados-estructura.evaluacionProtocolo');
 

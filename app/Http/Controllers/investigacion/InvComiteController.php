@@ -210,25 +210,15 @@ class InvComiteController extends Controller
             ]);
 
     }
-    public function resultadosestructura(Request $request, InvProtocolo $investigacion_g_protocolo){
-        // dd("hola");
-        $evaluacion = InvEvaluacion::all();
-        $resultados = InvResultado::all();
-        $aspeval = InvAspeval::all();
-        //$documento = InvDocumento::select('propietario_id');
-        $aspectos = InvAspecto::all();
-        $valor = InvValor::all();
-        //dd($documento);
-        return view('investigacion.comite.resultados-estructura',
-            ['protocolo' => $investigacion_g_protocolo,
-                'evaluacion' => $evaluacion,
-                'resultados' => $resultados,
-                'aspectos' => $aspectos,
-                'aspeval'=> $aspeval,
-                'valor' => $valor,
-                //'documento' => $documento,
-            ]);
+    public function resultadosestructura(Request $request, InvProtocolo $investigacion_g_protocolo)
+    {
+        $evaluacione = InvEvaluacion::firstOrCreate([
+            'id_asignaeva' => $request->campo_oculto,
+            'id_resultado' => 8,
+            'comentario' =>'',
+            'fecha' => now()]);
 
+        return redirect()->route('investigacion-g-protocolo.index');
     }
 
 
@@ -429,4 +419,6 @@ class InvComiteController extends Controller
 
     }
 
+
 }
+

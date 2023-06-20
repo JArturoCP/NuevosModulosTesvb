@@ -137,15 +137,7 @@ class InvProtocoloController extends Controller
 
     }
 
-    public function enviarevaluacion(InvProtocolo $investigacion_g_protocolo)
-    {
-        $evaluacion = InvEvaluacion::firstOrCreate([
-            'id_resultado' => 6,
-            'fecha' => now()]);
-        dd($evaluacion);
-        return view('investigacion-g-protocolo.index');
 
-    }
 
     /**
      * Display the specified resource.

@@ -119,9 +119,8 @@
                                     </div>
                                 </div>
 <!--IVAN-->
-                                <button type="submit" id="" class="btn btn-primary">
+                                    <a href="/investigacion-r-evaluacionprot" id="regresarBtn" class="btn btn-primary">
                                     <span class="text">Regresar</span>
-                                </button>
                             </div>
 
                         </div>

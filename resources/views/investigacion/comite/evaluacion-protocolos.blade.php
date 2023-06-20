@@ -97,7 +97,7 @@
                                             @if ($protocolo->asignacionEvaluacion == false)
                                                 <br><h5><span class="h2 p-2 text-white badge bg-danger">No existe encargado de evaluacion</span></h5>
                                             @else
-                                                <a href="{{ route('investigacion-r-estructura.evaluacionProtocolo', $protocolo->id_protocolo) }}" class="btn btn-primary mt-3 mr-2 float-right" >
+                                                <a href="{{route('investigacion-r-estructura.evaluacionProtocolo', $protocolo->id_protocolo)}}" class="btn btn-primary mt-3 mr-2 float-right" >
                                                     <i class="material-icons" title="Evaluar Protocolo">Evaluar</i>
                                                 </a>
                                             @endif
