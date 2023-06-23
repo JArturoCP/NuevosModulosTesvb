@@ -262,9 +262,9 @@ protected function actividades_sesion($id_temario, $id_periodo, $id_carrera, $gr
                 "plan_unidades.competencia as competenciaG",
                 "plan_sistema_evaluacion.id_unidad",
                 "plan_sistema_evaluacion.grupo",
-                "plan_sistema_evaluacion.factor",
+                "plan_sistema_evaluacion.id_factor",
                 "plan_sistema_evaluacion.ponderacion",
-                "plan_sistema_evaluacion.eje")
+                "plan_sistema_evaluacion.id_eje")
         ->where("plan_unidades.id_temario", $id_temario)
         ->where("plan_sistema_evaluacion.grupo", $grupo)
         ->get()->groupBy('id_unidad');

@@ -1,6 +1,6 @@
 @extends('layouts.template')
 
-@section("libros")
+@section("Administrador")
     active
 @endsection
 @section("content")

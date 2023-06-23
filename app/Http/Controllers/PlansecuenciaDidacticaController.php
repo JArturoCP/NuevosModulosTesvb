@@ -42,38 +42,45 @@ class PlansecuenciaDidacticaController extends Controller
      */
     public function store(Request $request)
     {
-        $factorSer = implode(', ', $request->input('factorSer'));
+        $factorSer = is_array($request->input('factorSer')) ? implode(', ', $request->input('factorSer')) : '';
         $plan_sis_eva = plan_sistema_evaluacion::create([
             'id_unidad'     => $request->id_unidad,
             'grupo'         => $request->grupo,
-            'factor'        => $factorSer,
+            'id_factor'     => $request->id_factor,
             'ponderacion'   => $request->ponderacionSer,
-            'eje'           =>'1'
+            'id_eje'        => $request->id_eje
         ]);
-        $factorConvivir = implode(', ', $request->input('factorConvivir'));
+
+        $factorConvivir = is_array($request->input('factorConvivir')) ? implode(', ', $request->input('factorConvivir')) : '';
         $plan_sis_eva = plan_sistema_evaluacion::create([
             'id_unidad'     => $request->id_unidad,
             'grupo'         => $request->grupo,
-            'factor'        =>$factorConvivir,
-            'ponderacion'   =>$request->ponderacionConvivir,
-            'eje'           =>'2'
+            'id_factor'     => $request->id_factor,
+            'ponderacion'   => $request->ponderacionConvivir,
+            'id_eje'        =>$request->id_eje
+
         ]);
-        $factorSaber = implode(', ', $request->input('factorSaber'));
-         $plan_sis_eva = plan_sistema_evaluacion::create([
+
+        $factorSaber = is_array($request->input('factorSaber')) ? implode(', ', $request->input('factorSaber')) : '';
+        $plan_sis_eva = plan_sistema_evaluacion::create([
             'id_unidad'     => $request->id_unidad,
             'grupo'         => $request->grupo,
-            'factor'        =>$factorSaber,
-            'ponderacion'   =>$request->ponderacionSaber,
-            'eje'           =>'3'
+            'id_factor'     => $request->id_factor,
+            'ponderacion'   => $request->ponderacionSaber,
+            'id_eje'        =>$request->id_eje
+
         ]);
-        $factorHacer = implode(', ', $request->input('factorHacer'));
-          $plan_sis_eva = plan_sistema_evaluacion::create([
+
+        $factorHacer = is_array($request->input('factorHacer')) ? implode(', ', $request->input('factorHacer')) : '';
+        $plan_sis_eva = plan_sistema_evaluacion::create([
             'id_unidad'     => $request->id_unidad,
             'grupo'         => $request->grupo,
-            'factor'        =>$factorHacer,
-            'ponderacion'   =>$request->ponderacionHacer,
-            'eje'           =>'4'
+            'id_factor'     => $request->id_factor,
+            'ponderacion'   => $request->ponderacionHacer,
+            'id_eje'        =>$request->id_eje
+
         ]);
+
         $proyectoPractica = PlanProyectoPractica::where('id_unidad' , $request->id_unidad,)->where('grupo',  $request->grupo)->update(['ponderacion' => $request->ponderacionHacer ]);
          return redirect()->back();
     }

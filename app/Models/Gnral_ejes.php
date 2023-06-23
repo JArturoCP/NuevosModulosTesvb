@@ -18,6 +18,9 @@ class gnral_ejes extends Model
     protected $primaryKey = 'id';
     public $incrementing = false;
 
-
+public function getFactores()
+{
+    return $this->hasMany(gnral_factores::class,'id_eje','id')->select("id_factor","desc_factor")->get()->pluck("desc_factor","id_factor");
+}
 
 }

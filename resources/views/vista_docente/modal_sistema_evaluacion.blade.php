@@ -35,60 +35,32 @@
                         <input type="number" name="grupo" value="{{$grupo}}" hidden>
                         <table class="table" style="table-layout: initial">
                             <tr>
-                                <td>Ejes</td>
-                                <td>Factor</td>
-                                <td>Ponderación</td>
+                                <th>Ejes</th>
+                                <th>Factor</th>
+                                <th>Ponderación</th>
                             </tr>
-                            <tr>
-                                <td>Ser</td>
-                                <td>
-                                    <div class="checkbox-group">
-                                        <label><input type="checkbox" name="factorSer[]" value="Puntualidad">Puntualidad</label>
-                                    </div>
-                                </td>
-                                <td>
-                                    <input id="p1" type="number" name="ponderacionSer" required>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Convivir</td>
-                                <td>
-                                    <div class="checkbox-group">
-                                        <label><input type="checkbox" name="factorConvivir[]" value="Participación"> Participación</label>
-                                    </div>
-                                </td>
-                                <td>
-                                    <input id="p2" type="number" name="ponderacionConvivir" required>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Saber</td>
-                                <td>
-                                    <div class="checkbox-group">
-                                        <label><input type="checkbox" name="factorSaber[]" value="ABP">ABP</label>
-                                        <label><input type="checkbox" name="factorSaber[]" value="Examen">Examen</label>
+                            @foreach($ejes as $eje)
+                                {{--dd($eje->getFactores)--}}
 
-                                    </div>
-                                </td>
-                                <td>
-                                    <input id="p3" type="number" name="ponderacionSaber" required value="{{$ponde[0]->ponderacion}}">
-                                </td>
-                            </tr>
-                            <tr>
-                                <td>Hacer</td>
-                                <td>
-                                    <div class="checkbox-group">
-                                        <label><input type="checkbox" name="factorHacer[]" value="Tareas">Tareas</label>
-                                        <label><input type="checkbox" name="factorHacer[]" value="Practicas">Practicas</label>
-                                        <label><input type="checkbox" name="factorHacer[]" value="Ejercicios">Ejercicios</label>
-                                    </div>
-                                </td>
-                                <td>
-                                    <input id="p4" type="number" name="ponderacionHacer" required>
-                                </td>
+                                <tr>
+                                    <td>{{ $eje->descripcion }}</td>
+                                    <td>
+                                        @foreach($eje->getFactores() as $key => $factor)
+                                            <div class="checkbox">
+                                                <label>
+                                                    {!! Form::checkbox('factores['. $eje->id .'][]', $key, null) !!}
+                                                    {{ $factor }}
+                                                </label>
+                                            </div>
+                                        @endforeach
+                                    </td>
+                                    <td>
+                                        <input type="number" name="ponderacionEje[{{ $eje->id }}]" required style="margin-top: 10px">
+                                    </td>
+                                </tr>
 
-                                <input type="text" id="csrf" value="{{csrf_token()}}" hidden>
-                            </tr>
+                            @endforeach
+
                         </table>
                     </div>
                     <div class="modal-footer">
@@ -151,4 +123,5 @@
         }
     }
 </script>
+
 

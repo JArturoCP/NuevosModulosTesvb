@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreatePlanSistemaEvaluacion extends Migration
+class PlanSistemaEvaluacion extends Migration
 {
     /**
      * Run the migrations.
@@ -17,9 +17,9 @@ class CreatePlanSistemaEvaluacion extends Migration
             $table->bigIncrements('id_sistema_evaluacion');
             $table->integer('id_unidad');
             $table->text('grupo');
-            $table->text('factor');
+            $table->integer('id_factor')->nullable();
             $table->text('ponderacion');
-            $table->integer('eje');
+            $table->integer('id_eje');
             $table->timestamps();
         });
     }
@@ -33,4 +33,6 @@ class CreatePlanSistemaEvaluacion extends Migration
     {
         Schema::dropIfExists('plan_sistema_evaluacion');
     }
+
+
 }

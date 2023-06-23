@@ -89,90 +89,42 @@
                     </table>
                     --}}
 
-                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myModal">
-                        Llenar datos
-                    </button>
-                    <div class="modal fade" id="myModal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-                        <div class="modal-dialog" role="document">
-                            <div class="modal-content">
-                                <div class="modal-header" style="background-color: navy; color: white;">
-                                    <h4 class="modal-title" id="myModalLabel">Llenar datos</h4>
-                                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                        <span aria-hidden="true">&times;</span>
-                                    </button>
-                                </div>
-                                <div class="modal-body" style="background-color: white;">
-                                    <form>
-                                        <div class="form-group">
-                                            <label for="numero_estudiantes">Numero Estudiantes</label>
-                                            <input type="text" class="form-control" id="numero_estudiantes">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="hombres">Hombres</label>
-                                            <input type="text" class="form-control" id="hombres">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="mujeres">Mujeres</label>
-                                            <input type="text" class="form-control" id="mujeres">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="indice_aprovechamiento">Indice de aprovechamiento</label>
-                                            <input type="text" class="form-control" id="indice_aprovechamiento">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="estudiantes_repeticion">Estudiantes en curso de repetición</label>
-                                            <input type="text" class="form-control" id="estudiantes_repeticion">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="estudiantes_especial">Estudiantes en curso especial</label>
-                                            <input type="text" class="form-control" id="estudiantes_especial">
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="resultados_evaluacion">Resultados y Análisis de la Evaluación Diagnóstica</label>
-                                            <input type="text" class="form-control" id="resultados_evaluacion">
-                                        </div>
-                                    </form>
-                                </div>
-                                <div class="modal-footer">
-                                    <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
-                                    <button type="button" class="btn btn-primary" onclick="agregarDatos()">Guardar</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    {{--<a href="{{route('gnral_analisis.create')}}" class="btn btn-primary">
+                        <i data-toggle="tooltip" data-placement="top" title="Agregar Factor" class="fas fa-plus-circle" ></i></a>--}}
 
-
-                    <!-- Tabla donde se mostrarán los datos -->
-                    <table class="table table-bordered">
+                  {{-- <table class="table table-bordered">
                         <tr>
                             <th colspan="9" class="borde" style="text-align: center">Analisis de Contexto.</th>
                         </tr>
                         <tbody>
+                        @foreach($datos_analisis as $DA)
                         <tr>
                             <th scope="row">Numero Estudiantes</th>
-                            <td colspan="4" id="mostrar_numero_estudiantes"></td>
+                            <td colspan="4">{{ $DA->total_alumnos }}</td>
                             <th scope="row">Hombres</th>
-                            <td id="mostrar_hombres"></td>
+                            <td>{{ $DA->estudiantes_hombres }}</td>
                             <th scope="row">Mujeres</th>
-                            <td id="mostrar_mujeres"></td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Indice de aprovechamiento de asignaturas por grupo del periodo anterior o puntaje del examen de ingreso</th>
-                            <td colspan="9" id="mostrar_indice_aprovechamiento"></td>
+                            <td>{{ $DA->estudiantes_mujeres }}</td>
                         </tr>
                         <tr>
                             <th scope="row">Numero de Estudiantes en curso de repetición</th>
-                            <td colspan="4" id="mostrar_estudiantes_repeticion"></td>
+                            <td colspan="4" >{{ $DA->estudiantes_repeticion }}</td>
                             <th scope="row">Numero de estudiantes en curso especial</th>
-                            <td colspan="4" id="mostrar_estudiantes_especial"></td>
+                            <td colspan="4" >{{ $DA->estudiantes_especial }}</td>
                         </tr>
                         <tr>
-                            <th scope="row">Resultados y Analisis de la Evaluacion Diagnostica</th>
-                            <td colspan="4" id="mostrar_resultados_evaluacion"></td>
+                            <th scope="row">Numero Estudiantes con Discapacidad</th>
+                            <td colspan="4" ></td>
+                            <th scope="row">Tipo de Discapacidad</th>
+                            <td colspan="4"></td>
                         </tr>
+                        @endforeach
                         </tbody>
-                    </table>
-                            <div>
+                    </table>--}}
+
+
+
+                    <div>
                     <div class="accordion" id="accordionExample"  class="nav-link collapsed">
                         @foreach($subtemas as $key=>$subtema)
                             <div class="accordion-item">
@@ -342,69 +294,44 @@
                                             @if(count($contenido) > 0 && isset($contenido[$subtema[0]->id_unidad]))
                                                 <table class="borde">
                                                     <tr class="borde">
-                                                        <th colspan="6" class="borde" style="text-align: center; background-color: #A6A6A6;">SISTEMA DE EVALUACIÓN</th>
-                                                        <a data-toggle="tooltip" data-placement="bottom"
-                                                           title="Editar evaluacion"
-                                                           type="button"
-                                                           href="{{route('createSisEva',[$subtema[0]->id_unidad,$datos_materia_docente[0]->grupo])}}"
-                                                           class="btn btn-sm btn-success"><i class="far fa-edit"></i>
-                                                        </a>
+                                                        <th colspan="20" class="borde" style="text-align: center; background-color: #A6A6A6;">CRITERIOS DE EVALUACIÓN</th>
+                                                        <a data-toggle="tooltip" data-placement="bottom" title="Editar evaluacion" type="button" href="{{ route('createSisEva', [$subtema[0]->id_unidad, $datos_materia_docente[0]->grupo]) }}" class="btn btn-sm btn-success"><i class="far fa-edit"></i></a>
                                                     </tr>
-                                                    <tr class="borde" style="text-align: center; background-color: #A6A6A6; ">
-                                                        <th class="borde" colspan="5">Criterios de evaluación</th>
-                                                        <th class="borde" width="10%">Ponderación</th>
+                                                    <tr class="borde" style="text-align: center; background-color: #A6A6A6;">
+                                                        <th class="borde" colspan="20">Ejes</th>
                                                     </tr>
-                                                    <tr class="borde" style="text-align: center; background-color: #D9D9D9; ">
-                                                        <td class="borde" width="25%">Unidad</td>
-                                                        <td class="borde">Ser</td>
-                                                        <td class="borde">Conocer</td>
-                                                        <td class="borde">Hacer</td>
-                                                        <td class="borde">Convivir</td>
-                                                        <td class="borde" style="text-align: center;">%</td>
+                                                    <tr class="borde" style="text-align: center; background-color: #D9D9D9;">
+                                                        <th class="borde" width="5%">Unidad</th>
+                                                        <th class="borde" width="20%">Ser</th>
+                                                        <th class="borde" width="20%">Ponderacion</th>
+                                                        <th class="borde" width="20%">Conocer</th>
+                                                        <th class="borde" width="20%">Ponderacion</th>
+                                                        <th class="borde" width="20%">Hacer</th>
+                                                        <th class="borde" width="20%">Ponderacion</th>
+                                                        <th class="borde" width="20%">Convivir</th>
+                                                        <th class="borde" width="20%">Ponderacion</th>
+                                                        <th class="borde" width="15%">Total</th>
                                                     </tr>
-                                                    @foreach($contenido[$subtema[0]->id_unidad] as $c)
-                                                        @if($c->id_unidad == $subtema[0]->id_unidad)
-                                                            @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 1)
-                                                                <tr class="borde" style="text-align: center;">
-                                                                    <td class="borde" rowspan="4" style="text-align: center;">{{$c->numero}}</td>
-                                                                    <td class="borde">{{$c->factor}}</td>
-                                                                    <td class="borde"></td>
-                                                                    <td class="borde"></td>
-                                                                    <td class="borde"></td>
-                                                                    <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
-                                                                </tr>
+                                                    @foreach($ejes as $eje)
+                                                        @foreach($contenido[$subtema[0]->id_unidad] as $c)
+                                                            @if($c->id_unidad == $subtema[0]->id_unidad)
+                                                        <tr>
+                                                            <td class="borde" width="5%">{{ $c->numero }}</td>
+                                                            <td class="borde" width="20%">{{ $eje->getFactores->desc_factor??'Sin factor' }}</td>
+                                                            <td class="borde" width="20%">{{ $c->ponderacionSer }}</td>
+                                                            <td class="borde" width="20%">{{ $eje->getFactores->desc_factor??'Sin factor'}}</td>
+                                                            <td class="borde" width="20%">{{ $c->ponderacionConocer }}</td>
+                                                            <td class="borde" width="20%">{{ $eje->getFactores->desc_factor??'Sin factor'}}</td>
+                                                            <td class="borde" width="20%">{{ $c->ponderacionHacer }}</td>
+                                                            <td class="borde" width="20%">{{ $eje->getFactores->desc_factor??'Sin factor'}}</td>
+                                                            <td class="borde" width="20%">{{ $c->ponderacionConvivir }}</td>
+                                                            <td class="borde" width="15%">100%</td>
+                                                        </tr>
                                                             @endif
-                                                            @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 2)
-                                                                <tr class="borde" style="text-align: center;">
-                                                                    <td class="borde" style=" background-color: #D9D9D9;"></td>
-                                                                    <td class="borde">{{$c->factor}}</td>
-                                                                    <td class="borde"></td>
-                                                                    <td class="borde"></td>
-                                                                    <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
-                                                                </tr>
-                                                            @endif
-                                                            @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 3)
-                                                                <tr class="borde" style="text-align: center;">
-                                                                    <td class="borde" style=" background-color: #D9D9D9;"></td>
-                                                                    <td class="borde"></td>
-                                                                    <td class="borde">{{$c->factor}}</td>
-                                                                    <td class="borde"></td>
-                                                                    <td class="borde">{{$c->ponderacion}}</td>
-                                                                </tr>
-                                                            @endif
-                                                                @if($c->id_unidad == $subtema[0]->id_unidad && $c->eje == 4)
-                                                                    <tr class="borde" style="text-align: center;">
-                                                                        <td class="borde"></td>
-                                                                        <td class="borde"></td>
-                                                                        <td class="borde"></td>
-                                                                        <td class="borde">{{$c->factor}}</td>
-                                                                        <td class="borde" style="text-align: center;">{{$c->ponderacion}}%</td>
-                                                                    </tr>
-
-                                                                @endif
-                                                        @endif
+                                                        @endforeach
                                                     @endforeach
                                                 </table>
+
                                             @endif
 
 

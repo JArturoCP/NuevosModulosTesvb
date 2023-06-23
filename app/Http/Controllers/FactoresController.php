@@ -31,7 +31,7 @@ class FactoresController extends Controller
             //->get();
 
         return view('Vista_administrador.TableFactores',compact('factores','ejes'));
-        //al usar esta paginacion, recordar poner en el el index.blade.php este codigo  {!! $roles->links() !!}
+
     }
 
     /**
