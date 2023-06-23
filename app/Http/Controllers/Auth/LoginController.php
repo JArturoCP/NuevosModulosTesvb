@@ -3,7 +3,11 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\GnralMateriasPerfil;
+use App\Models\GnralPeriodo;
+use App\Models\GnralPersonal;
 use App\Providers\RouteServiceProvider;
+use Carbon\Carbon;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
@@ -84,10 +88,33 @@ class LoginController extends Controller
 
         return $this->sendFailedLoginResponse($request);
     }
+
+    public function verificarPeriodo()
+    {
+        $fechaActual = Carbon::now()->toDateString();
+
+        $periodo = GnralPeriodo::where('fecha_inicio', '<=', $fechaActual)
+            ->where('fecha_termino', '>=', $fechaActual)
+            ->first();
+        return($periodo->id_periodo);
+    }
     private function createSessions(){
         /*dd("okey");*/
-        session(['id_docente' =>5,
-            'id_periodo'=>24,
+        $user = auth()->user();
+        $docente = GnralPersonal::where('tipo_usuario',$user->id)->first();
+        // Obtener las materias asignadas al personal
+        //$materiasAsignadas = GnralMateriasPerfil::where('id_personal', $docente->id_personal)->pluck('id_materia');
+
+        // Consultar la carrera a la que pertenecen las materias asignadas
+        //$carrera = Carreras::whereIn('id_materia', $materiasAsignadas)->first();
+        //
+        //
+        //dd($carrera);
+        /*dd($docente->id_personal);*/
+
+
+        session(['id_docente' =>$docente->id_personal,
+            'id_periodo'=> $this->verificarPeriodo(),
             'id_carrera'=>2,
             'id_periodo_carrera'=>275]);
         Session::save();

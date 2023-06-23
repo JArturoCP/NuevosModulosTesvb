@@ -32,6 +32,7 @@ class ReticulaController extends Controller
     {
         $materias = PlanEncabezado::materias_sem($id_reticula);
         $materias = $materias->groupBy('descripcion');
+
         return view("reticulas.mostrar_materias", compact("materias"));
     }
     public function show()

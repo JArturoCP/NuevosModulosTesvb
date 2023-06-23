@@ -42,7 +42,6 @@ class UsuarioController extends Controller
      */
     public function create()
     {
-        //aqui trabajamos con name de las tablas de users
         $roles = Role::pluck('name','name')->all();
         return view('usuarios.FormUsuarios',compact('roles'));
     }
@@ -55,6 +54,7 @@ class UsuarioController extends Controller
      */
     public function store(Request $request)
     {
+
         $this->validate($request, [
             'name' => 'required',
             'email' => 'required|email|unique:users,email',
@@ -64,6 +64,7 @@ class UsuarioController extends Controller
 
         $input = $request->all();
         $input['password'] = Hash::make($input['password']);
+        $input['tipo_usuario']=1;
 
         $user = User::create($input);
         $user->assignRole($request->input('roles'));

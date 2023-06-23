@@ -89,36 +89,35 @@
                     </table>
                     --}}
 
-                    {{--<a href="{{route('gnral_analisis.create')}}" class="btn btn-primary">
-                        <i data-toggle="tooltip" data-placement="top" title="Agregar Factor" class="fas fa-plus-circle" ></i></a>--}}
 
-                  {{-- <table class="table table-bordered">
+                    <table class="table table-bordered">
+
                         <tr>
                             <th colspan="9" class="borde" style="text-align: center">Analisis de Contexto.</th>
                         </tr>
                         <tbody>
-                        @foreach($datos_analisis as $DA)
-                        <tr>
-                            <th scope="row">Numero Estudiantes</th>
-                            <td colspan="4">{{ $DA->total_alumnos }}</td>
-                            <th scope="row">Hombres</th>
-                            <td>{{ $DA->estudiantes_hombres }}</td>
-                            <th scope="row">Mujeres</th>
-                            <td>{{ $DA->estudiantes_mujeres }}</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Numero de Estudiantes en curso de repetición</th>
-                            <td colspan="4" >{{ $DA->estudiantes_repeticion }}</td>
-                            <th scope="row">Numero de estudiantes en curso especial</th>
-                            <td colspan="4" >{{ $DA->estudiantes_especial }}</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">Numero Estudiantes con Discapacidad</th>
-                            <td colspan="4" ></td>
-                            <th scope="row">Tipo de Discapacidad</th>
-                            <td colspan="4"></td>
-                        </tr>
-                        @endforeach
+
+
+                            <tr>
+                                <th scope="row">Numero Estudiantes</th>
+                                <td colspan="4">{{ $result ->total_alumnos }}</td>
+                                <th scope="row">Hombres</th>
+                                <td>{{ $result->estudiantes_hombres }}</td>
+                                <th scope="row">Mujeres</th>
+                                <td>{{ $result->estudiantes_mujeres }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Numero de Estudiantes en curso de repetición</th>
+                                <td colspan="4" >{{ $result->estudiantes_repeticion }}</td>
+                                <th scope="row">Numero de estudiantes en curso especial</th>
+                                <td colspan="4" >{{ $result->estudiantes_especial }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Numero Estudiantes con Discapacidad</th>
+                                <td colspan="4" >{{ $result->estudiantes_discapacidad }}</td>
+                                <th scope="row">Tipo de Discapacidad</th>
+                                <td colspan="4"></td>
+                            </tr>
                         </tbody>
                     </table>--}}
 
