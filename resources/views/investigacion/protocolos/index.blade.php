@@ -177,22 +177,39 @@
                     <form action="" class="">
                         <button type="submit" class="btn text-white float-right mx-1 m-2" title="Faltan investigadores" style="background-color:#6610f2;" disabled><i class="fas">Enviar</i></button>
                     </form>
-                @else
-                    @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 8 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
+                @elseif($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
 
-                    @else
-                        <form action="{{ route('investigacion-r-estructura.resultadosestructura', $protocolo->id_protocolo) }}" method="POST" class="enviar-a-evaluacion">
-                            @csrf
-                            @if($protocolo->asignacionEvaluacion)
-                                <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion['id_asignaeva']}}">
-                            @endif
-                            <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
-                        </form>
-<!--                        <form action="" class="">
-                            <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
-                        </form>-->
+                        @php
+                            $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                        @endphp
+                        @if($ultimaEvaluacion->id_resultado!=8)
+                            <form action="{{ route('investigacion-r-estructura.resultadosestructura', $protocolo->id_protocolo) }}" method="POST" class="enviar-a-evaluacion">
+                                @csrf
+                                @if($protocolo->asignacionEvaluacion)
+                                    <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion['id_asignaeva']}}">
+                                @endif
+                                <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
+                            </form>
+                        @endif
+                    {{--@if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+
+                        @if( $ultimaEvaluacion->id_resultado == 8 ||  $ultimaEvaluacion->id_resultado == 2)
+                        @else
+
+    <!--                        <form action="" class="">
+                                <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
+                            </form>-->
+                        @endif
+                    @endif--}}
+                @else
+                    <form action="{{ route('investigacion-r-estructura.resultadosestructura', $protocolo->id_protocolo) }}" method="POST" class="enviar-a-evaluacion">
+                        @csrf
+                        @if($protocolo->asignacionEvaluacion)
+                            <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion['id_asignaeva']}}">
+                        @endif
+                        <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
+                    </form>
                     @endif
-                @endif
 <!--                <button type="submit" id="table-esctructura" class="btn btn-primary">
                     <span class="text ">Guardar</span>
                     </button>-->

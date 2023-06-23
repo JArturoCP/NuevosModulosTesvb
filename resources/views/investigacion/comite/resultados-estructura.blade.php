@@ -116,15 +116,13 @@
                                         </div>
                                     @endforeach--}}
                                     <div class="form-floating">
-                                        {{--
-                                        <textarea class="form-control" type="text" name="comentarios"  style="height: 100px">{{old('comentarios')?old('comentarios'):($protocolo->asignacionEvaluacion->evaluacion?$protocolo->asignacionEvaluacion->evaluacion->comentario:"")}}</textarea>
-                                        --}}
+                                        <textarea class="form-control" type="text" name="comentarios" disabled style="height: 100px">{{old('comentarios')?old('comentarios'):($protocolo->asignacionEvaluacion->evaluacion?$protocolo->asignacionEvaluacion->evaluacion->comentario:"")}}</textarea>
                                         <label for="floatingTextarea2">Comentarios</label>
                                     </div>
                                 </div>
 <!--IVAN-->
-                                    <a href="/investigacion-r-evaluacionprot" id="regresarBtn" class="btn btn-primary">
-                                    <span class="text">Regresar</span>
+                                <a href="/investigacion-r-evaluacionprot" id="regresarBtn" class="btn btn-primary">
+                                    <span class="text">Regresar</span></a>
                             </div>
 
                         </div>

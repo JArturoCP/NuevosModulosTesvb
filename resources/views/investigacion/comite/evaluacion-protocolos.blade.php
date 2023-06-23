@@ -36,21 +36,24 @@
                         <div class="col-4">
                             <div class="card">
                                 <div class="card-header">
-                                    @if($protocolo->asignacionEvaluacion)
-                                        @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
+                                    {{--@if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                                        @php
+                                            $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                                        @endphp
+                                        @if($ultimaEvaluacion->id_resultado == 1)
                                             <a href="{{ route('investigacion-r-resultados-estructura.evaluacionProtocolo', $protocolo->id_protocolo) }}" class="btn btn-dark mt-3 mr-2 float-right" >
                                                 <i class="far fa-eye" title="Revision Evaluacion"></i>
                                             </a>
-                                        @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
+                                        @elseif($ultimaEvaluacion->id_resultado == 2)
                                             <a href="{{ route('investigacion-r-resultados-estructura.evaluacionProtocolo', $protocolo->id_protocolo) }}" class="btn btn-dark mt-3 mr-2 float-right" >
                                                 <i class="far fa-eye" title="Revision Evaluacion"></i>
                                             </a>
-                                        @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 4)
+                                        @elseif($ultimaEvaluacion->id_resultado == 4)
                                             <a href="{{ route('investigacion-r-resultados-estructura.evaluacionProtocolo', $protocolo->id_protocolo) }}" class="btn btn-dark mt-3 mr-2 float-right" >
                                                 <i class="far fa-eye" title="Revision Evaluacion"></i>
                                             </a>
                                         @endif
-                                    @endif
+                                    @endif--}}
                                     <h5 class="text-primary">{{$protocolo->titulo}}</h5>
                                     <div class="card-body">
                                         <b>Línea</b><p>{{$protocolo->linea->descripcion_l}}</p>
@@ -79,7 +82,7 @@
                                         @endif--}}
 
 <!--                                        Validacion ultima evaluacion-->
-                                        @if($protocolo->asignacionEvaluacion)
+                                        @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                                             @php
                                                 $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
                                             @endphp
@@ -135,7 +138,7 @@
                                                 @endif--}}
 
                                         @endif
-                                        @if($protocolo->asignacionEvaluacion)
+                                        @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                                             @php
                                                 $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
                                             @endphp

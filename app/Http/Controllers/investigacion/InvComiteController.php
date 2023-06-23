@@ -220,6 +220,20 @@ class InvComiteController extends Controller
         // dd("hola");
         //dd($investigacion_g_protocolo->id_protocolo);
         //protocolos->Asignaevaluaciones->evaluaciones->aspectoeval->valores
+        $evaluacione = InvEvaluacion::firstOrCreate([
+            'id_asignaeva' => $request->campo_oculto,
+            'id_resultado' => 8,
+            'comentario' =>'',
+            'comentario' => "",
+            'fecha' => now()]);
+
+        Toastr::success('Protocolo enviado correctamente', 'Exito');
+        return redirect()->route('investigacion-g-protocolo.index');
+    }
+    public function resultadostabla(Request $request, InvProtocolo $investigacion_g_protocolo){
+        // dd("hola");
+        //dd($investigacion_g_protocolo->id_protocolo);
+        //protocolos->Asignaevaluaciones->evaluaciones->aspectoeval->valores
         $evaluacion = InvEvaluacion::all();
         $resultados = InvResultado::all();
         $aspeval = InvAspeval::all();
