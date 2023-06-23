@@ -85,17 +85,21 @@
                                         <th>COMENTARIOS</th>
                                     </tr></thead>
                                     <tbody >
-                                    @foreach ($aspectos as $aspecto)
-                                        <tr>
-                                            <td>{{ $aspecto->descripcion_a }}</td>
-                                            {{--@foreach($valor as $valore)
-                                                <td> <label class="form-check-label" ><input class="form-check-input-center" type="radio" name="aspecto[{{$aspecto->id_aspecto}}]"  value="{{$valore->id_valor}}" {{old("aspecto.".$aspecto->id_aspecto)==$valore->id_valor ? 'checked' : ''}}></label></td>
-                                            @endforeach
-                                            @foreach($aspeval as $aspev)
-                                            @endforeach
-                                            <td> <label class="form-label"><textarea class="form-control" type="text"  name="comentario[{{$aspecto->id_aspecto}}]" >{{old("comentario.".$aspecto->id_aspecto)}}</textarea></label></td>
-                                            --}}
-                                        </tr>
+                                    <!--Resultados de la evaluacion del protocolo-->
+                                    @foreach ($show_resultados as  $resultado)
+                                            <tr>
+                                                <td>{{ $resultado->descripcion_a}}</td>
+                                                {{--@foreach($valor as $valore)
+                                                    <td> <label class="form-check-label" ><input class="form-check-input-center" type="radio" name="aspecto[{{$aspecto->id_aspecto}}]"  value="{{$valore->id_valor}}" {{old("aspecto.".$aspecto->id_aspecto)==$valore->id_valor ? 'checked' : ''}}></label></td>
+                                                @endforeach
+                                                @foreach($aspeval as $aspev)
+                                                @endforeach
+                                                <td> <label class="form-label"><textarea class="form-control" type="text"  name="comentario[{{$aspecto->id_aspecto}}]" >{{old("comentario.".$aspecto->id_aspecto)}}</textarea></label></td>
+                                                --}}
+                                                <td>{{$resultado->descripcion_v}}</td>
+                                                <td>{{$resultado->comentario}}</td>
+                                            </tr>
+
                                     @endforeach
                                     </tbody>
                                 </table>

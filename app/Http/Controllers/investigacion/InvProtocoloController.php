@@ -145,9 +145,30 @@ class InvProtocoloController extends Controller
      * @param  \App\Models\InvProtocolo  $InvProtocolo
      * @return \Illuminate\Http\Response
      */
-    public function show( InvProtocolo $protocolo)
+    public function showResultados(InvProtocolo $investigacion_g_protocolo)
     {
-        //
+
+        $show_resultados = self::join('inv_asignaeva','inv_protocolos.id_protocolo', '=','inv_asignaeva.propietario_id')
+        ->join('inv_evaluaciones', 'inv_asignaeva.id_asignaeva', '=', 'inv_evaluaciones.id_asignaeva')
+        ->join('inv_aspeval', 'inv_evaluaciones.id_evaluacion', '=', 'inv_aspeval.id_evaluacion')
+        ->join('inv_aspectos', 'inv_aspeval.id_aspecto','=', 'inv_aspectos.id_aspecto')
+        ->join('inv_valores', 'inv_aspeval.id_valor','=', 'inv_valores.id_valor')
+        ->where('inv_protocolos.id_protocolo','=',$investigacion_g_protocolo)
+        ->select('inv_aspectos.descripcion_a','inv_valores.descripcion_v','inv_aspeval.comentario')
+        ->get();
+
+        return $show_resultados;
+    }
+    public static function showResultadoEvaluacion()
+    {
+        $show_resultados_e = self::join('inv_asignaeva','inv_protocolos.id_protocolo', '=','inv_asignaeva.propietario_id')
+            ->join('inv_evaluaciones', 'inv_asignaeva.id_asignaeva', '=', 'inv_evaluaciones.id_asignaeva')
+            ->join('inv_resultados','inv_evaluaciones.id_resultado','=','inv_resultados.id_resultado')
+            ->where('inv_protocolos.id_protocolo','=',49)
+            ->select('inv_resultados.descripcion_r')
+            ->get();
+
+        return $show_resultados_e;
     }
 
     /**

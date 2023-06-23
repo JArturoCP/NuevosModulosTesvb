@@ -216,17 +216,31 @@ class InvComiteController extends Controller
                 //'documento' => $documento,
             ]);
     }
-    public function resultadosestructura(Request $request, InvProtocolo $investigacion_g_protocolo)
-    {
+    public function resultadosestructura(Request $request, InvProtocolo $investigacion_g_protocolo){
+        // dd("hola");
+        //dd($investigacion_g_protocolo->id_protocolo);
+        //protocolos->Asignaevaluaciones->evaluaciones->aspectoeval->valores
+        $evaluacion = InvEvaluacion::all();
+        $resultados = InvResultado::all();
+        $aspeval = InvAspeval::all();
+        //$documento = InvDocumento::select('propietario_id');
+        $aspectos = InvAspecto::all();
+        $valor = InvValor::all();
+        //dd($documento);
+        $show_resultados=InvProtocolo::showResultados();
+        $show_resultados_e=InvProtocolo::showResultadoEvaluacion();
 
-        $evaluacione = InvEvaluacion::firstOrCreate([
-            'id_asignaeva' => $request->campo_oculto,
-            'id_resultado' => 8,
-            'comentario' => "",
-            'fecha' => now()]);
-
-        Toastr::success('Protocolo enviado correctamente', 'Exito');
-        return redirect()->route('investigacion-g-protocolo.index');
+        return view('investigacion.comite.resultados-estructura',
+            ['protocolo' => $investigacion_g_protocolo,
+                'evaluacion' => $evaluacion,
+                'resultados' => $resultados,
+                'aspectos' => $aspectos,
+                'aspeval'=> $aspeval,
+                'valor' => $valor,
+                'show_resultados'=>$show_resultados,
+                'show_resultados_e'=>$show_resultados_e,
+                //'documento' => $documento,
+            ]);
     }
 
 
