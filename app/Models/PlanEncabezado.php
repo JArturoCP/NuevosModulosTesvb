@@ -21,6 +21,7 @@ class PlanEncabezado extends Model
         'id_personal' => 'required',
         'f_inicioPlan' => 'required',
         'f_finPlan' => 'required',
+        'descripcion_discapacidad'=>'required'
     ];
 
     protected $perPage = 20;
@@ -31,7 +32,7 @@ class PlanEncabezado extends Model
      * @var array
      */
     protected $table = 'plan_encabezado';
-    protected $fillable = [ 'id_carrera', 'id_periodo', 'id_temario', 'grupo', 'id_personal', 'f_inicioPlan', 'f_finPlan'];
+    protected $fillable = [ 'id_carrera', 'id_periodo', 'id_temario', 'grupo', 'id_personal', 'f_inicioPlan', 'f_finPlan','descripcion_discapacidad'];
     protected $primaryKey = 'id_encabezado';
 
     protected function getAll($id_reticula)
@@ -56,12 +57,12 @@ class PlanEncabezado extends Model
         return $datos;
     }
 
-    protected function materias_docente()
+    protected function materias_docente($id_reticula)
     {
         $datos = GnralMaterias::join("gnral_reticulas", "gnral_materias.id_reticula",
             "gnral_reticulas.id_reticula")
             ->join("gnral_semestres", "gnral_materias.id_semestre", "gnral_semestres.id_semestre")
-            ->where("gnral_reticulas.id_reticula", 12)
+            ->where("gnral_reticulas.id_reticula", $id_reticula)
             ->select("gnral_semestres.id_semestre", "gnral_semestres.descripcion", "gnral_materias.id_materia",
                 "gnral_materias.nombre")
             ->orderBy("gnral_semestres.id_semestre", "desc")

@@ -1,5 +1,6 @@
 <?php
 namespace App\Models;
+use App\Models\PlanTemario;
 use App\Models\PlanControlAdmin;
 use App\Models\PlanProyectoPractica;
 use App\Models\PlanSecuenciaDidactica;
@@ -14,7 +15,7 @@ class Planeacion extends Model
     use HasFactory;
     protected function datos_mat_docente($id_temario, $id_periodo, $id_carrera, $id_docente, $grupo)
     {
-        $prueba = PlanEncabezado::where('id_temario', ($id_temario))->first();
+        $prueba = PlanEncabezado::where(['id_temario'=>$id_temario,'id_periodo'=>$id_periodo,'id_personal'=>$id_docente,'grupo'=>$grupo])->first();
         //  dd($id_temario);
         if ($prueba == null) {
             $prueba = PlanEncabezado::create([
@@ -22,7 +23,7 @@ class Planeacion extends Model
                 'id_carrera' => ($id_carrera),
                 'id_periodo' => ($id_periodo),
                 'id_temario' => ($id_temario),
-                'grupo' => 1,
+                'grupo' => ($grupo),
                 'id_personal' => ($id_docente)
             ]);
         }
@@ -45,9 +46,11 @@ class Planeacion extends Model
     protected function fechas_no_laborales($id_docente, $id_periodo, $id_periodo_carrera)
     {
 
+
         $startDate = Carbon::createFromFormat('d-m-Y', '01-09-2021');
         $endDate = Carbon::createFromFormat('d-m-Y', '14-01-2022');
 
+        
 
         $noLaborables = collect(PlanDiasNoLaborale::where("id_periodo", $id_periodo)
             ->select("fecha")->get()->pluck("fecha"));
@@ -58,7 +61,7 @@ class Planeacion extends Model
             ->join("gnral_horarios", "gnral_horarios.id_horario_profesor", "gnral_horas_profesores.id_horario_profesor")
             ->join("gnral_periodo_carreras", "gnral_periodo_carreras.id_periodo_carrera", "gnral_horarios.id_periodo_carrera")
             ->where("gnral_horarios.id_personal", $id_docente)
-            ->where("gnral_materias.id_materia", 1772)
+            ->where("gnral_materias.id_materia", 1722)
             ->where("gnral_periodo_carreras.id_periodo", $id_periodo)//24
             ->where("gnral_horas_profesores.grupo", 1)
             ->where("gnral_periodo_carreras.id_periodo_carrera", $id_periodo_carrera)//275

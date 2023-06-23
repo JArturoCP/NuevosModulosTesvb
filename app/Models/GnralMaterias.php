@@ -31,7 +31,6 @@ class GnralMaterias extends Model
 
     protected function materias_carrera($id_docente, $id_periodo)
     {
-
         return GnralHorarios::join("gnral_personales", "gnral_horarios.id_personal", "gnral_personales.id_personal")
             ->join("gnral_periodo_carreras", "gnral_horarios.id_periodo_carrera", "gnral_periodo_carreras.id_periodo_carrera")
             ->join("gnral_carreras", "gnral_periodo_carreras.id_carrera", "gnral_carreras.id_carrera")
@@ -57,7 +56,7 @@ class GnralMaterias extends Model
             });
     }
 
-    protected function materias_docente($id_docente, $id_periodo)
+    protected function materias_docente($id_docente, $id_periodo,$id_carrera)
     {
         $materias_docente = GnralMaterias::join("gnral_reticulas", "gnral_materias.id_reticula", "gnral_reticulas.id_reticula")
             ->join("gnral_materias_perfiles", "gnral_materias_perfiles.id_materia", "gnral_materias.id_materia")
@@ -66,10 +65,11 @@ class GnralMaterias extends Model
             ->join("gnral_periodo_carreras", "gnral_periodo_carreras.id_periodo_carrera", "gnral_horarios.id_periodo_carrera")
             ->join("gnral_periodos", "gnral_periodos.id_periodo", "gnral_periodo_carreras.id_periodo")
             ->join("gnral_carreras", "gnral_carreras.id_carrera", "gnral_periodo_carreras.id_carrera")
+            //->join("gnral_reticulas", "gnral_reticulas.id_reticula","gnral_materias.id_reticula")
             ->join("plan_temarios", "gnral_materias.id_materia", "plan_temarios.id_materia")
             ->select("gnral_horarios.id_personal", "gnral_materias.nombre as materia", DB::raw('CONCAT(gnral_materias.id_semestre,"0",gnral_horas_profesores.grupo) as grupo'),"gnral_reticulas.clave", "gnral_periodos.id_periodo", "plan_temarios.id_temario")
             ->where("gnral_horarios.id_personal", $id_docente) //En esta parte de la consulta se reestringue las materias que solo estan autorizadas para cada docente
-            ->where("gnral_reticulas.id_reticula",47)//47
+            ->where("gnral_carreras.id_carrera",$id_carrera)//47
             ->where("gnral_periodos.id_periodo", $id_periodo)
             ->get();
         return $materias_docente;

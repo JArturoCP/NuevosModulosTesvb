@@ -10,6 +10,11 @@ use App\Models\Planeacion;
 use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use App\Models\EvaCargaAcademica;
+use App\Models\GnralAlumnos;
+use App\Models\GnralAnalisisContexto;
+use Illuminate\Support\Facades\DB;
+
 
 class VistaDocenteController extends Controller
 {
@@ -18,8 +23,16 @@ class VistaDocenteController extends Controller
         //return "prueba";
         $vista_docente = GnralMaterias::vista_docente( session('id_docente'),session('id_periodo'));
         $materias_carrera = GnralMaterias::materias_carrera( session('id_docente'), session('id_periodo'));
-        $materias_carrera;
+        //$materias_carrera;
+        //dd($materias_carrera);
         //return $vista_docente;
+
+        $id_temario = session('id_temario');
+        $grupo = session('grupo');
+        $id_periodo = session('id_periodo');
+        $id_materia = session('id_materia');
+
+
 
         return view('vista_docente.index', compact('vista_docente', 'materias_carrera'));
 
@@ -30,18 +43,25 @@ class VistaDocenteController extends Controller
         $encabezado = PlanEncabezado::where('id_carrera', $id_carrera)->get();
         //return $encabezado;
         $vista_docente = GnralMaterias::vista_docente( session('id_docente'), session('id_periodo'));
-        $materias_docente = GnralMaterias::materias_docente( session('id_docente'), session('id_periodo'));
+        $materias_docente = GnralMaterias::materias_docente( session('id_docente'), session('id_periodo'), $id_carrera);
+        //dd(session('id_docente'));
         $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo')])->get();
         //return $planEncabezado;
         $materias = PlanEncabezado::materias_docente($id_carrera);
         $materiasGrup = $materias->groupBy('descripcion');
         //return compact("vista_docente", "materias_docente", "materias", "materiasGrup");
         //return $materias_docente;
+        //dd($planEncabezado);
         return view("vista_docente.planear", compact("vista_docente", "materias", "materias_docente"));
     }
 
-    public function datos_matDoc(Request $request, $id_temario, $grupo)//get temario
+
+    public function datos_matDoc(Request $request, $id_temario, $grupo)
     {
+        $periodo = session('id_periodo');
+
+        //dd($periodo);
+
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia); // datos de materia
         $subtemas =PlanTemario::temas($temario->id_materia);
@@ -49,7 +69,7 @@ class VistaDocenteController extends Controller
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'),  session('id_docente'), $grupo);
         $fechas_no_laborales = Planeacion::fechas_no_laborales( session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));
 
-        //dd($fechas_no_laborales);
+        //dd($vista_docente);
 
         $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
@@ -120,33 +140,28 @@ class VistaDocenteController extends Controller
         }
 
        // dd("ok");
-        return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas"));
+        $result = DB::table('eva_carga_academica AS e')
+            ->join('gnral_alumnos AS a', 'e.id_alumno', '=', 'a.id_alumno')
+            ->where('e.id_periodo', $periodo)
+            ->where('e.id_status_materia', 1)
+            ->where('e.id_materia', $temario->id_materia)
+            ->where('e.grupo', 1)
+            ->selectRaw('COUNT(*) AS total_alumnos')
+            ->selectRaw("COUNT(CASE WHEN a.genero = 'M' THEN 1 END) AS estudiantes_hombres")
+            ->selectRaw("COUNT(CASE WHEN a.genero = 'F' THEN 1 END) AS estudiantes_mujeres")
+            ->selectRaw("COUNT(CASE WHEN e.id_tipo_curso = 2 THEN 1 END) AS estudiantes_repeticion")
+            ->selectRaw("COUNT(CASE WHEN e.id_tipo_curso = 3 THEN 1 END) AS estudiantes_especial")
+            ->selectRaw("COUNT(CASE WHEN a.discapacidad = 2 THEN 1 END) AS estudiantes_discapacidad")
+            ->first();
+
+        //dd($result);
+        //return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas"));
+        return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas", "result"));
+
     }
 
-    public function createAnalisis(Request $request)
-    {
-        // Obtener los datos del formulario
-        $num_estudiantes = $request->input('num_estudiantes');
-        $estudiantes_hombre = $request->input('estudiantes_hombre');
-        $estudiantes_mujeres = $request->input('estudiantes_mujeres');
-        $indice_aprovechamiento = $request->input('indice_aprovechamiento');
-        $estudiantes_repeticion = $request->input('estudiantes_repeticion');
-        $estudiantes_especial = $request->input('estudiantes_especial');
-        $resultados_evaluacion = $request->input('resultados_evaluacion');
 
-        // Crear el análisis de contexto en la base de datos
-        $analisis = GnralAnalisis::create([
-            'num_estudiantes' => $num_estudiantes,
-            'estudiantes_hombre' => $estudiantes_hombre,
-            'estudiantes_mujeres' => $estudiantes_mujeres,
-            'indice_aprovechamiento' => $indice_aprovechamiento,
-            'estudiantes_repeticion' => $estudiantes_repeticion,
-            'estudiantes_especial' => $estudiantes_especial,
-            'resultados_evaluacion' => $resultados_evaluacion,
-        ]);
 
-        // Redirigir a la vista donde se mostrarán los datos
-        return redirect()->route('vista_docente.modal_planear', ['analisis' => $analisis->id]);
-    }
+
 
 }
