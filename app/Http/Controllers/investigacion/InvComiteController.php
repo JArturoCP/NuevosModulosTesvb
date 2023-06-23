@@ -69,6 +69,7 @@ class InvComiteController extends Controller
      */
     public function store(Request $request)
     {
+
         //dd($request->all());
         request()->validate(InvComite::$rules);
 
@@ -179,13 +180,19 @@ class InvComiteController extends Controller
             ->where("users.id",auth()->user()->id)
             ->select("inv_protocolos.*")
             ->get();// condicion para mostrar protocolos
-
         $investigadores = InvComite::where('vigencia_fin','>=', now())->get();
+
+        /*$ultimosDatos = InvProtocolo::whereHas('asignacionEvaluacion', function ($query) {
+            $query->whereHas('evaluacion', function ($query) {
+                $query->whereIn('id_resultado', [1, 2, 3, 4, 5]);
+            });
+        })->orderBy('created_at', 'desc')->take(10)->get();*/
 
 
         return view('investigacion.comite.evaluacion-protocolos',
             ['protocolos' => $protocolos,
                     'investigadores' => $investigadores,
+                    /*'ultimosDatos'=>$ultimosDatos,*/
                     'comite_investigacion' => $comite_investigacion
             ]);
     }
@@ -208,16 +215,17 @@ class InvComiteController extends Controller
                 'valor' => $valor,
                 //'documento' => $documento,
             ]);
-
     }
     public function resultadosestructura(Request $request, InvProtocolo $investigacion_g_protocolo)
     {
+
         $evaluacione = InvEvaluacion::firstOrCreate([
             'id_asignaeva' => $request->campo_oculto,
             'id_resultado' => 8,
-            'comentario' =>'',
+            'comentario' => "",
             'fecha' => now()]);
 
+        Toastr::success('Protocolo enviado correctamente', 'Exito');
         return redirect()->route('investigacion-g-protocolo.index');
     }
 

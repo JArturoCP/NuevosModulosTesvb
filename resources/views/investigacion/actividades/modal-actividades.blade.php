@@ -50,17 +50,25 @@
                                                                 'evaluacion' => false])
                                                         </div>
                                                     <div class="m-2">
-                                                            <button type="button" data-toggle = "modal" data-target = "#modal-edit{{ $actividad->id_actividad}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
-                                                            <i class="far fa-edit"></i>
+                                                        @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                                                            @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 6 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==7 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==2)
+                                                                <button type="button" data-toggle = "modal" data-target = "#modal-edit{{ $actividad->id_actividad}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
+                                                                <i class="far fa-edit"></i>
+                                                            @endif
+                                                        @endif
                                                         </button>
                                                         @include("investigacion.actividades.edit",['mes'=>$mes])
                                                     </div>
                                                     <div class="m-2">
-                                                        <form action="{{route('investigacion-g-actividad.destroy',$actividad->id_actividad)}}" method="POST" class="eliminar-actividad">
-                                                            @csrf
-                                                            @method('DELETE')
-                                                            <button type="submit" class="btn btn-danger btn-sm " title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                                                        </form>
+                                                        @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                                                            @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 6 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==7 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==2)
+                                                                <form action="{{route('investigacion-g-actividad.destroy',$actividad->id_actividad)}}" method="POST" class="eliminar-actividad">
+                                                                    @csrf
+                                                                    @method('DELETE')
+                                                                    <button type="submit" class="btn btn-danger btn-sm " title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                                                </form>
+                                                            @endif
+                                                        @endif
                                                     </div>
 
                                                 </div>

@@ -19,11 +19,15 @@
                     {{ csrf_field() }}
                     <button type="submit" class="btn text-info dropdown-item" title="Descargar"><i class="far fa-file-pdf"></i>Descargar</button>
                 </form>
-                <form  method="POST" action="{{ route('investigacion-g-documento.destroy', $propietario->documento->id_documento) }}" class="eliminar-documento">
-                    {{ csrf_field() }}
-                    {{ method_field('DELETE') }}
-                    <button type="submit" class="btn text-danger dropdown-item" title="Eliminar"><i class="fas fa-trash-alt"></i>  Eliminar</button>
-                </form>
+                @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                    @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 6 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==7 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==2)
+                        <form  method="POST" action="{{ route('investigacion-g-documento.destroy', $propietario->documento->id_documento) }}" class="eliminar-documento">
+                            {{ csrf_field() }}
+                            {{ method_field('DELETE') }}
+                            <button type="submit" class="btn text-danger dropdown-item" title="Eliminar"><i class="fas fa-trash-alt"></i>  Eliminar</button>
+                        </form>
+                    @endif
+                @endif
             </div>
         </div>
     @endif

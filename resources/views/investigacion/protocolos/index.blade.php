@@ -92,9 +92,29 @@
 
                     @endif
 
-
-
                     @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                        @php
+                            $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                        @endphp
+                        @if($ultimaEvaluacion->id_resultado == 1)
+                            <h5><span class="h2 p-2 text-white badge bg-primary">Aceptado</span></h5>
+                        @elseif($ultimaEvaluacion->id_resultado == 2)
+                            <h5><span class="h2 p-2 text-white badge bg-warning">Aceptado con cambios</span></h5>
+                        @elseif($ultimaEvaluacion->id_resultado == 3)
+                            <h5><span class="h2 p-2 text-white badge bg-danger">Rechazado</span></h5>
+                        @elseif($ultimaEvaluacion->id_resultado == 4)
+                            <h5><span class="h2 p-2 text-white badge bg-success">Corrección</span></h5>
+                        @elseif($ultimaEvaluacion->id_resultado == 5)
+                            <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En correciones</span></h5>
+                        @elseif($ultimaEvaluacion->id_resultado == 8)
+                            <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                        @else
+                            <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
+                        @endif
+                    @endif
+
+                    {{--@if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+
                         @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
                             <h5><span class="h2 p-2 text-white badge bg-primary">Aceptado</span></h5>
                         @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
@@ -110,7 +130,7 @@
                         @else
                             <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
                         @endif
-                    @endif
+                    @endif--}}
                     {{--@dd($protocolo->actividadesPorMesesRegistradas)--}}
 
 
@@ -153,31 +173,26 @@
                     <form action="" class="">
                     <button type="submit" class="btn text-white float-right mx-1 m-2" title="Faltan investigadores" style="background-color:#6610f2;" disabled><i class="fas">Enviar</i></button>
                     </form>
+                @elseif($protocolo->asignacionEvaluacion == false)
+                    <form action="" class="">
+                        <button type="submit" class="btn text-white float-right mx-1 m-2" title="Faltan investigadores" style="background-color:#6610f2;" disabled><i class="fas">Enviar</i></button>
+                    </form>
                 @else
+                    @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 8 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
 
-                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                    @else
                         <form action="{{ route('investigacion-r-estructura.resultadosestructura', $protocolo->id_protocolo) }}" method="POST" class="enviar-a-evaluacion">
                             @csrf
-                            <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion["id_asignaeva"]}}">
+                            @if($protocolo->asignacionEvaluacion)
+                                <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion['id_asignaeva']}}">
+                            @endif
                             <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
                         </form>
-                        {{--@if($protocolo->asignacionEvaluacion->evaluacion->id_resultado != 6 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado != 2)
-                            <form action="" class="enviar-a-evaluacion">
-                                <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
-                            </form>
-                        @endif--}}
-                    @elseif($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
-                        <form action="{{ route('investigacion-r-estructura.resultadosestructura', $protocolo->id_protocolo) }}" method="POST" class="enviar-a-evaluacion">
-                            @csrf
-                            <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion["id_asignaeva"]}}">
-                            <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
-                        </form>
-                    @endif
 <!--                        <form action="" class="">
                             <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
                         </form>-->
+                    @endif
                 @endif
-
 <!--                <button type="submit" id="table-esctructura" class="btn btn-primary">
                     <span class="text ">Guardar</span>
                     </button>-->
@@ -189,7 +204,7 @@
                             <i class="fas fa-tasks"></i>
                         </a>
                         @include("investigacion.protocolos.tarjeta-tecnica")
-
+                        `
 
                         <a href="#" data-toggle = "modal" data-target = "#modal-productos-esperados-{{$protocolo->id_protocolo}}" title="Productos esperados" class="btn btn-success position-relative mx-1">
                             <i class="fas fa-bookmark text-light">
@@ -228,9 +243,10 @@
                                 'registro' => true])
 
                         <!--End componente documento-->
-                        @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
-                            @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado ==2)
-                                @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
+                        @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado = 2))
+                            @if($protocolo->asignacionEvaluacion)
+                                @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 8 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
+                                @else
                                     <a href="#" data-toggle = "modal" data-target = "#modal-edit-{{$protocolo->id_protocolo}}"  title="Editar" class="btn btn-success mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
                                     @include("investigacion.protocolos.edit")
                                     <form action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}" method="POST" class="eliminar-protocolo">
@@ -241,7 +257,6 @@
                                 @endif
                             @endif
                         @endif
-
                     </div>
                 </div>
             </div>
@@ -403,21 +418,6 @@
         })
     });
 
-    @keyframes animacionPalomita{
-        0%{
-            transform: scale(0);
-        }
-        100%{
-            transform: scale(1);
-        }
-    }
-    #palomita{
-        width:30px;
-        height:30px;
-        background-color:green;
-        border-radius:50%;
-        animation: animacionPalomita 0.5s ease-in-out;
-    }
     document.getElementById('Enviar a Evaluacion').addEventListener('click',function (){
         var palomita=document.createElement('div');
         palomita.id='palomita';

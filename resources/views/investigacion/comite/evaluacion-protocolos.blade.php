@@ -36,7 +36,7 @@
                         <div class="col-4">
                             <div class="card">
                                 <div class="card-header">
-                                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                                    @if($protocolo->asignacionEvaluacion)
                                         @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
                                             <a href="{{ route('investigacion-r-resultados-estructura.evaluacionProtocolo', $protocolo->id_protocolo) }}" class="btn btn-dark mt-3 mr-2 float-right" >
                                                 <i class="far fa-eye" title="Revision Evaluacion"></i>
@@ -78,8 +78,31 @@
                                             @endif
                                         @endif--}}
 
+<!--                                        Validacion ultima evaluacion-->
+                                        @if($protocolo->asignacionEvaluacion)
+                                            @php
+                                                $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                                            @endphp
+                                            @if($ultimaEvaluacion->id_resultado == 1)
+                                                <br><h5><span class="h2 p-2 text-white badge bg-success">Aceptado</span></h5>
+                                            @elseif($ultimaEvaluacion->id_resultado == 2)
+                                                <br><h5><span class="h2 p-2 text-white badge bg-warning">Aceptado con cambios</span></h5>
+                                            @elseif($ultimaEvaluacion->id_resultado == 3)
+                                                <br><h5><span class="h2 p-2 text-white badge bg-danger">Rechazado</span></h5>
+                                            @elseif($ultimaEvaluacion->id_resultado == 4)
+                                                <br><h5><span class="h2 p-2 text-white badge bg-info">Correccion</span></h5>
+                                            @elseif($ultimaEvaluacion->id_resultado == 5)
+                                                <br><h5><span class="h2 p-2 text-white badge bg-secondary">En correcciones</span></h5
+                                            @else
+                                                <br><h5><span class="h2 p-2 text-white badge bg-primary">Listo para Evaluar</span></h5>
+                                            @endif
+                                        @else
+                                            @if ($protocolo->asignacionEvaluacion == false)
+                                                <br><h5><span class="h2 p-2 text-white badge bg-danger">No existe encargado de evaluacion</span></h5>
+                                            @endif
+<!--                                        End validacion ultima evaluacion-->
 
-                                        @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                                       {{-- @if($protocolo->asignacionEvaluacion)
                                             @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 1)
                                                 <br><h5><span class="h2 p-2 text-white badge bg-success">Aceptado</span></h5>
                                             @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
@@ -87,20 +110,17 @@
                                             @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 3)
                                                 <br><h5><span class="h2 p-2 text-white badge bg-danger">Rechazado</span></h5>
                                             @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 4)
-                                                <br><h5><span class="h2 p-2 text-white badge bg-info">En correcciones</span></h5>
+                                                <br><h5><span class="h2 p-2 text-white badge bg-info">Correccion</span></h5>
                                             @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 5)
-                                                <br><h5><span class="h2 p-2 text-white badge bg-secondary">Correccion</span></h5
+                                                <br><h5><span class="h2 p-2 text-white badge bg-secondary">En correcciones</span></h5
                                             @else
-                                                <br><h5><span class="h2 p-2 text-white badge bg-primary">Registro completo</span></h5>
+                                                <br><h5><span class="h2 p-2 text-white badge bg-primary">Listo para Evaluar</span></h5>
                                             @endif
                                         @else
                                             @if ($protocolo->asignacionEvaluacion == false)
                                                 <br><h5><span class="h2 p-2 text-white badge bg-danger">No existe encargado de evaluacion</span></h5>
-                                            @else
-                                                <a href="{{route('investigacion-r-estructura.evaluacionProtocolo', $protocolo->id_protocolo)}}" class="btn btn-primary mt-3 mr-2 float-right" >
-                                                    <i class="material-icons" title="Evaluar Protocolo">Evaluar</i>
-                                                </a>
-                                            @endif
+                                            @endif--}}
+
 
                                                 {{--@if ($protocolo->asignacionEvaluacion == false)
                                                     <br><h5><span class="h2 p-2 text-white badge bg-danger">No existe encargado de evaluacion</span></h5>
@@ -114,6 +134,16 @@
                                                     </a>
                                                 @endif--}}
 
+                                        @endif
+                                        @if($protocolo->asignacionEvaluacion)
+                                            @php
+                                                $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                                            @endphp
+                                            @if($ultimaEvaluacion->id_resultado == 8)
+                                                <a href="{{route('investigacion-r-estructura.evaluacionProtocolo', $protocolo->id_protocolo)}}" class="btn btn-primary mt-3 mr-2 float-right" >
+                                                    <i class="material-icons" title="Evaluar Protocolo">Evaluar</i>
+                                                </a>
+                                            @endif
                                         @endif
                                     </div>
                                 </div>

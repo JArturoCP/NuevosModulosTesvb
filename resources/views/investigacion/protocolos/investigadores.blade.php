@@ -56,11 +56,15 @@
                                         <td>
                                             @if(($protocolo->asignacionEvaluacion == null && $investigador->id_rol != 3) || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                                                 <div class="row justify-content-center">
-                                                    <form action="{{route('investigacion-g-protocolo.investigador-estudiante-destroy', $investigador->id_inv_estu)}}" method="POST" class="eliminar-investigador">
-                                                        @csrf
-                                                        <input type="hidden" value="{{$investigador->id_investigador}}" name="id_investigador">
-                                                        <button type="submit" class="btn btn-danger btn-sm mx-1" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                                                    </form>
+                                                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                                                        @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 6 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==7 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==2)
+                                                            <form action="{{route('investigacion-g-protocolo.investigador-estudiante-destroy', $investigador->id_inv_estu)}}" method="POST" class="eliminar-investigador">
+                                                                @csrf
+                                                                <input type="hidden" value="{{$investigador->id_investigador}}" name="id_investigador">
+                                                                <button type="submit" class="btn btn-danger btn-sm mx-1" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                                            </form>
+                                                        @endif
+                                                    @endif
                                                 </div>
                                             @endif
                                         </td>
