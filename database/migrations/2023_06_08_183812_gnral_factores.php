@@ -16,7 +16,7 @@ class GnralFactores extends Migration
         Schema::create('gnral_factores', function (Blueprint $table) {
             $table->Increments('id_factor');
             $table->string('desc_factor');
-            $table->integer('id_eje')->nullable();
+            $table->integer('id_eje')->nullable(); // Agregar ->nullable()
             $table->timestamps();
         });
     }
