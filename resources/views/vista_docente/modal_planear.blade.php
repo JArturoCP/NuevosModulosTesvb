@@ -119,7 +119,7 @@
                                 <td colspan="4"></td>
                             </tr>
                         </tbody>
-                    </table>--}}
+                    </table>
 
 
 
@@ -226,8 +226,10 @@
                                                                             @foreach($subtemas_sesion[$s->unidad] as $sub)
                                                                                 @if($sub->unidad == $subtema[0]->numero && $sub->fecha_sesion == $s->fecha_sesion)
                                                                                     <li> {{$sub->subtema}}</li>
+
                                                                                 @endif
                                                                             @endforeach
+
                                                                         </td>
                                                                         <td style="word-wrap:break-word">
                                                                             @foreach($estrategias_sesion[$s->unidad] as $est)
@@ -290,6 +292,7 @@
 
                                                 </tbody>
                                             </table>
+
                                             @if(count($contenido) > 0 && isset($contenido[$subtema[0]->id_unidad]))
                                                 <table class="borde">
                                                     <tr class="borde">
@@ -316,21 +319,20 @@
                                                             @if($c->id_unidad == $subtema[0]->id_unidad)
                                                         <tr>
                                                             <td class="borde" width="5%">{{ $c->numero }}</td>
-                                                            <td class="borde" width="20%">{{ $eje->getFactores->desc_factor??'Sin factor' }}</td>
-                                                            <td class="borde" width="20%">{{ $c->ponderacionSer }}</td>
-                                                            <td class="borde" width="20%">{{ $eje->getFactores->desc_factor??'Sin factor'}}</td>
-                                                            <td class="borde" width="20%">{{ $c->ponderacionConocer }}</td>
-                                                            <td class="borde" width="20%">{{ $eje->getFactores->desc_factor??'Sin factor'}}</td>
-                                                            <td class="borde" width="20%">{{ $c->ponderacionHacer }}</td>
-                                                            <td class="borde" width="20%">{{ $eje->getFactores->desc_factor??'Sin factor'}}</td>
-                                                            <td class="borde" width="20%">{{ $c->ponderacionConvivir }}</td>
+                                                            <td class="borde" width="20%"></td>
+                                                            <td class="borde" width="20%"></td>
+                                                            <td class="borde" width="20%"></td>
+                                                            <td class="borde" width="20%"></td>
+                                                            <td class="borde" width="20%"></td>
+                                                            <td class="borde" width="20%"></td>
+                                                            <td class="borde" width="20%"></td>
+                                                            <td class="borde" width="20%"></td>
                                                             <td class="borde" width="15%">100%</td>
                                                         </tr>
                                                             @endif
                                                         @endforeach
                                                     @endforeach
                                                 </table>
-
                                             @endif
 
 
@@ -370,12 +372,12 @@
                     <div style="padding: 20px;">
                         <table class="borde">
                             <tr class="borde">
-                                <th class="borde" colspan="4" style="text-align: center; background-color: #A6A6A6;">PLANEACIÓN DE PROYECTOS Y/O PRÁCTICAS</th>
+                                <th class="borde" colspan="6" style="text-align: center; background-color: #A6A6A6;">PLANEACIÓN DE PROYECTOS Y/O PRÁCTICAS</th>
                             </tr>
                             <tr class="borde" style="text-align: center;">
                                 <td style="background-color: #D9D9D9;" class="borde" width="10%">No. de Proyecto /Práctica</td>
                                 <td style="background-color: #D9D9D9;" class="borde" width="25%">Unidad</td>
-                                <td style="background-color: #D9D9D9;" class="borde" width="25%">Descripcion de Proyecto y/0 Practica</td>
+                                <td style="background-color: #D9D9D9;" class="borde" width="25%">Descripcion de Proyecto y/o Practica</td>
                                 <td style="background-color: #D9D9D9;" class="borde" width="50%">Competencia</td>
                                 <td style="background-color: #D9D9D9;" class="borde" width="50%">Acciones</td>
                             </tr>
@@ -383,7 +385,7 @@
                                 @foreach($pu as $p)
                                     <tr class="borde" style="text-align: center">
                                         <td style="text-align: center;" class="borde" >{{$num_pp = $num_pp + 1}}</td>
-                                        <td style=" padding-left: 30px; text-align: center;" class="borde">{{$p->numero}}</td>
+                                        <td style="padding-left: 30px; text-align: center;" class="borde">{{$p->numero}}</td>
                                         <td style="text-align: justify; padding: 30px;" class="borde">{{$p->desc_proyecto}}</td>
                                         <td style="text-align: justify; padding: 10px;" class="borde">{{$p->competenciaU}}</td>
                                         <td>

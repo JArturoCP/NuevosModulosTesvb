@@ -40,8 +40,6 @@
                                 <th>Ponderación</th>
                             </tr>
                             @foreach($ejes as $eje)
-                                {{--dd($eje->getFactores)--}}
-
                                 <tr>
                                     <td>{{ $eje->descripcion }}</td>
                                     <td>
@@ -51,6 +49,7 @@
                                                     {!! Form::checkbox('factores['. $eje->id .'][]', $key, null) !!}
                                                     {{ $factor }}
                                                 </label>
+                                                <input type="number" name="ponderacion[{{ $eje->id }}][{{ $key }}]" required style="margin-left: 10px">
                                             </div>
                                         @endforeach
                                     </td>

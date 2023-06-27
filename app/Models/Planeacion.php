@@ -23,7 +23,7 @@ class Planeacion extends Model
                 'id_carrera' => ($id_carrera),
                 'id_periodo' => ($id_periodo),
                 'id_temario' => ($id_temario),
-                'grupo' => ($grupo),
+                'grupo' => 1,
                 'id_personal' => ($id_docente)
             ]);
         }
@@ -61,7 +61,7 @@ class Planeacion extends Model
             ->join("gnral_horarios", "gnral_horarios.id_horario_profesor", "gnral_horas_profesores.id_horario_profesor")
             ->join("gnral_periodo_carreras", "gnral_periodo_carreras.id_periodo_carrera", "gnral_horarios.id_periodo_carrera")
             ->where("gnral_horarios.id_personal", $id_docente)
-            ->where("gnral_materias.id_materia", 1722)
+            ->where("gnral_materias.id_materia", 1772)
             ->where("gnral_periodo_carreras.id_periodo", $id_periodo)//24
             ->where("gnral_horas_profesores.grupo", 1)
             ->where("gnral_periodo_carreras.id_periodo_carrera", $id_periodo_carrera)//275
@@ -126,7 +126,7 @@ class Planeacion extends Model
             ->where("plan_unidades.id_temario", $id_temario)
             ->where("plan_encabezado.id_periodo", $id_periodo)
             ->where("plan_encabezado.id_carrera", $id_carrera)
-            ->where("plan_encabezado.grupo", $grupo)
+            ->where("plan_encabezado.grupo",$grupo)
             ->select("plan_secuencia_didacticas.fecha_sesion" ,"plan_unidades.numero as unidad", "plan_secuencia_didacticas.id_secuencia")
             ->orderBy('fecha_sesion', 'asc')
             ->distinct()->get()->groupBy('unidad');
@@ -265,9 +265,9 @@ class Planeacion extends Model
                 "plan_unidades.competencia as competenciaG",
                 "plan_sistema_evaluacion.id_unidad",
                 "plan_sistema_evaluacion.grupo",
-                "plan_sistema_evaluacion.factor",
+                "plan_sistema_evaluacion.id_factor",
                 "plan_sistema_evaluacion.ponderacion",
-                "plan_sistema_evaluacion.eje")
+                "plan_sistema_evaluacion.id_eje")
             ->where("plan_unidades.id_temario", $id_temario)
             ->where("plan_sistema_evaluacion.grupo", $grupo)
             ->get()->groupBy('id_unidad');

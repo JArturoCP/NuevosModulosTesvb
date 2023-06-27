@@ -13,6 +13,8 @@ use Illuminate\Http\Request;
 use App\Models\EvaCargaAcademica;
 use App\Models\GnralAlumnos;
 use App\Models\GnralAnalisisContexto;
+use App\Models\gnral_ejes;
+use App\Models\gnral_factores;
 use Illuminate\Support\Facades\DB;
 
 
@@ -74,6 +76,9 @@ class VistaDocenteController extends Controller
         $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
+
+        $factores = gnral_factores::select("id_factor","desc_factor")->get()->pluck("desc_factor","id_factor");
+        $ejes = gnral_ejes::all();
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
         $pp = Planeacion::proyectoPractica($id_temario, $grupo);
         $productos_sesion = Planeacion::productos_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
@@ -154,9 +159,9 @@ class VistaDocenteController extends Controller
             ->selectRaw("COUNT(CASE WHEN a.discapacidad = 2 THEN 1 END) AS estudiantes_discapacidad")
             ->first();
 
-        //dd($result);
+        //dd($subtemas_sesion);
         //return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas"));
-        return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas", "result"));
+        return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas", "result","ejes","factores"));
 
     }
 
