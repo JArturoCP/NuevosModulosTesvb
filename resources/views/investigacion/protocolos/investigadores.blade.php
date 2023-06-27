@@ -54,19 +54,30 @@
                                         <td>{{$investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados'}}</td>
                                         <td>Estudiante Colaborador</td>
                                         <td>
-                                            @if(($protocolo->asignacionEvaluacion == null && $investigador->id_rol != 3) || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
+                                            @if($protocolo->asignacionEvaluacion == null && $investigador->id_rol != 3)
                                                 <div class="row justify-content-center">
-                                                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
-                                                        @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 6 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==7 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==2)
+                                                    <form action="{{route('investigacion-g-protocolo.investigador-estudiante-destroy', $investigador->id_inv_estu)}}" method="POST" class="eliminar-investigador">
+                                                        @csrf
+                                                        <input type="hidden" value="{{$investigador->id_investigador}}" name="id_investigador">
+                                                        <button type="submit" class="btn btn-danger btn-sm mx-1" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                                    </form>
+                                                </div>
+                                            @endif
+                                                @if($protocolo->asignacionEvaluacion)
+                                                    @php
+                                                        $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                                                    @endphp
+
+                                                    @if($ultimaEvaluacion->id_resultado != 8 && $ultimaEvaluacion->id_resultado != 3 && $ultimaEvaluacion->id_resultado != 1 || $ultimaEvaluacion->id_resultado == 2)
+                                                        <div class="row justify-content-center">
                                                             <form action="{{route('investigacion-g-protocolo.investigador-estudiante-destroy', $investigador->id_inv_estu)}}" method="POST" class="eliminar-investigador">
                                                                 @csrf
                                                                 <input type="hidden" value="{{$investigador->id_investigador}}" name="id_investigador">
                                                                 <button type="submit" class="btn btn-danger btn-sm mx-1" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
                                                             </form>
-                                                        @endif
+                                                        </div>
                                                     @endif
-                                                </div>
-                                            @endif
+                                                @endif
                                         </td>
                                     </tr>
                                 @endforeach
@@ -76,7 +87,6 @@
                                     <td>Externo</td>
                                     <td>
                                         @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
-
                                             <div class="row justify-content-center">
                                                 <form action="{{route('investigacion-g-investigador-e.destroy', $investigador->id_investigadorexterno)}}" method="POST" class="eliminar-investigador-externo">
                                                     {{ csrf_field() }}

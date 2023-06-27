@@ -182,8 +182,8 @@
                         @php
                             $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
                         @endphp
-                        @if($ultimaEvaluacion->id_resultado!=8)
-                            <form action="{{ route('investigacion-r-estructura.resultadosestructura', $protocolo->id_protocolo) }}" method="POST" class="enviar-a-evaluacion">
+                        @if($ultimaEvaluacion->id_resultado!=8 && $ultimaEvaluacion->id_resultado!=3 && $ultimaEvaluacion->id_resultado != 1 )
+                            <form action="{{ route('investigacion-r-estructura.resultadosestructura', $protocolo->id_protocolo) }}" method="POST" class="">
                                 @csrf
                                 @if($protocolo->asignacionEvaluacion)
                                     <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion['id_asignaeva']}}">
@@ -217,11 +217,18 @@
                 <div class="card-footer {{--{{$protocolo->registroCmpleto ? '' : 'bg-gradient-danger'}}--}}">
                     <div class="justify-content-end row">
                         <!--Botones-->
-                        <a href="#" data-toggle = "modal" data-target = "#modal-tarjeta-tecnica-{{$protocolo->id_protocolo}}" title="Tarjeta Técnica" class="btn btn-light position-relative mx-1">
-                            <i class="fas fa-tasks"></i>
-                        </a>
-                        @include("investigacion.protocolos.tarjeta-tecnica")
-                        `
+                        @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                            @php
+                                $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                            @endphp
+                            @if($ultimaEvaluacion->id_resultado == 1  || $ultimaEvaluacion->id_resultado == 2)
+                                <a href="#" data-toggle = "modal" data-target = "#modal-tarjeta-tecnica-{{$protocolo->id_protocolo}}" title="Tarjeta Técnica" class="btn btn-light position-relative mx-1">
+                                    <i class="fas fa-tasks"></i>
+                                </a>
+                                @include("investigacion.protocolos.tarjeta-tecnica")
+                            @endif
+                        @endif
+
 
                         <a href="#" data-toggle = "modal" data-target = "#modal-productos-esperados-{{$protocolo->id_protocolo}}" title="Productos esperados" class="btn btn-success position-relative mx-1">
                             <i class="fas fa-bookmark text-light">
@@ -260,10 +267,14 @@
                                 'registro' => true])
 
                         <!--End componente documento-->
+
                         @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado = 2))
                             @if($protocolo->asignacionEvaluacion)
-                                @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 8 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)
-                                @else
+                                @php
+                                    $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                                @endphp
+
+                                @if($ultimaEvaluacion->id_resultado != 8 && $ultimaEvaluacion->id_resultado != 3 && $ultimaEvaluacion->id_resultado != 1 || $ultimaEvaluacion->id_resultado == 2)
                                     <a href="#" data-toggle = "modal" data-target = "#modal-edit-{{$protocolo->id_protocolo}}"  title="Editar" class="btn btn-success mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
                                     @include("investigacion.protocolos.edit")
                                     <form action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}" method="POST" class="eliminar-protocolo">

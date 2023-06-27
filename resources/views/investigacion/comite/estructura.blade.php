@@ -25,8 +25,10 @@
             </div>
                 <div >
                     <div class=" text-dark text-center">
+
                         <h3>EVALUACIÓN DE PROTOCOLOS DE INVESTIGACIÓN</h3>
                     </div>
+
                     @if ($errors->any())
                         <div class="alert alert-danger">
                             <ul>
@@ -80,7 +82,7 @@
                                 <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion["id_asignaeva"]}}">
                                 <table id="table-esctructura" class="table table-bordered">
                                     <thead>
-                                    <tr class="table-warning"><th></th>
+                                    <tr class="table-warning"><th>ASPECTOS A EVALUAR</th>
                                         @foreach($valor as $valore)
                                             <th>{{$valore->descripcion_v}}</th>
                                         @endforeach

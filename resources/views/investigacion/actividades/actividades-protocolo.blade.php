@@ -52,8 +52,13 @@
                         <span class="text-md mb-0 mr-3  text-secondary">$ {{$mes['monto_total_solicitado']}}</span>
                     </div>
                 </div>
-                @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
-                <div class="justify-content-end row m-2">
+                @if($protocolo->asignacionEvaluacion)
+                    @php
+                        $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                    @endphp
+
+                    @if($ultimaEvaluacion->id_resultado != 8 && $ultimaEvaluacion->id_resultado != 3 && $ultimaEvaluacion->id_resultado != 1  || $ultimaEvaluacion->id_resultado == 2)
+                        <div class="justify-content-end row m-2">
                         <button type="button"  data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-5">
                             <i class="fas fa-plus-circle"></i> Agregar Actividades
                         </button>
@@ -63,7 +68,20 @@
                             </button>
                             @include("investigacion.actividades.modal-actividades")
                         @endif
-
+                        </div>
+                    @endif
+                @endif
+                @if($protocolo->asignacionEvaluacion == null)
+                    <div class="justify-content-end row m-2">
+                        <button type="button"  data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-5">
+                            <i class="fas fa-plus-circle"></i> Agregar Actividades
+                        </button>
+                        @if(count($mes['actividades']) > 0)
+                            <button type="button"  data-toggle="modal" title="Actividades"  data-target="#modal-actividades-{{$mes['mes']}}" class="btn btn-primary btn-rounded btn-icon">
+                                <i class="fas fa-clipboard text-light"></i> Actividades
+                            </button>
+                            @include("investigacion.actividades.modal-actividades")
+                        @endif
                     </div>
                 @endif
 

@@ -24,18 +24,27 @@
                         <div class="card border-primary ">
                             <div class="card-body">
                                 <div class="row justify-content-end">
-                                        @if(($protocolo->asignacionEvaluacion == null))
-                                            @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
-                                                @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 6 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==7)
-                                                    <form action="{{route('investigacion-g-protprod.destroy', $producto->pivot->id_protprod)}}" method="POST" class="eliminar-investigador">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <input type="hidden" value="" name="id_investigador">
-                                                        <button type="submit" class="btn btn-danger btn-sm mx-1" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                                                    </form>
-                                                @endif
-                                            @endif
+                                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                                        @php
+                                            $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                                        @endphp
+                                        @if($ultimaEvaluacion->id_resultado != 8 && $ultimaEvaluacion->id_resultado != 3 && $ultimaEvaluacion->id_resultado != 1  || $ultimaEvaluacion->id_resultado == 2)
+                                            <form action="{{route('investigacion-g-protprod.destroy', $producto->pivot->id_protprod)}}" method="POST" class="eliminar-investigador">
+                                                @csrf
+                                                @method('DELETE')
+                                                <input type="hidden" value="" name="id_investigador">
+                                                <button type="submit" class="btn btn-danger btn-sm mx-1" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                            </form>
                                         @endif
+                                    @endif
+                                    @if($protocolo->asignacionEvaluacion == null)
+                                            <form action="{{route('investigacion-g-protprod.destroy', $producto->pivot->id_protprod)}}" method="POST" class="eliminar-investigador">
+                                                @csrf
+                                                @method('DELETE')
+                                                <input type="hidden" value="" name="id_investigador">
+                                                <button type="submit" class="btn btn-danger btn-sm mx-1" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                            </form>
+                                    @endif
                                 </div>
                                 <div class="h5 mb-0 mr-3 font-weight-bold text-800">{{$producto->descripcion_pe}}</div>
                                 <p class="mb-">Fecha de Entrega: {{date("d-m-Y",strtotime($producto->pivot->fecha))}}</p>
