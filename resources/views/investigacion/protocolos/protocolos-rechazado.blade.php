@@ -11,7 +11,7 @@
 
 @section('content')
 
-    <div class="col-sm-12 col-md-12 text-right mb-2">
+<!--    <div class="col-sm-12 col-md-12 text-right mb-2">
         @if($convocatoria == true)
             <div class="col-sm-12 col-md-12 text-right mb-2">
                 <button type="button" id="botonmodal_protocolo" data-toggle="modal" title="Agregar nuevo protocolo"  data-target="#modal-protocolo" class="btn btn-primary btn-rounded btn-icon">
@@ -19,10 +19,15 @@
                 </button>
             </div>
         @endif
-    </div>
+    </div>-->
 
     <div class="row content-wrapper">
         @foreach ($protocolos as $protocolo)
+            @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                @php
+                    $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                @endphp
+                @if($ultimaEvaluacion->id_resultado == 3)
             <div class="col-md-4 mb-5 ">
                 <div class="card card-user border-bottom-primary" >
                     <div  class="card-body" title="{{$protocolo->titulo}}">
@@ -289,6 +294,8 @@
                     </div>
                 </div>
             </div>
+                @endif
+            @endif
         @endforeach
     </div>
 

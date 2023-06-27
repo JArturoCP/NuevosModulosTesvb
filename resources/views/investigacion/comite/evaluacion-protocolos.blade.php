@@ -36,7 +36,7 @@
                         <div class="col-4">
                             <div class="card">
                                 <div class="card-header">
-                                    {{--@if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                                         @php
                                             $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
                                         @endphp
@@ -53,7 +53,7 @@
                                                 <i class="far fa-eye" title="Revision Evaluacion"></i>
                                             </a>
                                         @endif
-                                    @endif--}}
+                                    @endif
                                     <h5 class="text-primary">{{$protocolo->titulo}}</h5>
                                     <div class="card-body">
                                         <b>Línea</b><p>{{$protocolo->linea->descripcion_l}}</p>
@@ -66,7 +66,6 @@
                                                 @if($protocolo->asignacionEvaluacion->id_investigador==$investigador->id_investigador)
                                                     <b>Evaluador Responsable</b><p>{{$investigador->investigador->user->name ?? 'Sin registros'}}</p>
                                                 @endif
-
                                             @endif
                                     @endforeach
                                         {{--  <div class="col-12 d-flex justify-content-center">

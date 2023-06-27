@@ -349,7 +349,7 @@ class InvProtocoloController extends Controller
                 $datesEnd->push( $date->format("d-m-Y"));
         }
 
-        return view('investigacion.protocolos.index',
+        return view('investigacion.protocolos.protocolos-rechazado',
             [   'breadcrumbs' => $breadcrumbs,
                 'protocolos' => $protocolos,
                 'datosLineas'=>$datosLineas,
