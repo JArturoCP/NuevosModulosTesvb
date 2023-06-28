@@ -119,7 +119,7 @@
                                 <td colspan="4"></td>
                             </tr>
                         </tbody>
-                    </table>--}}
+                    </table>
 
 
 
@@ -290,6 +290,7 @@
 
                                                 </tbody>
                                             </table>
+                                            {{--
                                             @if(count($contenido) > 0 && isset($contenido[$subtema[0]->id_unidad]))
                                                 <table class="borde">
                                                     <tr class="borde">
@@ -332,7 +333,7 @@
                                                 </table>
 
                                             @endif
-
+                                            --}}
 
 
                                         </div>

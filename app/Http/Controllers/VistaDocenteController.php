@@ -77,7 +77,7 @@ class VistaDocenteController extends Controller
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
         $pp = Planeacion::proyectoPractica($id_temario, $grupo);
         $productos_sesion = Planeacion::productos_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
-        $subtemas_sesion = Planeacion::subtemas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
+        $subtemas_sesion = Planeacion::subtemas_sesion($id_temario, $periodo, session('id_carrera'), $grupo );
         $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         foreach($sesion as $ss){

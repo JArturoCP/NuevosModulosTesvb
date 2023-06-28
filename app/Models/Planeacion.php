@@ -23,7 +23,7 @@ class Planeacion extends Model
                 'id_carrera' => ($id_carrera),
                 'id_periodo' => ($id_periodo),
                 'id_temario' => ($id_temario),
-                'grupo' => ($grupo),
+                'grupo' => 1,
                 'id_personal' => ($id_docente)
             ]);
         }
@@ -61,7 +61,7 @@ class Planeacion extends Model
             ->join("gnral_horarios", "gnral_horarios.id_horario_profesor", "gnral_horas_profesores.id_horario_profesor")
             ->join("gnral_periodo_carreras", "gnral_periodo_carreras.id_periodo_carrera", "gnral_horarios.id_periodo_carrera")
             ->where("gnral_horarios.id_personal", $id_docente)
-            ->where("gnral_materias.id_materia", 1722)
+            ->where("gnral_materias.id_materia", 1772)
             ->where("gnral_periodo_carreras.id_periodo", $id_periodo)//24
             ->where("gnral_horas_profesores.grupo", 1)
             ->where("gnral_periodo_carreras.id_periodo_carrera", $id_periodo_carrera)//275
