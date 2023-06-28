@@ -111,7 +111,7 @@ class LoginController extends Controller
         //
         //dd($carrera);
         /*dd($docente->id_personal);*/
-        //$this->verificarPeriodo()
+        $this->verificarPeriodo();
 
         session(['id_docente' =>5,
             'id_periodo'=> 24,
