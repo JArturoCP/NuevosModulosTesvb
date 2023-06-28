@@ -113,8 +113,8 @@ class LoginController extends Controller
         /*dd($docente->id_personal);*/
         //$this->verificarPeriodo()
 
-        session(['id_docente' =>$docente->id_personal,
-            'id_periodo'=> $this->verificarPeriodo(),
+        session(['id_docente' =>5,
+            'id_periodo'=> 24,
             'id_carrera'=>2,
             'id_periodo_carrera'=>275]);
         Session::save();

@@ -126,7 +126,7 @@ class Planeacion extends Model
             ->where("plan_unidades.id_temario", $id_temario)
             ->where("plan_encabezado.id_periodo", $id_periodo)
             ->where("plan_encabezado.id_carrera", $id_carrera)
-            ->where("plan_encabezado.grupo", $grupo)
+            ->where("plan_encabezado.grupo",$grupo)
             ->select("plan_secuencia_didacticas.fecha_sesion" ,"plan_unidades.numero as unidad", "plan_secuencia_didacticas.id_secuencia")
             ->orderBy('fecha_sesion', 'asc')
             ->distinct()->get()->groupBy('unidad');
@@ -265,9 +265,9 @@ class Planeacion extends Model
                 "plan_unidades.competencia as competenciaG",
                 "plan_sistema_evaluacion.id_unidad",
                 "plan_sistema_evaluacion.grupo",
-                "plan_sistema_evaluacion.factor",
+                "plan_sistema_evaluacion.id_factor",
                 "plan_sistema_evaluacion.ponderacion",
-                "plan_sistema_evaluacion.eje")
+                "plan_sistema_evaluacion.id_eje")
             ->where("plan_unidades.id_temario", $id_temario)
             ->where("plan_sistema_evaluacion.grupo", $grupo)
             ->get()->groupBy('id_unidad');
