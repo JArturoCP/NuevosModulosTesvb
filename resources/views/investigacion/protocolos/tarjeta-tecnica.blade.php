@@ -50,11 +50,26 @@
                                 <td>{{count($protocolo->productosEsperados) ?? 'Sin datos registrados'}}</td>
                             </tr>
                             <tr>
-                            @foreach($protocolo->productosEsperados as $prode)
-                            <td>Productos esperados</td>
-                            <td>{{$prode->descripcion_pe}}</td>
-                        
-                            @endforeach
+                            
+                            <style>
+  .titulo-resaltado {
+    background-color: white;
+    font-weight: bold;
+    color: #515051;
+  }
+</style>
+
+<table>
+  <tr>
+    <th class="titulo-resaltado" colspan="2">Productos esperados</th>
+  </tr>
+  @foreach($protocolo->productosEsperados as $prode)
+    <tr>
+      <td>{{$prode->descripcion_pe}}</td>
+    </tr>
+  @endforeach
+</table>
+
                             </tr>
                         </tbody>
                     </table>
