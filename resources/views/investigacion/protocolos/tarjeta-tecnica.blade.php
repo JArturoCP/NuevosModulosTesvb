@@ -49,7 +49,15 @@
                                 <td>Numero de Productos Esperados</td>
                                 <td>{{count($protocolo->productosEsperados) ?? 'Sin datos registrados'}}</td>
                             </tr>
-
+                            <tr>
+                            @foreach($protocolo->productosEsperados as $prode)
+                            <td>Productos esperados</td>
+                            <td>{{$prode->descripcion_pe}}</td>
+                        
+                            @endforeach
+                            </tr>
+                        </tbody>
+                    </table>
                         </tbody>
                     </table>
 
