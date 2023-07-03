@@ -31,13 +31,10 @@
 
                     @if ($errors->any())
                         <div class="alert alert-danger">
-                            <ul>
-                                @foreach ($errors->all() as $error)
-                                    <li>{{ $error }}</li>
-                                @endforeach
-                            </ul>
+                            {{ $errors->first() }}
                         </div>
                     @endif
+
                 </div>
                 <div class="col-10 offset-1">
                     <div class="text-md text-primary mb-1">Título del Proyecto:
