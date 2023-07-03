@@ -16,17 +16,19 @@ class Planeacion extends Model
     protected function datos_mat_docente($id_temario, $id_periodo, $id_carrera, $id_docente, $grupo)
     {
         $prueba = PlanEncabezado::where(['id_temario'=>$id_temario,'id_periodo'=>$id_periodo,'id_personal'=>$id_docente,'grupo'=>$grupo])->first();
-        //  dd($id_temario);
+        //dd($id_docente);
         if ($prueba == null) {
             $prueba = PlanEncabezado::create([
                 'id_encabezado' => 0,
                 'id_carrera' => ($id_carrera),
                 'id_periodo' => ($id_periodo),
                 'id_temario' => ($id_temario),
-                'grupo' => 1,
-                'id_personal' => ($id_docente)
+                'grupo' => $grupo,
+                'id_personal' => $id_docente
             ]);
+
         }
+
         $datos_materia_docente = GnralMaterias::join("gnral_reticulas", "gnral_materias.id_reticula", "gnral_reticulas.id_reticula")
             ->join("gnral_materias_perfiles", "gnral_materias_perfiles.id_materia", "gnral_materias.id_materia")
             ->join("gnral_horas_profesores", "gnral_materias_perfiles.id_materia_perfil", "gnral_horas_profesores.id_materia_perfil")
@@ -41,6 +43,7 @@ class Planeacion extends Model
             ->where("gnral_periodos.id_periodo", $id_periodo)
             ->where(DB::raw('CONCAT(gnral_materias.id_semestre,"0",gnral_horas_profesores.grupo)'), $grupo)
             ->get();
+
         return $datos_materia_docente;
     }
     protected function fechas_no_laborales($id_docente, $id_periodo, $id_periodo_carrera)

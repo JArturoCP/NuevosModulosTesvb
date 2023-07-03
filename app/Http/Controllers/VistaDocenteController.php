@@ -62,21 +62,20 @@ class VistaDocenteController extends Controller
     {
         $periodo = session('id_periodo');
 
+
         //dd($periodo);
 
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia); // datos de materia
+
         $subtemas =PlanTemario::temas($temario->id_materia);
         $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo'));
+
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'),  session('id_docente'), $grupo);
         $fechas_no_laborales = Planeacion::fechas_no_laborales( session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));
-
-        //dd($vista_docente);
-
         $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
-
         $factores = gnral_factores::select("id_factor","desc_factor")->get()->pluck("desc_factor","id_factor");
         $ejes = gnral_ejes::all();
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);

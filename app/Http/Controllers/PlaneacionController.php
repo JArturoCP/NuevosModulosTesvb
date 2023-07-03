@@ -46,11 +46,7 @@ class PlaneacionController extends Controller
         ->get();
         return redirect()->back()->with(['sistema'=>true, 'id_unidad'=> $id_unidad, 'grupo'=>$grupo, 'unidad'=>$unidad, 'ponderacion' => $ponderacion]);
     }
-    protected function DeletesistemaEva(Request $request, $id_unidad, $grupo)
-    {
-        $Sistema_Eva_D = PlanTemario::find($id_unidad)->delete();
-        return redirect()->back();
-    }
+
     protected function fechaEva(Request $request,$id_unidad, $grupo){
         $unidad = PlanUnidade::findOrFail($id_unidad);
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));

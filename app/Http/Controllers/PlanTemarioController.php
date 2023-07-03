@@ -33,7 +33,9 @@ class PlanTemarioController extends Controller
         // $datos_materia = PlanTemario::datos_m('$id_materia');
         return view('plan-temarios.index', compact('planTemarios', 'gnral_materias'))
             ->with('i', (request()->input('page', 1) - 1) * $planTemarios->perPage());
+    dd($planTemarios);
     }
+
 
     /**
      * Show the form for creating a new resource.
