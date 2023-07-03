@@ -109,13 +109,27 @@
 
                                 <div class="text-dark m-sm-3">
                                     @foreach ($resultados as $resultado)
-                                        @if($resultado->id_resultado<=3)
-                                        <div class="form-check">
-                                            <input class="form-check-input" type="radio" name="resultado_final" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
-                                            <label class="form-check-label" for="flexRadioDefault1">
-                                                {{$resultado->descripcion_r}}
-                                            </label>
-                                        </div>
+                                        @php
+                                            $existeTipo2 = $protocolo->asignacionEvaluacion->evaluacion()->where('id_resultado', 2)->exists();
+                                        @endphp
+                                        @if ($existeTipo2)
+                                            @if(!in_array($resultado->id_resultado, [2, 4, 5, 6, 7, 8]))
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="resultado_final" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
+                                                    <label class="form-check-label" for="flexRadioDefault1">
+                                                        {{$resultado->descripcion_r}}
+                                                    </label>
+                                                </div>
+                                            @endif
+                                        @else
+                                            @if($resultado->id_resultado<=3)
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="resultado_final" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
+                                                    <label class="form-check-label" for="flexRadioDefault1">
+                                                        {{$resultado->descripcion_r}}
+                                                    </label>
+                                                </div>
+                                            @endif
                                         @endif
                                     @endforeach
                                         <div class="form-floating">

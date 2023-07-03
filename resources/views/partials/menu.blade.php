@@ -35,7 +35,6 @@
                 <a class="collapse-item" href="{{route('investigacion-g-protocolo.index')}}">Protocolos</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de Protocolos</a>
                 <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación de Protocolos</a>
-                <a class="collapse-item" href="{{route('investigacion-r-rechazados.rechazados')}}">Protocolos Rechazados</a>
                 <!-- <a class="collapse-item" href="{{route('investigacion-g-protprod.index')}}">Protprod</a> -->
                 <h6 class="collapse-header">Administración:</h6>
                 <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos</a>

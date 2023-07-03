@@ -52,12 +52,11 @@
                         <span class="text-md mb-0 mr-3  text-secondary">$ {{$mes['monto_total_solicitado']}}</span>
                     </div>
                 </div>
-                @if($protocolo->asignacionEvaluacion)
+                @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                     @php
                         $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
                     @endphp
-
-                    @if($ultimaEvaluacion->id_resultado != 8 && $ultimaEvaluacion->id_resultado != 3 && $ultimaEvaluacion->id_resultado != 1  || $ultimaEvaluacion->id_resultado == 2)
+                    @if($ultimaEvaluacion->id_resultado != 8 && $ultimaEvaluacion->id_resultado != 3 && $ultimaEvaluacion->id_resultado != 1 || $ultimaEvaluacion->id_resultado == 2)
                         <div class="justify-content-end row m-2">
                         <button type="button"  data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-5">
                             <i class="fas fa-plus-circle"></i> Agregar Actividades

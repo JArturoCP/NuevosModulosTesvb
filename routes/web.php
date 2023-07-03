@@ -36,7 +36,6 @@ Route::post('investigacion-g-protocolo/{investigacion_g_protocolo}', [App\Http\C
 
 Route::get('investigacion-r-resultados-estructura/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'resultadostabla'])->name('investigacion-r-resultados-estructura.evaluacionProtocolo');
 
-Route::get('investigacion-r-resultados-estructura', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'protocoloRechazado'])->name('investigacion-r-rechazados.rechazados');
 
 Route::get('investigacion-g-cronograma/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'cronograma'])->name('investigacion-g-cronograma.cronograma');
 
