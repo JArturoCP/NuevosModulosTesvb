@@ -93,7 +93,7 @@
                     <table class="table table-bordered">
 
                         <tr>
-                            <th colspan="9" class="borde" style="text-align: center">Analisis de Contexto.</th>
+                            <th colspan="9" class="borde" style="text-align: center;background-color: #D9D9D9">Analisis de Contexto.</th>
                         </tr>
                         <tbody>
 
@@ -447,30 +447,7 @@
             </div>
         </div>
     </div>
-        <script>
-            function agregarDatos() {
-                // Obtener los valores del formulario
-                var numeroEstudiantes = document.getElementById('numero_estudiantes').value;
-                var hombres = document.getElementById('hombres').value;
-                var mujeres = document.getElementById('mujeres').value;
-                var indiceAprovechamiento = document.getElementById('indice_aprovechamiento').value;
-                var estudiantesRepeticion = document.getElementById('estudiantes_repeticion').value;
-                var estudiantesEspecial = document.getElementById('estudiantes_especial').value;
-                var resultadosEvaluacion = document.getElementById('resultados_evaluacion').value;
 
-                // Mostrar los valores en la tabla
-                document.getElementById('mostrar_numero_estudiantes').textContent = numeroEstudiantes;
-                document.getElementById('mostrar_hombres').textContent = hombres;
-                document.getElementById('mostrar_mujeres').textContent = mujeres;
-                document.getElementById('mostrar_indice_aprovechamiento').textContent = indiceAprovechamiento;
-                document.getElementById('mostrar_estudiantes_repeticion').textContent = estudiantesRepeticion;
-                document.getElementById('mostrar_estudiantes_especial').textContent = estudiantesEspecial;
-                document.getElementById('mostrar_resultados_evaluacion').textContent = resultadosEvaluacion;
-
-                // Cerrar el modal
-                $('#myModal').modal('hide');
-            }
-        </script>
     @include('vista_docente.modal_fechas_disp')
     @include('vista_docente.modal_sistema_evaluacion')
     @include('vista_docente.modal_fechas_eva')

@@ -16,7 +16,7 @@ class Planeacion extends Model
     protected function datos_mat_docente($id_temario, $id_periodo, $id_carrera, $id_docente, $grupo)
     {
         $prueba = PlanEncabezado::where(['id_temario'=>$id_temario,'id_periodo'=>$id_periodo,'id_personal'=>$id_docente,'grupo'=>$grupo])->first();
-        //  dd($id_temario);
+        //dd($id_temario);
         if ($prueba == null) {
             $prueba = PlanEncabezado::create([
                 'id_encabezado' => 0,
@@ -43,7 +43,7 @@ class Planeacion extends Model
             ->get();
         return $datos_materia_docente;
     }
-    protected function fechas_no_laborales($id_docente, $id_periodo, $id_periodo_carrera)
+    protected function fechas_no_laborales($id_docente, $id_periodo, $id_periodo_carrera,$id_temario)
     {
 
 
@@ -61,7 +61,7 @@ class Planeacion extends Model
             ->join("gnral_horarios", "gnral_horarios.id_horario_profesor", "gnral_horas_profesores.id_horario_profesor")
             ->join("gnral_periodo_carreras", "gnral_periodo_carreras.id_periodo_carrera", "gnral_horarios.id_periodo_carrera")
             ->where("gnral_horarios.id_personal", $id_docente)
-            ->where("gnral_materias.id_materia", 1772)
+            ->where("gnral_materias.id_materia", $id_temario)
             ->where("gnral_periodo_carreras.id_periodo", $id_periodo)//24
             ->where("gnral_horas_profesores.grupo", 1)
             ->where("gnral_periodo_carreras.id_periodo_carrera", $id_periodo_carrera)//275
