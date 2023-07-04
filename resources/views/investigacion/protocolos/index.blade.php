@@ -68,6 +68,9 @@
                                                     <h5><span class="h2 p-2 text-white badge bg-secondary">Registro incompleto</span></h5>
                                                 @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 8)
                                                     <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                                                @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 9)
+                                                    <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">Reactivado</span></h5>
+                                                
                                                 @endif
                                             @else
 
@@ -141,6 +144,9 @@
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En correciones</span></h5>
                                             @elseif($ultimaEvaluacion->id_resultado == 8)
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                                            @elseif($ultimaEvaluacion->id_resultado == 9)
+                                                <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">Reactivado</span></h5>
+                                            
                                             @else
                                                 <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
                                             @endif
@@ -160,6 +166,9 @@
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En correciones</span></h5>
                                             @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 8)
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                                                @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 9)
+                                                <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">Reactivado</span></h5>
+                                            
                                             @else
                                                 <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
                                             @endif
@@ -371,8 +380,10 @@
                                                     <h5><span class="h2 p-2 text-white badge bg-secondary">Registro incompleto</span></h5>
                                                 @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 8)
                                                     <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
-                                                @endif
-                                            @else
+                                                @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 9)
+                                                    <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">Reactivado</span></h5>
+                                                                                                    @endif
+                                                @else
 
                                             @endif--}}
 
@@ -434,6 +445,9 @@
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En correciones</span></h5>
                                             @elseif($ultimaEvaluacion->id_resultado == 8)
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                                            @elseif($ultimaEvaluacion->id_resultado == 9)
+                                                <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">Reactivado</span></h5>
+                                            
                                             @else
                                                 <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
                                             @endif
@@ -654,6 +668,9 @@
                                                     <h5><span class="h2 p-2 text-white badge bg-secondary">Registro incompleto</span></h5>
                                                 @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 8)
                                                     <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                                                @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 9)
+                                                    <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">Reactivado</span></h5>
+                                                
                                                 @endif
                                             @else
 
@@ -717,6 +734,9 @@
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En correciones</span></h5>
                                             @elseif($ultimaEvaluacion->id_resultado == 8)
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                                            @elseif($ultimaEvaluacion->id_resultado == 9)
+                                                <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                                            
                                             @else
                                                 <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
                                             @endif
@@ -736,6 +756,9 @@
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En correciones</span></h5>
                                             @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 8)
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                                            @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 9)
+                                                <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">Reactivado</span></h5>
+                                            
                                             @else
                                                 <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
                                             @endif
@@ -937,6 +960,9 @@
                                                     <h5><span class="h2 p-2 text-white badge bg-secondary">Registro incompleto</span></h5>
                                                 @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 8)
                                                     <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                                                @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 9)
+                                                    <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">Reactivado</span></h5>
+                                                
                                                 @endif
                                             @else
 
@@ -1000,6 +1026,9 @@
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En correciones</span></h5>
                                             @elseif($ultimaEvaluacion->id_resultado == 8)
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                                            @elseif($ultimaEvaluacion->id_resultado == 9)
+                                                <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">Reactivado</span></h5>
+                                            
                                             @else
                                                 <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
                                             @endif
@@ -1019,6 +1048,9 @@
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En correciones</span></h5>
                                             @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 8)
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                                            @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 9)
+                                                <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">Reactivado</span></h5>
+                                            
                                             @else
                                                 <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
                                             @endif
@@ -1220,6 +1252,8 @@
                                                     <h5><span class="h2 p-2 text-white badge bg-secondary">Registro incompleto</span></h5>
                                                 @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 8)
                                                     <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                                                @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 9)
+                                                    <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
                                                 @endif
                                             @else
 
@@ -1283,6 +1317,8 @@
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En correciones</span></h5>
                                             @elseif($ultimaEvaluacion->id_resultado == 8)
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                                            @elseif($ultimaEvaluacion->id_resultado == 9)
+                                                <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">Reactivado</span></h5>
                                             @else
                                                 <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
                                             @endif
@@ -1302,6 +1338,8 @@
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En correciones</span></h5>
                                             @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 8)
                                                 <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">En evaluacion</span></h5>
+                                            @elseif($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 9)
+                                                <h5><span class="h2 p-2 text-white badge" style="background-color: #9c5f38">Reactivado</span></h5>
                                             @else
                                                 <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
                                             @endif
@@ -1391,7 +1429,20 @@
                                         @if($protocolo->asignacionEvaluacion)
                                             <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion['id_asignaeva']}}">
                                         @endif-->
-                                        <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Reactivar</i></button>
+                                        @if($convocatoria == false) 
+                                        <a href="/investigacion-g-convocatoria" id="reactivar" class="btn btn-primary">
+                                        <span class="text">Reactivar</span></a>   
+                                        
+                                        @else
+                                        <form action="{{ route('investigacion-g-convocatoria.protocoloReactivado', $protocolo->id_protocolo) }}" method="POST" class="reactivar">
+                                        @csrf
+                                        @if($protocolo->asignacionEvaluacion)
+                                        <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion['id_asignaeva']}}">
+                                        @endif
+                                        <button type="submit" class="btn text-white float-right mx-1 m-2" title="Reactivar" style="background-color:#6610f2;"><i class="fas">Reactivar</i></button>
+                                        </form>
+                                        @endif
+                                        
 <!--                                    </form>-->
 
                                     <!--                <button type="submit" id="table-esctructura" class="btn btn-primary">
@@ -1627,6 +1678,21 @@
             confirmButtonColor: '#3085d6',
             cancelButtonColor: '#d33',
             confirmButtonText: 'Enviar'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                this.submit();
+            }
+        })
+    });
+    $('.reactivar').submit(function(e){
+        e.preventDefault();
+        Swal.fire({
+            title: '¿Esta seguro de Reenviar su protocolo?',
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Reactivar'
         }).then((result) => {
             if (result.isConfirmed) {
                 this.submit();

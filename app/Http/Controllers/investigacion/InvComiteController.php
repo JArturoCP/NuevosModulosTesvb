@@ -229,6 +229,19 @@ class InvComiteController extends Controller
         Toastr::success('Protocolo enviado correctamente', 'Exito');
         return redirect()->route('investigacion-g-protocolo.index');
     }
+    public function protocoloReactivado(Request $request, InvProtocolo $investigacion_g_protocolo){
+        // dd("hola");
+        //dd($investigacion_g_protocolo->id_protocolo);
+        //protocolos->Asignaevaluaciones->evaluaciones->aspectoeval->valores
+        $evaluacione = InvEvaluacion::firstOrCreate([
+            'id_asignaeva' => $request->campo_oculto,
+            'id_resultado' => 9,
+            'comentario' => "El Protocolo a Sido Reactivado Para Su Edicion",
+            'fecha' => now()]);
+
+        Toastr::success('Protocolo enviado correctamente', 'Exito');
+        return redirect()->route('investigacion-g-protocolo.index');
+    }
 
     public function convocatoriaTerminada(Request $request, InvProtocolo $investigacion_g_protocolo){
         // dd("hola");
