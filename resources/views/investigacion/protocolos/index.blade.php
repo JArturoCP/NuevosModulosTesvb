@@ -224,7 +224,7 @@
                                                 @endif
 
 
-                                                <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
+                                                <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="enviar-a-evaluacion">Enviar</i></button>
                                             </form>
                                         @endif
                                         {{--@if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
@@ -792,7 +792,7 @@
                                             $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
                                         @endphp
                                         @if($ultimaEvaluacion->id_resultado!=8 && $ultimaEvaluacion->id_resultado!=3 && $ultimaEvaluacion->id_resultado != 1 )
-                                            <form action="{{ route('investigacion-r-estructura.resultadosestructura', $protocolo->id_protocolo) }}" method="POST" class="">
+                                            <form action="{{ route('investigacion-r-estructura.resultadosestructura', $protocolo->id_protocolo) }}" method="POST" class="enviar-a-evaluacion">
                                                 @csrf
                                                 @if($protocolo->asignacionEvaluacion)
                                                     <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion['id_asignaeva']}}">

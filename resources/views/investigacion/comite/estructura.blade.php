@@ -31,7 +31,7 @@
 
                     @if ($errors->any())
                         <div class="alert alert-danger">
-                            {{ $errors->first() }}
+                            {{$errors->first()}}
                         </div>
                     @endif
 
@@ -57,7 +57,6 @@
                                 <i class="far fa-calendar-alt"></i>
                             </a>
                             <!--Componente documento-->
-
                                {{----}} @include('investigacion.componentes.documentos',
                                      ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
                                          'propietario_id' => $protocolo->id_protocolo,
@@ -65,7 +64,6 @@
                                          'propietario' => $protocolo,
                                          'evaluacion' => true])
                             <!--End componente documento-->
-
                         </div>
                     </div>
                 </div>
@@ -87,15 +85,13 @@
                                         <th>COMENTARIOS</th>
                                     </tr></thead>
                                     <tbody >
+
                                     @foreach ($aspectos as $aspecto)
                                         <tr>
                                             <td>{{ $aspecto->descripcion_a }}</td>
                                             @foreach($valor as $valore)
                                                 <td> <label class="form-check-label" ><input class="form-check-input-center" type="radio" name="aspecto[{{$aspecto->id_aspecto}}]"  value="{{$valore->id_valor}}" {{old("aspecto.".$aspecto->id_aspecto)==$valore->id_valor ? 'checked' : ''}}></label></td>
                                             @endforeach
-                                            @foreach($aspeval as $aspev)
-                                            @endforeach
-
                                             <td> <label class="form-label"><textarea class="form-control" type="text"  name="comentario[{{$aspecto->id_aspecto}}]" >{{old("comentario.".$aspecto->id_aspecto)}}</textarea></label></td>
                                         </tr>
                                     @endforeach

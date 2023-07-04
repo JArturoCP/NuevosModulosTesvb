@@ -199,6 +199,9 @@ class InvComiteController extends Controller
 
     public function estructura(Request $request, InvProtocolo $investigacion_g_protocolo){
        // dd("hola");
+
+
+
         $evaluacion = InvEvaluacion::all();
         $resultados = InvResultado::all();
         $aspeval = InvAspeval::all();
@@ -239,8 +242,7 @@ class InvComiteController extends Controller
             'id_resultado' => 3,
             'comentario' => "El protocolo se Rechazo por termino de convocatoria",
             'fecha' => now()]);
-
-        Toastr::success('La convocatoria termino el protocolo fue rechazado', 'Advertencia');
+        Toastr::warning('La convocatoria termino el protocolo fue rechazado', 'Advertencia');
     }
     public function resultadostabla(Request $request, InvProtocolo $investigacion_g_protocolo){
         // dd("hola");

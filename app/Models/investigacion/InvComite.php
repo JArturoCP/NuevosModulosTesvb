@@ -21,6 +21,9 @@ class InvComite extends Model
         'vigencia_inicio'=>'required',
         'vigencia_fin'=>'required',
     ];
+    /*static $dato=[
+        'id_valor'=>'required',
+    ];*/
     public function datos()
     {
         //return $this->hasOne();
