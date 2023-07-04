@@ -46,9 +46,18 @@ class Planeacion extends Model
     protected function fechas_no_laborales($id_docente, $id_periodo, $id_periodo_carrera,$id_temario)
     {
 
+        //$startDate = DB::table('gnral_periodos')
+          //  ->select('fecha_inicio')
+            //->where('id_periodo', $id_periodo)
+            //->get();
+        //$endDate = DB::table('gnral_periodos')
+            ///->select('fecha_termino')
+            //->where('id_periodo', $id_periodo)
+            //->get();
 
-        $startDate = Carbon::createFromFormat('d-m-Y', '01-09-2021');
-        $endDate = Carbon::createFromFormat('d-m-Y', '14-01-2022');
+        //dd($startDate);
+        $startDate = Carbon::createFromFormat('d-m-Y', '01-09-2023');
+        $endDate = Carbon::createFromFormat('d-m-Y', '14-01-2024');
 
 
 
