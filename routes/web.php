@@ -48,7 +48,7 @@ Route::post('investigacion-g-protocolo/investigador/{investigacion_g_protocolo}'
 Route::post('investigacion-g-protocolo/investigador-estudiante/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorestudiante'])->name('investigacion-g-protocolo.investigadorestudiante');
 Route::post('investigacion-g-protocolo/investigador-destroy/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorDestroy'])->name('investigacion-g-protocolo.investigador-destroy');
 Route::post('investigacion-g-protocolo/investigador-estudiante-destroy/{id_inv_estu}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorestudianteDestroy'])->name('investigacion-g-protocolo.investigador-estudiante-destroy');
-
+Route::post('investigacion-g-convocatoria.protocoloReactivado/{investigacion_g_protocolo}',[App\Http\Controllers\Investigacion\InvComiteController::class,'protocoloReactivado'])->name('investigacion-g-convocatoria.protocoloReactivado');
 
 
 //Investigacion Controller
