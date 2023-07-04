@@ -106,7 +106,7 @@
                                             $existeTipo2 = $protocolo->asignacionEvaluacion->evaluacion()->where('id_resultado', 2)->exists();
                                         @endphp
                                         @if ($existeTipo2)
-                                            @if(!in_array($resultado->id_resultado, [2, 4, 5, 6, 7, 8]))
+                                            @if(!in_array($resultado->id_resultado, [2, 4, 5, 6, 7, 8,9]))
                                                 <!--mensaje-->
                                                 <div class="form-check">
                                                     <input class="form-check-input" type="radio" name="resultado_final" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
