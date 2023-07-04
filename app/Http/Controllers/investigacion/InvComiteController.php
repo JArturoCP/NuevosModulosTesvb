@@ -223,12 +223,24 @@ class InvComiteController extends Controller
         $evaluacione = InvEvaluacion::firstOrCreate([
             'id_asignaeva' => $request->campo_oculto,
             'id_resultado' => 8,
-            'comentario' =>'',
             'comentario' => "",
             'fecha' => now()]);
 
         Toastr::success('Protocolo enviado correctamente', 'Exito');
         return redirect()->route('investigacion-g-protocolo.index');
+    }
+
+    public function convocatoriaTerminada(Request $request, InvProtocolo $investigacion_g_protocolo){
+        // dd("hola");
+        //dd($investigacion_g_protocolo->id_protocolo);
+        //protocolos->Asignaevaluaciones->evaluaciones->aspectoeval->valores
+        $evaluacione = InvEvaluacion::firstOrCreate([
+            'id_asignaeva' => $request->campo_oculto,
+            'id_resultado' => 3,
+            'comentario' => "El protocolo se Rechazo por termino de convocatoria",
+            'fecha' => now()]);
+
+        Toastr::success('La convocatoria termino el protocolo fue rechazado', 'Advertencia');
     }
     public function resultadostabla(Request $request, InvProtocolo $investigacion_g_protocolo){
         // dd("hola");

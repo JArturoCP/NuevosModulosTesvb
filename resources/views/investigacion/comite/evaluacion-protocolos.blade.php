@@ -33,10 +33,15 @@
                 @endif
 
                 @foreach($protocolos as $protocolo)
+                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                        @php
+                            $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                        @endphp
+                        @if($ultimaEvaluacion->id_resultado==8)
                         <div class="col-4">
                             <div class="card">
                                 <div class="card-header">
-                                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                                    {{--@if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                                         @php
                                             $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
                                         @endphp
@@ -53,7 +58,7 @@
                                                 <i class="far fa-eye" title="Revision Evaluacion"></i>
                                             </a>
                                         @endif
-                                    @endif
+                                    @endif--}}
                                     <h5 class="text-primary">{{$protocolo->titulo}}</h5>
                                     <div class="card-body">
                                         <b>Línea</b><p>{{$protocolo->linea->descripcion_l}}</p>
@@ -151,6 +156,8 @@
                                 </div>
                             </div>
                         </div>
+                        @endif
+                    @endif
                 @endforeach
             </div>
         </div>

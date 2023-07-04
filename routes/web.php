@@ -34,6 +34,8 @@ Route::post('investigacion-r-estructura/{investigacion_g_protocolo}', [App\Http\
 
 Route::post('investigacion-g-protocolo/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'resultadosestructura'])->name('investigacion-r-estructura.resultadosestructura');
 
+/*Route::post('investigacion-g-protocolo/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'convocatoriaTerminada'])->name('investigacion-r-estructura.convocatoriaTerminada');*/
+
 Route::get('investigacion-r-resultados-estructura/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'resultadostabla'])->name('investigacion-r-resultados-estructura.evaluacionProtocolo');
 
 
