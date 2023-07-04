@@ -16,17 +16,18 @@ class Planeacion extends Model
     protected function datos_mat_docente($id_temario, $id_periodo, $id_carrera, $id_docente, $grupo)
     {
         $prueba = PlanEncabezado::where(['id_temario'=>$id_temario,'id_periodo'=>$id_periodo,'id_personal'=>$id_docente,'grupo'=>$grupo])->first();
-        //dd($id_temario);
         if ($prueba == null) {
             $prueba = PlanEncabezado::create([
                 'id_encabezado' => 0,
                 'id_carrera' => ($id_carrera),
                 'id_periodo' => ($id_periodo),
                 'id_temario' => ($id_temario),
-                'grupo' => 1,
-                'id_personal' => ($id_docente)
+                'grupo' => $grupo,
+                'id_personal' => $id_docente
             ]);
+
         }
+
         $datos_materia_docente = GnralMaterias::join("gnral_reticulas", "gnral_materias.id_reticula", "gnral_reticulas.id_reticula")
             ->join("gnral_materias_perfiles", "gnral_materias_perfiles.id_materia", "gnral_materias.id_materia")
             ->join("gnral_horas_profesores", "gnral_materias_perfiles.id_materia_perfil", "gnral_horas_profesores.id_materia_perfil")
@@ -41,23 +42,19 @@ class Planeacion extends Model
             ->where("gnral_periodos.id_periodo", $id_periodo)
             ->where(DB::raw('CONCAT(gnral_materias.id_semestre,"0",gnral_horas_profesores.grupo)'), $grupo)
             ->get();
+
         return $datos_materia_docente;
     }
-    protected function fechas_no_laborales($id_docente, $id_periodo, $id_periodo_carrera,$id_temario)
+
+    protected function fechas_no_laborales($id_docente, $id_periodo, $id_periodo_carrera,$id_temario,$grupo)
     {
 
-        //$startDate = DB::table('gnral_periodos')
-          //  ->select('fecha_inicio')
-            //->where('id_periodo', $id_periodo)
-            //->get();
-        //$endDate = DB::table('gnral_periodos')
-            ///->select('fecha_termino')
-            //->where('id_periodo', $id_periodo)
-            //->get();
+
 
         //dd($startDate);
         $startDate = Carbon::createFromFormat('d-m-Y', '01-09-2023');
         $endDate = Carbon::createFromFormat('d-m-Y', '14-01-2024');
+
 
 
 
@@ -72,7 +69,7 @@ class Planeacion extends Model
             ->where("gnral_horarios.id_personal", $id_docente)
             ->where("gnral_materias.id_materia", $id_temario)
             ->where("gnral_periodo_carreras.id_periodo", $id_periodo)//24
-            ->where("gnral_horas_profesores.grupo", 1)
+            ->where("gnral_horas_profesores.grupo", $grupo)
             ->where("gnral_periodo_carreras.id_periodo_carrera", $id_periodo_carrera)//275
             ->select("hrs_semanas.dia")
             ->get()->pluck("dia"));
@@ -81,6 +78,7 @@ class Planeacion extends Model
             if (!$date->isWeekend() && $diasClase->contains($date->locale('es_ES')->dayName) && !$noLaborables->contains($date->toDateString()))
                 $days->push(Carbon::createFromFormat('Y-m-d', $date->toDateString())->format('d-m-Y'));
         });
+
         return $days;
     }
     protected function actividades_sesion($id_temario, $id_periodo, $id_carrera, $grupo){

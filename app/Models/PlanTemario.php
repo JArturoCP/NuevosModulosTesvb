@@ -96,6 +96,7 @@ class PlanTemario extends Model
             ->where("plan_temarios.id_temario", $id_temario)
             ->where(DB::raw('CONCAT(gnral_materias.id_semestre,"0",gnral_horas_profesores.grupo'), $id_periodo)
             ->get();
+        dd($datos_materia_docente);
         return $datos_materia_docente;
     }
 }

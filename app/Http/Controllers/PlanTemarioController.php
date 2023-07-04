@@ -33,7 +33,9 @@ class PlanTemarioController extends Controller
         // $datos_materia = PlanTemario::datos_m('$id_materia');
         return view('plan-temarios.index', compact('planTemarios', 'gnral_materias'))
             ->with('i', (request()->input('page', 1) - 1) * $planTemarios->perPage());
+    dd($planTemarios);
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -127,6 +129,7 @@ class PlanTemarioController extends Controller
         $unidades = PlanTemario::temas($id_materia);
         $planUnidades = PlanUnidade::porMat($id_materia); // este metodo no retorna nada, la descripcion del mismo dice, aun no sabemos que hace XD
 
+       // dd($datos_mat);
 
         //return redirect()->route('plan-temarios.  mario')->with(["datos_materia" => $datos_mat, "unidades" => $planUnidades]);
         return view("plan-temarios.show_temario", compact("datos_mat","planUnidades", "unidades"))->with(['showReferencias'=> true]);

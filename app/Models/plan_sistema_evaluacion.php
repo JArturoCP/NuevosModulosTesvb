@@ -14,7 +14,7 @@ class plan_sistema_evaluacion extends Model
 
     public function getFactores()
     {
-        return $this->hasMany(gnral_factores::class,'id_factor','id_factor');
+        return $this->hasMany(gnral_factores::class,'id_factor','factor');
     }
     public function getEjes()
     {
