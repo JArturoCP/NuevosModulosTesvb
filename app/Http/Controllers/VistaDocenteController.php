@@ -53,7 +53,7 @@ class VistaDocenteController extends Controller
         $materiasGrup = $materias->groupBy('descripcion');
         //return compact("vista_docente", "materias_docente", "materias", "materiasGrup");
         //return $materias_docente;
-        //dd($planEncabezado);
+       // dd($materias_docente);
         return view("vista_docente.planear", compact("vista_docente", "materias", "materias_docente"));
     }
 
@@ -62,20 +62,21 @@ class VistaDocenteController extends Controller
     {
         $periodo = session('id_periodo');
 
-
         //dd($periodo);
 
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia); // datos de materia
-
         $subtemas =PlanTemario::temas($temario->id_materia);
         $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo'));
-
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'),  session('id_docente'), $grupo);
-        $fechas_no_laborales = Planeacion::fechas_no_laborales( session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));
+        $fechas_no_laborales = Planeacion::fechas_no_laborales( session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),$id_temario,$grupo);
+
+
+
         $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
+
         $factores = gnral_factores::select("id_factor","desc_factor")->get()->pluck("desc_factor","id_factor");
         $ejes = gnral_ejes::all();
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
@@ -143,7 +144,7 @@ class VistaDocenteController extends Controller
             //$planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         }
 
-        // dd("ok");
+
         $result = DB::table('eva_carga_academica AS e')
             ->join('gnral_alumnos AS a', 'e.id_alumno', '=', 'a.id_alumno')
             ->where('e.id_periodo', $periodo)
@@ -157,9 +158,6 @@ class VistaDocenteController extends Controller
             ->selectRaw("COUNT(CASE WHEN e.id_tipo_curso = 3 THEN 1 END) AS estudiantes_especial")
             ->selectRaw("COUNT(CASE WHEN a.discapacidad = 2 THEN 1 END) AS estudiantes_discapacidad")
             ->first();
-
-        //dd($subtemas_sesion);
-        //return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas"));
         return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas", "result","ejes","factores"));
 
     }

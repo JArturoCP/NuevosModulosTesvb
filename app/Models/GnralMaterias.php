@@ -68,7 +68,7 @@ class GnralMaterias extends Model
            // ->join("gnral_periodos", "gnral_periodos.id_periodo", "gnral_periodo_carreras.id_periodo")
            // ->join("gnral_carreras", "gnral_carreras.id_carrera", "gnral_periodo_carreras.id_carrera")
             ->join("plan_temarios", "gnral_materias.id_materia", "plan_temarios.id_materia")
-            ->select("gnral_horarios.id_personal", "gnral_materias.nombre as materia", DB::raw('CONCAT(gnral_materias.id_semestre,"0",gnral_horas_profesores.grupo) as grupo'),"gnral_reticulas.clave","gnral_periodo_carreras.id_periodo", "plan_temarios.id_temario")
+            ->select("gnral_horarios.id_personal", "gnral_materias.nombre as materia", DB::raw('CONCAT(gnral_materias.id_semestre,"0",gnral_horas_profesores.grupo) as grupo'),"gnral_reticulas.clave","gnral_periodo_carreras.id_periodo", "plan_temarios.id_temario",'gnral_materias.id_materia')
             ->where("gnral_horarios.id_personal", $id_docente) //En esta parte de la consulta se reestringue las materias que solo estan autorizadas para cada docente
             ->where("gnral_periodo_carreras.id_carrera",$id_carrera)//47
             ->where("gnral_periodo_carreras.id_periodo", $id_periodo)

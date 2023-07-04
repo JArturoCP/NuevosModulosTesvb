@@ -333,12 +333,6 @@
                                                     @endforeach
                                                 </table>
                                             @endif
-<<<<<<< HEAD
-=======
-
-
->>>>>>> 40b5534dcf8396521027f081d7cd8940c72d8b1e
-
                                         </div>
                                             @if(!(isset($pp[$subtema[0]->id_unidad]) && count($pp) > 0))
                                                 <div style="text-align: center; padding: 10px;" >

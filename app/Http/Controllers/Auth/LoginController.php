@@ -102,19 +102,10 @@ class LoginController extends Controller
         /*dd("okey");*/
         $user = auth()->user();
         $docente = GnralPersonal::where('tipo_usuario',$user->id)->first();
-        // Obtener las materias asignadas al personal
-        //$materiasAsignadas = GnralMateriasPerfil::where('id_personal', $docente->id_personal)->pluck('id_materia');
-
-        // Consultar la carrera a la que pertenecen las materias asignadas
-        //$carrera = Carreras::whereIn('id_materia', $materiasAsignadas)->first();
-        //
-        //
-        //dd($carrera);
-        /*dd($docente->id_personal);*/
         //$this->verificarPeriodo();
 
         session(['id_docente' =>$docente->id_personal,
-            'id_periodo'=> $this->verificarPeriodo(),
+            'id_periodo'=> 24,
             'id_carrera'=>2,
             'id_periodo_carrera'=>315]);
         Session::save();

@@ -44,12 +44,12 @@ class PlanEncabezado extends Model
         return $materias;
     }
 
-    protected function materias_sem()
+    protected function materias_sem($id_reticula)
     {
 
         $datos = GnralMaterias::join("gnral_reticulas", "gnral_materias.id_reticula", "gnral_reticulas.id_reticula")
             ->join("gnral_semestres", "gnral_materias.id_semestre", "gnral_semestres.id_semestre")
-            ->where("gnral_reticulas.id_reticula", 12)
+            ->where("gnral_reticulas.id_reticula", $id_reticula)
             ->select("gnral_semestres.id_semestre", "gnral_semestres.descripcion", "gnral_materias.id_materia",
                 "gnral_materias.nombre")
             ->orderBy("gnral_semestres.id_semestre", "asc")

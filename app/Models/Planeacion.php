@@ -16,11 +16,6 @@ class Planeacion extends Model
     protected function datos_mat_docente($id_temario, $id_periodo, $id_carrera, $id_docente, $grupo)
     {
         $prueba = PlanEncabezado::where(['id_temario'=>$id_temario,'id_periodo'=>$id_periodo,'id_personal'=>$id_docente,'grupo'=>$grupo])->first();
-<<<<<<< HEAD
-        //dd($id_docente);
-=======
-        //dd($id_temario);
->>>>>>> 40b5534dcf8396521027f081d7cd8940c72d8b1e
         if ($prueba == null) {
             $prueba = PlanEncabezado::create([
                 'id_encabezado' => 0,
@@ -50,12 +45,12 @@ class Planeacion extends Model
 
         return $datos_materia_docente;
     }
-    protected function fechas_no_laborales($id_docente, $id_periodo, $id_periodo_carrera,$id_temario)
+
+    protected function fechas_no_laborales($id_docente, $id_periodo, $id_periodo_carrera,$id_temario,$grupo)
     {
 
-
-        $startDate = Carbon::createFromFormat('d-m-Y', '01-09-2021');
-        $endDate = Carbon::createFromFormat('d-m-Y', '14-01-2022');
+        $startDate = Carbon::createFromFormat('d-m-Y', '01-09-2023');
+        $endDate = Carbon::createFromFormat('d-m-Y', '14-01-2023');
 
 
 
@@ -70,7 +65,7 @@ class Planeacion extends Model
             ->where("gnral_horarios.id_personal", $id_docente)
             ->where("gnral_materias.id_materia", $id_temario)
             ->where("gnral_periodo_carreras.id_periodo", $id_periodo)//24
-            ->where("gnral_horas_profesores.grupo", 1)
+            ->where("gnral_horas_profesores.grupo", $grupo)
             ->where("gnral_periodo_carreras.id_periodo_carrera", $id_periodo_carrera)//275
             ->select("hrs_semanas.dia")
             ->get()->pluck("dia"));
@@ -79,6 +74,7 @@ class Planeacion extends Model
             if (!$date->isWeekend() && $diasClase->contains($date->locale('es_ES')->dayName) && !$noLaborables->contains($date->toDateString()))
                 $days->push(Carbon::createFromFormat('Y-m-d', $date->toDateString())->format('d-m-Y'));
         });
+
         return $days;
     }
     protected function actividades_sesion($id_temario, $id_periodo, $id_carrera, $grupo){
