@@ -13,10 +13,12 @@ use App\Models\general\GnralPersonal;
 use App\Models\general\GnralAlumno;
 use App\Models\investigacion\InvInvestigador;
 use App\Models\investigacion\InvInvestigadorexterno;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
+    use HasRoles;
     /**
      * The attributes that are mass assignable.
      *

@@ -11,6 +11,15 @@
 
 @section('content')
 
+@role('admin')
+<p>Este comentario solo lo puede ver un administrador</p>
+@endrole
+@role('investigador')
+<p>Este comentario solo lo puede ver el investigador</p>
+@endrole
+@role('comite')
+<p>Este comentario solo lo puede cer alguien del comite</p>
+@endrole
     <ul class="nav nav-pills">
         <li class="nav-item">
             <a class="nav-link active" data-toggle="pill" href="#tabRegistroProtocolo">Registro protocolos</a>
@@ -31,6 +40,7 @@
             <a class="nav-link" data-toggle="pill" href="#tabProtocoloReactivados">Reactivados</a>
         </li>
     </ul>
+
 <!--Tab Panes-->
     <div class="tab-content">
         <div class="tab-pane container active" id="tabRegistroProtocolo">
