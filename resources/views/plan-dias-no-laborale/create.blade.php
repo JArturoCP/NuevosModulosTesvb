@@ -22,12 +22,13 @@
                                                     {!! $errors->first('fecha', '<div class="invalid-feedback">:message</p>') !!}
                                                 </div>
                                                 <div class="form-group">
-                                                    {{ Form::label('id_periodo') }}
-                                                    <input type="text" name="id_periodo" class="form-control{{$errors->has('id_periodo') ? ' is-invalid' : ''}}" placeholder="Periodo">
-
-                                                    {!! $errors->first('id_periodo', '<div class="invalid-feedback">:message</p>') !!}
+                                                    {{ Form::label('id_periodo', 'Periodo') }}
+                                                    <select name="id_periodo" class="form-control">
+                                                        @foreach ($periodos as $periodo)
+                                                            <option value="{{ $periodo->id_periodo }}">{{ $periodo->periodo }}</option>
+                                                        @endforeach
+                                                    </select>
                                                 </div>
-
                                             </div>
                                         </div>
                             </div>

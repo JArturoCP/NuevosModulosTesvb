@@ -12,7 +12,13 @@ use Illuminate\Support\Facades\DB;
 
 class RolController extends Controller
 {
-
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Rol|Crear-Rol|Editar-Rol|Borrar-Rol',['only' => ['index']]);
+        $this->middleware('permission:Crear-Rol', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Rol', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Rol', ['only' => ['destroy']]);
+    }
     /**
      * Display a listing of the resource.
      *

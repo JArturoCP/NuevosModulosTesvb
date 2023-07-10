@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Gnra_Jefes_Periodos;
 use App\Models\GnralMateriasPerfil;
+use App\Models\GnralPeriodoCarreras;
 use App\Models\GnralPeriodo;
 use App\Models\GnralPersonal;
+use App\Models\GnralHorarios;
 use App\Providers\RouteServiceProvider;
 use Carbon\Carbon;
 use Illuminate\Foundation\Auth\AuthenticatesUsers;
@@ -98,16 +101,27 @@ class LoginController extends Controller
             ->first();
         return($periodo->id_periodo);
     }
+
     private function createSessions(){
-        /*dd("okey");*/
         $user = auth()->user();
         $docente = GnralPersonal::where('tipo_usuario',$user->id)->first();
-        //$this->verificarPeriodo();
+
+        $idCarrera = Gnra_Jefes_Periodos::where('id_periodo', $this->verificarPeriodo())
+            ->where('id_personal', $docente->id_personal)
+            ->value('id_carrera');
+
+
+        $idPeriodoCarrera = GnralPeriodoCarreras::select('id_periodo_carrera')
+            ->where('id_periodo', $this->verificarPeriodo())
+            ->where('id_carrera', $idCarrera)
+            ->get();
+
+
 
         session(['id_docente' =>$docente->id_personal,
-            'id_periodo'=> 24,
-            'id_carrera'=>2,
-            'id_periodo_carrera'=>315]);
+            'id_periodo'=> $this->verificarPeriodo(),
+            'id_carrera'=>$idCarrera,
+            'id_periodo_carrera'=>$idPeriodoCarrera]);
         Session::save();
     }
 }

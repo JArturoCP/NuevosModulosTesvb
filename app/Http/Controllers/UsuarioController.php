@@ -15,6 +15,7 @@ use Illuminate\Support\Arr;
 
 class UsuarioController extends Controller
 {
+
     /**
      * Display a listing of the resource.
      *

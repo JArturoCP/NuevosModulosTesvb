@@ -26,19 +26,20 @@ Route::get('/', function () {
 Auth::routes();
 Route::group(['middleware' => ['web']], function () {
     Route::resource("roles",RolController::class);
+    Route::resource("dias_vacaciones",PlanDiasVacacionesController::class);
     Route::resource("usuarios",UsuarioController::class);
-Route::resource('plan-dias-no-laborale', PlanDiasNoLaboraleController::class);
+    Route::resource('fecha_calificacion',PlanPaseCalController::class);Route::resource('plan-dias-no-laborale', PlanDiasNoLaboraleController::class);
 Route::resource('plan-productos', PlanProductoController::class);
 Route::resource('plan-encabezado', PlanEncabezadoController::class);
 Route::resource('reticulas',ReticulaController::class);
 Route::resource('vista_docentes',VistaDocenteController::class);
 Route::resource('factores',FactoresController::class);
+Route::resource('fecha_calificacion',PlanPaseCalController::class);
 Route::resource('plan-temarios', PlanTemarioController::class);
 Route::resource('plan-unidades', PlanUnidadeController::class);
 Route::resource('plan-subtemas', PlanSubtemaController::class);
 Route::resource('plan-sec-did', PlanSecuenciaDidacticaController::class);
 Route::resource('ejes', GnralEjesController::class);
-Route::resource('Analisis_contexto', gnral_analisisController::class);
 Route::get('/home', [HomeController::class, 'index'])->name('home');
 Route::get("get_materias/{id_reticula}", [\App\Http\Controllers\ReticulaController::class, 'getMaterias']);
 Route::get("getDatos_materia", [\App\Http\Controllers\PlanTemarioController::class, 'getDatos']);
