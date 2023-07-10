@@ -52,8 +52,8 @@ class Planeacion extends Model
 
 
         //dd($startDate);
-        $startDate = Carbon::createFromFormat('d-m-Y', '01-09-2023');
-        $endDate = Carbon::createFromFormat('d-m-Y', '14-01-2024');
+        $startDate = Carbon::createFromFormat('d-m-Y', '01-03-2023');
+        $endDate = Carbon::createFromFormat('d-m-Y', '30-08-2023');
 
 
 
@@ -66,13 +66,15 @@ class Planeacion extends Model
             ->join("hrs_semanas", "hrs_semanas.id_semana", "hrs_rhps.id_semana")
             ->join("gnral_horarios", "gnral_horarios.id_horario_profesor", "gnral_horas_profesores.id_horario_profesor")
             ->join("gnral_periodo_carreras", "gnral_periodo_carreras.id_periodo_carrera", "gnral_horarios.id_periodo_carrera")
-            ->where("gnral_horarios.id_personal", $id_docente)
+            ->where("gnral_horarios.id_personal", $id_docente)//5
             ->where("gnral_materias.id_materia", $id_temario)
-            ->where("gnral_periodo_carreras.id_periodo", $id_periodo)//24
+            ->where("gnral_periodo_carreras.id_periodo", $id_periodo)//27
             ->where("gnral_horas_profesores.grupo", $grupo)
-            ->where("gnral_periodo_carreras.id_periodo_carrera", $id_periodo_carrera)//275
+            ->where("gnral_periodo_carreras.id_periodo_carrera", $id_periodo_carrera)//315
             ->select("hrs_semanas.dia")
             ->get()->pluck("dia"));
+
+        //dd($diasClase);
         $days = collect([]);
         $dateRange = CarbonPeriod::create($startDate, $endDate)->forEach(function (Carbon $date) use ($days, $diasClase, $noLaborables) {
             if (!$date->isWeekend() && $diasClase->contains($date->locale('es_ES')->dayName) && !$noLaborables->contains($date->toDateString()))

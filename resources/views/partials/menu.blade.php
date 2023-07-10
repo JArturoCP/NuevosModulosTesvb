@@ -39,6 +39,11 @@
             </div>
         </div>
     </li>
+    <li class="nav-item">
+        <a class="nav-link" href="">
+            <i class="fas fa-fw fa-table"></i>
+            <span>Fechas</span></a>
+    </li>
     <hr class="sidebar-divider">
     <div class="sidebar-heading">
         Planeación

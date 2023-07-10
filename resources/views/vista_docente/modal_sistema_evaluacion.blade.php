@@ -49,7 +49,6 @@
                                                     {!! Form::checkbox('factores['. $eje->id .'][]', $key, null) !!}
                                                     {{ $factor }}
                                                 </label>
-                                                <input type="number" name="ponderacion[{{ $eje->id }}][{{ $key }}]" required style="margin-left: 10px">
                                             </div>
                                         @endforeach
                                     </td>
@@ -98,6 +97,35 @@
 
 </script>
 --}}
+<script>
+    // Obtener todas las casillas de verificación
+    var checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+    // Agregar un event listener a cada casilla de verificación
+    checkboxes.forEach(function(checkbox) {
+        checkbox.addEventListener('change', function() {
+            // Obtener el elemento de entrada (input) asociado a la casilla de verificación
+            var input = this.nextElementSibling;
+
+            // Obtener el valor de la ponderación ingresada
+            var ponderacion = parseInt(input.value);
+
+            // Verificar si la casilla de verificación está marcada
+            if (this.checked) {
+                // Sumar la ponderación a la siguiente ponderación
+                var siguientePonderacionInput = this.closest('tr').nextElementSibling.querySelector('input[type="number"]');
+                var siguientePonderacion = parseInt(siguientePonderacionInput.value);
+                siguientePonderacionInput.value = siguientePonderacion + ponderacion;
+            } else {
+                // Restar la ponderación de la siguiente ponderación
+                var siguientePonderacionInput = this.closest('tr').nextElementSibling.querySelector('input[type="number"]');
+                var siguientePonderacion = parseInt(siguientePonderacionInput.value);
+                siguientePonderacionInput.value = siguientePonderacion - ponderacion;
+            }
+        });
+    });
+</script>
+
 <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 
 <script type="text/javascript">
@@ -122,5 +150,6 @@
         }
     }
 </script>
+
 
 

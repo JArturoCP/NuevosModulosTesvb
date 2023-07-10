@@ -121,8 +121,6 @@
                         </tbody>
                     </table>
 
-
-
                     <div>
                     <div class="accordion" id="accordionExample"  class="nav-link collapsed">
                         @foreach($subtemas as $key=>$subtema)
@@ -292,47 +290,52 @@
 
                                                 </tbody>
                                             </table>
-                                            @if(count($contenido) > 0 && isset($contenido[$subtema[0]->id_unidad]))
-                                                <table class="borde">
-                                                    <tr class="borde">
-                                                        <th colspan="20" class="borde" style="text-align: center; background-color: #A6A6A6;">CRITERIOS DE EVALUACIÓN</th>
-                                                        <a data-toggle="tooltip" data-placement="bottom" title="Editar evaluacion" type="button" href="{{ route('createSisEva', [$subtema[0]->id_unidad, $datos_materia_docente[0]->grupo]) }}" class="btn btn-sm btn-success"><i class="far fa-edit"></i></a>
-                                                    </tr>
-                                                    <tr class="borde" style="text-align: center; background-color: #A6A6A6;">
-                                                        <th class="borde" colspan="20">Ejes</th>
-                                                    </tr>
-                                                    <tr class="borde" style="text-align: center; background-color: #D9D9D9;">
-                                                        <th class="borde" width="5%">Unidad</th>
-                                                        <th class="borde" width="20%">Ser</th>
-                                                        <th class="borde" width="20%">Ponderacion</th>
-                                                        <th class="borde" width="20%">Conocer</th>
-                                                        <th class="borde" width="20%">Ponderacion</th>
-                                                        <th class="borde" width="20%">Hacer</th>
-                                                        <th class="borde" width="20%">Ponderacion</th>
-                                                        <th class="borde" width="20%">Convivir</th>
-                                                        <th class="borde" width="20%">Ponderacion</th>
-                                                        <th class="borde" width="15%">Total</th>
-                                                    </tr>
-                                                    @foreach($ejes as $eje)
-                                                        @foreach($contenido[$subtema[0]->id_unidad] as $c)
-                                                            @if($c->id_unidad == $subtema[0]->id_unidad)
-                                                        <tr>
-                                                            <td class="borde" width="5%">{{ $c->numero }}</td>
-                                                            <td class="borde" width="20%"></td>
-                                                            <td class="borde" width="20%"></td>
-                                                            <td class="borde" width="20%"></td>
-                                                            <td class="borde" width="20%"></td>
-                                                            <td class="borde" width="20%"></td>
-                                                            <td class="borde" width="20%"></td>
-                                                            <td class="borde" width="20%"></td>
-                                                            <td class="borde" width="20%"></td>
-                                                            <td class="borde" width="15%">100%</td>
-                                                        </tr>
-                                                            @endif
-                                                        @endforeach
+
+
+                                            <table class="borde">
+                                                <tr class="borde">
+                                                    <th colspan="20" class="borde" style="text-align: center; background-color: #A6A6A6;">CRITERIOS DE EVALUACIÓN</th>
+                                                    <a data-toggle="tooltip" data-placement="bottom" title="Editar evaluacion" type="button" href="{{ route('createSisEva', [$subtema[0]->id_unidad, $datos_materia_docente[0]->grupo]) }}" class="btn btn-sm btn-success"><i class="far fa-edit"></i></a>
+                                                </tr>
+                                                <tr class="borde" style="text-align: center; background-color: #A6A6A6;">
+                                                    <th class="borde" colspan="20">Ejes</th>
+                                                </tr>
+                                                   @foreach($ejes as $eje)
+                                                <tr class="borde" style="text-align: center; background-color: #D9D9D9;">
+                                                    <th class="borde">Unidad</th>
+                                                    <th class="borde">{{$eje->getEjes->descripcion??'Sin eje'}}</th>
+                                                    <th class="borde">Ponderación</th>
+                                                    <th class="borde">{{$eje->getEjes->descripcion??'Sin eje'}}</th>
+                                                    <th class="borde">Ponderación</th>
+                                                    <th class="borde">{{$eje->getEjes->descripcion??'Sin eje'}}</th>
+                                                    <th class="borde">Ponderación</th>
+                                                    <th class="borde">{{$eje->getEjes->descripcion??'Sin eje'}}</th>
+                                                    <th class="borde">Ponderación</th>
+                                                    <th class="borde" rowspan="2">Total</th>
+                                                </tr>
+
+                                                <tr style="text-align: center;">
+                                                    <td class="borde"></td>
+                                                    <td class="borde"></td>
+                                                    <td class="borde"></td>
+                                                    <td class="borde"></td>
+                                                    <td class="borde"></td>
+                                                    <td class="borde"></td>
+                                                    <td class="borde"></td>
+                                                    <td class="borde"></td>
+                                                    <td class="borde"></td>
+                                                </tr>
                                                     @endforeach
-                                                </table>
-                                            @endif
+                                                <tr style="text-align: center;">
+                                                    <th class="borde" style="background: #D9D9D9;">Ponderaciones</th>
+                                                    <td class="borde" colspan="2"></td>
+                                                    <td class="borde" colspan="2"></td>
+                                                    <td class="borde" colspan="2"></td>
+                                                    <td class="borde" colspan="2"></td>
+                                                    <td class="borde" >100%</td>
+                                                </tr>
+                                            </table>
+
                                         </div>
                                             @if(!(isset($pp[$subtema[0]->id_unidad]) && count($pp) > 0))
                                                 <div style="text-align: center; padding: 10px;" >
