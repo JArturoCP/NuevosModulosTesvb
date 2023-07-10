@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\GnralMaterias;
 use App\Models\PlanControlAdmin;
 use App\Models\PlanUnidade;
 use App\Models\Planeacion;
@@ -81,7 +82,8 @@ class PlanControlAdminController extends Controller
     {
         $controlAdmin = PlanControlAdmin::find($id);
         $unidad = PlanUnidade::findOrFail($controlAdmin->id_unidad);
-        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));
+        //falta id_materia
+        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),$controlAdmin->grupo);
         $fechas_sesion = Planeacion::fechas_sesion($unidad->id_temario, session('id_periodo'), session('id_carrera'), $controlAdmin->grupo);
         $fecha_evaluacion_no_disp = Planeacion::fechas_eva($unidad->id_temario, $controlAdmin->grupo);
         foreach ($fecha_evaluacion_no_disp as $key => $fecha ) {

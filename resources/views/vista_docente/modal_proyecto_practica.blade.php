@@ -22,6 +22,7 @@ $unidad = session()->get("unidad");
                     			<td>ponderacion</td>
                     		</tr>
                     		<tr>
+                                <td rowspan="4" style="text-align: justify; vertical-align: middle;">{{$unidad->numero}}</td>
                     			<td rowspan="4" style="text-align: justify; vertical-align: middle;">{{$unidad->desc_proyecto}}</td>
                     			<td rowspan="4" style="text-align: justify; vertical-align: middle;">{{$unidad->competencia}}</td>
                     		</tr>
@@ -30,7 +31,7 @@ $unidad = session()->get("unidad");
                     </div>
                     <div class="modal-footer">
                         <button type="submit" class="btn btn-primary">Guardar</button>
-                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
                     </div>
                 </div>
             </form>

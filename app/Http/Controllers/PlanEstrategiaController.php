@@ -53,7 +53,7 @@ class PlanEstrategiaController extends Controller
     {
         request()->validate(PlanEstrategia::$rules);
         $planEstrategia = PlanEstrategia::create($request->all());
-        return redirect()->action([PlaneacionController::class, 'editPlaneacion'],['id_temario' => $request->id_temario, 'id_unidad'=>$request->id_unidad]);
+        return redirect()->action([PlaneacionController::class, 'editPlanea'],['id_temario' => $request->id_temario, 'id_unidad'=>$request->id_unidad,'grupo'=>$request->grupo]);
         //return redirect()->back();
         //return redirect()->route('plan-estrategias.index')->with('success', 'Estrategia Creada oCrrectamente!.');
     }

@@ -47,7 +47,7 @@
                             <th scope="row">Fecha de Inicio de la primera sesión de clases</th>
                             <td> {{$fechas_no_laborales[0]}} </td>
                             <th scope="row">Fecha de Término de la última sesión de clases</th>
-                            <td>{{$fechas_no_laborales[34]}}</td>
+                            <td>{{$fechas_no_laborales[count($fechas_no_laborales) - 1]}}</td>
 
                         @endif
                     </tr>
@@ -115,12 +115,28 @@
                             <tr>
                                 <th scope="row">Numero Estudiantes con Discapacidad</th>
                                 <td colspan="4" >{{ $result->estudiantes_discapacidad }}</td>
-                                <th scope="row">Tipo de Discapacidad</th>
+                                <th scope="row">
+                                    <div>
+                                        <span>Tipo de Discapacidad</span>
+                                        <div class="btn-group btn-group-sm mt-2" role="group">
+                                            <button type="button" class="btn btn-success" title="Escribir" data-toggle="modal" data-target="#myModal">
+                                                <i class="fas fa-clipboard"></i>
+                                            </button>
+
+                                            <button type="button" class="btn btn-warning" title="Editar" data-toggle="modal" data-target="#modalTipoDiscapacidad2">
+                                                <i class="fas fa-pencil-alt"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </th>
                                 <td colspan="4"></td>
                             </tr>
                         </tbody>
                     </table>
+<<<<<<< HEAD
 
+=======
+>>>>>>> 1e1d023918bad4b24f92552656fa4bbb2e3878f3
                     <div>
                     <div class="accordion" id="accordionExample"  class="nav-link collapsed">
                         @foreach($subtemas as $key=>$subtema)
@@ -447,7 +463,7 @@
             </div>
         </div>
     </div>
-
+    @include('vista_docente.modal_discapacidad')
     @include('vista_docente.modal_fechas_disp')
     @include('vista_docente.modal_sistema_evaluacion')
     @include('vista_docente.modal_fechas_eva')

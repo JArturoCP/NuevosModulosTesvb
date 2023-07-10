@@ -42,9 +42,9 @@
                                     <tr>
 
 
-                                        <td>{{ $planDiasNoLaborale->id_fecha }}</td>
+                                        <th>{{$loop->index+1}}</th>
                                         <td>{{ $planDiasNoLaborale->fecha }}</td>
-                                        <td>{{ $planDiasNoLaborale->periodo }}</td>
+                                        <td>{{ $planDiasNoLaborale->periodo->periodo}}</td>
 
                                         <td>
                                             <form
@@ -71,7 +71,6 @@
                         </div>
                     </div>
                 </div>
-                {!! $planDiasNoLaborales->links() !!}
             </div>
         </div>
     </div>

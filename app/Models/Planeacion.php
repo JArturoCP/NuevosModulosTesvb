@@ -15,6 +15,8 @@ class Planeacion extends Model
     use HasFactory;
     protected function datos_mat_docente($id_temario, $id_periodo, $id_carrera, $id_docente, $grupo)
     {
+
+
         $prueba = PlanEncabezado::where(['id_temario'=>$id_temario,'id_periodo'=>$id_periodo,'id_personal'=>$id_docente,'grupo'=>$grupo])->first();
         if ($prueba == null) {
             $prueba = PlanEncabezado::create([
@@ -46,38 +48,80 @@ class Planeacion extends Model
         return $datos_materia_docente;
     }
 
-    protected function fechas_no_laborales($id_docente, $id_periodo, $id_periodo_carrera,$id_temario,$grupo)
+    protected function fechas_no_laborales($id_docente, $id_periodo, $id_periodo_carrera,$grupo,$id_materia)
     {
+       // dd($id_periodo_carrera);
 
+        $grupo = substr($grupo,2,1);
 
+        $periodo = GnralPeriodo::select('fecha_inicio', 'fecha_termino')->where('id_periodo', '=', session('id_periodo'))->first();
+        $fechaInicioDB = $periodo->fecha_inicio;
+        $fechaTerminoDB = $periodo->fecha_termino;
+        $fechas = Plan_Pase_Cal::select('f_inicio', 'f_final')->where('id_periodo', '=', session('id_periodo'))->first();
+        $f_final = $fechas->f_final ?? $fechaTerminoDB;
 
+<<<<<<< HEAD
         //dd($startDate);
         $startDate = Carbon::createFromFormat('d-m-Y', '01-03-2023');
         $endDate = Carbon::createFromFormat('d-m-Y', '30-08-2023');
+=======
+        $vacaciones = PlanDiasVacaciones::select('f_inicio','f_final')->where('id_periodo','=', session('id_periodo'))->first();
+        $inicio = $vacaciones->f_inicio ?? '00-00-0000';
+        $final = $vacaciones->f_final ?? '00-00-0000';
+        $fInicio = Carbon::parse($inicio);
+        $fFinal = Carbon::parse($final);
+>>>>>>> 1e1d023918bad4b24f92552656fa4bbb2e3878f3
 
+        $periodo = CarbonPeriod::create($fInicio, $fFinal);
 
+        $fechasV = [];
 
+        foreach ($periodo as $fecha) {
+            $fechasV[] = $fecha->format('d-m-Y');
+        }
+        $fechasVa = collect($fechasV);
+
+        $startDateFormatted = Carbon::createFromFormat('Y-m-d', $fechaInicioDB);
+        $startDate = $startDateFormatted->format('d-m-Y');
+        $endDateFormatted = Carbon::createFromFormat('Y-m-d', $f_final);
+        $endDate = $endDateFormatted->format('d-m-Y');
+        //dd($endDate);
+        //$startDate = Carbon::createFromFormat('d-m-Y', '01-03-2023');
+        //$endDate = Carbon::createFromFormat('d-m-Y', '30-08-2023');
 
         $noLaborables = collect(PlanDiasNoLaborale::where("id_periodo", $id_periodo)
             ->select("fecha")->get()->pluck("fecha"));
+
         $diasClase = collect(GnralMaterias::join("gnral_materias_perfiles", "gnral_materias_perfiles.id_materia", "gnral_materias.id_materia")
             ->join("gnral_horas_profesores", "gnral_materias_perfiles.id_materia_perfil", "gnral_horas_profesores.id_materia_perfil")
             ->join("hrs_rhps", "hrs_rhps.id_hrs_profesor", "gnral_horas_profesores.id_hrs_profesor")
             ->join("hrs_semanas", "hrs_semanas.id_semana", "hrs_rhps.id_semana")
             ->join("gnral_horarios", "gnral_horarios.id_horario_profesor", "gnral_horas_profesores.id_horario_profesor")
             ->join("gnral_periodo_carreras", "gnral_periodo_carreras.id_periodo_carrera", "gnral_horarios.id_periodo_carrera")
+<<<<<<< HEAD
             ->where("gnral_horarios.id_personal", $id_docente)//5
             ->where("gnral_materias.id_materia", $id_temario)
             ->where("gnral_periodo_carreras.id_periodo", $id_periodo)//27
+=======
+            ->where("gnral_horarios.id_personal", $id_docente)
+            ->where("gnral_materias.id_materia", $id_materia)
+            ->where("gnral_periodo_carreras.id_periodo", $id_periodo)//24
+>>>>>>> 1e1d023918bad4b24f92552656fa4bbb2e3878f3
             ->where("gnral_horas_profesores.grupo", $grupo)
             ->where("gnral_periodo_carreras.id_periodo_carrera", $id_periodo_carrera)//315
             ->select("hrs_semanas.dia")
+            ->groupBy("dia")
             ->get()->pluck("dia"));
 
+<<<<<<< HEAD
         //dd($diasClase);
+=======
+
+
+>>>>>>> 1e1d023918bad4b24f92552656fa4bbb2e3878f3
         $days = collect([]);
-        $dateRange = CarbonPeriod::create($startDate, $endDate)->forEach(function (Carbon $date) use ($days, $diasClase, $noLaborables) {
-            if (!$date->isWeekend() && $diasClase->contains($date->locale('es_ES')->dayName) && !$noLaborables->contains($date->toDateString()))
+        $dateRange = CarbonPeriod::create($startDate, $endDate)->forEach(function (Carbon $date) use ($days, $diasClase, $noLaborables,$fechasVa) {
+            if (!$date->isWeekend() && $diasClase->contains($date->locale('es_ES')->dayName) && !$noLaborables->contains($date->toDateString()) && !$fechasVa->contains($date->toDateString()))
                 $days->push(Carbon::createFromFormat('Y-m-d', $date->toDateString())->format('d-m-Y'));
         });
 
@@ -306,6 +350,7 @@ class Planeacion extends Model
                 "plan_control_admins.fecha_entrega")
             ->where("plan_unidades.id_temario", $id_temario)
             ->where("plan_control_admins.grupo", $grupo)
+            ->orderby('numero')
             ->get()->groupBy('id_unidad');
         return $tabla;
     }

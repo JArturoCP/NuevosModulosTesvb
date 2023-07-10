@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\GnralPeriodo;
 use App\Models\PlanDiasNoLaborale;
 
 use Exception;
@@ -20,9 +21,9 @@ class PlanDiasNoLaboraleController extends Controller
     }
     public function index()
     {
-        $planDiasNoLaborales = PlanDiasNoLaborale::getAll();
-        return view('plan-dias-no-laborale.index', compact('planDiasNoLaborales'))
-            ->with('i', (request()->input('page', 1) - 1) * $planDiasNoLaborales->perPage());
+        $planDiasNoLaborales = PlanDiasNoLaborale::all();
+        $periodos = GnralPeriodo::all();
+        return view('plan-dias-no-laborale.index', compact('planDiasNoLaborales','periodos'));
     }
     /**
      * Show the form for creating a new resource.
@@ -32,7 +33,8 @@ class PlanDiasNoLaboraleController extends Controller
     public function create()
     {
         $planDiasNoLaborale = new PlanDiasNoLaborale();
-        return view('plan-dias-no-laborale.create', compact('planDiasNoLaborale'));
+        $periodos = GnralPeriodo::all();
+        return view('plan-dias-no-laborale.create', compact('periodos'));
     }
 
     /**

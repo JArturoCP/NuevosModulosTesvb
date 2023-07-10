@@ -17,6 +17,7 @@ class CreatePlanProyectoPracticasTable extends Migration
             $table->id('id_plan_proyecto_practica');
             $table->integer('id_unidad');
             $table->integer('grupo');
+            $table->text('Descripcion_p');
             $table->integer('ponderacion');
             $table->timestamps();
         });

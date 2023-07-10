@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 use App\Models\GnralMaterias;
+use App\Models\GnralPeriodoCarreras;
 use App\Models\PlanControlAdmin;
 use App\Models\PlanEncabezado;
 use App\Models\PlanTemario;
@@ -42,6 +43,14 @@ class VistaDocenteController extends Controller
 
     protected function Listarcarrera(Request $request, $id_carrera)
     {
+        $id_periodo_carrera=GnralPeriodoCarreras::where([
+            ['id_periodo',session('id_periodo')],
+            ['id_carrera',$id_carrera]
+        ])->first();
+
+        session(["id_periodo_carrera"=>$id_periodo_carrera->id_periodo_carrera]);
+
+
         $encabezado = PlanEncabezado::where('id_carrera', $id_carrera)->get();
         //return $encabezado;
         $vista_docente = GnralMaterias::vista_docente( session('id_docente'), session('id_periodo'));
@@ -69,11 +78,15 @@ class VistaDocenteController extends Controller
         $subtemas =PlanTemario::temas($temario->id_materia);
         $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo'));
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'),  session('id_docente'), $grupo);
+<<<<<<< HEAD
         $fechas_no_laborales = Planeacion::fechas_no_laborales( session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),$id_temario,$grupo);
 
         //dd($fechas_no_laborales);
         //dd($vista_docente);
 
+=======
+        $fechas_no_laborales = Planeacion::fechas_no_laborales( session('id_docente'), $periodo, session('id_periodo_carrera'),$grupo,$temario->id_materia);
+>>>>>>> 1e1d023918bad4b24f92552656fa4bbb2e3878f3
 
         $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
@@ -146,13 +159,15 @@ class VistaDocenteController extends Controller
             //$planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         }
 
+        $grupo = substr($grupo,2,1);
+
 
         $result = DB::table('eva_carga_academica AS e')
             ->join('gnral_alumnos AS a', 'e.id_alumno', '=', 'a.id_alumno')
             ->where('e.id_periodo', $periodo)
             ->where('e.id_status_materia', 1)
             ->where('e.id_materia', $temario->id_materia)
-            ->where('e.grupo', 1)
+            ->where('e.grupo', $grupo)
             ->selectRaw('COUNT(*) AS total_alumnos')
             ->selectRaw("COUNT(CASE WHEN a.genero = 'M' THEN 1 END) AS estudiantes_hombres")
             ->selectRaw("COUNT(CASE WHEN a.genero = 'F' THEN 1 END) AS estudiantes_mujeres")
