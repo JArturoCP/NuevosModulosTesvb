@@ -10,6 +10,7 @@
 @endsection
 
 @section('content')
+@role('admin')
 <div class="col-sm-12 col-md-12 text-right mb-2">
     <button type="button"  data-toggle="modal" data-target="#modal-aspecto" class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
@@ -53,7 +54,9 @@
         </tbody>
     </table>
 </div>
-
+@else
+<div class="alert alert-danger">Usted no tiene acceso a esta pagina</div>
+@endrole
 @include("investigacion.aspectos.create")
 
 @if($errors->any() && old("id_aspecto"))

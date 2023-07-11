@@ -3,13 +3,14 @@
 @section('template_title')
     Productos Esperados
 @endsection
-
+@role('admin')
 @section('css')
     <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" >
 @endsection
 
 @section('content')
+
 <div class="col-sm-12 col-md-12 text-right mb-2">
     <button type="button"  data-toggle="modal" data-target="#modal-producto" class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
@@ -64,7 +65,9 @@
         </tbody>
     </table>
 </div>
-
+@else
+<div class="alert alert-danger">Usted no tiene acceso a esta pagina</div>
+@endrole
 @include("investigacion.productose.create")
 
 @if($errors->any() && old("mode_evidencia"))

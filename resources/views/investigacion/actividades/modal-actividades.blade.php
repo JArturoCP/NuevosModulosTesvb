@@ -1,3 +1,4 @@
+
 <div class="modal fade text-start" id="modal-actividades-{{$mes['mes']}}" tabindex="-1" aria-labelledby="modal-actividades-{{$mes['mes']}}" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
         <div class="modal-content">

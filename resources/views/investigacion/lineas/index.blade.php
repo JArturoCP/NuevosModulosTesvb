@@ -3,18 +3,21 @@
 @section('template_title')
     Líneas
 @endsection
+
 @section('css')
     <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" >
 @endsection
 
-
 @section('content')
+@role('admin')
+
 <div class="col-sm-12 col-md-12 text-right mb-2">
     <button type="button"  data-toggle="modal" data-target="#modal_lineas" class="btn btn-success btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
 </div>
+
 <div class="content-wrapper m-4">
     <table id="table-lineas" class="table table-striped hover" style="width:100%">
         <thead>
@@ -28,6 +31,7 @@
         </thead>
 
         <tbody>
+            
             @foreach ($lineas as $linea)
             <tr>
                 <td>{{ $loop->iteration}}</td>
@@ -55,12 +59,15 @@
                 </td>
             </tr>
             @endforeach
+            
         </tbody>
     </table>
 </div>
 
 @include("investigacion.lineas.create")
-
+@else
+<div class="alert alert-danger">Usted no tiene acceso a esta pagina</div>
+@endrole
 @if($errors->any() && old("id_linea"))
     @push("scripts")
         <script type="text/javascript">

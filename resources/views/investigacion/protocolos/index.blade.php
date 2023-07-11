@@ -11,15 +11,8 @@
 
 @section('content')
 
-@role('admin')
-<p>Este comentario solo lo puede ver un administrador</p>
-@endrole
-@role('investigador')
-<p>Este comentario solo lo puede ver el investigador</p>
-@endrole
-@role('comite')
-<p>Este comentario solo lo puede cer alguien del comite</p>
-@endrole
+@if (!auth()->user()->hasRole('admin') && !auth()->user()->hasRole('comite'))
+
     <ul class="nav nav-pills">
         <li class="nav-item">
             <a class="nav-link active" data-toggle="pill" href="#tabRegistroProtocolo">Registro protocolos</a>
@@ -1836,8 +1829,11 @@
 
 @include("investigacion.protocolos.create")
 
-
+@else
+<div class="alert alert-danger">Usted no tiene acceso a esta pagina</div>
+@endif
 @section('validate')
+
 @if($errors->any() && old("mode")=='producto-esperado-create'))
     @push("scripts")
         <script type="text/javascript">

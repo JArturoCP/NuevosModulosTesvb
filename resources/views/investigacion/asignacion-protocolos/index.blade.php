@@ -15,6 +15,7 @@
 
 @section('content')
     <!-- Nav pills -->
+        
     <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
     <ul class="nav nav-pills">
         <li class="nav-item">
@@ -24,8 +25,9 @@
             <a class="nav-link" data-toggle="pill" href="#tabSinasignar">Sin Asignar</a>
         </li>
     </ul>
-
+    @role('admin')
     <!-- Tab panes -->
+    
     <div class="tab-content">
         <div class="tab-pane container active" id="tabAsignado">
             @if (count($protocolos)==null)
@@ -35,9 +37,12 @@
                     </div>
                 </div>
             @endif
+            
             <div class="row pt-5">
                 @foreach($protocolos as $protocolo)
+
                         @if($protocolo->asignacionEvaluacion == true)
+                        
                         <div class="col-4 " >
                             <div class="card " >
                                 <div class="card-header">
@@ -103,6 +108,7 @@
 
             </div>
         </div>
+
         <div class="tab-pane container fade" id="tabSinasignar">
             @if (count($SinAsignar)==null)
                 <div class="card col-12 mb-4 py-3 border-bottom-primary">
@@ -255,7 +261,11 @@
             </div>
         </div>
     @endforeach
+    @else
+<div class="alert alert-danger">Usted no tiene acceso a esta pagina</div>
+@endrole
 @endsection
+
 
 
 @section('js')

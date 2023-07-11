@@ -10,6 +10,7 @@
 @endsection
 
 @section('content')
+
 <div class="col-sm-12 col-md-12 text-right mb-2">
     <button type="button"  data-toggle="modal" data-target="#modal-comite" class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
@@ -18,12 +19,15 @@
 {{--En el controlador falta consultar los datos de manera dinamica de acuerdo al periodo--}}
 
 <div class="row">
+@role('admin')
    @foreach ($comite_investigacion as $investigador)
         <div class="col-xl-4 col-md-4 mb-4">
+       
             <div class="card border-left-primary shadow h-100 py-2">
                 <div class="card-body">
                 <div class="row justify-content-end">
                     <div class="mx-1">
+                     
                         <form action="{{route('investigacion-jd-comite.destroy', $investigador->id_comite )}}" method="POST" class="eliminar-comite">
                             @csrf
                             @method('DELETE')
@@ -59,8 +63,14 @@
                     </div>
                 </div>
             </div>
+            
         </div>
+        
    @endforeach
+            @else
+                <div class="alert alert-danger">Usted no tiene acceso a esta pagina</div>
+            @endrole
+   
 </div>
 @include("investigacion.comite.create")
 

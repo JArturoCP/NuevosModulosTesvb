@@ -1,3 +1,4 @@
+
 @extends('layouts.template')
 
 @section('template_title')
@@ -9,86 +10,90 @@
 @endsection
 
 @section('content')
-    {{--@if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
-    <div class="col-sm-12 col-md-12 text-right mb-2">
-        <button type="button"  data-toggle="modal" data-target="#modal-actividad" class="btn btn-primary btn-rounded btn-icon">
-            <i class="fas fa-plus-circle"></i> Agregar
-        </button>
-    </div>
+@if (!auth()->user()->hasRole('admin') && !auth()->user()->hasRole('comite'))
+{{--@if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
+<div class="col-sm-12 col-md-12 text-right mb-2">
+    <button type="button"  data-toggle="modal" data-target="#modal-actividad" class="btn btn-primary btn-rounded btn-icon">
+        <i class="fas fa-plus-circle"></i> Agregar
+    </button>
+</div>
 @endif --}}
-    @php $count_act = 0;
-        foreach ($actividades_por_mes as $mes)
-            if($mes['numero_actividades']>0)
-                $count_act++;
-    @endphp
-    <div class="col-sm-12 col-md-12 text-right mb-2">
-            <a href="{{ route('investigacion-g-pdf.protocolo', $protocolo->id_protocolo) }}" class="btn {{$count_act==0 ? 'btn-danger':($count_act==(count($actividades_por_mes))?'btn-success':'btn-warning')}} position-relative" >
-                <i class="material-icons" title="Imprimir PDF">Exportar en PDF  <i class="far fa-file-pdf"></i></i>
-            </a>
-    </div>
-    <div class="row content-wrapper">
-    @foreach ($actividades_por_mes as $mes)
+@php $count_act = 0;
+    foreach ($actividades_por_mes as $mes)
+        if($mes['numero_actividades']>0)
+            $count_act++;
+@endphp
 
-        <div class="p-1 col-md-4">
-            <div class="card col-lg-12 card-user border-bottom-primary" >
-                <div  class="card-body" title="{{$mes['mes']}}">
+<div class="col-sm-12 col-md-12 text-right mb-2">
+        <a href="{{ route('investigacion-g-pdf.protocolo', $protocolo->id_protocolo) }}" class="btn {{$count_act==0 ? 'btn-danger':($count_act==(count($actividades_por_mes))?'btn-success':'btn-warning')}} position-relative" >
+            <i class="material-icons" title="Imprimir PDF">Exportar en PDF  <i class="far fa-file-pdf"></i></i>
+        </a>
+</div>
+<div class="row content-wrapper">
+@foreach ($actividades_por_mes as $mes)
 
-                    <div class="text-xs font-weight-bold text-gray-800 text-uppercase mb-1">Mes
-                    </div>
-                    <div class="row no-gutters align-items-center">
-                        <div class="col-auto">
-                            <div class="h4 mb-0 mr-3 text-primary">{{$mes['mes']}}</div>
-                        </div>
-                    </div>
-                    <div class="text-md  text-primary my-1">Numero de Actividades:
-                        <span class="text-md mb-0 mr-3  text-secondary">{{$mes['numero_actividades']}}</span>
-                        <i class="fas fa-bookmark text-light">
-                            @if(count($mes['actividades']) == 0)
-                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">Sin actividades!</span>
-                            @endif
-                        </i>
-                    </div>
-                    <div class="text-md  text-primary my-1">Monto Total Solicitado:
-                        <span class="text-md mb-0 mr-3  text-secondary">$ {{$mes['monto_total_solicitado']}}</span>
+    <div class="p-1 col-md-4">
+        <div class="card col-lg-12 card-user border-bottom-primary" >
+            <div  class="card-body" title="{{$mes['mes']}}">
+
+                <div class="text-xs font-weight-bold text-gray-800 text-uppercase mb-1">Mes
+                </div>
+                <div class="row no-gutters align-items-center">
+                    <div class="col-auto">
+                        <div class="h4 mb-0 mr-3 text-primary">{{$mes['mes']}}</div>
                     </div>
                 </div>
-                @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
-                    @php
-                        $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
-                    @endphp
-                    @if($ultimaEvaluacion->id_resultado != 8 && $ultimaEvaluacion->id_resultado != 3 && $ultimaEvaluacion->id_resultado != 1 || $ultimaEvaluacion->id_resultado == 2)
-                        <div class="justify-content-end row m-2">
-                        <button type="button"  data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-5">
-                            <i class="fas fa-plus-circle"></i> Agregar Actividades
-                        </button>
-                        @if(count($mes['actividades']) > 0)
-                            <button type="button"  data-toggle="modal" title="Actividades"  data-target="#modal-actividades-{{$mes['mes']}}" class="btn btn-primary btn-rounded btn-icon">
-                                <i class="fas fa-clipboard text-light"></i> Actividades
-                            </button>
-                            @include("investigacion.actividades.modal-actividades")
+                <div class="text-md  text-primary my-1">Numero de Actividades:
+                    <span class="text-md mb-0 mr-3  text-secondary">{{$mes['numero_actividades']}}</span>
+                    <i class="fas fa-bookmark text-light">
+                        @if(count($mes['actividades']) == 0)
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">Sin actividades!</span>
                         @endif
-                        </div>
-                    @endif
-                @endif
-                @if($protocolo->asignacionEvaluacion == null)
+                    </i>
+                </div>
+                <div class="text-md  text-primary my-1">Monto Total Solicitado:
+                    <span class="text-md mb-0 mr-3  text-secondary">$ {{$mes['monto_total_solicitado']}}</span>
+                </div>
+            </div>
+            @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                @php
+                    $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                @endphp
+                @if($ultimaEvaluacion->id_resultado != 8 && $ultimaEvaluacion->id_resultado != 3 && $ultimaEvaluacion->id_resultado != 1 || $ultimaEvaluacion->id_resultado == 2)
                     <div class="justify-content-end row m-2">
-                        <button type="button"  data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-5">
-                            <i class="fas fa-plus-circle"></i> Agregar Actividades
+                    <button type="button"  data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-5">
+                        <i class="fas fa-plus-circle"></i> Agregar Actividades
+                    </button>
+                    @if(count($mes['actividades']) > 0)
+                        <button type="button"  data-toggle="modal" title="Actividades"  data-target="#modal-actividades-{{$mes['mes']}}" class="btn btn-primary btn-rounded btn-icon">
+                            <i class="fas fa-clipboard text-light"></i> Actividades
                         </button>
-                        @if(count($mes['actividades']) > 0)
-                            <button type="button"  data-toggle="modal" title="Actividades"  data-target="#modal-actividades-{{$mes['mes']}}" class="btn btn-primary btn-rounded btn-icon">
-                                <i class="fas fa-clipboard text-light"></i> Actividades
-                            </button>
-                            @include("investigacion.actividades.modal-actividades")
-                        @endif
+                        @include("investigacion.actividades.modal-actividades")
+                    @endif
                     </div>
                 @endif
+            @endif
+            @if($protocolo->asignacionEvaluacion == null)
+                <div class="justify-content-end row m-2">
+                    <button type="button"  data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-5">
+                        <i class="fas fa-plus-circle"></i> Agregar Actividades
+                    </button>
+                    @if(count($mes['actividades']) > 0)
+                        <button type="button"  data-toggle="modal" title="Actividades"  data-target="#modal-actividades-{{$mes['mes']}}" class="btn btn-primary btn-rounded btn-icon">
+                            <i class="fas fa-clipboard text-light"></i> Actividades
+                        </button>
+                        @include("investigacion.actividades.modal-actividades")
+                    @endif
+                </div>
+            @endif
 
-            </div>
         </div>
-        @include("investigacion.actividades.create")
-    @endforeach
     </div>
+    @include("investigacion.actividades.create")
+@endforeach
+</div> 
+
+
     @if($errors->any())
         @push("scripts")
             <script type="text/javascript">
@@ -115,7 +120,9 @@
             </script>
         @endpush--}}}
     @endif
-
+@else
+<div class="alert alert-danger">Usted no tiene acceso a esta pagina</div>
+@endif
 
     @endsection
 
