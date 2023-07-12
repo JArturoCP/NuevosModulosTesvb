@@ -22,6 +22,7 @@
         <thead >
             <tr>
                 <th class="text-center">#</th>
+                <th class="text-center">Estado</th>
                 <th>Convocatoria</th>
                 <th class="text-center">Fecha de Inicio</th>
                 <th class="text-center">Fecha de Finalizacion</th>
@@ -33,6 +34,9 @@
             @foreach ($convocatorias as $convocatoria)
             <tr>
                 <td class="text-center">{{ $loop->iteration}}</td>
+
+                <td>{{ $convocatoria->estadoconv->desc_estado }}</td>
+
                 <td>{{ $convocatoria->observaciones}}</td>
                 <td class="text-center">{{ $convocatoria->fecha_inicio}}</td>
                 <td class="text-center">{{ $convocatoria->fecha_fin}}</td>

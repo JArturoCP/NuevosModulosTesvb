@@ -31,7 +31,7 @@
         </thead>
 
         <tbody>
-            
+
             @foreach ($lineas as $linea)
             <tr>
                 <td>{{ $loop->iteration}}</td>
@@ -39,7 +39,7 @@
                 <td>{{ $linea->descripcion_l }}</td>
                 <td>{{ $linea->carrera->nombre}}</td>
                 <td>
-                     <div class="row justify-content-center">
+                    <div class="row justify-content-center">
                         <div class="m-2">
                             <form action="{{route('investigacion-jd-linea.destroy', $linea->id_linea )}}" method="POST" class="eliminar-linea">
                                 @csrf
@@ -59,7 +59,7 @@
                 </td>
             </tr>
             @endforeach
-            
+
         </tbody>
     </table>
 </div>

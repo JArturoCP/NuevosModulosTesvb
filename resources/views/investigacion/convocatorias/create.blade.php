@@ -38,9 +38,17 @@
                                 @error('fecha_fin') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
+                        {{--@foreach ($estados as $estado)
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="resultado_final" value="{{$estado->id_estado}}" {{old('resultado_final')==$estado->id_estado?"checked":""}}>
+                            <label class="form-check-label" for="flexRadioDefault1">
+                                {{$estado->desc_estado}}
+                            </label>
+                        </div>
+                        @endforeach--}}
                     </div>
                 </div>
-                
+
                 <div class="modal-footer border-white">
                     <button type="submit" class="btn btn-primary">Guardar</button>
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>

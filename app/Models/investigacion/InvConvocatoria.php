@@ -23,6 +23,11 @@ class InvConvocatoria extends Model
     public function protocolos(){
         return $this->hasMany(InvProtocolo::class, 'id_convocatoria');
     }
+    public function estadoconv()
+{
+    return $this->belongsTo(InvEstadoconv::class, 'id_estado');
+}
+
 
     public function documento()
     {

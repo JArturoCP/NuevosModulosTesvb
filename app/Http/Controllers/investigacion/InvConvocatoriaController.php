@@ -5,6 +5,7 @@ namespace App\Http\Controllers\investigacion;
 use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvConvocatoria;
 use Illuminate\Http\Request;
+use App\Models\investigacion\InvEstadoconv;
 use Brian2694\Toastr\Facades\Toastr;
 
 class InvConvocatoriaController extends Controller
@@ -16,8 +17,15 @@ class InvConvocatoriaController extends Controller
      */
     public function index()
     {
-        $convocatorias=InvConvocatoria::all();
-        return view('investigacion.convocatorias.index',compact('convocatorias'));
+        $convocatorias = InvConvocatoria::with('estadoconv')->get();
+
+
+        $estados = InvEstadoconv::join('inv_convocatorias', 'inv_estadoconv.id_estado', '=', 'inv_convocatorias.id_estado')
+    ->select('inv_estadoconv.desc_estado')
+    ->get()
+    ->pluck('desc_estado')
+    ->implode(', ');
+        return view('investigacion.convocatorias.index',compact('convocatorias','estados'));
     }
 
     /**
