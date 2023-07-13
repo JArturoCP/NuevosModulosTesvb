@@ -39,7 +39,7 @@
                                 @error('fecha_fin') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
-                        <div class="col-6 mt-1">
+                        <div class="col-12 mt-1">
                             <label for="id_estado">Estado Convocatoria  <small class="text-danger">*</small> </label>
                             @foreach($allestados as $itemestado)
                                 @csrf
@@ -48,8 +48,8 @@
                                 <label for="flexRadioDefaul1" class="form-check-label">{{--{{old('comentarios')?old('comentarios'):($protocolo->asignacionEvaluacion->evaluacion?$protocolo->asignacionEvaluacion->evaluacion->comentario:"")}}--}}
                                     {{$itemestado->desc_estado}}
                                 </label>
-                                @error('id_estado') <span class="text-danger">{{ $message }}</span> @enderror
                             @endforeach
+                            @error('id_estado') <span class="text-danger">{{ $message }}</span> @enderror
                         </div>
                     </div>
                 </div>

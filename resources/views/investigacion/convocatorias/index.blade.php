@@ -22,7 +22,7 @@
         <thead >
             <tr>
                 <th class="text-center">#</th>
-                <th class="text-center">Estado</th>
+                <th class="text-center">Tipo</th>
                 <th>Convocatoria</th>
                 <th class="text-center">Fecha de Inicio</th>
                 <th class="text-center">Fecha de Finalizacion</th>

@@ -37,6 +37,7 @@
 <!--Tab Panes-->
     <div class="tab-content">
         <div class="tab-pane container active" id="tabRegistroProtocolo">
+
             <div class="col-sm-12 col-md-12 text-right mb-2">
             @if($convocatoria == true)
             <div class="col-sm-12 col-md-12 text-right mb-2">
@@ -46,7 +47,13 @@
             </div>
             @endif
             </div>
-
+            @if (count($protocolos)==null)
+                <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                    <div class="card-body text-center">
+                        No Hay Protocolos Por Mostrar
+                    </div>
+                </div>
+            @endif
 
             <div class="row content-wrapper">
                 @foreach ($protocolos as $protocolo)
@@ -358,6 +365,13 @@
         <div class="tab-pane container fade" id="tabProtocoloEvaluacion">
             <br>
             <br>
+            @if (count($protocolos)==null)
+                <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                    <div class="card-body text-center">
+                        No Hay Protocolos Por Mostrar
+                    </div>
+                </div>
+            @endif
             <div class="row content-wrapper">
                 @foreach ($protocolos as $protocolo)
                     @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
@@ -646,6 +660,13 @@
         <div class="tab-pane container fade" id="tabProtocoloReactivados">
             <br>
             <br>
+            @if (count($protocolos)==null)
+                <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                    <div class="card-body text-center">
+                        No Hay Protocolos Por Mostrar
+                    </div>
+                </div>
+            @endif
             <div class="row content-wrapper">
                 @foreach ($protocolos as $protocolo)
                     @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
@@ -935,6 +956,13 @@
         <div class="tab-pane container fade" id="tabProtocoloAceptadoCambios">
             <br>
             <br>
+            @if (count($protocolos)==null)
+                <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                    <div class="card-body text-center">
+                        No Hay Protocolos Por Mostrar
+                    </div>
+                </div>
+            @endif
             <div class="row content-wrapper">
                 @foreach ($protocolos as $protocolo)
                     @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
@@ -1227,16 +1255,26 @@
         <div class="tab-pane container fade" id="tabProtocoloAceptado">
             <br>
             <br>
+            @if (count($protocolos)==null)
+                <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                    <div class="card-body text-center">
+                        No Hay Protocolos Por Mostrar
+                    </div>
+                </div>
+            @endif
             <div class="row content-wrapper">
-                @foreach ($protocolos as $protocolo)
-                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+
+                @foreach ($protocolos as $itemcomb)
+
+                    @csrf
+                    @if($itemcomb->asignacionEvaluacion && $itemcomb->asignacionEvaluacion->evaluacion)
                         @php
-                            $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                            $ultimaEvaluacion = $itemcomb->asignacionEvaluacion->evaluacion()->latest()->first();
                         @endphp
                         @if($ultimaEvaluacion->id_resultado == 1)
                             <div class="col-md-4 mb-5 ">
                                 <div class="card card-user border-bottom-primary" >
-                                    <div  class="card-body" title="{{$protocolo->titulo}}">
+                                    <div  class="card-body" title="{{$itemcomb->titulo}}">
                                         <div class="text-right">
 
                                             {{--@if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
@@ -1276,7 +1314,7 @@
                                         @endif--}}
 
 
-                                        @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                                        @if($itemcomb->asignacionEvaluacion && $itemcomb->asignacionEvaluacion->evaluacion)
                                             {{--@if($protocolo->productosEsperados->count() == 0)
                                                 <h5><span class="h2 p-2 text-white badge btn-secondary"></span></h5>
                                             @elseif($protocolo->actividadesPorMesesRegistradas==false)
@@ -1289,13 +1327,13 @@
                                                 <h5><span class="h2 p-2 text-white badge bg-success"></span></h5>
                                             @endif--}}
                                         @else
-                                            @if($protocolo->productosEsperados->count() == 0)
+                                            @if($itemcomb->productosEsperados->count() == 0)
                                                 <h5><span class="h2 p-2 text-white badge btn-secondary">Registro Incompleto</span></h5>
-                                            @elseif($protocolo->actividadesPorMesesRegistradas==false)
+                                            @elseif($itemcomb->actividadesPorMesesRegistradas==false)
                                                 <h5><span class="h2 p-2 text-white badge btn-secondary">Registro Incompleto</span></h5>
-                                            @elseif($protocolo->documento == null)
+                                            @elseif($itemcomb->documento == null)
                                                 <h5><span class="h2 p-2 text-white badge btn-secondary">Registro Incompleto</span></h5>
-                                            @elseif($protocolo->investigadores->count() == 0)
+                                            @elseif($itemcomb->investigadores->count() == 0)
                                                 <h5><span class="h2 p-2 text-white badge btn-secondary">Registro Incompleto</span></h5>
                                             @else
                                                 <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>
@@ -1306,9 +1344,9 @@
 
                                         @endif
 
-                                        @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                                        @if($itemcomb->asignacionEvaluacion && $itemcomb->asignacionEvaluacion->evaluacion)
                                             @php
-                                                $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                                                $ultimaEvaluacion = $itemcomb->asignacionEvaluacion->evaluacion()->latest()->first();
                                             @endphp
                                             @if($ultimaEvaluacion->id_resultado == 1)
                                                 <h5><span class="h2 p-2 text-white badge bg-primary">Aceptado</span></h5>
@@ -1356,57 +1394,57 @@
 
                                         <div class="row no-gutters align-items-center mt-2">
                                             <div class="col mr-2">
-                                                <h4 class="title mt-3 text-primary">{{$protocolo->titulo}}</h4>
+                                                <h4 class="title mt-3 text-primary">{{$itemcomb->titulo}}</h4>
                                                 <div class="text-md text-primary mb-1">Clave Registro:
-                                                    <span class="text-md mb-0 mr-3 text-secondary">{{$protocolo->clave_registro}}</span>
+                                                    <span class="text-md mb-0 mr-3 text-secondary">{{$itemcomb->clave_registro}}</span>
                                                 </div>
                                                 <div class="text-md text-primary mb-1">Linea:
-                                                    <span class="text-md mb-0 mr-3 text-secondary">{{$protocolo->linea->descripcion_l}}</span>
+                                                    <span class="text-md mb-0 mr-3 text-secondary">{{$itemcomb->linea->descripcion_l}}</span>
                                                 </div>
                                                 <div class="text-md  text-primary mb-1">Fecha Inicio:
-                                                    <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</span>
+                                                    <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($itemcomb->f_inicio))}}</span>
                                                 </div>
                                                 <div class="text-md  text-primary mb-1">Fecha Termino:
-                                                    <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($protocolo->f_fin))}}</span>
+                                                    <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($itemcomb->f_fin))}}</span>
                                                 </div>
                                                 <div class="text-md  text-primary mb-1">Resumen:
-                                                    <span class="text-md mb-0 mr-3  text-secondary">{{$protocolo->resumen}}</span>
+                                                    <span class="text-md mb-0 mr-3  text-secondary">{{$itemcomb->resumen}}</span>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
 
                                     <!--Boton Enviar a evaluacion-->
-                                    @if($protocolo->productosEsperados->count() == 0)
+                                    @if($itemcomb->productosEsperados->count() == 0)
                                         <form action="" class="">
                                             <button type="submit" class="btn text-white float-right mx-1 m-2" title="Faltan productos" style="background-color:#6610f2;" disabled><i class="fas">Enviar</i></button>
                                         </form>
-                                    @elseif($protocolo->actividadesPorMesesRegistradas==false)
+                                    @elseif($itemcomb->actividadesPorMesesRegistradas==false)
                                         <form action="" class="">
                                             <button type="submit" class="btn text-white float-right mx-1 m-2" title="Faltan actividades" style="background-color:#6610f2;" disabled><i class="fas">Enviar</i></button>
                                         </form>
-                                    @elseif($protocolo->documento == null)
+                                    @elseif($itemcomb->documento == null)
                                         <form action="" class="">
                                             <button type="submit" class="btn text-white float-right mx-1 m-2" title="Falta documento" style="background-color:#6610f2;" disabled><i class="fas">Enviar</i></button>
                                         </form>
-                                    @elseif($protocolo->investigadores->count() == 0)
+                                    @elseif($itemcomb->investigadores->count() == 0)
                                         <form action="" class="">
                                             <button type="submit" class="btn text-white float-right mx-1 m-2" title="Faltan investigadores" style="background-color:#6610f2;" disabled><i class="fas">Enviar</i></button>
                                         </form>
-                                    @elseif($protocolo->asignacionEvaluacion == false)
+                                    @elseif($itemcomb->asignacionEvaluacion == false)
                                         <form action="" class="">
                                             <button type="submit" class="btn text-white float-right mx-1 m-2" title="Faltan investigadores" style="background-color:#6610f2;" disabled><i class="fas">Enviar</i></button>
                                         </form>
-                                    @elseif($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
+                                    @elseif($itemcomb->asignacionEvaluacion && $itemcomb->asignacionEvaluacion->evaluacion)
 
                                         @php
-                                            $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                                            $ultimaEvaluacion = $itemcomb->asignacionEvaluacion->evaluacion()->latest()->first();
                                         @endphp
                                         @if($ultimaEvaluacion->id_resultado!=8 && $ultimaEvaluacion->id_resultado!=3 && $ultimaEvaluacion->id_resultado != 1 )
-                                            <form action="{{ route('investigacion-r-estructura.resultadosestructura', $protocolo->id_protocolo) }}" method="POST" class="">
+                                            <form action="{{ route('investigacion-r-estructura.resultadosestructura', $itemcomb->id_protocolo) }}" method="POST" class="">
                                                 @csrf
-                                                @if($protocolo->asignacionEvaluacion)
-                                                    <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion['id_asignaeva']}}">
+                                                @if($itemcomb->asignacionEvaluacion)
+                                                    <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$itemcomb->asignacionEvaluacion['id_asignaeva']}}">
                                                 @endif
                                                 <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
                                             </form>
@@ -1422,10 +1460,10 @@
                                             @endif
                                         @endif--}}
                                     @else
-                                        <form action="{{ route('investigacion-r-estructura.resultadosestructura', $protocolo->id_protocolo) }}" method="POST" class="enviar-a-evaluacion">
+                                        <form action="{{ route('investigacion-r-estructura.resultadosestructura', $itemcomb->id_protocolo) }}" method="POST" class="enviar-a-evaluacion">
                                             @csrf
-                                            @if($protocolo->asignacionEvaluacion)
-                                                <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion['id_asignaeva']}}">
+                                            @if($itemcomb->asignacionEvaluacion)
+                                                <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$itemcomb->asignacionEvaluacion['id_asignaeva']}}">
                                             @endif
                                             <button type="submit" class="btn text-white float-right mx-1 m-2" title="Enviar a Evaluacion" style="background-color:#6610f2;"><i class="fas">Enviar</i></button>
                                         </form>
@@ -1442,7 +1480,7 @@
                                                     $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
                                                 @endphp
                                                 @if($ultimaEvaluacion->id_resultado == 1  || $ultimaEvaluacion->id_resultado == 2)
-                                                    <a href="#" data-toggle = "modal" data-target = "#modal-tarjeta-tecnica-{{$protocolo->id_protocolo}}" title="Tarjeta Técnica" class="btn btn-light position-relative mx-1">
+                                                    <a href="#" data-toggle = "modal" data-target = "#modal-tarjeta-tecnica-{{$itemcomb->id_protocolo}}" title="Tarjeta Técnica" class="btn btn-light position-relative mx-1">
                                                         <i class="fas fa-tasks"></i>
                                                     </a>
                                                     @include("investigacion.protocolos.tarjeta-tecnica")
@@ -1450,18 +1488,18 @@
                                             @endif
 
 
-                                            <a href="#" data-toggle = "modal" data-target = "#modal-productos-esperados-{{$protocolo->id_protocolo}}" title="Productos esperados" class="btn btn-success position-relative mx-1">
+                                            <a href="#" data-toggle = "modal" data-target = "#modal-productos-esperados-{{$itemcomb->id_protocolo}}" title="Productos esperados" class="btn btn-success position-relative mx-1">
                                                 <i class="fas fa-bookmark text-light">
-                                                    @if($protocolo->productosEsperados->count() == 0)
+                                                    @if($itemcomb->productosEsperados->count() == 0)
                                                         <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
                                                     @endif
                                                 </i>
                                             </a>
                                             @include("investigacion.protocolos.productos-esperados")
 
-                                            <a href="#" data-toggle = "modal" data-target = "#modal-investigadores-{{$protocolo->id_protocolo}}" title="Investigadores" class="btn btn-warning position-relative mx-1">
+                                            <a href="#" data-toggle = "modal" data-target = "#modal-investigadores-{{$itemcomb->id_protocolo}}" title="Investigadores" class="btn btn-warning position-relative mx-1">
                                                 <i class="fas fa-users text-light">
-                                                    @if($protocolo->investigadores->count() == 0 )
+                                                    @if($itemcomb->investigadores->count() == 0 )
                                                         <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
                                                     @endif
                                                 </i>
@@ -1469,9 +1507,9 @@
                                             @include("investigacion.protocolos.investigadores")
 
 
-                                            <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}" class="btn btn-primary position-relative" >
+                                            <a href="{{ route('investigacion-g-actividades.protocolo', $itemcomb->id_protocolo) }}" class="btn btn-primary position-relative" >
                                                 <i class="material-icons" title="Actividades"><i class="fas fa-clipboard"></i>
-                                                    @if($protocolo->actividadesPorMesesRegistradas == false)
+                                                    @if($itemcomb->actividadesPorMesesRegistradas == false)
                                                         <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
                                                     @endif
                                                 </i>
@@ -1479,25 +1517,25 @@
 
                                             <!--Componente documento-->
                                             @include('investigacion.componentes.documentos',
-                                                ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
-                                                    'propietario_id' => $protocolo->id_protocolo,
+                                                ['modal' => 'documento-protocolo-'.$itemcomb->id_protocolo,
+                                                    'propietario_id' => $itemcomb->id_protocolo,
                                                     'propietario_type' => 'App\Models\investigacion\InvProtocolo',
-                                                    'propietario' => $protocolo,
+                                                    'propietario' => $itemcomb,
                                                     'evaluacion' => true,
                                                     'registro' => true])
 
                                             <!--End componente documento-->
 
-                                            @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado = 2))
-                                                @if($protocolo->asignacionEvaluacion)
+                                            @if($itemcomb->asignacionEvaluacion == null || ($itemcomb->asignacionEvaluacion->evaluacion && $itemcomb->asignacionEvaluacion->evaluacion->id_resultado = 2))
+                                                @if($itemcomb->asignacionEvaluacion)
                                                     @php
-                                                        $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
+                                                        $ultimaEvaluacion = $itemcomb->asignacionEvaluacion->evaluacion()->latest()->first();
                                                     @endphp
 
                                                     @if($ultimaEvaluacion->id_resultado != 8 && $ultimaEvaluacion->id_resultado != 3 && $ultimaEvaluacion->id_resultado != 1 || $ultimaEvaluacion->id_resultado == 2)
-                                                        <a href="#" data-toggle = "modal" data-target = "#modal-edit-{{$protocolo->id_protocolo}}"  title="Editar" class="btn btn-success mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
+                                                        <a href="#" data-toggle = "modal" data-target = "#modal-edit-{{$itemcomb->id_protocolo}}"  title="Editar" class="btn btn-success mx-1"><i class="material-icons"><i class="fas fa-edit"></i></i></a>
                                                         @include("investigacion.protocolos.edit")
-                                                        <form action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}" method="POST" class="eliminar-protocolo">
+                                                        <form action="{{route('investigacion-g-protocolo.destroy', $itemcomb->id_protocolo )}}" method="POST" class="eliminar-protocolo">
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="submit" title="Eliminar" class="btn btn-danger"><i class="fas fa-trash"></i></button>
@@ -1519,6 +1557,13 @@
         <div class="tab-pane container fade" id="tabProtocoloRechazado">
             <br>
             <br>
+            @if (count($protocolos)==null)
+                <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                    <div class="card-body text-center">
+                        No Hay Protocolos Por Mostrar
+                    </div>
+                </div>
+            @endif
             <div class="row content-wrapper">
                 @foreach ($protocolos as $protocolo)
                     @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)

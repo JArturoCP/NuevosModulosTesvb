@@ -48,9 +48,8 @@
                                 <label for="flexRadioDefaul1" class="form-check-label">
                                     {{$itemestado->desc_estado}}
                                 </label>
-
-                                @error('id_estado') <span class="text-danger">{{ $message }}</span> @enderror
                             @endforeach
+                            @error('id_estado') <span class="text-danger">{{ $message }}</span> @enderror
                         </div>
                     </div>
                 </div>
