@@ -53,9 +53,11 @@ class PlanSubtemaController extends Controller
      */
     public function store(Request $request)
     {
+        $request->all();
         $id = $request->id_unidad;
         request()->validate(PlanSubtema::$rules);
         $planSubtema = PlanSubtema::create($request->all());
+
         return redirect()->back()->with(['success' => 'subtema agregado exitosamente', 'id' => $id]);
         //return redirect()->route('plan-subtemas.index')->with('success', 'PlanSubtema created successfully.');
     }

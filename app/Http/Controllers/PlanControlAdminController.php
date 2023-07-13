@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\GnralMaterias;
 use App\Models\PlanControlAdmin;
+use App\Models\PlanTemario;
 use App\Models\PlanUnidade;
 use App\Models\Planeacion;
 use App\Models\User;
@@ -81,10 +82,21 @@ class PlanControlAdminController extends Controller
     public function edit(Request $request, $id)
     {
         $controlAdmin = PlanControlAdmin::find($id);
+
         $unidad = PlanUnidade::findOrFail($controlAdmin->id_unidad);
         //falta id_materia
-        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),$controlAdmin->grupo);
-        $fechas_sesion = Planeacion::fechas_sesion($unidad->id_temario, session('id_periodo'), session('id_carrera'), $controlAdmin->grupo);
+        $materias = PlanControlAdmin::join("plan_unidades","plan_control_admins.id_unidad","plan_unidades.id_unidad")
+            ->join("plan_temarios","plan_unidades.id_temario","plan_temarios.id_temario")
+            ->join("gnral_materias","gnral_materias.id_materia","plan_temarios.id_materia")
+            ->join("gnral_reticulas","gnral_reticulas.id_reticula","gnral_materias.id_reticula")
+            ->where("plan_control_admins.id_control_admin",$controlAdmin->id_control_admin)
+            ->select("plan_temarios.id_materia","gnral_reticulas.id_carrera")
+            ->first();
+
+        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),$controlAdmin->grupo,$materias->id_materia);
+
+        $fechas_sesion = Planeacion::fechas_sesion($unidad->id_temario, session('id_periodo'),$materias->id_carrera, $controlAdmin->grupo);
+        //dd($fechas_sesion);
         $fecha_evaluacion_no_disp = Planeacion::fechas_eva($unidad->id_temario, $controlAdmin->grupo);
         foreach ($fecha_evaluacion_no_disp as $key => $fecha ) {
             foreach ($fecha as $key => $f) {

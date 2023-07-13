@@ -228,9 +228,11 @@
                                                 </thead>
                                                 <tbody>
                                                     @foreach($fechas_sesion as $k => $ses)
+
                                                         @foreach($ses as $key => $s)
 
                                                              @if($subtema[0]->numero == $s->unidad)
+
                                                                 <tr>
                                                                     <td style="word-wrap:break-word">{{$num_ses=$num_ses + 1}}</td>
                                                                     <td style="word-wrap:break-word">{{$s->fecha_sesion}}</td>

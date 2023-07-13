@@ -96,8 +96,10 @@ class PlaneacionController extends Controller
         return redirect()->back()->with(['edit_fecha_eva'=>true, 'id_unidad'=> $id_unidad, 'grupo'=>$grupo, 'fechas_disp'=>$fechas_no_laborales, 'fechas_no_disp'=>$fechas_sesion, 'unidad'=> $unidad, "fecha_evaluacion_no_disp"=> $fecha_evaluacion_no_disp]);
     }
     protected function editPlanea (Request $request,$id_temario, $id_unidad, $grupo){
+
         $temario = PlanTemario::findOrFail($id_temario);
         $temas = PlanTemario::temasPlaneacion($temario->id_materia, $id_unidad);
+
         $estrategias = PlanEstrategia::all();
         $productos = PlanProducto::all();
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),$grupo,$temario->id_materia);
@@ -140,7 +142,7 @@ class PlaneacionController extends Controller
                                                 ,"fechas_sesion", 'sub_sesion' ,'estra_sesion', 'prod_sesion','fecha_eva_no'));
     }
 
-    protected function store(Request $request){
+    protected function store(Request $request){ dd($request->all());
      $v = $request->validate(['fecha' => 'required','subtemaSelected' => 'required', 'estrategiaSelected' => 'required', 'productoSelected' => 'required','tipoDeHora' => 'required']);
         $request['fecha'] = Carbon::createFromFormat('d-m-Y', $request->fecha)->format('Y-m-d');
         if ($request->tipoDeHora == 1) {
@@ -186,9 +188,7 @@ class PlaneacionController extends Controller
         $unidades = PlanTemario::temas($temario->id_unidad);
         $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo')); // datos de docente Nombre, Carrera, Periodo, Id_Periodo
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'),session('id_carrera'), session('id_docente'), $grupo);
-
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));// fechas es de planeacion
-
         $planEncabezado = PlanEncabezado::where(['id_personal'=> session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         $sesion = Planeacion::actividades_sesion2($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);

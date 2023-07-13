@@ -52,6 +52,7 @@ Route::resource('ProyectoPractica', ProyectoPracticaController::class);
 
 
 
+
 Route::get("get_temario/{id_temario}/{grupo}", [\App\Http\Controllers\VistaDocenteController::class, 'datos_matDoc']);
 Route::get("crea_competencia/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'cargaCompetencia'])->name('cargaCompetencia');
 Route::get("crea_referencia/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'cargaReferencia'])->name('cargaReferencia');
