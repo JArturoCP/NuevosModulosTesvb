@@ -8,7 +8,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">
-                        <h5 class="modal-title">Agregar Convocatoria</h4>
+                        <h5 class="modal-title">Agregar Convocatoria</h5>
                         <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -18,8 +18,8 @@
                 <div class="modal-body p-5">
                     <div class="row">
                         <div class="col-12">
-                            <label for="observaciones">Observaciones  <small class="text-danger">*</small> </label>
-                            <input type="text" name="observaciones" class="form-control" placeholder="Convocatoria">
+                            <label for="observaciones">Descripción de la convocatoria  <small class="text-danger">*</small> </label>
+                            <input type="text" name="observaciones" class="form-control" placeholder="Agregar descripción">
                             @if(old("mode")=='create')
                                 @error('observaciones') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
@@ -38,14 +38,20 @@
                                 @error('fecha_fin') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
-                        {{--@foreach ($estados as $estado)
-                        <div class="form-check">
-                            <input class="form-check-input" type="radio" name="resultado_final" value="{{$estado->id_estado}}" {{old('resultado_final')==$estado->id_estado?"checked":""}}>
-                            <label class="form-check-label" for="flexRadioDefault1">
-                                {{$estado->desc_estado}}
-                            </label>
+                        <div class="col-12 mt-1">
+                            <label for="fecha_inicio">Tipo Convocatoria  <small class="text-danger">*</small></label>
+                            @foreach($allestados as $itemestado)
+                                @csrf
+                                <div class="form-check text-center"></div>
+                                <input type="radio" class="form-check=input" name="id_estado" value="{{$itemestado->id_estado}} " {{old('id_estado')==$itemestado->id_estado?"checked":""}}>
+
+                                <label for="flexRadioDefaul1" class="form-check-label">
+                                    {{$itemestado->desc_estado}}
+                                </label>
+
+                                @error('id_estado') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endforeach
                         </div>
-                        @endforeach--}}
                     </div>
                 </div>
 

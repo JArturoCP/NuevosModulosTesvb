@@ -18,14 +18,16 @@ class InvConvocatoriaController extends Controller
     public function index()
     {
         $convocatorias = InvConvocatoria::with('estadoconv')->get();
-
+        $allestados=InvEstadoconv::all();
 
         $estados = InvEstadoconv::join('inv_convocatorias', 'inv_estadoconv.id_estado', '=', 'inv_convocatorias.id_estado')
     ->select('inv_estadoconv.desc_estado')
     ->get()
     ->pluck('desc_estado')
     ->implode(', ');
-        return view('investigacion.convocatorias.index',compact('convocatorias','estados'));
+
+
+        return view('investigacion.convocatorias.index',compact('convocatorias','estados','allestados'));
     }
 
     /**
@@ -48,9 +50,11 @@ class InvConvocatoriaController extends Controller
     {
         request()->validate(InvConvocatoria::$rules);
 
+
         $datosConvocatorias = request()->except('_token', 'mode');
 
         InvConvocatoria::insert($datosConvocatorias);
+
         Toastr::success('Registro guardado correctamente','Exito');
 
         return redirect()->route('investigacion-g-convocatoria.index');

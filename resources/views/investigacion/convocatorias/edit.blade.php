@@ -9,7 +9,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">
-                        <h5 class="modal-title">Editar Convocatoria</h4>
+                        <h5 class="modal-title">Editar Convocatoria</h5>
                         <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -38,6 +38,18 @@
                             @if(old("id_convocatoria")==$convocatoria->id_convocatoria)
                                 @error('fecha_fin') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
+                        </div>
+                        <div class="col-6 mt-1">
+                            <label for="id_estado">Estado Convocatoria  <small class="text-danger">*</small> </label>
+                            @foreach($allestados as $itemestado)
+                                @csrf
+                                <div class="form-check"></div>
+                                <input type="radio" class="form-check-input" id="id_estado" name="id_estado" value="{{ $itemestado->id_estado }}" {{ $convocatoria->id_estado == $itemestado->id_estado ? 'checked' : '' }}>
+                                <label for="flexRadioDefaul1" class="form-check-label">{{--{{old('comentarios')?old('comentarios'):($protocolo->asignacionEvaluacion->evaluacion?$protocolo->asignacionEvaluacion->evaluacion->comentario:"")}}--}}
+                                    {{$itemestado->desc_estado}}
+                                </label>
+                                @error('id_estado') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endforeach
                         </div>
                     </div>
                 </div>

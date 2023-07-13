@@ -11,7 +11,7 @@
 
 @section('content')
 
-@if (!auth()->user()->hasRole('admin') && !auth()->user()->hasRole('comite'))
+{{--@if (!auth()->user()->hasRole('admin') && !auth()->user()->hasRole('comite'))--}}
 
     <ul class="nav nav-pills">
         <li class="nav-item">
@@ -1829,9 +1829,9 @@
 
 @include("investigacion.protocolos.create")
 
-@else
+{{--@else
 <div class="alert alert-danger">Usted no tiene acceso a esta pagina</div>
-@endif
+@endif--}}
 @section('validate')
 
 @if($errors->any() && old("mode")=='producto-esperado-create'))

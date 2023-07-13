@@ -35,7 +35,7 @@
             <tr>
                 <td class="text-center">{{ $loop->iteration}}</td>
 
-                <td>{{ $convocatoria->estadoconv->desc_estado }}</td>
+                <td class="text-center">{{ $convocatoria->estadoconv->desc_estado }}</td>
 
                 <td>{{ $convocatoria->observaciones}}</td>
                 <td class="text-center">{{ $convocatoria->fecha_inicio}}</td>

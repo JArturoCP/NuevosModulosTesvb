@@ -31,18 +31,18 @@
                 <h6 class="collapse-header">Investigaciones:</h6>
                 <!-- <a class="collapse-item" href="{{route('investigacion-g-actividad.index')}}">Actividades</a> -->
                 <!--<a class="collapse-item" href="{{route('investigacion-jd-evidencia.index')}}">Evidencias</a> -->
-                @role('comite')
+                <!--@role('comite')-->
                 <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación de Protocolos</a>
-                @endrole
+                <!--@endrole-->
 
 
 
-                @if (!auth()->user()->hasRole('admin') && !auth()->user()->hasRole('comite'))
+                {{--@if (!auth()->user()->hasRole('admin') && !auth()->user()->hasRole('comite'))--}}
                     <a class="collapse-item" href="{{route('investigacion-g-protocolo.index')}}">Protocolos</a>
-                @endif
+                {{--@endif--}}
 
 
-                @role('admin')
+                <!--@role('admin')-->
                 <a class="collapse-item" href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de Protocolos</a>
 
                 <!-- <a class="collapse-item" href="{{route('investigacion-g-protprod.index')}}">Protprod</a> -->
@@ -55,7 +55,7 @@
                 <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos Esperados</a>
                 <a class="collapse-item" href="{{route('investigacion-g-convocatoria.index')}}">Cargar Convocatora</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-comite.index')}}">Comité de Investigación</a>
-                @endrole
+                <!--@endrole-->
                 {{--<a class="collapse-item" href="{{route('investigacion-jd-informe.index')}}">Informes Trimestrales</a>--}}
                 {{--<a class="collapse-item" href="{{route('investigacion-jd-rol.index')}}">Roles</a>--}}
 
