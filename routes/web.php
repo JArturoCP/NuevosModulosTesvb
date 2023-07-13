@@ -28,13 +28,13 @@ Route::group(['middleware' => ['web']], function () {
     Route::resource("roles",RolController::class);
     Route::resource("dias_vacaciones",PlanDiasVacacionesController::class);
     Route::resource("usuarios",UsuarioController::class);
-    Route::resource('fecha_calificacion',PlanPaseCalController::class);Route::resource('plan-dias-no-laborale', PlanDiasNoLaboraleController::class);
+    Route::resource('fecha_calificacion',PlanPaseCalController::class);
+    Route::resource('plan-dias-no-laborale', PlanDiasNoLaboraleController::class);
 Route::resource('plan-productos', PlanProductoController::class);
 Route::resource('plan-encabezado', PlanEncabezadoController::class);
 Route::resource('reticulas',ReticulaController::class);
 Route::resource('vista_docentes',VistaDocenteController::class);
 Route::resource('factores',FactoresController::class);
-Route::resource('fecha_calificacion',PlanPaseCalController::class);
 Route::resource('plan-temarios', PlanTemarioController::class);
 Route::resource('plan-unidades', PlanUnidadeController::class);
 Route::resource('plan-subtemas', PlanSubtemaController::class);

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\GnralPeriodo;
 use App\Models\PlanDiasVacaciones;
+use App\Models\Plan_Pase_Cal;
+use App\Models\PlanDiasNoLaborale;
 use Illuminate\Http\Request;
 
 class PlanDiasVacacionesController extends Controller
@@ -16,10 +18,14 @@ class PlanDiasVacacionesController extends Controller
     public function index()
     {
         $planDiasVacaciones = PlanDiasVacaciones::all();
+        $paseCal = Plan_Pase_Cal::all();
+        $planDiasNoLaborales = PlanDiasNoLaborale::all();
         $periodos = GnralPeriodo::all();
 
-        return view('Dias_vacaciones.index', compact('planDiasVacaciones','periodos'));
+
+        return view('dias_vacaciones.index', compact('planDiasVacaciones','paseCal','planDiasNoLaborales','periodos'));
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -43,7 +49,7 @@ class PlanDiasVacacionesController extends Controller
     {
         $planDiasVacaciones = PlanDiasVacaciones::create($request->all());
         return redirect()->route('dias_vacaciones.index')
-            ->with('success', ' Creado Correctamente');
+            ->with('successVacaciones', ' Creado Correctamente');
     }
 
     /**
@@ -66,8 +72,9 @@ class PlanDiasVacacionesController extends Controller
     public function edit($id_vacaciones)
     {
         $planDiasVacaciones = PlanDiasVacaciones::find($id_vacaciones);
+      //  dd($planDiasVacaciones);
         $periodos = GnralPeriodo::all();
-        return redirect("dias_vacaciones")->with('edit',$planDiasVacaciones);
+        return redirect()->back()->with('editVacaciones',$planDiasVacaciones);
     }
 
     /**
@@ -91,7 +98,7 @@ class PlanDiasVacacionesController extends Controller
         $planDiasVacaciones->id_periodo = $request->id_periodo;
         $planDiasVacaciones->save();
         return redirect()->route('dias_vacaciones.index')
-            ->with('success', 'Actualizado Correctamente ');
+            ->with('successVacaciones','Actualizado Correctamente ');
     }
 
     /**
@@ -104,6 +111,6 @@ class PlanDiasVacacionesController extends Controller
     {
         $planDiasVacaciones = PlanDiasVacaciones::find($id_vacaciones)->delete();
         return redirect()->route('dias_vacaciones.index')
-            ->with('success', 'Eliminado Correctamente');
+            ->with('successVacaciones', 'Eliminado Correctamente');
     }
 }

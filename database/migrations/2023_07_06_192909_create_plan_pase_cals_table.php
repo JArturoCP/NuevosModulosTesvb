@@ -13,7 +13,7 @@ class CreatePlanPaseCalsTable extends Migration
      */
     public function up()
     {
-        Schema::create('plan_pase_cals', function (Blueprint $table) {
+        Schema::create('plan__pase__cals', function (Blueprint $table) {
             $table->bigIncrements('id_pase');
             $table->date('f_inicio');
             $table->date('f_final');

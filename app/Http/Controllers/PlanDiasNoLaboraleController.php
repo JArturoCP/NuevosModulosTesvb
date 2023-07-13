@@ -47,8 +47,9 @@ class PlanDiasNoLaboraleController extends Controller
     {
         //request()->validate(PlanDiasNoLaborale::$rules);
         $planDiasNoLaborale = PlanDiasNoLaborale::create($request->all());
-        return redirect()->route('plan-dias-no-laborale.index')
-            ->with('success', ' Creado Correctamente');
+        return redirect()->route('dias_vacaciones.index')
+            ->with('successLaborales', ' Creado Correctamente');
+
     }
 
     /**
@@ -60,7 +61,7 @@ class PlanDiasNoLaboraleController extends Controller
     public function show($id)
     {
         $planDiasNoLaborale = PlanDiasNoLaborale::find($id);
-        return view('plan-dias-no-laborale.show', compact('planDiasNoLaborale'));
+        return view('dias_vacaciones.show', compact('planDiasNoLaborale'));
     }
 
     /**
@@ -72,8 +73,8 @@ class PlanDiasNoLaboraleController extends Controller
     public function edit($id_fecha)
     {
         $planDiasNoLaborale = PlanDiasNoLaborale::find($id_fecha);
-        return redirect("plan-dias-no-laborale")
-            ->with('edit', $planDiasNoLaborale);
+        return redirect()->back()->with('editLaborales', $planDiasNoLaborale);
+
     }
 
     /**
@@ -87,8 +88,8 @@ class PlanDiasNoLaboraleController extends Controller
     {
         //request()->validate(PlanDiasNoLaborale::$rules);
         $planDiasNoLaborale->update($request->all());
-        return redirect()->route('plan-dias-no-laborale.index')
-            ->with('success', 'Actualizado Correctamente ');
+        return redirect()->route('dias_vacaciones.index')
+            ->with('successLaborales', 'Actualizado Correctamente ');
     }
 
     /**
@@ -99,7 +100,7 @@ class PlanDiasNoLaboraleController extends Controller
     public function destroy($id)
     {
         $planDiasNoLaborale = PlanDiasNoLaborale::find($id)->delete();
-        return redirect()->route('plan-dias-no-laborale.index')
-            ->with('success', 'Eliminado Correctamente');
+        return redirect()->route('dias_vacaciones.index')
+            ->with('successLaborales', 'Eliminado Correctamente');
     }
 }

@@ -12,9 +12,9 @@
                     <div class="card-header">
                         <div style="display: flex; justify-content: space-between; align-items: center;">
                             <span id="card_title">
-                                {{ __('Fechas de Periodo Vacacional') }}
+                                {{ __('Fechas de Pase Calificacion') }}
                             </span>
-                            <button type="button" action="{{route('dias_vacaciones.create')}}" data-toggle="modal"
+                            <button type="button" action="{{route('fecha_calificacion.create')}}" data-toggle="modal"
                                     data-target="#open_modal_add_e" class="btn btn-success btn-rounded btn-icon">
                                 <i class="fas fa-plus-circle"></i>
                             </button>
@@ -39,7 +39,7 @@
                                 </thead>
                                 <tbody>
 
-                                @foreach ($planDiasVacaciones as $f)
+                                @foreach ($paseCal as $f)
                                     <tr>
                                         <th>{{$loop->index+1}}</th>
                                         <td>{{ $f->f_inicio }}</td>
@@ -48,16 +48,16 @@
 
                                         <td>
                                             <form
-                                                action="{{ route('dias_vacaciones.destroy',$f->id_vacaciones) }}"
-                                                method="POST">
+                                                    action="{{ route('fecha_calificacion.destroy',$f->id_pase) }}"
+                                                    method="POST">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-danger btn-sm"><i
-                                                        class="fas fa-trash-alt"></i></button>
+                                                            class="fas fa-trash-alt"></i></button>
                                             </form>
                                             <a type="button"
                                                style="margin-left:40px;margin-top:-56px;width:35px;height:32px;"
-                                               href="{{ route('dias_vacaciones.edit',$f->id_vacaciones) }}"
+                                               href="{{ route('fecha_calificacion.edit',$f->id_pase) }}"
                                                class="btn btn-sm btn-success"><i class="far fa-edit"></i> </a>
 
                                         </td>
@@ -73,6 +73,6 @@
             </div>
         </div>
     </div>
-    @include("Dias_vacaciones.create")
-    @include("Dias_vacaciones.edit")
+    @include("pase_cal.create")
+    @include("pase_cal.edit")
 @endsection

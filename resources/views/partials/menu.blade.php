@@ -40,43 +40,13 @@
         </div>
         @endcan
     </li>
-<<<<<<< HEAD
-    <li class="nav-item">
-        <a class="nav-link" href="">
-            <i class="fas fa-fw fa-table"></i>
-            <span>Fechas</span></a>
-    </li>
-=======
 
-        <hr class="sidebar-divider">
-        <div class="sidebar-heading">
-           Fechas
-        </div>
         <li class="nav-item">
-            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseNoLaborables"
-               aria-expanded="true" aria-controls="collapseProductos">
-                <i class="fas fa-layer-group"></i>
-                <span>Regsitro de Fechas</span>
-            </a>
-            <div id="collapseNoLaborables" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-                <div class="bg-white py-2 collapse-inner rounded">
-                    {{-- <h6 class="collapse-header">Custom Components:</h6>--}}
-                    <a class="collapse-item" href="{{url('plan-dias-no-laborale')}}">Dias No Laborables</a>
-
-                </div>
-                <div class="bg-white py-2 collapse-inner rounded" style="text-align: center">
-                    <a class="collapse-item" href="{{url('fecha_calificacion')}}">Pase de Calificaciones</a>
-                </div>
-            </div>
-            <div id="collapseNoLaborables" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" style="text-align: center" href="{{url('dias_vacaciones')}}">Vacaciones</a>
-
-                </div>
-            </div>
+            <a class="nav-link" href="{{url('dias_vacaciones')}}">
+                <i class="fas fa-fw fa-table"></i>
+                <span>Fechas</span></a>
         </li>
 
->>>>>>> 1e1d023918bad4b24f92552656fa4bbb2e3878f3
     <hr class="sidebar-divider">
     <div class="sidebar-heading">
         Planeación

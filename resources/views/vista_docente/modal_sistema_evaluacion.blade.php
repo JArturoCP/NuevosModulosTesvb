@@ -37,29 +37,30 @@
                             <tr>
                                 <th>Ejes</th>
                                 <th>Factor</th>
-                                <th>Ponderación</th>
                             </tr>
                             @foreach($ejes as $eje)
                                 <tr>
                                     <td>{{ $eje->descripcion }}</td>
                                     <td>
-                                        @foreach($eje->getFactores() as $key => $factor)
-                                            <div class="checkbox">
-                                                <label>
-                                                    {!! Form::checkbox('factores['. $eje->id .'][]', $key, null) !!}
-                                                    {{ $factor }}
-                                                </label>
-                                            </div>
-                                        @endforeach
-                                    </td>
-                                    <td>
-                                        <input type="number" name="ponderacionEje[{{ $eje->id }}]" required style="margin-top: 10px">
+                                        <div class="row g-1">
+                                            @foreach($eje->getFactores() as $key => $factor)
+                                                <div class="col-2">
+                                                    <label>
+                                                        <input type="checkbox" name="factores[{{ $eje->id }}][]" value="{{ $key }}" class="factor-checkbox">
+                                                        {{ $factor }}
+                                                    </label>
+                                                </div>
+                                                <div class="col-2" style="">
+                                                    <input type="number" name="ponderacion[{{ $eje->id }}][{{ $key }}]" required class="form-control ponderacion-input">
+                                                </div>
+                                            @endforeach
+                                        </div>
                                     </td>
                                 </tr>
-
                             @endforeach
-
                         </table>
+
+
                     </div>
                     <div class="modal-footer">
                         <button id="guardar" type="submit" class="btn btn-primary verificar">Guardar</button>
@@ -98,32 +99,17 @@
 </script>
 --}}
 <script>
-    // Obtener todas las casillas de verificación
-    var checkboxes = document.querySelectorAll('input[type="checkbox"]');
-
-    // Agregar un event listener a cada casilla de verificación
-    checkboxes.forEach(function(checkbox) {
-        checkbox.addEventListener('change', function() {
-            // Obtener el elemento de entrada (input) asociado a la casilla de verificación
-            var input = this.nextElementSibling;
-
-            // Obtener el valor de la ponderación ingresada
-            var ponderacion = parseInt(input.value);
-
-            // Verificar si la casilla de verificación está marcada
-            if (this.checked) {
-                // Sumar la ponderación a la siguiente ponderación
-                var siguientePonderacionInput = this.closest('tr').nextElementSibling.querySelector('input[type="number"]');
-                var siguientePonderacion = parseInt(siguientePonderacionInput.value);
-                siguientePonderacionInput.value = siguientePonderacion + ponderacion;
-            } else {
-                // Restar la ponderación de la siguiente ponderación
-                var siguientePonderacionInput = this.closest('tr').nextElementSibling.querySelector('input[type="number"]');
-                var siguientePonderacion = parseInt(siguientePonderacionInput.value);
-                siguientePonderacionInput.value = siguientePonderacion - ponderacion;
+    function calcularSumaPonderaciones() {
+        var inputsPonderacion = document.getElementsByClassName('ponderacion-input');
+        var suma = 0;
+        for (var i = 0; i < inputsPonderacion.length; i++) {
+            var valor = parseFloat(inputsPonderacion[i].value);
+            if (!isNaN(valor)) {
+                suma += valor;
             }
-        });
-    });
+        }
+        document.getElementById('suma-ponderaciones').innerHTML = suma;
+    }
 </script>
 
 <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>

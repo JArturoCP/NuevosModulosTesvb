@@ -1,11 +1,11 @@
-<div class="modal fade" id="open_modal_add_e" role="dialog">
+<div class="modal fade" id="open_modal_laborale" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->
         <form method="POST" action="{{ route('plan-dias-no-laborale.store') }}"  role="form" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Agregar fecha de dia no laboral </h4>
+                    <h4 class="modal-title">Agregar dias no laborales </h4>
                 </div>
                 <div class="modal-body">
                     <section class="content container-fluid">
@@ -16,7 +16,7 @@
                                         <div class="box box-info padding-1">
                                             <div class="box-body">
                                                 <div class="form-group">
-                                                    {{ Form::label('Selecciona una fecha') }}
+                                                    {{ Form::label('Selecciona día no laboral') }}
                                                     <input type="date" name="fecha" class="form-control{{$errors->has('fecha') ? ' is-invalid' : ''}}" placeholder="fecha">
 
                                                     {!! $errors->first('fecha', '<div class="invalid-feedback">:message</p>') !!}

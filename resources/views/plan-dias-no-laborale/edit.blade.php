@@ -1,6 +1,6 @@
 
-@if(session("edit"))
-    @php $planDiasNoLaborale=session()->get("edit") @endphp
+@if(session("editLaborales"))
+    @php $planDiasNoLaborale=session()->get("editLaborales") @endphp
 
     <div class="modal fade" id="open_modal_edit" role="dialog">
         <div class="modal-dialog">
@@ -26,7 +26,7 @@
                                                 <div class="box-body">
 
                                                     <div class="form-group">
-                                                        {{ Form::label('agrega la nueva fecha') }}
+                                                        {{ Form::label('Dia no laboral') }}
                                                         <input type="date" name="fecha" class="form-control{{$errors->has('fecha') ? ' is-invalid' : ''}}"
                                                                placeholder="fecha" value="{{$planDiasNoLaborale->fecha}}">
 

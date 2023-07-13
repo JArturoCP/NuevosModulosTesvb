@@ -41,10 +41,7 @@ class PlaneacionController extends Controller
     }
     protected function sistemaEva(Request $request, $id_unidad, $grupo){
         $unidad = PlanUnidade::findOrFail($id_unidad);
-        $ponderacion = PlanProyectoPractica::where('id_unidad','=', $id_unidad)
-        ->where('grupo','=', $grupo)
-        ->get();
-        return redirect()->back()->with(['sistema'=>true, 'id_unidad'=> $id_unidad, 'grupo'=>$grupo, 'unidad'=>$unidad, 'ponderacion' => $ponderacion]);
+        return redirect()->back()->with(['sistema'=>true, 'id_unidad'=> $id_unidad, 'grupo'=>$grupo, 'unidad'=>$unidad]);
     }
 
     protected function fechaEva(Request $request,$id_unidad, $grupo){
@@ -178,6 +175,7 @@ class PlaneacionController extends Controller
                 'id_productos'      => $producto
             ]);
         }
+
         return redirect()->back();
     }
 
@@ -190,11 +188,7 @@ class PlaneacionController extends Controller
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'),session('id_carrera'), session('id_docente'), $grupo);
 
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));// fechas es de planeacion
-<<<<<<< HEAD
-        //dd($fechas_no_laborales);
-=======
 
->>>>>>> 1e1d023918bad4b24f92552656fa4bbb2e3878f3
         $planEncabezado = PlanEncabezado::where(['id_personal'=> session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         $sesion = Planeacion::actividades_sesion2($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);

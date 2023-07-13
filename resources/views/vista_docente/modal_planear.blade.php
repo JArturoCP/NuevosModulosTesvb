@@ -12,6 +12,7 @@
             $hrs_teo = 0;
             $hrs_practica = 0;
         @endphp
+
         <span class="badge badge-pill badge-primary" style="float: right;margin-top: -35px; background: #43a1d2;">
         <label>{{$vista_docente[0]->nombre}}</label>
         {{$vista_docente[0]->periodo}}
@@ -133,10 +134,7 @@
                             </tr>
                         </tbody>
                     </table>
-<<<<<<< HEAD
 
-=======
->>>>>>> 1e1d023918bad4b24f92552656fa4bbb2e3878f3
                     <div>
                     <div class="accordion" id="accordionExample"  class="nav-link collapsed">
                         @foreach($subtemas as $key=>$subtema)
@@ -175,7 +173,7 @@
                                                             </th>
                                                         @endif
 
-                                                          <th style="text-align: right; ">
+                                                          <th style="text-align: right;">
                                                                 <a type="button" data-toggle="tooltip" title="Agregar sesion"
                                                                    href="{{route('editPlaneacion',[$datos_materia_docente[0]->id_temario, $subtema[0]->id_unidad,
                                                                    $datos_materia_docente[0]->grupo])}}"
@@ -316,39 +314,44 @@
                                                 <tr class="borde" style="text-align: center; background-color: #A6A6A6;">
                                                     <th class="borde" colspan="20">Ejes</th>
                                                 </tr>
-                                                   @foreach($ejes as $eje)
+
                                                 <tr class="borde" style="text-align: center; background-color: #D9D9D9;">
                                                     <th class="borde">Unidad</th>
-                                                    <th class="borde">{{$eje->getEjes->descripcion??'Sin eje'}}</th>
-                                                    <th class="borde">Ponderación</th>
-                                                    <th class="borde">{{$eje->getEjes->descripcion??'Sin eje'}}</th>
-                                                    <th class="borde">Ponderación</th>
-                                                    <th class="borde">{{$eje->getEjes->descripcion??'Sin eje'}}</th>
-                                                    <th class="borde">Ponderación</th>
-                                                    <th class="borde">{{$eje->getEjes->descripcion??'Sin eje'}}</th>
-                                                    <th class="borde">Ponderación</th>
+
+                                                    @foreach($ejes as $eje)
+                                                        <th class="borde">{{$eje->descripcion}}</th>
+                                                        <th class="borde">Ponderación</th>
+                                                    @endforeach
                                                     <th class="borde" rowspan="2">Total</th>
                                                 </tr>
+                                                <tr class="borde" style="text-align: center;">
+                                                    <td class="borde">{{$subtema[0]->numero}}</td>
 
-                                                <tr style="text-align: center;">
-                                                    <td class="borde"></td>
-                                                    <td class="borde"></td>
-                                                    <td class="borde"></td>
-                                                    <td class="borde"></td>
-                                                    <td class="borde"></td>
-                                                    <td class="borde"></td>
-                                                    <td class="borde"></td>
-                                                    <td class="borde"></td>
+                                                    @foreach($ejes as $eje)
+                                                        <td class="borde">
+                                                            @foreach($eje->getFactores() as $key => $factor)
+                                                                @if (isset($factores[$eje->id]) && is_array($factores[$eje->id]) && in_array($key, $factores[$eje->id]))
+                                                                    {{ $factor }}
+                                                                @endif
+                                                            @endforeach
+                                                        </td>
+                                                        <td class="borde">
+                                                            @foreach($eje->getFactores() as $key => $factor)
+                                                                @if (isset($ponderacion[$eje->id][$key]))
+                                                                    {{ $ponderacion[$eje->id][$key] }}
+                                                                @endif
+                                                            @endforeach
+                                                        </td>
+                                                    @endforeach
                                                     <td class="borde"></td>
                                                 </tr>
-                                                    @endforeach
                                                 <tr style="text-align: center;">
                                                     <th class="borde" style="background: #D9D9D9;">Ponderaciones</th>
                                                     <td class="borde" colspan="2"></td>
                                                     <td class="borde" colspan="2"></td>
                                                     <td class="borde" colspan="2"></td>
                                                     <td class="borde" colspan="2"></td>
-                                                    <td class="borde" >100%</td>
+                                                    <td class="borde">100%</td>
                                                 </tr>
                                             </table>
 
@@ -396,12 +399,13 @@
                                 <td style="background-color: #D9D9D9;" class="borde" width="50%">Competencia</td>
                                 <td style="background-color: #D9D9D9;" class="borde" width="50%">Acciones</td>
                             </tr>
+
                             @foreach($pp as $pu)
                                 @foreach($pu as $p)
+
                                     <tr class="borde" style="text-align: center">
                                         <td style="text-align: center;" class="borde" >{{$num_pp = $num_pp + 1}}</td>
                                         <td style="padding-left: 30px; text-align: center;" class="borde">{{$p->numero}}</td>
-                                        <td style="text-align: justify; padding: 30px;" class="borde">{{$p->desc_proyecto}}</td>
                                         <td style="text-align: justify; padding: 10px;" class="borde">{{$p->competenciaU}}</td>
                                         <td>
                                             <form method="POST" action="{{route('ProyectoPractica.destroy',$p->id_plan_proyecto_practica)}}">

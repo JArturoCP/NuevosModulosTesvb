@@ -78,15 +78,10 @@ class VistaDocenteController extends Controller
         $subtemas =PlanTemario::temas($temario->id_materia);
         $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo'));
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'),  session('id_docente'), $grupo);
-<<<<<<< HEAD
-        $fechas_no_laborales = Planeacion::fechas_no_laborales( session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),$id_temario,$grupo);
+        $fechas_no_laborales = Planeacion::fechas_no_laborales( session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),$grupo,$temario->id_materia);
 
         //dd($fechas_no_laborales);
         //dd($vista_docente);
-
-=======
-        $fechas_no_laborales = Planeacion::fechas_no_laborales( session('id_docente'), $periodo, session('id_periodo_carrera'),$grupo,$temario->id_materia);
->>>>>>> 1e1d023918bad4b24f92552656fa4bbb2e3878f3
 
         $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);

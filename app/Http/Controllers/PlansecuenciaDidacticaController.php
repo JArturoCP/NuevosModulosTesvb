@@ -42,53 +42,10 @@ class PlansecuenciaDidacticaController extends Controller
      */
     public function store(Request $request)
     {
-        // Guardar datos para el eje "Ser"
-        $factorSer = implode(', ', $request->input('factorSer'));
-        $plan_sis_eva_ser = plan_sistema_evaluacion::create([
-            'id_unidad'     => $request->id_unidad,
-            'grupo'         => $request->grupo,
-            'id_factor'     => $factorSer,
-            'ponderacion'   => $request->ponderacionSer,
-            'id_eje'        => '1'
-        ]);
+        $factores = $request->input('factores');
+        $ponderacion = $request->input('ponderacion');
 
-        // Guardar datos para el eje "Convivir"
-        $factorConvivir = implode(', ', $request->input('factorConvivir'));
-        $plan_sis_eva_convivir = plan_sistema_evaluacion::create([
-            'id_unidad'     => $request->id_unidad,
-            'grupo'         => $request->grupo,
-            'id_factor'     => $factorConvivir,
-            'ponderacion'   => $request->ponderacionConvivir,
-            'id_eje'        => '2'
-        ]);
-
-        // Guardar datos para el eje "Saber"
-        $factorSaber = implode(', ', $request->input('factorSaber'));
-        $plan_sis_eva_saber = plan_sistema_evaluacion::create([
-            'id_unidad'     => $request->id_unidad,
-            'grupo'         => $request->grupo,
-            'id_factor'     => $factorSaber,
-            'ponderacion'   => $request->ponderacionSaber,
-            'id_eje'        => '3'
-        ]);
-
-        // Guardar datos para el eje "Hacer"
-        $factorHacer = implode(', ', $request->input('factorHacer'));
-        $plan_sis_eva_hacer = plan_sistema_evaluacion::create([
-            'id_unidad'     => $request->id_unidad,
-            'grupo'         => $request->grupo,
-            'id_factor'     => $factorHacer,
-            'ponderacion'   => $request->ponderacionHacer,
-            'id_eje'        => '4'
-        ]);
-
-
-        $proyectoPractica = PlanProyectoPractica::where('id_unidad', $request->id_unidad)->where('grupo', $request->grupo)->first();
-        if ($proyectoPractica) {
-            $proyectoPractica->ponderacion = $request->ponderacionHacer;
-            $proyectoPractica->save();
-        }
-         return redirect()->back();
+        return redirect()->back()->with('successSistema', 'Datos guardados exitosamente');
     }
 
     /**

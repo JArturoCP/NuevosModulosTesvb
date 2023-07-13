@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 
 use App\Models\GnralPeriodo;
 use App\Models\Plan_Pase_Cal;
+use App\Models\PlanDiasVacaciones;
 use Illuminate\Http\Request;
 
 class PlanPaseCalController extends Controller
@@ -19,7 +20,7 @@ class PlanPaseCalController extends Controller
         $paseCal = Plan_Pase_Cal::all();
         $periodos = GnralPeriodo::all();
 
-        return view('Pase_cal.index', compact('paseCal','periodos'));
+        return view('pase_cal.index', compact('paseCal','periodos'));
     }
 
     /**
@@ -31,7 +32,7 @@ class PlanPaseCalController extends Controller
     {
         $paseCal = new Plan_Pase_Cal();
         $periodos = GnralPeriodo::all();
-        return view('Pase_cal.create', compact('periodos'));
+        return view('pase_cal.create', compact('periodos'));
     }
 
     /**
@@ -43,8 +44,8 @@ class PlanPaseCalController extends Controller
     public function store(Request $request)
     {
         $paseCal = Plan_Pase_Cal::create($request->all());
-        return redirect()->route('fecha_calificacion.index')
-            ->with('success', ' Creado Correctamente');
+        return redirect()->route('dias_vacaciones.index')
+            ->with('successCalificacion', ' Creado Correctamente');
     }
 
     /**
@@ -67,8 +68,9 @@ class PlanPaseCalController extends Controller
     public function edit($id_pase)
     {
         $plan_Pase_Cal = Plan_Pase_Cal::find($id_pase);
+
         $periodos = GnralPeriodo::all();
-        return redirect("fecha_calificacion")->with('edit',$plan_Pase_Cal);
+        return redirect()->back()->with('editCalificacion',$plan_Pase_Cal);
     }
 
     /**
@@ -91,8 +93,8 @@ class PlanPaseCalController extends Controller
         $plan_Pase_Cal->f_final = $request->fecha_final;
         $plan_Pase_Cal->id_periodo = $request->id_periodo;
         $plan_Pase_Cal->save();
-        return redirect()->route('fecha_calificacion.index')
-            ->with('success', 'Actualizado Correctamente ');
+        return redirect()->route('dias_vacaciones.index')
+            ->with('successCalificacion', 'Actualizado Correctamente ');
 
     }
 
@@ -105,7 +107,7 @@ class PlanPaseCalController extends Controller
     public function destroy($id_pase)
     {
         $paseCal = Plan_Pase_Cal::find($id_pase)->delete();
-        return redirect()->route('fecha_calificacion.index')
-            ->with('success', 'Eliminado Correctamente');
+        return redirect()->route('dias_vacaciones.index')
+            ->with('successCalificacion', 'Eliminado Correctamente');
     }
 }

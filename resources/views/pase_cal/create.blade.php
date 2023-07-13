@@ -1,11 +1,11 @@
-<div class="modal fade" id="open_modal_add_e" role="dialog">
+<div class="modal fade" id="open_modal_calificacion" role="dialog">
     <div class="modal-dialog">
 
         <!-- Modal content-->
-        <form method="POST" action="{{ route('dias_vacaciones.store') }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('fecha_calificacion.store') }}"  role="form" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Agregar fechas de <br>pase de Calificaciones </h4>
+                    <h4 class="modal-title">Agregar fechas de pase de calificaciones </h4>
                 </div>
                 <div class="modal-body">
                     <section class="content container-fluid">
@@ -16,13 +16,13 @@
                                         <div class="box box-info padding-1">
                                             <div class="box-body">
                                                 <div class="form-group">
-                                                    {{ Form::label('Selecciona una fecha') }}
+                                                    {{ Form::label('Selecciona Inicio de Pase de Calificaciones') }}
                                                     <input type="date" name="f_inicio" class="form-control{{$errors->has('fecha') ? ' is-invalid' : ''}}" placeholder="fecha">
 
                                                     {!! $errors->first('f_inicio', '<div class="invalid-feedback">:message</p>') !!}
                                                 </div>
                                                 <div class="form-group">
-                                                    {{ Form::label('Selecciona una fecha') }}
+                                                    {{ Form::label('Selecciona Fin de Pase de Calificaciones') }}
                                                     <input type="date" name="f_final" class="form-control{{$errors->has('fecha') ? ' is-invalid' : ''}}" placeholder="fecha">
 
                                                     {!! $errors->first('f_final', '<div class="invalid-feedback">:message</p>') !!}
@@ -35,11 +35,6 @@
                                                         @endforeach
                                                     </select>
                                                 </div>
-
-
-
-
-
                                             </div>
                                         </div>
                             </div>
