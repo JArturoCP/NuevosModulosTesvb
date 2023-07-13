@@ -1264,7 +1264,7 @@
             @endif
             <div class="row content-wrapper">
 
-                @foreach ($protocolos as $itemcomb)
+                @foreach ($combinedResults as $itemcomb)
 
                     @csrf
                     @if($itemcomb->asignacionEvaluacion && $itemcomb->asignacionEvaluacion->evaluacion)
