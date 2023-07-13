@@ -24,6 +24,7 @@
                                             {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
                                             <input type="text" name="id_temario" hidden value="{{$datos_materia_docente[0]->id_temario}}">
                                             <input type="text" name="id_unidad" hidden value="{{$subtema[0]->id_unidad}}">
+                                            <input type="integer" name="grupo" hidden value="{{$datos_materia_docente[0]->grupo}}">
                                         </div>
                                     </div>
                                 </div>

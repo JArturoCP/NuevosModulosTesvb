@@ -12,7 +12,7 @@
                             <span id="card_title">
                                 {{ __('Estrategias') }}
                             </span>
-                            <button type="button" action="{{route('plan-productos.create')}}" data-toggle="modal"
+                            <button type="button" action="{{route('plan-estrategias.create')}}" data-toggle="modal"
                                     data-target="#open_modal_add_e" class="btn btn-success btn-rounded btn-icon">
                                 <i class="fas fa-plus-circle"></i>
                             </button>
@@ -37,8 +37,8 @@
                                 <tbody>
                                 @foreach ($planEstrategias as $planEstrategia)
                                     <tr>
-                                        <td>{{ $planEstrategia->id_estrategia }}</td>
-                                        <td>{{ $planEstrategia->id_tema_sesion }}</td>
+                                        <th>{{$loop->index+1}}</th>
+                                        {{--<td>{{ $planEstrategia->id_tema_sesion }}</td>--}}
                                         <td>{{ $planEstrategia->estrategias }}</td>
                                         <td>
                                             <form
@@ -66,6 +66,6 @@
             </div>
         </div>
     </div>
-    @include("plan-estrategias.create")
-    @include("plan-estrategias.edit")
+    @include("plan-estrategia.create")
+    @include("plan-estrategia.edit")
 @endsection

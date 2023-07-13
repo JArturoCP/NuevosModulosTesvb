@@ -23,7 +23,6 @@ $unidad = session()->get("unidad");
                     		</tr>
                     		<tr>
                                 <td rowspan="4" style="text-align: justify; vertical-align: middle;">{{$unidad->numero}}</td>
-                    			<td rowspan="4" style="text-align: justify; vertical-align: middle;">{{$unidad->desc_proyecto}}</td>
                     			<td rowspan="4" style="text-align: justify; vertical-align: middle;">{{$unidad->competencia}}</td>
                     			<td style="vertical-align: middle;"><input type="number" name="ponderacion" required></td>
                     		</tr>
