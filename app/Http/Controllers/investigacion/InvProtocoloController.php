@@ -53,13 +53,17 @@ class InvProtocoloController extends Controller
             ->join('inv_evaluaciones', 'inv_resultados.id_resultado', '=', 'inv_evaluaciones.id_resultado')
             ->join('inv_asignaeva', 'inv_evaluaciones.id_asignaeva', '=', 'inv_asignaeva.id_asignaeva')
             ->join('inv_protocolos', 'inv_asignaeva.propietario_id', '=', 'inv_protocolos.id_protocolo')
-            ->join('inv_convocatorias', function ($join) {
-                $join->on('inv_protocolos.f_inicio', '>=', 'inv_convocatorias.fecha_inicio')
-                    ->where('inv_protocolos.f_fin', '<=', 'inv_convocatorias.fecha_fin');
-            })
+            ->join('inv_convocatorias', [
+                ['inv_protocolos.f_inicio', '>=', 'inv_convocatorias.fecha_inicio'],
+                ['inv_protocolos.f_fin', '<=', 'inv_convocatorias.fecha_fin']
+            ])
+            ->where('inv_resultados.id_resultado', 1)
+            ->whereNull('inv_protocolos.deleted_at')
             ->select('inv_protocolos.*')
-            ->where('inv_resultados.id_resultado', '=', 1)
             ->get();
+
+
+
 
 
         /*$accepteds = InvProtocolo::join('inv_resultados', 'inv_resultados.id_resultado', '=', 'inv_evaluaciones.id_resultado')
@@ -69,15 +73,15 @@ class InvProtocoloController extends Controller
                         $join->on('inv_protocolos.f_inicio', '>=', 'inv_convocatorias.fecha_inicio')
                             ->whereColumn('inv_protocolos.f_fin', '<=', 'inv_convocatorias.fecha_fin');
                     })
-                    ->where('inv_resultados.id_resultado', 1)
+                    ->where('inv_resultados.id_resultado','=', 1)
                     ->select('inv_protocolos.*')
                     ->get();*/
 
 
 
 
-        $combinedResults = $protocolos->union($accepteds);
-
+        $combinedResults = $accepteds;
+        /*dd($combinedResults);*/
 
         $productos_esperados = InvProductose::all();
         $usuarios_alumnos = User::where('tipo_usuario', 1)->get(); //Usuarios alumnos
@@ -106,7 +110,6 @@ class InvProtocoloController extends Controller
             $first = ($first->firstOfMonth()->isweekDay()?$first:($first->addDay(1)->isweekDay()?$first:($first->addDay(1))));
             if(($first->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==9||$date->month==3))
                 $datesStart->push( $date->format('d-m-Y'));
-
             $last = $date->copy();
             $last = ($last->lastOfMonth()->isweekDay()?$last:($last->subDay(1)->isweekDay()?$last:($last->subDay(1))));
             if(($last->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==8||$date->month==2)&&!$datesStart->isEmpty())
@@ -116,6 +119,7 @@ class InvProtocoloController extends Controller
         return view('investigacion.protocolos.index',
             [   'breadcrumbs' => $breadcrumbs,
                 'protocolos' => $protocolos,
+                'accepteds '=>$accepteds,
                 'combinedResults'=>$combinedResults,
                 'datosLineas'=>$datosLineas,
                 'usuarios_alumnos' => $usuarios_alumnos,
