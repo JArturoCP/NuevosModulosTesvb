@@ -84,7 +84,7 @@
                             <input type="hidden" value="{{$protocolo->id_protocolo}}" name="id_protocolo">
                             <input type="hidden" value="investigador-externo" name="mode">
 
-                            <label>Colaborador <small class="text-danger">*</small></label>
+                            <label>Institución Externa <small class="text-danger">*</small></label>
                             <input type="text" name="nombre" id="nombre" class="form-control" placeholder="Nombre">
                             @if(old("mode")=='investigador-externo')
                                 @error('nombre') <span class="text-danger">{{ $message }}</span> @enderror

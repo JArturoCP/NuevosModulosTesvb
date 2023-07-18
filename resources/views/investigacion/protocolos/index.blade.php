@@ -1294,8 +1294,6 @@
 
                                     @endphp
 
-
-
                                     @php
                                         $exists = DB::table('inv_convocatorias')
                                             ->where(function ($query) {
@@ -1306,12 +1304,8 @@
                                     @endphp
 
                                     @if($convocatoria == $exists)
-                                        <button type="submit" class="btn text-white float-right mx-1 m-2" title="Pedir Ampliacion" style="background-color:#6610f2;"><i class="fas">Ampliación</i></button>
+                                        <button type="submit" class="btn text-white float-right mx-1 m-2" title="Ampliación de proyecto" style="background-color:#6610f2;"><i class="fas">Ampliación de proyecto</i></button>
                                     @endif
-
-
-
-
 
                                     <div class="card-footer {{--{{$protocolo->registroCmpleto ? '' : 'bg-gradient-danger'}}--}}">
                                         <div class="justify-content-end row">
