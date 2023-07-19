@@ -19,6 +19,7 @@ use App\Models\general\GnralPeriodo;
 use App\Models\investigacion\InvColaborador;
 use App\Models\investigacion\InvInvestigadorexterno;
 use App\Models\investigacion\InvProtprod;
+use App\Models\investigacion\InvInstitucion;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 use App\Http\Controllers\Controller;
@@ -336,6 +337,17 @@ class InvProtocoloController extends Controller
         return redirect('investigacion-g-protocolo');
 
     }
+    
+
+    public function buscar(Request $request)
+    {
+        $query = $request->get('query');
+
+        $registros = Registro::where('nombre', 'like', '%'.$query.'%')->pluck('nombre');
+
+        return response()->json($registros);
+    }
+
     public function investigadorExternoDestroy(Request $request,InvProtocolo $investigacion_g_protocolo)
     {
         $investigador_externo = InvInvestigadorexterno::where('id_investigadorexterno', $request->id_investigadorexterno)->first();

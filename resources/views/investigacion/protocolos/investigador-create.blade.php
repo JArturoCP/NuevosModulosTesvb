@@ -86,9 +86,7 @@
 
                             <label>Institución Externa <small class="text-danger">*</small></label>
                             <input type="text" name="nombre" id="nombre" class="form-control" placeholder="Nombre">
-                            @if(old("mode")=='investigador-externo')
-                                @error('nombre') <span class="text-danger">{{ $message }}</span> @enderror
-                            @endif
+                           
 
                             <div class="mt-2 justify-content-center row">
                                 <a href="#" class="btn btn-default"  data-dismiss-modal="modal-investigador-create-{{$protocolo->id_protocolo}}">Cancelar</a>
@@ -103,6 +101,7 @@
     </div>
 
 </div>
+
 @push("scripts")
     <script type="text/javascript">
 

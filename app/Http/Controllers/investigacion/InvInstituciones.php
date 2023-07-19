@@ -46,13 +46,13 @@ class InvInstituciones extends Controller
         request()->validate(InvInstitucion::$rules);
 
 
-        $datosInstitucion = request()->except('_token', 'mode');
+        $datosInstitucion= request()->except('_token', 'mode');
 
         InvInstitucion::insert($datosInstitucion);
 
         Toastr::success('Registro guardado correctamente','Exito');
 
-        return redirect()->route('investigacion-jd-instituciones.index');
+        return redirect()->route('instituciones-jd-instituciones.index');
     }
 
     /**
@@ -84,13 +84,14 @@ class InvInstituciones extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, InvInstitucion $investigacion_g_institucions)
     {
-        request()->validate(InvInstituciones::$rules);
-        
-        $datosInst = request()->except(['_token','_method']);
+        request()->validate(InvInstitucion::$rules);
 
-        $institucion_jd_inst->update($datosInst);
+        $datoInstitucion = request()->except(['_token','_method', 'id_institucion']);
+
+        $investigacion_g_institucions->update($datoInstitucion);
+
         Toastr::success('Registro editado correctamente','Exito');
 
         return redirect()->back();
@@ -102,16 +103,16 @@ class InvInstituciones extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvInstituciones $investigacion_g_investigador_e)
+    public function destroy(InvInstitucion $investigacion_g_institucions)
     {
-        if($institucion_jd_inst->aspectosInst->count() == '0')
+        if($investigacion_g_institucions->aspectosInstituciones->count() == '0')
         {
-            $institucion_jd_inst->delete();
+            $investigacion_g_institucions->delete();
             Toastr::success('Registro eliminado correctamente','Exito');
         }
         else {
             Toastr::warning('El registro no puede ser eliminado, ya que se encuentran registros relacionados.');
         }
-        return redirect('investigacion-jd-valor');
+        return redirect()->back();
     }
 }
