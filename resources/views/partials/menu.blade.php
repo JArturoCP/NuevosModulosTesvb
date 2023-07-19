@@ -48,6 +48,7 @@
                 <!-- <a class="collapse-item" href="{{route('investigacion-g-protprod.index')}}">Protprod</a> -->
                 <h6 class="collapse-header">Administración:</h6>
                 <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos</a>
+
                 <a class="collapse-item" href="{{route('investigacion-jd-aspecto.index')}}">Aspectos</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-valor.index')}}">Valores</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-resultado.index')}}">Resultados</a>
