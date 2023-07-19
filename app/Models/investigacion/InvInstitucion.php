@@ -4,8 +4,8 @@ namespace App\Models\investigacion;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-
-class InvInstituciones extends Model
+use Illuminate\Database\Eloquent\SoftDeletes;
+class InvInstitucion extends Model
 {
     use HasFactory;
     use SoftDeletes;
@@ -14,7 +14,6 @@ class InvInstituciones extends Model
     protected $fillable=['desc_institucion'];
 
     static $rules = [
-        'id_institucion' => 'required',
         'desc_institucion' => 'required',
     ];
 }

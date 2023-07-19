@@ -1,11 +1,12 @@
 <?php
 
 namespace App\Models\investigacion;
-
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class InvInstitucionesexternas extends Model
+
+class InvInstitucionesexternass extends Model
 {
     use HasFactory;
     use SoftDeletes;
@@ -22,6 +23,7 @@ class InvInstitucionesexternas extends Model
         return $this->belongsTo(InvProtocolo::class, 'id_protocolo');
     }
     public function institucion(){
-        return $this->belongsTo(InvProtocolo::class, 'id_institucion');
+        return $this->belongsTo(InvInstituciones::class, 'id_institucion');
     }
+    
 }
