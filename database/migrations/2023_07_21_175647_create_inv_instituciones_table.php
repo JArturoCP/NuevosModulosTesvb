@@ -13,7 +13,7 @@ class CreateInvInstitucionesTable extends Migration
      */
     public function up()
     {
-        Schema::create('inv_instituciones', function (Blueprint $table) {
+        Schema::create('inv_instituciones',function(Blueprint$table){
             $table->bigIncrements('id_institucion');
             $table->string('desc_institucion',250);
             $table->timestamps();

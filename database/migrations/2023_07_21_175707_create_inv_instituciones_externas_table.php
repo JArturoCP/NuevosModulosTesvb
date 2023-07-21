@@ -13,7 +13,7 @@ class CreateInvInstitucionesExternasTable extends Migration
      */
     public function up()
     {
-        Schema::create('inv_instituciones_externas', function (Blueprint $table) {
+        Schema::create('inv_instituciones_externas',function(Blueprint$table){
             $table->bigIncrements('id_institucion_externa');
             $table->bigInteger('id_protocolo')->unsigned()->index();
             $table->bigInteger('id_institucion')->unsigned()->index();
