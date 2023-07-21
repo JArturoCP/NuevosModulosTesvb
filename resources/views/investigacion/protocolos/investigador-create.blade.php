@@ -77,7 +77,7 @@
                         </form>
                     </div>
                     {{--Externo--}}
-                    <div id="collapseExterno{{$protocolo->id_protocolo}}" class="collapse col-md-12 mt-2" aria-labelledby="headingExterno" data-parent="#accordion{{$protocolo->id_protocolo}}">
+<!--                    <div id="collapseExterno{{$protocolo->id_protocolo}}" class="collapse col-md-12 mt-2" aria-labelledby="headingExterno" data-parent="#accordion{{$protocolo->id_protocolo}}">
                         <form method="POST" action="{{ route('investigacion-g-investigador-e.store') }}"  role="form" enctype="multipart/form-data">
                             @csrf
 
@@ -86,14 +86,14 @@
 
                             <label>Institución Externa <small class="text-danger">*</small></label>
                             <input type="text" name="nombre" id="nombre" class="form-control" placeholder="Nombre">
-                           
+
 
                             <div class="mt-2 justify-content-center row">
                                 <a href="#" class="btn btn-default"  data-dismiss-modal="modal-investigador-create-{{$protocolo->id_protocolo}}">Cancelar</a>
                                 <button type="submit" class="btn btn-primary">Guardar</button>
                             </div>
                         </form>
-                    </div>
+                    </div>-->
 
                 </div>
             </div>

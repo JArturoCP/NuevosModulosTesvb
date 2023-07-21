@@ -10,7 +10,7 @@
                 </div>
             </div>
             <div class="modal-body px-2 mb-3">
-            
+
                 @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                     <div class="col-sm-12 col-md-12 text-right mb-2">
                         <button type="button" id="botonmodal"  data-toggle="modal" data-target="#modal-investigador-create-{{$protocolo->id_protocolo}}" class="btn btn-primary btn-rounded btn-icon">
@@ -64,7 +64,7 @@
                                                     </form>
                                                 </div>
                                             @endif
-                                                
+
                                                 @if($protocolo->asignacionEvaluacion)
                                                     @php
                                                         $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
@@ -83,7 +83,7 @@
                                         </td>
                                     </tr>
                                 @endforeach
-                                @foreach($protocolo->investigadoresExternos as $investigador)
+                                {{--@foreach($protocolo->investigadoresExternos as $investigador)
                                 <tr>
                                     <td>{{$investigador->nombre ?? 'Sin datos registrados'}}</td>
                                     <td>Externo</td>
@@ -99,7 +99,7 @@
                                         @endif
                                     </td>
                                 </tr>
-                                @endforeach
+                                @endforeach--}}
                             </tbody>
                         </table>
                     </div>
