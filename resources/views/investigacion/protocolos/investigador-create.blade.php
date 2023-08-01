@@ -69,7 +69,11 @@
                         </form>
                     </div>
                     {{--Externo--}}
+<<<<<<< HEAD
                     <div id="collapseInstitucion{{$protocolo->id_protocolo}}" class="collapse col-md-12 mt-2" aria-labelledby="headingInstitucion" data-parent="#accordion{{$protocolo->id_protocolo}}">
+=======
+<!--                    <div id="collapseExterno{{$protocolo->id_protocolo}}" class="collapse col-md-12 mt-2" aria-labelledby="headingExterno" data-parent="#accordion{{$protocolo->id_protocolo}}">
+>>>>>>> 8ef6ddc5d9b85a068be6cfae584bc4cacdd480f2
                         <form method="POST" action="{{ route('investigacion-g-investigador-e.store') }}"  role="form" enctype="multipart/form-data">
                             @csrf
 
@@ -81,13 +85,19 @@
                                 <input  id="inputIdInstitucion{{$protocolo->id_protocolo}}"  name="name_institucion" class="form-control" placeholder="Buscar" value="" type="text"></input>
                             </div>
 
+<<<<<<< HEAD
+=======
+                            <label>Institución Externa <small class="text-danger">*</small></label>
+                            <input type="text" name="nombre" id="nombre" class="form-control" placeholder="Nombre">
+
+>>>>>>> 8ef6ddc5d9b85a068be6cfae584bc4cacdd480f2
 
                             <div class="mt-2 justify-content-center row">
                                 <a href="#" class="btn btn-default"  data-dismiss-modal="modal-institucion-create-{{$protocolo->id_protocolo}}">Cancelar</a>
                                 <button type="submit" class="btn btn-primary">Guardar</button>
                             </div>
                         </form>
-                    </div>
+                    </div>-->
 
                 </div>
             </div>
