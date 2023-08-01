@@ -4,6 +4,7 @@ namespace App\Http\Controllers\investigacion;
 
 use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvInvestigadorexterno;
+use App\Models\investigacion\InvInstitucionesexternass;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 
@@ -37,11 +38,11 @@ class InvInvestigadorexternoController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(InvInvestigadorexterno::$rules);
-        
+        request()->validate(InvInstitucionesexternass::$rules);
+
         $datosInvestigador = request()->except('_token');
 
-        InvInvestigadorexterno::create($datosInvestigador);
+        InvInstitucionesexternass::create($datosInvestigador);
         Toastr::success('Investigador guardado correctamente','Exito');
 
         return redirect()->back();

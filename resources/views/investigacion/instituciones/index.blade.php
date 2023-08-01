@@ -40,8 +40,7 @@
                                 'propietario_id' => $institucion->id_institucion,
                                 'propietario_type' => 'App\Models\investigacion\InvInstituciones',
                                 'propietario' => $institucion,
-                                'evaluacion' => true,
-                                'registro' => true])
+                                ])
                         </div>
                     <div class="m-2">
                             <button type="button" data-toggle = "modal" data-target = "#modal-edit-institucion{{ $institucion->id_institucion}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
@@ -51,11 +50,11 @@
                         </div>
                     <div class="m-2">
                         <form action="{{route('instituciones-jd-instituciones.destroy', $institucion->id_institucion)}}" method="POST" class="eliminar-institucion">
-    
+
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                        </form> 
+                        </form>
                     </div>
                     </div>
                 </td>

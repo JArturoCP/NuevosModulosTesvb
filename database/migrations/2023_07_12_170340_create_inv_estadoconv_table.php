@@ -14,9 +14,10 @@ class CreateInvEstadoconvTable extends Migration
     public function up()
     {
         Schema::create('inv_estadoconv', function (Blueprint $table) {
-            $table->bigIncrements('id_estadoconv');
+            $table->bigIncrements('id_estado');
             $table->string('desc_estado',250);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

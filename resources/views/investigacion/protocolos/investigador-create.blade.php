@@ -21,7 +21,7 @@
                             <input type="radio" autocomplete="off" data-toggle="collapse" data-target="#collapseAlumno{{$protocolo->id_protocolo}}" aria-expanded="false" aria-controls="collapseAlumno{{$protocolo->id_protocolo}}"> Alumno
                         </label>
                         <label class="btn btn-outline-primary">
-                            <input type="radio" autocomplete="off" data-toggle="collapse" data-target="#collapseExterno{{$protocolo->id_protocolo}}" aria-expanded="false" aria-controls="collapseExterno{{$protocolo->id_protocolo}}"> Externo
+                            <input type="radio" autocomplete="off" data-toggle="collapse" data-target="#collapseInstitucion{{$protocolo->id_protocolo}}" aria-expanded="false" aria-controls="collapseInstitucion{{$protocolo->id_protocolo}}"> Institucón Externa
                         </label>
                     </div>
                     {{--Docentes--}}
@@ -59,14 +59,6 @@
                             @endif
                             <div class="col-12 mt-1">
                                 <label for="id_investigador">Buscar Alumno <small class="text-danger">*</small> </label>
- {{--
-                                <select class="form-control" name="name_investigador" id="inputAlumno {{ $protocolo->id_protocolo }}" data-style="btn-primary">
-                                    <option selected  disabled>Seleccione Alumno</option>
-                                    @foreach($protocolos as $protocolo)
-                                        <option value="{{$protocolo->id_protoolo}}"> {{$protocolo->id_protocolo ??'Sin datos'}} </option>
-                                    @endforeach
-                                </select>
---}}
                                 <input  id="inputIdAlumno{{$protocolo->id_protocolo}}" name="name_investigador" class="form-control" placeholder="Buscar" type="text"></input>
 
                             </div>
@@ -77,19 +69,21 @@
                         </form>
                     </div>
                     {{--Externo--}}
-                    <div id="collapseExterno{{$protocolo->id_protocolo}}" class="collapse col-md-12 mt-2" aria-labelledby="headingExterno" data-parent="#accordion{{$protocolo->id_protocolo}}">
+                    <div id="collapseInstitucion{{$protocolo->id_protocolo}}" class="collapse col-md-12 mt-2" aria-labelledby="headingInstitucion" data-parent="#accordion{{$protocolo->id_protocolo}}">
                         <form method="POST" action="{{ route('investigacion-g-investigador-e.store') }}"  role="form" enctype="multipart/form-data">
                             @csrf
 
                             <input type="hidden" value="{{$protocolo->id_protocolo}}" name="id_protocolo">
-                            <input type="hidden" value="investigador-externo" name="mode">
+                            <input type="hidden" value="institucion-externa" name="mode">
 
-                            <label>Institución Externa <small class="text-danger">*</small></label>
-                            <input type="text" name="nombre" id="nombre" class="form-control" placeholder="Nombre">
-                           
+                            <div class="col-12 mt-1">
+                                <label for="id_institucion">Buscar Docente <small class="text-danger">*</small> </label>
+                                <input  id="inputIdInstitucion{{$protocolo->id_protocolo}}"  name="name_institucion" class="form-control" placeholder="Buscar" value="" type="text"></input>
+                            </div>
+
 
                             <div class="mt-2 justify-content-center row">
-                                <a href="#" class="btn btn-default"  data-dismiss-modal="modal-investigador-create-{{$protocolo->id_protocolo}}">Cancelar</a>
+                                <a href="#" class="btn btn-default"  data-dismiss-modal="modal-institucion-create-{{$protocolo->id_protocolo}}">Cancelar</a>
                                 <button type="submit" class="btn btn-primary">Guardar</button>
                             </div>
                         </form>
@@ -102,7 +96,10 @@
 
 </div>
 
+
 @push("scripts")
+
+
     <script type="text/javascript">
 
         $(document).ready(function(){
@@ -112,11 +109,7 @@
         })
 
 
-        var datasrcAlumno = [
-                @foreach($usuarios_alumnos as $alumno)
-            {label: '{{$alumno->informacionPersonal->nombreCompleto ?? 'Sin registro'}}', value: {{$alumno->id}}},
-            @endforeach
-        ];
+
 
         //console.log(datasrcAlumno);
 
@@ -130,11 +123,6 @@
 
         });
 
-        var datasrcDocente = [
-                @foreach($usuarios_docentes as $docente)
-            {label: '{{$docente->user->informacionPersonal->nombre ?? 'Sin registro'}}', value: {{$docente->id_investigador}}},
-            @endforeach
-        ];
         //console.log(datasrcDocente);
 
         const input_docente{{$protocolo->id_protocolo}} = new Autocomplete(document.getElementById('inputIdDocente{{$protocolo->id_protocolo}}'), {
@@ -146,10 +134,9 @@
             //showValue: true,
 
         });
-
+{{--
     </script>
 
-    {{--
      <script type="text/javascript">
           var datasrc = [
                   @foreach($usuarios_docentes as $docente)
@@ -167,7 +154,8 @@
           function myFunction() {
               document.getElementById("myForm").reset();
           }
-      </script>--}}
+          --}}
+      </script>
 @endpush
 
 
