@@ -12,7 +12,7 @@ class InvInvestigadorexterno extends Model
     use SoftDeletes;
     protected $table="inv_investigadoresexternos";
     protected $primaryKey="id_investigadorexterno";
-    protected $fillable=['nombre','id_protocolo'];
+    protected $fillable=['nombre','id_protocolo','id_proyectov'];
 
     static $rules = [
 		'nombre' => 'required',

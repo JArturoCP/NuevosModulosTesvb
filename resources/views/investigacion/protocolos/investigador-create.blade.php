@@ -21,7 +21,7 @@
                             <input type="radio" autocomplete="off" data-toggle="collapse" data-target="#collapseAlumno{{$protocolo->id_protocolo}}" aria-expanded="false" aria-controls="collapseAlumno{{$protocolo->id_protocolo}}"> Alumno
                         </label>
                         <label class="btn btn-outline-primary">
-                            <input type="radio" autocomplete="off" data-toggle="collapse" data-target="#collapseExterno{{$protocolo->id_protocolo}}" aria-expanded="false" aria-controls="collapseExterno{{$protocolo->id_protocolo}}"> Externo
+                            <input type="radio" autocomplete="off" data-toggle="collapse" data-target="#collapseExterno{{$protocolo->id_protocolo}}" aria-expanded="false" aria-controls="collapseExterno{{$protocolo->id_protocolo}}"> Vinculación
                         </label>
                     </div>
                     {{--Docentes--}}
@@ -81,6 +81,28 @@
                         <form method="POST" action="{{ route('investigacion-g-investigador-e.store') }}"  role="form" enctype="multipart/form-data">
                             @csrf
 
+                            <div class="mb-3">
+                                <label for="institucion" class="form-label">Institución</label>
+                                <select name="institucion" class="form-control" id="institucion{{$protocolo->id_protocolo}}" >
+                                    <option value="" selected disabled>Selecciona una opción</option>
+                                    @foreach($instituciones as $institucion)
+                                        <option value="{{$institucion->id_proyectov}}">{{$institucion->desc_institucion}}</option>
+                                    @endforeach
+                                        <option value="0">Solicitar Convenio</option>
+                                </select>
+                            </div>
+
+                            <div id="contentInstitucion{{$protocolo->id_protocolo}}"  style="display: none">
+                                <div class="mb-3">
+                                    <label for="newInstitucion" class="form-label">Institución</label>
+                                    <input type="text" name="newInstitucion" class="form-control" id="newInstitucion{{$protocolo->id_protocolo}}" placeholder="Nombre de la institución">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="terminosConvenio" class="form-label">Términos del convenio</label>
+                                    <textarea class="form-control" name="terminosConvenio" id="terminosConvenio{{$protocolo->id_protocolo}}" rows="3"></textarea>
+                                </div>
+                            </div>
+
                             <input type="hidden" value="{{$protocolo->id_protocolo}}" name="id_protocolo">
                             <input type="hidden" value="investigador-externo" name="mode">
 
@@ -107,9 +129,20 @@
     <script type="text/javascript">
 
         $(document).ready(function(){
+           // alert("ok")
             $("a[data-dismiss-modal=modal-investigador-create-{{$protocolo->id_protocolo}}").click(function(){
                 $("#modal-investigador-create-{{$protocolo->id_protocolo}}").modal("hide")
             })
+
+            $("#institucion{{$protocolo->id_protocolo}}").change(function(){
+                var value=$(this).val()
+              //  alert(value)
+                if(value==0)
+                    $("#contentInstitucion{{$protocolo->id_protocolo}}").show();
+                else
+                    $("#contentInstitucion{{$protocolo->id_protocolo}}").hide();
+
+            });
         })
 
 

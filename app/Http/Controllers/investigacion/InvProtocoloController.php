@@ -3,6 +3,7 @@ namespace App\Http\Controllers\investigacion;
 
 use App\Models\investigacion\InvEstudiante;
 use App\Models\investigacion\InvEvaluacion;
+use App\Models\Investigacion\ProyectoVinculacion;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use App\Models\investigacion\InvProtocolo;
@@ -116,6 +117,9 @@ class InvProtocoloController extends Controller
                 $datesEnd->push( $date->format("d-m-Y"));
         }
 
+        $instituciones=ProyectoVinculacion::whereNotNull("convenio")->get();
+      //  dd($instituciones);
+
         return view('investigacion.protocolos.index',
             [   'breadcrumbs' => $breadcrumbs,
                 'protocolos' => $protocolos,
@@ -125,7 +129,8 @@ class InvProtocoloController extends Controller
                 'usuarios_alumnos' => $usuarios_alumnos,
                 'usuarios_docentes' => $usuarios_docentes,
                 'SinAsignar' => $SinAsignar,
-                'productos_esperados' => $productos_esperados
+                'productos_esperados' => $productos_esperados,
+                'instituciones'=>$instituciones,
             ],compact("datesEnd","datesStart",'convocatoria'));
     }
 

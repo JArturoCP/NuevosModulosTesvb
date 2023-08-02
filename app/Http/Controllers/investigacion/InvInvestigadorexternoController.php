@@ -4,6 +4,7 @@ namespace App\Http\Controllers\investigacion;
 
 use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvInvestigadorexterno;
+use App\Models\Investigacion\ProyectoVinculacion;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 
@@ -37,11 +38,27 @@ class InvInvestigadorexternoController extends Controller
      */
     public function store(Request $request)
     {
+       // dd($request->all());
+
         request()->validate(InvInvestigadorexterno::$rules);
-        
+
         $datosInvestigador = request()->except('_token');
 
-        InvInvestigadorexterno::create($datosInvestigador);
+        $institucion=$request->institucion;
+        //dd($institucion);
+        if($institucion==0){
+                    $institucion=ProyectoVinculacion::create([
+                        "desc_institucion"=>$request->newInstitucion,
+                        "terminos_convenio"=>$request->terminosConvenio,
+                    ]);
+                    $institucion=$institucion->id_proyectov;
+        }
+       // dd($in)
+        InvInvestigadorexterno::create([
+            "id_protocolo"=>$request->id_protocolo,
+            "nombre"=>$request->nombre,
+            "id_proyectov"=>$institucion
+        ]);
         Toastr::success('Investigador guardado correctamente','Exito');
 
         return redirect()->back();
