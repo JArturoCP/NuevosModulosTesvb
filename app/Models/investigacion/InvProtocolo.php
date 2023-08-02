@@ -43,7 +43,8 @@ class InvProtocolo extends Model
 
     public function investigadores()
     {
-        return $this->belongsToMany(InvInvestigador::class, 'inv_colaboradores', 'id_protocolo', 'id_investigador')->whereNull('inv_colaboradores.deleted_at');
+
+       return $this->belongsToMany(InvInvestigador::class, 'inv_colaboradores', 'id_protocolo', 'id_investigador')->whereNull('inv_colaboradores.deleted_at');
     }
     public function investigadorestudiante()
     {
@@ -69,6 +70,7 @@ class InvProtocolo extends Model
     }
 
     public function investigadorResponsable(){
+
         return $this->belongsTo(InvInvestigador::class, 'id_investigador');
     }
 

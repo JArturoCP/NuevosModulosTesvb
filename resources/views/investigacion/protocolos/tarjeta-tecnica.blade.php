@@ -22,7 +22,7 @@
                         </tr>
                         @foreach($protocolo->investigadores as $investigador)
                             <tr>
-                                
+
                                 <td>{{$investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados'}}</td>
                                 <td>{{$investigador->user->tipo_usuario == 2 ?'Colaborador':'Estuadiante Colaborador'}}</td>
                             </tr>
@@ -33,12 +33,12 @@
                                 <td>Estuadiante Colaborador</td>
                             </tr>
                         @endforeach
-                        @foreach($protocolo->investigadoresExternos as $investigador)
+                        {{--@foreach($protocolo->investigadoresExternos as $investigador)
                             <tr>
                                 <td>{{$investigador->nombre ?? 'Sin datos registrados'}}</td>
                                 <td>Externo</td>
                             </tr>
-                        @endforeach
+                        @endforeach--}}
 
                         </tbody>
                     </table>
@@ -50,7 +50,7 @@
                                 <td>{{count($protocolo->productosEsperados) ?? 'Sin datos registrados'}}</td>
                             </tr>
                             <tr>
-                            
+
                             <style>
   .titulo-resaltado {
     background-color: white;

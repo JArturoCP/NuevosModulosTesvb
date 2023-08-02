@@ -20,6 +20,7 @@ use App\Models\general\GnralPeriodo;
 use App\Models\investigacion\InvColaborador;
 use App\Models\investigacion\InvInvestigadorexterno;
 use App\Models\investigacion\InvProtprod;
+use App\Models\investigacion\InvInstitucion;
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 use App\Http\Controllers\Controller;
@@ -38,7 +39,9 @@ class InvProtocoloController extends Controller
 
     public function index()
     {
+
         $datosLineas = InvLinea::all();
+
         $SinAsignar= InvProtocolo::whereNotIn("id_protocolo",InvAsignaeva::all()->pluck("propietario_id"));
         //$protocolos = InvProtocolo::all();
 
@@ -47,8 +50,6 @@ class InvProtocoloController extends Controller
                         ->where("users.id",auth()->user()->id)
                         ->select("inv_protocolos.*")
                         ->get();
-
-
 
         $accepteds = DB::table('inv_resultados')
             ->join('inv_evaluaciones', 'inv_resultados.id_resultado', '=', 'inv_evaluaciones.id_resultado')
@@ -62,34 +63,26 @@ class InvProtocoloController extends Controller
             ->whereNull('inv_protocolos.deleted_at')
             ->select('inv_protocolos.*')
             ->get();
-
-
-
-
-
-        /*$accepteds = InvProtocolo::join('inv_resultados', 'inv_resultados.id_resultado', '=', 'inv_evaluaciones.id_resultado')
-                    ->join('inv_evaluaciones', 'inv_evaluaciones.id_asignaeva', '=', 'inv_asignaeva.id_asignaeva')
-                    ->join('inv_asignaeva', 'inv_asignaeva.propietario_id', '=', 'inv_protocolos.id_protocolo')
-                    ->join('inv_convocatorias', function ($join) {
-                        $join->on('inv_protocolos.f_inicio', '>=', 'inv_convocatorias.fecha_inicio')
-                            ->whereColumn('inv_protocolos.f_fin', '<=', 'inv_convocatorias.fecha_fin');
-                    })
-                    ->where('inv_resultados.id_resultado','=', 1)
-                    ->select('inv_protocolos.*')
-                    ->get();*/
-
-
-
+    /*$accepteds=collect([]);*/
 
         $combinedResults = $accepteds;
+
         /*dd($combinedResults);*/
 
         $productos_esperados = InvProductose::all();
-        $usuarios_alumnos = User::where('tipo_usuario', 1)->get(); //Usuarios alumnos
-        $usuarios_docentes = InvInvestigador::getInvestigadores(); //Usuarios docentes
+
+        $usuarios_alumnos = User::join('gnral_alumnos','users.id','gnral_alumnos.id_alumno')
+            ->where('tipo_usuario', 1)
+            ->select("id as value","name as label")
+            ->get(); //Usuarios alumnos
+        $usuarios_docentes = User::join('inv_investigadores','users.id','inv_investigadores.id_investigador')
+            ->where('tipo_usuario',2)
+            ->select('id as value',"name as label")
+            ->get(); //Usuarios docentes
+
         $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first(); //Busca la convocatoria en curso
         $productos_evidencia = InvProductose::join('inv_evidencias','inv_productose.id_productose',"inv_evidencias.id_evidencia")->where("inv_productose.descripcion_pe")->select('descripcion_ev')->get();;
-        //dd($protocolos->investigadores);
+
         /*
        dd($productos_evidencia);
         if ($productos_evidencia == null){//Si no se encuentra convocatoria disponible no es posible registrar un protocolo
@@ -117,13 +110,16 @@ class InvProtocoloController extends Controller
                 $datesEnd->push( $date->format("d-m-Y"));
         }
 
+
         $instituciones=ProyectoVinculacion::whereNotNull("convenio")->get();
       //  dd($instituciones);
+
+
+        $usuarios_alumnos=$usuarios_alumnos->toJson();
 
         return view('investigacion.protocolos.index',
             [   'breadcrumbs' => $breadcrumbs,
                 'protocolos' => $protocolos,
-                'accepteds '=>$accepteds,
                 'combinedResults'=>$combinedResults,
                 'datosLineas'=>$datosLineas,
                 'usuarios_alumnos' => $usuarios_alumnos,
@@ -132,6 +128,7 @@ class InvProtocoloController extends Controller
                 'productos_esperados' => $productos_esperados,
                 'instituciones'=>$instituciones,
             ],compact("datesEnd","datesStart",'convocatoria'));
+
     }
 
     /**
@@ -193,20 +190,8 @@ class InvProtocoloController extends Controller
      */
     public function show(InvProtocolo $protocolo)
     {
+        //
     }
-
-  /*  public static function showResultadoEvaluacion()
-    {
-        $show_resultados_e = self::join('inv_asignaeva','inv_protocolos.id_protocolo', '=','inv_asignaeva.propietario_id')
-            ->join('inv_evaluaciones', 'inv_asignaeva.id_asignaeva', '=', 'inv_evaluaciones.id_asignaeva')
-            ->join('inv_resultados','inv_evaluaciones.id_resultado','=','inv_resultados.id_resultado')
-            ->where('inv_protocolos.id_protocolo','=',49)
-            ->select('inv_resultados.descripcion_r')
-            ->get();
-
-        return $show_resultados_e;
-    }*/
-
     /**
      * Show the form for editing the specified resource.
      *
@@ -341,6 +326,17 @@ class InvProtocoloController extends Controller
         return redirect('investigacion-g-protocolo');
 
     }
+
+
+    public function buscar(Request $request)
+    {
+        $query = $request->get('query');
+
+        $registros = Registro::where('nombre', 'like', '%'.$query.'%')->pluck('nombre');
+
+        return response()->json($registros);
+    }
+
     public function investigadorExternoDestroy(Request $request,InvProtocolo $investigacion_g_protocolo)
     {
         $investigador_externo = InvInvestigadorexterno::where('id_investigadorexterno', $request->id_investigadorexterno)->first();

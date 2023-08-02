@@ -22,8 +22,8 @@ class CreateInvDocumentosTable extends Migration
             $table->integer('size')->unsigned()->nullable();
             $table->string('extension', 10)->nullable();
             $table->string('ruta')->nullable();
-            $table->softDelete();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

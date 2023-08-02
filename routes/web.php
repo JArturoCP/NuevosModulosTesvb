@@ -71,3 +71,4 @@ Route::resource('investigacion-jd-asignacionprot', App\Http\Controllers\Investig
 Route::resource('investigacion-g-documento', App\Http\Controllers\Investigacion\InvDocumentoController::class);
 Route::resource('investigacion-g-investigador-e', App\Http\Controllers\Investigacion\InvInvestigadorexternoController::class);
 
+Route::resource('instituciones-jd-instituciones',App\Http\Controllers\Investigacion\InvInstituciones::class);

@@ -16,7 +16,7 @@ class CreateInvInvestigadorExternosTable extends Migration
         Schema::create('inv_investigadoresexternos', function (Blueprint $table) {
             $table->bigIncrements('id_investigadorexterno');
             $table->bigInteger('id_protocolo')->unsigned()->index();
-            $table->string('nombre', 250);
+            $table->string('id_institucion', 250);
             $table->timestamps();
             $table->softDeletes();
 

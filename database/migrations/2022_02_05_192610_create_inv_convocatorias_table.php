@@ -22,7 +22,7 @@ class CreateInvConvocatoriasTable extends Migration
             $table->softDeletes();
         });
     }
-    
+
 
     /**
      * Reverse the migrations.
