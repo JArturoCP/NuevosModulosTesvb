@@ -50,8 +50,7 @@ class InvProtocoloController extends Controller
                         ->select("inv_protocolos.*")
                         ->get();
 
-        $accepteds = DB::table('inv_resultados')
-            ->join('inv_evaluaciones', 'inv_resultados.id_resultado', '=', 'inv_evaluaciones.id_resultado')
+        $accepteds = InvResultado::join('inv_evaluaciones', 'inv_resultados.id_resultado', '=', 'inv_evaluaciones.id_resultado')
             ->join('inv_asignaeva', 'inv_evaluaciones.id_asignaeva', '=', 'inv_asignaeva.id_asignaeva')
             ->join('inv_protocolos', 'inv_asignaeva.propietario_id', '=', 'inv_protocolos.id_protocolo')
             ->join('inv_convocatorias', [
@@ -61,11 +60,11 @@ class InvProtocoloController extends Controller
             ->where('inv_resultados.id_resultado', 1)
             ->whereNull('inv_protocolos.deleted_at')
             ->select('inv_protocolos.*')
+            ->distinct()
             ->get();
     /*$accepteds=collect([]);*/
 
         $combinedResults = $accepteds;
-
         /*dd($combinedResults);*/
 
         $productos_esperados = InvProductose::all();
