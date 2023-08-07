@@ -64,17 +64,17 @@ class Planeacion extends Model
         $fInicio_vacaciones = Carbon::parse($inicio_vacaciones);
         $fFinal_vacaciones = Carbon::parse($final_vacaciones);
 
-<<<<<<< HEAD
+
 
         $vacaciones = PlanDiasVacaciones::select('f_inicio','f_final')->where('id_periodo','=', session('id_periodo'))->first();
         $inicio = $vacaciones->f_inicio ?? '00-00-0000';
         $final = $vacaciones->f_final ?? '00-00-0000';
         $fInicio = Carbon::parse($inicio);
         $fFinal = Carbon::parse($final);
-=======
+
         $periodo_vacaciones = CarbonPeriod::create($fInicio_vacaciones, $fFinal_vacaciones);
         //dd($periodo_vacaciones);
->>>>>>> 392d20ebff5fa654e328e85f4051c74dd99b58c2
+
 
 
 
@@ -90,10 +90,7 @@ class Planeacion extends Model
             ->select("fecha")->get()->pluck("fecha"));
 
 
-<<<<<<< HEAD
-=======
 
->>>>>>> 392d20ebff5fa654e328e85f4051c74dd99b58c2
         $diasClase = collect(GnralMaterias::join("gnral_materias_perfiles", "gnral_materias_perfiles.id_materia", "gnral_materias.id_materia")
             ->join("gnral_horas_profesores", "gnral_materias_perfiles.id_materia_perfil", "gnral_horas_profesores.id_materia_perfil")
             ->join("hrs_rhps", "hrs_rhps.id_hrs_profesor", "gnral_horas_profesores.id_hrs_profesor")
@@ -321,12 +318,10 @@ class Planeacion extends Model
                 "plan_unidades.numero",
                 "plan_unidades.competencia as competenciaG",
                 "plan_sistema_evaluacion.id_unidad",
-                "plan_sistema_evaluacion.grupo",
                 "plan_sistema_evaluacion.id_factor",
-                "plan_sistema_evaluacion.ponderacion",
-                "plan_sistema_evaluacion.id_eje")
+                "plan_sistema_evaluacion.id_encabezado",
+                "plan_sistema_evaluacion.ponderacion")
             ->where("plan_unidades.id_temario", $id_temario)
-            ->where("plan_sistema_evaluacion.grupo", $grupo)
             ->get()->groupBy('id_unidad');
         return $tabla;
     }

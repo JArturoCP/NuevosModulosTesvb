@@ -13,7 +13,7 @@
                                 {{ __('Estrategias') }}
                             </span>
                             <button type="button" action="{{route('plan-estrategias.create')}}" data-toggle="modal"
-                                    data-target="#open_modal_add_e" class="btn btn-success btn-rounded btn-icon">
+                                    data-target="#modal_estrategias" class="btn btn-success btn-rounded btn-icon">
                                 <i class="fas fa-plus-circle"></i>
                             </button>
                         </div>
@@ -29,8 +29,8 @@
                                 <thead class="thead">
                                 <tr>
                                     <th>#</th>
-                                    <th>Tema Sesion</th>
-                                    <th>Estrategia</th>
+                                    <th>Descripción</th>
+                                    <th>Acciones</th>
                                     <th></th>
                                 </tr>
                                 </thead>

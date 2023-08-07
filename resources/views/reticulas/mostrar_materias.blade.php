@@ -49,7 +49,7 @@
                                                                href="{{url('plan-temarios',$mat->id_materia)}}"
                                                                data-toggle="tooltip"
                                                                title="Gestionar Planeaciòn de {{ $mat->nombre }} ">
-                                                               <i class="fas fa-external-link-alt"></i>
+                                                               <i class="fas fa-external-link-alt">Planear</i>
                                                             </a>
                                                         </td>
                                                     </tr>

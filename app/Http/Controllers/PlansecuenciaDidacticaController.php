@@ -40,13 +40,46 @@ class PlansecuenciaDidacticaController extends Controller
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
      */
+
     public function store(Request $request)
     {
-        $factores = $request->input('factores');
-        $ponderacion = $request->input('ponderacion');
+        //dd($request->all());
+        $id_unidad = $request->input('id_unidad');
+        $id_encabezado= $request->id_encabezado;
+        $ponderacion=$request->ponderacion;
+        $factores = $request->factores;
 
-        return redirect()->back()->with('successSistema', 'Datos guardados exitosamente');
+//dd($id_encabezado);
+        foreach ($factores as $factor)
+        {
+            $valor=$ponderacion[$factor];
+            plan_sistema_evaluacion::firstOrCreate([
+                'id_factor'=>$factor,
+                'ponderacion'=>$valor,
+                'id_unidad'=>$id_unidad,
+                'id_encabezado'=>$id_encabezado,
+            ]);
+
+
+        }
+        //Select s.id_factor, s.ponderacion from plan_sistema_evaluacion s,
+        //gnral_factores f where s.id_factor = f.id_factor;
+        //$sistema_eva= plan_sistema_evaluacion::getFactoresPonderacion($id_unidad,$grupo,$id_encabezado);
+        //dd($sistema_eva);
+
+
+        return redirect()->back();
+
     }
+
+
+
+
+
+
+
+
+
 
     /**
      * Display the specified resource.
@@ -95,6 +128,8 @@ class PlansecuenciaDidacticaController extends Controller
         $estraSes = PlanEstraSesion::where('id_secuencia', $id)->delete();
         $subSes = PlanSubSesion::where('id_secuencia', $id)->delete();
         //return compact(['prodSes', 'estraSes', 'subSes']);
+        $sistema_eva = plan_sistema_evaluacion::where('id_sistema_evaluacion', $id)->delete();
+
         return redirect()->back();
     }
 }

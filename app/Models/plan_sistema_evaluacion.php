@@ -8,17 +8,21 @@ use Illuminate\Database\Eloquent\Model;
 class plan_sistema_evaluacion extends Model
 {
     use HasFactory;
-    protected $fillable = [ 'id_unidad', 'grupo', 'id_factor', 'ponderacion', 'id_eje'];
+    protected $fillable = [ 'id_unidad','id_encabezado', 'id_factor', 'ponderacion'];
     protected $primaryKey ='id_sistema_evaluacion';
     protected $table = 'plan_sistema_evaluacion';
 
-    public  function  getEjes()
+    public static function getFactoresPonderacion($id_unidad, $eje,$encabezado)
     {
-        return $this->hasOne(gnral_ejes::class,'id','id_eje');
-    }
-    public function getFactores()
-    {
-        return $this->hasOne(gnral_factores::class,'id_eje','id')->select("id_factor","desc_factor")->get()->pluck("desc_factor","id_factor");
+      //dd($eje);
+        return self::join('gnral_factores', 'plan_sistema_evaluacion.id_factor','=','gnral_factores.id_factor')
+
+            ->where('plan_sistema_evaluacion.id_unidad',$id_unidad)
+            //->where('plan_sistema_evaluacion.grupo',$grupo)
+            ->where('plan_sistema_evaluacion.id_encabezado',$encabezado)
+            ->where('gnral_factores.id_eje',$eje)
+            ->select('plan_sistema_evaluacion.id_factor','plan_sistema_evaluacion.ponderacion','gnral_factores.desc_factor')
+            ->get();
     }
 }
 

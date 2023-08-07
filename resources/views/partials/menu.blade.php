@@ -32,7 +32,7 @@
                     <a class="collapse-item" href="{{url('factores')}}">Factores</a>
                 </div>
             <div class="bg-white py-2 collapse-inner rounded" style="text-align: center">
-                <a class="collapse-item" href="{{url('plan-estrategias')}}">Plan Estrategias</a>
+                <a class="collapse-item" href="{{url('plan-estrategias')}}">Estrategias</a>
             </div>
         </div>
 

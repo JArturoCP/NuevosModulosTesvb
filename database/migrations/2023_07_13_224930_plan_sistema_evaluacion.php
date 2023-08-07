@@ -15,11 +15,10 @@ class PlanSistemaEvaluacion extends Migration
     {
         Schema::create('plan_sistema_evaluacion', function (Blueprint $table) {
             $table->bigIncrements('id_sistema_evaluacion');
-            $table->integer('id_unidad');
-            $table->text('grupo');
+            $table->integer('id_unidad')->nullable();
+            $table->integer('id_encabezado')->nullable();
             $table->integer('id_factor');
             $table->text('ponderacion');
-            $table->integer('id_eje');
             $table->timestamps();
         });
     }

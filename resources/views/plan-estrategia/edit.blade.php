@@ -17,7 +17,7 @@
                                     @includeif('partials.errors')
                                     <div class="card card-default">
                                         <div class="card-header">
-                                            <span class="card-title">Update Estrategias</span>
+                                            <span class="card-title">Actualizar Estrategias</span>
                                         </div>
                                         <div class="card-body">
                                             @method('PATCH')

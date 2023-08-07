@@ -1,4 +1,4 @@
-<div class="modal fade" id="myModal" role="dialog">
+<div class="modal fade" id="modal_estrategias" role="dialog">
     <div class="modal-dialog">
         <!-- Modal content-->
         <form method="POST" action="{{ route('plan-productos.store') }}" role="form" enctype="multipart/form-data">

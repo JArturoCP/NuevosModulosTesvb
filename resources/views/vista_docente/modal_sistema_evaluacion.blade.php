@@ -3,8 +3,10 @@
         $id_unidad = session()->get("id_unidad");
         $grupo= session()->get("grupo");
         $unidad = session()->get("unidad");
-        $ponde = session()->get('ponderacion');
+        //$planEncabezado = session()->get("id_encabezado");
+
     @endphp
+
     <style>
         .modal-content {
             border-radius: 10px;
@@ -33,25 +35,28 @@
                     <div class="modal-body w1-container" style="background-color: white; font-family: sans-serif;">
                         <input type="number" name="id_unidad" value="{{$id_unidad}}" hidden>
                         <input type="number" name="grupo" value="{{$grupo}}" hidden>
+                        <input type="number" name="id_encabezado" value="{{$planEncabezado[0]->id_encabezado}}" hidden>
+
                         <table class="table" style="table-layout: initial">
                             <tr>
                                 <th>Ejes</th>
                                 <th>Factor</th>
                             </tr>
                             @foreach($ejes as $eje)
-                                <tr>
+                                <tr class="border-2 border-bottom-primary">
                                     <td>{{ $eje->descripcion }}</td>
                                     <td>
                                         <div class="row g-1">
                                             @foreach($eje->getFactores() as $key => $factor)
+                                                {{$key}}
                                                 <div class="col-2">
                                                     <label>
-                                                        <input type="checkbox" name="factores[{{ $eje->id }}][]" value="{{ $key }}" class="factor-checkbox">
+                                                        <input type="checkbox" name="factores[]" value="{{ $key }}" data-id="{{$key}}" class="factor-checkbox btn_factor">
                                                         {{ $factor }}
                                                     </label>
                                                 </div>
-                                                <div class="col-2" style="">
-                                                    <input type="number" name="ponderacion[{{ $eje->id }}][{{ $key }}]" required class="form-control ponderacion-input">
+                                                <div class="col-2">
+                                                    <input type="number" hidden id="ponderacion{{$key}}" name="ponderacion[{{ $key }}]"  class="form-control ponderacion-input" value="0">
                                                 </div>
                                             @endforeach
                                         </div>
@@ -59,11 +64,13 @@
                                 </tr>
                             @endforeach
                         </table>
-
-
+                        <h5 class="alert alert-primary" id="messageTotal">
+                            Total:
+                        </h5>
                     </div>
+
                     <div class="modal-footer">
-                        <button id="guardar" type="submit" class="btn btn-primary verificar">Guardar</button>
+                        <button id="btnSubmit" type="submit" class="btn btn-primary verificar" disabled >Guardar</button>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
                     </div>
                 </form>
@@ -115,6 +122,7 @@
 <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
 
 <script type="text/javascript">
+
     function validar() {
         var p1 = document.getElementById('p1').value;
         var p2 = document.getElementById('p2').value;
@@ -137,5 +145,47 @@
     }
 </script>
 
+
+@push("scripts")
+
+    <script type="text/javascript">
+        $(document).ready(function(){
+                $(".btn_factor").click(function(){
+                    var id=$(this).data("id");
+
+                    if(!$(this).is(":checked"))
+                        $("#ponderacion"+id).prop("hidden",true)
+                    else
+                        $("#ponderacion"+id).prop("hidden",false)
+                    sumPonderacion();
+                });
+                $(".ponderacion-input").keyup(function(){
+                    sumPonderacion();
+                });
+            });
+        function sumPonderacion(){
+            var totalFactores=0;
+            var banAll=true;
+            $("#btnSubmit").prop("disabled",true)
+
+            $(".btn_factor").each(function(){
+                if($(this).is(":checked")) {
+                    var id = $(this).data("id");
+
+                    if(parseInt($("#ponderacion"+id).val())>0)
+                        totalFactores+=parseInt($("#ponderacion"+id).val());
+                        else
+                            banAll=false;
+                }
+            });
+
+            $("#messageTotal").text("Total: "+totalFactores)
+            if(totalFactores==100&&banAll)
+                $("#btnSubmit").prop("disabled",false)
+
+
+        }
+    </script>
+@endpush
 
 

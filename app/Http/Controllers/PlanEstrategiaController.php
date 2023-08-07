@@ -41,8 +41,8 @@ class PlanEstrategiaController extends Controller
     public function create()
     {
         $planEstrategia = new PlanEstrategia();
-       // return redirect()->back()->with(['CreaEstra' => true]);
-        return view('plan-estrategia.create');
+        return redirect()->back()->with(['CreaEstra' => true]);
+        //return view('plan-estrategia.create');
     }
 
     /**

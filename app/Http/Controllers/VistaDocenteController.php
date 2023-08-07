@@ -79,17 +79,12 @@ class VistaDocenteController extends Controller
         $datos_mat = PlanTemario::datos_m($temario->id_materia); // datos de materia
         $subtemas =PlanTemario::temas($temario->id_materia);
         $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo'));
-<<<<<<< HEAD
+
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'),  session('id_docente'), $grupo);
         $fechas_no_laborales = Planeacion::fechas_no_laborales( session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),$grupo,$temario->id_materia);
 
         //dd($fechas_no_laborales);
         //dd($vista_docente);
-=======
-        $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, $periodo, session('id_carrera'),  session('id_docente'), $grupo);
-        $fechas_no_laborales = Planeacion::fechas_no_laborales( session('id_docente'), $periodo, session('id_periodo_carrera'),$grupo,$temario->id_materia);
->>>>>>> 392d20ebff5fa654e328e85f4051c74dd99b58c2
-
         $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
 
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
@@ -97,6 +92,7 @@ class VistaDocenteController extends Controller
 
         $factores = gnral_factores::select("id_factor","desc_factor")->get()->pluck("desc_factor","id_factor");
         $ejes = gnral_ejes::all();
+       // $sistema_evaluacion = plan_sistema_evaluacion::all();
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
         $pp = Planeacion::proyectoPractica($id_temario, $grupo);
         $productos_sesion = Planeacion::productos_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
@@ -164,6 +160,8 @@ class VistaDocenteController extends Controller
             //$planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         }
 
+        //$sistema_eva= plan_sistema_evaluacion::getFactoresPonderacion($id_unidad,$grupo,28);
+
         $grupo = substr($grupo,2,1);
 
 
@@ -182,6 +180,7 @@ class VistaDocenteController extends Controller
             ->first();
 
 
+        //dd($sistema_eva);
         return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas", "result","ejes","factores"));
 
     }
