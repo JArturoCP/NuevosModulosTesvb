@@ -72,3 +72,4 @@ Route::resource('investigacion-g-documento', App\Http\Controllers\Investigacion\
 Route::resource('investigacion-g-investigador-e', App\Http\Controllers\Investigacion\InvInvestigadorexternoController::class);
 
 Route::resource('instituciones-jd-instituciones',App\Http\Controllers\Investigacion\InvInstituciones::class);
+Route::patch("send-protocolo-evaluacion/{protocolo}",[App\Http\Controllers\Investigacion\InvProtocoloController::class, 'sendProtocolo'])->name("sendProtocoloEvaluacion");

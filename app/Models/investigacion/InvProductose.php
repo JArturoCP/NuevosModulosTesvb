@@ -12,7 +12,7 @@ class InvProductose extends Model
     use SoftDeletes;
     protected $table="inv_productose";
     protected $primaryKey = 'id_productose';
-    protected $fillable = ['descripcion_pe'];
+    protected $fillable = ['descripcion_pe','estado','fundamento'];
 
     static $rules = [
 		'descripcion_pe' => 'required',

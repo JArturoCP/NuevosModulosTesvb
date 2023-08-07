@@ -11,7 +11,7 @@
             </div>
             <div class="modal-body px-2 mb-3">
                 @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
-                    <div class="col-sm-12 col-md-12 text-right mb-2">
+                    <div class="col-sm-12 col-md-12 text-right mb-2 ">
                         <button type="button"  data-toggle="modal" data-target="#modal-productos-esperados-create-{{$protocolo->id_protocolo}}" class="btn btn-primary btn-rounded btn-icon">
                             <i class="fas fa-plus-circle"></i> Agregar
                         </button>
@@ -21,9 +21,10 @@
                 <div class="row m-3">
                     @forelse($protocolo->productosEsperados as $producto)
                     <div class="col-xl-6 col-md-6 mb-4">
-                        <div class="card border-primary ">
+                        <div class="card border-primary text-white {{$producto->estado==0?'alert-danger':'bg-success'}}">
+
                             <div class="card-body">
-                                <div class="row justify-content-end">
+                                <div class="row justify-content-end ">
                                     @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                                         @php
                                             $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
@@ -49,7 +50,7 @@
                                 <div class="h5 mb-0 mr-3 font-weight-bold text-800">{{$producto->descripcion_pe}}</div>
                                 <p class="mb-">Fecha de Entrega: {{date("d-m-Y",strtotime($producto->pivot->fecha))}}</p>
 
-                                <p class="mb-0">Evidencias Validas:</p>
+                                {{--<p class="mb-0">Evidencias Validas:</p>--}}
                                 <ul>
                                 @foreach($producto->evidencias as $evidencia)
                                     <li>{{$evidencia->descripcion_ev}}</li>

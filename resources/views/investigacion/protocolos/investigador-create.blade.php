@@ -102,18 +102,18 @@
                             <input type="hidden" value="institucion-externa" name="mode">
 
                             <div class="col-12 mt-1">
-                                <label for="id_institucion">Buscar Docente <small class="text-danger">*</small> </label>
-                                <input  id="inputIdInstitucion{{$protocolo->id_protocolo}}"  name="name_institucion" class="form-control" placeholder="Buscar" value="" type="text"></input>
+                                <label for="id_institucion">Colaborador <small class="text-danger">*</small> </label>
+                                <input  id=""  name="nombre" class="form-control" placeholder="Apellido paterno materno nombre" value="" type="text"></input>
                             </div>
 
 
 
                             <div class="mt-2 justify-content-center row">
-                                <a href="#" class="btn btn-default"  data-dismiss-modal="modal-institucion-create-{{$protocolo->id_protocolo}}">Cancelar</a>
+                                <a href="#" class="btn btn-default" data-dismiss-modal="modal-investigador-create-{{$protocolo->id_protocolo}}"  >Cancelar</a>
                                 <button type="submit" class="btn btn-primary">Guardar</button>
                             </div>
                         </form>
-                    </div>-->
+                    </div>
 
                 </div>
             </div>

@@ -3,7 +3,11 @@
         <form method="POST" action="{{route('investigacion-jd-productose.update', $producto->id_productose) }}"  role="form" enctype="multipart/form-data">
             {{ csrf_field() }}
             {{ method_field('PATCH') }}
+            <input type="hidden" value="1" name="edicion">
+
             <input type="hidden" value="{{$producto->id_productose}}" name="id_productose">
+            <input type="hidden" value="{{$producto->estado}}" name="estadoProducto">
+
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">

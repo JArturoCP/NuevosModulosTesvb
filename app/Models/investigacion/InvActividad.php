@@ -12,7 +12,7 @@ class InvActividad extends Model
     use SoftDeletes;
     protected $table="inv_actividades";
     protected $primaryKey="id_actividad";
-    protected $fillable=['id_protocolo','descripcion','f_inicial','f_final','monto_solicitado','etiqueta'];
+    protected $fillable=['id_protocolo','descripcion','f_inicial','f_final','monto_solicitado','etiqueta','colaboracion'];
 
     static $rules = [
 		'descripcion' =>  ['required'],
@@ -21,6 +21,7 @@ class InvActividad extends Model
         'f_final'=> ['required', 'after:f_inicial', 'after_or_equal:fecha_inicio_protocolo', 'before_or_equal:fecha_fin_protocolo'],
         'monto_solicitado' => [''],
         'etiqueta' => ['required'],
+        'colaboracion'=>['required'],
     ];
 
     public function protocolo(){

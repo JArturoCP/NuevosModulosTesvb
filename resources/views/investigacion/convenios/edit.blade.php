@@ -1,15 +1,16 @@
-<div class="modal fade" id="modal-edit-rol{{ $rol->id_rol }}" role="dialog">
+<div class="modal fade" id="modal-edit-convenio{{$convenio->id_proyectov}}" role="dialog">
     <div class="modal-dialog">
-        <form method="POST" action="{{route('investigacion-jd-rol.update', $rol->id_rol) }}"  role="form" enctype="multipart/form-data">
-            
+        <form method="POST" action="{{route('investigacion-jd-convenios.update', $convenio) }}"  role="form" enctype="multipart/form-data">
+
             {{ csrf_field() }}
             {{ method_field('PATCH') }}
-            <input type="hidden" value="{{$rol->id_rol}}" name="id_rol">
-            
+
+            <input type="hidden" name="edicion" value="1">
+            <input type="hidden" name="editDatos" value="{{$convenio->id_proyectov}}">
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">
-                        <h5 class="modal-title" id="exampleModalLongTitle">Editar Rol</h5>
+                        <h5 class="modal-title" id="exampleModalLongTitle">Editar Convenio</h5>
                         <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
                             <span aria-hidden="true">&times;</span>
                         </button>
@@ -18,10 +19,17 @@
                 <div class="modal-body p-5">
                     <div class="row">
                         <div class="col-12">
-                            <label for="descripcion_r">Descripción <small class="text-danger">*</small></label>
-                            <input type="text" name="descripcion_r" value="{{$rol->descripcion_r}}" class="form-control" placeholder="Escribe el texto*">
-                            @if(old("id_rol") == $rol->id_rol)
-                                @error('descripcion_r') <span class="text-danger">{{ $message }}</span> @enderror
+                            <label for="institucion">Institución <small class="text-danger">*</small></label>
+                            <input type="text" name="institucion" id="institucion"  value="{{$convenio->desc_institucion}}" class="form-control" placeholder="Nombre institución">
+                            @if($errors->any())
+                                @error('institucion') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
+                        </div>
+                        <div class="col-12">
+                            <label for="terminos">Términos <small class="text-danger">*</small></label>
+                            <textarea name="terminos" id="terminos" class="form-control">{{$convenio->terminos_convenio}}</textarea>
+                            @if($errors->any())
+                                @error('terminos') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
                     </div>

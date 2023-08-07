@@ -57,9 +57,9 @@
                 <a class="collapse-item" href="{{route('investigacion-g-convocatoria.index')}}">Cargar Convocatora</a>
                 <a class="collapse-item" href="{{route('investigacion-jd-comite.index')}}">Comité de Investigación</a>
 
-                <a class="collapse-item" href="{{route('investigacion-jd-convenios.index')}}">Convenios</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-convenios.index')}}">Convenios/Vinculación</a>
 
-                <a class="collapse-item" href="{{route('instituciones-jd-instituciones.index')}}">Instituciones Externas</a>
+               {{-- <a class="collapse-item" href="{{route('instituciones-jd-instituciones.index')}}">Instituciones Externas</a>--}}
                 <!--@endrole-->
                 {{--<a class="collapse-item" href="{{route('investigacion-jd-informe.index')}}">Informes Trimestrales</a>--}}
                 {{--<a class="collapse-item" href="{{route('investigacion-jd-rol.index')}}">Roles</a>--}}

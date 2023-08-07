@@ -18,7 +18,9 @@ class InvProductoseController extends Controller
      */
     public function index()
     {
-        $productose = InvProductose::all();
+       // dd("ok");
+        $productose = InvProductose::where("estado",1)->get();
+        $solicitudProductos=InvProductose::where("estado",0)->get();
         $evidencias = InvEvidencia::all();
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
@@ -26,7 +28,9 @@ class InvProductoseController extends Controller
         return view('investigacion.productose.index',
                     ['breadcrumbs' => $breadcrumbs,
                     'evidencias' => $evidencias,
-                    'productose' => $productose]);
+                    'productose' => $productose,
+                    'solicitudProductos'=>$solicitudProductos,
+                        ]);
     }
 
     /**
@@ -89,11 +93,22 @@ class InvProductoseController extends Controller
      */
     public function update(Request $request, InvProductose $investigacion_jd_productose)
     {
-        request()->validate(InvProductose::$rules);
-
-        $datosProducto = request()->except(['_token','_method']);
-        $investigacion_jd_productose->update($datosProducto);
-
+        //dd($request->all());
+        if($request->edicion==1) {
+            $request->validate(["descripcion_pe"=>'required']);
+            $investigacion_jd_productose->update([
+                'descripcion_pe'=>$request->descripcion_pe,
+            ]);
+        }
+        else
+        {
+            $request->validate(["fundamento"=>'required',
+                "veredicto"=>'required']);
+            $investigacion_jd_productose->update([
+                'fundamento'=>$request->fundamento,
+                'estado'=>$request->veredicto
+            ]);
+        }
         Toastr::success('Registro editado correctamente','Exito');
 
         return redirect()->back();

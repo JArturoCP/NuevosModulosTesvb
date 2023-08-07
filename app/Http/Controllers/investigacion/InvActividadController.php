@@ -78,14 +78,14 @@ class InvActividadController extends Controller
             $actividades=InvActividad::whereYear("f_inicial",$i)
                 ->where("id_protocolo",$investigacion_g_protocolo->id_protocolo)
                 ->orderBy('f_inicial')
-                ->select("f_inicial",'descripcion','monto_solicitado')
+                ->select("f_inicial",'descripcion','monto_solicitado','colaboracion')
                 ->selectRaw("month(f_inicial) as mes")
                 ->get();
 
             $productos=InvProtProd::join("inv_productose","inv_protprod.id_productoe","inv_productose.id_productose")
                 ->whereYear("inv_protprod.fecha",$i)
                 ->where("id_protocolo",$investigacion_g_protocolo->id_protocolo)
-                ->orderBy('fecha')->select('descripcion_pe')->selectRaw("month(fecha) as mes")->get();
+                ->orderBy('fecha')->select('descripcion_pe','estado')->selectRaw("month(fecha) as mes")->get();
             $datos->push(["year"=>$i,"actividades"=>$actividades,"productos"=>$productos]);
         }
         $count_act = 0;
@@ -107,7 +107,7 @@ class InvActividadController extends Controller
         $pdf->Cell(0, 5, utf8_decode("Docente: ".$investigacion_g_protocolo->investigadorResponsable->user->name), 0, 11);
         $pdf->Cell(0, 5,"Fecha de inicio: ". $investigacion_g_protocolo->f_inicio->format('d-m-Y'),0,11);
         $pdf->Cell(0, 5,utf8_decode("Fecha de término: "). $investigacion_g_protocolo->f_fin->format('d-m-Y'), 0, 11);
-        $pdf->Cell(0, 5,$count_act==0 ? 'Sin actividades':($count_act==(count($actividades_por_mes))?'Actividades Completas':'Actividades Faltantes'), 0, 11);
+        $pdf->Cell(0, 5,$count_act==0 ? 'Sin actividades':($count_act==(count($actividades_por_mes))?'Actividades':'Nota: hay meses sin actividades planeadas'), 0, 11);
 
         //Cronograma
 
@@ -138,7 +138,7 @@ class InvActividadController extends Controller
             $pdf->Cell(9, 5, 'Dic', 1, 0, 0);
             $pdf->Cell(34, 5, 'Monto Solicitado', 1, 0, 'C');
 
-            $i=1;
+            $index=1;
             foreach ($dat['actividades'] as $actividad)
             {
                 $pdf->Ln(5);
@@ -149,16 +149,17 @@ class InvActividadController extends Controller
                 $setY=$pdf->getY()-$setY;
 
                 $pdf->setXY(10,$pdf->getY()-$setY);
-                $pdf->cell(8,$setY,$i,1,0,0);
+                $pdf->cell(8,$setY,$index,1,0,0);
                 $pdf->setX(58);
 
                 for($i=1;$i<=12;$i++)
                 {
-                    $pdf->Cell(9, $setY, ($i==$actividad->mes?'X':''), 1, 0, 0);
+                    $i==$actividad->mes&&$actividad->colaboracion==1?$pdf->setFillColor(135,180,61):$pdf->setFillColor(255,255,255);
+                    $pdf->Cell(9, $setY, ($i==$actividad->mes?'X':''), 1, 0, 'C',$i==$actividad->mes&&$actividad->colaboracion==1);
                 }
                 $pdf->Cell(34, $setY, $actividad->monto_solicitado, 1, 0, 'C');
                 $pdf->setY($pdf->getY()+$setY-5);
-                $i++;
+                $index++;
             }
 
             $pdf->Ln(20);
@@ -183,27 +184,26 @@ class InvActividadController extends Controller
             $pdf->Cell(9, 5, 'Nov', 1, 0, 0);
             $pdf->Cell(9, 5, 'Dic', 1, 0, 0);
 
-            $i=1;
+            $index=1;
             foreach ($dat['productos'] as $producto)
             {
-                $pdf->Ln(5);
+                if($producto->estado) {
+                    $pdf->Ln(5);
+                    $pdf->setX($pdf->getX() + 8);
+                    $setY = $pdf->getY();
+                    $pdf->multiCell(40, 5, utf8_decode($producto->descripcion_pe), 1, 'L', 0);
+                    $setY = $pdf->getY() - $setY;
 
+                    $pdf->setXY(10, $pdf->getY() - $setY);
+                    $pdf->cell(8, $setY, $index, 1, 0, 0);
+                    $pdf->setX(58);
 
-                $pdf->setX($pdf->getX()+8);
-                $setY=$pdf->getY();
-                $pdf->multiCell(40,5,utf8_decode($producto->descripcion_pe),1,0,0);
-                $setY=$pdf->getY()-$setY;
-
-                $pdf->setXY(10,$pdf->getY()-$setY);
-                $pdf->cell(8,$setY,$i,1,0,0);
-                $pdf->setX(58);
-
-                for($i=1;$i<=12;$i++)
-                {
-                    $pdf->Cell(9, $setY, ($i==$producto->mes?'X':''), 1, 0, 0);
+                    for ($i = 1; $i <= 12; $i++) {
+                        $pdf->Cell(9, $setY, ($i == $producto->mes ? 'X' : ''), 1, 0, 'C');
+                    }
+                    $pdf->setY($pdf->getY() + $setY - 5);
+                    $index++;
                 }
-                $pdf->setY($pdf->getY()+$setY-5);
-                $i++;
             }
 
             $pdf->Ln(15);

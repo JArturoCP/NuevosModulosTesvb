@@ -10,10 +10,7 @@
                 </div>
             </div>
             <div class="modal-body px-2 mb-3">
-<<<<<<< HEAD
-=======
 
->>>>>>> 8ef6ddc5d9b85a068be6cfae584bc4cacdd480f2
                 @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
 
                     <div class="col-sm-12 col-md-12 text-right mb-2">

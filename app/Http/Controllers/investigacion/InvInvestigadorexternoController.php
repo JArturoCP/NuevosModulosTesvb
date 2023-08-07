@@ -4,7 +4,7 @@ namespace App\Http\Controllers\investigacion;
 
 use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvInvestigadorexterno;
-use App\Models\Investigacion\ProyectoVinculacion;
+use App\Models\Investigacion\InvProyectoVinculacion;
 use App\Models\investigacion\InvInstitucionesexternass;
 
 use Illuminate\Http\Request;
@@ -50,7 +50,7 @@ class InvInvestigadorexternoController extends Controller
         $institucion=$request->institucion;
         //dd($institucion);
         if($institucion==0){
-                    $institucion=ProyectoVinculacion::create([
+                    $institucion=InvProyectoVinculacion::create([
                         "desc_institucion"=>$request->newInstitucion,
                         "terminos_convenio"=>$request->terminosConvenio,
                     ]);

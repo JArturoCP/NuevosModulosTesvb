@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\investigacion;
 
 use App\Models\investigacion\InvEvidencia;
+use App\Models\investigacion\InvProductose;
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvProtProd;
 use Brian2694\Toastr\Facades\Toastr;
@@ -39,6 +40,17 @@ class InvProtProdController extends Controller
      */
     public function store(Request $request)
     {
+
+        //dd($request->all());
+       // $newProducto;
+        if($request->newProducto!=null)
+        {
+            $newProducto=InvProductose::create([
+                'descripcion_pe'=>$request->newProducto,
+                'estado'=>0,
+            ]);
+        }
+
         $evidencia = InvEvidencia::all();
 
         if($evidencia == null) {//Si no se encuentran evidencias validas en el producto esperado
@@ -48,12 +60,16 @@ class InvProtProdController extends Controller
         $protocolo = InvProtocolo::find($request->id_protocolo);
         $request->request->add(['Fecha_de_inicio' => $protocolo->f_inicio,
                                 'Fecha_de_termino' => $protocolo->f_fin]);
-
         request()->validate(InvProtprod::$rules);
 
-        $datosProt = request()->except('_token', 'mode', 'Fecha_de_inicio', 'Fecha_de_termino');
 
-        InvProtprod::insert($datosProt);
+        $datosProt = request()->except('_token', 'mode', 'Fecha_de_inicio', 'Fecha_de_termino','newProducto');
+
+        InvProtprod::create([
+            'id_protocolo'=>$request->id_protocolo,
+            'id_productoe'=>$request->id_productoe!=0?$request->id_productoe:$newProducto->id_productose,
+            'fecha'=>$request->fecha,
+        ]);
         Toastr::success('Producto registrado', 'Exito');
 
         return redirect('investigacion-g-protocolo')->with(["open_modal_protprod"=>$protocolo->id_protocolo]);

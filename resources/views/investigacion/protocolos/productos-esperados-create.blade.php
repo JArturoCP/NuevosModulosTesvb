@@ -10,7 +10,6 @@
                     </button>
                 </div>
             </div>
-
             <div class="modal-body p-5">
                 <form method="POST" action="{{ route('investigacion-g-protprod.store') }}"  role="form" enctype="multipart/form-data">
                     @csrf
@@ -20,17 +19,24 @@
                     <p class="text-primary">Fecha de Inicio: {{date("j-m-Y",strtotime($protocolo->f_inicio))}}</p>
                     <p class="text-primary">Fecha de Termino: {{date("j-m-Y",strtotime($protocolo->f_fin))}}</p>
                     <label>Producto Esperado<small class="text-danger">*</small></label>
-                    <select class="form-control" name="id_productoe" aria-label="Default select example" value="{{old('id_protprod') ?? ''}}">
-                        <option value="" selected disable>Seleccione un Producto</option>
+                    <select class="form-control" name="id_productoe" id="id_productoe{{$protocolo->id_protocolo}}" aria-label="Default select example" value="{{old('id_protprod') ?? ''}}">
+                        <option value="" selected disabled>Seleccione un Producto</option>
                         @foreach($productos_esperados as $producto)
-                            <option value="{{$producto->id_productose}}"{{old('id_protprod') == $producto->id_protprod? "selected":""}}>{{$producto->descripcion_pe}}</option>
+                            <option value="{{$producto->id_productose}}" {{old('id_productoe') == $producto->id_productose? "selected":""}}>{{$producto->descripcion_pe}}</option>
                         @endforeach
-
+                        <option value="0">Solicitar aprobación para nuevo producto</option>
                     </select>
-                    @if(old("mode")=='productos-esperados-create')
-                        @error('id_protprod') <span class="text-danger">{{ $message }}a</span> @enderror
+                    @if(old("mode")=='producto-esperado-create')
+                        @error('id_productoe') <span class="text-danger">{{ $message }}</span> @enderror
                     @endif
 
+
+                    <div id="contentActividad{{$protocolo->id_protocolo}}"  style="display: none">
+                        <div class="mb-3">
+                            <label for="newProducto{{$protocolo->id_protocolo}}" class="form-label">Nuevo producto</label>
+                            <input type="text" name="newProducto" class="form-control" id="newProducto{{$protocolo->id_protocolo}}" placeholder="Nombre del producto propuesto">
+                        </div>
+                    </div>
                     <label class="mt-1" for="date">Fecha de Entrega<small class="text-danger">*</small> </label>
                     <input type="date" name="fecha" class="form-control" placeholder="YYYY/MM/DD" value="{{old('fecha') ?? ''}}">
                     @if(old("mode")=='producto-esperado-create')
@@ -45,6 +51,25 @@
         </div>
     </div>
 </div>
+
+@push("scripts")
+
+
+    <script type="text/javascript">
+
+        $(document).ready(function(){
+            $("#id_productoe{{$protocolo->id_protocolo}}").change(function(){
+                var value=$(this).val()
+                //  alert(value)
+                if(value==0)
+                    $("#contentActividad{{$protocolo->id_protocolo}}").show();
+                else
+                    $("#contentActividad{{$protocolo->id_protocolo}}").hide();
+
+            });
+        });
+    </script>
+@endpush
 
 
 

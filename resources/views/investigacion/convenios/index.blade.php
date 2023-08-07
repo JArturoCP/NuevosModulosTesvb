@@ -1,7 +1,7 @@
 @extends('layouts.template')
 
 @section('template_title')
-    Roles
+    Convenios
 @endsection
 
 @section('css')
@@ -11,25 +11,32 @@
 
 @section('content')
 <div class="col-sm-12 col-md-12 text-right mb-2">
-    <button type="button"  data-toggle="modal" data-target="#modal-rol" class="btn btn-primary btn-rounded btn-icon">
+    <button type="button"  data-toggle="modal" data-target="#modal-create-convenio" class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
 </div>
 
 <div class="row">
     @foreach ($convenios as $convenio)
+
         <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-info shadow h-100 py-2">
+            <div class="card border-left-info shadow h-100 py-2 {{$convenio->convenio!=null?'alert-success':'alert-danger'}}">
                 <div class="card-body">
                 <div class="row justify-content-end">
                     <div class="mx-1">
-                        <button type="button" data-toggle = "modal" data-target = "#modal-edit-rol{{$convenio}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
-                            <i class="far fa-edit"></i>
-                        </button>
-                       {{--- @include("investigacion.convenios.edit")--}}
+                        <a  data-toggle="modal" data-target="#modal-edit-file{{$convenio->id_proyectov}}" data-placement="bottom" class="btn btn-sm btn-info">
+                            <i class="far fa-file-pdf"></i>
+                        </a>
+                        @include("investigacion.convenios.updateFile")
                     </div>
                     <div class="mx-1">
-                        <form action="{{route('investigacion-jd-rol.destroy', $convenio )}}" method="POST" class="eliminar-rol">
+                        <a data-toggle = "modal" data-target = "#modal-edit-convenio{{$convenio->id_proyectov}}"  data-placement="bottom" title="Editar" type="button" class="btn btn-sm btn-success">
+                            <i class="far fa-edit"></i>
+                        </a>
+                       @include("investigacion.convenios.edit")
+                    </div>
+                    <div class="mx-1">
+                        <form action="{{route('investigacion-jd-convenios.destroy', $convenio )}}" method="POST" class="eliminar-convenio">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn-danger btn-sm" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
@@ -39,13 +46,32 @@
                     </div>
                     <div class="row no-gutters align-items-center">
                         <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Rol
-                            </div>
+
                             <div class="row no-gutters align-items-center">
+                                <div class="col-12 text-xs font-weight-bold text-info text-uppercase mb-1">Institución
+                                </div>
                                 <div class="col-auto">
-                                    <div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">{{$convenio}}</div>
+                                    <div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">{{$convenio->desc_institucion}}</div>
                                 </div>
                             </div>
+                            <div class="row no-gutters align-items-center">
+                                <div class="col-12 text-xs font-weight-bold text-info text-uppercase mb-1">Términos de convenio
+                                </div>
+                                <div class="col-auto">
+                                    <div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">{{$convenio->terminos_convenio}}</div>
+                                </div>
+                            </div>
+                            @if($convenio->convenio!=null)
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col-12 text-xs font-weight-bold text-info text-uppercase mb-1">Ver Convenio
+                                    </div>
+                                    <div class="col-auto">
+                                        <a  href="{{asset('storage/'.$convenio->convenio)}}" target="_blank" class="btn btn-xl btn-info">
+                                            <i class="fas fa-file-download"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -56,16 +82,22 @@
 
 @include("investigacion.convenios.create")
 
-@if($errors->any() && old("id_rol"))
+@if($errors->any() && old("editDatos"))
     @push("scripts")
         <script type="text/javascript">
-            new bootstrap.Modal(document.getElementById('modal-edit-rol{{old("id_rol")}}')).show();
+            new bootstrap.Modal(document.getElementById('modal-edit-convenio{{old("editDatos")}}')).show();
         </script>
     @endpush
+@elseif($errors->any() && old("editFile"))
+        @push("scripts")
+            <script type="text/javascript">
+                new bootstrap.Modal(document.getElementById('modal-edit-file{{old("editFile")}}')).show();
+            </script>
+        @endpush
 @elseif($errors->any())
     @push("scripts")
         <script type="text/javascript">
-            new bootstrap.Modal(document.getElementById('modal-rol')).show();
+            new bootstrap.Modal(document.getElementById('modal-create-convenio')).show();
         </script>
     @endpush
 @endif
@@ -73,15 +105,7 @@
 
 @endsection
 
-@section('js')
-<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
-<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
-<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
-<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
-
-
+@push('scripts')
 <script type="text/javascript">
     $(document).ready( function () {
         $('#table-aspectos').DataTable({
@@ -93,7 +117,7 @@
         });
     });
 
-    $('.eliminar-aspecto').submit(function(e){
+    $('.eliminar-convenio').submit(function(e){
         e.preventDefault();
         Swal.fire({
             title: '¿Esta seguro de eliminar este registro?',
@@ -110,5 +134,5 @@
     });
 </script>
 
-@endsection
+@endpush
 

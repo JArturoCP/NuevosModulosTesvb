@@ -3,7 +3,7 @@ namespace App\Http\Controllers\investigacion;
 
 use App\Models\investigacion\InvEstudiante;
 use App\Models\investigacion\InvEvaluacion;
-use App\Models\Investigacion\ProyectoVinculacion;
+use App\Models\Investigacion\InvProyectoVinculacion;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use App\Models\investigacion\InvProtocolo;
@@ -45,11 +45,18 @@ class InvProtocoloController extends Controller
         $SinAsignar= InvProtocolo::whereNotIn("id_protocolo",InvAsignaeva::all()->pluck("propietario_id"));
         //$protocolos = InvProtocolo::all();
 
-        $protocolos= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+        $proyectoVigente= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
                         ->join("users","inv_investigadores.id_usuario","users.id")
                         ->where("users.id",auth()->user()->id)
+                        ->where("estado",5)
                         ->select("inv_protocolos.*")
                         ->get();
+        $proyectoCaputura= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+            ->join("users","inv_investigadores.id_usuario","users.id")
+            ->where("users.id",auth()->user()->id)
+            ->where("estado","<>",5)
+            ->select("inv_protocolos.*")
+            ->get();
 
         $accepteds = DB::table('inv_resultados')
             ->join('inv_evaluaciones', 'inv_resultados.id_resultado', '=', 'inv_evaluaciones.id_resultado')
@@ -83,6 +90,7 @@ class InvProtocoloController extends Controller
         $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first(); //Busca la convocatoria en curso
         $productos_evidencia = InvProductose::join('inv_evidencias','inv_productose.id_productose',"inv_evidencias.id_evidencia")->where("inv_productose.descripcion_pe")->select('descripcion_ev')->get();;
 
+
         /*
        dd($productos_evidencia);
         if ($productos_evidencia == null){//Si no se encuentra convocatoria disponible no es posible registrar un protocolo
@@ -111,15 +119,18 @@ class InvProtocoloController extends Controller
         }
 
 
-        $instituciones=ProyectoVinculacion::whereNotNull("convenio")->get();
+        $instituciones=InvProyectoVinculacion::whereNotNull("convenio")->get();
       //  dd($instituciones);
 
 
         $usuarios_alumnos=$usuarios_alumnos->toJson();
 
+       // dd($protocolos);
+
         return view('investigacion.protocolos.index',
             [   'breadcrumbs' => $breadcrumbs,
-                'protocolos' => $protocolos,
+                'proyectoCapura' => $proyectoCaputura,
+                'proyectoVigente'=>$proyectoVigente,
                 'combinedResults'=>$combinedResults,
                 'datosLineas'=>$datosLineas,
                 'usuarios_alumnos' => $usuarios_alumnos,
@@ -149,6 +160,7 @@ class InvProtocoloController extends Controller
      */
     public function store(Request $request)
     {
+       // dd($request->all());
         request()->validate(InvProtocolo::$rules);
 
         $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first(); //Busca la convocatoria en curso
@@ -166,7 +178,8 @@ class InvProtocoloController extends Controller
 
             //Creacion de protocolo
             $request->request->add(['id_convocatoria' => $convocatoria->id_convocatoria,
-                                    'id_investigador' => $investigador->id_investigador]);
+                                    'id_investigador' => $investigador->id_investigador,
+                                    'estado'=>1]);
 
             $datosProtocolos = request()->except(['_token','mode']);
            //dd($datosProtocolos);
@@ -343,6 +356,14 @@ class InvProtocoloController extends Controller
         $investigador_externo->delete();
         Toastr::success('investigador eliminado correctamente','Exito');
 
+        return redirect('investigacion-g-protocolo');
+
+    }
+
+    public function sendProtocolo(InvProtocolo $protocolo)
+    {
+        $protocolo->update(["estado"=>2]);
+        Toastr::success('Investigador registrado correctamente','Exito');
         return redirect('investigacion-g-protocolo');
 
     }

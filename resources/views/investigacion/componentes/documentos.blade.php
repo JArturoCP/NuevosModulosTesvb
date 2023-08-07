@@ -1,13 +1,6 @@
 @if($propietario->documento)
     <!-- Si la instancia del propietario requiere evaluación, una ves asignada este documento no puede ser eliminado -->
-    @if($evaluacion && $propietario->asignacionEvaluacion != null )
-        <form method="POST" action="{{ route('investigacion-g-documento.download', $propietario->documento->id_documento) }}">
-            {{ csrf_field() }}
-            <button type="submit" class="btn btn-info mx-1 {{$class_boton ?? ''}}" title="Protocolo">
-                <i class="far fa-file-pdf"></i>
-            </button>
-        </form>
-    @else
+
         <div class=" dropdown">
             <button type="button" id="dropdownMenuButton-{{$propietario->documento->id_documento}}" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" class="btn btn-info mx-1 dropdown-toggle {{$class_boton ?? ''}}">
                 <i class="far fa-file-pdf"></i>
@@ -26,7 +19,7 @@
                 </form>
             </div>
         </div>
-    @endif
+
 @else
     {{--@if($propietario->documento || isset($registro))--}}
         <button  data-toggle = "modal" data-target = "#{{$modal}}"  data-placement="bottom" title="Protocolo" type="button" class="btn btn-info position-relative mx-1 {{$class_boton ?? ''}}">

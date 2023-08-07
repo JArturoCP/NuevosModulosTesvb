@@ -63,6 +63,21 @@
                                 @error('etiqueta') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
+
+                        <div class="col-12 mt-1">
+                            <span>¿Actividad con colaboración?<small class="text-danger">*</small></span><br>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" value="0" id="no_colaboracion{{$mes["codigo"]}}" name="colaboracion">
+                                <label class="form-check-label" for="no_colaboracion{{$mes["codigo"]}}">Sin colaboración</label><br>
+
+                                <input class="form-check-input" type="radio" value="1" id="si_colaboracion{{$mes["codigo"]}}" name="colaboracion">
+                                <label class="form-check-label" for="si_colaboracion{{$mes["codigo"]}}">Con colaboración</label>
+
+                            </div>
+                        @if(old("mode")=='create')
+                                @error('act_colaboracion') <span class="text-danger">{{ $message }}</span> @enderror
+                            @endif
+                        </div>
                     </div>
                 </div>
 

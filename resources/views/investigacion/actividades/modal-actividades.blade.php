@@ -22,6 +22,7 @@
                                     <th class="text-center">Fecha de Finalizacion</th>
                                     <th class="text-center">Monto Solicitado</th>
                                     <th class="text-center">Evidencia Comprobatoria</th>
+                                    <th class="text-center">Colaboración</th>
                                     <th class="text-center">
                                         @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                                             Acciones
@@ -32,12 +33,13 @@
                             <tbody>
                                 @foreach($mes['actividades'] as $actividad)
                                     <tr>
-                                        <td class="text-center">{{ $actividad->id_actividad}}</td>
+                                        <td class="text-center">{{ $loop->iteration}}</td>
                                         <td>{{ $actividad->descripcion}}</td>
                                         <td class="text-center text-primary">{{ $actividad->f_inicial}}</td>
                                         <td class="text-center text-primary">{{ $actividad->f_final }}</td>
                                         <td class="text-center">$ {{ $actividad->monto_solicitado }}.00</td>
                                         <td class="text-center"> {{ $actividad->etiqueta}}</td>
+                                        <td class="text-center">{{$actividad->colaboracion==1?"Si":"No"}}</td>
                                         <td>
                                             @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                                                 <div class="row justify-content-center">
