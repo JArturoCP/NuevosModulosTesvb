@@ -2,7 +2,6 @@
 
 //use App\Http\Controllers\PlaneacionController;
 //use App\Http\Controllers\VistaDocenteController;
-
 //use App\Http\Controllers\ReticulaController;
 //use App\Http\Controllers\VistaDocenteController;
 use App\Http\Controllers\HomeController;
