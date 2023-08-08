@@ -1,14 +1,16 @@
 <?php
 
-namespace App\Http\Controllers\investigacion;
+namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
+use App\Models\investigacion\InvInvestigadorexterno;
+use App\Models\Investigacion\InvProyectoVinculacion;
+use App\Models\investigacion\InvInstitucionesexternass;
+
 use Illuminate\Http\Request;
-use Symfony\Component\HttpFoundation\File\UploadedFile;
-use App\Models\investigacion\InvDocumento;
 use Brian2694\Toastr\Facades\Toastr;
 
-class InvDocumentoController extends Controller
+class InvInvestigadorexternoController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -38,24 +40,32 @@ class InvDocumentoController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(InvDocumento::$rules);
 
-        $documento = $request->file('documento');
-        $ruta = $documento->store($request->propietario . '/' . $request->propietario_id); //Guarda archivo en clase/id del owner
+       // dd($request->all());
 
-        $documento_nuevo = new InvDocumento([
-            'propietario_id' => $request->propietario_id,
-            'propietario_type' => $request->propietario_type,
-            'nombre' => $documento->getClientOriginalName(),
-            'mime' => $documento->getMimeType(),
-            'ruta' => $ruta,
+        request()->validate(InvInvestigadorexterno::$rules);
+
+        $datosInvestigador = request()->except('_token');
+
+        $institucion=$request->institucion;
+        //dd($institucion);
+        if($institucion==0){
+                    $institucion=InvProyectoVinculacion::create([
+                        "desc_institucion"=>$request->newInstitucion,
+                        "terminos_convenio"=>$request->terminosConvenio,
+                    ]);
+                    $institucion=$institucion->id_proyectov;
+        }
+       // dd($in)
+        InvInvestigadorexterno::create([
+            "id_protocolo"=>$request->id_protocolo,
+            "nombre"=>$request->nombre,
+            "id_proyectov"=>$institucion
         ]);
-        $documento_nuevo->save();
 
-        Toastr::success('Documento guardado correctamente','Exito');
+        Toastr::success('Investigador guardado correctamente','Exito');
 
         return redirect()->back();
-
     }
 
     /**
@@ -98,16 +108,11 @@ class InvDocumentoController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvDocumento $investigacion_g_documento)
+    public function destroy(InvInvestigadorexterno $investigacion_g_investigador_e)
     {
-        $investigacion_g_documento->delete();
-        Toastr::success('Documento eliminado correctamente','Exito');
+        $investigacion_g_investigador_e->delete();
+        Toastr::success('Investigador eliminado correctamente','Exito');
 
         return redirect()->back();
-    }
-
-    public function download(InvDocumento $investigacion_g_documento)
-    {
-        return response()->download(storage_path('/app/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
     }
 }

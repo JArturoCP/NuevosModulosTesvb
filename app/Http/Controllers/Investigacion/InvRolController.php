@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\investigacion;
+namespace App\Http\Controllers\Investigacion;
 
 use App\Models\investigacion\InvRol;
 use Illuminate\Http\Request;
@@ -25,7 +25,7 @@ class InvRolController extends Controller
         //
     }
 
- 
+
     public function store(Request $request)
     {
         $customMessages = [
@@ -33,7 +33,7 @@ class InvRolController extends Controller
         ];
 
         request()->validate(InvRol::$rules, $customMessages);
-        
+
         $datosResultado = request()->except('_token', 'mode');
 
         InvRol::insert($datosResultado);
@@ -47,7 +47,7 @@ class InvRolController extends Controller
     {
         //
     }
- 
+
     public function edit($id_rol)
     {
         //
@@ -61,7 +61,7 @@ class InvRolController extends Controller
         ];
 
         request()->validate(InvRol::$rules, $customMessages);
-        
+
         $datosResultado = request()->except(['_token','_method']);
 
         $investigacion_jd_rol->update($datosResultado);
@@ -71,7 +71,7 @@ class InvRolController extends Controller
     }
 
 
-    public function destroy(InvRol $investigacion_jd_rol)    
+    public function destroy(InvRol $investigacion_jd_rol)
     {
         if($investigacion_jd_rol->investigadores->count() == '0')
         {
@@ -82,7 +82,7 @@ class InvRolController extends Controller
             Toastr::warning('El registro no puede ser eliminado, ya que se encuentran registros relacionados.');
         }
         return redirect('investigacion-jd-rol');
-    } 
+    }
 }
 
 

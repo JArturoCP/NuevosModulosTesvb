@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\investigacion;
+namespace App\Http\Controllers\Investigacion;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -16,7 +16,7 @@ class InvInformeController extends Controller
      *
      * @return \Illuminate\Http\Response
      * Función que retorna la vista principal
-     * de infromes para Jefes de departamento 
+     * de infromes para Jefes de departamento
      */
     public function index()
     {
@@ -25,9 +25,9 @@ class InvInformeController extends Controller
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
         ];
-        
+
         return view('investigacion.informes.index', [
-            'breadcrumbs' => $breadcrumbs, 
+            'breadcrumbs' => $breadcrumbs,
             'informes' => $informes,
             'tipos' => $tipos
         ]);
@@ -110,7 +110,7 @@ class InvInformeController extends Controller
             'id_tipo' => 'required',
             'descripcion' => 'required'
         ]);
-        
+
         InvInforme::where('id_informe',$request->id_informe)->update([
             'fecha_fin' => $request->fecha_fin,
             'fecha_inicio' => $request->fecha_inicio,
@@ -136,7 +136,7 @@ class InvInformeController extends Controller
     public function destroy($id)
     {
         $informe = InvInforme::where('id_informe',$id)->delete();
-        
+
         Toastr::success('El informe ha sido eliminado correctamente','Exito');
         return redirect()->back();
     }

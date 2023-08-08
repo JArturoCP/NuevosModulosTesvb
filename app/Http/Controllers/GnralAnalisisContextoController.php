@@ -8,7 +8,7 @@ use Illuminate\Http\Request;
 
 class GnralAnalisisContextoController extends Controller
 ========
-namespace App\Http\Controllers\investigacion;
+namespace App\Http\Controllers\Investigacion;
 
 use App\Models\investigacion\InvEvidencia;
 use App\Http\Controllers\Controller;
@@ -48,7 +48,7 @@ class InvEvidenciaController extends Controller
     public function store(Request $request)
     {
         request()->validate(InvEvidencia::$rules);
-        
+
         $datosEvidencia = request()->except('_token', 'mode_evidencia');
 
         InvEvidencia::insert($datosEvidencia);
