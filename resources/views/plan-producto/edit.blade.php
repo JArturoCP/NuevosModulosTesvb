@@ -1,4 +1,4 @@
-    @if(session("edit"))
+@if(session("edit"))
     @php $planProducto=session()->get("edit") @endphp
     <div class="modal fade" id="open_modal_edit" role="dialog">
         <div class="modal-dialog">

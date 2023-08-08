@@ -1,0 +1,370 @@
+<?php
+namespace App\Http\Controllers\investigacion;
+
+use App\Models\investigacion\InvEstudiante;
+use App\Models\investigacion\InvEvaluacion;
+use App\Models\Investigacion\InvProyectoVinculacion;
+use Carbon\Carbon;
+use Carbon\CarbonPeriod;
+use App\Models\investigacion\InvProtocolo;
+use App\Models\investigacion\InvLinea;
+use App\Models\investigacion\InvActividad;
+use App\Models\User;
+use App\Models\investigacion\InvAsignaeva;
+use App\Models\investigacion\InvConvocatoria;
+use App\Models\investigacion\InvInvestigador;
+use App\Models\investigacion\InvRol;
+use App\Models\investigacion\InvProductose;
+use App\Models\investigacion\InvResultado;
+use App\Models\general\GnralPeriodo;
+use App\Models\investigacion\InvColaborador;
+use App\Models\investigacion\InvInvestigadorexterno;
+use App\Models\investigacion\InvProtprod;
+use App\Models\investigacion\InvInstitucion;
+use Illuminate\Http\Request;
+use Brian2694\Toastr\Facades\Toastr;
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
+use DateTime;
+
+class InvProtocoloController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+
+    public function index()
+    {
+
+        $datosLineas = InvLinea::all();
+
+        $SinAsignar= InvProtocolo::whereNotIn("id_protocolo",InvAsignaeva::all()->pluck("propietario_id"));
+        //$protocolos = InvProtocolo::all();
+
+        $proyectoVigente= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+                        ->join("users","inv_investigadores.id_usuario","users.id")
+                        ->where("users.id",auth()->user()->id)
+                        ->where("estado",5)
+                        ->select("inv_protocolos.*")
+                        ->get();
+        $proyectoCaputura= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+            ->join("users","inv_investigadores.id_usuario","users.id")
+            ->where("users.id",auth()->user()->id)
+            ->where("estado","<>",5)
+            ->select("inv_protocolos.*")
+            ->get();
+
+        $accepteds = InvResultado::join('inv_evaluaciones', 'inv_resultados.id_resultado', '=', 'inv_evaluaciones.id_resultado')
+            ->join('inv_asignaeva', 'inv_evaluaciones.id_asignaeva', '=', 'inv_asignaeva.id_asignaeva')
+            ->join('inv_protocolos', 'inv_asignaeva.propietario_id', '=', 'inv_protocolos.id_protocolo')
+            ->join('inv_convocatorias', [
+                ['inv_protocolos.f_inicio', '>=', 'inv_convocatorias.fecha_inicio'],
+                ['inv_protocolos.f_fin', '<=', 'inv_convocatorias.fecha_fin']
+            ])
+            ->where('inv_resultados.id_resultado', 1)
+            ->whereNull('inv_protocolos.deleted_at')
+            ->select('inv_protocolos.*')
+            ->distinct()
+            ->get();
+    /*$accepteds=collect([]);*/
+
+        $combinedResults = $accepteds;
+        /*dd($combinedResults);*/
+
+        $productos_esperados = InvProductose::all();
+
+        $usuarios_alumnos = User::join('gnral_alumnos','users.id','gnral_alumnos.id_alumno')
+            ->where('tipo_usuario', 1)
+            ->select("id as value","name as label")
+            ->get(); //Usuarios alumnos
+        $usuarios_docentes = User::join('inv_investigadores','users.id','inv_investigadores.id_investigador')
+            ->where('tipo_usuario',2)
+            ->select('id as value',"name as label")
+            ->get(); //Usuarios docentes
+
+        $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first(); //Busca la convocatoria en curso
+        $productos_evidencia = InvProductose::join('inv_evidencias','inv_productose.id_productose',"inv_evidencias.id_evidencia")->where("inv_productose.descripcion_pe")->select('descripcion_ev')->get();;
+
+
+        /*
+       dd($productos_evidencia);
+        if ($productos_evidencia == null){//Si no se encuentra convocatoria disponible no es posible registrar un protocolo
+            Toastr::warning('El protocolo no puede ser registrado, ya que no encuentra una convocatoria abierta.');
+        }*/
+        $breadcrumbs = [
+            ['link' => '/home', 'name' => 'Inicio'],
+        ];
+        //Calcular el periodo del protocolo
+        $datesStart = collect();
+        $datesEnd = collect();
+        $dateNow = Carbon::now();
+        $dateEnd = Carbon::now()->addYears(3)->addMonth(3);
+        $period = CarbonPeriod::create($dateNow , $dateEnd);
+        foreach ($period as $date)
+        {
+
+            $first = $date->copy();
+            $first = ($first->firstOfMonth()->isweekDay()?$first:($first->addDay(1)->isweekDay()?$first:($first->addDay(1))));
+            if(($first->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==9||$date->month==3))
+                $datesStart->push( $date->format('d-m-Y'));
+            $last = $date->copy();
+            $last = ($last->lastOfMonth()->isweekDay()?$last:($last->subDay(1)->isweekDay()?$last:($last->subDay(1))));
+            if(($last->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==8||$date->month==2)&&!$datesStart->isEmpty())
+                $datesEnd->push( $date->format("d-m-Y"));
+        }
+
+
+        $instituciones=InvProyectoVinculacion::whereNotNull("convenio")->get();
+      //  dd($instituciones);
+
+
+        $usuarios_alumnos=$usuarios_alumnos->toJson();
+
+       // dd($protocolos);
+
+        return view('investigacion.protocolos.index',
+            [   'breadcrumbs' => $breadcrumbs,
+                'proyectoCapura' => $proyectoCaputura,
+                'proyectoVigente'=>$proyectoVigente,
+                'combinedResults'=>$combinedResults,
+                'datosLineas'=>$datosLineas,
+                'usuarios_alumnos' => $usuarios_alumnos,
+                'usuarios_docentes' => $usuarios_docentes,
+                'SinAsignar' => $SinAsignar,
+                'productos_esperados' => $productos_esperados,
+                'instituciones'=>$instituciones,
+            ],compact("datesEnd","datesStart",'convocatoria'));
+
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+       // dd($request->all());
+        request()->validate(InvProtocolo::$rules);
+
+        $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first(); //Busca la convocatoria en curso
+
+        if($convocatoria == null)//Si no se encuentra convocatoria disponible no es posible registrar un protocolo
+            Toastr::warning('El protocolo no puede ser registrado, ya que no encuentra una convocatoria abierta.');
+        else{
+            /** Asignacion de protocolo a usuario **/
+
+            $periodo_en_curso = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
+
+            $investigador = Auth::user()->investigador($periodo_en_curso->id_periodo)->first();
+
+            //dd($investigador);
+
+            //Creacion de protocolo
+            $request->request->add(['id_convocatoria' => $convocatoria->id_convocatoria,
+                                    'id_investigador' => $investigador->id_investigador,
+                                    'estado'=>1]);
+
+            $datosProtocolos = request()->except(['_token','mode']);
+           //dd($datosProtocolos);
+
+            $nuevo_protocolo = InvProtocolo::create($datosProtocolos);
+            /** End asignacion de protocolo a usuario **/
+
+            Toastr::success('El Protocolo se ha registrada correctamente','Exito');
+        }
+        return redirect()->route('investigacion-g-protocolo.index');
+
+    }
+
+
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  \App\Models\InvProtocolo  $InvProtocolo
+     * @return \Illuminate\Http\Response
+     */
+    public function show(InvProtocolo $protocolo)
+    {
+        //
+    }
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  \App\Models\InvProtocolo $inv_protocolos
+     * @return \Illuminate\Http\Response
+     */
+    public function edit(InvProtocolo $protocolo)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  \App\Models\InvProtocolo $iInvProtocolo
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, InvProtocolo $investigacion_g_protocolo)
+    {
+        $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first(); //Busca la convocatoria en curso
+
+        if($convocatoria = null)
+        {
+            Toastr::warning('El protocolo no puede ser modificado, ya que no se encuentra dentro del periodo');
+
+        }
+        else {
+            request()->validate(InvProtocolo::$rules);
+            $datosProtocolo = request()->except(['_token','_method','id_protocolo']);
+            $investigacion_g_protocolo->update($datosProtocolo);
+
+            Toastr::success('Protocolo editado correctamente', 'Exito');
+        }
+        return redirect()->back();
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  \App\Models\InvProtocolo  $InvProtocolo
+     * @return \Illuminate\Http\Response
+     */
+    public function destroy(InvProtocolo $investigacion_g_protocolo)
+    {
+
+        $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first(); //Busca la convocatoria en curso
+
+        /*if($investigacion_g_protocolo->asignacionEvaluacion == null || $investigacion_g_protocolo->asignacionEvaluacion->evaluacion == null && $convocatoria = null)
+        {
+            $investigacion_g_protocolo->delete();
+            Toastr::success('Protocolo eliminado correctamente','Exito');
+        }
+        else {
+            Toastr::warning('El protocolo no puede ser eliminado, ya que se encuentra en proceso de validación.');
+        }*/
+        if($convocatoria = null)
+        {
+            Toastr::warning('El protocolo no puede ser eliminado, ya que ya se ha cerrado la convocatoria');
+
+        }
+        else {
+            $investigacion_g_protocolo->delete();
+            Toastr::success('Protocolo eliminado correctamente','Exito');
+        }
+        return redirect('investigacion-g-protocolo');
+
+    }
+
+    public function investigadores(Request $request, InvProtocolo $investigacion_g_protocolo)
+    {
+
+        request()->validate(InvColaborador::$rules);
+        $periodo = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
+
+        //$investigador = User::find($request->id_investigador)->investigador($request->id_rol, $periodo->id_periodo);
+        $datosInvestigador = ['id_protocolo' => $investigacion_g_protocolo->id_protocolo,
+                            'id_investigador' => $request->id_investigador,
+                            ];
+        //dd($investigacion_g_protocolo);
+        InvColaborador::firstOrCreate($datosInvestigador);
+
+        Toastr::success('Investigador registrado correctamente','Exito');
+        return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
+
+    }
+    public function investigadorestudiante(Request $request, InvProtocolo $investigacion_g_protocolo)
+    {
+        //dd($request->id_investigador);
+        request()->validate(InvEstudiante::$rules);
+        $periodo = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
+
+        //$dataUser=User::where("name","PALMA CARBAJAL ABNER EMIGDIO")->get();
+
+        //dd($dataUser);
+        //$idUser=$dataUser->id;
+        //dd(User::find($request->id_investigador));
+        //$investigador = User::find($request->id_usuario)->estudiante( $periodo->id_periodo);
+        //$investigador_list = $investigacion_g_protocolo->investigadores()->get();
+        $datosInvestigador = ['id_protocolo' => $investigacion_g_protocolo->id_protocolo,
+            'id_usuario' => $request->id_usuario,
+        ];
+
+        InvEstudiante::firstOrCreate($datosInvestigador);
+
+        Toastr::success('Investigador registrado correctamente','Exito');
+        //return view('investigacion.protocolos.investigadores',
+        // ['investigador_lista' => $investigador_list]);
+        return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
+
+    }
+    public function investigadorDestroy(Request $request,InvProtocolo $investigacion_g_protocolo)
+    {
+        //dd($request->all());
+        //dd($investigacion_g_protocolo->id_protocolo);
+        $investigador_protocolo = InvColaborador::where('id_protocolo', $investigacion_g_protocolo->id_protocolo)
+                                                    ->where('id_investigador',$request->id_investigador)->first();
+        //dd($investigador_protocolo);
+        $investigador_protocolo->delete();
+        Toastr::success('investigador eliminado correctamente','Exito');
+
+        return redirect('investigacion-g-protocolo');
+
+    }
+    public function investigadorestudianteDestroy(Request $request,InvEstudiante $id_inv_estu)
+    {
+        //dd($id_inv_estu);
+
+        $id_inv_estu->delete();
+        Toastr::success('investigador eliminado correctamente','Exito');
+
+        return redirect('investigacion-g-protocolo');
+
+    }
+
+
+    public function buscar(Request $request)
+    {
+        $query = $request->get('query');
+
+        $registros = Registro::where('nombre', 'like', '%'.$query.'%')->pluck('nombre');
+
+        return response()->json($registros);
+    }
+
+    public function investigadorExternoDestroy(Request $request,InvProtocolo $investigacion_g_protocolo)
+    {
+        $investigador_externo = InvInvestigadorexterno::where('id_investigadorexterno', $request->id_investigadorexterno)->first();
+        $investigador_externo->delete();
+        Toastr::success('investigador eliminado correctamente','Exito');
+
+        return redirect('investigacion-g-protocolo');
+
+    }
+
+    public function sendProtocolo(InvProtocolo $protocolo)
+    {
+        $protocolo->update(["estado"=>2]);
+        Toastr::success('Investigador registrado correctamente','Exito');
+        return redirect('investigacion-g-protocolo');
+
+    }
+
+}

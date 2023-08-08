@@ -66,8 +66,10 @@ class RegisterController extends Controller
     {
         return User::create([
             'name' => $data['name'],
+            'tipo_usuario' => '2',
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
+
         ]);
     }
 }
