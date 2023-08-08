@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class PlanEstrategia extends Model
 {
     use HasFactory;
+
     static $rules = [
-		'id_tema_sesion' => 'required',
         'estrategias' => 'required',
     ];
 
@@ -20,8 +20,9 @@ class PlanEstrategia extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_estrategias','id_tema_sesion','estrategias'];
-    protected $primaryKey = 'id_estrategias';
+    protected $fillable = ['estrategias'];
+    protected $primaryKey = 'id_estrategia';
+    protected $table = 'plan_estrategias';
 
     public $incrementing = false;
 }

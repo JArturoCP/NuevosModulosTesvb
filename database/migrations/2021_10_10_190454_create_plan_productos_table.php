@@ -13,12 +13,7 @@ class CreatePlanProductosTable extends Migration
      */
     public function up()
     {
-        Schema::create('plan_productos', function (Blueprint $table) {
-            $table->bigIncrements('id_productos');
-            $table->text('descripcion');
-            
-            $table->timestamps();
-        });
+
     }
 
     /**

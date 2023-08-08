@@ -1,136 +1,72 @@
 @extends('layouts.template')
-
 @section('template_title')
     Plan Producto
 @endsection
-
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-
-                            <span id="card_title">
-                                {{ __('Productos Esperados') }}
-                            </span>
-
-
-                            <button type="button" action="{{route('plan-productos.create')}}" data-toggle="modal"
-                                    data-target="#myModal" class="btn btn-success btn-rounded btn-icon">
-                                <i class="fas fa-plus-circle"></i>
-                            </button>
-
-                        </div>
-
+    <div class="w3-container">
+        <div class="w3-card-4 " style="width:100%;">
+            <header class="w3-container" style="background-color: #1a386a">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <h1 style="color:white;font-size: 1.75rem;">Productos esperados</h1>
+                    <button type="button" action="{{route('plan-productos.create')}}" data-toggle="modal"
+                            data-target="#myModal" class="btn btn-secondary">
+                        <i data-toggle="tooltip" data-placement="top" title="Agregar Producto Esperado"
+                           class="fas fa-plus-circle"></i>
+                    </button>
+                </div>
+            </header>
+            <div class="w3-container">
+                @if ($message = Session::get('success'))
+                    <div class="alert alert-success">
+                        <p>{{ $message }}</p>
                     </div>
-                    @if ($message = Session::get('success'))
-                        <div class="alert alert-success">
-                            <p>{{ $message }}</p>
-                        </div>
-                    @endif
-
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover">
-                                <thead class="thead">
+                @endif
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table  ">
+                            <thead class="thead">
+                            <tr>
+                                <th>#</th>
+                                <th>Producto Esperado</th>
+                                <th>Acciones</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            @foreach ($planProductos as $planProducto)
                                 <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>{{ $planProducto->descripcion }}</td>
+                                    <td>
 
-
-                                    <th>#</th>
-                                    <th>Producto Esperado</th>
-
-
-                                    <th></th>
+                                        <form action="{{ route('plan-productos.show',$planProducto->id_producto) }}">
+                                        @csrf
+                                        <button data-toggle="tooltip" data-placement="left"
+                                            title="Eliminar Producto Esperado"
+                                            type="submit"
+                                            class="btn btn-danger btn-sm">
+                                            <i class="fas fa-trash-alt">
+                                            </i>
+                                        </button>
+                                        </form>
+                                        <a data-toggle="tooltip" data-placement="bottom"
+                                        title="Editar Producto Esperado"
+                                        type="button"
+                                        style="margin-left:40px;margin-top:-56px;width:35px;height:32px;"
+                                        href="{{ route('plan-productos.edit',$planProducto->id_producto) }}"
+                                        class="btn btn-sm btn-success"><i class="far fa-edit"></i>
+                                        </a>
+                                    </td>
                                 </tr>
-                                </thead>
-                                <tbody>
-
-                                @foreach ($planProductos as $planProducto)
-                                    <tr>
-
-
-                                        <td>{{ $planProducto->id_productos }}</td>
-                                        <td>{{ $planProducto->descripcion }}</td>
-
-                                        <td>
-                                            <form
-                                                action="{{ route('plan-productos.destroy',$planProducto->id_productos) }}"
-                                                method="POST">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" style="width: 31px; margin-left: 40%;"
-                                                        class="btn btn-danger btn-sm"><i
-                                                        class="fas fa-trash-alt"></i></button>
-                                            </form>
-                                            <a type="button" style="width: 31px;   margin-left: 40%;margin-top: 10px"
-                                               href="{{ route('plan-productos.edit',$planProducto->id_productos) }}"
-                                               class="btn btn-sm btn-success"><i class="far fa-edit"></i> </a>
-
-                                        </td>
-                                    </tr>
-
-                                @endforeach
-                                </tbody>
-                            </table>
-
-                        </div>
+                            @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-                {!! $planProductos->links() !!}
             </div>
+            {!! $planProductos->links() !!}
         </div>
     </div>
-
-
-
     @include("plan-producto.create")
     @include("plan-producto.edit")
-    <!--  MODAL AGREGAR-->
-
-    <!--  MODAL EDITAR-->
-
-    {{--
-       <div class="modal fade" id="editModal" role="dialog">
-           <div class="modal-dialog">
-
-               <!-- Modal content-->
-               <div class="modal-content">
-                   <div class="modal-header">
-                       <button type="button" class="close" data-dismiss="modal">&times;</button>
-                           <h4 class="modal-title">Agregar Producto Esperado</h4>
-                   </div>
-                   <div class="modal-body">
-                       <section class="content container-fluid">
-                           <div class="row">
-                               <div class="col-md-12">
-
-                                   @includeif('partials.errors')
-
-                                   <div class="card card-default">
-
-                                       <div class="card-body">
-                                           <form method="POST" action="{{ route('plan-productos.update', $planProducto->id_productos) }}"  role="form" enctype="multipart/form-data">
-                                           {{ method_field('PATCH') }}
-                                               @csrf
-
-                                               @include('plan-producto.form')
-
-
-                                           </form>
-                                       </div>
-                                   </div>
-                               </div>
-                           </div>
-                       </section>
-                   </div>
-                   <div class="modal-footer">
-                   </div>
-
-               </div>
-           </div>
-       </div>
-       --}}
-
+    @include("plan-producto.show")
 @endsection

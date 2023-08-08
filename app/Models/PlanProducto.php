@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 /**
@@ -13,13 +14,13 @@ use Illuminate\Database\Eloquent\Model;
  * @property $updated_at
  *
  * @package App
- * @mixin \Illuminate\Database\Eloquent\Builder
+ * @mixin Builder
  */
 class PlanProducto extends Model
 {
-    
+
     static $rules = [
-		'descripcion' => 'required',
+        'descripcion' => 'required',
     ];
 
     protected $perPage = 20;
@@ -29,9 +30,8 @@ class PlanProducto extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_productos','descripcion'];
-    protected $primaryKey = 'id_productos';
-
+    protected $fillable = ['id_producto', 'descripcion'];
+    protected $primaryKey = 'id_producto';
     public $incrementing = false;
 
 

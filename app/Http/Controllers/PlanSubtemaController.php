@@ -2,106 +2,125 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\PlanTemarioController;
 use App\Models\PlanSubtema;
+use App\Models\PlanTemario;
+use App\Models\PlanUnidade;
+use Exception;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 
 class PlanSubtemaController extends Controller
 {
     /**
      * Display a listing of the resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
+    //function __construct()
+    //{
+    //   $this->middleware('permission:ver-Plan_Subtema|crear-Plan_Subtema|editar-Plan_Subtema|borrar-Plan_Subtema',['only' => ['index']]);
+    //     $this->middleware('permission:crear-Plan_Subtema', ['only' => ['create','store']]);
+    //    $this->middleware('permission:editar-Plan_Subtema', ['only' => ['edit','update']]);
+    //    $this->middleware('permission:borrar-Plan_Subtema', ['only' => ['destroy']]);
+    // }
     public function index()
     {
-        $planSubtemas = PlanSubtema::paginate();
-
-        return view('plan-subtemas.index', compact('planSubtemas'))
+        $planSubtemas = PlanSubtema::getAll();
+        $planUnidades = PlanUnidade::all();
+        return view('plan-subtemas.index', compact('planSubtemas', 'planUnidades'))
             ->with('i', (request()->input('page', 1) - 1) * $planSubtemas->perPage());
     }
 
     /**
      * Show the form for creating a new resource.
      *
-     * @return \Illuminate\Http\Response
+     * @return Response
      */
     public function create()
     {
         $planSubtema = new PlanSubtema();
-        return view('plan-subtema.create', compact('planSubtema'));
+        //return redirect()->back()->with(['showSubtemas' => true]);
+        return view('plan-subtemas.create', compact('planSubtema'));
     }
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
-     * @return \Illuminate\Http\Response
+     * @param Request $request
+     * @return Response
      */
     public function store(Request $request)
     {
+        $request->all();
+        $id = $request->id_unidad;
         request()->validate(PlanSubtema::$rules);
-
         $planSubtema = PlanSubtema::create($request->all());
 
-        return redirect()->route('plan-subtemas.index')
-            ->with('success', 'PlanSubtema created successfully.');
+        return redirect()->back()->with(['success' => 'subtema agregado exitosamente', 'id' => $id]);
+        //return redirect()->route('plan-subtemas.index')->with('success', 'PlanSubtema created successfully.');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  int $id
-     * @return \Illuminate\Http\Response
+     * @param int $id
+     * @return Response
      */
-    public function show($id)
+    public function show(Request $request, $id_materia)
     {
-        $planSubtema = PlanSubtema::find($id);
-
-        return view('plan-subtema.show', compact('planSubtema'));
+        $datos_mat = PlanTemario::datos_m($id_materia);
+        $subtemas = PlanTemario::temas($id_materia);
+        return redirect()->back()->with(['showSubtemas' => true, "subtemas" => $subtemas, "materia" => $datos_mat]);
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
-     * @return \Illuminate\Http\Response
+     * @param int $id
+     * @return Response
      */
     public function edit($id_subtema)
     {
         $planSubtema = PlanSubtema::find($id_subtema);
-
-        return redirect("plan-subtemas")
-        ->with('edit',$planSubtema);
-        return view('plan-subtemas.edit', compact('planSubtema'));
+        return redirect()->back()->with(['editSubtema' => true, "subtema" => $planSubtema]);
+        //return view('plan-subtemas.edit', compact('planSubtema'));
     }
 
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request $request
-     * @param  PlanSubtema $planSubtema
-     * @return \Illuminate\Http\Response
+     * @param Request $request
+     * @param PlanSubtema $planSubtema
+     * @return Response
      */
     public function update(Request $request, PlanSubtema $planSubtema)
     {
-        request()->validate(PlanSubtema::$rules);
-
         $planSubtema->update($request->all());
-
-        return redirect()->route('plan-subtemas.index')
-            ->with('success', 'PlanSubtema updated successfully');
+        return redirect()->back();
+       // $planUnidad = PlanUnidade::findOrFail($planSubtema->id_unidad);
+        //$plantemario = PlanTemario::findOrFail($planUnidad->id_temario);
+        //$temario = new PlanTemarioController();
+        //return $temario->show($plantemario->id_materia);
+        //return redirect()->route('reticulas.index')->with('success', 'PlanSubtema updated successfully');
     }
 
     /**
      * @param int $id
-     * @return \Illuminate\Http\RedirectResponse
-     * @throws \Exception
+     * @return RedirectResponse
+     * @throws Exception
      */
     public function destroy($id)
     {
         $planSubtema = PlanSubtema::find($id)->delete();
-
-        return redirect()->route('plan-subtemas.index')
-            ->with('success', 'PlanSubtema deleted successfully');
+        return redirect()->back();
     }
+
+    public function createSubtema($id_unidad){
+        $planSubtema = new PlanSubtema();
+        $unidad = PlanUnidade::findOrFail($id_unidad);
+        return redirect()->back()->with(['showSubtemas' => true, 'unidad' => $unidad]);
+    }
+
 }
