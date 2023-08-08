@@ -1,13 +1,14 @@
 <?php
 
-namespace App\Http\Controllers\investigacion;
+namespace App\Http\Controllers\Investigacion;
 
-use App\Models\investigacion\InvResultado;
 use App\Http\Controllers\Controller;
+use App\Models\investigacion\InvAspecto;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
-class InvResultadoController extends Controller
+class InvAspectoController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -16,11 +17,11 @@ class InvResultadoController extends Controller
      */
     public function index()
     {
-        $resultados = InvResultado::all();
+        $aspectos = InvAspecto::all();
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
         ];
-        return view('investigacion.resultados.index',['breadcrumbs' => $breadcrumbs, 'resultados' => $resultados]);
+        return view('investigacion.aspectos.index',['breadcrumbs' => $breadcrumbs, 'aspectos' => $aspectos]);
     }
 
     /**
@@ -41,23 +42,23 @@ class InvResultadoController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(InvResultado::$rules);
-        
-        $datosResultado = request()->except('_token', 'mode');
+        request()->validate(InvAspecto::$rules);
 
-        InvResultado::create($datosResultado);
+        $datosAspectos = request()->except('_token', 'mode');
+
+        InvAspecto::insert($datosAspectos);
         Toastr::success('Registro guardado correctamente','Exito');
 
-        return redirect()->route('investigacion-jd-resultado.index');
+        return redirect()->route('investigacion-jd-aspecto.index');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\InvResultado  $InvResultado
+     * @param  \App\Models\investigacion\InvAspecto  $aspectos
      * @return \Illuminate\Http\Response
      */
-    public function show(InvResultado $investigacion_jd_resultado)
+    public function show(InvAspecto $aspectos)
     {
         //
     }
@@ -65,28 +66,28 @@ class InvResultadoController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\InvResultado  $InvResultado
+     * @param  \App\Models\investigacion\InvAspecto  $aspectos
      * @return \Illuminate\Http\Response
      */
-    public function edit(InvResultado $investigacion_jd_resultado)
+    public function edit(InvAspecto $investigacion_jd_aspecto)
     {
-        //
+
     }
 
     /**
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\InvResultado  $InvResultado
+     * @param  \App\Models\investigacion\InvAspecto  $aspectos
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, InvResultado $investigacion_jd_resultado)
+    public function update(Request $request, InvAspecto $investigacion_jd_aspecto)
     {
-        request()->validate(InvResultado::$rules);
-        
-        $datosResultado = request()->except(['_token','_method']);
+        request()->validate(InvAspecto::$rules);
 
-        $investigacion_jd_resultado->update($datosResultado);
+        $datosAspecto = request()->except(['_token','_method']);
+
+        $investigacion_jd_aspecto->update($datosAspecto);
         Toastr::success('Registro editado correctamente','Exito');
 
         return redirect()->back();
@@ -95,19 +96,20 @@ class InvResultadoController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\InvResultado  $InvResultado
+     * @param  \App\Models\InvAspecto  $aspectos
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvResultado $investigacion_jd_resultado)
+    public function destroy(InvAspecto $investigacion_jd_aspecto)
     {
-        if($investigacion_jd_resultado->evaluaciones == null)
+        if($investigacion_jd_aspecto->aspectosValores->count() == '0')
         {
-            $investigacion_jd_resultado->delete();
+            $investigacion_jd_aspecto->delete();
             Toastr::success('Registro eliminado correctamente','Exito');
         }
         else {
             Toastr::warning('El registro no puede ser eliminado, ya que se encuentran registros relacionados.');
         }
-        return redirect('investigacion-jd-resultado');
+        return redirect('investigacion-jd-aspecto');
     }
+
 }

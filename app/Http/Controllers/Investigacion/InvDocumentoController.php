@@ -1,38 +1,23 @@
 <?php
 
-<<<<<<<< HEAD:app/Http/Controllers/EstrategiasController.php
-namespace App\Http\Controllers;
-
-========
-namespace App\Http\Controllers\investigacion;
+namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
-use App\Models\investigacion\InvInstitucionesexternass;
->>>>>>>> origin/dev-investigacion:app/Http/Controllers/investigacion/InvInstitucionesexternas.php
 use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
+use App\Models\investigacion\InvDocumento;
 use Brian2694\Toastr\Facades\Toastr;
 
-<<<<<<<< HEAD:app/Http/Controllers/EstrategiasController.php
-class EstrategiasController extends Controller
-========
-class InvInstitucionesexternas extends Controller
->>>>>>>> origin/dev-investigacion:app/Http/Controllers/investigacion/InvInstitucionesexternas.php
+class InvDocumentoController extends Controller
 {
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
-    function __construct()
-    {
-        $this->middleware('permission:Ver-Estrategias|Crear-Estrategias|Editar-Estrategias|Borrar-Estrategias',['only' => ['index']]);
-        $this->middleware('permission:Crear-Estrategias', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Estrategias', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Estrategias', ['only' => ['destroy']]);
-    }
     public function index()
-    {   
-        
+    {
+        //
     }
 
     /**
@@ -43,8 +28,6 @@ class InvInstitucionesexternas extends Controller
     public function create()
     {
         //
-        $Estrategia = new PlanProducto();
-        return view('plan-producto.create', compact('planProducto'));
     }
 
     /**
@@ -55,7 +38,24 @@ class InvInstitucionesexternas extends Controller
      */
     public function store(Request $request)
     {
-        
+        request()->validate(InvDocumento::$rules);
+
+        $documento = $request->file('documento');
+        $ruta = $documento->store($request->propietario . '/' . $request->propietario_id); //Guarda archivo en clase/id del owner
+
+        $documento_nuevo = new InvDocumento([
+            'propietario_id' => $request->propietario_id,
+            'propietario_type' => $request->propietario_type,
+            'nombre' => $documento->getClientOriginalName(),
+            'mime' => $documento->getMimeType(),
+            'ruta' => $ruta,
+        ]);
+        $documento_nuevo->save();
+
+        Toastr::success('Documento guardado correctamente','Exito');
+
+        return redirect()->back();
+
     }
 
     /**
@@ -89,7 +89,7 @@ class InvInstitucionesexternas extends Controller
      */
     public function update(Request $request, $id)
     {
-        
+        //
     }
 
     /**
@@ -98,8 +98,16 @@ class InvInstitucionesexternas extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvInvestigadorexterno $investigacion_g_investigador_e)
+    public function destroy(InvDocumento $investigacion_g_documento)
     {
-        
+        $investigacion_g_documento->delete();
+        Toastr::success('Documento eliminado correctamente','Exito');
+
+        return redirect()->back();
+    }
+
+    public function download(InvDocumento $investigacion_g_documento)
+    {
+        return response()->download(storage_path('/app/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
     }
 }

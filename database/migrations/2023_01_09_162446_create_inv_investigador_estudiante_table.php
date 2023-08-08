@@ -20,15 +20,6 @@ class CreateInvInvestigadorEstudianteTable extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('id_protocolo')
-                ->references("id_protocolo")
-                ->on("inv_protocolos")
-                ->onUpdate('cascade');
-
-            $table->foreign('id_usuario')
-                ->references("id")
-                ->on("users")
-                ->onUpdate('cascade');
         });
     }
 

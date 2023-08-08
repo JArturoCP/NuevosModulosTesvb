@@ -1,25 +1,38 @@
 <?php
 
-namespace App\Http\Controllers\investigacion;
+<<<<<<<< HEAD:app/Http/Controllers/EstrategiasController.php
+namespace App\Http\Controllers;
+
+========
+namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
-use App\Models\investigacion\InvInvestigadorexterno;
-use App\Models\Investigacion\InvProyectoVinculacion;
 use App\Models\investigacion\InvInstitucionesexternass;
-
+>>>>>>>> origin/dev-investigacion:app/Http/Controllers/investigacion/InvInstitucionesexternas.php
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 
-class InvInvestigadorexternoController extends Controller
+<<<<<<<< HEAD:app/Http/Controllers/EstrategiasController.php
+class EstrategiasController extends Controller
+========
+class InvInstitucionesexternas extends Controller
+>>>>>>>> origin/dev-investigacion:app/Http/Controllers/investigacion/InvInstitucionesexternas.php
 {
     /**
      * Display a listing of the resource.
      *
      * @return \Illuminate\Http\Response
      */
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Estrategias|Crear-Estrategias|Editar-Estrategias|Borrar-Estrategias',['only' => ['index']]);
+        $this->middleware('permission:Crear-Estrategias', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Estrategias', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Estrategias', ['only' => ['destroy']]);
+    }
     public function index()
     {
-        //
+
     }
 
     /**
@@ -30,6 +43,8 @@ class InvInvestigadorexternoController extends Controller
     public function create()
     {
         //
+        $Estrategia = new PlanProducto();
+        return view('plan-producto.create', compact('planProducto'));
     }
 
     /**
@@ -41,31 +56,6 @@ class InvInvestigadorexternoController extends Controller
     public function store(Request $request)
     {
 
-       // dd($request->all());
-
-        request()->validate(InvInvestigadorexterno::$rules);
-
-        $datosInvestigador = request()->except('_token');
-
-        $institucion=$request->institucion;
-        //dd($institucion);
-        if($institucion==0){
-                    $institucion=InvProyectoVinculacion::create([
-                        "desc_institucion"=>$request->newInstitucion,
-                        "terminos_convenio"=>$request->terminosConvenio,
-                    ]);
-                    $institucion=$institucion->id_proyectov;
-        }
-       // dd($in)
-        InvInvestigadorexterno::create([
-            "id_protocolo"=>$request->id_protocolo,
-            "nombre"=>$request->nombre,
-            "id_proyectov"=>$institucion
-        ]);
-
-        Toastr::success('Investigador guardado correctamente','Exito');
-
-        return redirect()->back();
     }
 
     /**
@@ -99,7 +89,7 @@ class InvInvestigadorexternoController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+
     }
 
     /**
@@ -110,9 +100,6 @@ class InvInvestigadorexternoController extends Controller
      */
     public function destroy(InvInvestigadorexterno $investigacion_g_investigador_e)
     {
-        $investigacion_g_investigador_e->delete();
-        Toastr::success('Investigador eliminado correctamente','Exito');
 
-        return redirect()->back();
     }
 }

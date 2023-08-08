@@ -1,5 +1,5 @@
 <?php
-namespace App\Http\Controllers\investigacion;
+namespace App\Http\Controllers\Investigacion;
 
 use App\Models\investigacion\InvEstudiante;
 use App\Models\investigacion\InvEvaluacion;

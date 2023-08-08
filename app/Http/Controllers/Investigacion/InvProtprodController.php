@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\investigacion;
+namespace App\Http\Controllers\Investigacion;
 
 use App\Models\investigacion\InvEvidencia;
 use App\Models\investigacion\InvProductose;

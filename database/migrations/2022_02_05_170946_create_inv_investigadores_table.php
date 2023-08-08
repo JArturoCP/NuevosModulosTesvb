@@ -18,14 +18,7 @@ class CreateInvInvestigadoresTable extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('id_usuario')
-                    ->references('id')
-                    ->on('users');
-                    //->onUpdate('cascade');
-            /*$table->foreign('id_rol')
-                    ->references('id_rol')
-                    ->on('inv_roles')
-                    ->onUpdate('cascade');*/
+
         });
     }
 
