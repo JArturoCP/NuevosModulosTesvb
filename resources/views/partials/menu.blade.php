@@ -85,33 +85,34 @@
         @endcan
     </li>
 
-    <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages"
-            aria-expanded="true" aria-controls="collapsePages">
-            <i class="fas fa-swatchbook"></i>
 
-            <span>Protocolos</span>
-        </a>
-        <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProtocolos"
+               aria-expanded="true" aria-controls="collapseProtocolos">
+                <i class="fas fa-layer-group"></i>
+                <span>Protocolos</span>
+            </a>
+        <div id="collapseProtocolos" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
-                <h6 class="collapse-header">Investigaciones:</h6>
+                <h6 class="collapse-header" style="color:#0a53be">Investigaciones:</h6>
                 <!-- <a class="collapse-item" href="{{route('investigacion-g-actividad.index')}}">Actividades</a> -->
                 <!--<a class="collapse-item" href="{{route('investigacion-jd-evidencia.index')}}">Evidencias</a> -->
-                <!--@role('comite')-->
+
                 <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación de Protocolos</a>
-                <!--@endrole-->
 
 
 
-                {{--@if (!auth()->user()->hasRole('admin') && !auth()->user()->hasRole('comite'))--}}
+
+
                     <a class="collapse-item" href="{{route('investigacion-g-protocolo.index')}}">Protocolos</a>
-                {{--@endif--}}
 
 
-                <!--@role('admin')-->
+
+
                 <a class="collapse-item" href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de Protocolos</a>
 
                 <!-- <a class="collapse-item" href="{{route('investigacion-g-protprod.index')}}">Protprod</a> -->
-                <h6 class="collapse-header">Administración:</h6>
+                <h6 class="collapse-header" style="color:#0a53be">Administración:</h6>
                 <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos</a>
 
                 <a class="collapse-item" href="{{route('investigacion-jd-aspecto.index')}}">Aspectos</a>
@@ -125,7 +126,7 @@
                 <a class="collapse-item" href="{{route('investigacion-jd-convenios.index')}}">Convenios/Vinculación</a>
 
                {{-- <a class="collapse-item" href="{{route('instituciones-jd-instituciones.index')}}">Instituciones Externas</a>--}}
-                <!--@endrole-->
+
                 {{--<a class="collapse-item" href="{{route('investigacion-jd-informe.index')}}">Informes Trimestrales</a>--}}
                 {{--<a class="collapse-item" href="{{route('investigacion-jd-rol.index')}}">Roles</a>--}}
 

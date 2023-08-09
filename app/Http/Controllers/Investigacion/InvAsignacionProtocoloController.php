@@ -51,7 +51,7 @@ class InvAsignacionProtocoloController extends Controller
 
         //dd($investigadores);
 
-        $inv = InvInvestigador::find($investi->investigador);
+        $inv = InvInvestigador::find($investi->investigador);//ESTA NO SIRVE, HASSAN Y RORRO PINCHES PORQUERIAS QUE HACEN
 
         //$investigadores = InvInvestigador::where('id_rol', 3)->get();
         //dd($investigadores);

@@ -116,7 +116,7 @@ Route::get('fecha_evaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\Planea
     Route::resource('investigacion-jd-comite', App\Http\Controllers\Investigacion\InvComiteController::class);
     Route::resource('investigacion-jd-convenios', App\Http\Controllers\Investigacion\InvProyectoConvenioController::class);
 
-    Route::resource('investigacion-jd-asignacionprot', App\Http\Controllers\Investigacion\InvAsignacionProtocoloController::class);
+    Route::resource('investigacion-jd-asignacionprot', Investigacion\InvAsignacionProtocoloController::class);
     Route::resource('investigacion-g-documento', App\Http\Controllers\Investigacion\InvDocumentoController::class);
     Route::resource('investigacion-g-investigador-e', App\Http\Controllers\Investigacion\InvInvestigadorexternoController::class);
 
