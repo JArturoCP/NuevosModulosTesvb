@@ -19,15 +19,15 @@
 {{--En el controlador falta consultar los datos de manera dinamica de acuerdo al periodo--}}
 
 <div class="row">
-@role('admin')
+@role('Administrador')
    @foreach ($comite_investigacion as $investigador)
         <div class="col-xl-4 col-md-4 mb-4">
-       
+
             <div class="card border-left-primary shadow h-100 py-2">
                 <div class="card-body">
                 <div class="row justify-content-end">
                     <div class="mx-1">
-                     
+
                         <form action="{{route('investigacion-jd-comite.destroy', $investigador->id_comite )}}" method="POST" class="eliminar-comite">
                             @csrf
                             @method('DELETE')
@@ -63,14 +63,14 @@
                     </div>
                 </div>
             </div>
-            
+
         </div>
-        
+
    @endforeach
             @else
                 <div class="alert alert-danger">Usted no tiene acceso a esta pagina</div>
             @endrole
-   
+
 </div>
 @include("investigacion.comite.create")
 

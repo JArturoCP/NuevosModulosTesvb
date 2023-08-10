@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Investigacion;
 use App\Http\Controllers\Controller;
-
 use App\Models\investigacion\InvComite;
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvAsignaeva;
@@ -49,6 +48,9 @@ class InvAsignacionProtocoloController extends Controller
         //dd($protocolos)
         $investigadores = InvComite::where('vigencia_fin','>=', now())->get();
 
+        $investi = InvComite::where('vigencia_fin', '>=', now())->first()?? new InvComite();
+
+        $inv = InvInvestigador::find($investi->investigador);
 //        $investi = InvComite::where('vigencia_fin', '>=', now())->first();
         //dd($investigadores);
 

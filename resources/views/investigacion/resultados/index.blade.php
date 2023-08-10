@@ -10,7 +10,7 @@
 @endsection
 
 @section('content')
-@role('admin')
+@role('Administrador')
 <div class="col-sm-12 col-md-12 text-right mb-2">
     <button type="button"  data-toggle="modal" data-target="#modal-resultado    " class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar

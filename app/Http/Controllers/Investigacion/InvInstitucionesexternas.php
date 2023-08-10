@@ -1,22 +1,13 @@
 <?php
 
-<<<<<<<< HEAD:app/Http/Controllers/EstrategiasController.php
-namespace App\Http\Controllers;
-
-========
 namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvInstitucionesexternass;
->>>>>>>> origin/dev-investigacion:app/Http/Controllers/investigacion/InvInstitucionesexternas.php
 use Illuminate\Http\Request;
 use Brian2694\Toastr\Facades\Toastr;
 
-<<<<<<<< HEAD:app/Http/Controllers/EstrategiasController.php
-class EstrategiasController extends Controller
-========
 class InvInstitucionesexternas extends Controller
->>>>>>>> origin/dev-investigacion:app/Http/Controllers/investigacion/InvInstitucionesexternas.php
 {
     /**
      * Display a listing of the resource.

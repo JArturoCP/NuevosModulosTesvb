@@ -25,7 +25,7 @@
             <a class="nav-link" data-toggle="pill" href="#tabSinasignar">Sin Asignar</a>
         </li>
     </ul>
-    @role('admin')
+
     <!-- Tab panes -->
 
     <div class="tab-content">
@@ -261,9 +261,7 @@
             </div>
         </div>
     @endforeach
-    @else
-<div class="alert alert-danger">Usted no tiene acceso a esta pagina</div>
-@endrole
+
 @endsection
 
 
