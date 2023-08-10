@@ -11,7 +11,7 @@
             <i class="fas fa-home"></i>
             <span>Inicio</span></a>
     </li>
-    @can('Ver-Plan_Producto')
+
     <hr class="sidebar-divider">
     <div class="sidebar-heading">
         Catalogos
@@ -20,7 +20,7 @@
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos"
            aria-expanded="true" aria-controls="collapseProductos">
             <i class="fas fa-layer-group"></i>
-            <span>Administrador</span>
+            <span>Planeaciones</span>
         </a>
         <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             <div class="bg-white py-2 collapse-inner rounded">
@@ -42,49 +42,48 @@
 
             </div>
         </div>
-        @endcan
+
+        <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <a class="collapse-item" style="text-align: center" href="{{url('dias_vacaciones')}}">Fechas</a>
+            </div>
+        </div>
+
+        <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <a class="collapse-item" style="text-align: center" href="{{url('reticulas')}}">Reticulas</a>
+            </div>
+        </div>
+
+        <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <a class="collapse-item" style="text-align: center" href="{{url('vista_docentes')}}">Planear</a>
+            </div>
+        </div>
+
     </li>
 
-        <li class="nav-item">
+       {{--<li class="nav-item">
             <a class="nav-link" href="{{url('dias_vacaciones')}}">
                 <i class="fas fa-fw fa-table"></i>
                 <span>Fechas</span></a>
-        </li>
+        </li>--}}
 
-    <hr class="sidebar-divider">
+    {{---<hr class="sidebar-divider">
     <div class="sidebar-heading">
         Planeación
     </div>
-    @can('Ver-Retícula')
+
     <li class="nav-item">
         <a class="nav-link" href="{{url('reticulas')}}">
             <i class="fas fa-fw fa-table"></i>
             <span>Reticulas</span></a>
-    </li>
-    @endcan
-    <li class="nav-item">
-        @can('Ver-Planeacion')
+    </li>--}}
+    {{--<li class="nav-item">
         <a class="nav-link" href="{{url('vista_docentes')}}">
             <i class="fas fa-fw fa-table"></i>
             <span>Planear</span></a>
-        @endcan
-    </li>
-    @can('Ver-Rol')
-    <li class="nav-item">
-        <a class="nav-link" href="{{url('roles')}}">
-            <i class="fas fa-fw fa-table"></i>
-            <span>Roles | Permisos</span></a>
-    </li>
-    @endcan
-
-    <li class="nav-item">
-        @can('Ver-Usuario')
-        <a class="nav-link" href="{{url('usuarios')}}">
-            <i class="fas fa-fw fa-table"></i>
-            <span>Usuarios</span></a>
-        @endcan
-    </li>
-
+    </li>--}}
 
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProtocolos"
@@ -132,5 +131,21 @@
 
             </div>
         </div>
+
+    @can('Ver-Rol')
+        <li class="nav-item">
+            <a class="nav-link" href="{{url('roles')}}">
+                <i class="fas fa-fw fa-table"></i>
+                <span>Roles | Permisos</span></a>
+        </li>
+    @endcan
+
+    <li class="nav-item">
+        @can('Ver-Usuario')
+            <a class="nav-link" href="{{url('usuarios')}}">
+                <i class="fas fa-fw fa-table"></i>
+                <span>Usuarios</span></a>
+        @endcan
+    </li>
 
 </ul>

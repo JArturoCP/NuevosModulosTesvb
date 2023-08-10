@@ -26,8 +26,13 @@ class PlanDiasNoLaborale extends Model
     protected $primaryKey = 'id_fecha';
 
     public $incrementing = false;
+    public function periodo()
+    {
+        return $this->belongsTo(GnralPeriodo::class, 'id_periodo');
+    }
     protected function getAll(){
 
         return $this::join("gnral_periodos","gnral_periodos.id_periodo","plan_dias_no_laborales.id_periodo")->paginate();
     }
+
 }

@@ -21,6 +21,7 @@ class PlanDiasVacacionesController extends Controller
         $paseCal = Plan_Pase_Cal::all();
         $planDiasNoLaborales = PlanDiasNoLaborale::all();
         $periodos = GnralPeriodo::all();
+        //dd($planDiasNoLaborales);
 
 
         return view('dias_vacaciones.index', compact('planDiasVacaciones','paseCal','planDiasNoLaborales','periodos'));
