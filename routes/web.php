@@ -70,7 +70,7 @@ Route::get('fecha_evaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\Planea
 //Investigacion
     Route::resource('plan-producto', App\Http\Controllers\PlanProductoController::class);
     Route::resource('plan-subtemas', App\Http\Controllers\PlanSubtemaController::class);
-    Route::resource('plan-estrategias', App\Http\Controllers\PlanEstrategiaController::class);
+ //   Route::resource('plan-estrategias', App\Http\Controllers\PlanEstrategiaController::class);
 // Route::resource('informes',App\Http\Controllers\InformeController::class);
 
 //investigacion View
@@ -107,6 +107,7 @@ Route::get('fecha_evaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\Planea
     Route::resource('investigacion-jd-resultado', Investigacion\InvResultadoController::class);
     Route::resource('investigacion-g-protocolo', Investigacion\InvProtocoloController::class);
     Route::resource('investigacion-g-convocatoria', Investigacion\InvConvocatoriaController::class);
+
     Route::resource('investigacion-g-actividad', Investigacion\InvActividadController::class);
     Route::resource('investigacion-jd-productose', Investigacion\InvProductoseController::class);
     Route::resource('investigacion-jd-rol', Investigacion\InvRolController::class);

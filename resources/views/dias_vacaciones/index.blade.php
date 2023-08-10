@@ -163,7 +163,7 @@
                                                 <tr>
                                                     <th>{{$loop->index+1}}</th>
                                                     <td>{{ $planDiasNoLaborale->fecha }}</td>
-                                                    <td>{{ $planDiasNoLaborale->periodo->periodo??'sin periodo'}}</td>
+                                                    <td>{{ $planDiasNoLaborale->id_periodo->periodo ??'sin periodo'}}</td>
                                                     <td>
                                                         <form
                                                             action="{{ route('plan-dias-no-laborale.destroy',$planDiasNoLaborale->id_fecha) }}"
