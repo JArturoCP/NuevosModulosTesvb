@@ -45,13 +45,14 @@ class InvAsignacionProtocoloController extends Controller
         //->where("users.id",auth()->user()->id)
         ->select("inv_protocolos.*")
             ->get();
+
         //dd($protocolos)
         $investigadores = InvComite::where('vigencia_fin','>=', now())->get();
-        $investi = InvComite::where('vigencia_fin','>=', now())->first();
 
+//        $investi = InvComite::where('vigencia_fin', '>=', now())->first();
         //dd($investigadores);
 
-        $inv = InvInvestigador::find($investi->investigador);//ESTA NO SIRVE, HASSAN Y RORRO PINCHES PORQUERIAS QUE HACEN
+  //      $inv = InvInvestigador::find($investi->investigador);
 
         //$investigadores = InvInvestigador::where('id_rol', 3)->get();
         //dd($investigadores);
@@ -63,7 +64,7 @@ class InvAsignacionProtocoloController extends Controller
                     'protocolos' => $protocolos,
                     'SinAsignar' => $SinAsignar,
                     'investigadores' => $investigadores,
-                    'inv' => $inv,
+                  //  'inv' => $inv,
                     //'$comite_count' => $comite_count
                 ]);
     }

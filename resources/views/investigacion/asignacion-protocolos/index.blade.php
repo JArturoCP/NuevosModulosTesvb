@@ -15,7 +15,7 @@
 
 @section('content')
     <!-- Nav pills -->
-        
+
     <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
     <ul class="nav nav-pills">
         <li class="nav-item">
@@ -27,7 +27,7 @@
     </ul>
     @role('admin')
     <!-- Tab panes -->
-    
+
     <div class="tab-content">
         <div class="tab-pane container active" id="tabAsignado">
             @if (count($protocolos)==null)
@@ -37,12 +37,12 @@
                     </div>
                 </div>
             @endif
-            
+
             <div class="row pt-5">
                 @foreach($protocolos as $protocolo)
 
                         @if($protocolo->asignacionEvaluacion == true)
-                        
+
                         <div class="col-4 " >
                             <div class="card " >
                                 <div class="card-header">

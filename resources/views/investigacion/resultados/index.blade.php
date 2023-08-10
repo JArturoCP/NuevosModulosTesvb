@@ -10,14 +10,14 @@
 @endsection
 
 @section('content')
-
+@role('admin')
 <div class="col-sm-12 col-md-12 text-right mb-2">
     <button type="button"  data-toggle="modal" data-target="#modal-resultado    " class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
 </div>
 
-@role('admin')
+
 <div class="content-wrapper m-4">
     <table id="table-valores" class="table table-striped hover" style="width:100%">
         <thead>
