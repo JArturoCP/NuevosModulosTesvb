@@ -10,7 +10,10 @@
 @endsection
 
 @section('content')
+<<<<<<< HEAD
+=======
 @role('Administrador')
+>>>>>>> c1eb50c92b6983bfb8049c64dc679517597d2297
 
 <div class="col-sm-12 col-md-12 text-right mb-2">
     <button type="button"  data-toggle="modal" data-target="#modal_lineas" class="btn btn-success btn-rounded btn-icon">
@@ -65,9 +68,6 @@
 </div>
 
 @include("investigacion.lineas.create")
-@else
-<div class="alert alert-danger">Usted no tiene acceso a esta pagina</div>
-@endrole
 @if($errors->any() && old("id_linea"))
     @push("scripts")
         <script type="text/javascript">

@@ -19,7 +19,10 @@
 {{--En el controlador falta consultar los datos de manera dinamica de acuerdo al periodo--}}
 
 <div class="row">
+<<<<<<< HEAD
+=======
 @role('Administrador')
+>>>>>>> c1eb50c92b6983bfb8049c64dc679517597d2297
    @foreach ($comite_investigacion as $investigador)
         <div class="col-xl-4 col-md-4 mb-4">
 
@@ -67,9 +70,13 @@
         </div>
 
    @endforeach
+<<<<<<< HEAD
+        
+=======
             @else
                 <div class="alert alert-danger">Usted no tiene acceso a esta pagina</div>
             @endrole
+>>>>>>> c1eb50c92b6983bfb8049c64dc679517597d2297
 
 </div>
 @include("investigacion.comite.create")
