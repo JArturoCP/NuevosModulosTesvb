@@ -101,20 +101,20 @@ Route::get('fecha_evaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\Planea
 
 //Investigacion Controller
 
-    Route::resource('investigacion-jd-valor', App\Http\Controllers\Investigacion\InvValorController::class);
-    Route::resource('investigacion-jd-aspecto', App\Http\Controllers\Investigacion\InvAspectoController::class);
-    Route::resource('investigacion-jd-linea', App\Http\Controllers\Investigacion\InvLineaController::class);
-    Route::resource('investigacion-jd-resultado', App\Http\Controllers\Investigacion\InvResultadoController::class);
+    Route::resource('investigacion-jd-valor', Investigacion\InvValorController::class);
+    Route::resource('investigacion-jd-aspecto', Investigacion\InvAspectoController::class);
+    Route::resource('investigacion-jd-linea', Investigacion\InvLineaController::class);
+    Route::resource('investigacion-jd-resultado', Investigacion\InvResultadoController::class);
     Route::resource('investigacion-g-protocolo', Investigacion\InvProtocoloController::class);
-    Route::resource('investigacion-g-convocatoria', App\Http\Controllers\Investigacion\InvConvocatoriaController::class);
+    Route::resource('investigacion-g-convocatoria', Investigacion\InvConvocatoriaController::class);
     Route::resource('investigacion-g-actividad', App\Http\Controllers\Investigacion\InvActividadController::class);
-    Route::resource('investigacion-jd-productose', App\Http\Controllers\Investigacion\InvProductoseController::class);
+    Route::resource('investigacion-jd-productose', Investigacion\InvProductoseController::class);
     Route::resource('investigacion-jd-rol', App\Http\Controllers\Investigacion\InvRolController::class);
     Route::resource('investigacion-g-protprod', App\Http\Controllers\Investigacion\InvProtprodController::class);
     Route::resource('investigacion-jd-evidencia', App\Http\Controllers\Investigacion\InvEvidenciaController::class);
     Route::resource('investigacion-jd-informe', App\Http\Controllers\Investigacion\InvInformeController::class);
-    Route::resource('investigacion-jd-comite', App\Http\Controllers\Investigacion\InvComiteController::class);
-    Route::resource('investigacion-jd-convenios', App\Http\Controllers\Investigacion\InvProyectoConvenioController::class);
+    Route::resource('investigacion-jd-comite', Investigacion\InvComiteController::class);
+    Route::resource('investigacion-jd-convenios', Investigacion\InvProyectoConvenioController::class);
 
     Route::resource('investigacion-jd-asignacionprot', Investigacion\InvAsignacionProtocoloController::class);
     Route::resource('investigacion-g-documento', App\Http\Controllers\Investigacion\InvDocumentoController::class);
