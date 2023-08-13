@@ -11,7 +11,6 @@
             <i class="fas fa-home"></i>
             <span>Inicio</span></a>
     </li>
-
     <hr class="sidebar-divider">
     <div class="sidebar-heading">
         Catalogos
@@ -85,53 +84,6 @@
             <span>Planear</span></a>
     </li>--}}
 
-        <li class="nav-item">
-            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProtocolos" aria-expanded="true" aria-controls="collapseProtocolos">
-                <i class="fas fa-layer-group"></i>
-                <span>Proyectos de Investigación</span>
-            </a>
-        <div id="collapseProtocolos" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
-            <div class="bg-white py-2 collapse-inner rounded">
-                <h6 class="collapse-header" style="color:#0a53be">Investigador:</h6>
-                <!-- <a class="collapse-item" href="{{route('investigacion-g-actividad.index')}}">Actividades</a> -->
-                <!--<a class="collapse-item" href="{{route('investigacion-jd-evidencia.index')}}">Evidencias</a> -->
-
-
-
-
-
-
-
-                    <a class="collapse-item" href="{{route('investigacion-g-protocolo.index')}}">Proyectos</a>
-
-
-
-
-
-
-                <!-- <a class="collapse-item" href="{{route('investigacion-g-protprod.index')}}">Protprod</a> -->
-                <h6 class="collapse-header" style="color:#0a53be">Administración:</h6>
-                <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación</a>
-                <a class="collapse-item" href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación</a>
-                <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos</a>
-
-                <a class="collapse-item" href="{{route('investigacion-jd-aspecto.index')}}">Aspectos</a>
-                <a class="collapse-item" href="{{route('investigacion-jd-valor.index')}}">Valores</a>
-                <a class="collapse-item" href="{{route('investigacion-jd-resultado.index')}}">Resultados</a>
-                <a class="collapse-item" href="{{route('investigacion-jd-linea.index')}}">Lineas de Investigación</a>
-                <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos Esperados</a>
-                <a class="collapse-item" href="{{route('investigacion-g-convocatoria.index')}}">Cargar Convocatora</a>
-                <a class="collapse-item" href="{{route('investigacion-jd-comite.index')}}">Comité de Investigación</a>
-
-                <a class="collapse-item" href="{{route('investigacion-jd-convenios.index')}}">Convenios/Vinculación</a>
-
-               {{-- <a class="collapse-item" href="{{route('instituciones-jd-instituciones.index')}}">Instituciones Externas</a>--}}
-
-                {{--<a class="collapse-item" href="{{route('investigacion-jd-informe.index')}}">Informes Trimestrales</a>--}}
-                {{--<a class="collapse-item" href="{{route('investigacion-jd-rol.index')}}">Roles</a>--}}
-
-            </div>
-        </div>
 
     @can('Ver-Rol')
         <li class="nav-item">
