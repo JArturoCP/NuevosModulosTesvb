@@ -9,8 +9,8 @@
     <title>TESVB</title>
     <link href="{{asset('libs/fontawesome-free/css/all.min.css')}}" rel="stylesheet" type="text/css">
     <link
-            href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
-            rel="stylesheet">
+        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
+        rel="stylesheet">
     <link href="{{asset('css/sb-admin-2.min.css')}}" rel="stylesheet">
     <link rel="canonical" href="https://getbootstrap.com/docs/5.1/examples/features/">
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
@@ -22,7 +22,6 @@
 <body id="page-top">
 <div id="wrapper">
     @include("partials.menu")
-
     <div id="content-wrapper" class="d-flex flex-column">
         <div id="content">
             <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
@@ -92,6 +91,37 @@
 
     });
 </script>
+<script>
+    $(document).ready(function () {
+        $('#open_modal_cargaPDF').modal('show')
+
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('#open_modal_comp').modal('show')
+
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('#open_modal_estrategia').modal('show')
+
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('#open_modal_edit_unidad').modal('show')
+
+    });
+</script>
+<script>
+    $(document).ready(function () {
+        $('#open_modal_ref').modal('show')
+
+    });
+</script>
+
 <script>
     function openCity(evt, cityName) {
         // Declare all variables

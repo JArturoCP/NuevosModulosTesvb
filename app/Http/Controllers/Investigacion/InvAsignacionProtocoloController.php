@@ -31,9 +31,9 @@ class InvAsignacionProtocoloController extends Controller
 
         //join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
 
-            //->join("users","inv_investigadores.id_usuario","users.id")
-            //->where("users.id",auth()->user()->id)
-            ->select("inv_protocolos.*")
+        //->join("users","inv_investigadores.id_usuario","users.id")
+        //->where("users.id",auth()->user()->id)
+        ->select("inv_protocolos.*")
             ->get();
         //$protocolos = InvProtocolo::all();
         $SinAsignar= InvProtocolo::whereNotIn("id_protocolo",InvAsignaeva::all()->pluck("propietario_id"))//propietario_id=id_protocolo
@@ -47,18 +47,13 @@ class InvAsignacionProtocoloController extends Controller
 
         //dd($protocolos)
         $investigadores = InvComite::where('vigencia_fin','>=', now())->get();
-
-<<<<<<< HEAD
-$investi = InvComite::where('vigencia_fin', '>=', now())->first()?? new InvComite();
-=======
         $investi = InvComite::where('vigencia_fin', '>=', now())->first()?? new InvComite();
 
-        $inv = InvInvestigador::find($investi->investigador);
-//        $investi = InvComite::where('vigencia_fin', '>=', now())->first();
-        //dd($investigadores);
->>>>>>> c1eb50c92b6983bfb8049c64dc679517597d2297
 
-$inv = InvInvestigador::find($investi->investigador);
+//        $investi = InvComite::where('vigencia_fin', '>=', now())->first();
+
+
+        $inv = InvInvestigador::find($investi->investigador);
 
         //$investigadores = InvInvestigador::where('id_rol', 3)->get();
         //dd($investigadores);
@@ -66,13 +61,13 @@ $inv = InvInvestigador::find($investi->investigador);
             ['link' => '/home', 'name' => 'Inicio'],
         ];
         return view('investigacion.asignacion-protocolos.index',
-                    ['breadcrumbs' => $breadcrumbs,
-                    'protocolos' => $protocolos,
-                    'SinAsignar' => $SinAsignar,
-                    'investigadores' => $investigadores,
-                    'inv' => $inv,
-                    //'$comite_count' => $comite_count
-                ]);
+            ['breadcrumbs' => $breadcrumbs,
+                'protocolos' => $protocolos,
+                'SinAsignar' => $SinAsignar,
+                'investigadores' => $investigadores,
+                'inv' => $inv,
+                //'$comite_count' => $comite_count
+            ]);
     }
 
     /**
@@ -115,7 +110,7 @@ $inv = InvInvestigador::find($investi->investigador);
         else{
             Toastr::warning('El registro no puede ser completado, el responsable del proyecto no puede ser el revisior');
         }
-       // dd($request->all());
+        // dd($request->all());
         return redirect()->back();
     }
 
