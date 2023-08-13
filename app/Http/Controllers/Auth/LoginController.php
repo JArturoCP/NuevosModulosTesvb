@@ -106,6 +106,7 @@ class LoginController extends Controller
         $user = auth()->user();
         $docente = GnralPersonal::where('tipo_usuario',$user->id)->first();
 
+
         $idCarrera = Gnra_Jefes_Periodos::where('id_periodo', $this->verificarPeriodo())
             ->where('id_personal', $docente->id_personal)
             ->value('id_carrera');
