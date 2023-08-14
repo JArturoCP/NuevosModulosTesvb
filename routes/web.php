@@ -23,6 +23,7 @@ use App\Http\Controllers\HomeController;
 Route::get('/', function () {
     return view('/auth/login');
 });
+//RUTAS DE PLANEACIONES
 Auth::routes();
 Route::group(['middleware' => ['web']], function () {
     Route::resource("roles",RolController::class);
@@ -50,10 +51,6 @@ Route::group(['middleware' => ['web']], function () {
     Route::resource('plan-estrategias', PlanEstrategiaController::class);
     Route::resource('planeacion', PlaneacionController::class);
     Route::resource('ProyectoPractica', ProyectoPracticaController::class);
-
-
-
-
     Route::get("get_temario/{id_temario}/{grupo}", [\App\Http\Controllers\VistaDocenteController::class, 'datos_matDoc']);
     Route::get("crea_competencia/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'cargaCompetencia'])->name('cargaCompetencia');
     Route::get("crea_referencia/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'cargaReferencia'])->name('cargaReferencia');
@@ -70,6 +67,65 @@ Route::group(['middleware' => ['web']], function () {
 //Route::get('sistemaEvaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'DeletesistemaEva'])->name('DeleteSisEva');
     Route::get('analisisContexto/{id_unidad}/{grupo}',[App\Http\Controllers\VistaDocenteController::class, 'createAnalisis']);
     Route::get('fecha_evaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'fechaEva'])->name('CreateFechaEva');
+
+
+    //RUTAS PROTOCOLOS INVESTIGACION
+
+    Route::resource('plan-producto', App\Http\Controllers\PlanProductoController::class);
+    Route::resource('plan-subtemas', App\Http\Controllers\PlanSubtemaController::class);
+    //   Route::resource('plan-estrategias', App\Http\Controllers\PlanEstrategiaController::class);
+// Route::resource('informes',App\Http\Controllers\InformeController::class);
+
+//investigacion View
+    Route::post('investigacion-g-documento/{investigacion_g_documento}', [App\Http\Controllers\Investigacion\InvDocumentoController::class, 'download'])->name('investigacion-g-documento.download');
+    Route::get('investigacion-r-evaluacionprot', [App\Http\Controllers\Investigacion\InvComiteController::class, 'evaluacionProtocolo'])->name('investigacion-r-evaluacionprot.evaluacionProtocolo');
+
+    Route::get('investigacion-r-estructura/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'estructura'])->name('investigacion-r-estructura.evaluacionProtocolo');
+    Route::post('investigacion-r-estructura/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'evaluador'])->name('investigacion-r-estructura.evaluacionSave');
+
+    Route::post('investigacion-g-protocolo/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'resultadosestructura'])->name('investigacion-r-estructura.resultadosestructura');
+
+    /*Route::post('investigacion-g-protocolo/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'convocatoriaTerminada'])->name('investigacion-r-estructura.convocatoriaTerminada');*/
+
+    Route::get('investigacion-r-resultados-estructura/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'resultadostabla'])->name('investigacion-r-resultados-estructura.evaluacionProtocolo');
+
+
+    Route::get('investigacion-g-cronograma/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'cronograma'])->name('investigacion-g-cronograma.cronograma');
+
+    Route::get('investigacion-g-actividades/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvActividadController::class, 'actividades'])->name('investigacion-g-actividades.protocolo');
+
+    Route::get('investigacion-g-pdf/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvActividadController::class, 'pdf'])->name('investigacion-g-pdf.protocolo');
+    Route::post('investigacion-g-protocolo/investigador/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadores'])->name('investigacion-g-protocolo.investigadores');
+    Route::post('investigacion-g-protocolo/investigador-estudiante/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorestudiante'])->name('investigacion-g-protocolo.investigadorestudiante');
+    Route::post('investigacion-g-protocolo/investigador-destroy/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorDestroy'])->name('investigacion-g-protocolo.investigador-destroy');
+    Route::post('investigacion-g-protocolo/investigador-estudiante-destroy/{id_inv_estu}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorestudianteDestroy'])->name('investigacion-g-protocolo.investigador-estudiante-destroy');
+    Route::post('investigacion-g-convocatoria.protocoloReactivado/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'protocoloReactivado'])->name('investigacion-g-convocatoria.protocoloReactivado');
+
+
+//Investigacion Controller
+
+    Route::resource('investigacion-jd-valor', Investigacion\InvValorController::class);
+    Route::resource('investigacion-jd-aspecto', Investigacion\InvAspectoController::class);
+    Route::resource('investigacion-jd-linea', Investigacion\InvLineaController::class);
+    Route::resource('investigacion-jd-resultado', Investigacion\InvResultadoController::class);
+    Route::resource('investigacion-g-protocolo', Investigacion\InvProtocoloController::class);
+    Route::resource('investigacion-g-convocatoria', Investigacion\InvConvocatoriaController::class);
+
+    Route::resource('investigacion-g-actividad', Investigacion\InvActividadController::class);
+    Route::resource('investigacion-jd-productose', Investigacion\InvProductoseController::class);
+    Route::resource('investigacion-jd-rol', Investigacion\InvRolController::class);
+    Route::resource('investigacion-g-protprod', Investigacion\InvProtprodController::class);
+    Route::resource('investigacion-jd-evidencia', Investigacion\InvEvidenciaController::class);
+    Route::resource('investigacion-jd-informe', Investigacion\InvInformeController::class);
+    Route::resource('investigacion-jd-comite', Investigacion\InvComiteController::class);
+    Route::resource('investigacion-jd-convenios', Investigacion\InvProyectoConvenioController::class);
+
+    Route::resource('investigacion-jd-asignacionprot', Investigacion\InvAsignacionProtocoloController::class);
+    Route::resource('investigacion-g-documento', Investigacion\InvDocumentoController::class);
+    Route::resource('investigacion-g-investigador-e', Investigacion\InvInvestigadorexternoController::class);
+
+    Route::resource('instituciones-jd-instituciones', Investigacion\InvInstituciones::class);
+    Route::patch("send-protocolo-evaluacion/{protocolo}", [Investigacion\InvProtocoloController::class, 'sendProtocolo'])->name("sendProtocoloEvaluacion");
 });
 
 
