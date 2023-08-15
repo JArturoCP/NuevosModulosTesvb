@@ -12,6 +12,7 @@ class InvEvidenciaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
     public function index()
     {
         //

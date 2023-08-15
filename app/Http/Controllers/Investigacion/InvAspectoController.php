@@ -15,6 +15,14 @@ class InvAspectoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Aspecto|crear-Aspecto|Editar-Aspecto|Borrar-Aspecto',['only' => ['index']]);
+        $this->middleware('permission:Crear-Aspecto', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Aspecto', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Aspecto', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $aspectos = InvAspecto::all();

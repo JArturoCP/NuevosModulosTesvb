@@ -14,6 +14,13 @@ class InvValorController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Valor|crear-Valor|Editar-Valor|Borrar-Valor',['only' => ['index']]);
+        $this->middleware('permission:Crear-Valor', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Valor', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Valor', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $valores = InvValor::all();

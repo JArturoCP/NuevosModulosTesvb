@@ -34,6 +34,13 @@ class InvComiteController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Comite|crear-Comite|Editar-Comite|Borrar-Comite',['only' => ['index']]);
+        $this->middleware('permission:Crear-Comite', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Comite', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Comite', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $comite_investigacion = InvComite::where('vigencia_fin','>=', now())->get();

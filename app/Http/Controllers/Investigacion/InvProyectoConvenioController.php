@@ -14,6 +14,13 @@ class InvProyectoConvenioController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    function __construct()
+    {
+        $this->middleware('permission:Ver-ProyectoConvenio|crear-ProyectoConvenio|Editar-ProyectoConvenio|Borrar-ProyectoConvenio',['only' => ['index']]);
+        $this->middleware('permission:Crear-ProyectoConvenio', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-ProyectoConvenio', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-ProyectoConvenio', ['only' => ['destroy']]);
+    }
     public function index()
     {
         //

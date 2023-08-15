@@ -17,6 +17,13 @@ class InvLineaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Linea|crear-Linea|Editar-Linea|Borrar-Linea',['only' => ['index']]);
+        $this->middleware('permission:Crear-Linea', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Linea', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Linea', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $lineas = InvLinea::all();
