@@ -233,7 +233,7 @@
                                 @foreach($investigadores as $investigador)
                                     @if ($protocolo->asignacionEvaluacion == true)
                                         @if($protocolo->asignacionEvaluacion->id_investigador==$investigador->id_investigador)
-                                            <td>{{$investigador->investigador->user->name}}</td>
+                                            <td>{{$investigador->investigador->user->name??"Sin existencia"}}</td>
                                             <td>Investigador Encargado de la Revisión</td>
                                             @break
                                         @endif
@@ -278,9 +278,9 @@
 @push("scripts")
     <script type="text/javascript">
         var datasrcInvestigador = [
-                @foreach($investigadores as $investigador)
-                    {label: '{{$investigador->investigador->user->name ?? 'Sin registros'}} - {{$investigador->investigador->user->informacionPersonal->horarioActual() ?$investigador->investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre : 'Sin registros'}}', value: {{$investigador->id_investigador}}},
-                @endforeach
+            @foreach($investigadores as $investigador)
+                {label: '{{$investigador->investigador->user->name ?? 'Sin registros'}} - {{$investigador->investigador->user->informacionPersonal->horarioActual() ?$investigador->investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre : 'Sin registros'}}', value: {{$investigador->id_investigador}}},
+            @endforeach
         ];
 
         console.log(datasrcInvestigador);
