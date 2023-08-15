@@ -17,6 +17,13 @@ class InvProtProdController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Protprod|crear-Protprod|Editar-Protprod|Borrar-Protprod',['only' => ['index']]);
+        $this->middleware('permission:Crear-Protprod', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Protprod', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Protprod', ['only' => ['destroy']]);
+    }
     public function index()
     {
         //

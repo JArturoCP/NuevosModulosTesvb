@@ -16,6 +16,13 @@ class InvProductoseController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Productose|crear-Productose|Editar-Productose|Borrar-Productose',['only' => ['index']]);
+        $this->middleware('permission:Crear-Productose', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Productose', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Productose', ['only' => ['destroy']]);
+    }
     public function index()
     {
        // dd("ok");

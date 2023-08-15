@@ -21,6 +21,15 @@ class InvActividadController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Actividad|crear-Actividad|Editar-Actividad|Borrar-Actividad',['only' => ['index']]);
+        $this->middleware('permission:Crear-Actividad', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Actividad', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Actividad', ['only' => ['destroy']]);
+    }
+
+
     public function index()
     {
         $actividades = InvActividad::all();

@@ -14,6 +14,13 @@ class InvResultadoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Resultado|crear-Resultado|Editar-Resultado|Borrar-Resultado',['only' => ['index']]);
+        $this->middleware('permission:Crear-Resultado', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Resultado', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Resultado', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $resultados = InvResultado::all();

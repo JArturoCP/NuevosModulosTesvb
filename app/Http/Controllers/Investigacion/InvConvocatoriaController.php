@@ -15,6 +15,13 @@ class InvConvocatoriaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Convocatoria|crear-Convocatoria|Editar-Convocatoria|Borrar-Convocatoria',['only' => ['index']]);
+        $this->middleware('permission:Crear-Convocatoria', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Convocatoria', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Convocatoria', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $convocatorias = InvConvocatoria::with('estadoconv')->get();

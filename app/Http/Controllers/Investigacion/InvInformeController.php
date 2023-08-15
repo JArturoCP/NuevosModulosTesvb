@@ -18,6 +18,7 @@ class InvInformeController extends Controller
      * Función que retorna la vista principal
      * de infromes para Jefes de departamento
      */
+
     public function index()
     {
         $informes = InvInforme::orderBy('fecha_inicio','ASC')->get();

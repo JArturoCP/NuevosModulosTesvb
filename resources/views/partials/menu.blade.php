@@ -182,20 +182,19 @@
     </li>--}}
 
 
-    @can('Ver-Rol')
+
         <li class="nav-item">
             <a class="nav-link" href="{{url('roles')}}">
                 <i class="fas fa-fw fa-table"></i>
                 <span>Roles | Permisos</span></a>
         </li>
-    @endcan
+
 
     <li class="nav-item">
-        @can('Ver-Usuario')
+
             <a class="nav-link" href="{{url('usuarios')}}">
                 <i class="fas fa-fw fa-table"></i>
                 <span>Usuarios</span></a>
-        @endcan
     </li>
 
 </ul>

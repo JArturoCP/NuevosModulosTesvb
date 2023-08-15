@@ -15,9 +15,11 @@ class SeederTPermisos extends Seeder
     public function run()
     {
         $permisos =[
-            //Ver:
+            //Ver planeaciones:
             'Ver-Días-No-laborables',
             'Ver-Estrategias',
+            'Ver-Ejes',
+            'Ver-Fechas',
             'Ver-Plan_Control_Administrativo',
             'Ver-Plan_Encabezado',
             'Ver-Plan_Estrategia',
@@ -31,9 +33,28 @@ class SeederTPermisos extends Seeder
             'Ver-Rol',
             'Ver-Usuario',
             'Ver-Planeacion',
-        //Crear:
+            'Ver-Vista_Administrador',
+
+            //Ver Investigacion:
+            'Ver-Actividad',
+            'Ver-Asignacion',
+            'Ver-Aspecto',
+            'Ver-Comite',
+            'Ver-Convocatoria',
+            'Ver-Documento',
+            'Ver-Linea',
+            'Ver-Productose',
+            'Ver-Protocolo',
+            'Ver-Protprod',
+            'Ver-ProyectoConvenio',
+            'Ver-Resultado',
+            'Ver-Valor',
+
+            //Crear Planeaciones:
             'Crear-Días-No-laborables',
             'Crear-Estrategias',
+            'Crear-Ejes',
+            'Crear-Fechas',
             'Crear-Plan_Control_Administrativo',
             'Crear-Plan_Encabezado',
             'Crear-Plan_Estrategia',
@@ -47,9 +68,29 @@ class SeederTPermisos extends Seeder
             'Crear-Rol',
             'Crear-Usuario',
             'Crear-Planeacion',
-        //Editar:
+            'Crear-Vista_Administrador',
+
+            //Crear Investigacion:
+            'Crear-Actividad',
+            'Crear-Asignacion',
+            'Crear-Aspecto',
+            'Crear-Comite',
+            'Crear-Convocatoria',
+            'Crear-Documento',
+            'Crear-Linea',
+            'Crear-Productose',
+            'Crear-Protocolo',
+            'Crear-Protprod',
+            'Crear-ProyectoConvenio',
+            'Crear-Resultado',
+            'Crear-Valor',
+
+
+            //Editar planeaciones:
             'Editar-Días-No-laborables',
             'Editar-Estrategias',
+            'Editar-Ejes',
+            'Editar-Fechas',
             'Editar-Plan_Control_Administrativo',
             'Editar-Plan_Encabezado',
             'Editar-Plan_Estrategia',
@@ -63,9 +104,28 @@ class SeederTPermisos extends Seeder
             'Editar-Rol',
             'Editar-Usuario',
             'Editar-Planeacion',
-        //Eliminar:
+            'Editar-Vista_Administrador',
+
+            //Editar investigacion:
+            'Editar-Actividad',
+            'Editar-Asignacion',
+            'Editar-Aspecto',
+            'Editar-Comite',
+            'Editar-Convocatoria',
+            'Editar-Documento',
+            'Editar-Linea',
+            'Editar-Productose',
+            'Editar-Protocolo',
+            'Editar-Protprod',
+            'Editar-ProyectoConvenio',
+            'Editar-Resultado',
+            'Editar-Valor',
+
+            //Eliminar planeaciones:
             'Borrar-Días-No-laborables',
             'Borrar-Estrategias',
+            'Borrar-Ejes',
+            'Borrar-Fechas',
             'Borrar-Plan_Control_Administrativo',
             'Borrar-Plan_Encabezado',
             'Borrar-Plan_Estrategia',
@@ -79,6 +139,22 @@ class SeederTPermisos extends Seeder
             'Borrar-Rol',
             'Borrar-Usuario',
             'Borrar-Planeacion',
+            'Borrar-Vista_Administrador',
+
+            //Eliminar investigaciones:
+            'Borrar-Actividad',
+            'Borrar-Asignacion',
+            'Borrar-Aspecto',
+            'Borrar-Comite',
+            'Borrar-Convocatoria',
+            'Borrar-Documento',
+            'Borrar-Linea',
+            'Borrar-Productose',
+            'Borrar-Protocolo',
+            'Borrar-Protprod',
+            'Borrar-ProyectoConvenio',
+            'Borrar-Resultado',
+            'Borrar-Valor',
         ];
 
         foreach($permisos as $permiso){

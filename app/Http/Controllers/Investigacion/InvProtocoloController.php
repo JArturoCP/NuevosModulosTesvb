@@ -36,6 +36,13 @@ class InvProtocoloController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Protocolo|crear-Protocolo|Editar-Protocolo|Borrar-Protocolo',['only' => ['index']]);
+        $this->middleware('permission:Crear-Protocolo', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Protocolo', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Protocolo', ['only' => ['destroy']]);
+    }
 
     public function index()
     {
