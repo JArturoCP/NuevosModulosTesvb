@@ -68,7 +68,7 @@
 
    @endforeach
 
-                <div class="alert alert-danger">Usted no tiene acceso a esta pagina</div>
+
 
 
 </div>

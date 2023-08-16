@@ -120,6 +120,8 @@ Route::group(['middleware' => ['web']], function () {
     Route::resource('investigacion-jd-comite', Investigacion\InvComiteController::class);
     Route::resource('investigacion-jd-convenios', Investigacion\InvProyectoConvenioController::class);
 
+    Route::resource('investigacion-jd-horasPro',Investigacion\InvHorasPropuestasController::class);
+
     Route::resource('investigacion-jd-asignacionprot', Investigacion\InvAsignacionProtocoloController::class);
     Route::resource('investigacion-g-documento', Investigacion\InvDocumentoController::class);
     Route::resource('investigacion-g-investigador-e', Investigacion\InvInvestigadorexternoController::class);
