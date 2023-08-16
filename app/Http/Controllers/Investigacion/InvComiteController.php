@@ -40,6 +40,11 @@ class InvComiteController extends Controller
         $this->middleware('permission:Crear-Comite', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Comite', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Comite', ['only' => ['destroy']]);
+
+        $this->middleware('permission:Ver-Evaluacion|crear-Evaluacion|Editar-Evaluacion|Borrar-Evaluacion',['only' => ['evaluacionProtocolo']]);
+        $this->middleware('permission:Crear-Evaluacion', ['only' => ['evaluacionProtocolo']]);
+        $this->middleware('permission:Editar-Evaluacion', ['only' => ['evaluacionProtocolo']]);
+        $this->middleware('permission:Borrar-Evaluacion', ['only' => ['evaluacionProtocolo']]);
     }
     public function index()
     {

@@ -34,6 +34,7 @@ class SeederTPermisos extends Seeder
             'Ver-Usuario',
             'Ver-Planeacion',
             'Ver-Vista_Administrador',
+            'Ver-Catalogo_Planeaciones',
 
             //Ver Investigacion:
             'Ver-Actividad',
@@ -42,6 +43,7 @@ class SeederTPermisos extends Seeder
             'Ver-Comite',
             'Ver-Convocatoria',
             'Ver-Documento',
+            'Ver-Evaluacion',
             'Ver-Linea',
             'Ver-Productose',
             'Ver-Protocolo',
@@ -49,6 +51,7 @@ class SeederTPermisos extends Seeder
             'Ver-ProyectoConvenio',
             'Ver-Resultado',
             'Ver-Valor',
+            'Ver-Catalogo-Investigaciones',
 
             //Crear Planeaciones:
             'Crear-Días-No-laborables',
@@ -77,6 +80,7 @@ class SeederTPermisos extends Seeder
             'Crear-Comite',
             'Crear-Convocatoria',
             'Crear-Documento',
+            'Crear-Evaluacion',
             'Crear-Linea',
             'Crear-Productose',
             'Crear-Protocolo',
@@ -113,6 +117,7 @@ class SeederTPermisos extends Seeder
             'Editar-Comite',
             'Editar-Convocatoria',
             'Editar-Documento',
+            'Editar-Evaluacion',
             'Editar-Linea',
             'Editar-Productose',
             'Editar-Protocolo',
@@ -148,6 +153,7 @@ class SeederTPermisos extends Seeder
             'Borrar-Comite',
             'Borrar-Convocatoria',
             'Borrar-Documento',
+            'Borrar-Evaluacion',
             'Borrar-Linea',
             'Borrar-Productose',
             'Borrar-Protocolo',
