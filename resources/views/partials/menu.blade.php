@@ -24,7 +24,7 @@
         </a>
 
         <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Productos')
+            @can('Ver-Plan_Producto')
             <div class="bg-white py-2 collapse-inner rounded">
                {{-- <h6 class="collapse-header">Custom Components:</h6>--}}
                 <a class="collapse-item" href="{{url('plan-productos')}}">Productos Esperados</a>
@@ -45,7 +45,7 @@
 
 
         <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-            @can('Ver-Eje')
+            @can('Ver-Ejes')
             <div class="bg-white py-2 collapse-inner rounded">
                 <a class="collapse-item" style="text-align: center" href="{{url('ejes')}}">Ejes</a>
             </div>
@@ -53,7 +53,7 @@
         </div>
 
         <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-            @can('Ver-fechas')
+            @can('Ver-Fechas')
             <div class="bg-white py-2 collapse-inner rounded">
                 <a class="collapse-item" style="text-align: center" href="{{url('dias_vacaciones')}}">Fechas</a>
             </div>
@@ -61,7 +61,7 @@
         </div>
 
         <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-            @can('Ver-Reticulas')
+            @can('Ver-Retícula')
             <div class="bg-white py-2 collapse-inner rounded">
                 <a class="collapse-item" style="text-align: center" href="{{url('reticulas')}}">Reticulas</a>
             </div>
@@ -69,7 +69,7 @@
         </div>
 
         <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-            @can('Ver-Vista_Docente')
+            @can('Ver-Planeacion')
             <div class="bg-white py-2 collapse-inner rounded">
                 <a class="collapse-item" style="text-align: center" href="{{url('vista_docentes')}}">Planear</a>
             </div>
