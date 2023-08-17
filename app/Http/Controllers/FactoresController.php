@@ -7,9 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use App\Models\gnral_factores;
+use App\Models\Plan_factores;
 use Illuminate\Support\Facades\DB;
-use App\Models\gnral_ejes;
+use App\Models\Plan_ejes;
 
 
 class FactoresController extends Controller
@@ -30,8 +30,8 @@ class FactoresController extends Controller
     {
         //Con paginación
         //return "prueba";
-        $factores = gnral_factores::all();
-        $ejes = gnral_ejes::all();
+        $factores = plan_factores::all();
+        $ejes = plan_ejes::all();
         //$ejes = gnral_ejes::join("gnral_ejes","gnral_ejes.descripcion","gnral_factores.id_eje")
             //->where('gnral_ejes.id')
             //->select('gnral_factores.*')
@@ -48,8 +48,8 @@ class FactoresController extends Controller
      */
     public function create()
     {
-        $factores = new gnral_factores();
-        $ejes = gnral_ejes::select("id","descripcion")->get()->pluck("descripcion","id");
+        $factores = new plan_factores();
+        $ejes = plan_ejes::select("id","descripcion")->get()->pluck("descripcion","id");
         return view('Vista_administrador.CreateFactores', compact('factores','ejes'));
 
     }
@@ -66,7 +66,7 @@ class FactoresController extends Controller
             'desc_factor' => 'required',
             'ejes' => 'required',
         ]);
-        $factores = gnral_factores::create([
+        $factores = plan_factores::create([
             'desc_factor' => $request->input('desc_factor'),
             'id_eje' => $request->input('ejes'),
         ]);
@@ -87,7 +87,7 @@ class FactoresController extends Controller
      */
     public function show($id)
     {
-        $factores = gnral_factores::find($id);
+        $factores = plan_factores::find($id);
         return redirect("factores")->with('show', $factores);
     }
 
@@ -99,8 +99,8 @@ class FactoresController extends Controller
      */
     public function edit($id)
     {
-        $factores = gnral_factores::find($id);
-        $ejes = gnral_ejes::pluck('descripcion','descripcion')->all();
+        $factores = plan_factores::find($id);
+        $ejes = plan_ejes::pluck('descripcion','descripcion')->all();
         return view('Vista_administrador.EditFactores',compact('factores','ejes'));
     }
 
@@ -117,8 +117,8 @@ class FactoresController extends Controller
             'desc_factor' => 'required',
             'descripcion' => 'required',
         ]);
-        $factore = gnral_factores::find($id);
-        $eje= gnral_ejes::pluck('descripcion','descripcion')->all();
+        $factore = plan_factores::find($id);
+        $eje= plan_ejes::pluck('descripcion','descripcion')->all();
         $factore-> desc_factor = $request->input('desc_factor');
         $factore->save();
 
@@ -134,7 +134,7 @@ class FactoresController extends Controller
     public function destroy($id)
     {
 
-        DB::table("gnral_factores")->where('id_factor',$id)->delete();
+        DB::table("plan_factores")->where('id_factor',$id)->delete();
         return redirect()->route('factores.index');
 
     }
