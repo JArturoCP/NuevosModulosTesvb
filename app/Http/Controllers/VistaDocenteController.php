@@ -15,7 +15,7 @@ use App\Models\EvaCargaAcademica;
 use App\Models\GnralAlumnos;
 use App\Models\GnralAnalisisContexto;
 use App\Models\Plan_ejes;
-use App\Models\plan_factores;
+use App\Models\Plan_factores;
 use Illuminate\Support\Facades\DB;
 
 
@@ -90,7 +90,7 @@ class VistaDocenteController extends Controller
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
 
-        $factores = plan_factores::select("id_factor","desc_factor")->get()->pluck("desc_factor","id_factor");
+        $factores = Plan_factores::select("id_factor","desc_factor")->get()->pluck("desc_factor","id_factor");
         $ejes = plan_ejes::all();
        // $sistema_evaluacion = plan_sistema_evaluacion::all();
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);

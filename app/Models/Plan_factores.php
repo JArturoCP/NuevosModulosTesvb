@@ -16,7 +16,7 @@ class plan_factores extends Model
 
     public  function  getEjes()
     {
-        return $this->hasOne(plan_ejes::class,'id','id_eje');
+        return $this->hasOne(Plan_ejes::class,'id','id_eje');
     }
 
 }
