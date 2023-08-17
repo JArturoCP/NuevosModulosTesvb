@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\plan_ejes;
+use App\Models\Plan_ejes;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -22,7 +22,7 @@ class GnralEjesController extends Controller
     }
     public function index()
     {
-        $ejes = plan_ejes::all();
+        $ejes = Plan_ejes::all();
         return view('ejes.index',compact('ejes'));
     }
 
@@ -33,7 +33,7 @@ class GnralEjesController extends Controller
      */
     public function create()
     {
-        $ejes = new plan_ejes();
+        $ejes = new Plan_ejes();
         return view('ejes.create', compact('ejes'));
     }
 
@@ -45,31 +45,31 @@ class GnralEjesController extends Controller
      */
     public function store(Request $request)
     {
-        $ejes = plan_ejes::create($request->all());
+        $ejes = Plan_ejes::create($request->all());
         return redirect()->route('ejes.index');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  \App\Models\plan_ejes  $plan_ejes
+     * @param  \App\Models\Plan_ejes  $plan_ejes
      * @return \Illuminate\Http\Response
      */
     public function show($id)
     {
-        $ejes = plan_ejes::find($id);
+        $ejes = Plan_ejes::find($id);
         return redirect("ejes")->with('show', $ejes);
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\plan_ejes  $gnral_ejes
+     * @param  \App\Models\Plan_ejes  $gnral_ejes
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
     {
-        $ejes = plan_ejes::find($id);
+        $ejes = Plan_ejes::find($id);
         return view('ejes.edit',compact('ejes'));
     }
 
@@ -85,7 +85,7 @@ class GnralEjesController extends Controller
         $this->validate($request, [
             'descripcion' => 'required',
         ]);
-        $eje = plan_ejes::find($id);
+        $eje = Plan_ejes::find($id);
         $eje-> descripcion = $request->input('descripcion');
         $eje->save();
 

@@ -14,7 +14,7 @@ use Illuminate\Http\Request;
 use App\Models\EvaCargaAcademica;
 use App\Models\GnralAlumnos;
 use App\Models\GnralAnalisisContexto;
-use App\Models\plan_ejes;
+use App\Models\Plan_ejes;
 use App\Models\plan_factores;
 use Illuminate\Support\Facades\DB;
 
