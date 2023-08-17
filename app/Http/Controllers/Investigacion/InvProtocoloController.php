@@ -3,7 +3,7 @@ namespace App\Http\Controllers\Investigacion;
 
 use App\Models\investigacion\InvEstudiante;
 use App\Models\investigacion\InvEvaluacion;
-use App\Models\Investigacion\InvProyectoVinculacion;
+use App\Models\investigacion\InvProyectoVinculacion;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use App\Models\investigacion\InvProtocolo;
