@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvInvestigadorexterno;
-use App\Models\Investigacion\InvProyectoVinculacion;
+use App\Models\investigacion\InvProyectoVinculacion;
 use App\Models\investigacion\InvInstitucionesexternass;
 
 use Illuminate\Http\Request;
