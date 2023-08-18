@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Investigacion;
 use App\Models\investigacion\InvEvidencia;
 use App\Models\investigacion\InvProductose;
 use App\Models\investigacion\InvProtocolo;
-use App\Models\investigacion\InvProtProd;
+use App\Models\investigacion\InvProtprod;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
