@@ -7,6 +7,13 @@ use App\Models\investigacion\InvProtocolo;
 
 class InvHorasPropuestasController extends Controller
 {
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Horas_Propuestas|Crear-Horas_Propuestas|Editar-Horas_Propuestas|Borrar-Horas_Propuestas',['only' => ['index']]);
+        $this->middleware('permission:Crear-Horas_Propuestas', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Horas_Propuestas', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Horas_Propuestas', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $investigadores=InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
