@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
-use App\Models\Investigacion\InvProyectoVinculacion;
+use App\Models\investigacion\InvProyectoVinculacion;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
 
