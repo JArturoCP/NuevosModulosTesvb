@@ -31,7 +31,7 @@ class InvLineaController extends Controller
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
         ];
-        return view('investigacion\lineas\index',['breadcrumbs' => $breadcrumbs, 'lineas' => $lineas, 'carreras'=>$carreras ]);
+        return view('investigacion.lineas.index',['breadcrumbs' => $breadcrumbs, 'lineas' => $lineas, 'carreras'=>$carreras ]);
     }
 
 
