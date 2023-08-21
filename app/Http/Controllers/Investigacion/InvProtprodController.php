@@ -50,14 +50,15 @@ class InvProtProdController extends Controller
 
         //dd($request->all());
        // $newProducto;
-        if($request->newProducto!=null)
-        {
-            $newProducto=InvProductose::create([
-                'descripcion_pe'=>$request->newProducto,
-                'estado'=>0,
+        //$newProducto = null;
+
+        if ($request->newProducto != null) {
+            $newProducto = InvProductose::create([
+                'descripcion_pe' => $request->newProducto,
+                'estado' => 0,
             ]);
         }
-
+//dd($newProducto);
         $evidencia = InvEvidencia::all();
 
         if($evidencia == null) {//Si no se encuentran evidencias validas en el producto esperado
@@ -72,11 +73,14 @@ class InvProtProdController extends Controller
 
         $datosProt = request()->except('_token', 'mode', 'Fecha_de_inicio', 'Fecha_de_termino','newProducto');
 
+        //dd($datosProt);
         InvProtprod::create([
-            'id_protocolo'=>$request->id_protocolo,
+            'id_protocolo' => $request->id_protocolo,
             'id_productoe'=>$request->id_productoe!=0?$request->id_productoe:$newProducto->id_productose,
-            'fecha'=>$request->fecha,
+            'fecha' => $request->fecha,
         ]);
+
+
         Toastr::success('Producto registrado', 'Exito');
 
         return redirect('investigacion-g-protocolo')->with(["open_modal_protprod"=>$protocolo->id_protocolo]);

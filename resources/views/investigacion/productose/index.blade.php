@@ -34,6 +34,7 @@
                             <tr>
                                 <th class="text-center">#</th>
                                 <th>Descripción</th>
+                                <th>Fundamento</th>
                                 <th class="text-center">Acciones</th>
                             </tr>
                         </thead>
@@ -42,6 +43,7 @@
                                 <tr class="{{ $producto->evidencias->count() }}">
                                     <td class="text-center">{{ $loop->iteration }}</td>
                                     <td>{{ $producto->descripcion_pe }}</td>
+                                    <td>{{ $producto->fundamento }}</td>
                                     <td>
                                         <div class="row justify-content-center">
                                             <div class="m-2">

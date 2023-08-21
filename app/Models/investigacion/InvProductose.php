@@ -14,9 +14,12 @@ class InvProductose extends Model
     protected $primaryKey = 'id_productose';
     protected $fillable = ['descripcion_pe','estado','fundamento'];
 
-    static $rules = [
-		'descripcion_pe' => 'required',
+    public static $rules = [
+        'descripcion_pe' => 'required',
+        'fundamento' => "Reglamento de investigación en ciencia y tecnología del Tecnológico de estudios Superiores de Valle de Bravo, capítulo VIII Productos de la investigación"
     ];
+
+
 
     public function protocolos()
     {

@@ -84,10 +84,25 @@ class InvProtocoloController extends Controller
 
         $productos_esperados = InvProductose::all();
 
-        $usuarios_alumnos = User::join('gnral_alumnos','users.id','gnral_alumnos.id_alumno')
+        $now = Carbon::now();
+
+        $usuarios_alumnos = User::join('gnral_alumnos', 'users.id', '=', 'gnral_alumnos.id_alumno')
             ->where('tipo_usuario', 1)
-            ->select("id as value","name as label")
-            ->get(); //Usuarios alumnos
+            ->whereDate('users.created_at', '>=', $now->copy()->subYears(5))
+            ->whereDate('users.created_at', '<', $now)
+            ->select("users.id as value")
+            ->selectRaw("CONCAT(
+        REPLACE(REPLACE(REPLACE(gnral_alumnos.nombre, 'á', 'a'), 'é', 'e'), 'í', 'i'),
+        REPLACE(REPLACE(REPLACE(gnral_alumnos.apaterno, 'á', 'a'), 'é', 'e'), 'í', 'i'),
+        REPLACE(REPLACE(REPLACE(gnral_alumnos.amaterno, 'á', 'a'), 'é', 'e'), 'í', 'i')
+        ) as label")
+            ->get();
+
+
+
+
+
+        // dd($usuarios_alumnos);
         $usuarios_docentes = User::join('inv_investigadores','users.id','inv_investigadores.id_investigador')
             ->where('tipo_usuario',2)
             ->select('id as value',"name as label")
@@ -131,7 +146,7 @@ class InvProtocoloController extends Controller
 
         $usuarios_alumnos=$usuarios_alumnos->toJson();
 
-       // dd($protocolos);
+        dd($usuarios_alumnos);
 
         return view('investigacion.protocolos.index',
             [   'breadcrumbs' => $breadcrumbs,

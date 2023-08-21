@@ -58,16 +58,23 @@ class InvProductoseController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(InvProductose::$rules);
+        $request->validate(InvProductose::$rules);
 
-        $datosProducto = request()->except('_token', 'mode');
+        $datosProducto = $request->except('_token', 'mode');
+        if (!isset($datosProducto['fundamento'])) {
+            $datosProducto['fundamento'] = "Reglamento de investigacion en ciencia y tecnologia del Tecnologico de estudios Superiores de Valle de Bravo, capitulo VIII Productos de la investigacion";
+        }
+
+        if (!isset($datosProducto['estado'])) {
+            $datosProducto['estado'] = 1;
+        }
 
         InvProductose::insert($datosProducto);
-        Toastr::success('Registro guardado correctamente','Exito');
-
+        Toastr::success('Registro guardado correctamente', 'Exito');
         return redirect()->route('investigacion-jd-productose.index');
-
     }
+
+
 
     /**
      * Display the specified resource.

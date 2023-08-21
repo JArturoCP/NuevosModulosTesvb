@@ -127,7 +127,7 @@
 
 
     <script type="text/javascript">
-
+        console.log("ok")
         $(document).ready(function(){
            // alert("ok")
             $("a[data-dismiss-modal=modal-investigador-create-{{$protocolo->id_protocolo}}").click(function(){
@@ -148,7 +148,7 @@
 
 
 
-        //console.log(datasrcAlumno);
+        console.log(datasrcAlumno);
 
         const input_alumno{{$protocolo->id_protocolo}} = new Autocomplete(document.getElementById('inputIdAlumno{{$protocolo->id_protocolo}}'), {
             onSelectItem: ({label, value}) => {
