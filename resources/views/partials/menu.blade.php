@@ -100,7 +100,7 @@
             @can('Ver-Horas_Propuestas')
                 <div class="bg-white py-2 collapse-inner rounded">
                     {{-- <h6 class="collapse-header">Custom Components:</h6>--}}
-                    <a class="collapse-item" href="{{route('investigacion-jd-horasPro.index')}}">Propuestas de Horas</a>
+                    <a class="collapse-item" href="{{route('investigacion-jd-horasPro.index')}}">Propuesta de <br>Horas</a>
                 </div>
             @endcan
         </div>
@@ -108,14 +108,14 @@
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Evaluacion')
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación</a>
+                <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación de <br>Protocolos</a>
             </div>
             @endcan
         </div>
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Asignacion')
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación</a>
+                <a class="collapse-item"  href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de <br>Protocolos</a>
             </div>
             @endcan
         </div>
@@ -123,7 +123,7 @@
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Productose')
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Productos</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Registro de <br>Metas</a>
             </div>
             @endcan
         </div>
@@ -131,7 +131,7 @@
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Aspecto')
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{route('investigacion-jd-aspecto.index')}}">Aspectos</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-aspecto.index')}}">Aspectos de <br>Evaluación</a>
             </div>
             @endcan
         </div>
@@ -139,7 +139,7 @@
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Valor')
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{route('investigacion-jd-valor.index')}}">Valores</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-valor.index')}}">Registro de <br>Métricas</a>
             </div>
             @endcan
         </div>
@@ -147,7 +147,7 @@
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Resultado')
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{route('investigacion-jd-resultado.index')}}">Resultados</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-resultado.index')}}">Registro de <br>Dictamen</a>
             </div>
             @endcan
         </div>
@@ -155,7 +155,7 @@
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Linea')
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{route('investigacion-jd-linea.index')}}">Líneas de Investigación</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-linea.index')}}">Líneas de <br>Investigación</a>
             </div>
             @endcan
         </div>

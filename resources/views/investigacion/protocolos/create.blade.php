@@ -23,11 +23,12 @@
                         <div class="col-12 mt-2 mt-2">
 
                             <label for="titulo">Título del Proyecto<small class="text-danger">*</small> </label>
-                            <input type="text" name="titulo"  class="form-control" placeholder="Título del proyecto" value="{{old('titulo') ?? ''}}">
+                            <textarea type="text" name="titulo"  class="form-control" placeholder="Título del proyecto" value="{{old('titulo') ?? ''}}"></textarea>
                             @if(old("mode")=='create')
                                 @error('titulo') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
                         </div>
+
                         <div class="col-6 mt-2">
                             <label for="date">Fecha de Inicio<small class="text-danger">*</small> </label>
                             <select class="form-control" name="f_inicio" aria-label="Default select example" value="{{old('f_inicio') ?? ''}}">
