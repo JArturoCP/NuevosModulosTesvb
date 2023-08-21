@@ -26,7 +26,7 @@
                             @csrf
 
                             <div class="form-group">
-                                <label for="email" class="col-form-label text-md-right">{{ __('Correo Electronico') }} <small class="text-danger">*</small></label>
+                                <label for="email" class="col-form-label text-md-right">{{ __('Correo Electrónico') }} <small class="text-danger">*</small></label>
 
                                 <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
 

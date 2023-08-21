@@ -25,7 +25,7 @@
                                     calificación</a>
                             </li>
                             <li class="nav-item {{session("editLaborales")||session("successLaborales")?'active':''}}" role="presentation">
-                                <a class="nav-link " id="laborales-tab" data-toggle="tab" href="#laborales-pane"
+                                <a class="nav-link " id="calificacion-tab" data-toggle="tab" href="#calificacion-pane"
                                    role="tab" aria-controls="laborales-pane" aria-selected="false">Fechas días no laborales</a>
                             </li>
                         </ul>
@@ -98,7 +98,7 @@
                                                     <button type="button"
                                                             action="{{route('fecha_calificacion.create')}}"
                                                             data-toggle="modal"
-                                                            data-target="#open_modal_calificacion"
+                                                            data-target="#open_modal_dias"
                                                             class="btn btn-success btn-rounded btn-icon">
                                                         <i class="fas fa-plus-circle"></i>
                                                     </button>

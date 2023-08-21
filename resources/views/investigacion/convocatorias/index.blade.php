@@ -24,7 +24,7 @@
                 <th class="text-center">Tipo</th>
                 <th>Convocatoria</th>
                 <th class="text-center">Fecha de Inicio</th>
-                <th class="text-center">Fecha de Finalizacion</th>
+                <th class="text-center">Fecha de Término</th>
                 <th class="text-center">Acciones</th>
             </tr>
         </thead>

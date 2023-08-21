@@ -49,13 +49,12 @@ class InvProtProdController extends Controller
     {
 
         //dd($request->all());
-       // $newProducto;
-        //$newProducto = null;
-
-        if ($request->newProducto != null) {
-            $newProducto = InvProductose::create([
-                'descripcion_pe' => $request->newProducto,
-                'estado' => 0,
+        $newProducto = null;
+        if($request->newProducto!=null)
+        {
+            $newProducto=InvProductose::create([
+                'descripcion_pe'=>$request->newProducto,
+                'estado'=>0,
             ]);
         }
 //dd($newProducto);
