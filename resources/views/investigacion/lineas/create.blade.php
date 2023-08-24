@@ -17,7 +17,7 @@
                 <form action="">
                     <div class="row">
                         <div class="col-12">
-                            <label for="date">Clave de la Linea<small class="text-danger">*</small> </label>
+                            <label for="date">Clave de la Línea<small class="text-danger">*</small> </label>
                             <input type="text" name="clave_linea" class="form-control" placeholder="Escribe el texto">
                             @if (old("mode")=='create')
                                 @error('clave_linea')<div class="text-danger">El campo clave de la línea es obligatorio</div>@enderror
