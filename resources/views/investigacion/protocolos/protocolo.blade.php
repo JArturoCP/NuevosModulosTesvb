@@ -28,6 +28,8 @@
                 </div>
             </div>
             <div class="card-footer">
+                @php $statusEdit=$protocolo->estado==1?true:false @endphp
+
                 <div class="justify-content-start row">
                     <!--Botones-->
                     <a href="#" data-toggle="modal"
@@ -55,7 +57,7 @@
                        title="Investigadores" class="btn btn-warning position-relative mx-1">
                         <i class="fas fa-users text-light">
 
-                            @if($protocolo->investigadores->count() == 0 )
+                            @if($protocolo->investigadorColaborador->count() == 0 )
                                 <span
                                     class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
                             @endif
@@ -95,6 +97,7 @@
                             class="material-icons"><i
                                 class="fas fa-edit"></i></i></a>
                     @include("investigacion.protocolos.edit")
+                    @if($statusEdit)
                     <form
                         action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}"
                         method="POST" class="eliminar-protocolo">
@@ -105,7 +108,8 @@
                         </button>
                     </form>
 
-                    @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadores->count() != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && $protocolo->estado==1)
+                    @endif
+                    @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorColaborador->count() != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && $protocolo->estado==1)
                         <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">
                             @csrf
                             @method("patch")
@@ -115,6 +119,7 @@
                     @endif
 
                 </div>
+
             </div>
         </div>
     </div>

@@ -35,7 +35,7 @@
                                     <td>Responsable</td>
                                     <td></td>
                                 </tr>
-                                @foreach($protocolo->investigadores as $investigador)
+                                @foreach($protocolo->investigadorColaborador as $investigador)
 
 
                                     <tr>

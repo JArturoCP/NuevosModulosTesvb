@@ -10,8 +10,9 @@
                 </div>
             </div>
             <div class="modal-body px-2 mb-3">
-                @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
-                    <div class="col-sm-12 col-md-12 text-right mb-2 ">
+                @if($statusEdit)
+
+                <div class="col-sm-12 col-md-12 text-right mb-2 ">
                         <button type="button"  data-toggle="modal" data-target="#modal-productos-esperados-create-{{$protocolo->id_protocolo}}" class="btn btn-primary btn-rounded btn-icon">
                             <i class="fas fa-plus-circle"></i> Agregar
                         </button>
@@ -25,21 +26,9 @@
 
                             <div class="card-body">
                                 <div class="row justify-content-end ">
-                                    @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
-                                        @php
-                                            $ultimaEvaluacion = $protocolo->asignacionEvaluacion->evaluacion()->latest()->first();
-                                        @endphp
-                                        @if($ultimaEvaluacion->id_resultado != 8 && $ultimaEvaluacion->id_resultado != 3 && $ultimaEvaluacion->id_resultado != 1  || $ultimaEvaluacion->id_resultado == 2)
-                                            <form action="{{route('investigacion-g-protprod.destroy', $producto->pivot->id_protprod)}}" method="POST" class="eliminar-investigador">
-                                                @csrf
-                                                @method('DELETE')
-                                                <input type="hidden" value="" name="id_investigador">
-                                                <button type="submit" class="btn btn-danger btn-sm mx-1" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                                            </form>
-                                        @endif
-                                    @endif
-                                    @if($protocolo->asignacionEvaluacion == null)
-                                            <form action="{{route('investigacion-g-protprod.destroy', $producto->pivot->id_protprod)}}" method="POST" class="eliminar-investigador">
+                                    @if($statusEdit)
+
+                                    <form action="{{route('investigacion-g-protprod.destroy', $producto->pivot->id_protprod)}}" method="POST" class="eliminar-investigador">
                                                 @csrf
                                                 @method('DELETE')
                                                 <input type="hidden" value="" name="id_investigador">

@@ -41,6 +41,10 @@ class InvProtocolo extends Model
         return $this->belongsTo(InvLinea::class, 'id_linea');
     }
 
+    public function investigadorColaborador()
+    {
+        return $this->hasMany(InvColaborador::class,'id_protocolo','id_protocolo');
+    }
     public function investigadores()
     {
 
