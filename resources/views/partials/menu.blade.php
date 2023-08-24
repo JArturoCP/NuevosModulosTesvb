@@ -171,7 +171,7 @@
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Comite')
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{route('investigacion-jd-comite.index')}}">Comité de Investigación</a>
+                <a class="collapse-item" href="{{route('investigacion-jd-comite.index')}}">Comité de <br>Investigación</a>
             </div>
             @endcan
         </div>

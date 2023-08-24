@@ -19,8 +19,8 @@
 
         <ul class="nav nav-pills">
             <li class="nav-item">
-                <a class="nav-link active" data-toggle="pill" id="tabAprobados" href="#tabProductosAprobados">Productos
-                    aprobados</a>
+                <a class="nav-link active" data-toggle="pill" id="tabAprobados" href="#tabProductosAprobados">Metas
+                    aprobadas</a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" data-toggle="pill" id="tabSolicitud" href="#tabRegistroProducto">Solicitud de aprobación</a>
@@ -88,7 +88,7 @@
                     </table>
                 </div>
             </div>
-            <div class="tab-pane container fade" id="tabRegistroProducto">
+            <div class="tab-pane container active" id="tabRegistroProducto">
                 <div class="content-wrapper m-4">
                     <table id="table-productose" class="table table-striped hover" style="width:100%">
                         <thead>
