@@ -5,8 +5,8 @@
 @endsection
 
 @section('css')
-    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" > 
-@endsection 
+    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" >
+@endsection
 
 @section('content')
 
@@ -18,7 +18,7 @@
 </div>
 
 @include('investigacion.informes.create')
-        
+
 <div class="row">
     @if (count($informes)==null)
     <div class="card col-12 mb-4 py-3 border-bottom-primary">
@@ -50,7 +50,7 @@
                             <div class="card-body" >
                                 <b>Fecha Inicio</b><p>{{ucwords($informe->fecha_inicio->formatLocalized('%A %d %B %Y'))}}</p>
                                 <b>Fecha Fin</b><p>{{ucwords($informe->fecha_fin->formatLocalized('%A %d %B %Y'))}}</p>
-                            </div>   
+                            </div>
                         </div>
                         <div class="col-auto">
                             <i class="fas fa-calendar fa-3x text-gray-300"></i>
@@ -65,19 +65,19 @@
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger float-right  mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                            </form>  
+                            </form>
                         @else
                             <form class="eliminar-restringido">
                                 <button type="submit"  class="btn btn-danger float-right  mb-3 mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                            </form>  
+                            </form>
                         @endif
-                        
+
                     </div>
                 </div>
             </div>
         </div>
         @include("investigacion.informes.edit")
-    @endforeach        
+    @endforeach
 </div>
 
 
@@ -92,15 +92,8 @@
 
 @endsection
 
-@section('js')
-<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
-<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
-{!! Toastr::message() !!}
-<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
-
-<script type="text/javascript"> 
-
+@push('scripts')
+<script type="text/javascript">
     $('.eliminar-informe').submit(function(e){
         e.preventDefault();
         Swal.fire({
@@ -116,7 +109,6 @@
             }
         })
     });
-
     $('.eliminar-restringido').submit(function(e){
         e.preventDefault();
         Swal.fire({
@@ -131,6 +123,5 @@
             }
         })
     });
-    
 </script>
-@endsection
+@endpush

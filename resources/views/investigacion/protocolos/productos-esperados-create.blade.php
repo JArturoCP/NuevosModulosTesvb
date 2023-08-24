@@ -54,7 +54,6 @@
 
 @push("scripts")
 
-
     <script type="text/javascript">
 
         $(document).ready(function(){

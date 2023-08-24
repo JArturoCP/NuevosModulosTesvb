@@ -44,6 +44,8 @@ class InvProtocoloController extends Controller
         $this->middleware('permission:Borrar-Protocolo', ['only' => ['destroy']]);
     }
 
+
+
     public function index()
     {
 
@@ -84,20 +86,15 @@ class InvProtocoloController extends Controller
 
         $productos_esperados = InvProductose::all();
 
+
         $now = Carbon::now();
 
         $usuarios_alumnos = User::join('gnral_alumnos', 'users.id', '=', 'gnral_alumnos.id_alumno')
             ->where('tipo_usuario', 1)
             ->whereDate('users.created_at', '>=', $now->copy()->subYears(5))
             ->whereDate('users.created_at', '<', $now)
-            ->select("users.id as value")
-            ->selectRaw("CONCAT(
-        REPLACE(REPLACE(REPLACE(gnral_alumnos.nombre, 'á', 'a'), 'é', 'e'), 'í', 'i'),
-        REPLACE(REPLACE(REPLACE(gnral_alumnos.apaterno, 'á', 'a'), 'é', 'e'), 'í', 'i'),
-        REPLACE(REPLACE(REPLACE(gnral_alumnos.amaterno, 'á', 'a'), 'é', 'e'), 'í', 'i')
-        ) as label")
+            ->selectRaw("users.id as value, CONCAT(gnral_alumnos.nombre, ' ', gnral_alumnos.apaterno, ' ', gnral_alumnos.amaterno) as label")
             ->get();
-
 
 
 
@@ -146,7 +143,7 @@ class InvProtocoloController extends Controller
 
         $usuarios_alumnos=$usuarios_alumnos->toJson();
 
-        dd($usuarios_alumnos);
+       // dd($usuarios_alumnos);
 
         return view('investigacion.protocolos.index',
             [   'breadcrumbs' => $breadcrumbs,
@@ -181,40 +178,44 @@ class InvProtocoloController extends Controller
      */
     public function store(Request $request)
     {
-       // dd($request->all());
         request()->validate(InvProtocolo::$rules);
 
-        $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first(); //Busca la convocatoria en curso
+        $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first();
 
-        if($convocatoria == null)//Si no se encuentra convocatoria disponible no es posible registrar un protocolo
+        if ($convocatoria == null) {
             Toastr::warning('El protocolo no puede ser registrado, ya que no encuentra una convocatoria abierta.');
-        else{
-            /** Asignacion de protocolo a usuario **/
-
+        } else {
             $periodo_en_curso = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
-
             $investigador = Auth::user()->investigador($periodo_en_curso->id_periodo)->first();
 
-            //dd($investigador);
+            $mes_actual = date('m');
+            $anio_actual = date('Y');
 
-            //Creacion de protocolo
-            $request->request->add(['id_convocatoria' => $convocatoria->id_convocatoria,
-                                    'id_investigador' => $investigador->id_investigador,
-                                    'estado'=>1]);
+            $ultimo_consecutivo = InvProtocolo::where('clave_registro', 'LIKE', "INVES-{$mes_actual}-{$anio_actual}-%")
+                ->max('clave_registro');
 
-            $datosProtocolos = request()->except(['_token','mode']);
-           //dd($datosProtocolos);
+            // Obtener el número de consecutivo del último registro
+            $consecutivo = intval(substr($ultimo_consecutivo, -3)) + 1;
+
+            $clave_registro = "INVES-{$mes_actual}-{$anio_actual}-" . str_pad($consecutivo, 3, '0', STR_PAD_LEFT);
+
+            $request->request->add([
+                'id_convocatoria' => $convocatoria->id_convocatoria,
+                'id_investigador' => $investigador->id_investigador,
+                'estado' => 1,
+                'clave_registro' => $clave_registro
+            ]);
+
+            $datosProtocolos = request()->except(['_token', 'mode']);
 
             $nuevo_protocolo = InvProtocolo::create($datosProtocolos);
-            /** End asignacion de protocolo a usuario **/
 
-            Toastr::success('El Protocolo se ha registrada correctamente','Exito');
+
+            Toastr::success('El Protocolo se ha registrado correctamente', 'Exito');
         }
+
         return redirect()->route('investigacion-g-protocolo.index');
-
     }
-
-
 
     /**
      * Display the specified resource.

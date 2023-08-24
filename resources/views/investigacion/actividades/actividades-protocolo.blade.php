@@ -91,7 +91,7 @@
     </div>
     @include("investigacion.actividades.create")
 @endforeach
-</div> 
+</div>
 
 
     @if($errors->any())
@@ -127,10 +127,6 @@
     @endsection
 
 @push('scripts')
-    <script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
-    <script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
-    <script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
     <script src="{{asset("js/autocomplete.js")}}"></script>
 
 
@@ -163,6 +159,5 @@
             })
         });
     </script>
-
 @endpush
 

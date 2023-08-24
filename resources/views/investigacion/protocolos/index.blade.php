@@ -9,15 +9,14 @@
     <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet">
 @endsection
 
-@push("scripts")
+@push('scripts')
     <script type="text/javascript">
-        var datasrcAlumno ={{$usuarios_alumnos}}
+        var datasrcAlumno ={!!$usuarios_alumnos!!}
 
     </script>
     <script type="text/javascript">
-        var datasrcDocente ={{$usuarios_docentes}}
+        var datasrcDocente ={!!$usuarios_docentes!!}
     </script>
-
 @endpush
 
 @section('content')
@@ -239,7 +238,7 @@
             }
         })
     });
-
+        {{--
     document.getElementById('Enviar a Evaluacion').addEventListener('click',function (){
         var palomita=document.createElement('div');
         palomita.id='palomita';
@@ -249,7 +248,7 @@
             },1000);
         document.body.appendChild(palomita);
     });
-
+--}}
 
         $('.enviar-a-evaluacion').submit(function (e) {
             e.preventDefault();
@@ -282,15 +281,7 @@
             })
         });
 
-        document.getElementById('Enviar a Evaluacion').addEventListener('click', function () {
-            var palomita = document.createElement('div');
-            palomita.id = 'palomita';
 
-            setTimeout(function () {
-                palomita.remove();
-            }, 1000);
-            document.body.appendChild(palomita);
-        });
 
         $(function () {
 

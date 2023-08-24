@@ -23,6 +23,12 @@ use App\Http\Controllers\HomeController;
 Route::get('/', function () {
     return view('/auth/login');
 });
+
+
+Route::get('test', function () {
+    return view('layouts/template');
+});
+
 //RUTAS DE PLANEACIONES
 Auth::routes();
 Route::group(['middleware' => ['web']], function () {

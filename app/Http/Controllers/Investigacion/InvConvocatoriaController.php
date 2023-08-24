@@ -33,6 +33,7 @@ class InvConvocatoriaController extends Controller
     ->pluck('desc_estado')
     ->implode(', ');
 
+        //dd($convocatorias);
 
         return view('investigacion.convocatorias.index',compact('convocatorias','estados','allestados'));
     }

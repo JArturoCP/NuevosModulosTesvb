@@ -14,10 +14,20 @@
     <link href="{{asset('css/sb-admin-2.min.css')}}" rel="stylesheet">
     <link rel="canonical" href="https://getbootstrap.com/docs/5.1/examples/features/">
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-    <script src="{{asset('libs/jquery/jquery.min.js')}}"></script>
-    <script src="{{asset('libs/bootstrap/js/bootstrap.js')}}"></script>
-    <script src="{{asset('js/sb-admin-2.min.js')}}"></script>
-    <script src="{{asset('libs/bootstrap/js/bootstrap.bundle.js')}}"></script>
+
+    <script src="{{mix('/js/app.js')}}" type="text/javascript"></script>
+    <script src="{{asset('libs/bootstrap/js/bootstrap.js')}}" type="text/javascript"></script>
+    <script src="{{asset('js/sb-admin-2.min.js')}}" type="text/javascript"></script>
+    <script src="{{asset('libs/jquery/jquery.js')}}" type="text/javascript"></script>
+    <script src="{{asset('js/toast.js')}}" type="text/javascript"></script>
+    <script src="{{asset('js/sweetalert.js')}}" type="text/javascript"></script>
+    <script src="{{asset('js/jquery_dataTables.js')}}" type="text/javascript"></script>
+    <script src="{{asset('js/dataTablesbootstrap.js')}}" type="text/javascript"></script>
+  {{-- <script src="{{asset('js/bootstrap_select.js')}}" type="text/javascript"></script>--}}
+    <script src="{{asset('js/autocomplete.js')}}" type="text/javascript"></script>
+
+    @yield('css')
+    @yield('load_var_js')
 </head>
 <body id="page-top">
 <div id="wrapper">
@@ -82,16 +92,7 @@
         </footer>
     </div>
 </div>
-<script src="{{asset('libs/jquery/jquery.min.js')}}"></script>
-<script src="{{asset('libs/bootstrap/js/bootstrap.js')}}"></script>
-
-<!-- Custom scripts for all pages-->
-
-<script src="{{asset('js/sb-admin-2.min.js')}}"></script>
-<script src="//cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
 {!! Toastr::message() !!}
-<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="{{asset("js/autocomplete.js")}}"></script>
 @stack("scripts")
 </body>
 

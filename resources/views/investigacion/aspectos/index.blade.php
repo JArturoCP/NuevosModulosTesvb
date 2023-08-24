@@ -73,15 +73,7 @@
 
 @endsection
 
-@section('js')
-<script src="http://cdn.bootcss.com/jquery/2.2.4/jquery.min.js"></script>
-<script src="http://cdn.bootcss.com/toastr.js/latest/js/toastr.min.js"></script>
-<script src="//cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-<script src="https://code.jquery.com/jquery-3.5.1.js"></script>
-<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
-<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
-
-
+@push('scripts')
 <script type="text/javascript">
     $(document).ready( function () {
         $('#table-aspectos').DataTable({
@@ -109,6 +101,5 @@
         })
     });
 </script>
-
-@endsection
+@endpush
 
