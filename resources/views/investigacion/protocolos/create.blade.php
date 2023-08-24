@@ -71,7 +71,7 @@
                             <select class="form-control" name="id_linea" aria-label="Default select example" value="{{old('id_linea') ?? ''}}">
                                 <option value="" selected disable>Selecciona Una Línea</option>
                                 @foreach($datosLineas as $lineas)
-                                    <option value="{{$lineas->id_linea}}"{{old('id_linea') == $lineas->id_linea? "selected":""}} >{{$lineas->descripcion_l}}</option>
+                                    <option value="{{$lineas->id_linea}}"{{old('id_linea') == $lineas->id_linea? "selected":""}} >{{$lineas->descripcion_l}}->{{$lineas->nombre}}</option>
                                 @endforeach
                             </select>
                             @if(old("mode")=='create')

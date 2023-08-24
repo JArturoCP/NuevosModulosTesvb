@@ -51,6 +51,8 @@ class InvProtProdController extends Controller
 
         // $newProducto;
 
+       // dd($request->all());
+
         if($request->newProducto!=null)
         {
             $newProducto=InvProductose::create([
@@ -73,9 +75,10 @@ class InvProtProdController extends Controller
 
         $datosProt = request()->except('_token', 'mode', 'Fecha_de_inicio', 'Fecha_de_termino','newProducto');
 
+       // dd($request->id_productose);
         InvProtprod::create([
             'id_protocolo'=>$request->id_protocolo,
-            'id_productoe'=>$request->id_productoe!=0?$request->id_productoe:$newProducto->id_productose,
+            'id_productoe'=>$request->id_productose!=0?$request->id_productose:$newProducto->id_productose,
             'fecha'=>$request->fecha,
         ]);
         Toastr::success('Producto registrado', 'Exito');

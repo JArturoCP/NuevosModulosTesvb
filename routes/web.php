@@ -21,7 +21,7 @@ use App\Http\Controllers\HomeController;
 */
 
 Route::get('/', function () {
-    return view('/auth/login');
+    return redirect("home");
 });
 
 
@@ -31,7 +31,7 @@ Route::get('test', function () {
 
 //RUTAS DE PLANEACIONES
 Auth::routes();
-Route::group(['middleware' => ['web']], function () {
+Route::group(['middleware' => ['web','auth']], function () {
     Route::resource("roles",RolController::class);
     Route::post('logout', [\App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout');
     Route::resource("dias_vacaciones",PlanDiasVacacionesController::class);

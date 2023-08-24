@@ -19,15 +19,15 @@
                     <p class="text-primary">Fecha de Inicio: {{date("j-m-Y",strtotime($protocolo->f_inicio))}}</p>
                     <p class="text-primary">Fecha de Termino: {{date("j-m-Y",strtotime($protocolo->f_fin))}}</p>
                     <label>Producto Esperado<small class="text-danger">*</small></label>
-                    <select class="form-control" name="id_productoe" id="id_productoe{{$protocolo->id_protocolo}}" aria-label="Default select example" value="{{old('id_protprod') ?? ''}}">
+                    <select class="form-control" name="id_productose" id="id_productoe{{$protocolo->id_protocolo}}" aria-label="Default select example" value="{{old('id_protprod') ?? ''}}">
                         <option value="" selected disabled>Seleccione un Producto</option>
                         @foreach($productos_esperados as $producto)
-                            <option value="{{$producto->id_productose}}" {{old('id_productoe') == $producto->id_productose? "selected":""}}>{{$producto->descripcion_pe}}</option>
+                            <option value="{{$producto->id_productose}}" {{old('id_productose') == $producto->id_productose? "selected":""}}>{{$producto->descripcion_pe}}</option>
                         @endforeach
                         <option value="0">Solicitar aprobación para nuevo producto</option>
                     </select>
                     @if(old("mode")=='producto-esperado-create')
-                        @error('id_productoe') <span class="text-danger">{{ $message }}</span> @enderror
+                        @error('id_productose') <span class="text-danger">{{ $message }}</span> @enderror
                     @endif
 
 

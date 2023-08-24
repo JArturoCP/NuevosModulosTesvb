@@ -11,7 +11,7 @@ class InvProtprod extends Model
     use HasFactory;
     protected $table="inv_protprod";
     protected $primaryKey = 'id_protprod';
-    protected $fillable=['id_productose', 'id_protocolo','fecha'];
+    protected $fillable=['id_productose', 'id_protocolo','fecha', 'id_productoe'];
 
     static $rules = [
         'id_protocolo'=> ['required'],

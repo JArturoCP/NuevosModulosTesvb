@@ -49,7 +49,8 @@ class InvProtocoloController extends Controller
     public function index()
     {
 
-        $datosLineas = InvLinea::all();
+        $datosLineas = InvLinea::join("gnral_carreras",'gnral_carreras.id_carrera','inv_lineas.id_carrera')
+            ->orderBy('inv_lineas.id_carrera','asc')->get();
 
         $SinAsignar= InvProtocolo::whereNotIn("id_protocolo",InvAsignaeva::all()->pluck("propietario_id"));
         //$protocolos = InvProtocolo::all();
