@@ -20,7 +20,7 @@
                             <label for="fundamento{{$producto->id_productose}}">Fundamento<small class="text-danger">*</small></label>
                             <textarea id="fundamento{{$producto->id_productose}}" name="fundamento" class="form-control" placeholder="Escribe el fundamento*">{{old("fundamento")}}</textarea>
                             @if(old("mode_aprueba_producto") == $producto->id_productose)
-                                @error('fundamento') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('fundamento') <span class="text-danger">El campo fundamento es obligatorio</span> @enderror
                             @endif
                         </div>
                     </div>
@@ -36,7 +36,7 @@
                                 <label for="no_aprobado{{$producto->id_productose}}" class="form-check-label">Rechazado<small class="text-danger">*</small></label>
                             </div>
                             @if(old("mode_aprueba_producto") == $producto->id_productose)
-                                @error('veredicto') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('veredicto') <span class="text-danger">El campo veredicto es obligatorio</span> @enderror
                             @endif
                         </div>
                     </div>
