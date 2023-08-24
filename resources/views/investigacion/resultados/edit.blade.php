@@ -1,11 +1,11 @@
 <div class="modal fade" id="modal-edit-resultado{{ $resultado->id_resultado }}" role="dialog">
     <div class="modal-dialog">
         <form method="POST" action="{{route('investigacion-jd-resultado.update', $resultado->id_resultado) }}"  role="form" enctype="multipart/form-data">
-            
+
             {{ csrf_field() }}
             {{ method_field('PATCH') }}
             <input type="hidden" value="{{$resultado->id_resultado}}" name="id_resultado">
-            
+
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">
@@ -21,7 +21,7 @@
                             <label for="descripcion_r">Descripción <small class="text-danger">*</small></label>
                             <input type="text" name="descripcion_r" value="{{$resultado->descripcion_r}}" class="form-control" placeholder="Escribe el texto*">
                             @if(old("id_resultado") == $resultado->id_resultado)
-                                @error('descripcion_r') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('descripcion_r') <span class="text-danger">El campo descripción es obligatorio</span> @enderror
                             @endif
                         </div>
                     </div>

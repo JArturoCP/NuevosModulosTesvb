@@ -25,7 +25,7 @@
                             <label for="titulo">Título del Proyecto<small class="text-danger">*</small> </label>
                             <textarea type="text" name="titulo"  class="form-control" placeholder="Título del proyecto" value="{{old('titulo') ?? ''}}"></textarea>
                             @if(old("mode")=='create')
-                                @error('titulo') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('titulo') <span class="text-danger">El campo Título del proyecto es obligatorio</span> @enderror
                             @endif
                         </div>
 
@@ -38,7 +38,7 @@
                                 @endforeach
                             </select>
                             @if(old("mode")=='create')
-                                @error('f_inicio') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('f_inicio') <span class="text-danger">El campo fecha de inicio es obligatorio</span> @enderror
                             @endif
 
                             {{-- <input type="date" min="2022-09-01" max="2023-02-28" name="f_inicio" class="form-control" placeholder="DD/MM/YYYY" value="{{old('f_inicio') ?? ''}}">
@@ -57,7 +57,7 @@
                                 @endforeach
                             </select>
                             @if(old("mode")=='create')
-                                @error('f_fin') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('f_fin') <span class="text-danger">El campo fecha fin es obligatorio</span> @enderror
                             @endif
 
                            {{-- <input type="date" min="2022-09-01" max="2023-02-28" name="f_fin" class="form-control" placeholder="DD/MM/YYYY" value="{{old('f_fin') ?? ''}}">
@@ -75,14 +75,14 @@
                                 @endforeach
                             </select>
                             @if(old("mode")=='create')
-                                @error('id_linea') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('id_linea') <span class="text-danger">El campo línea es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-12 mt-2">
-                            <label for="resumen">Resumen<small class="text-danger">*</small> </label>
+                            <label for="resumen">Resumen 250 palabras<small class="text-danger">*</small> </label>
                             <textarea  type="text" name="resumen" class="form-control" placeholder="Resumen" rows="3" value="{{old('resumen') ?? ''}}"></textarea>
                             @if(old("mode")=='create')
-                                @error('resumen') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('resumen') <span class="text-danger">El campo resumen es obligatorio</span> @enderror
                             @endif
                         </div>
                         @endif

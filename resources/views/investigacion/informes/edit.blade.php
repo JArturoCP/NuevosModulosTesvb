@@ -20,14 +20,14 @@
                                 <label for="date">Fecha de Inicio</label>
                                 <input type="date" name="fecha_inicio" id="fecha_inicio" value={{$informe->fecha_inicio}} class="form-control" style="width: 100%; display: inline;">
                                 @if(old('id_informe')==$informe->id_informe)
-                                    @error('fecha_inicio') <div class="alert alert-danger">{{ $message }}</div> @enderror
+                                    @error('fecha_inicio') <div class="alert alert-danger">El campo fecha de inicio es obligatorio</div> @enderror
                                 @endif
                             </div>
                             <div class="col-6">
                                 <label for="date">Fecha Fin</label>
                                 <input type="date" name="fecha_fin" id="fecha_fin" value={{$informe->fecha_fin}} class="form-control" style="width: 100%; display: inline;">
                                 @if(old('id_informe')==$informe->id_informe)
-                                    @error('fecha_fin') <div class="alert alert-danger">{{ $message }}</div> @enderror
+                                    @error('fecha_fin') <div class="alert alert-danger">El campo fecha fin es obligatorio</div> @enderror
                                 @endif
                             </div>
                         </div>
@@ -39,12 +39,12 @@
                                 <option value="{{$tipo->id_tipo}}">{{$tipo->descripcion}}</option>
                             @endforeach
                         </select>
-                        @error('id_tipo') <div class="form-control alert alert-danger">{{ $message }}</div> @enderror
+                        @error('id_tipo') <div class="form-control alert alert-danger">El campo tipo es obligatorio</div> @enderror
                         <br>
                         <label for="descripcion">Descripción <small class="text-danger">*</small></label>
                         <textarea name="descripcion" class="form-control" id="descripcion" cols="50" rows="4">{{$informe->descripcion}}</textarea>
                         @if(old('id_informe')==$informe->id_informe)
-                            @error('descripcion') <div class="alert alert-danger">{{ $message }}</div> @enderror
+                            @error('descripcion') <div class="alert alert-danger">El campo descripción es obligatorio</div> @enderror
                         @endif
 
                 </div>
@@ -55,4 +55,4 @@
             </form>
         </div>
     </div>
-</div> 
+</div>

@@ -18,21 +18,21 @@
                             <label for="institucion">Institución <small class="text-danger">*</small></label>
                             <input type="text" name="institucion" id="institucion"  value="{{old('institucion')}}" class="form-control" placeholder="Nombre institución">
                             @if($errors->any())
-                                @error('institucion') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('institucion') <span class="text-danger">El campo institución es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-12">
                             <label for="terminos">Términos <small class="text-danger">*</small></label>
                             <textarea name="terminos" id="terminos" class="form-control">{{old('terminos')}}</textarea>
                             @if($errors->any())
-                                @error('terminos') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('terminos') <span class="text-danger">El campo términos es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-12">
                             <label for="convenio">Convenio <small class="text-danger">*</small></label>
                             <input type="file" name="convenio" id="convenio" class="form-control" value=""{{old('convenio')}}"  >
                             @if($errors->any())
-                                @error('convenio') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('convenio') <span class="text-danger">El campo convenio es obligatorio</span> @enderror
                             @endif
                         </div>
                     </div>

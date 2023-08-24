@@ -20,14 +20,14 @@
                             <label for="date">Clave de la Linea<small class="text-danger">*</small> </label>
                             <input type="text" name="clave_linea" class="form-control" placeholder="Escribe el texto">
                             @if (old("mode")=='create')
-                                @error('clave_linea')<div class="text-danger">{{$message}}</div>@enderror
+                                @error('clave_linea')<div class="text-danger">El campo clave de la línea es obligatorio</div>@enderror
                             @endif
                         </div>
                         <div class="col-12">
                             <label for="date">Descripción<small class="text-danger">*</small> </label>
                             <input type="text" name="descripcion_l" class="form-control" placeholder="Escribe el texto">
                             @if (old("mode")=='create')
-                                @error('descripcion_l')<div class="text-danger">{{$message}}</div>@enderror
+                                @error('descripcion_l')<div class="text-danger">El campo descripción es obligatorio</div>@enderror
                             @endif
                         </div>
                     </div>
@@ -39,7 +39,7 @@
                         @endforeach
                     </select>
                     @if (old("mode")=='create')
-                        @error('id_carrera')<div class="text-danger">{{$message}}</div>@enderror
+                        @error('id_carrera')<div class="text-danger">El campo carrera es obligatorio</div>@enderror
                     @endif
                 </form>
             </div>

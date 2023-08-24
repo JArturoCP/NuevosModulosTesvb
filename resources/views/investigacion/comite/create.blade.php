@@ -26,7 +26,7 @@
                             <label for="id_usuario">Buscar Investigador <small class="text-danger">*</small> </label>
                             <input  id="inputIdInvestigador"  name="id_usuario2" class="form-control" placeholder="Buscar" type="text"></input>
 
-                                @error('id_investigador') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('id_investigador') <span class="text-danger">El campo de investigador es obligatorio</span> @enderror
                         </div>
                         <h3>
                             <label>Vigencia</label>
@@ -36,7 +36,7 @@
                             <label for="vigencia_inicio">Inicio de Vigencia<small class="text-danger">*</small> </label>
                             <input type="date" name="vigencia_inicio"  class="form-control" placeholder="Inicio de Vigencia" value="{{old('vigencia_inicio') ?? ''}}">
                             @if(old("mode")=='create')
-                                @error('vigencia_inicio') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('vigencia_inicio') <span class="text-danger">El campo inicio vigencia es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-12 mt-2 mt-2">
@@ -44,7 +44,7 @@
                             <label for="vigencia_fin">Fin de la Vigencia<small class="text-danger">*</small> </label>
                             <input type="date" name="vigencia_fin"  class="form-control" placeholder="Fin de la Vigencia" value="{{old('vigencia_fin') ?? ''}}">
                             @if(old("mode")=='create')
-                                @error('vigencia_fin') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('vigencia_fin') <span class="text-danger">El campo fin de la vigencia es obligatorio</span> @enderror
                             @endif
                         </div>
                     </div>

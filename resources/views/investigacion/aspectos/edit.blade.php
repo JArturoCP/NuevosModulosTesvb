@@ -19,7 +19,7 @@
                             <label for="descripcion_a">Descripción <small class="text-danger">*</small></label>
                             <input type="text" name="descripcion_a" value="{{$aspecto->descripcion_a}}" class="form-control" placeholder="Escribe el texto*">
                             @if(old("id_aspecto") == $aspecto->id_aspecto)
-                                @error('descripcion_a') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('descripcion_a') <span class="text-danger">El campo descripción es obligatorio</span> @enderror
                             @endif
                         </div>
                     </div>

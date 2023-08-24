@@ -22,21 +22,21 @@
                             <label for="observaciones">Observaciones  <small class="text-danger">*</small> </label>
                             <input type="text" name="observaciones" value="{{$convocatoria->observaciones}}"class="form-control" placeholder="Convocatoria">
                             @if(old("id_convocatoria")==$convocatoria->id_convocatoria)
-                                @error('observaciones') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('observaciones') <span class="text-danger">El campo observaciones es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-6 mt-1">
                             <label for="fecha_inicio">Fecha Inicio  <small class="text-danger">*</small> </label>
                             <input type="date" name="fecha_inicio" id="fecha_inicio" value="{{$convocatoria->fecha_inicio}}" class="form-control">
                             @if(old("id_convocatoria")==$convocatoria->id_convocatoria)
-                                @error('fecha_inicio') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('fecha_inicio') <span class="text-danger">El campo fecha inicio es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-6 mt-1">
                             <label for="fecha_fin">Fecha Fin  <small class="text-danger">*</small> </label>
                             <input type="date" name="fecha_fin" id="fecha_fin" value="{{$convocatoria->fecha_fin}}"class="form-control">
                             @if(old("id_convocatoria")==$convocatoria->id_convocatoria)
-                                @error('fecha_fin') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('fecha_fin') <span class="text-danger">El campo fecha fin es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-12 mt-1">
@@ -49,7 +49,7 @@
                                     {{$itemestado->desc_estado}}
                                 </label>
                             @endforeach
-                            @error('id_estado') <span class="text-danger">{{ $message }}</span> @enderror
+                            @error('id_estado') <span class="text-danger"><br>El campo estado convocatoria es obligatorio</span> @enderror
                         </div>
                     </div>
                 </div>

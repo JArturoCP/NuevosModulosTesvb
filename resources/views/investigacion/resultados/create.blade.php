@@ -18,7 +18,7 @@
                             <label for="descripcion_r">Descripción <small class="text-danger">*</small></label>
                             <input type="text" name="descripcion_r" id="descripcion_r" class="form-control" placeholder="Descripción ...">
                             @if(old("mode")=='create')
-                                @error('descripcion_r') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('descripcion_r') <span class="text-danger">El campo descripción es obligatorio</span> @enderror
                             @endif
                         </div>
                     </div>

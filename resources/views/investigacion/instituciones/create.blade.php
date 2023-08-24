@@ -19,6 +19,9 @@
                         <div class="col-12">
                             <label for="desc_institucion">Nombre de la Insitución  <small class="text-danger">*</small> </label>
                             <input type="text" name="desc_institucion" class="form-control" placeholder="Agregar nombre">
+                            @if (old("mode")=='create')
+                                @error('desc_institucion')<div class="text-danger">El campo nombre de la institución es obligatorio</div>@enderror
+                            @endif
                         </div>
                     </div>
                 </div>

@@ -23,14 +23,14 @@
                             <label for="f_inicial">Fecha Inicial  <small class="text-danger">*</small> </label>
                             <input type="text" name="f_inicial" class="form-control" value="{{$mes['f_inicio']}}" readonly>
                             @if(old("mode")=='create')
-                                @error('f_inicial') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('f_inicial') <span class="text-danger">El campo fecha inicial es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-6">
                             <label for="f_final">Fecha Final  <small class="text-danger">*</small> </label>
                             <input type="text" name="f_final" class="form-control" value="{{$mes['f_fin']}}" readonly>
                             @if(old("mode")=='create')
-                                @error('f_final') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('f_final') <span class="text-danger">El campo fecha final es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-12 mt-1">
@@ -45,14 +45,14 @@
                                 </div>
                             </div>
                             @if(old("mode")=='create')
-                                @error('monto_solicitado') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('monto_solicitado') <span class="text-danger">El campo monto es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-12 mt-1">
                             <label for="descripcion">Descripción <small class="text-danger">*</small> </label>
                             <textarea id="autocomplete{{$mes["codigo"]}}" name="descripcion" class="form-control" placeholder="Descripción">{{ old('descripcion') }}</textarea>
                             @if(old("mode")=='create')
-                                @error('descripcion') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('descripcion') <span class="text-danger">El campo descripción es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-12 mt-1">
@@ -60,7 +60,7 @@
                             <label for="etiqueta">Evidencia Comprobatoria<small class="text-danger">*</small> </label>
                             <input maxlength="50" id="autocomplete{{$mes["codigo"]}}" name="etiqueta" class="form-control" placeholder="Evidencia" value="{{ old('Evidencia') }}">
                             @if(old("mode")=='create')
-                                @error('etiqueta') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('etiqueta') <span class="text-danger">El campo evidencia es obligatorio</span> @enderror
                             @endif
                         </div>
 
@@ -75,7 +75,7 @@
 
                             </div>
                         @if(old("mode")=='create')
-                                @error('act_colaboracion') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('act_colaboracion') <span class="text-danger">El campo actividad es obligatorio</span> @enderror
                             @endif
                         </div>
                     </div>

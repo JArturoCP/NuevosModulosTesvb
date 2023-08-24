@@ -25,14 +25,14 @@
                             <label for="f_inicial">Fecha Inicial  <small class="text-danger">*</small> </label>
                             <input type="date" name="f_inicial" class="form-control" value="{{ old('f_inicial') ?? $actividad->f_inicial}}"  readonly>
                             @if(old("id_actividad")==$actividad->id_actividad)
-                                @error('f_inicial') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('f_inicial') <span class="text-danger">El campo fecha inicial es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-6">
                             <label for="f_final">Fecha Final  <small class="text-danger">*</small> </label>
                             <input type="date" name="f_final" class="form-control" value="{{ old('f_final') ?? $actividad->f_final}}" readonly>
                             @if(old("id_actividad")==$actividad->id_actividad)
-                                @error('f_final') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('f_final') <span class="text-danger">El campo fecha final es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-12 mt-1">
@@ -47,21 +47,21 @@
                                 </div>
                             </div>
                             @if(old("id_actividad")==$actividad->id_actividad)
-                                @error('monto_solicitado') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('monto_solicitado') <span class="text-danger">El campo monto es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-12 mt-1">
                             <label for="descripcion">Descripción <small class="text-danger">*</small> </label>
                             <textarea id="autocomplete-edit{{$actividad->id_actividad}}" name="descripcion" class="form-control" placeholder="Descripción">{{ old('descripcion') ?? $actividad->descripcion}}</textarea>
                             @if(old("id_actividad")==$actividad->id_actividad)
-                                @error('descripcion') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('descripcion') <span class="text-danger">El campo descripción es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-12 mt-1">
                             <label for="etiqueta">Evidencia Comprobatoria<small class="text-danger">*</small> </label>
                             <input id="autocomplete{{$mes["codigo"]}}" name="etiqueta" class="form-control" placeholder="Evidencia" value="{{old('etiqueta') ?? $actividad->etiqueta }}">
                             @if(old("id_actividad")==$actividad->id_actividad)
-                                @error('etiqueta') <span class="text-danger">{{ $message }}</span> @enderror
+                                @error('etiqueta') <span class="text-danger">El campo evidencia es obligatorio</span> @enderror
                             @endif
                         </div>
                     </div>
