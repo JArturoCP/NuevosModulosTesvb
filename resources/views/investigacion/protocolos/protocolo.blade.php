@@ -28,6 +28,8 @@
                 </div>
             </div>
             <div class="card-footer">
+                @php $statusEdit=$protocolo->estado==1?true:false @endphp
+
                 <div class="justify-content-start row">
                     <!--Botones-->
                     <a href="#" data-toggle="modal"
@@ -55,7 +57,7 @@
                        title="Investigadores" class="btn btn-warning position-relative mx-1">
                         <i class="fas fa-users text-light">
 
-                            @if($protocolo->investigadores->count() == 0 )
+                            @if($protocolo->investigadorColaborador->count() == 0 )
                                 <span
                                     class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
                             @endif
@@ -64,7 +66,7 @@
 
                     @include("investigacion.protocolos.investigadores")
 
-
+                    @if($statusEdit)
                     <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}"
                        class="btn btn-primary position-relative">
                         <i class="material-icons" title="Actividades"><i
@@ -78,6 +80,7 @@
 
                         </i>
                     </a>
+                    @endif
                     <!--Componente documento-->
 
                     @include('investigacion.componentes.documentos',
@@ -89,12 +92,15 @@
                             'registro' => true])
 
                     <!--End componente documento-->
+                    @if($statusEdit)
                     <a href="#" data-toggle="modal"
                        data-target="#modal-edit-{{$protocolo->id_protocolo}}"
                        title="Editar" class="btn btn-success mx-1"><i
                             class="material-icons"><i
                                 class="fas fa-edit"></i></i></a>
                     @include("investigacion.protocolos.edit")
+                    @endif
+                    @if($statusEdit)
                     <form
                         action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}"
                         method="POST" class="eliminar-protocolo">
@@ -105,7 +111,8 @@
                         </button>
                     </form>
 
-                    @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadores->count() != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && $protocolo->estado==1)
+                    @endif
+                    @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorColaborador->count() != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && $protocolo->estado==1)
                         <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">
                             @csrf
                             @method("patch")
@@ -115,6 +122,7 @@
                     @endif
 
                 </div>
+
             </div>
         </div>
     </div>

@@ -8,6 +8,7 @@
 
 
             <div class="dropdown-menu" aria-labelledby="dropdownMenuButton-{{$propietario->documento->id_documento}}">
+
                 <form method="POST" action="{{ route('investigacion-g-documento.download', $propietario->documento->id_documento) }}">
                     {{ csrf_field() }}
                     <button type="submit" class="btn text-info dropdown-item" title="Descargar"><i class="far fa-file-pdf"></i>Descargar</button>

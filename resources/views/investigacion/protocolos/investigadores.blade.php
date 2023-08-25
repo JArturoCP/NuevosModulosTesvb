@@ -11,17 +11,17 @@
             </div>
             <div class="modal-body px-2 mb-3">
 
-                @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
 
+                    @if($statusEdit)
                     <div class="col-sm-12 col-md-12 text-right mb-2">
                         <button type="button" id="botonmodal"  data-toggle="modal" data-target="#modal-investigador-create-{{$protocolo->id_protocolo}}" class="btn btn-primary btn-rounded btn-icon">
                             <i class="fas fa-plus-circle"></i> Agregar
                         </button>
                     </div>
-
+                    @endif
                     @include("investigacion.protocolos.investigador-create")
 
-                @endif
+
                 <div class="col-12 mt-3">
                     <div class="col-11 h5 mb-0 text-primary mb-2">
                         Investigadores
@@ -35,7 +35,7 @@
                                     <td>Responsable</td>
                                     <td></td>
                                 </tr>
-                                @foreach($protocolo->investigadores as $investigador)
+                                @foreach($protocolo->investigadorColaborador as $investigador)
 
 
                                     <tr>
@@ -59,7 +59,7 @@
                                         <td>{{$investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados'}}</td>
                                         <td>Estudiante Colaborador</td>
                                         <td>
-                                            @if($protocolo->asignacionEvaluacion == null && $investigador->id_rol != 3)
+                                                @if($statusEdit)
                                                 <div class="row justify-content-center">
                                                     <form action="{{route('investigacion-g-protocolo.investigador-estudiante-destroy', $investigador->id_inv_estu)}}" method="POST" class="eliminar-investigador">
                                                         @csrf

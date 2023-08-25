@@ -101,10 +101,11 @@ class InvProtocoloController extends Controller
 
 
         // dd($usuarios_alumnos);
-        $usuarios_docentes = User::join('inv_investigadores','users.id','inv_investigadores.id_investigador')
-            ->where('tipo_usuario',2)
-            ->select('id as value',"name as label")
+        $usuarios_docentes = User::join('gnral_personales','users.id','gnral_personales.tipo_usuario')
+            ->where('users.tipo_usuario',2)
+            ->select('users.id as value',"gnral_personales.nombre as label")
             ->get(); //Usuarios docentes
+       // dd($usuarios_docentes);
 
         $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first(); //Busca la convocatoria en curso
         $productos_evidencia = InvProductose::join('inv_evidencias','inv_productose.id_productose',"inv_evidencias.id_evidencia")->where("inv_productose.descripcion_pe")->select('descripcion_ev')->get();;
