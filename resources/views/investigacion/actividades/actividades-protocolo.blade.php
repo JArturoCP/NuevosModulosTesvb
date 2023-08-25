@@ -10,6 +10,8 @@
 @endsection
 
 @section('content')
+
+
 @if (!auth()->user()->hasRole('admin') && !auth()->user()->hasRole('comite'))
 {{--@if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
 <div class="col-sm-12 col-md-12 text-right mb-2">
@@ -29,6 +31,12 @@
             <i class="material-icons" title="Imprimir PDF">Exportar en PDF  <i class="far fa-file-pdf"></i></i>
         </a>
 </div>
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/investigacion-g-protocolo">Protocolos</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Actividades</li>
+    </ol>
+</nav>
 <div class="row content-wrapper">
 @foreach ($actividades_por_mes as $mes)
 
@@ -61,15 +69,17 @@
                 @endphp
                 @if($ultimaEvaluacion->id_resultado != 8 && $ultimaEvaluacion->id_resultado != 3 && $ultimaEvaluacion->id_resultado != 1 || $ultimaEvaluacion->id_resultado == 2)
                     <div class="justify-content-end row m-2">
-                    <button type="button"  data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-5">
-                        <i class="fas fa-plus-circle"></i> Agregar Actividades
-                    </button>
-                    @if(count($mes['actividades']) > 0)
-                        <button type="button"  data-toggle="modal" title="Actividades"  data-target="#modal-actividades-{{$mes['mes']}}" class="btn btn-primary btn-rounded btn-icon">
-                            <i class="fas fa-clipboard text-light"></i> Actividades
-                        </button>
-                        @include("investigacion.actividades.modal-actividades")
-                    @endif
+                        <div class="d-flex">
+                            <button type="button" data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-2">
+                                <i class="fas fa-plus-circle"></i> Agregar Actividades
+                            </button>
+                            @if(count($mes['actividades']) > 0)
+                                <button type="button" data-toggle="modal" title="Actividades" data-target="#modal-actividades-{{$mes['mes']}}" class="btn btn-primary btn-rounded btn-icon">
+                                    <i class="fas fa-clipboard text-light"></i> Actividades
+                                </button>
+                                @include("investigacion.actividades.modal-actividades")
+                            @endif
+                        </div>
                     </div>
                 @endif
             @endif
