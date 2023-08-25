@@ -26,14 +26,14 @@
                                             <div class="box-body">
                                                 <div class="form-group">
                                                     {{ Form::label('Inicio de Vacaciones') }}
-                                                    <input type="date" name="fecha_inicio" class="form-control{{$errors->has('fecha_inicio') ? ' is-invalid' : ''}}"
+                                                    <input type="date" class="datepicker" name="fecha_inicio" class="form-control{{$errors->has('fecha_inicio') ? ' is-invalid' : ''}}"
                                                            placeholder="fecha_inicio" value="{{ $planDiasVacaciones->f_inicio }}">
                                                     {!! $errors->first('fecha_inicio', '<div class="invalid-feedback">:message</div>') !!}
                                                 </div>
 
                                                 <div class="form-group">
                                                     {{ Form::label('Fin de vacaciones') }}
-                                                    <input type="date" name="fecha_final" class="form-control{{$errors->has('fecha_final') ? ' is-invalid' : ''}}"
+                                                    <input type="date" class="datepicker" name="fecha_final" class="form-control{{$errors->has('fecha_final') ? ' is-invalid' : ''}}"
                                                            placeholder="fecha_final" value="{{ $planDiasVacaciones->f_final }}">
                                                     {!! $errors->first('fecha_final', '<div class="invalid-feedback">:message</div>') !!}
                                                 </div>

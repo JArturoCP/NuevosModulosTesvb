@@ -16,12 +16,12 @@
                         <div class="row">
                             <div class="col-6">
                                 <label for="date">Fecha de Inicio <small class="text-danger">*</small></label>
-                                <input type="date" name="fecha_inicio" id="fecha_inicio" class="form-control" style="width: 100%; display: inline;">
+                                <input type="date" class="datepicker" name="fecha_inicio" id="fecha_inicio" class="form-control" style="width: 100%; display: inline;">
                                     @error('fecha_inicio') <div class="alert alert-danger">El campo fecha de inicio es obligatorio</div> @enderror
                             </div>
                             <div class="col-6">
                                 <label for="date">Fecha Fin <small class="text-danger">*</small></label>
-                                <input type="date" name="fecha_fin" id="fecha_fin"class="form-control" style="width: 100%; display: inline;">
+                                <input type="date" class="datepicker" name="fecha_fin" id="fecha_fin"class="form-control" style="width: 100%; display: inline;">
                                     @error('fecha_fin') <div class="alert alert-danger">El campo fecha fin es obligatorio</div> @enderror
                             </div>
                         </div>

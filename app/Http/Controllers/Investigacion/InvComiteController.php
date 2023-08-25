@@ -49,7 +49,10 @@ class InvComiteController extends Controller
     public function index()
     {
         $comite_investigacion = InvComite::where('vigencia_fin','>=', now())->get();
-        $investigadores =  InvInvestigador::getInvestigadores();
+        $investigadores = User::join('gnral_personales','users.id','gnral_personales.tipo_usuario')
+            ->where('users.tipo_usuario',2)
+            ->select('users.id as value',"gnral_personales.nombre as label")
+            ->get(); //Usuarios docentes
 
         $periodos = GnralPeriodo::where('fecha_inicio', '<>', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->get();
 

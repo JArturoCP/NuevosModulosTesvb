@@ -23,14 +23,14 @@
                     <div class="row">
                         <div class="col-6">
                             <label for="f_inicial">Fecha Inicial  <small class="text-danger">*</small> </label>
-                            <input type="date" name="f_inicial" class="form-control" value="{{ old('f_inicial') ?? $actividad->f_inicial}}"  readonly>
+                            <input type="date" class="datepicker" name="f_inicial" class="form-control" value="{{ old('f_inicial') ?? $actividad->f_inicial}}"  readonly>
                             @if(old("id_actividad")==$actividad->id_actividad)
                                 @error('f_inicial') <span class="text-danger">El campo fecha inicial es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-6">
                             <label for="f_final">Fecha Final  <small class="text-danger">*</small> </label>
-                            <input type="date" name="f_final" class="form-control" value="{{ old('f_final') ?? $actividad->f_final}}" readonly>
+                            <input type="date" class="datepicker" name="f_final" class="form-control" value="{{ old('f_final') ?? $actividad->f_final}}" readonly>
                             @if(old("id_actividad")==$actividad->id_actividad)
                                 @error('f_final') <span class="text-danger">El campo fecha final es obligatorio</span> @enderror
                             @endif

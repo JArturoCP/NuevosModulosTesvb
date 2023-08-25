@@ -14,6 +14,7 @@
     <link href="{{asset('css/sb-admin-2.min.css')}}" rel="stylesheet">
     <link rel="canonical" href="https://getbootstrap.com/docs/5.1/examples/features/">
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+    <link href="{{asset('css/date_picker.css')}}" rel="stylesheet">
 
     <script src="{{mix('/js/app.js')}}" type="text/javascript"></script>
     <script src="{{asset('libs/bootstrap/js/bootstrap.js')}}" type="text/javascript"></script>
@@ -25,7 +26,7 @@
     <script src="{{asset('js/dataTablesbootstrap.js')}}" type="text/javascript"></script>
   {{-- <script src="{{asset('js/bootstrap_select.js')}}" type="text/javascript"></script>--}}
     <script src="{{asset('js/autocomplete.js')}}" type="text/javascript"></script>
-
+    <script src="{{asset('js/date_picker.js')}}" type="text/javascript"></script>
     @yield('css')
     @yield('load_var_js')
 </head>
@@ -94,6 +95,14 @@
 </div>
 {!! Toastr::message() !!}
 @stack("scripts")
+<script type="text/javascript">
+    $(document).ready(function (){
+        $('.datepicker').datepicker({
+            format: 'yyyy/mm/dd',
+            uiLibrary: 'bootstrap5'
+        });
+    })
+</script>
 </body>
 
 </html>

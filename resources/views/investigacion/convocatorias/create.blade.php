@@ -24,20 +24,33 @@
                                 @error('observaciones') <span class="text-danger">Campo descripción de convocatoria es obligatorio</span> @enderror
                             @endif
                         </div>
-                        <div class="col-6 mt-1">
-                            <label for="fecha_inicio">Fecha Inicio  <small class="text-danger">*</small> </label>
-                            <input type="date" name="fecha_inicio" class="form-control">
+                        <div class="col-8 mt-1 input-group date datepicker" id="datepicker">
+                            <label for="fecha_inicio">Fecha Inicio <small class="text-danger">*</small></label>
+                            <input type="text" name="fecha_inicio" class="form-control" value="{{ old('fecha_inicio') }}">
                             @if(old("mode")=='create')
                                 @error('fecha_inicio') <span class="text-danger">El campo fecha inicio es obligatorio</span> @enderror
                             @endif
+                            <span class="input-group-append">
+                            <span class="input-group-text bg-light d-block">
+                                <i class="fa fa-calendar"></i>
+                            </span>
+                            </span>
                         </div>
-                        <div class="col-6 mt-1">
-                            <label for="fecha_fin">Fecha Fin  <small class="text-danger">*</small> </label>
-                            <input type="date" name="fecha_fin" class="form-control">
+
+                        <div class="col-8 mt-1 input-group date datepicker" id="datepicker">
+                            <label for="fecha_fin">Fecha Fin <small class="text-danger">*</small></label>
+                            <input type="text" name="fecha_fin" class="form-control" value="{{ old('fecha_fin') }}">
                             @if(old("mode")=='create')
                                 @error('fecha_fin') <span class="text-danger">El campo fecha fin es obligatorio</span> @enderror
                             @endif
+                            <span class="input-group-append">
+                            <span class="input-group-text bg-light d-block">
+                                <i class="fa fa-calendar"></i>
+                            </span>
+                            </span>
                         </div>
+
+
                         <div class="col-12 mt-1">
                             <label for="fecha_inicio">Tipo Convocatoria  <small class="text-danger">*</small></label>
                             @foreach($allestados as $itemestado)

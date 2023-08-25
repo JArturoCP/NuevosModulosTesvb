@@ -17,13 +17,13 @@
                                             <div class="box-body">
                                                 <div class="form-group">
                                                     {{ Form::label('Selecciona Inicio de Vacaciones') }}
-                                                    <input type="date" name="f_inicio" class="form-control{{$errors->has('fecha') ? ' is-invalid' : ''}}" placeholder="fecha">
+                                                    <input type="date" class="datepicker" name="f_inicio" class="form-control{{$errors->has('fecha') ? ' is-invalid' : ''}}" placeholder="fecha">
 
                                                     {!! $errors->first('f_inicio', '<div class="invalid-feedback">:message</p>') !!}
                                                 </div>
                                                 <div class="form-group">
                                                     {{ Form::label('Selecciona Fin Vacaciones') }}
-                                                    <input type="date" name="f_final" class="form-control{{$errors->has('fecha') ? ' is-invalid' : ''}}" placeholder="fecha">
+                                                    <input type="date" class="datepicker" name="f_final" class="form-control{{$errors->has('fecha') ? ' is-invalid' : ''}}" placeholder="fecha">
 
                                                     {!! $errors->first('f_final', '<div class="invalid-feedback">:message</p>') !!}
                                                 </div>
