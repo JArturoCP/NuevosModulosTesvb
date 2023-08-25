@@ -13,8 +13,9 @@
                     {{ csrf_field() }}
                     <button type="submit" class="btn text-info dropdown-item" title="Descargar"><i class="far fa-file-pdf"></i>Descargar</button>
                 </form>
-                @if($statusEdit)
 
+                
+                @if(isset($statusEdit)?$statusEdit:true)
                 <form  method="POST" action="{{ route('investigacion-g-documento.destroy', $propietario->documento->id_documento) }}" class="eliminar-documento">
                     {{ csrf_field() }}
                     {{ method_field('DELETE') }}

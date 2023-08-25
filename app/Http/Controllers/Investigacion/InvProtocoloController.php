@@ -106,7 +106,7 @@ class InvProtocoloController extends Controller
         // dd($usuarios_alumnos);
         $usuarios_docentes = User::join('gnral_personales','users.id','gnral_personales.tipo_usuario')
             ->where('users.tipo_usuario',2)
-            ->whereNotNull("gnral_personales.nombre ")
+            ->whereNotNull("gnral_personales.nombre")
             ->select('users.id as value',"gnral_personales.nombre as label")
             ->get(); //Usuarios docentes
        // dd($usuarios_docentes);
