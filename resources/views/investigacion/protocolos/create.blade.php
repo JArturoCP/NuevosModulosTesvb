@@ -41,7 +41,7 @@
                                 @error('f_inicio') <span class="text-danger">El campo fecha de inicio es obligatorio</span> @enderror
                             @endif
 
-                            {{-- <input type="date" min="2022-09-01" max="2023-02-28" name="f_inicio" class="form-control" placeholder="DD/MM/YYYY" value="{{old('f_inicio') ?? ''}}">
+                            {{-- <input type="date" class="datepicker" min="2022-09-01" max="2023-02-28" name="f_inicio" class="form-control" placeholder="DD/MM/YYYY" value="{{old('f_inicio') ?? ''}}">
                             @if(old("mode")=='create')
                                 @error('f_inicio') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif
@@ -60,7 +60,7 @@
                                 @error('f_fin') <span class="text-danger">El campo fecha término es obligatorio</span> @enderror
                             @endif
 
-                           {{-- <input type="date" min="2022-09-01" max="2023-02-28" name="f_fin" class="form-control" placeholder="DD/MM/YYYY" value="{{old('f_fin') ?? ''}}">
+                           {{-- <input type="date" class="datepicker" min="2022-09-01" max="2023-02-28" name="f_fin" class="form-control" placeholder="DD/MM/YYYY" value="{{old('f_fin') ?? ''}}">
                             @if(old("mode")=='create')
                                 @error('f_fin') <span class="text-danger">{{ $message }}</span> @enderror
                             @endif

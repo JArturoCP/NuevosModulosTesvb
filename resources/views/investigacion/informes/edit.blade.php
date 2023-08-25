@@ -18,14 +18,14 @@
                         <div class="row">
                             <div class="col-6">
                                 <label for="date">Fecha de Inicio</label>
-                                <input type="date" name="fecha_inicio" id="fecha_inicio" value={{$informe->fecha_inicio}} class="form-control" style="width: 100%; display: inline;">
+                                <input type="date" class="datepicker" name="fecha_inicio" id="fecha_inicio" value={{$informe->fecha_inicio}} class="form-control" style="width: 100%; display: inline;">
                                 @if(old('id_informe')==$informe->id_informe)
                                     @error('fecha_inicio') <div class="alert alert-danger">El campo fecha de inicio es obligatorio</div> @enderror
                                 @endif
                             </div>
                             <div class="col-6">
                                 <label for="date">Fecha Fin</label>
-                                <input type="date" name="fecha_fin" id="fecha_fin" value={{$informe->fecha_fin}} class="form-control" style="width: 100%; display: inline;">
+                                <input type="date" class="datepicker" name="fecha_fin" id="fecha_fin" value={{$informe->fecha_fin}} class="form-control" style="width: 100%; display: inline;">
                                 @if(old('id_informe')==$informe->id_informe)
                                     @error('fecha_fin') <div class="alert alert-danger">El campo fecha fin es obligatorio</div> @enderror
                                 @endif

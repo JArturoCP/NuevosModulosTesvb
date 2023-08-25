@@ -31,22 +31,37 @@
                         <h3>
                             <label>Vigencia</label>
                         </h3>
-                        <div class="col-12 mt-2 mt-2">
 
+                        <div class="col-12 mt-2 mt-2 input-group date datepicker" id="datepicker">
                             <label for="vigencia_inicio">Inicio de Vigencia<small class="text-danger">*</small> </label>
-                            <input type="date" name="vigencia_inicio"  class="form-control" placeholder="Inicio de Vigencia" value="{{old('vigencia_inicio') ?? ''}}">
+                            <input type="text" name="vigencia_inicio"  class="form-control" placeholder="Inicio de Vigencia" value="{{old('vigencia_inicio') ?? ''}}">
                             @if(old("mode")=='create')
                                 @error('vigencia_inicio') <span class="text-danger">El campo inicio vigencia es obligatorio</span> @enderror
                             @endif
+                            <span class="input-group-append">
+                        <span class="input-group-text bg-light d-block">
+                            <i class="fa fa-calendar"></i>
+                        </span>
+                        </span>
                         </div>
-                        <div class="col-12 mt-2 mt-2">
 
+
+                        <div class=" col-12 mt-2 mt-2 input-group date datepicker" id="datepicker">
                             <label for="vigencia_fin">Fin de la Vigencia<small class="text-danger">*</small> </label>
-                            <input type="date" name="vigencia_fin"  class="form-control" placeholder="Fin de la Vigencia" value="{{old('vigencia_fin') ?? ''}}">
+                            <input type="text" name="vigencia_fin"  class="form-control" placeholder="Fin de la Vigencia" value="{{old('vigencia_fin') ?? ''}}">
                             @if(old("mode")=='create')
                                 @error('vigencia_fin') <span class="text-danger">El campo fin de la vigencia es obligatorio</span> @enderror
                             @endif
+                                        <span class="input-group-append">
+                        <span class="input-group-text bg-light d-block">
+                            <i class="fa fa-calendar"></i>
+                        </span>
+                        </span>
                         </div>
+
+
+
+
                     </div>
                 </div>
                 <div class="modal-footer border-white">
@@ -59,11 +74,7 @@
 </div>
 @push("scripts")
 <script type="text/javascript">
-    var datasrcInvestigador = [
-            @foreach($investigadores as $investigador)
-        {label: '{{$investigador->user->informacionPersonal->nombre ?? 'Sin nombre'}} -{{  $investigador->user->informacionPersonal->horarioActual()?$investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre:"Sin horario actual" }}', value: {{$investigador->id_investigador}}},
-        @endforeach
-    ];
+    var datasrcInvestigador  ={!!$investigadores!!};
 
     //console.log(datasrcInvestigador);
     const input_Investigador = new Autocomplete(document.getElementById('inputIdInvestigador'), {

@@ -37,11 +37,23 @@
                             <input type="text" name="newProducto" class="form-control" id="newProducto{{$protocolo->id_protocolo}}" placeholder="Nombre del producto propuesto">
                         </div>
                     </div>
-                    <label class="mt-1" for="date">Fecha de Entrega<small class="text-danger">*</small> </label>
-                    <input type="date" name="fecha" class="form-control" placeholder="YYYY/MM/DD" value="{{old('fecha') ?? ''}}">
-                    @if(old("mode")=='producto-esperado-create')
-                        @error('fecha') <span class="text-danger">{{ $message }}</span> @enderror
-                    @endif
+
+                    <div class="input-group date datepicker" id="datepicker">
+                        <label class="mt-1" for="date">Fecha de Entrega<small class="text-danger">*</small> </label>
+                        <input type="text"  name="fecha" class="form-control" placeholder="YYYY/MM/DD" value="{{old('fecha') ?? ''}}">
+                        @if(old("mode")=='producto-esperado-create')
+                            @error('fecha') <span class="text-danger">{{ $message }}</span> @enderror
+                        @endif
+                        <span class="input-group-append">
+                    <span class="input-group-text bg-light d-block">
+                        <i class="fa fa-calendar"></i>
+                    </span>
+                    </span>
+                    </div>
+
+
+
+
                     <div class="mt-4 justify-content-center row">
                         <button type="submit" class="btn btn-default" data-dismiss="modal">Cancelar</button>
                         <button type="submit" class="btn btn-primary">Guardar</button>

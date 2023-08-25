@@ -27,7 +27,7 @@
 
                                                     <div class="form-group">
                                                         {{ Form::label('Dia no laboral') }}
-                                                        <input type="date" name="fecha" class="form-control{{$errors->has('fecha') ? ' is-invalid' : ''}}"
+                                                        <input type="date" class="datepicker" name="fecha" class="form-control{{$errors->has('fecha') ? ' is-invalid' : ''}}"
                                                                placeholder="fecha" value="{{$planDiasNoLaborale->fecha}}">
 
                                                         {!! $errors->first('fecha', '<div class="invalid-feedback">:message</p>') !!}

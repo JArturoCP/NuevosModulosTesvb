@@ -19,14 +19,14 @@
                     <div class="row">
                         <div class="col-6 mt-1">
                             <label for="vigencia_inicio">Inicio de Vigencia  <small class="text-danger">*</small> </label>
-                            <input type="date" name="vigencia_inicio" id="vigencia_inicio" value="{{$investigador->vigencia_inicio}}" class="form-control">
+                            <input type="date" class="datepicker" name="vigencia_inicio" id="vigencia_inicio" value="{{$investigador->vigencia_inicio}}" class="form-control">
                             @if(old("id_investigador")==$investigador->id_ivestigador)
                                 @error('vigencia_inicio') <span class="text-danger">El campo inicio de vigencia es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-6 mt-1">
                             <label for="vigencia_fin">Fin de la Vigencia <small class="text-danger">*</small> </label>
-                            <input type="date" name="vigencia_fin" id="vigencia_fin" value="{{$investigador->vigencia_fin}}"class="form-control">
+                            <input type="date" class="datepicker" name="vigencia_fin" id="vigencia_fin" value="{{$investigador->vigencia_fin}}"class="form-control">
                             @if(old("id_investigador")==$investigador->id_ivestigador)
                                 @error('vigencia_fin') <span class="text-danger">El campo fin de la vigencia es obligatorio</span> @enderror
                             @endif

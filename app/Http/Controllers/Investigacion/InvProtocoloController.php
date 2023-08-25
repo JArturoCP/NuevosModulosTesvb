@@ -90,14 +90,14 @@ class InvProtocoloController extends Controller
 
         $now = Carbon::now();
 
-        $usuarios_alumnos = User::join('gnral_alumnos', 'users.id', '=', 'gnral_alumnos.id_alumno')
+        $usuarios_alumnos = User::join('gnral_alumnos', 'users.id', '=', 'gnral_alumnos.id_usuario')
             ->where('tipo_usuario', 1)
             ->whereDate('users.created_at', '>=', $now->copy()->subYears(5))
             ->whereDate('users.created_at', '<', $now)
             ->selectRaw("users.id as value, CONCAT(gnral_alumnos.nombre, ' ', gnral_alumnos.apaterno, ' ', gnral_alumnos.amaterno) as label")
             ->get();
 
-
+    //dd($usuarios_alumnos->toJson());
 
 
         // dd($usuarios_alumnos);
@@ -143,7 +143,7 @@ class InvProtocoloController extends Controller
       //  dd($instituciones);
 
 
-        $usuarios_alumnos=$usuarios_alumnos->toJson();
+        //$usuarios_alumnos=$usuarios_alumnos->toJson();
 
        // dd($usuarios_alumnos);
 
@@ -316,7 +316,7 @@ class InvProtocoloController extends Controller
     }
     public function investigadorestudiante(Request $request, InvProtocolo $investigacion_g_protocolo)
     {
-        //dd($request->id_investigador);
+        //dd($request->all());
         request()->validate(InvEstudiante::$rules);
         $periodo = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
 
@@ -331,7 +331,12 @@ class InvProtocoloController extends Controller
             'id_usuario' => $request->id_usuario,
         ];
 
+
+
         InvEstudiante::firstOrCreate($datosInvestigador);
+
+        //$estudiante = InvEstudiante::firstOrCreate($datosInvestigador);
+
 
         Toastr::success('Investigador registrado correctamente','Exito');
         //return view('investigacion.protocolos.investigadores',

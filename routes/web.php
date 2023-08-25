@@ -26,7 +26,7 @@ Route::get('/', function () {
 
 
 Route::get('test', function () {
-    return view('layouts/template');
+    return view('layouts/test');
 });
 
 //RUTAS DE PLANEACIONES

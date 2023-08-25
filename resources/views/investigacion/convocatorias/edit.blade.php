@@ -27,14 +27,14 @@
                         </div>
                         <div class="col-6 mt-1">
                             <label for="fecha_inicio">Fecha Inicio  <small class="text-danger">*</small> </label>
-                            <input type="date" name="fecha_inicio" id="fecha_inicio" value="{{$convocatoria->fecha_inicio}}" class="form-control">
+                            <input type="date" class="datepicker" name="fecha_inicio" id="fecha_inicio" value="{{$convocatoria->fecha_inicio}}" class="form-control">
                             @if(old("id_convocatoria")==$convocatoria->id_convocatoria)
                                 @error('fecha_inicio') <span class="text-danger">El campo fecha inicio es obligatorio</span> @enderror
                             @endif
                         </div>
                         <div class="col-6 mt-1">
                             <label for="fecha_fin">Fecha Fin  <small class="text-danger">*</small> </label>
-                            <input type="date" name="fecha_fin" id="fecha_fin" value="{{$convocatoria->fecha_fin}}"class="form-control">
+                            <input type="date" class="datepicker" name="fecha_fin" id="fecha_fin" value="{{$convocatoria->fecha_fin}}"class="form-control">
                             @if(old("id_convocatoria")==$convocatoria->id_convocatoria)
                                 @error('fecha_fin') <span class="text-danger">El campo fecha fin es obligatorio</span> @enderror
                             @endif

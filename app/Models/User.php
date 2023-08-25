@@ -56,7 +56,7 @@ class User extends Authenticatable
     }
 
     public function gnralAlumno(){
-        return $this->hasOne(GnralAlumno::class, 'id_usuario');
+        return $this->hasOne(GnralAlumno::class, 'id_usuario', 'id');
     }
 
 
