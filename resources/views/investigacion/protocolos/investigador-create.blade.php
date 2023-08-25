@@ -60,7 +60,7 @@
                             @endif
                             <div class="col-12 mt-1">
                                 <label for="id_investigador">Buscar Alumno <small class="text-danger">*</small> </label>
-                                <input  id="inputIdAlumno{{$protocolo->id_protocolo}}" name="name_investigador" class="form-control" placeholder="Buscar" type="text"></input>
+                                <input  id="inputIdAlumno{{$protocolo->id_protocolo}}" name="name_investigadorAlumno" class="form-control" placeholder="Buscar" value="" type="text"></input>
 
                             </div>
                             <div class="mt-2 justify-content-center row">

@@ -12,7 +12,7 @@ use Brian2694\Toastr\Facades\Toastr;
 use Codedge\Fpdf\Fpdf\Fpdf;
 use App\Models\User;
 use App\Models\investigacion\InvProductose;
-use App\Models\investigacion\InvProtProd;
+use App\Models\investigacion\InvProtprod;
 
 class InvActividadController extends Controller
 {
