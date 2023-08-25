@@ -181,7 +181,7 @@
         $('.eliminar-investigador').submit(function (e) {
             e.preventDefault();
             Swal.fire({
-                title: '¿Esta seguro de eliminar este documento?',
+                title: '¿Esta seguro de eliminar?',
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
@@ -198,7 +198,7 @@
         $('.eliminar-investigador-externo').submit(function (e) {
             e.preventDefault();
             Swal.fire({
-                title: '¿Esta seguro de eliminar este documento?',
+                title: '¿Esta seguro de eliminar?',
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
