@@ -8,7 +8,7 @@
                             <span
                                 class="text-md mb-0 mr-3 text-secondary">{{$protocolo->clave_registro}}</span>
                         </div>
-                        <div class="text-md text-primary mb-1">Linea:
+                        <div class="text-md text-primary mb-1">Línea:
                             <span
                                 class="text-md mb-0 mr-3 text-secondary">{{$protocolo->linea->descripcion_l}}</span>
                         </div>

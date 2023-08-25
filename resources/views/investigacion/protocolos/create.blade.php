@@ -48,9 +48,7 @@
                             --}}
                         </div>
                         <div class="col-6 mt-2">
-
                             <label for="date"> Fecha Término<small class="text-danger">*</small> </label>
-
                             <select class="form-control" name="f_fin" aria-label="Default select example" value="{{old('f_fin') ?? ''}}">
                                 <option value="" selected disabled>Selecciona una Fecha de Término</option>
 
