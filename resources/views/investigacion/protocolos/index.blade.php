@@ -199,7 +199,7 @@
             e.preventDefault();
             Swal.fire({
                 title: '¿Esta seguro de eliminar?',
-                icon: 'warning',
+                icon: 'danger',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
                 cancelButtonColor: '#d33',
