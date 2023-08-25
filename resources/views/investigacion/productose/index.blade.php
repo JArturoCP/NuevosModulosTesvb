@@ -46,7 +46,7 @@
                                     <td>{{ $producto->fundamento }}</td>
                                     <td>
                                         <div class="row justify-content-center">
-                                            <div class="m-2">
+                                            {{--<div class="m-2">
                                                 <a data-toggle="modal"
                                                     data-target="#modal-evidencias-producto{{ $producto->id_productose }}"
                                                     data-placement="bottom" title="Documento comprobatorio" type="button"
@@ -59,7 +59,7 @@
                                                     </i>
                                                 </a>
                                                 @include('investigacion.productose.evidencias')
-                                            </div>
+                                            </div>--}}
                                             <div class="m-2">
                                                 <button type="button" data-toggle="modal"
                                                     data-target="#modal-edit-producto{{ $producto->id_productose }}"

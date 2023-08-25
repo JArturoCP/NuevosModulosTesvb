@@ -35,7 +35,7 @@
                             <h5 class="title  mt-3">Resumen</h5>
                             <p class="card-text">{{ $protocolo->resumen}}</p>
                             <p class="card-text">Fecha de inicio: {{date("j-m-Y",strtotime($protocolo->f_inicio))}}</p>
-                            <p class="card-text">Fecha de termino: {{date("j-m-Y",strtotime($protocolo->f_fin))}}</p>
+                            <p class="card-text">Fecha de término: {{date("j-m-Y",strtotime($protocolo->f_fin))}}</p>
                         </div>
                         <table class="table table-light">
                             <thead class="thead-light">
@@ -43,7 +43,7 @@
                                     <th>#</th>
                                     <th>Descripción</th>
                                     <th>Fecha de Inicio</th>
-                                    <th>Fecha de Finalizacion</th>
+                                    <th>Fecha de Término</th>
                                     <th>Monto Solicitado</th>
                                     <th>Acciones</th>
                                 </tr>
