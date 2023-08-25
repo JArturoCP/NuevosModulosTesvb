@@ -23,7 +23,7 @@ class InvProtocolo extends Model
     static $rules = [
 		'titulo' => 'required ',
         // Titulo unico *|unique:inv_protocolos,titulo,NULL,id_protocolo,deleted_at,NULL
-        'resumen'=>'required|max:250',
+        'resumen'=>'required|max:1000',
         'f_inicio'=>'required',
         'f_fin'=>'required | after:f_inicio',
         'id_linea'=>'required'

@@ -48,16 +48,16 @@
                             --}}
                         </div>
                         <div class="col-6 mt-2">
-                            <label for="date"> Fecha Fin<small class="text-danger">*</small> </label>
+                            <label for="date"> Fecha Término<small class="text-danger">*</small> </label>
                             <select class="form-control" name="f_fin" aria-label="Default select example" value="{{old('f_fin') ?? ''}}">
-                                <option value="" selected disabled>Selecciona una Fecha de Termino</option>
+                                <option value="" selected disabled>Selecciona una Fecha de Término</option>
 
                                 @foreach($datesEnd as $date)
                                     <option value="{{$date}}"{{old('f_fin') == $date? "selected":""}}>{{$date}}</option>
                                 @endforeach
                             </select>
                             @if(old("mode")=='create')
-                                @error('f_fin') <span class="text-danger">El campo fecha fin es obligatorio</span> @enderror
+                                @error('f_fin') <span class="text-danger">El campo fecha término es obligatorio</span> @enderror
                             @endif
 
                            {{-- <input type="date" min="2022-09-01" max="2023-02-28" name="f_fin" class="form-control" placeholder="DD/MM/YYYY" value="{{old('f_fin') ?? ''}}">

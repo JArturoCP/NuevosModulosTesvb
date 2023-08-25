@@ -16,7 +16,7 @@
                             <span
                                 class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</span>
                         </div>
-                        <div class="text-md  text-primary mb-1">Fecha Termino:
+                        <div class="text-md  text-primary mb-1">Fecha Término:
                             <span
                                 class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($protocolo->f_fin))}}</span>
                         </div>
