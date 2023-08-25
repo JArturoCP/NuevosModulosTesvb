@@ -190,34 +190,33 @@ class InvProtocoloController extends Controller
             $periodo_en_curso = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
             $investigador = Auth::user()->investigador($periodo_en_curso->id_periodo)->first();
 
-            $mes_actual = date('m');
-            $anio_actual = date('Y');
+            $f_inicio = $request->input('f_inicio');
+            $mes_anio = date('m-Y', strtotime($f_inicio));
 
-            $ultimo_consecutivo = InvProtocolo::where('clave_registro', 'LIKE', "INVES-{$mes_actual}-{$anio_actual}-%")
+            $ultimo_consecutivo = InvProtocolo::where('clave_registro', 'LIKE', "INVES-{$mes_anio}-%")
                 ->max('clave_registro');
 
-            // Obtener el número de consecutivo del último registro
             $consecutivo = intval(substr($ultimo_consecutivo, -3)) + 1;
 
-            $clave_registro = "INVES-{$mes_actual}-{$anio_actual}-" . str_pad($consecutivo, 3, '0', STR_PAD_LEFT);
+            $clave_registro = "INVES-{$mes_anio}-" . str_pad($consecutivo, 3, '0', STR_PAD_LEFT);
 
-            $request->request->add([
+            $request->merge([
                 'id_convocatoria' => $convocatoria->id_convocatoria,
                 'id_investigador' => $investigador->id_investigador,
                 'estado' => 1,
                 'clave_registro' => $clave_registro
             ]);
 
-            $datosProtocolos = request()->except(['_token', 'mode']);
+            $datosProtocolos = $request->except(['_token', 'mode']);
 
             $nuevo_protocolo = InvProtocolo::create($datosProtocolos);
-
 
             Toastr::success('El Protocolo se ha registrado correctamente', 'Exito');
         }
 
         return redirect()->route('investigacion-g-protocolo.index');
     }
+
 
     /**
      * Display the specified resource.
