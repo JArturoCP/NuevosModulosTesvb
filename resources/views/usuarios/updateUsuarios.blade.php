@@ -8,7 +8,7 @@
         <div class="w3-card-4 " style="width:100%;">
             <header class="w3-container" style="background-color: #1a386a">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <h1 style="color:white;font-size: 1.75rem;">Actulizar Usuario</h1>
+                    <h1 style="color:white;font-size: 1.75rem;">Actualizar Usuario</h1>
                     <button onclick="window.history.back()" class="btn btn-secondary">Regresar</button>
                 </div>
             </header>
