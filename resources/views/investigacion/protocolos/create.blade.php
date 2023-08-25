@@ -48,7 +48,7 @@
                             --}}
                         </div>
                         <div class="col-6 mt-2">
-                            <label for="date"> Fecha Fin<small class="text-danger">*</small> </label>
+                            <label for="date"> Fecha de término<small class="text-danger">*</small> </label>
                             <select class="form-control" name="f_fin" aria-label="Default select example" value="{{old('f_fin') ?? ''}}">
                                 <option value="" selected disabled>Selecciona una Fecha de Termino</option>
 
@@ -67,7 +67,7 @@
                             --}}
                         </div>
                         <div class="col-12 mt-2">
-                            <label for="date">Linea<small class="text-danger">*</small> </label>
+                            <label for="date">Línea<small class="text-danger">*</small> </label>
                             <select class="form-control" name="id_linea" aria-label="Default select example" value="{{old('id_linea') ?? ''}}">
                                 <option value="" selected disable>Selecciona Una Línea</option>
                                 @foreach($datosLineas as $lineas)
