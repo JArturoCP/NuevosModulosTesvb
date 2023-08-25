@@ -249,40 +249,6 @@
         document.body.appendChild(palomita);
     });
 --}}
-
-        $('.enviar-a-evaluacion').submit(function (e) {
-            e.preventDefault();
-            Swal.fire({
-                title: '¿Esta seguro de enviar su protocolo a evaluacion?',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Enviar'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    this.submit();
-                }
-            })
-        });
-        $('.reactivar').submit(function (e) {
-            e.preventDefault();
-            Swal.fire({
-                title: '¿Esta seguro de Reenviar su protocolo?',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Reactivar'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    this.submit();
-                }
-            })
-        });
-
-
-
         $(function () {
 
             const $modal_protocolo = $('#modal-protocolo');
