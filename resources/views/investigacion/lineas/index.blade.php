@@ -23,7 +23,7 @@
         <thead>
             <tr>
                 <th class="text-center">#</th>
-                <th>Clave de la Linea</th>
+                <th>Clave de la Línea</th>
                 <th>Descripción de la Línea</th>
                 <th class="text-center">Carrera</th>
                 <th class="text-center">Acciones</th>

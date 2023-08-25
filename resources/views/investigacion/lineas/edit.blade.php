@@ -15,7 +15,7 @@
                     <div class="modal-body p-4">
                         <div class="row">
                             <div class="col-11">
-                                <label for="cclave_linea">Clave de la Linea<small class="text-danger">*</small> </label>
+                                <label for="cclave_linea">Clave de la Línea<small class="text-danger">*</small> </label>
                                 {{ csrf_field() }}
                                 {{ method_field('PATCH') }}
                                 <input type="text" name="clave_linea" value="{{$linea->clave_linea}}" class="form-control" placeholder="Escribe el texto">

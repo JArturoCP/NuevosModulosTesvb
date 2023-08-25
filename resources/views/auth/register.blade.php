@@ -26,7 +26,7 @@
                             @csrf
 
                             <div class="form-group row">
-                                <label for="name" class="col-md-4 col-form-label text-md-right">{{ __('Nombre') }} <small class="text-danger">*</small></label>
+                                <label for="name" class="col-md-4 col-form-label text-md-right" style="margin-bottom: 10px">{{ __('Nombre') }} <small class="text-danger">*</small></label>
 
                                 <div class="col-md-7">
                                     <input id="name" type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus>
@@ -40,7 +40,7 @@
                             </div>
 
                             <div class="form-group row">
-                                <label for="email" class="col-md-4 col-form-label text-md-right">{{ __('Correo Electrónico') }}<small class="text-danger">*</small></label>
+                                <label for="email" class="col-md-4 col-form-label text-md-right" style="margin-bottom: 10px">{{ __('Correo Electrónico') }}<small class="text-danger">*</small></label>
 
                                 <div class="col-md-7">
                                     <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email">
@@ -54,10 +54,10 @@
                             </div>
 
                             <div class="form-group row">
-                                <label for="password" class="col-md-4 col-form-label text-md-right">{{ __('Contraseña') }}<small class="text-danger">*</small></label>
+                                <label for="password" class="col-md-4 col-form-label text-md-right" style="margin-bottom: 10px">{{ __('Contraseña') }}<small class="text-danger">*</small></label>
 
                                 <div class="col-md-7">
-                                    <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password">
+                                    <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password" style="margin-bottom: 10px">
 
                                     @error('password')
                                         <span class="invalid-feedback" role="alert">
