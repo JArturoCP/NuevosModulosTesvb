@@ -39,7 +39,9 @@
 
 
                                     <tr>
-                                    <td>{{$investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados'}}</td>
+                                    <td>
+                                        {{$investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados'}}</td>
+
                                     <td>Colaborador</td>
                                     <td>
                                         {{--@if(($protocolo->asignacionEvaluacion == null && $investigador->id_rol != 3) || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
@@ -87,7 +89,8 @@
                                         </td>
                                     </tr>
                                 @endforeach
-                                {{--@foreach($protocolo->investigadoresExternos as $investigador)
+
+                                @foreach($protocolo->investigadoresExternos as $investigador)
                                 <tr>
                                     <td>{{$investigador->nombre ?? 'Sin datos registrados'}}</td>
                                     <td>Externo</td>
@@ -103,7 +106,7 @@
                                         @endif
                                     </td>
                                 </tr>
-                                @endforeach--}}
+                                @endforeach
                             </tbody>
                         </table>
                     </div>

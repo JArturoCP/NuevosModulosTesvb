@@ -54,6 +54,7 @@
 
                     <div class="row content-wrapper">
                     @foreach($proyectoCapura as $protocolo)
+
                         @include("investigacion.protocolos.protocolo")
                     @endforeach
                     </div>
