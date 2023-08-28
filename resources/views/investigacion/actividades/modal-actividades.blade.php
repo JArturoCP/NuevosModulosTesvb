@@ -62,6 +62,7 @@
                                                         </button>
                                                         @include("investigacion.actividades.edit",['mes'=>$mes])
                                                     </div>
+                                                    --}}
                                                     <div class="m-2">
                                                         @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                                                             @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 6 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==7 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==2)
@@ -77,7 +78,7 @@
                                                 </div>
                                             @endif
 
-                                        </td>--}}
+                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>

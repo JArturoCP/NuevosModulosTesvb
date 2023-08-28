@@ -132,7 +132,6 @@
             Swal.fire({
                 title: '¿Esta seguro de eliminar este registro?',
                 icon: 'warning',
-                iconColor:'#d33',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
                 cancelButtonColor: '#d33',
