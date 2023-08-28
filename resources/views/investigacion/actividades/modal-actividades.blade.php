@@ -23,10 +23,10 @@
                                     <th class="text-center">Monto Solicitado</th>
                                     <th class="text-center">Evidencia Comprobatoria</th>
                                     <th class="text-center">Colaboración</th>
-                                    {{--<th class="text-center">
+                                    <th class="text-center">
                                         @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                                             Acciones</th>
-                                        @endif--}}
+                                        @endif
 
                                 </tr>
                             </thead>
