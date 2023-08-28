@@ -41,7 +41,6 @@
     <div class="tab-content">
 
         @if($convocatoria!=null)
-            @if($convocatoria->id_estado==1||$convocatoria->id_estado==3)
                 <div class="tab-pane container active" id="tabRegistroProtocolo">
 
                     <div class="col-sm-12 col-md-12 text-right mb-2">
@@ -59,7 +58,6 @@
                     @endforeach
                     </div>
                 </div>
-            @endif
         @endif
 
 
