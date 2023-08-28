@@ -13,11 +13,15 @@
                     {{ csrf_field() }}
                     <button type="submit" class="btn text-info dropdown-item" title="Descargar"><i class="far fa-file-pdf"></i>Descargar</button>
                 </form>
+
+                
+                @if(isset($statusEdit)?$statusEdit:true)
                 <form  method="POST" action="{{ route('investigacion-g-documento.destroy', $propietario->documento->id_documento) }}" class="eliminar-documento">
                     {{ csrf_field() }}
                     {{ method_field('DELETE') }}
                     <button type="submit" class="btn text-danger dropdown-item" title="Eliminar"><i class="fas fa-trash-alt"></i>  Eliminar</button>
                 </form>
+                @endif
             </div>
         </div>
 
@@ -97,7 +101,7 @@
                 }
             }
         }
-        $('.dropdown-toggle').dropdown()
+        //$('.dropdown-toggle').dropdown()
     </script>
 @endpush
 

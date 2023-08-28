@@ -130,11 +130,13 @@
             Swal.fire({
                 title: '¿Esta seguro de eliminar este registro?',
                 icon: 'warning',
+                iconColor:'#d33',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
                 cancelButtonColor: '#d33',
                 confirmButtonText: 'Eliminar',
                 cancelButtonText: 'Cancelar'
+
             }).then((result) => {
                 if (result.isConfirmed) {
                     this.submit();
@@ -162,7 +164,7 @@
         $('.eliminar-documento').submit(function (e) {
             e.preventDefault();
             Swal.fire({
-                title: '¿Esta seguro de eliminar este documento?',
+                title: '¿Esta seguro de eliminar?',
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
@@ -179,7 +181,7 @@
         $('.eliminar-investigador').submit(function (e) {
             e.preventDefault();
             Swal.fire({
-                title: '¿Esta seguro de eliminar este documento?',
+                title: '¿Esta seguro de eliminar?',
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
@@ -196,7 +198,7 @@
         $('.eliminar-investigador-externo').submit(function (e) {
             e.preventDefault();
             Swal.fire({
-                title: '¿Esta seguro de eliminar este documento?',
+                title: '¿Esta seguro de eliminar?',
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
