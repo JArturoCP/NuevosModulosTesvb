@@ -40,7 +40,7 @@
                                         <td class="text-center">$ {{ $actividad->monto_solicitado }}.00</td>
                                         <td class="text-center"> {{ $actividad->etiqueta}}</td>
                                         <td class="text-center">{{$actividad->colaboracion==1?"Si":"No"}}</td>
-                                        <td>{{--
+                                        <td>
                                             @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                                                 <div class="row justify-content-center">
                                                         <div class="m-2 ">
@@ -62,7 +62,7 @@
                                                         </button>
                                                         @include("investigacion.actividades.edit",['mes'=>$mes])
                                                     </div>
-                                                    --}}
+
                                                     <div class="m-2">
                                                         @if($protocolo->asignacionEvaluacion && $protocolo->asignacionEvaluacion->evaluacion)
                                                             @if($protocolo->asignacionEvaluacion->evaluacion->id_resultado == 6 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==7 || $protocolo->asignacionEvaluacion->evaluacion->id_resultado==2)
@@ -74,6 +74,8 @@
                                                             @endif
                                                         @endif
                                                     </div>
+                                            @endif
+                                                </div>
 
 
 
