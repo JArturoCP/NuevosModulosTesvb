@@ -69,7 +69,7 @@
                                                                 <form action="{{route('investigacion-g-actividad.destroy',$actividad->id_actividad)}}" method="POST" class="eliminar-actividad">
                                                                     @csrf
                                                                     @method('DELETE')
-                                                                    <button type="submit" class="btn btn-danger btn-sm " title="Eliminar"><i class="fas fa-trash-alt"></i></button>
+                                                                    <button type="submit" class="btn btn-danger btn-sm " title="Eliminar"><i class="fas fa-trash-alt"></i>Eliminar</button>
                                                                 </form>
                                                             @endif
                                                         @endif
