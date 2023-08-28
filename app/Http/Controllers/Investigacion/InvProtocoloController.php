@@ -42,6 +42,8 @@ class InvProtocoloController extends Controller
         $this->middleware('permission:Crear-Protocolo', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Protocolo', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Protocolo', ['only' => ['destroy']]);
+
+
     }
 
 

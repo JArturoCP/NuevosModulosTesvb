@@ -23,6 +23,8 @@ class InvProtProdController extends Controller
         $this->middleware('permission:Crear-Protprod', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Protprod', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Protprod', ['only' => ['destroy']]);
+
+
     }
     public function index()
     {

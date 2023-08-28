@@ -57,7 +57,7 @@
                        title="Investigadores" class="btn btn-warning position-relative mx-1">
                         <i class="fas fa-users text-light">
 
-                            @if($protocolo->investigadorColaborador->count() == 0 )
+                            @if($protocolo->investigadorestudiante->count() == 0 )
                                 <span
                                     class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
                             @endif
