@@ -107,6 +107,9 @@ class LoginController extends Controller
         $docente = GnralPersonal::where('tipo_usuario',$user->id)->first();
 
 
+            if ($docente == null)
+                abort(404, 'Not found');
+
         $idCarrera = Gnra_Jefes_Periodos::where('id_periodo', $this->verificarPeriodo())
             ->where('id_personal', $docente->id_personal)
             ->value('id_carrera');

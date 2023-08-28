@@ -42,6 +42,8 @@ class InvProtocoloController extends Controller
         $this->middleware('permission:Crear-Protocolo', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Protocolo', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Protocolo', ['only' => ['destroy']]);
+
+
     }
 
 
@@ -94,6 +96,9 @@ class InvProtocoloController extends Controller
             ->where('tipo_usuario', 1)
             ->whereDate('users.created_at', '>=', $now->copy()->subYears(5))
             ->whereDate('users.created_at', '<', $now)
+            ->whereNotNull("gnral_alumnos.nombre")
+            ->whereNotNull("gnral_alumnos.apaterno")
+            ->whereNotNull("gnral_alumnos.amaterno")
             ->selectRaw("users.id as value, CONCAT(gnral_alumnos.nombre, ' ', gnral_alumnos.apaterno, ' ', gnral_alumnos.amaterno) as label")
             ->get();
 
@@ -103,6 +108,7 @@ class InvProtocoloController extends Controller
         // dd($usuarios_alumnos);
         $usuarios_docentes = User::join('gnral_personales','users.id','gnral_personales.tipo_usuario')
             ->where('users.tipo_usuario',2)
+            ->whereNotNull("gnral_personales.nombre")
             ->select('users.id as value',"gnral_personales.nombre as label")
             ->get(); //Usuarios docentes
        // dd($usuarios_docentes);

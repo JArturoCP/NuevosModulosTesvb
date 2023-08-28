@@ -160,7 +160,7 @@
 
         });
 
-        //console.log(datasrcDocente);
+        console.log(datasrcDocente);
 
         const input_docente{{$protocolo->id_protocolo}} = new Autocomplete(document.getElementById('inputIdDocente{{$protocolo->id_protocolo}}'), {
             onSelectItem: ({label, value}) => {
