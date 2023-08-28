@@ -40,7 +40,7 @@
                                         <td class="text-center">$ {{ $actividad->monto_solicitado }}.00</td>
                                         <td class="text-center"> {{ $actividad->etiqueta}}</td>
                                         <td class="text-center">{{$actividad->colaboracion==1?"Si":"No"}}</td>
-                                       {{-- <td>
+                                        <td>{{--
                                             @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
                                                 <div class="row justify-content-center">
                                                         <div class="m-2 ">
@@ -75,8 +75,8 @@
                                                         @endif
                                                     </div>
 
-                                                </div>
-                                            @endif
+
+
 
                                         </td>
                                     </tr>
