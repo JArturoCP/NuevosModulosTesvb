@@ -25,11 +25,11 @@
 
     <ul class="nav nav-pills">
         @if($convocatoria!=null)
-            @if($convocatoria->id_estado==1||$convocatoria->id_estado==3)
+           {{--@if($convocatoria->id_estado==1||$convocatoria->id_estado==3) --}}
                 <li class="nav-item">
                     <a class="nav-link active" data-toggle="pill" href="#tabRegistroProtocolo">Captura de protocolos</a>
                 </li>
-            @endif
+            {{--@endif--}}
         @endif
 
         <li class="nav-item">
