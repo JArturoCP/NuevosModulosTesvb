@@ -169,6 +169,9 @@ class InvActividadController extends Controller
                 $pdf->Cell(34, $setY, $actividad->monto_solicitado, 1, 0, 'C');
                 $pdf->setY($pdf->getY()+$setY-5);
                 $index++;
+
+                if($pdf->getY()>=260)
+                    $pdf->AddPage();
             }
 
             $pdf->Ln(20);
@@ -212,6 +215,9 @@ class InvActividadController extends Controller
                     }
                     $pdf->setY($pdf->getY() + $setY - 5);
                     $index++;
+
+                    if($pdf->getY()>=260)
+                        $pdf->AddPage();
                 }
             }
 
