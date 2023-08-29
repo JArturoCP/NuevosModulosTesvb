@@ -97,6 +97,7 @@ class InvAsignacionProtocoloController extends Controller
         $request->validate([
             'id_investigador' => 'required'
         ]);
+        dd($request->validate());
 
         if($inv->id_investigador == $request->id_investigador){
             InvAsignaeva::create([
@@ -106,7 +107,7 @@ class InvAsignacionProtocoloController extends Controller
             ]);
             Toastr::success('El protocolo ha sido asignado correctamente','Exito');
 
-        }
+        }//Aqui nos muestra un error en la validacion del combobox
         else{
             Toastr::warning('El registro no puede ser completado, el responsable del proyecto no puede ser el revision');
         }
