@@ -166,9 +166,12 @@ class InvActividadController extends Controller
                     $i==$actividad->mes&&$actividad->colaboracion==1?$pdf->setFillColor(135,180,61):$pdf->setFillColor(255,255,255);
                     $pdf->Cell(9, $setY, ($i==$actividad->mes?'X':''), 1, 0, 'C',$i==$actividad->mes&&$actividad->colaboracion==1);
                 }
-                $pdf->Cell(34, $setY, $actividad->monto_solicitado, 1, 0, 'C');
+                $pdf->Cell(34, $setY, $actividad->monto_solicitado.$pdf->getY(), 1, 0, 'C');
                 $pdf->setY($pdf->getY()+$setY-5);
                 $index++;
+
+                if($pdf->getY()>=260)
+                    $pdf->AddPage();
             }
 
             $pdf->Ln(20);
@@ -212,6 +215,9 @@ class InvActividadController extends Controller
                     }
                     $pdf->setY($pdf->getY() + $setY - 5);
                     $index++;
+
+                    if($pdf->getY()>=260)
+                        $pdf->AddPage();
                 }
             }
 

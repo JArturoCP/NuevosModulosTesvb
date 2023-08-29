@@ -27,7 +27,7 @@
 @endphp
 
 <div class="col-sm-12 col-md-12 text-right mb-2">
-        <a href="{{ route('investigacion-g-pdf.protocolo', $protocolo->id_protocolo) }}" class="btn {{$count_act==0 ? 'btn-danger':($count_act==(count($actividades_por_mes))?'btn-success':'btn-warning')}} position-relative" >
+        <a target="_blank" href="{{ route('investigacion-g-pdf.protocolo', $protocolo->id_protocolo) }}" class="btn {{$count_act==0 ? 'btn-danger':($count_act==(count($actividades_por_mes))?'btn-success':'btn-warning')}} position-relative" >
             <i class="material-icons" title="Imprimir PDF">Exportar en PDF  <i class="far fa-file-pdf"></i></i>
         </a>
 </div>
