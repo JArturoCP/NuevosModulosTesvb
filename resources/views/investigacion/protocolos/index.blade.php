@@ -25,11 +25,11 @@
 
     <ul class="nav nav-pills">
         @if($convocatoria!=null)
-            @if($convocatoria->id_estado==1||$convocatoria->id_estado==3)
+           {{--@if($convocatoria->id_estado==1||$convocatoria->id_estado==3) --}}
                 <li class="nav-item">
                     <a class="nav-link active" data-toggle="pill" href="#tabRegistroProtocolo">Captura de protocolos</a>
                 </li>
-            @endif
+            {{--@endif--}}
         @endif
 
         <li class="nav-item">
@@ -41,7 +41,7 @@
     <div class="tab-content">
 
         @if($convocatoria!=null)
-            @if($convocatoria->id_estado==1||$convocatoria->id_estado==3)
+            {{--@if($convocatoria->id_estado==1||$convocatoria->id_estado==3) --}}
                 <div class="tab-pane container active" id="tabRegistroProtocolo">
 
                     <div class="col-sm-12 col-md-12 text-right mb-2">
@@ -59,7 +59,7 @@
                     @endforeach
                     </div>
                 </div>
-            @endif
+            {{--@endif--}}
         @endif
 
 
@@ -132,13 +132,11 @@
             Swal.fire({
                 title: '¿Esta seguro de eliminar este registro?',
                 icon: 'warning',
-                iconColor:'#d33',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
                 cancelButtonColor: '#d33',
                 confirmButtonText: 'Eliminar',
                 cancelButtonText: 'Cancelar'
-
             }).then((result) => {
                 if (result.isConfirmed) {
                     this.submit();
@@ -166,7 +164,7 @@
         $('.eliminar-documento').submit(function (e) {
             e.preventDefault();
             Swal.fire({
-                title: '¿Esta seguro de eliminar?',
+                title: '¿Esta seguro de eliminar este documento?',
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
@@ -183,7 +181,7 @@
         $('.eliminar-investigador').submit(function (e) {
             e.preventDefault();
             Swal.fire({
-                title: '¿Esta seguro de eliminar?',
+                title: '¿Esta seguro de eliminar este documento?',
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',
@@ -200,7 +198,7 @@
         $('.eliminar-investigador-externo').submit(function (e) {
             e.preventDefault();
             Swal.fire({
-                title: '¿Esta seguro de eliminar?',
+                title: '¿Esta seguro de eliminar este documento?',
                 icon: 'warning',
                 showCancelButton: true,
                 confirmButtonColor: '#3085d6',

@@ -26,9 +26,7 @@
                         @endforeach
                         <option value="0">Solicitar aprobación para nuevo producto</option>
                     </select>
-                    @if(old("mode")=='producto-esperado-create')
-                        @error('id_productose') <span class="text-danger">{{ $message }}</span> @enderror
-                    @endif
+
 
 
                     <div id="contentActividad{{$protocolo->id_protocolo}}"  style="display: none">
