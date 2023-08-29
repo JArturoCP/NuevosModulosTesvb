@@ -112,7 +112,7 @@
                     </form>
 
                     @endif
-                    @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorColaborador->count() != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && $protocolo->estado==1)
+                    @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && $protocolo->estado==1)
                         <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">
                             @csrf
                             @method("patch")
@@ -121,7 +121,7 @@
                         </form>
                     @endif
 
-                </div>
+                   </div>
 
             </div>
         </div>

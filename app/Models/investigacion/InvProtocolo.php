@@ -57,9 +57,14 @@ class InvProtocolo extends Model
 
     public function asignacionEvaluacion()
     {
+       // return $this->id_protocolo;
         return $this->morphOne(InvAsignaeva::class, 'propietario');
     }
-
+    public function getEvaluador(){
+     return InvEvaluacion::where("id_protocolo",$this->id_protocolo)
+         ->orderBy("fecha",'desc')
+         ->first();
+    }
     public function convocatoria(){
         return $this->belongsTo(InvConvocatoria::class, 'id_convocatoria');
     }

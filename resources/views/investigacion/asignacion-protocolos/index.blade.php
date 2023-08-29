@@ -41,70 +41,34 @@
             <div class="row pt-5">
                 @foreach($protocolos as $protocolo)
 
-                        @if($protocolo->asignacionEvaluacion == true)
+                        {{---}}@if($protocolo->asignacionEvaluacion == true)--}}
 
                         <div class="col-4 " >
                             <div class="card " >
                                 <div class="card-header">
                                     <h5 class="text-primary">{{$protocolo->titulo}}</h5>
-                                    <div class="text-right">
-                                        @if($protocolo->asignacionEvaluacion == true)
-                                            <h5><span class="h2 p-2 text-white badge bg-success">Asignado</span></h5>
-                                        @else
-                                            <h5><span class="h2 p-2 text-white badge bg-secondary">Sin Asignar</span></h5>
-                                        @endif
-
-                                    </div>
                                 </div>
                                 <div class="card-body">
+
                                     <meta http-equiv="Content-type" content="text/html; charset=utf-8" />
                                     <b>Línea</b><p>{{$protocolo->linea->descripcion_l}}</p>
                                     <b>Fecha inicio</b><p>{{ucwords($protocolo->f_inicio->formatLocalized('%A %d %B %Y'))}}</p>
                                     <b>Fecha termino</b><p>{{ucwords($protocolo->f_fin->formatLocalized('%A %d %B %Y'))}}</p>
                                     <b>Investigador responsable</b><p>{{$protocolo->investigadorResponsable->user->name ?? 'Sin datos registrados'}}</p>
-                                    @if($protocolo->asginaEvaluacion)+++++
-                                  {{--  @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado ==1 ))--}}
-                                        <form action="{{route('investigacion-jd-asignacionprot.store')}}" method="POST">
-                                            @csrf
-                                            <input type="hidden" class="id_investigador" name="id_investigador">
+                                    <b>Encargado de la Revisión</b><p>{{$protocolo->getEvaluador()->getInvestigador->investigador->user->gnralPersonal->nombre ?? 'Sin registros'}}</p>
 
-                                            <input type="hidden" name="id_protocolo" value="{{$protocolo->id_protocolo}}">
-                                            {{-- <select class="form-control" name="id_investigador" id="inputIdInvestigador" data-style="btn-primary">
-                                                 <option selected  disabled> Seleccione Una Opción </option>
-                                                 @foreach($investigadores as $investigador)
-                                                     <option value="{{$investigador->id_investigador}}"> {{$investigador->user->informacionPersonal->nombre ??'Sin datos'}} </option>
-                                                 @endforeach
-                                             </select>--}}
-
-                                             <input  id="id_investigador"  name="id_investigador" class="form-control" placeholder="Buscar" type="text"></input>
-
-                                            @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
-
-                                            <button type="submit" class="btn btn-primary mt-3 mr-2 float-right">
-                                                <span class="text ">Asignar</span>
-                                            </button>
-
-                                        </form>
-                                    @else
-                                        @foreach ($investigadores as $investigador)
-                                            @if ($protocolo->asignacionEvaluacion == true)
-                                                @if($protocolo->asignacionEvaluacion->id_investigador==$investigador->id_investigador)
-                                                    <b>Encargado de la Revisión</b><p>{{$investigador->investigador->user->name ?? 'Sin registros'}}</p>
-                                                @endif
-                                            @endif
-                                        @endforeach
                                         <div>
                                             <a href="#" data-toggle = "modal" data-target = "#exampleModalCenter-{{$protocolo->id_protocolo}}" title="Info Evaluador" class="btn btn-secondary position-relative mx-1">
                                                 <i class="fas fa-user-cog"></i>
                                             </a>
                                         </div>
-                                    @endif
+
                                 </div>
                             </div>
                         </div>
-                        @endif
+                      {{--- @endif--}}
 
-                @endforeach
+                        @endforeach
 
             </div>
         </div>
@@ -118,21 +82,15 @@
                 </div>
             @endif
             <div class="row pt-5">
+
                 @foreach($SinAsignar as $protocoloe)
                     <div class="col-4" >
                         {{--@if($protocolo->asignacionEvaluacion == null)--}}
                         <div class="card " >
                             <div class="card-header">
                                 <h5 class="text-primary">{{$protocoloe->titulo}}</h5>
-
                                 <div class="text-right">
-                                    @if($protocoloe->asignacionEvaluacion == true)
-                                        <h5><span class="h2 p-2 text-white badge bg-success">Asignado</span></h5>
-                                    @else
                                         <h5><span class="h2 p-2 text-white badge bg-secondary">Sin Asignar</span></h5>
-
-                                    @endif
-
                                 </div>
                             </div>
                             <div class="card-body">
@@ -143,68 +101,26 @@
 
 
 
-                                @if($protocoloe->asignacionEvaluacion == null || ($protocoloe->asignacionEvaluacion->evaluacion && $protocoloe->asignacionEvaluacion->evaluacion->id_resultado == 2 ))
-                                    @if($protocoloe->productosEsperados->count() == 0)
-                                        <h5><span class="h2 p-2 text-white badge bg-danger">Faltan Productos Esperados</span></h5>
-                                    @else
+                                <form action="{{route('investigacion-jd-asignacionprot.store')}}" method="POST">
+                                    @csrf
+                                    <input type="hidden" class="id_investigador" name="id_investigador">
 
-                                        @if($protocoloe->investigadores->count() == 0 )
-                                            <h5><span class="h2 p-2 text-white badge bg-danger">No Existen Investigadores</span></h5>
-                                        @else
-                                            @if($protocoloe->documento == null)
-                                                <h5><span class="h2 p-2 text-white badge bg-danger">Falta Documento Del Protocolo</span></h5>
-                                            @else
-                                                <form action="{{route('investigacion-jd-asignacionprot.store')}}" method="POST">
-                                            @csrf
-                                            <input type="hidden" class="id_investigador" name="id_investigador">
+                                    <input type="hidden" name="id_protocolo" value="{{$protocoloe->id_protocolo}}">
+                                    <b>Encargado de la Revisión</b>
 
-                                            <input type="hidden" name="id_protocolo" value="{{$protocoloe->id_protocolo}}">
-                                            {{--<select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
-                                                <option selected  disabled> Seleccione un Encargado </option>
-                                                @foreach($investigadores as $investigador)
-                                                    <option value="{{$investigador->id_usuario}}"> {{$investigador->id_usuario ??'Sin Datos'}} </option>
-                                                @endforeach
-                                            </select>--}}
-                                                    {{--@dd($protocolo->actividadesPorMesesRegistradas)--}}
-                                                    @if($protocoloe->productosEsperados->count() == 0&&$protocolo->investigadores->count() == 0&&$protocolo->documento == null)
-                                                        <h5><span class="h2 p-2 text-white badge bg-danger">No se ha completado el registro</span></h5>
-                                                    @elseif($protocoloe->actividadesPorMesesRegistradas==false)
-                                                        <h5><span class="h2 p-2 text-white badge bg-danger">No se ha completado el registro</span></h5>
-                                                    @else
-<!--                                                        <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>-->
-                                                        <b>Encargado de la Revisión</b>
-                                                        <input   name="id_investigador2" class="form-control inputIdInvestigador"  placeholder="Buscar" type="text"></input>
+                                    <select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
+                                        <option selected  disabled> Seleccione un Encargado </option>
+                                        @foreach($investigadores as $investigador)
+                                            <option value="{{$investigador->id_comite}}"> {{$investigador->nombre ??'Sin Datos'}} </option>
+                                        @endforeach
+                                    </select>
+                                        <!--                                                        <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>-->
+                                        @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
 
-                                                        @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
-
-                                                        <button type="submit" class="btn btn-primary mt-3 mr-2 float-right">
-                                                            <span class="text ">Asignar</span>
-                                                        </button>
-                                                    @endif
-
-
-                                        </form>
-                                            @endif
-                                        @endif
-                                    @endif
-                                @else
-                                    @foreach ($investigadores as $investigador)
-                                        {{--dd($investigador)--}}
-                                        @if ($protocoloe->asignacionEvaluacion == true)
-                                            {{--dd($protocoloe->asignacionEvaluacion->id_investigador==$investigador->id_investigador)--}}
-                                            @if($protocoloe->asignacionEvaluacion->id_investigador==$investigador->id_investigador)
-                                                {{--dd($investigador->user->informacionPersonal)--}}
-                                                {{--$investigador->user->informacionPersonal->nombre--}}
-                                                <b>Encargado de la Revisión</b><p>{{ $investigador->investigador->user->name}}</p>
-                                            @endif
-                                        @endif
-                                    @endforeach
-                                    <div>
-                                        <a href="#" data-toggle = "modal" data-target = "#exampleModalCenter-{{$protocoloe->id_protocolo}}" title="Info Evaluador" class="btn btn-secondary position-relative mx-1">
-                                            <i class="fas fa-user-cog"></i>
-                                        </a>
-                                    </div>
-                                @endif
+                                        <button type="submit" class="btn btn-primary mt-3 mr-2 float-right">
+                                            <span class="text ">Asignar</span>
+                                        </button>
+                                </form>
                             </div>
                         </div>
                         {{--@endif--}}
@@ -229,8 +145,14 @@
                         <p class="text-primary">{{date("d-m-Y",strtotime($protocolo->f_inicio))}} al {{date("d-m-Y",strtotime($protocolo->f_fin))}}</p>
                         <table class="table table-striped mb-0">
                             <tbody>
-                            <tr>Evaluador
-                                @foreach($investigadores as $investigador)
+                            <tr>
+                                <td>
+                                   Evaluador
+                                </td>
+                                <td>
+                                {{$protocolo->getEvaluador()->getInvestigador->investigador->user->gnralPersonal->nombre}}
+                                </td>
+                                {{--
                                     @if ($protocolo->asignacionEvaluacion == true)
                                         @if($protocolo->asignacionEvaluacion->id_investigador==$investigador->id_investigador)
                                             <td>{{$investigador->investigador->user->name??"Sin existencia"}}</td>
@@ -238,9 +160,8 @@
                                             @break
                                         @endif
                                     @endif
-                                @endforeach
+                                    ---}}
                             </tr>
-
                             </tbody>
                         </table>
                         <table class="table table-striped mb-0">
@@ -248,7 +169,7 @@
 
                             <tr>Protocolos Asignados
                                 <td>Numero de Protocolos</td>
-                                <td>{{count($investigador->asignacionEvaluacion) ?? 'Sin Datos Registrados'}}</td>
+                                <td>{{$protocolo->getEvaluador()->countProtocolos()}}</td>
                             </tr>
 
                             </tbody>

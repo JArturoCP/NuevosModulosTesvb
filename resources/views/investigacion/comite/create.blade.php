@@ -74,7 +74,7 @@
 </div>
 @push("scripts")
 <script type="text/javascript">
-    var datasrcInvestigador  ={!!$investigadores!!};
+    var datarscInvestigador  ={!!$investigadores!!};
 
     //console.log(datasrcInvestigador);
     const input_Investigador = new Autocomplete(document.getElementById('inputIdInvestigador'), {

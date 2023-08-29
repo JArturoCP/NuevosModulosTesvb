@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Investigacion;
 use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvComite;
+use App\Models\investigacion\InvEvaluacion;
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvAsignaeva;
 use App\Models\investigacion\InvInvestigador;
@@ -27,7 +28,10 @@ class InvAsignacionProtocoloController extends Controller
 
         //$comite = InvInvestigador::where('id_rol','2')->get();
         //$comite_count = $comite->asignacionEvaluacion->count();
-        $protocolos = InvProtocolo::join("inv_asignaeva","inv_asignaeva.propietario_id","=","inv_protocolos.id_protocolo")//propietario_id=id_protocolo
+
+        $protocolos= InvProtocolo::where("estado",3)
+           // ->get();
+        //$protocolos = InvProtocolo::join("inv_asignaeva","inv_asignaeva.propietario_id","=","inv_protocolos.id_protocolo")//propietario_id=id_protocolo
 
         //join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
 
@@ -35,6 +39,7 @@ class InvAsignacionProtocoloController extends Controller
         //->where("users.id",auth()->user()->id)
         ->select("inv_protocolos.*")
             ->get();
+
         //$protocolos = InvProtocolo::all();
         $SinAsignar= InvProtocolo::whereNotIn("id_protocolo",InvAsignaeva::all()->pluck("propietario_id"))//propietario_id=id_protocolo
 
@@ -42,11 +47,16 @@ class InvAsignacionProtocoloController extends Controller
 
         //->join("users","inv_investigadores.id_usuario","users.id")
         //->where("users.id",auth()->user()->id)
+            ->where("inv_protocolos.estado",2)
         ->select("inv_protocolos.*")
             ->get();
 
-        //dd($protocolos)
-        $investigadores = InvComite::where('vigencia_fin','>=', now())->get();
+
+        $investigadores = InvComite::where('vigencia_fin','>=', now())
+            ->join('inv_investigadores','inv_investigadores.id_investigador','inv_comite.id_investigador')
+            ->join('users','users.id','inv_investigadores.id_usuario')
+            ->join('gnral_personales','gnral_personales.tipo_usuario','users.id')
+            ->get();
         $investi = InvComite::where('vigencia_fin', '>=', now())->first()?? new InvComite();
 
 
@@ -91,19 +101,38 @@ class InvAsignacionProtocoloController extends Controller
      */
     public function store(Request $request)
     {
-        $investi = InvComite::where('vigencia_fin','>=', now())->first();
-        //dd($investigadores);
-        $inv = InvInvestigador::find($investi->investigador)->first();
+       //dd($request->all());
+        $invComite = InvComite::where('vigencia_fin','>=', now())
+            ->where('id_comite',$request->id_investigador)
+            ->first();
+        //dd($invComite);
+        $protocolo=InvProtocolo::where("id_protocolo",$request->id_protocolo)
+            ->where("id_investigador",$invComite->id_investigador)
+            ->count();
+       // dd($protocolo);
+
+        //$inv = InvInvestigador::find($investi->investigador)->first();
         $request->validate([
             'id_investigador' => 'required'
         ]);
 
-        if($inv->id_investigador == $request->id_investigador){
+        if($protocolo==0){
+            InvEvaluacion::create([
+                "id_protocolo"=>$request->id_protocolo,
+                "id_comite"=>$request->id_investigador,
+            ]);
+            $protocolo=InvProtocolo::find($request->id_protocolo);
+            $protocolo->update([
+                "estado"=>3
+                ]);
+
+
+            /*
             InvAsignaeva::create([
                 'propietario_id' => $request->id_protocolo,
                 'propietario_type' => 'App\Models\investigacion\InvProtocolo',
                 'id_investigador' => $request->id_investigador
-            ]);
+            ]);*/
             Toastr::success('El protocolo ha sido asignado correctamente','Exito');
 
         }

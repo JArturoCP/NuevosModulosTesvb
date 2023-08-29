@@ -48,6 +48,7 @@ class InvComiteController extends Controller
     }
     public function index()
     {
+
         $comite_investigacion = InvComite::where('vigencia_fin','>=', now())->get();
         $investigadores = User::join('gnral_personales','users.id','gnral_personales.tipo_usuario')
             ->where('users.tipo_usuario',2)
@@ -203,6 +204,7 @@ class InvComiteController extends Controller
             });
         })->orderBy('created_at', 'desc')->take(10)->get();*/
 
+        dd($protocolos);
 
         return view('investigacion.comite.evaluacion-protocolos',
             ['protocolos' => $protocolos,
