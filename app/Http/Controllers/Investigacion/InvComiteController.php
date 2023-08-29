@@ -52,9 +52,9 @@ class InvComiteController extends Controller
         $investigadores = User::join('gnral_personales','users.id','gnral_personales.tipo_usuario')
             ->join("inv_investigadores","inv_investigadores.id_usuario",'users.id')
             ->where('users.tipo_usuario',2)
-            ->select('users.id as value',"gnral_personales.nombre as label")
+            ->select('inv_investigadores.id_investigador as value',"gnral_personales.nombre as label")
             ->get();
-        dd($investigadores);
+        //dd($investigadores);
         //Usuarios docentes
 
         $periodos = GnralPeriodo::where('fecha_inicio', '<>', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->get();
@@ -88,7 +88,7 @@ class InvComiteController extends Controller
     public function store(Request $request)
     {
 
-        //dd($request->all());
+       // dd($request->all());
         request()->validate(InvComite::$rules);
 
         $comite = InvComite::whereBetween('vigencia_inicio', [$request->vigencia_inicio, $request->vigencia_fin])->orWhereBetween('vigencia_fin',[$request->vigencia_inicio, $request->vigencia_fin])->get();
