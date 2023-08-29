@@ -108,7 +108,7 @@ class InvAsignacionProtocoloController extends Controller
 
         }
         else{
-            Toastr::warning('El registro no puede ser completado, el responsable del proyecto no puede ser el revisior');
+            Toastr::warning('El registro no puede ser completado, el responsable del proyecto no puede ser el revision');
         }
         // dd($request->all());
         return redirect()->back();
