@@ -1,8 +1,13 @@
 <?php
 
 namespace App\Http\Controllers\Investigacion;
+use App\Models\investigacion\InvHoraPropuesta;
+use Brian2694\Toastr\Facades\Toastr;
+use Illuminate\Http\Request;
 
 use App\Http\Controllers\Controller;
+use App\Models\GnralPeriodo;
+use App\Models\investigacion\InvInvestigador;
 use App\Models\investigacion\InvProtocolo;
 
 class InvHorasPropuestasController extends Controller
@@ -16,21 +21,21 @@ class InvHorasPropuestasController extends Controller
     }
     public function index()
     {
-        $investigadores=InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
-            ->join("users","inv_investigadores.id_usuario","users.id")
-            ->where("users.id",auth()->user()->id)
-            ->select("users.*")
+        $periodoVigente=GnralPeriodo::find(session()->get("id_periodo"));
+        //dd($periodoVigente);
+        $investigadores= InvInvestigador::join("inv_protocolos","inv_protocolos.id_investigador","inv_investigadores.id_investigador")
+            ->join("users","users.id","inv_investigadores.id_usuario")
+            ->join("gnral_personales","gnral_personales.tipo_usuario","users.id")
+            ->where("inv_protocolos.estado",5)
+            ->where("inv_protocolos.f_fin",'>',$periodoVigente->fecha_termino)
+            ->groupBy("gnral_personales.nombre", "inv_investigadores.id_investigador")
+            ->select("gnral_personales.nombre", "inv_investigadores.id_investigador","inv_investigadores.id_investigador")
             ->get();
-
-        $proyectos= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
-            ->join("users","inv_investigadores.id_usuario","users.id")
-            ->where("users.id",auth()->user()->id)
-            ->select("inv_protocolos.*")
-            ->get();
+       // dd($investigadores);
 
         return view('investigacion.horas_propuestas.index',
             [   'investigadores' => $investigadores,
-                'proyectos'=> $proyectos,
+               // 'proyectos'=> $proyectos,
         ],compact("investigadores",));
     }
 
@@ -52,7 +57,25 @@ class InvHorasPropuestasController extends Controller
      */
     public function store(Request $request)
     {
+       // dd($request->all());
 
+        $request->validate([
+            "totalHoras.*"    => "required",
+            //"comentario"    => "required|array|min:22",
+        ]);
+        foreach($request->totalHoras as $key => $valore) {
+            //Aspectos a Evaluar del protocolo
+            $reg=InvHoraPropuesta::firstOrCreate([
+                'id_investigador'=>$key,
+                'id_periodo'=>session()->get("id_periodo"),
+            ]);
+            $reg->update([
+                'cantidad_horas'=>$valore,
+            ]);
+        }
+        //dd($request->all());
+        Toastr::success('Registro eliminado correctamente','Exito');
+        return redirect()->back();
     }
 
     /**

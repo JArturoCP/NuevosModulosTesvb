@@ -7,12 +7,12 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class inv_horas_propuestas extends Model
+class InvHoraPropuesta extends Model
 {
     use HasFactory;
     use SoftDeletes;
-    protected $table="inv_horas_propuestas";
-    protected $primaryKey="id_horasP";
+    protected $table="inv_horaspropuestas";
+    protected $primaryKey="id_horaspropuestas";
     protected $fillable = ['id_investigador','id_periodo','cantidad_horas'];
 
     static $rules = [

@@ -13,7 +13,7 @@ class CreateHorasPropuestasTable extends Migration
      */
     public function up()
     {
-        Schema::create('inv_horas_propuestas', function (Blueprint $table) {
+        Schema::create('invHoraPropuesta', function (Blueprint $table) {
             $table->bigIncrements('id_horasP');
             $table->bigInteger('id_investigador');
             $table->bigInteger('id_periodo');
