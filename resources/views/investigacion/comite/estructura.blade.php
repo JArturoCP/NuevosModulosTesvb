@@ -4,11 +4,6 @@
     Evaluación de Protocolos
 @endsection
 
-@section('css')
-    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" >
-@endsection
-
 @section('content')
 
 
@@ -31,7 +26,7 @@
 
                     @if ($errors->any())
                         <div class="alert alert-danger">
-                            {{$errors->first()}}
+                           Responder todas las preguntas
                         </div>
                     @endif
 
@@ -40,7 +35,7 @@
                     <div class="text-md text-primary mb-1">Título del Proyecto:
                         <span class="text-md mb-0 mr-3 text-secondary">{{$protocolo->titulo}}</span>
                     </div>
-                    <div class="text-md text-primary mb-1">Nombre del Investigador:
+                    <div class="text-md text-primary mb-1">Nombre del Evaluador:
                         <span class="text-md mb-0 mr-3 text-secondary">{{Auth::user()->name}}</span>
                     </div>
                     <div class="text-md text-primary mb-1">Periodo de Vigencia:
@@ -57,6 +52,7 @@
                                 <i class="far fa-calendar-alt"></i>
                             </a>
                             <!--Componente documento-->
+                            @php $statusEdit=false@endphp
                                {{----}} @include('investigacion.componentes.documentos',
                                      ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
                                          'propietario_id' => $protocolo->id_protocolo,
@@ -67,79 +63,86 @@
                         </div>
                     </div>
                 </div>
+
                 <form method="POST" action="{{ route('investigacion-r-estructura.evaluacionSave', $protocolo->id_protocolo) }}"  role="form" enctype="multipart/form-data">
                     @csrf
                     <div class="card-body">
                         <div class="row">
-                        <div class="col-10 offset-1">
-                            <div class="form-group">
-                                <h5 ><span class="badge-primary ">Estructura del Protocolo</span></h5>
-                                <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->asignacionEvaluacion["id_asignaeva"]}}">
-                                <table id="table-esctructura" class="table table-bordered">
-                                    <thead>
-                                    <tr class="table-warning"><th>ASPECTOS A EVALUAR</th>
-                                        @foreach($valor as $valore)
-                                            <th>{{$valore->descripcion_v}}</th>
-                                        @endforeach
-
-                                        <th>COMENTARIOS</th>
-                                    </tr></thead>
-                                    <tbody >
-
-                                    @foreach ($aspectos as $aspecto)
-                                        <tr>
-                                            <td>{{ $aspecto->descripcion_a }}</td>
+                            <div class="col-10 offset-1">
+                                <div class="form-group">
+                                    <h5 ><span class="badge-primary ">Estructura del Protocolo</span></h5>
+                                    <input class="form-check-input-center" type="hidden" name="campo_oculto" value="{{$protocolo->getEvaluador()->id_evaluacion}}">
+                                    <table id="table-esctructura" class="table table-bordered">
+                                        <thead>
+                                        <tr class="table-warning" ><th class="col-3">ASPECTOS A EVALUAR</th>
                                             @foreach($valor as $valore)
-                                                <td> <label class="form-check-label" ><input class="form-check-input-center" type="radio" name="aspecto[{{$aspecto->id_aspecto}}]"  value="{{$valore->id_valor}}" {{old("aspecto.".$aspecto->id_aspecto)==$valore->id_valor ? 'checked' : ''}}></label></td>
+                                                <th>{{$valore->descripcion_v}}</th>
                                             @endforeach
-                                            <td> <label class="form-label"><textarea class="form-control" type="text"  name="comentario[{{$aspecto->id_aspecto}}]" >{{old("comentario.".$aspecto->id_aspecto)}}</textarea></label></td>
-                                        </tr>
-                                    @endforeach
-                                    </tbody>
-                                </table>
-                                {{--<h5 ><span class="badge-primary ">Pertinencia y Otros Aspectos Relevantes</span></h5>--}}
-                                <h5 ><span class="badge-primary ">RESULTADO DE LA EVALUACIÓN</span></h5>
 
-                                <div class="text-dark m-sm-3">
-                                    @foreach ($resultados as $resultado)
-                                        @php
-                                            $existeTipo2 = $protocolo->asignacionEvaluacion->evaluacion()->where('id_resultado', 2)->exists();
-                                        @endphp
-                                        @if ($existeTipo2)
-                                            @if(!in_array($resultado->id_resultado, [2, 4, 5, 6, 7, 8,9]))
-                                                <!--mensaje-->
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="resultado_final" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
-                                                    <label class="form-check-label" for="flexRadioDefault1">
-                                                        {{$resultado->descripcion_r}}
-                                                    </label>
-                                                </div>
+                                            <th>COMENTARIOS</th>
+                                        </tr></thead>
+                                        <tbody >
+
+                                        @foreach ($aspectos as $aspecto)
+                                            <tr>
+
+                                                <td class="{{!old("comentario.".$aspecto->id_aspecto)?"text-danger":"text-success"}}">{{ $aspecto->descripcion_a }}</td>
+                                                @foreach($valor as $valore)
+                                                    <td> <label class="form-check-label" ><input class="form-check-input-center" type="radio" name="aspecto[{{$aspecto->id_aspecto}}]"  value="{{$valore->id_valor}}" {{old("aspecto.".$aspecto->id_aspecto)==$valore->id_valor ? 'checked' : ''}}></label></td>
+                                                @endforeach
+                                                <td> <label class="form-label"><textarea class="form-control" style="width: 130%" type="text"  name="comentario[{{$aspecto->id_aspecto}}]" >{{old("comentario.".$aspecto->id_aspecto)}}</textarea></label></td>
+                                            </tr>
+                                        @endforeach
+                                        </tbody>
+                                    </table>
+                                    {{--<h5 ><span class="badge-primary ">Pertinencia y Otros Aspectos Relevantes</span></h5>--}}
+                                    <h5 ><span class="badge-primary ">RESULTADO DE LA EVALUACIÓN</span></h5>
+
+                                    <div class="text-dark m-sm-3">
+
+                                        @error('resultado_final')<span class="text-danger">Agrega una EVALUACIÓN</span>@enderror
+
+                                        @foreach ($resultados as $resultado)
+                                            @php
+                                                $existeTipo2=false;
+                                                //$existeTipo2 = $protocolo->asignacionEvaluacion->evaluacion()!=null?$protocolo->asignacionEvaluacion->evaluacion()->where('id_resultado', 2)->exists():false;
+                                            @endphp
+                                            @if ($existeTipo2)
+                                                @if(!in_array($resultado->id_resultado, [1,2,3, 4, 7, 8,9]))
+                                                    <!--mensaje-->
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio" name="resultado_final" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
+                                                        <label class="form-check-label" for="flexRadioDefault1">
+                                                            {{$resultado->descripcion_r}}
+                                                        </label>
+                                                    </div>
+                                                @endif
+                                            @else
+                                                @if($resultado->id_resultado>=5)
+                                                    <div class="form-check">
+                                                        <input class="form-check-input" type="radio" name="resultado_final" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
+                                                        <label class="form-check-label" for="flexRadioDefault1">
+                                                            {{$resultado->descripcion_r}}
+                                                        </label>
+                                                    </div>
+                                                @endif
                                             @endif
-                                        @else
-                                            @if($resultado->id_resultado<=3)
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="resultado_final" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
-                                                    <label class="form-check-label" for="flexRadioDefault1">
-                                                        {{$resultado->descripcion_r}}
-                                                    </label>
-                                                </div>
-                                            @endif
-                                        @endif
-                                    @endforeach
+                                        @endforeach
                                         <div class="form-floating">
-                                                <textarea class="form-control" type="text" name="comentarios"  style="height: 100px">{{old('comentarios')?old('comentarios'):($protocolo->asignacionEvaluacion->evaluacion?$protocolo->asignacionEvaluacion->evaluacion->comentario:"")}}</textarea>
-                                                <label for="floatingTextarea2">Comentarios</label>
+                                            <textarea class="form-control" type="text" name="comentarios"  style="height: 100px">{{old('comentarios')}}{{---:($protocolo->asignacionEvaluacion->evaluacion?$protocolo->asignacionEvaluacion->evaluacion->comentario:"")--}}</textarea>
+                                            <label for="floatingTextarea2">Comentarios</label>
                                         </div>
+                                    </div>
+                                    <button type="submit" id="table-esctructura" class="btn btn-primary">
+                                        <span class="text ">Guardar</span>
+                                    </button>
                                 </div>
-                                <button type="submit" id="table-esctructura" class="btn btn-primary">
-                                    <span class="text ">Guardar</span>
-                                </button>
                             </div>
                         </div>
                     </div>
-                    </div>
                 </form>
-        </div>
+
+            </div>
     </div>
 
 @endsection

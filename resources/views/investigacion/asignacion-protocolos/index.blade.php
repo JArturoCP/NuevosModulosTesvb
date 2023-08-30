@@ -105,7 +105,7 @@
                                     @csrf
                                     <input type="hidden" class="id_investigador" name="id_investigador">
 
-<<<<<<< HEAD
+
                                     <input type="hidden" name="id_protocolo" value="{{$protocoloe->id_protocolo}}">
                                     <b>Encargado de la Revisión</b>
 
@@ -117,39 +117,14 @@
                                     </select>
                                         <!--                                                        <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>-->
                                         @error('id_investigador')<div class="text-danger">{{$message}}</div>@enderror
-=======
-                                        @if($protocoloe->investigadores->count() == 0 )
-                                            <h5><span class="h2 p-2 text-white badge bg-danger">No Existen Investigadores</span></h5>git
-                                        @else
-                                            @if($protocoloe->documento == null)
-                                                <h5><span class="h2 p-2 text-white badge bg-danger">Falta Documento Del Protocolo</span></h5>
-                                            @else
-                                                <form action="{{route('investigacion-jd-asignacionprot.store')}}" method="POST">
-                                            @csrf
-                                            <input type="hidden" class="id_investigador" name="id_investigador">
 
-                                            <input type="hidden" name="id_protocolo" value="{{$protocoloe->id_protocolo}}">
-                                            <select class="form-control" name="id_investigador" id="id_investigador" data-style="btn-primary">
-                                                <option selected  disabled> Seleccione un Encargado </option>
-                                                @foreach($investigadores as $investigador)
-                                                    <option value="{{$investigador->id_usuario}}"> {{$investigador->id_usuario ??'Sin Datos'}} </option>
-                                                @endforeach
-                                            </select>
-                                                    {{--@dd($protocolo->actividadesPorMesesRegistradas)--}}
-                                                    @if($protocoloe->productosEsperados->count() == 0&&$protocolo->investigadores->count() == 0&&$protocolo->documento == null)
-                                                        <h5><span class="h2 p-2 text-white badge bg-danger">No se ha completado el registro</span></h5>
-                                                    @elseif($protocoloe->actividadesPorMesesRegistradas==false)
-                                                        <h5><span class="h2 p-2 text-white badge bg-danger">No se ha completado el registro</span></h5>
-                                                    @else
-<!--                                                        <h5><span class="h2 p-2 text-white badge bg-success">Registro Completo</span></h5>-->
-
-                                                        <input   name="id_investigador2" class="form-control inputIdInvestigador"  placeholder="Buscar" type="text"></input>
->>>>>>> 4bfdff57290851570e32ef91d99e410014618ad6
 
                                         <button type="submit" class="btn btn-primary mt-3 mr-2 float-right">
                                             <span class="text ">Asignar</span>
                                         </button>
                                 </form>
+
+
                             </div>
                         </div>
                         {{--@endif--}}

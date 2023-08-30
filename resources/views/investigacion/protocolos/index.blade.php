@@ -4,11 +4,6 @@
     Protocolos
 @endsection
 
-@section('css')
-    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet">
-@endsection
-
 @push('scripts')
     <script type="text/javascript">
         var datasrcAlumno ={!!$usuarios_alumnos!!}
@@ -32,44 +27,108 @@
             {{--@endif--}}
         @endif
 
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="pill" href="#tabEnviados">Enviados</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="pill" href="#tabAceptado">Aceptado</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="pill" href="#tabRechazado">Rechazado</a>
+            </li>
+
+            <li class="nav-item">
+                <a class="nav-link" data-toggle="pill" href="#tabAceptadoconCambios">Aceptado con Cambios</a>
+            </li>
+        {{--Seguimiento de proyecto
         <li class="nav-item">
             <a class="nav-link" data-toggle="pill" href="#tabSeguimientoProyecto">Seguimiento proyectos</a>
         </li>
+--}}
     </ul>
 
     <!--Tab Panes-->
     <div class="tab-content">
-
         @if($convocatoria!=null)
             {{--@if($convocatoria->id_estado==1||$convocatoria->id_estado==3) --}}
-                <div class="tab-pane container active" id="tabRegistroProtocolo">
-
-                    <div class="col-sm-12 col-md-12 text-right mb-2">
-                        <button type="button" id="botonmodal_protocolo" data-toggle="modal"
-                                title="Agregar nuevo protocolo" data-target="#modal-protocolo"
-                                class="btn btn-primary btn-rounded btn-icon">
-                            <i class="fas fa-plus-circle"></i> Agregar
-                        </button>
-                    </div>
-
-                    <div class="row content-wrapper">
+            <div class="tab-pane container active" id="tabRegistroProtocolo">
+                <div class="col-sm-12 col-md-12 text-right mb-2">
+                    <button type="button" id="botonmodal_protocolo" data-toggle="modal"
+                            title="Agregar nuevo protocolo" data-target="#modal-protocolo"
+                            class="btn btn-primary btn-rounded btn-icon">
+                        <i class="fas fa-plus-circle"></i> Agregar
+                    </button>
+                </div>
+                <div class="row content-wrapper">
                     @foreach($proyectoCapura as $protocolo)
-
                         @include("investigacion.protocolos.protocolo")
                     @endforeach
-                    </div>
                 </div>
-            {{--@endif--}}
+            </div>
         @endif
 
+            {{--Enviados--}}
+            <div class="tab-pane container fade" id="tabEnviados">
+                @foreach($proyectoEnviado as $protocolo)
+                    <div class="card">
+                        <div class="card-body">
+                            @include("investigacion.protocolos.protocoloesEnviados")
+                        </div>
+                    </div>
+                @endforeach
+            </div>
 
-        <div class="tab-pane container fade" id="tabSeguimientoProyecto">
-            @foreach($proyectoVigente as $protocolo)
-                {{$protocolo->titulo}}<br>
-            @endforeach
-        </div>
+            {{--Aceptados--}}
+            <div class="tab-pane container fade" id="tabAceptado">
+                @foreach($proyectoAceptado as $protocolo)
+                    <div class="card">
+                        <div class="card-body">
+                            @include("investigacion.protocolos.protocolosAceptados")
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            {{--Rechazados--}}
+            <div class="tab-pane container fade" id="tabAceptado">
+                @foreach($proyectoAceptado as $protocolo)
+                    <div class="card">
+                        <div class="card-body">
+                            @include("investigacion.protocolos.protocolosAceptados")
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            {{--AceptadoConCambios--}}
+            <div class="tab-pane container fade" id="tabAceptadoconCambios">
+                @foreach($proyectoAceptadoconCambios as $protocolo)
+                    <div class="card">
+                        <div class="card-body">
+                            @include("investigacion.protocolos.protocoloAceptadosCambios")
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            {{--seguimiento de proyectos
+            <div class="tab-pane container fade" id="tabRechazado">
+                @foreach($proyectoRechazado as $protocolo)
+                    <div class="card">
+                        <div class="card-body">
+                            @include("investigacion.protocolos.protocolosRechazados")
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+--}}
+
     </div>
+    <!--fin Tab Panes-->
 
+{{--proyectos--}}
 @include("investigacion.protocolos.create")
 @endsection
 
