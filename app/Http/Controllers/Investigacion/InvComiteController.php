@@ -50,12 +50,13 @@ class InvComiteController extends Controller
     {
 
         $comite_investigacion = InvComite::where('vigencia_fin','>=', now())->get();
+
         $investigadores = User::join('gnral_personales','users.id','gnral_personales.tipo_usuario')
             ->join("inv_investigadores","inv_investigadores.id_usuario",'users.id')
             ->where('users.tipo_usuario',2)
             ->select('inv_investigadores.id_investigador as value',"gnral_personales.nombre as label")
             ->get();
-        //dd($investigadores);
+
         //Usuarios docentes
 
         $periodos = GnralPeriodo::where('fecha_inicio', '<>', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->get();
@@ -194,9 +195,12 @@ class InvComiteController extends Controller
 
     public function evaluacionProtocolo(){
         $comite_investigacion = InvComite::where('vigencia_fin','>=', now())->get();
-        $protocolos= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+        $protocolos= InvProtocolo::join("inv_evaluaciones","inv_evaluaciones.id_protocolo","inv_protocolos.id_protocolo")
+            ->join("inv_comite","inv_comite.id_comite","inv_evaluaciones.id_comite")
+            ->join("inv_investigadores","inv_investigadores.id_investigador","inv_comite.id_investigador")
             ->join("users","inv_investigadores.id_usuario","users.id")
             ->where("users.id",auth()->user()->id)
+            ->where("inv_protocolos.estado",3)
             ->select("inv_protocolos.*")
             ->get();// condicion para mostrar protocolos
         $investigadores = InvComite::where('vigencia_fin','>=', now())->get();
@@ -207,7 +211,7 @@ class InvComiteController extends Controller
             });
         })->orderBy('created_at', 'desc')->take(10)->get();*/
 
-        dd($protocolos);
+
 
         return view('investigacion.comite.evaluacion-protocolos',
             ['protocolos' => $protocolos,
@@ -309,7 +313,7 @@ class InvComiteController extends Controller
         //dd($request->all());
 
         $data = $request->validate([
-            "aspecto"    => "required|array|min:22",
+            "aspecto"    => "required|array|min:16",
             //"comentario"    => "required|array|min:22",
             "comentarios" => "required",
             "resultado_final" => "required",
@@ -318,6 +322,7 @@ class InvComiteController extends Controller
             'comentarios' => 'Comentario final',
             'resultado_final' => 'Resultado evaluación',
         ]);
+
         //dd($request->all());
         //Evaluacion Final
         $evaluacione = InvEvaluacion::firstOrCreate([
@@ -325,6 +330,9 @@ class InvComiteController extends Controller
             'id_resultado' => $request->resultado_final,
             'comentario' => $request->comentarios,
             'fecha' => now()]);
+        $investigacion_g_protocolo->update([
+            "estado"=>$request->resultado_final
+        ]);
         foreach($request->aspecto as $key => $valore){
          //Aspectos a Evaluar del protocolo
         $Aspeval = InvAspeval::firstOrCreate([

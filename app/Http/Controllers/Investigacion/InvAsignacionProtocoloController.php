@@ -115,7 +115,7 @@ class InvAsignacionProtocoloController extends Controller
         $request->validate([
             'id_investigador' => 'required'
         ]);
-        dd($request->validate());
+     //   dd($request->validate());
 
         if($protocolo==0){
             InvEvaluacion::create([
