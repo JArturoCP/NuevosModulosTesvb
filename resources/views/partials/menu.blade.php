@@ -108,7 +108,7 @@
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Evaluacion')
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación de <br>Protocolos</a>
+                <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Resumen de <br>Protocolos</a>
             </div>
             @endcan
         </div>
