@@ -199,7 +199,7 @@
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-ProyectoConvenio')
                 <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="#">Marisol</a>
+                    <a class="collapse-item" href="{{route('protocologosInves.index')}}">Marisol</a>
                 </div>
             @endcan
         </div>

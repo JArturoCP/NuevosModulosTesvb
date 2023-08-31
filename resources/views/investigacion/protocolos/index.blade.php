@@ -92,7 +92,7 @@
             </div>
 
             {{--Rechazados--}}
-            <div class="tab-pane container fade" id="tabAceptado">
+            <div class="tab-pane container fade" id="tabRechazado">
                 @foreach($proyectoAceptado as $protocolo)
                     <div class="card">
                         <div class="card-body">

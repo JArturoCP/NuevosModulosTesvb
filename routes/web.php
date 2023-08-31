@@ -132,6 +132,8 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::resource('investigacion-g-documento', Investigacion\InvDocumentoController::class);
     Route::resource('investigacion-g-investigador-e', Investigacion\InvInvestigadorexternoController::class);
 
+    Route::resource('protocologosInves',Investigacion\InvInvestigacionController::class);
+
     Route::resource('instituciones-jd-instituciones', Investigacion\InvInstituciones::class);
     Route::patch("send-protocolo-evaluacion/{protocolo}", [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'sendProtocolo'])->name("sendProtocoloEvaluacion");
 });
