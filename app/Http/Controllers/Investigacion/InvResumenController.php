@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvProtocolo;
 use Illuminate\Http\Request;
 
-class InvInvestigacionController extends Controller
+class InvResumenController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -18,13 +18,12 @@ class InvInvestigacionController extends Controller
         $protocolos = InvProtocolo::all();
         //dd($protocolos);
 
-        $protocolosAceptados = InvProtocolo::join('users', 'users.id', '=', 'inv_protocolos.id_investigador')
-            ->where('users.id', 2672)
-            ->where('inv_protocolos.estado', 5)
+        $protocolosAceptados = InvProtocolo::where('inv_protocolos.estado', 5)
+            ->where("f_fin",">=", now())
             ->get(['inv_protocolos.*']);
-        dd($protocolosAceptados);
+        //dd($protocolosAceptados);
 
-        return view("investigacion.VistasInvestigacion.index",
+        return view("investigacion.resumen.index",
             [   'protocolos' => $protocolos,
                 'protocolosAceptados'=>$protocolosAceptados]);
 
