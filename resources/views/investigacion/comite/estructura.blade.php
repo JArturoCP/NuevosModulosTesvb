@@ -111,8 +111,8 @@
                                                 @if(!in_array($resultado->id_resultado, [1,2,3, 4, 7, 8,9]))
                                                     <!--mensaje-->
                                                     <div class="form-check">
-                                                        <input class="form-check-input" type="radio" name="resultado_final" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
-                                                        <label class="form-check-label" for="flexRadioDefault1">
+                                                        <input class="form-check-input" type="radio" name="resultado_final" id="resultado_f1" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
+                                                        <label class="form-check-label" for="resultado_f1">
                                                             {{$resultado->descripcion_r}}
                                                         </label>
                                                     </div>
@@ -120,8 +120,8 @@
                                             @else
                                                 @if($resultado->id_resultado>=5)
                                                     <div class="form-check">
-                                                        <input class="form-check-input" type="radio" name="resultado_final" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
-                                                        <label class="form-check-label" for="flexRadioDefault1">
+                                                        <input class="form-check-input" type="radio" name="resultado_final" id="resultado_f2" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
+                                                        <label class="form-check-label" for="resultado_f2">
                                                             {{$resultado->descripcion_r}}
                                                         </label>
                                                     </div>

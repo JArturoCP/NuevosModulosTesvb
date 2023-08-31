@@ -196,6 +196,13 @@
                 <a class="collapse-item" href="{{route('investigacion-jd-rol.index')}}">Roles</a>
             </div>
         </div>--}}
+        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
+            @can('Ver-ProyectoConvenio')
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" href="{{route('protocologosInves.index')}}">Marisol</a>
+                </div>
+            @endcan
+        </div>
     </li>
     @endcan
 
