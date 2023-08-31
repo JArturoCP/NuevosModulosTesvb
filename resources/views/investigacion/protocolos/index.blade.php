@@ -64,6 +64,7 @@
                 <div class="row content-wrapper">
                     @foreach($proyectoCapura as $protocolo)
                         @include("investigacion.protocolos.protocolo")
+
                     @endforeach
                 </div>
             </div>
@@ -93,7 +94,7 @@
 
             {{--Rechazados--}}
             <div class="tab-pane container fade" id="tabRechazado">
-                @foreach($proyectoAceptado as $protocolo)
+                @foreach($proyectoRechazado as $protocolo)
                     <div class="card">
                         <div class="card-body">
                             @include("investigacion.protocolos.protocolosAceptados")
