@@ -28,10 +28,12 @@ class InvHorasPropuestasController extends Controller
             ->join("gnral_personales","gnral_personales.tipo_usuario","users.id")
             ->where("inv_protocolos.estado",5)
             ->where("inv_protocolos.f_fin",'>',$periodoVigente->fecha_termino)
+
+            ->whereNull("inv_protocolos.deleted_at")
             ->groupBy("gnral_personales.nombre", "inv_investigadores.id_investigador")
             ->select("gnral_personales.nombre", "inv_investigadores.id_investigador","inv_investigadores.id_investigador")
             ->get();
-       // dd($investigadores);
+      //  dd($investigadores);
 
         return view('investigacion.horas_propuestas.index',
             [   'investigadores' => $investigadores,

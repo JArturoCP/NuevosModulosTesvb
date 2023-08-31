@@ -43,7 +43,7 @@ class InvInvestigador extends Model
     {
         //back for harlock
        // return $this->belongsToMany(InvProtocolo::class, 'inv_protocolosinvs', 'id_investigador', 'id_protocolo');
-        return $this->hasMany(InvProtocolo::class,  'id_investigador', 'id_investigador');
+        return $this->hasMany(InvProtocolo::class,  'id_investigador', 'id_investigador')->where("estado",5);
 
     }
 
