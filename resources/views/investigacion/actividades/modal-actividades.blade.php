@@ -10,6 +10,9 @@
                     </button>
                 </div>
             </div>
+            @php
+                $statusEdit = isset($protocolo) && $protocolo->estado == 1 ? true : false;
+            @endphp
             <div class="modal-body px-2 mb-3">
                 <div class="col-12 mt-3">
                     <div class="table-wrapper-scroll-y my-custom-scrollbar">
@@ -23,13 +26,15 @@
                                     <th class="text-center">Monto Solicitado</th>
                                     <th class="text-center">Evidencia Comprobatoria</th>
                                     <th class="text-center">Colaboración</th>
+                                  @if($statusEdit)
                                     <th class="text-center">
                                         {{--@if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2)) --}}
-                                            Acciones</th>
+                                            Acciones</th> @endif
                                         {{--@endif --}}
 
                                 </tr>
                             </thead>
+
                             <tbody>
                                 @foreach($mes['actividades'] as $actividad)
                                     <tr>
@@ -40,6 +45,8 @@
                                         <td class="text-center">$ {{ $actividad->monto_solicitado }}.00</td>
                                         <td class="text-center"> {{ $actividad->etiqueta}}</td>
                                         <td class="text-center">{{$actividad->colaboracion==1?"Si":"No"}}</td>
+
+                                        @if($statusEdit)
                                         <td>
                                             <div class="m-2">
                                                 <form action="{{ route('investigacion-g-actividad.destroy', $actividad->id_actividad) }}" method="POST" class="eliminar-actividad">
@@ -48,6 +55,7 @@
                                                     <button type="submit" class="btn btn-danger" style="padding: 0.1rem 0.5rem; font-size: 10px;" title="Eliminar"><i class="fas fa-trash-alt"></i>Eliminar</button>
                                                 </form>
                                             </div>
+                                            @endif
 
                                         </td>
                                     </tr>

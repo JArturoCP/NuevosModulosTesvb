@@ -4,10 +4,7 @@
     Actividades
 @endsection
 
-@section('css')
-    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" >
-@endsection
+
 
 @section('content')
 {{--
@@ -97,6 +94,7 @@
             },
         });
     });
+
 
     $('.eliminar-actividad').submit(function(e){
         e.preventDefault();
