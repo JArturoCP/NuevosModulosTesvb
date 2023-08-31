@@ -60,6 +60,16 @@
                                          'propietario' => $protocolo,
                                          'evaluacion' => true])
                             <!--End componente documento-->
+
+                            @if($resEvaluacion>0)
+                            <a href="#" data-toggle="modal"
+                               data-target="#modal-resumen-resultados-{{$protocolo->id_protocolo}}"
+                               title="Comentarios"
+                               class="btn btn-warning position-relative mx-1">
+                                <i class="far fa-comment-dots"></i>
+                            </a>
+                            @include("investigacion.resultados.resume_resultados")
+                                @endif
                         </div>
                     </div>
                 </div>
@@ -103,12 +113,8 @@
                                         @error('resultado_final')<span class="text-danger">Agrega una EVALUACIÓN</span>@enderror
 
                                         @foreach ($resultados as $resultado)
-                                            @php
-                                                $existeTipo2=false;
-                                                //$existeTipo2 = $protocolo->asignacionEvaluacion->evaluacion()!=null?$protocolo->asignacionEvaluacion->evaluacion()->where('id_resultado', 2)->exists():false;
-                                            @endphp
-                                            @if ($existeTipo2)
-                                                @if(!in_array($resultado->id_resultado, [1,2,3, 4, 7, 8,9]))
+
+                                                @if(in_array($resultado->id_resultado, $resEvaluacion>0?[5,6,]:[5,6,7]))
                                                     <!--mensaje-->
                                                     <div class="form-check">
                                                         <input class="form-check-input" type="radio" name="resultado_final" id="resultado_f1" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
@@ -117,16 +123,6 @@
                                                         </label>
                                                     </div>
                                                 @endif
-                                            @else
-                                                @if($resultado->id_resultado>=5)
-                                                    <div class="form-check">
-                                                        <input class="form-check-input" type="radio" name="resultado_final" id="resultado_f2" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
-                                                        <label class="form-check-label" for="resultado_f2">
-                                                            {{$resultado->descripcion_r}}
-                                                        </label>
-                                                    </div>
-                                                @endif
-                                            @endif
                                         @endforeach
                                         <div class="form-floating">
                                             <textarea class="form-control" type="text" name="comentarios"  style="height: 100px">{{old('comentarios')}}{{---:($protocolo->asignacionEvaluacion->evaluacion?$protocolo->asignacionEvaluacion->evaluacion->comentario:"")--}}</textarea>

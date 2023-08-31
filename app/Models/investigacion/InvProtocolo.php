@@ -158,16 +158,17 @@ class InvProtocolo extends Model
     }
     public static function showResultados(InvProtocolo $investigacion_g_protocolo)
     {
-
-        $show_resultados = self::join('inv_asignaeva','inv_protocolos.id_protocolo', '=','inv_asignaeva.propietario_id')
-            ->join('inv_evaluaciones', 'inv_asignaeva.id_asignaeva', '=', 'inv_evaluaciones.id_asignaeva')
-            ->join('inv_aspeval', 'inv_evaluaciones.id_evaluacion', '=', 'inv_aspeval.id_evaluacion')
+    //dd($investigacion_g_protocolo);
+        $show_resultados = self::join('inv_evaluaciones', 'inv_protocolos.id_protocolo', 'inv_evaluaciones.id_protocolo')
+            ->join('inv_aspeval', 'inv_evaluaciones.id_evaluacion','inv_aspeval.id_evaluacion')
             ->join('inv_aspectos', 'inv_aspeval.id_aspecto','=', 'inv_aspectos.id_aspecto')
             ->join('inv_valores', 'inv_aspeval.id_valor','=', 'inv_valores.id_valor')
-            ->where('inv_protocolos.id_protocolo','=',$investigacion_g_protocolo)
+            ->where('inv_protocolos.id_protocolo','=',$investigacion_g_protocolo->id_protocolo)
             ->select('inv_aspectos.descripcion_a','inv_valores.descripcion_v','inv_aspeval.comentario')
             ->get();
 
+
+//dd($show_resultados);
         return $show_resultados;
     }
 

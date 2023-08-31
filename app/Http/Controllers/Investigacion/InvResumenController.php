@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Investigacion;
 use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvProyectoVinculacion;
+use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
 
 class InvResumenController extends Controller
@@ -96,8 +97,13 @@ class InvResumenController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, InvProtocolo $resumen_protocolo)
     {
+        $resumen_protocolo->update(["estado"=>8]);
+        //dd($resumen_protocolo);
+
+        Toastr::success('Protocolo devuelto','Exito');
+        return redirect()->back();
         //
     }
 

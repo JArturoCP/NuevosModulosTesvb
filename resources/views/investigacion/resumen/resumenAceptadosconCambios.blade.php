@@ -114,6 +114,12 @@
 
                     </form>
                 @endif
+                <form action="{{route("resumen-protocolos.update",$protocolo)}}" method="post" class="enviar-a-evaluacion">
+                    @csrf
+                    @method("patch")
+                    <button type="submit" class="btn btn-success mx-1 mt-1" title="Regresar"><i class="fas fa-paper-plane"></i></button>
+
+                </form>
 
             </div>
 

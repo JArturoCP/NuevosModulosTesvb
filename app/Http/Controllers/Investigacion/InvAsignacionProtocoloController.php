@@ -118,7 +118,7 @@ class InvAsignacionProtocoloController extends Controller
      //   dd($request->validate());
 
         if($protocolo==0){
-            InvEvaluacion::create([
+            InvEvaluacion::firstOrcreate([
                 "id_protocolo"=>$request->id_protocolo,
                 "id_comite"=>$request->id_investigador,
             ]);

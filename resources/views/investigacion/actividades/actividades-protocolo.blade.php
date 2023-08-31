@@ -4,10 +4,6 @@
 @section('template_title')
     Actividades
 @endsection
-@section('css')
-    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet"/>
-    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" />
-@endsection
 
 @section('content')
 
@@ -34,7 +30,7 @@
 </div>
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="/investigacion-g-protocolo">Protocolos</a></li>
+        <li class="breadcrumb-item"><a href="{{Str::contains($_SERVER['HTTP_REFERER'],"investigacion-g-protocolo")?url("investigacion-g-protocolo"):url("resumen-protocolos")}}">Protocolos</a></li>
         <li class="breadcrumb-item active" aria-current="page">Actividades</li>
     </ol>
 </nav>
@@ -86,7 +82,7 @@
             @endif
             @if($protocolo->asignacionEvaluacion == null)
                 <div class="justify-content-end row m-2">
-                    @php $statusEdit=$protocolo->estado==1?true:false @endphp
+                    @php $statusEdit=$protocolo->estado==1||$protocolo->estado==8?true:false @endphp
                     @if($statusEdit)
                     <button type="button"  data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-5">
                         <i class="fas fa-plus-circle"></i> Agregar Actividades

@@ -229,8 +229,13 @@ class InvComiteController extends Controller
 
 
 
+
         $evaluacion = InvEvaluacion::all();
         $resultados = InvResultado::all();
+        $invEvaluacion=count(InvProtocolo::showResultados($investigacion_g_protocolo));
+        //dd($invEvaluacion);
+
+        //dd($resultados);
         $aspeval = InvAspeval::all();
         //$documento = InvDocumento::select('propietario_id');
         $aspectos = InvAspecto::all();
@@ -243,6 +248,7 @@ class InvComiteController extends Controller
                 'aspectos' => $aspectos,
                 'aspeval'=> $aspeval,
                 'valor' => $valor,
+                'resEvaluacion'=>$invEvaluacion,
                 //'documento' => $documento,
             ]);
     }
@@ -313,7 +319,7 @@ class InvComiteController extends Controller
 
 
     public function evaluador(Request $request, InvProtocolo $investigacion_g_protocolo){
-        //dd($request->all());
+       // dd($request->all());
 
         $data = $request->validate([
             "aspecto"    => "required|array|min:16",
@@ -326,13 +332,17 @@ class InvComiteController extends Controller
             'resultado_final' => 'Resultado evaluación',
         ]);
 
+        $id_evaluacion=InvEvaluacion::find($request->campo_oculto);//campo oculto => id_evaliacion
+
+        //dd($id_evaluacion);
         //dd($request->all());
         //Evaluacion Final
-        $evaluacione = InvEvaluacion::firstOrCreate([
-            'id_asignaeva' => $request->campo_oculto,
+        $id_evaluacion->update([
+            //'id_asignaeva' => $request->campo_oculto,
             'id_resultado' => $request->resultado_final,
             'comentario' => $request->comentarios,
-            'fecha' => now()]);
+            'fecha' => now()
+        ]);
         $investigacion_g_protocolo->update([
             "estado"=>$request->resultado_final
         ]);
@@ -342,7 +352,7 @@ class InvComiteController extends Controller
             'id_aspecto' => $key,
             'id_valor' => $valore,
             'comentario' => $request->comentario[$key],
-            'id_evaluacion' => $evaluacione->id_evaluacion,
+            'id_evaluacion' => $id_evaluacion->id_evaluacion,
             ]);
         }
         return redirect()->route('investigacion-r-evaluacionprot.evaluacionProtocolo');

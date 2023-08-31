@@ -67,7 +67,8 @@ class InvProtocoloController extends Controller
         $proyectoCaputura= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
             ->join("users","inv_investigadores.id_usuario","users.id")
             ->where("users.id",auth()->user()->id)
-            ->where("estado","=",1)
+            ->where("estado",1)
+            ->orWhere("estado",8)
             ->select("inv_protocolos.*")
             ->get();
 
@@ -429,7 +430,7 @@ class InvProtocoloController extends Controller
 
     public function sendProtocolo(InvProtocolo $protocolo)
     {
-        $protocolo->update(["estado"=>2]);
+        $protocolo->update(["estado"=>$protocolo->estado==8?3:2]);
         Toastr::success('Investigador registrado correctamente','Exito');
         return redirect('investigacion-g-protocolo');
 

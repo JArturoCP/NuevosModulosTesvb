@@ -45,7 +45,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::resource('fecha_calificacion',PlanPaseCalController::class);
     Route::resource('plan-temarios', PlanTemarioController::class);
     Route::resource('plan-unidades', PlanUnidadeController::class);
-    Route::resource('plan-subtemas', PlanSubtemaController::class);
+    //Route::resource('plan-subtemas', PlanSubtemaController::class);
     Route::resource('plan-sec-did', PlanSecuenciaDidacticaController::class);
     Route::resource('ejes', GnralEjesController::class);
     Route::get('/home', [HomeController::class, 'index'])->name('home');
@@ -77,8 +77,8 @@ Route::group(['middleware' => ['web','auth']], function () {
 
     //RUTAS PROTOCOLOS INVESTIGACION
 
-    Route::resource('plan-producto', App\Http\Controllers\PlanProductoController::class);
-    Route::resource('plan-subtemas', App\Http\Controllers\PlanSubtemaController::class);
+  //  Route::resource('plan-producto', App\Http\Controllers\PlanProductoController::class);
+    //Route::resource('plan-subtemas', App\Http\Controllers\PlanSubtemaController::class);
     //   Route::resource('plan-estrategias', App\Http\Controllers\PlanEstrategiaController::class);
 // Route::resource('informes',App\Http\Controllers\InformeController::class);
 
@@ -121,7 +121,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::resource('investigacion-jd-productose', Investigacion\InvProductoseController::class);
     Route::resource('investigacion-jd-rol', Investigacion\InvRolController::class);
     Route::resource('investigacion-g-protprod', Investigacion\InvProtprodController::class);
-    Route::resource('investigacion-jd-evidencia', Investigacion\InvEvidenciaController::class);
+   // Route::resource('investigacion-jd-evidencia', Investigacion\InvEvidenciaController::class);
     Route::resource('investigacion-jd-informe', Investigacion\InvInformeController::class);
     Route::resource('investigacion-jd-comite', Investigacion\InvComiteController::class);
     Route::resource('investigacion-jd-convenios', Investigacion\InvProyectoConvenioController::class);
