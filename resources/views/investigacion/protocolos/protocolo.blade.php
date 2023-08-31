@@ -5,8 +5,7 @@
                     <div class="col mr-2">
                         <h4 class="title mt-3 text-primary">{{$protocolo->titulo}}</h4>
                         <div class="text-md text-primary mb-1">Clave Registro:
-                            <span
-                                class="text-md mb-0 mr-3 text-secondary">{{$protocolo->clave_registro}}</span>
+                            <span class="text-md mb-0 mr-3 text-secondary" hidden>{{$protocolo->clave_registro}}</span>
                         </div>
                         <div class="text-md text-primary mb-1">Línea:
                             <span

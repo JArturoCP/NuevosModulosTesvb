@@ -227,24 +227,17 @@ class InvProtocoloController extends Controller
             Toastr::warning('El protocolo no puede ser registrado, ya que no encuentra una convocatoria abierta.');
         } else {
             $periodo_en_curso = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
-
             $investigador = Auth::user()->investigador($periodo_en_curso->id_periodo)->first();
 
             $f_inicio = $request->input('f_inicio');
             $mes_anio = date('m-Y', strtotime($f_inicio));
 
-            $estado = InvProtocolo::where('estado', )
-                ->value('estado');
-
-        if ($estado == 5) {
             $ultimo_consecutivo = InvProtocolo::where('clave_registro', 'LIKE', "INVES-{$mes_anio}-%")
-            ->max('clave_registro');
+                ->max('clave_registro');
 
             $consecutivo = intval(substr($ultimo_consecutivo, -3)) + 1;
 
             $clave_registro = "INVES-{$mes_anio}-" . str_pad($consecutivo, 3, '0', STR_PAD_LEFT);
-
-}
 
             $request->merge([
                 'id_convocatoria' => $convocatoria->id_convocatoria,
