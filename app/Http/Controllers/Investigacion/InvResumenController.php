@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvProtocolo;
+use App\Models\investigacion\InvProyectoVinculacion;
 use Illuminate\Http\Request;
 
 class InvResumenController extends Controller
@@ -21,11 +22,26 @@ class InvResumenController extends Controller
         $protocolosAceptados = InvProtocolo::where('inv_protocolos.estado', 5)
             ->where("f_fin",">=", now())
             ->get(['inv_protocolos.*']);
+
+
+        $protocolosRechazados = InvProtocolo::where('inv_protocolos.estado', 6)
+            ->where("f_fin",">=", now())
+            ->get(['inv_protocolos.*']);
+
+
+        $protocolosAceptadosconCambios = InvProtocolo::where('inv_protocolos.estado', 7)
+            ->where("f_fin",">=", now())
+            ->get(['inv_protocolos.*']);
         //dd($protocolosAceptados);
+
+        $instituciones=InvProyectoVinculacion::whereNotNull("convenio")->get();
 
         return view("investigacion.resumen.index",
             [   'protocolos' => $protocolos,
-                'protocolosAceptados'=>$protocolosAceptados]);
+                'instituciones'=>$instituciones,
+                'protocolosAceptados'=>$protocolosAceptados,
+                'protocolosRechazados'=>$protocolosRechazados,
+                'protocolosAceptadosconCambios'=>$protocolosAceptadosconCambios]);
 
 
     }

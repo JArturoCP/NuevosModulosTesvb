@@ -12,6 +12,7 @@
 @section('content')
 
 
+
 @if (!auth()->user()->hasRole('admin') && !auth()->user()->hasRole('comite'))
 {{--@if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
 <div class="col-sm-12 col-md-12 text-right mb-2">
@@ -85,9 +86,12 @@
             @endif
             @if($protocolo->asignacionEvaluacion == null)
                 <div class="justify-content-end row m-2">
+                    @php $statusEdit=$protocolo->estado==1?true:false @endphp
+                    @if($statusEdit)
                     <button type="button"  data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-5">
                         <i class="fas fa-plus-circle"></i> Agregar Actividades
                     </button>
+                    @endif
                     @if(count($mes['actividades']) > 0)
                         <button type="button"  data-toggle="modal" title="Actividades"  data-target="#modal-actividades-{{$mes['mes']}}" class="btn btn-primary btn-rounded btn-icon">
                             <i class="fas fa-clipboard text-light"></i> Actividades

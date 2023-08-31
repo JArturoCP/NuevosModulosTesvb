@@ -44,7 +44,7 @@
 
                                         <td>Colaborador</td>
                                         <td>
-                                            @if(($protocolo->asignacionEvaluacion == null && $investigador->id_rol != 3) || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
+                                            @if($statusEdit)
                                                 <div class="row justify-content-center">
                                                     <form action="{{ route('investigacion-g-protocolo.investigador-destroy', $protocolo->id_protocolo) }}" method="POST" class="eliminar-investigador">
                                                         @csrf
@@ -97,7 +97,7 @@
                                     <td>{{$investigador->nombre ?? 'Sin datos registrados'}}</td>
                                     <td>Externo</td>
                                     <td>
-                                        @if($protocolo->asignacionEvaluacion == null || ($protocolo->asignacionEvaluacion->evaluacion && $protocolo->asignacionEvaluacion->evaluacion->id_resultado == 2))
+                                        @if($statusEdit)
                                             <div class="row justify-content-center">
                                                 <form action="{{route('investigacion-g-investigador-e.destroy', $investigador->id_investigadorexterno)}}" method="POST" class="eliminar-investigador-externo">
                                                     {{ csrf_field() }}

@@ -6,7 +6,6 @@
             <input type="hidden" value="create" name="mode">
             <input type="hidden" value="{{$protocolo->id_protocolo}}" name="id_protocolo">
             <input type="hidden" value="{{$mes['mes']}}" name="mes_modal">
-
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">
@@ -16,7 +15,6 @@
                         </button>
                     </div>
                 </div>
-
                 <div class="modal-body p-5">
                     <div class="row">
                         <div class="col-6">
