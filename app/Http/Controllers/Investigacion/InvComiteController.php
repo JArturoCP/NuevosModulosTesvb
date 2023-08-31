@@ -201,8 +201,10 @@ class InvComiteController extends Controller
             ->join("users","inv_investigadores.id_usuario","users.id")
             ->where("users.id",auth()->user()->id)
             ->where("inv_protocolos.estado",3)
-            ->select("inv_protocolos.*")
-            ->get();// condicion para mostrar protocolos
+            ->select("inv_evaluaciones.id_evaluacion")
+            ->pluck("inv_evaluaciones.id_evaluacion");
+            //->select("inv_protocolos.*")
+           // ->get();// condicion para mostrar protocolos
         $investigadores = InvComite::where('vigencia_fin','>=', now())->get();
 
         /*$ultimosDatos = InvProtocolo::whereHas('asignacionEvaluacion', function ($query) {
@@ -211,6 +213,7 @@ class InvComiteController extends Controller
             });
         })->orderBy('created_at', 'desc')->take(10)->get();*/
 
+        dd($protocolos);
 
 
         return view('investigacion.comite.evaluacion-protocolos',
