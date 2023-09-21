@@ -110,7 +110,7 @@ class UsuarioController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-            'name' => 'required',
+            'name',
             'email' => 'required|email|unique:users,email,'.$id,
             'roles' => 'required'
         ]);
