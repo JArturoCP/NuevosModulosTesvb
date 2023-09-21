@@ -15,13 +15,14 @@
     <div class="sidebar-heading">
         Catalogos
     </div>
-    @can('Ver-Catalogo_Planeaciones')
+    {{--@can('Ver-Catalogo_Planeaciones')
     <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos"
            aria-expanded="true" aria-controls="collapseProductos">
             <i class="fas fa-layer-group"></i>
             <span>Planeaciones</span>
         </a>
+        --}}
 
         <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Plan_Producto')
