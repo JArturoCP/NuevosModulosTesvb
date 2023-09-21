@@ -24,6 +24,9 @@ class User extends Authenticatable
      *
      * @var string[]
      */
+    protected $table="users";
+    //use SoftDeletes;
+
     protected $fillable = [
         'id',
         'name',

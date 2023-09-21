@@ -19,8 +19,7 @@
     <div class="content-wrapper m-4">
         <div class="row">
             <div class="col-md-10 col-sm-12 offset-1">
-                <form action="" method="post">
-                    @csrf
+
                 <table id="table-lineas" class="table table-striped hover" style="width:100%">
                     <thead>
                     <tr>
@@ -61,6 +60,8 @@
                         @endforeach
                     </tbody>
                 </table>
+                <form action="" method="post">
+                    @csrf
                     <button type="submit" class="btn btn-success">Guardar</button>
                 </form>
             </div>
