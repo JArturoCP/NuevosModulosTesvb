@@ -57,10 +57,10 @@ class UsuarioController extends Controller
     {
 
         $this->validate($request, [
-            'name' => 'required',
+            'name',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|same:confirm-password',
-            'roles' => 'required'
+            'roles' 
         ]);
 
         $input = $request->all();
@@ -110,9 +110,9 @@ class UsuarioController extends Controller
     public function update(Request $request, $id)
     {
         $this->validate($request, [
-            'name' => 'required',
+            'name',
             'email' => 'required|email|unique:users,email,'.$id,
-            'roles' => 'required'
+            'roles',
         ]);
 
         $input = $request->all();

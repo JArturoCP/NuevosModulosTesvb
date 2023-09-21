@@ -15,7 +15,7 @@
     <div class="sidebar-heading">
         Catalogos
     </div>
-    @can('Ver-Catalogo_Planeaciones')
+    {{--@can('Ver-Catalogo_Planeaciones')
     <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos"
            aria-expanded="true" aria-controls="collapseProductos">
@@ -23,10 +23,11 @@
             <span>Planeaciones</span>
         </a>
 
+
         <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Plan_Producto')
             <div class="bg-white py-2 collapse-inner rounded">
-               {{-- <h6 class="collapse-header">Custom Components:</h6>--}}
+
                 <a class="collapse-item" href="{{url('plan-productos')}}">Productos Esperados</a>
             </div>
             @endcan
@@ -77,7 +78,7 @@
         </div>
 
     </li>
-    @endcan
+    @endcan --}}
 
     @can('Ver-Catalogo-Investigaciones')
     <li class="nav-item">
@@ -240,11 +241,23 @@
 
 
     <li class="nav-item">
-        @can('Ver-Usuario')
+        {{--@can('Ver-Usuario')--}}
             <a class="nav-link" href="{{url('usuarios')}}">
                 <i class="fas fa-fw fa-table"></i>
                 <span>Usuarios</span></a>
-        @endcan
+        {{--@endcan--}}
     </li>
+
+    <li class="nav-item">
+        <a class="nav-link" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Cerrar Sesión</span>
+        </a>
+        <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+            @csrf
+        </form>
+    </li>
+
+
 
 </ul>
