@@ -74,7 +74,7 @@
 </div>
 @push("scripts")
 <script type="text/javascript">
-    var datarscInvestigador  ={!!$investigadores!!};
+    var datarscInvestigador={!!$investigadores!!};
 
     //console.log(datasrcInvestigador);
     const input_Investigador = new Autocomplete(document.getElementById('inputIdInvestigador'), {
@@ -82,7 +82,7 @@
             $('.id_investigador').val(value);
             //console.log("user selected:", label, value);
         },
-        data: datasrcInvestigador,
+        data:datarscInvestigador,
         //showValue: true,
     });
 </script>
