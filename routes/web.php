@@ -121,7 +121,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::resource('investigacion-jd-productose', Investigacion\InvProductoseController::class);
     Route::resource('investigacion-jd-rol', Investigacion\InvRolController::class);
     Route::resource('investigacion-g-protprod', Investigacion\InvProtprodController::class);
-    //Route::resource('investigacion-jd-evidencia', Investigacion\InvEvidenciaController::class);
+    Route::resource('investigacion-jd-evidencia', Investigacion\InvEvidenciaController::class);
     Route::resource('investigacion-jd-informe', Investigacion\InvInformeController::class);
     Route::resource('investigacion-jd-comite', Investigacion\InvComiteController::class);
     Route::resource('investigacion-jd-convenios', Investigacion\InvProyectoConvenioController::class);
