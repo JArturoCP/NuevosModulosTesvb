@@ -241,11 +241,11 @@
 
 
     <li class="nav-item">
-        {{--@can('Ver-Usuario')--}}
+        @can('Ver-Usuario')
             <a class="nav-link" href="{{url('usuarios')}}">
                 <i class="fas fa-fw fa-table"></i>
                 <span>Usuarios</span></a>
-        {{--@endcan--}}
+        @endcan
     </li>
 
     <li class="nav-item">
