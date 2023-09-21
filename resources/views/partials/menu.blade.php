@@ -249,13 +249,15 @@
     </li>
 
     <li class="nav-item">
-
+        <a class="nav-link" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
             <i class="fas fa-sign-out-alt"></i>
             <span>Cerrar Sesión</span>
+        </a>
         <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
             @csrf
         </form>
     </li>
+
 
 
 </ul>
