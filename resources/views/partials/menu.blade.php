@@ -248,4 +248,12 @@
         {{--@endcan--}}
     </li>
 
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url('logout') }}">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Cerrar Sesión</span>
+        </a>
+    </li>
+
+
 </ul>
