@@ -60,7 +60,7 @@ class UsuarioController extends Controller
             'name',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|same:confirm-password',
-            'roles' => 'required'
+            'roles' 
         ]);
 
         $input = $request->all();
@@ -112,7 +112,7 @@ class UsuarioController extends Controller
         $this->validate($request, [
             'name',
             'email' => 'required|email|unique:users,email,'.$id,
-            'roles' => 'required'
+            'roles',
         ]);
 
         $input = $request->all();
