@@ -117,7 +117,7 @@ class InvProtocoloController extends Controller
         $combinedResults = $accepteds;
         /*dd($combinedResults);*/
 
-        $productos_esperados = InvProductose::all();
+        $productos_esperados = InvProductose::where("estado","<>",0)->get();
 
 
         $now = Carbon::now();
