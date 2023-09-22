@@ -33,4 +33,5 @@ class InvConvocatoria extends Model
         return $this->morphOne(InvDocumento::class, 'propietario');
 
     }
+
 }

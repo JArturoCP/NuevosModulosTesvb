@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\investigacion\InvConvocatoria;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
@@ -13,7 +15,7 @@ class HomeController extends Controller
      */
     public function __construct()
     {
-        
+
     }
 
     /**
@@ -23,6 +25,39 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('home');
+        $fechaHoy = Carbon::now();
+
+        $anio = $fechaHoy->year;
+        $mes = $fechaHoy->month;
+        $dia = $fechaHoy->day;
+
+        $fechaFormateada = $fechaHoy->format('Y-m-d');
+
+        $convocatorias = InvConvocatoria::with('estadoconv')
+            ->whereDate('fecha_inicio', '<=', now())
+            ->select('fecha_inicio', 'fecha_fin')
+            ->get();
+
+        $convocatoriaDownload = InvConvocatoria::with('estadoconv')
+            ->where('fecha_inicio', '=', $fechaFormateada)
+            ->first();
+
+        $fechasInicio = $convocatorias->pluck('fecha_inicio');
+        $fechasFin = $convocatorias->pluck('fecha_fin');
+
+        $hayConvocatoriaAbierta = false;
+        $fechaInicioConvocatoriaAbierta = null;
+        $fechaFinConvocatoriaAbierta = null;
+
+        foreach ($fechasInicio as $fechaInicio) {
+            if ($fechaFormateada >= $fechaInicio) {
+                $hayConvocatoriaAbierta = true;
+                $fechaInicioConvocatoriaAbierta = Carbon::parse($fechaInicio)->format('d-m-Y');
+                $fechaFinConvocatoriaAbierta = Carbon::parse($fechasFin->first())->format('d-m-Y');
+                break;
+            }
+        }
+
+        return view('home', compact('hayConvocatoriaAbierta', 'fechaInicioConvocatoriaAbierta', 'fechaFinConvocatoriaAbierta','convocatoriaDownload'));
     }
 }

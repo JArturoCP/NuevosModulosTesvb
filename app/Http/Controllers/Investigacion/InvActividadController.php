@@ -67,6 +67,15 @@ class InvActividadController extends Controller
     }*/
     public function pdf(InvProtocolo $investigacion_g_protocolo)
     {
+        $id_investigador = $investigacion_g_protocolo->id_investigador;
+
+        $sNombres = InvProtocolo::select('gnral_personales.nombre')
+            ->join('inv_investigadores', 'inv_protocolos.id_investigador', '=', 'inv_investigadores.id_investigador')
+            ->join('users', 'inv_investigadores.id_usuario', '=', 'users.id')
+            ->join('gnral_personales', 'users.id', '=', 'gnral_personales.tipo_usuario')
+            ->where('inv_protocolos.id_investigador', $id_investigador)
+            ->get();
+        
 
         //return $investigacion_g_protocolo;
         $actividades = InvActividad::all();
@@ -113,7 +122,9 @@ class InvActividadController extends Controller
         //Info
         $pdf->SetFont('Arial', '', 7.5);
         $pdf->Cell(0, 5,utf8_decode("Nombre del Proyecto: ".$investigacion_g_protocolo->titulo), 0, 11);
-        $pdf->Cell(0, 5, utf8_decode("Docente: ".$investigacion_g_protocolo->investigadorResponsable->user->name), 0, 11);
+        //$pdf->Cell(0, 5, utf8_decode("Docente: ".$investigacion_g_protocolo->investigadorResponsable->user->name), 0, 11);
+        $primerNombre = $sNombres->first();
+        $pdf->Cell(0, 5, utf8_decode("Docente: " . $primerNombre->nombre), 0, 11);
         $pdf->Cell(0, 5,"Fecha de inicio: ". $investigacion_g_protocolo->f_inicio->format('d-m-Y'),0,11);
         $pdf->Cell(0, 5,utf8_decode("Fecha de término: "). $investigacion_g_protocolo->f_fin->format('d-m-Y'), 0, 11);
         $pdf->Cell(0, 5,$count_act==0 ? 'Sin actividades':($count_act==(count($actividades_por_mes))?'Actividades':'Nota: hay meses sin actividades planeadas'), 0, 11);

@@ -18,4 +18,9 @@ class InvEstadoconv extends Model
     public function convocatoria(){
         return $this->hasMany(InvConvocatoria::class, 'id_estado');
     }
+    public function convocatorias()
+    {
+        return $this->hasMany(InvConvocatoria::class, 'id_estado');
+    }
+
 }
