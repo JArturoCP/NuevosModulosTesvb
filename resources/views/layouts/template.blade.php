@@ -45,7 +45,7 @@
                         <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button"
                            data-toggle="dropdown" style="color:#62636b" aria-haspopup="true"
                            aria-expanded="true" v-pre>
-                            {{ Auth::user()->name }}
+                            Usuario
                         </a>
                         <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
                              aria-labelledby="userDropdown">
