@@ -92,7 +92,7 @@
             @can('Ver-Protocolo')
             <div class="bg-white py-2 collapse-inner rounded">
                 {{-- <h6 class="collapse-header">Custom Components:</h6>--}}
-                <a class="collapse-item" href="{{route('investigacion-g-protocolo.index')}}">Proyectos</a>
+                <a class="collapse-item" href="{{route('investigacion-g-protocolo.index')}}">Protocolos</a>
             </div>
             @endcan
         </div>
