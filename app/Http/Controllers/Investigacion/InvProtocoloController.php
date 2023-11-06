@@ -28,6 +28,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 use DateTime;
+use Illuminate\Support\Facades\Validator;
 
 class InvProtocoloController extends Controller
 {
@@ -340,7 +341,14 @@ class InvProtocoloController extends Controller
     public function investigadores(Request $request, InvProtocolo $investigacion_g_protocolo)
     {
 
-        request()->validate(InvColaborador::$rules);
+        $validator = Validator::make($request->all(), InvColaborador::$rules);
+
+        if ($validator->fails()) {
+            //return view('investigacion.protocolos.investigadores',
+            // ['investigador_lista' => $investigador_list]);
+            return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo,"error_user_register"=>true]);
+        }
+
         $periodo = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
 
         //$investigador = User::find($request->id_investigador)->investigador($request->id_rol, $periodo->id_periodo);
@@ -357,7 +365,15 @@ class InvProtocoloController extends Controller
     public function investigadorestudiante(Request $request, InvProtocolo $investigacion_g_protocolo)
     {
         //dd($request->all());
-        request()->validate(InvEstudiante::$rules);
+
+        $validator = Validator::make($request->all(), InvEstudiante::$rules);
+        if ($validator->fails()) {
+            //return view('investigacion.protocolos.investigadores',
+            // ['investigador_lista' => $investigador_list]);
+            return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo,"error_user_register"=>true]);
+        }
+
+
         $periodo = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
 
         //$dataUser=User::where("name","PALMA CARBAJAL ABNER EMIGDIO")->get();
