@@ -117,12 +117,29 @@
         </div>
     </div>
 </div>
+
 @push("scripts")
+
+
 
     @if(Session::has("open_modal_investigadores"))
         @if(Session::get("open_modal_investigadores")==$protocolo->id_protocolo)
             <script type="text/javascript">
                 new bootstrap.Modal(document.getElementById('modal-investigadores-{{$protocolo->id_protocolo}}')).show();
+            </script>
+        @endif
+        @if (Session::has("error_user_register"))
+            <script type="text/javascript">
+                Swal.fire({
+                    title: 'Registro no valido',
+                    icon: 'error',
+                    showCancelButton: true,
+                    showConfirmButton: false,
+                   // confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                   // confirmButtonText: 'Reactivar',
+                    cancelButtonText: 'Cerrar'
+                });
             </script>
         @endif
 
@@ -131,10 +148,11 @@
 
 
         $('#modal-investigador-create-{{$protocolo->id_protocolo}}').on('show.bs.modal', function (event) {
-            //$("#modal-investigador-create-{{$protocolo->id_protocolo}} input").val("");
+            {{--  //$("#modal-investigador-create-{{$protocolo->id_protocolo}} input").val("");
             //$("#modal-investigador-create-{{$protocolo->id_protocolo}} textarea").val("");
             //$("#modal-investigador-create-{{$protocolo->id_protocolo}} select").val("");
             //$("#modal-investigador-create-{{$protocolo->id_protocolo}} input[type='checkbox']").prop('checked', false).change();
+            --}}
         });
     </script>
 @endpush
