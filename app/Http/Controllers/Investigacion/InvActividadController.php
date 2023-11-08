@@ -75,7 +75,8 @@ class InvActividadController extends Controller
             ->join('gnral_personales', 'users.id', '=', 'gnral_personales.tipo_usuario')
             ->where('inv_protocolos.id_investigador', $id_investigador)
             ->get();
-        
+
+
 
         //return $investigacion_g_protocolo;
         $actividades = InvActividad::all();

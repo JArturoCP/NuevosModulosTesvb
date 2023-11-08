@@ -276,7 +276,7 @@
     $('.enviar-a-evaluacion').submit(function(e){
         e.preventDefault();
         Swal.fire({
-            title: '¿Seguro de enviar protocolo? No podrá hacer cambios.',
+            title: '¿Seguro de enviar protocolo? Una vez enviado no se podrán hacer cambios',
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
