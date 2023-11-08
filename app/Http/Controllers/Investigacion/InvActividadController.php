@@ -77,10 +77,7 @@ class InvActividadController extends Controller
             ->where('inv_protocolos.id_investigador', $id_investigador)
             ->get();
 
-<<<<<<< HEAD
 
-=======
->>>>>>> 0417922fc969414058384e3fbdbd3d77aee9abed
 
         //return $investigacion_g_protocolo;
         $actividades = InvActividad::all();
