@@ -66,7 +66,7 @@ class InvActividadController extends Controller
         $pdf->Cell(0,10,'FO-TESVB-114 V.0 04/11/2021 ',0,0,'C');
         return view('investigacion-g-pdf.protocolo');
     }*/
-    public function pdf(InvProtocolo $investigacion_g_protocolo)
+    public function pdf(InvProtocolo $investigacion_g_protocolo)   //Linea con un pns
     {
         $id_investigador = $investigacion_g_protocolo->id_investigador;
 

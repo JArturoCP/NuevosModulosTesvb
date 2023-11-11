@@ -9,9 +9,13 @@ class PDF extends Fpdf
     function Header()
     {
         // Select Arial bold 15
-        $this->Image('images/logo_tec.png',150,8,40);
+        $this->Image('images/logo_tec.png',85,8,40); //Valor  de x
+        //Celda con texto
+        $this->Ln(15);
+        $this->SetFont('Arial', 'B', 8);
+        $this->Cell(190,5,utf8_decode("TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO"),0,0 ,'C');
         // Line break
-        $this->Ln(20);
+        $this->Ln(5);
     }
 
     function Footer(){
