@@ -49,7 +49,7 @@
                                             <div class="card-body" style="font-size: 12px">
                                                 @foreach($permission as $value)
                                                     @if(str_contains($value->name, 'Ver'))
-                                                        <label>{{ Form::checkbox('permission[]', $value->id, false, array('class' => 'name')) }}
+                                                        <label>{{ Form::checkbox('permission[]', $value->id, in_array($value->id, old('permission', $role->permissions->pluck('id')->toArray())), array('class' => 'name')) }}
                                                             {{ str_replace('ver', '', $value->name) }}</label>
                                                         <br/>
                                                     @endif
