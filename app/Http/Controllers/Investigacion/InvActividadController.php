@@ -183,7 +183,7 @@ class InvActividadController extends Controller
 
 
                 $pdf->setXY(10,$pdf->getY()-$setY);
-                $pdf->cell(8,$setY,$index.($index%2!=0),1,0,0,$index%2==1);
+                $pdf->cell(8,$setY,$index,1,0,0,$index%2==1);       // Index enumerado
                 $pdf->setX(58);
 
                 for($i=1;$i<=12;$i++)
