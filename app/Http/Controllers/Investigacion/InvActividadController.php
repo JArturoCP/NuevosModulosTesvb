@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Investigacion;
 
 
+use App\Http\Controllers\PDF\PDF;
 use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvInforme;
@@ -65,7 +66,7 @@ class InvActividadController extends Controller
         $pdf->Cell(0,10,'FO-TESVB-114 V.0 04/11/2021 ',0,0,'C');
         return view('investigacion-g-pdf.protocolo');
     }*/
-    public function pdf(InvProtocolo $investigacion_g_protocolo)
+    public function pdf(InvProtocolo $investigacion_g_protocolo)   //Linea con un pns
     {
         $id_investigador = $investigacion_g_protocolo->id_investigador;
 
@@ -75,7 +76,8 @@ class InvActividadController extends Controller
             ->join('gnral_personales', 'users.id', '=', 'gnral_personales.tipo_usuario')
             ->where('inv_protocolos.id_investigador', $id_investigador)
             ->get();
-        
+
+
 
         //return $investigacion_g_protocolo;
         $actividades = InvActividad::all();
@@ -112,11 +114,11 @@ class InvActividadController extends Controller
                 $count_act++;
 
         //Titulo
-        $pdf = new Fpdf('P','mm','A4');
+        $pdf = new PDF('P','mm','A4');
         $pdf->AddPage();
         $pdf->SetFont('Arial', 'B', 7.5);
-        $pdf->Image('images/3.png',20,8,170);
-        $pdf->Ln(15);
+
+        $pdf->Ln(5);
         $pdf->Cell(0, 5, utf8_decode('CRONOGRAMA DE ACTIVIDADES PARA PROYECTO DE INVESTIGACIÓN DEL TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO'),0,11,'C');
 
         //Info
@@ -134,14 +136,20 @@ class InvActividadController extends Controller
          $pdf->SetFont('Arial', 'B', 7.5);
         foreach ($datos as $dat) {
 
+
+
+
             $pdf->Cell(0, 5, utf8_decode("AÑO: ".$dat['year']), 0, 11, 'C');
 
             $pdf->Ln(5);
             $pdf->Cell(0, 5,utf8_decode("Sección I. Programa de actividades, calendarización y presupuesto solicitado"), 1, 0,'C',0);
 
+
+
             $pdf->Ln(5);
             $pdf->cell(8,5,"N.P.",1,0,0);
             $pdf->cell(40,5,utf8_decode("Actividades"),1,0,0);
+
 
             //meses
             $pdf->Cell(9, 5, 'Ene', 1, 0, 0);
@@ -161,27 +169,34 @@ class InvActividadController extends Controller
             $index=1;
             foreach ($dat['actividades'] as $actividad)
             {
+
+
+                $index%2==1?$pdf->SetFillColor(253,242,208):$pdf->SetFillColor(255,255,255);
+
                 $pdf->Ln(5);
 
                 $pdf->setX($pdf->getX()+8);
                 $setY=$pdf->getY();
-                $pdf->multiCell(40,5,utf8_decode($actividad->descripcion),1,0,0);
+                $pdf->multiCell(40,5,utf8_decode($actividad->descripcion),1,0,$index%2==1);
                 $setY=$pdf->getY()-$setY;
 
+
+
                 $pdf->setXY(10,$pdf->getY()-$setY);
-                $pdf->cell(8,$setY,$index,1,0,0);
+                $pdf->cell(8,$setY,$index,1,0,0,$index%2==1);       // Index enumerado
                 $pdf->setX(58);
 
                 for($i=1;$i<=12;$i++)
                 {
-                    $i==$actividad->mes&&$actividad->colaboracion==1?$pdf->setFillColor(135,180,61):$pdf->setFillColor(255,255,255);
-                    $pdf->Cell(9, $setY, ($i==$actividad->mes?'X':''), 1, 0, 'C',$i==$actividad->mes&&$actividad->colaboracion==1);
+                    $i==$actividad->mes&&$actividad->colaboracion==1?$pdf->setFillColor(135,180,61):($i==2||$i==5||$i==8||$i==11?$pdf->setFillColor(251,231,163):($index%2==1?$pdf->setFillColor(253,242,208):$pdf->setFillColor(255,255,255)));
+
+                    $pdf->Cell(9, $setY, ($i==$actividad->mes?'X':''), 1, 0, 'C',true);
                 }
-                $pdf->Cell(34, $setY, $actividad->monto_solicitado, 1, 0, 'C');
+                $pdf->Cell(34, $setY, $actividad->monto_solicitado, 1, 0, 'C',$index%2==1);
                 $pdf->setY($pdf->getY()+$setY-5);
                 $index++;
 
-                if($pdf->getY()>=260)
+                if($pdf->getY()>=240)
                     $pdf->AddPage();
             }
 
@@ -211,36 +226,36 @@ class InvActividadController extends Controller
             foreach ($dat['productos'] as $producto)
             {
                 if($producto->estado) {
+                    $index%2==1?$pdf->SetFillColor(228,239,220):$pdf->SetFillColor(255,255,255);
+
                     $pdf->Ln(5);
                     $pdf->setX($pdf->getX() + 8);
                     $setY = $pdf->getY();
-                    $pdf->multiCell(40, 5, utf8_decode($producto->descripcion_pe), 1, 'L', 0);
+                    $pdf->multiCell(40, 5, utf8_decode($producto->descripcion_pe), 1, 'L',true);
                     $setY = $pdf->getY() - $setY;
 
+
                     $pdf->setXY(10, $pdf->getY() - $setY);
-                    $pdf->cell(8, $setY, $index, 1, 0, 0);
+                    $pdf->cell(8, $setY, $index, 1, 0, 0,true);
                     $pdf->setX(58);
 
                     for ($i = 1; $i <= 12; $i++) {
-                        $pdf->Cell(9, $setY, ($i == $producto->mes ? 'X' : ''), 1, 0, 'C');
+                        $pdf->Cell(9, $setY, ($i == $producto->mes ? 'X' : ''), 1, 0, 'C',true);
                     }
                     $pdf->setY($pdf->getY() + $setY - 5);
                     $index++;
 
-                    if($pdf->getY()>=260)
+                    if($pdf->getY()>=240)
                         $pdf->AddPage();
                 }
             }
 
-            $pdf->Ln(15);
+            $pdf->Ln(20);
 
         }
 // Posición: a 1,5 cm del final
 
         // Arial italic 8
-        $pdf->SetFont('Arial', 'B', 8);
-        // Número de página
-        $pdf->Cell(320,10,'FO-TESVB-114 V.0 04/11/2021 ',0,0,'C');
         $pdf->Output();
         exit;
 

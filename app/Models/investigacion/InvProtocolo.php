@@ -168,7 +168,7 @@ class InvProtocolo extends Model
             ->get();
 
 
-//dd($show_resultados);
+   // dd($show_resultados);
         return $show_resultados;
     }
 
@@ -180,6 +180,8 @@ class InvProtocolo extends Model
             ->where('inv_protocolos.id_protocolo','=',$investigacion_g_protocolo)
             ->select('inv_resultados.descripcion_r')
             ->get();
+
+
 
         return $show_resultados_e;
     }

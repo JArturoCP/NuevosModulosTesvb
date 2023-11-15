@@ -24,13 +24,13 @@
 @endphp
 
 <div class="col-sm-12 col-md-12 text-right mb-2">
-        <a target="_blank" href="{{ route('investigacion-g-pdf.protocolo', $protocolo->id_protocolo) }}" class="btn {{$count_act==0 ? 'btn-danger':($count_act==(count($actividades_por_mes))?'btn-success':'btn-warning')}} position-relative" >
+        <a target="_blank" href="{{ route('investigacion-g-pdf.protocolo', $protocolo->id_protocolo) }}" class="btn {{$count_act==0 ? 'btn-danger':($count_act==(count($actividades_por_mes))?'btn-success':'btn-warning')}} position-relative {{$count_act!=count($actividades_por_mes)?'disabled':''}}" >
             <i class="material-icons" title="Imprimir PDF">Exportar en PDF  <i class="far fa-file-pdf"></i></i>
         </a>
 </div>
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{{Str::contains($_SERVER['HTTP_REFERER'],"investigacion-g-protocolo")?url("investigacion-g-protocolo"):url("resumen-protocolos")}}">Protocolos</a></li>
+        <li class="breadcrumb-item"><a href="{{Str::contains($_SERVER['HTTP_REFERER'],"investigacion-g-protocolo")?url("investigacion-g-protocolo"):url("investigacion-g-protocolo")}}">Protocolos</a></li>
         <li class="breadcrumb-item active" aria-current="page">Actividades</li>
     </ol>
 </nav>

@@ -127,7 +127,8 @@
 
 
     <script type="text/javascript">
-        console.log("ok")
+
+
         $(document).ready(function(){
            // alert("ok")
             $("a[data-dismiss-modal=modal-investigador-create-{{$protocolo->id_protocolo}}").click(function(){
