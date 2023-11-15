@@ -66,7 +66,7 @@ class InvActividadController extends Controller
         $pdf->Cell(0,10,'FO-TESVB-114 V.0 04/11/2021 ',0,0,'C');
         return view('investigacion-g-pdf.protocolo');
     }*/
-    public function pdf(InvProtocolo $investigacion_g_protocolo)
+    public function pdf(InvProtocolo $investigacion_g_protocolo)   //Linea con un pns
     {
         $id_investigador = $investigacion_g_protocolo->id_investigador;
 
@@ -76,6 +76,7 @@ class InvActividadController extends Controller
             ->join('gnral_personales', 'users.id', '=', 'gnral_personales.tipo_usuario')
             ->where('inv_protocolos.id_investigador', $id_investigador)
             ->get();
+
 
 
         //return $investigacion_g_protocolo;
@@ -182,7 +183,7 @@ class InvActividadController extends Controller
 
 
                 $pdf->setXY(10,$pdf->getY()-$setY);
-                $pdf->cell(8,$setY,$index.($index%2!=0),1,0,0,$index%2==1);
+                $pdf->cell(8,$setY,$index,1,0,0,$index%2==1);       // Index enumerado
                 $pdf->setX(58);
 
                 for($i=1;$i<=12;$i++)

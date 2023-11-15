@@ -30,7 +30,7 @@
 </div>
 <nav aria-label="breadcrumb">
     <ol class="breadcrumb">
-        <li class="breadcrumb-item"><a href="{{Str::contains($_SERVER['HTTP_REFERER'],"investigacion-g-protocolo")?url("investigacion-g-protocolo"):url("resumen-protocolos")}}">Protocolos</a></li>
+        <li class="breadcrumb-item"><a href="{{Str::contains($_SERVER['HTTP_REFERER'],"investigacion-g-protocolo")?url("investigacion-g-protocolo"):url("investigacion-g-protocolo")}}">Protocolos</a></li>
         <li class="breadcrumb-item active" aria-current="page">Actividades</li>
     </ol>
 </nav>
