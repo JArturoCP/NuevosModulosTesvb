@@ -31,6 +31,6 @@ class GnralPersonal extends Model
         return $this->horarios()->whereHas('periodoCarrera.periodo', function($query){
             $query->where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"));
         })->first();
-
     }
+
 }
