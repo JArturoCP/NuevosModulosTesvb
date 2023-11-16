@@ -30,8 +30,13 @@ class GnralPersonal extends Model
     public function horarioActual(){
        return $this->horarios()->whereHas('periodoCarrera.periodo', function($query){
             $query->where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"));
+<<<<<<< HEAD
+        })->first();
+=======
         })->select("gnral_horarios.id_horario_profesor","gnral_horarios.id_periodo_carrera" ,"gnral_horarios.id_personal")
             ->groupBy("gnral_horarios.id_horario_profesor","gnral_horarios.id_periodo_carrera" ,"gnral_horarios.id_personal")->first();
 
+>>>>>>> 5a263f4ec6ee6df0bae84488bf4de8d5962efddc
     }
+
 }
