@@ -97,7 +97,7 @@ class InvProtocoloController extends Controller
         $proyectoAceptadoconCambios= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
             ->join("users","inv_investigadores.id_usuario","users.id")
             ->where("users.id",auth()->user()->id,)
-            ->where("estado","=",7)
+            ->where("estado","=",8)
             ->select("inv_protocolos.*")
             ->get();
 
@@ -184,6 +184,8 @@ class InvProtocoloController extends Controller
 
        // dd($usuarios_alumnos);
 
+        $convocatorias = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->get();
+
         return view('investigacion.protocolos.index',
             [   'breadcrumbs' => $breadcrumbs,
                 'proyectoCapura' => $proyectoCaputura,
@@ -199,6 +201,7 @@ class InvProtocoloController extends Controller
                 'proyectoAceptadoconCambios'=>$proyectoAceptadoconCambios,
                 'productos_esperados' => $productos_esperados,
                 'instituciones'=>$instituciones,
+                'convocatorias' => $convocatorias,
             ],compact("datesEnd","datesStart",'convocatoria'));
 
     }
@@ -223,7 +226,13 @@ class InvProtocoloController extends Controller
     {
         request()->validate(InvProtocolo::$rules);
 
-        $convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first();
+        //$convocatoria = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first();
+        $convocatorias = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->get();
+
+
+        // Validar que la convocatoria seleccionada por el usuario está en la lista de convocatorias activas
+        $convocatoriaId = $request->input('convocatoria');
+        $convocatoria = $convocatorias->find($convocatoriaId);
 
         if ($convocatoria == null) {
             Toastr::warning('El protocolo no puede ser registrado, ya que no encuentra una convocatoria abierta.');

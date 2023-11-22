@@ -21,6 +21,21 @@
                         </div>
                         @else
                         <div class="col-12 mt-2 mt-2">
+                            <div class="form-group">
+                              {{--!  <label for="convocatoria">Seleccionar Convocatoria:</label>
+                                <select class="form-control" id="convocatoria" name="convocatoria">
+                                    @foreach($convocatorias as $convocatoria)
+                                        <option value="{{ $convocatoria->id_convocatoria }}">{{ $convocatoria->observaciones }}</option>
+                                    @endforeach
+                                </select>--}}
+                                <label for="convocatoria">Selecciona una convocatoria:</label>
+                                <select class="form-control" id="convocatoria" name="convocatoria">
+                                    @foreach($convocatorias as $convocatoria)
+                                        <option value="{{ $convocatoria->id_convocatoria }}">{{ $convocatoria->observaciones}} | {{ $convocatoria->estadoconv->desc_estado}}</option>
+                                    @endforeach
+                                </select>
+
+                            </div>
 
                             <label for="titulo">Título del Proyecto<small class="text-danger">*</small> </label>
                             <textarea type="text" name="titulo"  class="form-control" placeholder="Título del proyecto" value="{{old('titulo') ?? ''}}"></textarea>

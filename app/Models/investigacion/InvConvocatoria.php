@@ -27,11 +27,13 @@ class InvConvocatoria extends Model
     public function estadoconv()
     {
         return $this->belongsTo(InvEstadoconv::class, 'id_estado');
+        return $this->belongsTo(InvEstadoconv::class, 'id_estado', 'id_estado');
     }
     public function documento()
     {
         return $this->morphOne(InvDocumento::class, 'propietario');
 
     }
+
 
 }

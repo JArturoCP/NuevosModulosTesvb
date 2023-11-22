@@ -28,7 +28,7 @@
             </div>
         </div>
         <div class="card-footer">
-            @php $statusEdit=$protocolo->estado==1?true:false @endphp
+            @php $statusEdit=$protocolo->estado==1||7?true:false @endphp
 
             <div class="justify-content-start row">
                 <!--Botones-->
@@ -82,7 +82,6 @@
                     </a>
                 @endif
                 <!--Componente documento-->
-
                 @include('investigacion.componentes.documentos',
                     ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
                         'propietario_id' => $protocolo->id_protocolo,
@@ -120,7 +119,23 @@
 
                     </form>
                 @endif
+                @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && ($protocolo->estado==1||$protocolo->estado==8))
+                    <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">
+                        @csrf
+                        @method("patch")
+                        <button type="submit" class="btn btn-success mx-1 mt-1" title="Enviar"><i class="fas fa-paper-plane"></i></button>
 
+                    </form>
+                @endif
+                @if($protocolo->estado==8)
+                    <a href="#" data-toggle="modal"
+                       data-target="#modal-resumen-resultados-{{$protocolo->id_protocolo}}"
+                       title="Comentarios"
+                       class="btn btn-warning position-relative mx-1">
+                        <i class="far fa-comment-dots"></i>
+                    </a>
+                    @include("investigacion.resultados.resume_resultados")
+                @endif
             </div>
 
         </div>
