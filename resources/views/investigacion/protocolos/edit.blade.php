@@ -47,7 +47,6 @@
                                {{-- <option value="{{old('f_fin') ?? $protocolo->f_fin}}" selected disabled>{{$protocolo->f_fin->format('d-m-Y')}}</option>--}}
 
                                 @foreach($datesEnd as $date)
-                                    {{$protocolo->f_fin->format('d-m-Y')==$date}}
                                     <option value="{{$date}}" {{(old('f_fin') == $date)||($protocolo->f_fin->format('d-m-Y')==$date)? "selected":""}}>{{$date}}</option>
                                 @endforeach
                             </select>
@@ -58,10 +57,11 @@
                         </div>
                         <div class="col-12 mt-2">
                             <label for="linea">Línea<small class="text-danger">*</small> </label>
+
                             <select class="form-control" name="id_linea" aria-label=".form-select-lg example">
                               {{--  <option value="{{old('id_linea') ?? $protocolo->id_linea}}" selected disable>{{$protocolo->linea->descripcion_l}}</option>--}}
                                 @foreach($datosLineas as $lineas)
-                                <option value="{{$lineas->id_linea}}" {{(old('id_linea') == $date)||($protocolo->linea->descripcion_l==$lineas->id_linea)? "selected":""}}>{{$lineas->descripcion_l}}</option>
+                                <option value="{{$lineas->id_linea}}" {{(old('id_linea') == $lineas->id_linea)||($protocolo->id_linea==$lineas->id_linea)? "selected":""}}>{{$lineas->descripcion_l}}</option>
 
                                 @endforeach
                             </select>

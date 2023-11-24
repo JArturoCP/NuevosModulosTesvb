@@ -26,7 +26,7 @@
 
                     @if ($errors->any())
                         <div class="alert alert-danger">
-                           Responder todas las preguntas
+                           Responder todas las preguntas y comentarios
                         </div>
                     @endif
 

@@ -196,7 +196,7 @@ class InvActividadController extends Controller
                 $pdf->setY($pdf->getY()+$setY-5);
                 $index++;
 
-                if($pdf->getY()>=240)
+                if($pdf->getY()>=235)
                     $pdf->AddPage();
             }
 
@@ -245,7 +245,7 @@ class InvActividadController extends Controller
                     $pdf->setY($pdf->getY() + $setY - 5);
                     $index++;
 
-                    if($pdf->getY()>=240)
+                    if($pdf->getY()>=235)
                         $pdf->AddPage();
                 }
             }
