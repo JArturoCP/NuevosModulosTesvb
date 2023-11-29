@@ -28,7 +28,7 @@
             </div>
         </div>
         <div class="card-footer">
-            @php $statusEdit=$protocolo->estado==1||7?true:false @endphp
+            @php $statusEdit=$protocolo->estado==1||$protocolo->estado==8?true:false @endphp
 
             <div class="justify-content-start row">
                 <!--Botones-->

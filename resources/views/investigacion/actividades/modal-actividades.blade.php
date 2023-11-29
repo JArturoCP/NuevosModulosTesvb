@@ -11,7 +11,7 @@
                 </div>
             </div>
             @php
-                $statusEdit = isset($protocolo) && $protocolo->estado == 1 ? true : false;
+                $statusEdit = isset($protocolo) && $protocolo->estado == 1 || $protocolo->estado == 8 ? true : false;
             @endphp
             <div class="modal-body px-2 mb-3">
                 <div class="col-12 mt-3">
