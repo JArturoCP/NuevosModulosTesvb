@@ -31,6 +31,11 @@
                     </tbody>
                 </table>
 
+                <p class="text-primary">
+                    {{$protocolo->showResultadoEvaluacion($protocolo)->comentario ?? "Sin comentarios"}}
+                </p>
+
+
                 <div class="mt-4 justify-content-center row">
                     <button type="submit" class="btn btn-success" data-dismiss="modal">Cerrar</button>
                 </div>

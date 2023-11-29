@@ -174,14 +174,12 @@ class InvProtocolo extends Model
 
     public static function showResultadoEvaluacion(InvProtocolo $investigacion_g_protocolo)
     {
-        $show_resultados_e = self::join('inv_asignaeva','inv_protocolos.id_protocolo', '=','inv_asignaeva.propietario_id')
-            ->join('inv_evaluaciones', 'inv_asignaeva.id_asignaeva', '=', 'inv_evaluaciones.id_asignaeva')
+        $show_resultados_e = self::join('inv_evaluaciones', 'inv_protocolos.id_protocolo', 'inv_evaluaciones.id_protocolo')
             ->join('inv_resultados','inv_evaluaciones.id_resultado','=','inv_resultados.id_resultado')
-            ->where('inv_protocolos.id_protocolo','=',$investigacion_g_protocolo)
-            ->select('inv_resultados.descripcion_r')
-            ->get();
-
-
+            ->where('inv_protocolos.id_protocolo','=',$investigacion_g_protocolo->id_protocolo)
+            ->select('inv_resultados.descripcion_r','inv_evaluaciones.comentario')
+            ->orderBy('inv_evaluaciones.id_evaluacion','desc')
+            ->first();
 
         return $show_resultados_e;
     }
