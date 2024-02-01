@@ -154,7 +154,7 @@
                                    Evaluador
                                 </td>
                                 <td>
-                                {{$protocolo->getEvaluador()->getInvestigador->investigador->user->gnralPersonal->nombre}}
+                                {{$protocolo->getEvaluador()->getInvestigador->investigador->user->gnralPersonal->nombre ?? ''}}
                                 </td>
                                 {{--
                                     @if ($protocolo->asignacionEvaluacion == true)
@@ -173,7 +173,7 @@
 
                             <tr>Protocolos Asignados
                                 <td>Numero de Protocolos</td>
-                                <td>{{$protocolo->getEvaluador()->countProtocolos()}}</td>
+                                <td>{{$protocolo->getEvaluador()?$protocolo->getEvaluador()->countProtocolos():''}}</td>
                             </tr>
 
                             </tbody>
