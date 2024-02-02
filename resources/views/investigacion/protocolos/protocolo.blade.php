@@ -111,14 +111,14 @@
                     </form>
 
                     @endif
-                 {{--!    @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && ($protocolo->estado==1||$protocolo->estado==8))
+                 @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && ($protocolo->estado==1||$protocolo->estado==8))
                         <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">
                             @csrf
                             @method("patch")
                             <button type="submit" class="btn btn-success mx-1 mt-1" title="Enviar"><i class="fas fa-paper-plane"></i></button>
 
                         </form>
-                    @endif--}}
+                    @endif
 
                     {{--! @if($protocolo->estado==8)
                         <a href="#" data-toggle="modal"

@@ -111,6 +111,7 @@ Route::group(['middleware' => ['web','auth']], function () {
 
 
 
+
     Route::resource('investigacion-jd-valor', Investigacion\InvValorController::class);
     Route::resource('investigacion-jd-aspecto', Investigacion\InvAspectoController::class);
     Route::resource('investigacion-jd-linea', Investigacion\InvLineaController::class);
@@ -137,6 +138,19 @@ Route::group(['middleware' => ['web','auth']], function () {
 
     Route::resource('instituciones-jd-instituciones', Investigacion\InvInstituciones::class);
     Route::patch("send-protocolo-evaluacion/{protocolo}", [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'sendProtocolo'])->name("sendProtocoloEvaluacion");
+
+    //Route::get('investigacion/seguimientos', [\App\Http\Controllers\SeguimientoController::class, 'index']);
+    Route::get('investigacion/seguimientos', 'Investigacion\InvSeguimientoController@index')->name('investigacion.seguimientos.index');
+
+
+    //Route::resource('investigacion/asignacion-evaluaciones', Investigacion\InvAsignarInformerController::class);
+    //Route::get('investigacion/asignacion-evaluaciones', [AsignarInformeController::class, 'index'])->name('investigacion.asignacion-evaluaciones.index');
+
+    Route::get('investigacion/asignacion-evaluaciones', 'Investigacion\InvAsignarInformeController@index')->name('investigacion.asignacion-evaluaciones.index');
+    //Route::resource('investigacion.asignacion-evaluaciones', AsignarInformeController::class);
+
+
+
 });
 
 
