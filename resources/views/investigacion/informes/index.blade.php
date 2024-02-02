@@ -5,124 +5,230 @@
 @endsection
 
 @section('css')
+    <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet" >
 @endsection
 
 @section('content')
 
-<div class="col-sm-12 col-md-12 text-right mb-2">
-    <button type="button" title="Agragar nuevo" data-toggle="modal" data-target="#modal-create-informe" class="btn btn-primary btn-rounded btn-icon mr-3" class="p-3 border bg-light">
-        <i class="fas fa-plus-circle"></i>
-        Agregar Informe
-    </button>
-</div>
-
-@include('investigacion.informes.create')
-
-<div class="row">
-    @if (count($informes)==null)
-    <div class="card col-12 mb-4 py-3 border-bottom-primary">
-        <div class="card-body text-center">
-            No Hay Informes Por Mostrar
-        </div>
-    </div>
-    @endif
-
-    @foreach($informes as $informe)
-        <div class="col-xl-4 col-md-4 mb-4">
-            <div class="card border-left-primary shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="text-right ">
-                        @if($informe->id_tipo == 1)
-                            <h5><span class="h2 p-2 text-white badge bg-primary">{{$informe->tipo->descripcion}}</span></h5>
-                        @elseif($informe->id_tipo == 2)
-                            <h5><span class="h2 p-2 text-white badge bg-info">{{$informe->tipo->descripcion}}</span></h5>
-                        @else
-                            <h5><span class="h2 p-2 text-white badge bg-secondary">{{$informe->tipo->descripcion}}</span></h5>
-                        @endif
-                    </div>
-                    <div class="row no-gutters align-items-center">
-                        <div class="col mr-2">
-                            <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
-                                {{ $informe->fecha_inicio->formatLocalized('%B') }} - {{ $informe->fecha_fin->formatLocalized('%B') }}
-                            </div>
-                            <div class="h5 mb-0 font-weight-bold text-gray-800">{{$informe->descripcion}}</div>
-                            <div class="card-body" >
-                                <b>Fecha Inicio</b><p>{{ucwords($informe->fecha_inicio->formatLocalized('%A %d %B %Y'))}}</p>
-                                <b>Fecha Fin</b><p>{{ucwords($informe->fecha_fin->formatLocalized('%A %d %B %Y'))}}</p>
-                            </div>
-                        </div>
-                        <div class="col-auto">
-                            <i class="fas fa-calendar fa-3x text-gray-300"></i>
-                        </div>
-                    </div>
-                    <div class="row float-right">
-                        <a class="btn btn-success mb-3 mr-2" data-toggle="modal" data-target="#modal-edit-informe{{$informe->id_informe}}">
-                            <span class="fas fa-edit"></span>
-                        </a>
-                        @if(count($informe->informesProtocolos)==0)
-                            <form action="{{route('investigacion-jd-informe.destroy', $informe->id_informe )}}" method="POST" class="eliminar-informe">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-danger float-right  mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                            </form>
-                        @else
-                            <form class="eliminar-restringido">
-                                <button type="submit"  class="btn btn-danger float-right  mb-3 mr-2" title="Eliminar"><i class="fas fa-trash-alt"></i></button>
-                            </form>
-                        @endif
-
-                    </div>
-                </div>
+<div class="row content-wrapper p-5">
+    <div class="col">
+        <div class="row">
+            <div class="col text-center">
+                <span class="text">
+                    Antes de proporcionar la información solicitada, lea cuidadosamente cada uno de los rubros que contiene el presente formato.
+                </span>
             </div>
         </div>
-        @include("investigacion.informes.edit")
-    @endforeach
+        <div class="row mt-5">
+            <div class="col">
+                <span class="formatohelvetica h1" style="color: black; margin-left: -12px;">
+                    Elaboración de informe.
+                </span>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-7"></div>
+            <div class="col-3 formatohelvetica grande mt-1" style="text-align: center">
+                <span> FECHA DE ELABORACIÓN: </span>
+            </div>
+            <div class="col-2">
+                <input type="text" name="f_elaboracion" class="form-control text-center" style="font-size: 1.1rem;" value="dd/mm/aaaa" readonly>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <table id="tabla-institucion" class="tabla-informe">
+                <tbody>
+                    <tr>
+                        <td class=" text formatohelvetica chico">Institución: Tecnológico de Estudios Superiores de Valle de Bravo</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="row mt-3" style="margin: 2rem;">
+            <table id="tabla-responsable" class="tabla-informe">
+                <tbody>
+                <tr>
+                    <td class="text formatohelvetica chico" style="max-width: 50%; min-width: 50%;">
+                        <p class="text">Responsable del proyecto: Cesar Primero Huerta</p>
+                        <p class="text mt-2">Correo electrónico: ísc.primeerocesar@gmail.com</p>
+                    </td>
+                    <td class="text formatohelvetica chico" style="max-width: 50%; min-width: 50%;">
+                        <p class="text chico text-center">Titulo del proyecto: </p>
+                        <p class="text mt-2">Detectar el nivel de estres sobre el docente en evaluaciones.</p>
+                        <p class="text mt-2">Línea de investigación: Sistemas Web para el Procesamiento de Información Inteligente</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="text formatohelvetica chico" style="max-width: 50%; min-width: 50%;">
+                        <p class="text text-center">Clave de registro:</p>
+                        <p class="text text-center">INVES0323-09</p>
+                    </td>
+                    <td class="text formatohelvetica chico" style="max-width: 50%; min-width: 50%;">
+                        <p class="text text-center">Vigencia:</p>
+                        <p class="text text-center">De: dd/mm/aaaa Hasta: dd/mm/aaaa</p>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="text formatohelvetica chico" style="max-width: 50%; min-width: 50%;">
+                        <p class="text text-center">Tipo de informe:</p>
+                        <p class="text text-center">(X)Trimestral. ( )Final.</p>
+                    </td>
+                    <td class="text formatohelvetica chico" style="max-width: 50%; min-width: 50%;">
+                        <p class="text text-center">Periodo del informe:</p>
+                        <p class="text text-center">De: dd/mm/aaaa Hasta: dd/mm/aaaa</p>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="row">
+            <table id="tabla-metas" class="tabla-informe">
+                <thead>
+                    <tr>
+                        <th class="text formatohelvetica chico" style="max-width: 65%; min-width: 65%;">
+                            <p class="text text-center"> Metas </p>
+                        </th>
+                        <th class="text formatohelvetica chico" style="max-width: 10%; min-width: 10%;">
+                            <p class="text text-center"> Cantidad programada </p>
+                        </th>
+                        <th class="text formatohelvetica chico" style="max-width: 10%; min-width: 10%;">
+                            <p class="text text-center"> Cantidad lograda </p>
+                        </th>
+                        <th class="text formatohelvetica chico" style="max-width: 15%; min-width: 15%;">
+                            <p class="text text-center"> Documento de comprobación </p>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="text formatohelvetica chico">
+                            <p class="text text-center"> No hay metas programadas para este periodo </p>
+                        </td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row" style="margin-top: 2rem;">
+            <table id="tabla-actividades" class="tabla-informe">
+                <thead>
+                <tr>
+                    <th class="text formatohelvetica chico" style="max-width: 65%; min-width: 65%;">
+                        <p class="text text-center"> Actividades programadas </p>
+                    </th>
+                    <th class="text formatohelvetica chico" style="max-width: 10%; min-width: 10%;">
+                        <p class="text text-center"> Cantidad programada </p>
+                    </th>
+                    <th class="text formatohelvetica chico" style="max-width: 10%; min-width: 10%;">
+                        <p class="text text-center"> Cantidad lograda </p>
+                    </th>
+                    <th class="text formatohelvetica chico" style="max-width: 15%; min-width: 15%;">
+                        <p class="text text-center"> Documento de comprobación </p>
+                    </th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td class="text formatohelvetica chico">
+                        <p class="text text-center"> Desarrollo de algoritmos </p>
+                    </td>
+                    <td class="text formatohelvetica chico">
+                        <p class="text text-center"> 1 </p>
+                    </td>
+                    <td class="text formatohelvetica chico">
+                        <input type="number" class="form-control text-center">
+                    </td>
+                    <td class="text formatohelvetica chico">
+                        <p class="text text-center"> Informe trimestral </p>
+                        <!--<input type="file" id="archivo" name="archivo" accept=".pdf, .doc, .docx">-->
+                    </td>
+                </tr>
+                <tr>
+                    <td class="text formatohelvetica chico">
+                        <p class="text text-center"> Registro de modelo </p>
+                    </td>
+                    <td class="text formatohelvetica chico">
+                        <p class="text text-center"> 1 </p>
+                    </td>
+                    <td class="text formatohelvetica chico">
+                        <p class="text text-center"> 1 </p>
+                    </td>
+                    <td class="text formatohelvetica chico">
+                        <p class="text text-center"> Informe trimestral </p>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row" style="margin-top: 2rem;">
+            <table id="tabla-institucion" class="tabla-informe">
+                <tbody>
+                <tr>
+                    <td class=" text formatohelvetica chico">
+                        <p class="text">Observaciones:</p>
+                        <!--    <p class="text" style="line-height: 1.5; text-align: justify;">Se logró el registro del modelo ante derechos de autor, aunque no era una meta planeada ya que los tiempos en ocasiones se postergan, en esta ocasión se cumplió con la actividad.
+                            Se participó en el concurso de InnovaTECNM 2023 fase regional
+                        </p>    -->
+                        <textarea class="form-control" rows="4" cols="12"></textarea>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="row" style="margin-top: 2rem;">
+            <table id="tabla-institucion" class="tabla-informe">
+                <tbody>
+                <tr>
+                    <td class=" text formatohelvetica chico">
+                        <p class="text">Impacto del proyecto:</p>
+                        <p class="text" style="line-height: 1.5; text-align: justify;">Las TICS han cambiado la forma en que el ser humano se comunica y se relaciona. La violencia también está cambiando en relación con los nuevos medios de comunicación, la violencia sexual se ha trasladado al mundo virtual, y el ciberacoso, el amor amenazante, el grooming, el doxing, la violencia de pareja o expareja, la humillación, entre otros. Aunque existen leyes que se aplican como la ley Olimpia aún no se encuentran mecanismos certeros de cómo se puede erradicar la violencia. Por tal motivo, el siguiente trabajo tiene como objetivo realizar un análisis de información que se comparte en Tinder entre la comunidad universitaria del Tecnológico de Estudios Superiores de Valle de Bravo, para determinar si existen elementos para predecir que algún perfil de Tinder tenga entre sus características una personalidad violenta y prevenir a los usuarios. Se pretende un desarrollo con enfoque cuantitativo en el que se categorizan variables para determinar la relación directa entre la violencia sexual digital y los factores que la impulsan. Se contempla un impacto local, regional y estatal ya que las redes sociales tienen un amplio alcance.
+                        </p>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </div>
-
-
-@if($errors->any())
-    @push("scripts")
-        <script type="text/javascript">
-            new bootstrap.Modal(document.getElementById('modal-create-informe')).show();
-        </script>
-    @endpush
-@endif
-
-
 @endsection
 
-@push('scripts')
-<script type="text/javascript">
-    $('.eliminar-informe').submit(function(e){
-        e.preventDefault();
-        Swal.fire({
-            title: '¿Esta seguro de eliminar este registro?',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Eliminar',
-            cancelButtonText: 'Cancelar'
-            }).then((result) => {
-            if (result.isConfirmed) {
-                this.submit();
-            }
-        })
-    });
-    $('.eliminar-restringido').submit(function(e){
-        e.preventDefault();
-        Swal.fire({
-            title: 'El informe no puede ser eliminado debido a que ya cuenta con documentos relacionados',
-            icon: 'warning',
-            showCancelButton: false,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            }).then((result) => {
-            if (result.isConfirmed) {
-                this.submit();
-            }
-        })
-    });
-</script>
-@endpush
+<style>
+    .formatohelvetica{
+        font-family: 'Helvetica', sans-serif;
+        font-weight: bold;
+    }
+    .grande{
+        font-size: 1.2rem;
+    }
+    .chico{
+        font-size: 1.1rem;
+    }
+
+    .tabla-informe {
+        border: 2px solid black; /* Ancho y color del borde de la tabla */
+        border-spacing: 10px; /* Espacio entre celdas */
+        width: 100%;
+        border-collapse: collapse; /* Fusionar bordes de celda */
+        overflow-x: auto; /* Permitir desplazamiento horizontal cuando el contenido es más ancho que la tabla */
+    }
+    .tabla-informe th, .tabla-informe td {
+        white-space: pre-line; /* Respetar saltos de línea */
+        border: 2px solid black; /* Color del borde de las celdas */
+        padding: 10px; /* Espaciado interno de celda */
+        background-color: white; /* Color de fondo de las celdas */
+        color: black; /* Color del texto en celdas */
+    }
+    .tabla-informe th {
+        font-weight: bold; /* Texto en negrita en encabezados */
+        background-color: #d3d3d3;
+    }
+    .tabla-informe td {
+        font-weight: bold;
+    }
+</style>

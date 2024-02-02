@@ -352,6 +352,8 @@ class InvProtocoloController extends Controller
 
         $validator = Validator::make($request->all(), InvColaborador::$rules);
 
+
+
         if ($validator->fails()) {
             //return view('investigacion.protocolos.investigadores',
             // ['investigador_lista' => $investigador_list]);

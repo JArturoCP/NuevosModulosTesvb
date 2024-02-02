@@ -19,19 +19,9 @@ class InvInformeController extends Controller
      * de infromes para Jefes de departamento
      */
 
-    public function index()
+    public function index(Request $request)
     {
-        $informes = InvInforme::orderBy('fecha_inicio','ASC')->get();
-        $tipos = InvTipo::all();
-        $breadcrumbs = [
-            ['link' => '/home', 'name' => 'Inicio'],
-        ];
-
-        return view('investigacion.informes.index', [
-            'breadcrumbs' => $breadcrumbs,
-            'informes' => $informes,
-            'tipos' => $tipos
-        ]);
+        return view('investigacion.informes.index');
     }
 
     /**
