@@ -141,7 +141,8 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::patch("send-protocolo-evaluacion/{protocolo}", [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'sendProtocolo'])->name("sendProtocoloEvaluacion");
 
     //Route::get('investigacion/seguimientos', [\App\Http\Controllers\SeguimientoController::class, 'index']);
-    Route::get('investigacion/seguimientos', 'Investigacion\InvSeguimientoController@index')->name('investigacion.seguimientos.index');
+    //Route::get('investigacion/seguimientos', 'Investigacion\InvSeguimientoController@index')->name('investigacion.seguimientos.index');
+    Route::resource('seguimiento-protocolo',Investigacion\InvSeguimientoController::class);
 
 
     //Route::resource('investigacion/asignacion-evaluaciones', Investigacion\InvAsignarInformerController::class);
