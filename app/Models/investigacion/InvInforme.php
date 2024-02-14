@@ -15,4 +15,17 @@ class InvInforme extends Model
     protected $fillable=['id_protocolo','id_tipo_informe','periodo_inicio','periodo_fin','fecha_elaboracion','observaciones'];
 
     protected $dates=['periodo_inicio','periodo_fin'];
+
+    // Relación con InvProtocolo
+    public function protocolo()
+    {
+        return $this->belongsTo(InvProtocolo::class, 'id_protocolo');
+    }
+
+    public function tipoInforme()
+    {
+        return $this->belongsTo(InvTipoInforme::class, 'id_tipo_informe');
+    }
+
+
 }

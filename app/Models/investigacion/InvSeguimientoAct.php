@@ -12,5 +12,5 @@ class InvSeguimientoAct extends Model
     use SoftDeletes;
     protected $table="inv_seguimiento_act";
     protected $primaryKey="id_seguimiento_act";
-    protected $fillable=["id_informe","id_estado_meta_act","id_actividad","documento","cantidad_lograda","descripcion",'justificacion'];
+    protected $fillable=["id_informe","id_estado_meta_act","id_actividad","documento","cantidad_lograda","justificacion","comentario"];
 }

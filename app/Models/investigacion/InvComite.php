@@ -37,4 +37,5 @@ class InvComite extends Model
     {
         return($this->hasMany(InvAsignaeva::class,'id_investigador', 'id_investigador'));
     }
+
 }
