@@ -151,6 +151,10 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::get('investigacion/asignacion-evaluaciones', 'Investigacion\InvAsignarInformeController@index')->name('investigacion.asignacion-evaluaciones.index');
     //Route::resource('investigacion.asignacion-evaluaciones', AsignarInformeController::class);
 
+    Route::post('/investigacion/asignacion-evaluaciones', 'Investigacion\InvAsignarInformeController@store')
+        ->name('investigacion.asignacion-evaluaciones.store');
+
+
 
 
 });
