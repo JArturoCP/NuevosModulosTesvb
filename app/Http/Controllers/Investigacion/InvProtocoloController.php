@@ -3,6 +3,8 @@ namespace App\Http\Controllers\Investigacion;
 
 use App\Models\investigacion\InvEstudiante;
 use App\Models\investigacion\InvEvaluacion;
+use App\Models\investigacion\InvInforme;
+use App\Models\investigacion\InvPeriodoEnvioInf;
 use App\Models\investigacion\InvProyectoVinculacion;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
@@ -186,6 +188,19 @@ class InvProtocoloController extends Controller
 
         $convocatorias = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->get();
 
+        $inv_periodo_envio_inf = InvPeriodoEnvioInf::where('fecha_inicio','<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first();
+
+        $proyectoAceptado->map(function($proyecto) use($inv_periodo_envio_inf) {
+
+                    $informe_key = InvInforme::where('id_protocolo',$proyecto->id_protocolo)
+                        ->where('id_periodo_envio_inf',$inv_periodo_envio_inf->id_periodo_envio_inf??0)
+                        ->count();
+                    return $proyecto['informe_ok'] = $informe_key;
+        });
+
+
+        //dd($informe_realizado);
+
         return view('investigacion.protocolos.index',
             [   'breadcrumbs' => $breadcrumbs,
                 'proyectoCapura' => $proyectoCaputura,
@@ -202,7 +217,7 @@ class InvProtocoloController extends Controller
                 'productos_esperados' => $productos_esperados,
                 'instituciones'=>$instituciones,
                 'convocatorias' => $convocatorias,
-            ],compact("datesEnd","datesStart",'convocatoria'));
+            ],compact("datesEnd","datesStart",'convocatoria','inv_periodo_envio_inf'));
 
     }
 

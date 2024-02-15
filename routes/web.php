@@ -107,6 +107,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::post('investigacion-g-protocolo/investigador-estudiante-destroy/{id_inv_estu}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorestudianteDestroy'])->name('investigacion-g-protocolo.investigador-estudiante-destroy');
     Route::post('investigacion-g-convocatoria.protocoloReactivado/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'protocoloReactivado'])->name('investigacion-g-convocatoria.protocoloReactivado');
 
+    //Route::post('investigacion-jd-informe',App\Http\Controllers\Investigacion\InvInformeController::class)
 
 //Investigacion Controller
 

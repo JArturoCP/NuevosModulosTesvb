@@ -12,7 +12,7 @@ class InvInforme extends Model
     use SoftDeletes;
     protected $table="inv_informes";
     protected $primaryKey = 'id_informe';
-    protected $fillable=['id_protocolo','id_tipo_informe','periodo_inicio','periodo_fin','fecha_elaboracion','observaciones'];
+    protected $fillable=['id_protocolo','id_tipo_informe','periodo_inicio','periodo_fin','fecha_elaboracion','observaciones','id_periodo_envio_inf'];
 
     protected $dates=['periodo_inicio','periodo_fin'];
 }

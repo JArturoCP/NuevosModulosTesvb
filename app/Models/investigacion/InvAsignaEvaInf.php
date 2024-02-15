@@ -12,5 +12,5 @@ class InvAsignaEvaInf extends Model
     use SoftDeletes;
     protected $table="inv_asigna_eva_inf";
     protected $primaryKey="id_asigna_eval_inf";
-    protected $fillable=["id_asigna_informes","id_pregunta","valor"];
+    protected $fillable=["id_asigna_informes","id_pregunta","id_resultado","valor"];
 }
