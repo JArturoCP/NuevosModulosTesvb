@@ -478,4 +478,13 @@ class InvProtocoloController extends Controller
 
     }
 
+    public function irASeguimientos($id)
+    {
+        // Aquí obtienes el protocolo u otra información según el $id proporcionado
+        $protocolo = InvProtocolo::find($id);
+
+        // Rediriges a la vista de seguimientos con la información del protocolo
+        return view('investigacion.seguimientos.index', ['protocolo' => $protocolo]);
+    }
+
 }

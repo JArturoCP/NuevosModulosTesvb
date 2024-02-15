@@ -90,12 +90,14 @@
 
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Protocolo')
-            <div class="bg-white py-2 collapse-inner rounded">
-                {{-- <h6 class="collapse-header">Custom Components:</h6>--}}
-                <a class="collapse-item" href="{{route('investigacion-g-protocolo.index')}}">Protocolos</a>
-            </div>
+                <div class="bg-white py-2 collapse-inner rounded">
+                    {{-- <h6 class="collapse-header">Custom Components:</h6>--}}
+                    <a class="collapse-item" href="{{route('investigacion-g-protocolo.index')}}">Protocolos</a>
+                </div>
             @endcan
         </div>
+
+        
 
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Horas_Propuestas')
@@ -119,6 +121,13 @@
                 <a class="collapse-item"  href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de <br>Protocolos</a>
             </div>
             @endcan
+        </div>
+
+
+        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.index') }}">Asignación de <br>Informes</a>
+                </div>
         </div>
 
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">

@@ -1,0 +1,131 @@
+<?php
+
+namespace App\Http\Controllers\Investigacion;
+
+use App\Http\Controllers\Controller;
+use Illuminate\Http\Request;
+use App\Models\investigacion\InvProtocolo;
+use App\Models\investigacion\InvAsignaEvaInf;
+use App\Models\investigacion\InvPregInforme;
+use App\Models\investigacion\InvAsignaInforme;
+
+class InvSeguimientoController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+
+    public function index()
+    {
+
+        $preguntas = InvPregInforme::all();
+        return view('investigacion.seguimientos.seguimiento', ['preguntas' => $preguntas]);
+    }
+
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */  
+    
+    public function store(Request $request)
+    {
+        
+        
+       $request->validate([
+            'valores'=>'required|array',
+            'valores.*'=>'required',
+            'evidencia_cronograma'=>'required|array',
+            'evidencia_cronograma.*'=>'required',
+            'cumplimiento'=>'required',
+            'comentarios_generales'=>'required',
+ 
+        ]);
+
+       foreach ($request->id_pregunta as $pregunta)
+           $inv_asigna_eva_inf=InvAsignaEvaInf::create([
+            "id_resultado"=>$request->evidencia_cronograma[$pregunta],
+            "valor"=>$request->valores[$pregunta],
+            //"id_asigna_informes"=>$id_asigna_informes,
+            "id_pregunta"=>$pregunta,
+       ]);
+
+        $inv_asigna_informe= InvAsignaInforme::find(17);
+        $inv_asigna_informe->id_resultado=$request->cumplimiento;
+        $inv_asigna_informe->comentario=$request->comentarios_generales;
+        $inv_asigna_informe->save();
+        $id_asigna_informes = $request->id_asigna_informes;
+
+        dd($request->all());
+
+    }
+
+
+     /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+
+    public function show($id)
+    {
+        $protocolos = InvProtocolo::find($id);
+        $preguntas = InvPregInforme::all();
+
+        return view('investigacion.seguimientos.seguimiento', compact('protocolos', 'preguntas'));
+    }
+
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+
+    public function edit($id)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+
+    public function update(Request $request, $id)
+    {
+        //
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    
+    public function destroy($id)
+    {
+        //
+    }
+}
