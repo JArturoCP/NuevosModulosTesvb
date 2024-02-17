@@ -132,7 +132,9 @@
                                     <button class="btn btn-secondary" data-toggle="modal" data-target="#modalDetalle{{ $loop->index }}" title="Ver detalles"><i class="fas fa-user-cog"></i></button>
                                 </td>
                                 <td>
-                                    <button class="btn-sm btn-success" >Evaluar Informe</button>
+                                    <a class="btn-sm btn-success" title="Seguimientos" href="{{url("seguimiento-protocolo",$informe->protocolo->id_protocolo)}}">
+                                        Evaluar Informe
+                                    </a>
                                 </td>
                             </tr>
                         @endforeach

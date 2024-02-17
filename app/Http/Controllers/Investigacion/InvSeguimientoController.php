@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
+use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvAsignaEvaInf;
@@ -41,12 +42,12 @@ class InvSeguimientoController extends Controller
      *
      * @param  \Illuminate\Http\Request  $request
      * @return \Illuminate\Http\Response
-     */  
-    
+     */
+
     public function store(Request $request)
     {
-        
-        
+
+
        $request->validate([
             'valores'=>'required|array',
             'valores.*'=>'required',
@@ -54,8 +55,9 @@ class InvSeguimientoController extends Controller
             'evidencia_cronograma.*'=>'required',
             'cumplimiento'=>'required',
             'comentarios_generales'=>'required',
- 
+
         ]);
+       //dd($request->all());
 
        foreach ($request->id_pregunta as $pregunta)
            $inv_asigna_eva_inf=InvAsignaEvaInf::create([
@@ -65,13 +67,16 @@ class InvSeguimientoController extends Controller
             "id_pregunta"=>$pregunta,
        ]);
 
-        $inv_asigna_informe= InvAsignaInforme::find(17);
+        $inv_asigna_informe= InvAsignaInforme::find(4);
         $inv_asigna_informe->id_resultado=$request->cumplimiento;
         $inv_asigna_informe->comentario=$request->comentarios_generales;
         $inv_asigna_informe->save();
         $id_asigna_informes = $request->id_asigna_informes;
 
-        dd($request->all());
+        //return "evaluación de informe exitosa";
+        Toastr::success('El informe ha sido evaluado exitosamente','Exito');
+
+        return (redirect()->route('investigacion-g-protocolo.index'));
 
     }
 
@@ -123,7 +128,7 @@ class InvSeguimientoController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    
+
     public function destroy($id)
     {
         //

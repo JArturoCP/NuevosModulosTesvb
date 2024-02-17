@@ -4,13 +4,13 @@
 
 <style>
 
-    .form-check-input[type="radio"] 
+    .form-check-input[type="radio"]
     {
-        transform: scale(1.5); 
+        transform: scale(1.5);
         margin-right: 5px;
     }
 
-    
+
 </style>
 
     <div class="container">
@@ -20,7 +20,7 @@
                 <h3 style="text-align: center; line-height: 1.5; font-weight: bold;">
                     SEGUIMIENTO Y EVALUACIÓN DE PROYECTOS DE INVESTIGACIÓN DEL
                     TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO</h3>
-                
+
                 <div class="col mr-2">
                     <h4 class="title mt-3 text-primary">{{$protocolos->titulo}}</h4>
                     <div class="text-md text-primary mb-1">Clave Registro:
@@ -38,7 +38,7 @@
                     <div class="text-md  text-primary mb-1">Resumen:
                         <span class="text-md mb-0 mr-3  text-secondary">{{$protocolos->resumen}}</span>
                     </div>
-                </div>    
+                </div>
 
                 <div class="card-body">
 
@@ -64,7 +64,7 @@
                                         <li>No se a contestado el campo de Sí/No</li>
                                     @endforeach
                                 </ul>
-                                
+
                             </div>
                     @endif
 
@@ -99,15 +99,15 @@
                                                 </div>
                                             </td>
 
-                                            
+
                                             <td>
                                                <textarea class="form-control" name="valores[{{ $pregunta->id_pregunta }}]" rows="3" ></textarea>
                                             </td>
 
-                                            
+
                                         </tr>
                                     @endforeach
-                                </tbody>   
+                                </tbody>
                             </table>
                         </div>
 
@@ -127,8 +127,8 @@
                         <div class="alert alert-danger">
                            @error('cumplimiento')
                           <ul>
-                             <li>No se contesto si cumple con alguno de los criterios de evaluación</li> 
-                          </ul> 
+                             <li>No se contesto si cumple con alguno de los criterios de evaluación</li>
+                          </ul>
                           @enderror
                         </div>
                         @endif
@@ -144,8 +144,8 @@
                         <div class="alert alert-danger">
                            @error('comentarios_generales')
                           <ul>
-                             <li>No se contesto el campo de comentarios observacion</li> 
-                          </ul> 
+                             <li>No se contesto el campo de comentarios observacion</li>
+                          </ul>
                           @enderror
                         </div>
                         @endif

@@ -133,12 +133,11 @@
                             </svg>
                         </a>
                     @endif
-
-                <a class="btn btn-success" title="Seguimientos" href="{{url("seguimiento-protocolo",$protocolo->id_protocolo)}}">
+    {{--                <a class="btn btn-success" title="Seguimientos" href="{{url("seguimiento-protocolo",$protocolo->id_protocolo)}}">
 
                     <i class="fas fa-arrow-circle-right"></i>
                 </a>
-
+--}}
             </div>
         </div>
     </div>
