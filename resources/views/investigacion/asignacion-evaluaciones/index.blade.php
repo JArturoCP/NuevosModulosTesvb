@@ -10,8 +10,45 @@
     <meta charset="utf-8">
     <style>
         .card-header {
-            background-color: #007bff;
+            background-color: #084489;
             color: #fff;
+        }
+
+        .modal-content {
+            border: 2px solid #084489;
+        }
+
+        .modal-header {
+            background-color: #084489;
+            color: #fff;
+            border-bottom: 2px solid #084489;
+        }
+
+        .modal-title {
+            font-weight: bold;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .modal-footer {
+            border-top: 2px solid #084489;
+        }
+
+
+        .informacion p {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .informacion strong {
+            font-weight: bold;
+            color: #084489;
+        }
+
+        h6 {
+            color: white;
         }
     </style>
 @endsection
@@ -60,6 +97,7 @@
                             <th>Título</th>
                             <th>Investigador del Protocolo</th>
                             <th>Tipo de Informe</th>
+                            <th>Detalles</th>
                             <th>Asigna un Investigador del Comité</th>
                         </tr>
                         </thead>
@@ -71,8 +109,14 @@
                                 <td>{{ $informe->protocolo->investigadorResponsable->user->name }}</td>
                                 <td>{{ $informe->tipoInforme->descripcion }}</td>
                                 <td>
+                                    <button class="btn btn-warning" data-toggle="modal" data-target="#modalDetalles{{ $loop->index }}" title="Ver detalles">
+                                        <h6>Ver detalles</h6>
+                                    </button>
+                                </td>
+                                <td>
                                     <form action="{{ route('investigacion.asignacion-evaluaciones.store') }}" method="post">
                                         @csrf
+                                        <input type="hidden" name="id_resultado" value="5">
                                         <input type="hidden" name="id_informe" value="{{ $informe->id_informe }}">
                                         <div class="form-group">
                                             <select class="form-control @error('id_comite') is-invalid @enderror" id="id_comite" name="id_comite">
@@ -114,7 +158,7 @@
                             <th>Período de Inicio</th>
                             <th>Periodo Fin</th>
                             <th>Investigador del Comité</th>
-                            <th></th>
+                            <th>Detalles</th>
                             <th></th>
                         </tr>
                         </thead>
@@ -129,10 +173,10 @@
                                 <td>{{ ucwords($informe->periodo_fin->formatLocalized('%A %d %B %Y')) }}</td>
                                 <td>{{ $investigadorAsignado[$loop->index]->comite->investigador->user->name ?? 'Sin datos registrados' }}</td>
                                 <td>
-                                    <button class="btn btn-secondary" data-toggle="modal" data-target="#modalDetalle{{ $loop->index }}" title="Ver detalles"><i class="fas fa-user-cog"></i></button>
+                                    <button class="btn btn-warning" data-toggle="modal" data-target="#modalDetalle{{ $loop->index }}" title="Ver detalles"><h6>Ver detalles</h6></button>
                                 </td>
                                 <td>
-                                    <a class="btn-sm btn-success" title="Seguimientos" href="{{url("seguimiento-protocolo",$informe->protocolo->id_protocolo)}}">
+                                    <a class="btn-sm btn-success" title="Seguimientos" href="{{url("seguimiento-protocolo",$informe)}}">
                                         Evaluar Informe
                                     </a>
                                 </td>
@@ -147,24 +191,220 @@
 
         @foreach($informesAsignados as $index => $informe)
             <div class="modal fade" id="modalDetalle{{ $index }}" tabindex="-1" role="dialog" aria-labelledby="modalDetalleTitle{{ $index }}" aria-hidden="true">
-                <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title">{{ $informe->protocolo->titulo }}</h5>
+                            <button type="button" class="btn btn-dark ml-auto" data-dismiss="modal"><strong>x</strong></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <h6>Información General:</h6>
+                                        <p><strong>Clave de Registro:</strong> {{ $informe->protocolo->clave_registro }}</p>
+                                        <p><strong>Convocatoria:</strong> {{$informe->protocolo->convocatoria->fecha_inicio }} a {{$informe->protocolo->convocatoria->fecha_fin}}</p>
+                                        <p><strong>Nombre de la Convocatoria:</strong> {{$informe->protocolo->convocatoria->observaciones }}</p>
+                                        <p><strong>Línea:</strong> {{$informe->protocolo->linea->descripcion_l  }}</p>
+                                        <p><strong>Carrera:</strong> {{$informe->protocolo->linea->carrera->nombre }}</p>
+                                        <p><strong>Investigador Encargado del Protocolo:</strong> {{ $informe->protocolo->investigadorResponsable->user->name }} </p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h6>Otros Detalles:</h6>
+                                        <p><strong>Estudiante(s) Colaborador(es):</strong>
+                                        @if($informe->protocolo->investigadorestudiante->isNotEmpty())
+                                                <?php
+                                                $estudiantes = DB::table('inv_investigador_estudiante')
+                                                    ->join('gnral_alumnos', 'inv_investigador_estudiante.id_usuario', '=', 'gnral_alumnos.id_usuario')
+                                                    ->leftJoin('users', 'gnral_alumnos.id_usuario', '=', 'users.id')
+                                                    ->select('gnral_alumnos.nombre', 'gnral_alumnos.apaterno', 'gnral_alumnos.amaterno', 'users.name')
+                                                    ->where('inv_investigador_estudiante.id_protocolo', $informe->protocolo->id_protocolo)
+                                                    ->get();
+                                                ?>
+                                            @foreach($estudiantes as $estudiante)
+                                                <p>{{ $estudiante->nombre ?? '' }} {{ $estudiante->apaterno ?? '' }} {{ $estudiante->amaterno ?? '' }} {{ $estudiante->name ?? '' }}</p>
+                                            @endforeach
+                                        @else
+                                            Sin investigador estudiante asignado
+                                            @endif
+                                            </p>
+                                            <p><strong>Tipo de Informe:</strong> {{ $informe->tipoInforme->descripcion }}</p>
+                                            <p><strong>Período de Inicio:</strong> {{ ucwords($informe->periodo_inicio->formatLocalized('%A %d %B %Y')) }}</p>
+                                            <p><strong>Período de Fin:</strong> {{ ucwords($informe->periodo_fin->formatLocalized('%A %d %B %Y')) }}</p>
+                                            <p><strong>Investigador Encargado del Comité:</strong> {{ $investigadorAsignado[$index]->comite->investigador->user->name ?? 'Sin datos registrados' }}</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <p><strong>Producto(s) Esperado(s):</strong></p>
+                            @if($informe->protocolo->productosEsperados->isNotEmpty())
+                                <ul>
+                                        <?php
+                                        $productosEsperados = DB::table('inv_protprod')
+                                            ->join('inv_productose', 'inv_protprod.id_productoe', '=', 'inv_productose.id_productose')
+                                            ->select('inv_productose.descripcion_pe')
+                                            ->where('inv_protprod.id_protocolo', $informe->protocolo->id_protocolo)
+                                            ->get();
+                                        ?>
+                                    @foreach($productosEsperados as $productoEsperado)
+                                        <li>{{ $productoEsperado->descripcion_pe }}</li>
+                                    @endforeach
+                                </ul>
+                            @else
+                                Sin productos esperados asignados
+                            @endif
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Actividades:</strong></p>
+                                    @if($informe->protocolo->actividades->isNotEmpty())
+                                        <ul>
+                                                <?php
+                                                $actividades = DB::table('inv_actividades')
+                                                    ->select('descripcion')
+                                                    ->where('id_protocolo', $informe->protocolo->id_protocolo)
+                                                    ->get();
+                                                ?>
+                                            @foreach($actividades as $actividad)
+                                                <li>{{ $actividad->descripcion }}</li>
+                                            @endforeach
+                                        </ul>
+                                    @else
+                                        Sin actividades asignadas
+                                    @endif
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Evidencias:</strong></p>
+                                    @if($informe->protocolo->actividades->isNotEmpty())
+                                        <ul>
+                                                <?php
+                                                $evidencias = DB::table('inv_actividades')
+                                                    ->select('etiqueta')
+                                                    ->where('id_protocolo', $informe->protocolo->id_protocolo)
+                                                    ->get();
+                                                ?>
+                                            @foreach($evidencias as $evidencia)
+                                                <li>{{ $evidencia->etiqueta }}</li>
+                                            @endforeach
+                                        </ul>
+                                    @else
+                                        Sin evidencias asignadas
+                                    @endif
+                                </div>
+                            </div>
+                            <p><strong>Resumen:</strong> {{$informe->protocolo->resumen}}</p>
+                            <p><strong>Observaciones:</strong> {{ $informe->observaciones }}</p>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+
+    @foreach($informesSinAsignar as $index => $informe)
+            <div class="modal fade" id="modalDetalles{{$index}}" tabindex="-1" role="dialog" aria-labelledby="modalDetallesTitle{{$index}}" aria-hidden="true">
+                <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title" id="modalDetalleTitle{{ $index }}">{{ $informe->protocolo->titulo }}</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
+                            <button type="button" class="btn btn-dark ml-auto" data-dismiss="modal"><strong>x</strong></button>
                         </div>
                         <div class="modal-body">
-                            <p><b>Investigador Encargado del Comité:</b> {{ $investigadorAsignado[$index]->comite->investigador->user->name ?? 'Sin datos registrados' }}</p>
-                            <p><b>Tipo de Informe:</b> {{ $informe->tipoInforme->descripcion }}</p>
-                            <p><b>Período de Inicio:</b> {{ ucwords($informe->periodo_inicio->formatLocalized('%A %d %B %Y')) }}</p>
-                            <p><b>Período de Fin:</b> {{ ucwords($informe->periodo_fin->formatLocalized('%A %d %B %Y')) }}</p>
-                            <b>Fecha de Elaboración:</b>
-                            <p>{{ ucfirst(\Carbon\Carbon::parse($informe->fecha_elaboracion)->formatLocalized('%A %d %B %Y')) }}</p>
-                            <p><b>Investigador Encargado del Protocolo:</b>{{ $informe->protocolo->investigadorResponsable->user->name }} </p>
-                            {{--<p><b>Investigador Estudiante:</b> {{ $informe->protocolo->investigadorestudiante->user->name }}</p>--}}
-                            <p><b>Observaciones:</b> {{ $informe->observaciones }}</p>
+                            <div class="container">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>Clave de Registro:</strong> {{ $informe->protocolo->clave_registro }}</p>
+                                        <p><strong>Investigador Encargado del Protocolo:</strong> {{ $informe->protocolo->investigadorResponsable->user->name }}</p>
+                                        <p><strong>Convocatoria del protocolo:</strong> {{$informe->protocolo->convocatoria->fecha_inicio }} a {{$informe->protocolo->convocatoria->fecha_fin}}</p>
+                                        <p><strong>Nombre de la Convocatoria:</strong> {{$informe->protocolo->convocatoria->observaciones }}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Línea:</strong> {{$informe->protocolo->linea->descripcion_l }}</p>
+                                        <p><strong>Carrera:</strong> {{$informe->protocolo->linea->carrera->nombre }}</p>
+                                        <p><strong>Tipo de Informe:</strong> {{ $informe->tipoInforme->descripcion }}</p>
+                                        <p><strong>Estudiante(s) Colaborador(es):</strong>
+                                        @if($informe->protocolo->investigadorestudiante->isNotEmpty())
+
+                                                    <?php
+                                                    $estudiantes = DB::table('inv_investigador_estudiante')
+                                                        ->join('gnral_alumnos', 'inv_investigador_estudiante.id_usuario', '=', 'gnral_alumnos.id_usuario')
+                                                        ->leftJoin('users', 'gnral_alumnos.id_usuario', '=', 'users.id')
+                                                        ->select('gnral_alumnos.nombre', 'gnral_alumnos.apaterno', 'gnral_alumnos.amaterno', 'users.name')
+                                                        ->where('inv_investigador_estudiante.id_protocolo', $informe->protocolo->id_protocolo)
+                                                        ->get();
+                                                    ?>
+                                                @foreach($estudiantes as $estudiante)
+                                                    <p>
+                                                        {{ $estudiante->nombre ?? '' }} {{ $estudiante->apaterno ?? '' }} {{ $estudiante->amaterno ?? '' }} {{ $estudiante->name ?? '' }}
+                                                    </p>
+                                                @endforeach
+
+                                        @else
+                                            Sin investigador estudiante asignado
+                                            @endif
+                                            </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <p><strong>Producto(s) Esperado(s):</strong></p>
+                            @if($informe->protocolo->productosEsperados->isNotEmpty())
+                                <ul>
+                                        <?php
+                                        $productosEsperados = DB::table('inv_protprod')
+                                            ->join('inv_productose', 'inv_protprod.id_productoe', '=', 'inv_productose.id_productose')
+                                            ->select('inv_productose.descripcion_pe')
+                                            ->where('inv_protprod.id_protocolo', $informe->protocolo->id_protocolo)
+                                            ->get();
+                                        ?>
+                                    @foreach($productosEsperados as $productoEsperado)
+                                        <li>{{ $productoEsperado->descripcion_pe }}</li>
+                                    @endforeach
+                                </ul>
+                            @else
+                                Sin productos esperados asignados
+                            @endif
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p><strong>Actividades:</strong></p>
+                                    @if($informe->protocolo->actividades->isNotEmpty())
+                                        <ul>
+                                                <?php
+                                                $actividades = DB::table('inv_actividades')
+                                                    ->select('descripcion')
+                                                    ->where('id_protocolo', $informe->protocolo->id_protocolo)
+                                                    ->get();
+                                                ?>
+                                            @foreach($actividades as $actividad)
+                                                <li>{{ $actividad->descripcion }}</li>
+                                            @endforeach
+                                        </ul>
+                                    @else
+                                        Sin actividades asignadas
+                                    @endif
+                                </div>
+                                <div class="col-md-6">
+                                    <p><strong>Evidencias:</strong></p>
+                                    @if($informe->protocolo->actividades->isNotEmpty())
+                                        <ul>
+                                                <?php
+                                                $evidencias = DB::table('inv_actividades')
+                                                    ->select('etiqueta')
+                                                    ->where('id_protocolo', $informe->protocolo->id_protocolo)
+                                                    ->get();
+                                                ?>
+                                            @foreach($evidencias as $evidencia)
+                                                <li>{{ $evidencia->etiqueta }}</li>
+                                            @endforeach
+                                        </ul>
+                                    @else
+                                        Sin evidencias asignadas
+                                    @endif
+                                </div>
+                            </div>
+                            <p><strong>Resumen:</strong> {{$informe->protocolo->resumen}}</p>
+                            <p><strong>Observaciones:</strong> {{ $informe->observaciones }}</p>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>

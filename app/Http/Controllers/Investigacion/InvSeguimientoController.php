@@ -57,7 +57,7 @@ class InvSeguimientoController extends Controller
             'comentarios_generales'=>'required',
 
         ]);
-       //dd($request->all());
+       dd($request->all());
 
        foreach ($request->id_pregunta as $pregunta)
            $inv_asigna_eva_inf=InvAsignaEvaInf::create([
@@ -90,10 +90,13 @@ class InvSeguimientoController extends Controller
 
     public function show($id)
     {
-        $protocolos = InvProtocolo::find($id);
+        //dd($id->all());
+        //$protocolos = InvProtocolo::find($id);
+
+        $asignacion = InvAsignaInforme::find($id);
         $preguntas = InvPregInforme::all();
 
-        return view('investigacion.seguimientos.seguimiento', compact('protocolos', 'preguntas'));
+        return view('investigacion.seguimientos.seguimiento', compact('asignacion', 'preguntas'));
     }
 
 
