@@ -114,7 +114,7 @@
                                     </button>
                                 </td>
                                 <td>
-                                    <form action="{{ route('investigacion.asignacion-evaluaciones.store') }}" method="post">
+                                    <form action="{{ route('investigacion.asignacion-evaluaciones.store') }}" method="post" id="asignarForm">
                                         @csrf
                                         <input type="hidden" name="id_resultado" value="5">
                                         <input type="hidden" name="id_informe" value="{{ $informe->id_informe }}">
@@ -128,8 +128,28 @@
                                                 @endforeach
                                             </select>
                                         </div>
-                                        <button type="submit" class="btn btn-primary">Asignar</button>
+                                        <button type="button" class="btn btn-primary" id="btnAsignar">Asignar</button>
                                     </form>
+                                    <script>
+                                        document.addEventListener('DOMContentLoaded', function () {
+                                            document.getElementById('btnAsignar').addEventListener('click', function () {
+                                                Swal.fire({
+                                                    title: '¿Estás seguro?',
+                                                    text: '¿Deseas asignar este informe al miembro del comité seleccionado?',
+                                                    icon: 'question',
+                                                    showCancelButton: true,
+                                                    confirmButtonText: 'Sí, asignar',
+                                                    cancelButtonText: 'Cancelar',
+                                                    reverseButtons: true
+                                                }).then((result) => {
+                                                    if (result.isConfirmed) {
+                                                        // Si el usuario confirma, envía el formulario
+                                                        document.getElementById('asignarForm').submit();
+                                                    }
+                                                });
+                                            });
+                                        });
+                                    </script>
                                 </td>
                             </tr>
                         @endforeach
@@ -176,7 +196,7 @@
                                     <button class="btn btn-warning" data-toggle="modal" data-target="#modalDetalle{{ $loop->index }}" title="Ver detalles"><h6>Ver detalles</h6></button>
                                 </td>
                                 <td>
-                                    <a class="btn-sm btn-success" title="Seguimientos" href="{{url("seguimiento-protocolo",$informe)}}">
+                                    <a class="btn-sm btn-success" title="Seguimientos" href="{{url("seguimiento-protocolo",$informe->id_asigna_informes)}}">
                                         Evaluar Informe
                                     </a>
                                 </td>
@@ -291,6 +311,27 @@
                                     @endif
                                 </div>
                             </div>
+                            <p><strong>Observación de las Actividades:</strong></p>
+                                <?php
+                                $justificacionesSeguimientosAct = DB::table('inv_seguimiento_act')
+                                    ->select('justificacion')
+                                    ->where('id_informe', $informe->id_informe)
+                                    ->get();
+                                ?>
+                            @foreach($justificacionesSeguimientosAct as $justificacion)
+                                <p>{{ $justificacion->justificacion }}</p>
+                            @endforeach
+
+                            <p><strong>Observación Producto(s) Esperado(s):</strong></p>
+                                <?php
+                                $justificacionesSeguimientosMetas = DB::table('inv_seguimiento_metas')
+                                    ->select('justificacion')
+                                    ->where('id_informe', $informe->id_informe)
+                                    ->get();
+                                ?>
+                            @foreach($justificacionesSeguimientosMetas as $justificacion)
+                                <p>{{ $justificacion->justificacion }}</p>
+                            @endforeach
                             <p><strong>Resumen:</strong> {{$informe->protocolo->resumen}}</p>
                             <p><strong>Observaciones:</strong> {{ $informe->observaciones }}</p>
                         </div>
@@ -403,6 +444,27 @@
                                     @endif
                                 </div>
                             </div>
+                            <p><strong>Observación de las Actividades:</strong></p>
+                                <?php
+                                $justificacionesSeguimientosAct = DB::table('inv_seguimiento_act')
+                                    ->select('justificacion')
+                                    ->where('id_informe', $informe->id_informe)
+                                    ->get();
+                                ?>
+                            @foreach($justificacionesSeguimientosAct as $justificacion)
+                                <p>{{ $justificacion->justificacion }}</p>
+                            @endforeach
+
+                            <p><strong>Observación Producto(s) Esperado(s):</strong></p>
+                                <?php
+                                $justificacionesSeguimientosMetas = DB::table('inv_seguimiento_metas')
+                                    ->select('justificacion')
+                                    ->where('id_informe', $informe->id_informe)
+                                    ->get();
+                                ?>
+                            @foreach($justificacionesSeguimientosMetas as $justificacion)
+                                <p>{{ $justificacion->justificacion }}</p>
+                            @endforeach
                             <p><strong>Resumen:</strong> {{$informe->protocolo->resumen}}</p>
                             <p><strong>Observaciones:</strong> {{ $informe->observaciones }}</p>
                         </div>

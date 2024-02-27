@@ -3,10 +3,14 @@
 namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
+use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\InvAsignaInforme;
 use App\Models\investigacion\InvComite;
 use App\Models\investigacion\InvInforme;
 use App\Models\investigacion\InvInvestigador;
+use App\Models\investigacion\InvProductose;
+use App\Models\investigacion\InvSeguimientoAct;
+use App\Models\investigacion\InvSeguimientoMeta;
 use App\Models\investigacion\InvTipoInforme;
 use App\Models\investigacion\InvResultado;
 use Brian2694\Toastr\Facades\Toastr;
@@ -52,8 +56,13 @@ class InvAsignarInformeController extends Controller
         $informesSinAsignar = $query->whereNotIn("id_informe", InvAsignaInforme::pluck("id_informe"))
             ->get();
 
-        $informesAsignados = InvInforme::whereIn("id_informe", InvAsignaInforme::pluck("id_informe"))
+      //select * from inv_informes join inv_asigna_informes on inv_informes.id_informe=inv_asigna_informes.id_informe
+        // where inv_asigna_informes.id_resultado=5;
+        $informesAsignados= InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
+            ->where("inv_asigna_informes.id_resultado", "=", 5)
             ->get();
+
+      //  dd($informesAsignados);
 /*
         $informeEvaluar=InvAsignaInforme::join("inv_informes", "inv_informes.id_informe","inv_asigna_informes.id_informe")
             ->join("inv_comite", "inv_comite.id_comite","inv_asigna_informes.id_comite")
@@ -152,8 +161,35 @@ class InvAsignarInformeController extends Controller
      */
     public function show($id)
     {
-        /*$comites=InvComite::find($id);
-        return view('investigacion.asignacion-evaluaciones.index', compact('comites'));*/
+        /*$estudiantes = InvEstudiante::join('gnral_alumnos', 'inv_investigador_estudiante.id_usuario', '=', 'gnral_alumnos.id_usuario')
+            ->leftJoin('users', 'gnral_alumnos.id_usuario', '=', 'users.id')
+            ->select('gnral_alumnos.nombre', 'gnral_alumnos.apaterno', 'gnral_alumnos.amaterno')
+            ->where('inv_investigador_estudiante.id_protocolo')
+            ->get();
+
+        $productosEsperados = InvProductose::join('inv_productose', 'inv_protprod.id_productoe', '=', 'inv_productose.id_productose')
+            ->select('inv_productose.descripcion_pe')
+            ->where('inv_protprod.id_protocolo')
+            ->get();
+
+        $actividades = InvActividad::select('descripcion')
+            ->where('id_protocolo')
+            ->get();
+
+        $evidencias = InvActividad::select('etiqueta')
+            ->where('id_protocolo')
+            ->get();
+
+        $justificacionesSeguimientosAct = InvSeguimientoAct::select('justificacion')
+            ->where('id_informe')
+            ->get();
+
+        $justificacionesSeguimientosMetas = InvSeguimientoMeta::select('justificacion')
+            ->where('id_informe')
+            ->get();
+
+        return view('investigacion.asignacion-evaluaciones.index', compact('estudiantes', 'productosEsperados', 'actividades', 'evidencias', ´justificacionesSeguimientosAct´, 'justificacionesSeguimientosMetas'));*/
+
     }
 
     /**

@@ -67,10 +67,10 @@ class InvSeguimientoController extends Controller
             "id_pregunta"=>$pregunta,
        ]);
 
-        $inv_asigna_informe= InvAsignaInforme::find(4);
-        $inv_asigna_informe->id_resultado=$request->cumplimiento;
-        $inv_asigna_informe->comentario=$request->comentarios_generales;
-        $inv_asigna_informe->save();
+        $inv_asigna_informes= InvAsignaInforme::find(1);
+        $inv_asigna_informes->id_resultado=$request->cumplimiento;
+        $inv_asigna_informes->comentario=$request->comentarios_generales;
+        $inv_asigna_informes->save();
         $id_asigna_informes = $request->id_asigna_informes;
 
         //return "evaluación de informe exitosa";
@@ -90,10 +90,12 @@ class InvSeguimientoController extends Controller
 
     public function show($id)
     {
-        //dd($id->all());
+       // dd($id);
         //$protocolos = InvProtocolo::find($id);
 
         $asignacion = InvAsignaInforme::find($id);
+        //dd($asignacion);
+
         $preguntas = InvPregInforme::all();
 
         return view('investigacion.seguimientos.seguimiento', compact('asignacion', 'preguntas'));
