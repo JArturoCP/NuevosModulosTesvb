@@ -3,16 +3,31 @@
 namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
+use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\InvAsignaInforme;
 use App\Models\investigacion\InvComite;
 use App\Models\investigacion\InvInforme;
 use App\Models\investigacion\InvInvestigador;
+use App\Models\investigacion\InvProductose;
+use App\Models\investigacion\InvSeguimientoAct;
+use App\Models\investigacion\InvSeguimientoMeta;
 use App\Models\investigacion\InvTipoInforme;
+use App\Models\investigacion\InvResultado;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 
 class InvAsignarInformeController extends Controller
 {
+    public $id_usuario = 0;
+
+    public function __construct()
+    {
+       // $this->id_usuario = Session::get("id_docente");
+        $this->id_usuario = auth()->user()->id;
+
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -20,6 +35,7 @@ class InvAsignarInformeController extends Controller
      */
     public function index(Request $request)
     {
+     //   dd($this->id_usuario);
         $query = InvInforme::query();
 
         if ($request->has('search')) {
@@ -40,9 +56,22 @@ class InvAsignarInformeController extends Controller
         $informesSinAsignar = $query->whereNotIn("id_informe", InvAsignaInforme::pluck("id_informe"))
             ->get();
 
-        $informesAsignados = InvInforme::whereIn("id_informe", InvAsignaInforme::pluck("id_informe"))
+      //select * from inv_informes join inv_asigna_informes on inv_informes.id_informe=inv_asigna_informes.id_informe
+        // where inv_asigna_informes.id_resultado=5;
+        $informesAsignados= InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
+            ->where("inv_asigna_informes.id_resultado", "=", 5)
             ->get();
 
+      //  dd($informesAsignados);
+/*
+        $informeEvaluar=InvAsignaInforme::join("inv_informes", "inv_informes.id_informe","inv_asigna_informes.id_informe")
+            ->join("inv_comite", "inv_comite.id_comite","inv_asigna_informes.id_comite")
+            ->join("inv_investigadores", "inv_investigadores.id_investigador","inv_comite.id_investigador")
+            ->where("inv_investigadores.id_usuario",$this->id_usuario)
+            ->get();
+
+        dd($informeEvaluar);
+*/
         $comites = InvComite::with('investigador.user')->where('vigencia_fin', '>=', now())->get();
 
         $tiposInformes = InvTipoInforme::all();
@@ -100,28 +129,25 @@ class InvAsignarInformeController extends Controller
 
         $informe = InvInforme::find($request->id_informe);
         $investigadorResponsable = $informe->protocolo->investigadorResponsable->user->name;
-        //$investigadorestudiante = $informe->protocolo->investigadorestudiante->user->name;
 
         if ($investigadorAsignado === $investigadorResponsable) {
             Toastr::warning('No se puede asignar el informe al mismo investigador responsable', 'Advertencia');
             return redirect()->back();
         }
 
-        $informeAsignado = InvAsignaInforme::where('id_informe', $request->id_informe)
-            ->whereNull('id_resultado')
-            ->first();
+        $idResultadoAsignado = InvResultado::where('descripcion_r', 'asignado')->value('id_resultado');
 
-        if (!$informeAsignado) {
-            InvAsignaInforme::create([
-                'id_informe' => $request->id_informe,
-                'id_comite' => $request->id_comite,
-                'id_resultado' => null,
-                'comentario' => null,
-            ]);
+        $asignacion = InvAsignaInforme::create([
+            'id_informe' => $request->id_informe,
+            'id_comite' => $request->id_comite,
+            'id_resultado' => $idResultadoAsignado,
+            'comentario' => null,
+        ]);
 
+        if ($asignacion) {
             Toastr::success('Informe asignado correctamente', 'Éxito');
         } else {
-            Toastr::warning('El informe ya está asignado', 'Advertencia');
+            Toastr::error('Hubo un problema al asignar el informe', 'Error');
         }
 
         return redirect()->back();
@@ -135,8 +161,35 @@ class InvAsignarInformeController extends Controller
      */
     public function show($id)
     {
-        /*$comites=InvComite::find($id);
-        return view('investigacion.asignacion-evaluaciones.index', compact('comites'));*/
+        /*$estudiantes = InvEstudiante::join('gnral_alumnos', 'inv_investigador_estudiante.id_usuario', '=', 'gnral_alumnos.id_usuario')
+            ->leftJoin('users', 'gnral_alumnos.id_usuario', '=', 'users.id')
+            ->select('gnral_alumnos.nombre', 'gnral_alumnos.apaterno', 'gnral_alumnos.amaterno')
+            ->where('inv_investigador_estudiante.id_protocolo')
+            ->get();
+
+        $productosEsperados = InvProductose::join('inv_productose', 'inv_protprod.id_productoe', '=', 'inv_productose.id_productose')
+            ->select('inv_productose.descripcion_pe')
+            ->where('inv_protprod.id_protocolo')
+            ->get();
+
+        $actividades = InvActividad::select('descripcion')
+            ->where('id_protocolo')
+            ->get();
+
+        $evidencias = InvActividad::select('etiqueta')
+            ->where('id_protocolo')
+            ->get();
+
+        $justificacionesSeguimientosAct = InvSeguimientoAct::select('justificacion')
+            ->where('id_informe')
+            ->get();
+
+        $justificacionesSeguimientosMetas = InvSeguimientoMeta::select('justificacion')
+            ->where('id_informe')
+            ->get();
+
+        return view('investigacion.asignacion-evaluaciones.index', compact('estudiantes', 'productosEsperados', 'actividades', 'evidencias', ´justificacionesSeguimientosAct´, 'justificacionesSeguimientosMetas'));*/
+
     }
 
     /**

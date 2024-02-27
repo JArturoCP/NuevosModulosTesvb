@@ -21,24 +21,25 @@
                     SEGUIMIENTO Y EVALUACIÓN DE PROYECTOS DE INVESTIGACIÓN DEL
                     TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO</h3>
 
-                <div class="col mr-2">
-                    <h4 class="title mt-3 text-primary">{{$protocolos->titulo}}</h4>
+                {{--@dd($asignacion->all());--}}
+                {{--<div class="col mr-2">
+                    <h4 class="title mt-3 text-primary">{{$asignacion->titulo}}</h4>
                     <div class="text-md text-primary mb-1">Clave Registro:
-                        <span class="text-md mb-0 mr-3 text-secondary">{{$protocolos->clave_registro}}</span>
+                        <span class="text-md mb-0 mr-3 text-secondary">{{$asignacion->clave_registro}}</span>
                     </div>
                     <div class="text-md text-primary mb-1">Línea:
-                        <span class="text-md mb-0 mr-3 text-secondary">{{$protocolos->linea->descripcion_l}}</span>
+                        <span class="text-md mb-0 mr-3 text-secondary">{{$asignacion->linea}}</span>
                     </div>
                     <div class="text-md  text-primary mb-1">Fecha Inicio:
-                        <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($protocolos->f_inicio))}}</span>
+                        <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($asignacion->f_inicio))}}</span>
                     </div>
                     <div class="text-md  text-primary mb-1">Fecha Término:
-                        <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($protocolos->f_fin))}}</span>
+                        <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($asignacion->f_fin))}}</span>
                     </div>
                     <div class="text-md  text-primary mb-1">Resumen:
-                        <span class="text-md mb-0 mr-3  text-secondary">{{$protocolos->resumen}}</span>
+                        <span class="text-md mb-0 mr-3  text-secondary">{{$asignacion->resumen}}</span>
                     </div>
-                </div>
+                </div>--}}
 
                 <div class="card-body">
 
