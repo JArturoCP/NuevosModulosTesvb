@@ -3,12 +3,17 @@
 namespace App\Http\Controllers\Investigacion;
 
 use App\Models\investigacion\InvActividad;
+use App\Models\investigacion\InvAsignaInforme;
 use App\Models\investigacion\InvPeriodoEnvioInf;
+use App\Models\investigacion\InvPregInforme;
 use App\Models\investigacion\InvProductose;
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvProtprod;
+use App\Models\investigacion\InvProyectoVinculacion;
+use App\Models\investigacion\InvResultado;
 use App\Models\investigacion\InvSeguimientoAct;
 use App\Models\investigacion\InvSeguimientoMeta;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -18,6 +23,9 @@ use App\Models\investigacion\InvTipo;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use App\Models\investigacion\InvComite;
+use App\Models\investigacion\InvInvestigador;
+
 
 
 class InvInformeController extends Controller
@@ -32,10 +40,36 @@ class InvInformeController extends Controller
 
     public function index(Request $request)
     {
+        //Vista el informe realizado
+        $id= 100;
+        //Periodo
+        $date=Carbon::now();
 
+        //Primero del mes habil   //Suma tres meses    //Periodo_inicio
+        $inicio=$date->copy()->subMonths(3)->startOfMonth();
+        $verify=$inicio->format('l');
+        $inicio=$verify=="Saturday"?$inicio->addDays(2):($verify=="Sunday"?$inicio->addDay():$inicio);
 
+        //Ultimo del mes habil.  //Resta solo un mes   //Periodo_fin
+        $fin=$date->copy()->subMonth()->lastOfMonth();
+        $verify_last=$fin->format('l');
+        $fin=$verify_last=="Sunday"?$fin->subDays(2):($verify=="Sunday"?$fin->addDay():$fin);
 
-        return view('investigacion.informes.index');
+        $informes_all=InvInforme::join("inv_protocolos","inv_informes.id_protocolo","=","inv_protocolos.id_protocolo")
+        ->find($id);
+
+        $seguimiento_act=InvActividad::join("inv_seguimiento_act","inv_actividades.id_actividad","=", "inv_seguimiento_act.id_actividad")
+            ->join("inv_informes","inv_seguimiento_act.id_informe", "=", "inv_informes.id_informe")
+            ->where("inv_informes.id_informe", $id)
+            ->get();
+
+        $seguimiento_meta=InvProductose::join("inv_protprod","inv_productose.id_productose","=","inv_protprod.id_productoe")
+            ->join("inv_seguimiento_metas","inv_protprod.id_protprod","=","inv_seguimiento_metas.id_protprod")
+            ->join("inv_informes","inv_seguimiento_metas.id_informe","=","inv_informes.id_informe")
+            ->where("inv_informes.id_informe",$id)
+            ->get();
+
+        return view('investigacion.informes.index',compact("inicio","fin","informes_all","seguimiento_act","seguimiento_meta"));
     }
 
     /**
@@ -58,19 +92,22 @@ class InvInformeController extends Controller
      */
     public function store(Request $request)
     {
-        //VALIDACIONES
+        //dd($request->all());
 
+        //VALIDACIONES
         $tam_array_act = count($request->id_actividad);
         $tam_array_meta = count($request->id_meta);
         //dd($tam_array_meta);
 
+        //Validar arreglo en cada posición para comprobar que sea 0, si es 0
+        // deshabilitar la validación del documento en esa posición del arreglo.
+
+
         //Validacion personalizada para que el arreglo tenga un minimo de posiciones que dependen de la cantidad de las actividades y metas
         Validator::extend('array_length_act', function ($attribute, $value, $parameters, $validator) use ($tam_array_act) {
-            return count($value) === $tam_array_act;
-        });
+            return count($value) === $tam_array_act;});
         Validator::extend('array_length_meta', function ($attribute, $value, $parameters, $validator) use ($tam_array_meta) {
-            return count($value) === $tam_array_meta;
-        });
+            return count($value) === $tam_array_meta;});
 
         if(isset($request->id_meta))    //Verifica si al arreglo existe, en caso de existir, lo valida
         {
@@ -129,7 +166,6 @@ class InvInformeController extends Controller
         //METAS
         foreach ($request->id_meta as $meta)
         {
-
             //$documento_meta = $request->file('doc_metas.$meta');
             $ruta_meta = $request->doc_metas[$meta]->store('doc_metas','public');
             // dd($ruta_meta);
@@ -210,7 +246,7 @@ class InvInformeController extends Controller
             ->whereRaw("f_final <= curdate()")
             ->get();
 
-        $protocolos_all=InvProtocolo::find($id);
+        $protocolo=InvProtocolo::find($id);
         /*dd($protocolos_all);*/
 
         //Periodo
@@ -228,7 +264,27 @@ class InvInformeController extends Controller
 
         $inv_periodo_envio_inf = InvPeriodoEnvioInf::where('fecha_inicio','<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first();
 
-        return view('investigacion.informes.create', compact("metas_all", "actividades_all", "protocolos_all","inicio","fin","inv_periodo_envio_inf"));
+        $now = Carbon::now();
+        $instituciones=InvProyectoVinculacion::whereNotNull("convenio")->get();
+        $usuarios_alumnos = User::join('gnral_alumnos', 'users.id', '=', 'gnral_alumnos.id_usuario')
+            ->where('tipo_usuario', 1)
+            ->whereDate('users.created_at', '>=', $now->copy()->subYears(5))
+            ->whereDate('users.created_at', '<', $now)
+            ->whereNotNull("gnral_alumnos.nombre")
+            ->whereNotNull("gnral_alumnos.apaterno")
+            ->whereNotNull("gnral_alumnos.amaterno")
+            ->selectRaw("users.id as value, CONCAT(gnral_alumnos.nombre, ' ', gnral_alumnos.apaterno, ' ', gnral_alumnos.amaterno) as label")
+            ->get();
+        $usuarios_docentes = User::join('gnral_personales','users.id','gnral_personales.tipo_usuario')
+            ->where('users.tipo_usuario',2)
+            ->whereNotNull("gnral_personales.nombre")
+            ->select('users.id as value',"gnral_personales.nombre as label")
+            ->get(); //Usuarios docentes
+
+
+        //dd($protocolo->all());
+
+        return view('investigacion.informes.create', compact("metas_all", "actividades_all", "protocolo","inicio","fin","inv_periodo_envio_inf","instituciones","usuarios_alumnos","now","usuarios_docentes"));
     }
 
     /**

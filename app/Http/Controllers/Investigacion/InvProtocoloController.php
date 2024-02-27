@@ -385,7 +385,9 @@ class InvProtocoloController extends Controller
         InvColaborador::firstOrCreate($datosInvestigador);
 
         Toastr::success('Investigador registrado correctamente','Exito');
-        return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
+
+        return redirect()->back()->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
+        //return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
 
     }
     public function investigadorestudiante(Request $request, InvProtocolo $investigacion_g_protocolo)
@@ -423,7 +425,9 @@ class InvProtocoloController extends Controller
         Toastr::success('Investigador registrado correctamente','Exito');
         //return view('investigacion.protocolos.investigadores',
         // ['investigador_lista' => $investigador_list]);
-        return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
+
+        return redirect()->back()->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
+        //return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
 
     }
     public function investigadorDestroy(Request $request,InvProtocolo $investigacion_g_protocolo)
@@ -436,8 +440,8 @@ class InvProtocoloController extends Controller
         $investigador_protocolo->delete();
         Toastr::success('investigador eliminado correctamente','Exito');
 
-        return redirect('investigacion-g-protocolo');
-
+        return redirect()->back();
+        //return redirect('investigacion-g-protocolo');
     }
     public function investigadorestudianteDestroy(Request $request,InvEstudiante $id_inv_estu)
     {
@@ -446,7 +450,8 @@ class InvProtocoloController extends Controller
         $id_inv_estu->delete();
         Toastr::success('investigador eliminado correctamente','Exito');
 
-        return redirect('investigacion-g-protocolo');
+        return redirect()->back();
+        //return redirect('investigacion-g-protocolo');
 
     }
 
