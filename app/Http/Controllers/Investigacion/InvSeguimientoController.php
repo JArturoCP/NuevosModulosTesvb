@@ -57,26 +57,26 @@ class InvSeguimientoController extends Controller
             'comentarios_generales'=>'required',
 
         ]);
-       dd($request->all());
+       //dd($request->all());
+        $id_asigna = $request->actualizar_informe;
 
        foreach ($request->id_pregunta as $pregunta)
            $inv_asigna_eva_inf=InvAsignaEvaInf::create([
             "id_resultado"=>$request->evidencia_cronograma[$pregunta],
             "valor"=>$request->valores[$pregunta],
-            //"id_asigna_informes"=>$id_asigna_informes,
+            "id_asigna_informes"=>$id_asigna,
             "id_pregunta"=>$pregunta,
        ]);
+        $inv_asigna_informes= InvAsignaInforme::find($id_asigna);
 
-        $inv_asigna_informes= InvAsignaInforme::find(1);
         $inv_asigna_informes->id_resultado=$request->cumplimiento;
         $inv_asigna_informes->comentario=$request->comentarios_generales;
         $inv_asigna_informes->save();
-        $id_asigna_informes = $request->id_asigna_informes;
 
-        //return "evaluación de informe exitosa";
-        Toastr::success('El informe ha sido evaluado exitosamente','Exito');
 
-        return (redirect()->route('investigacion-g-protocolo.index'));
+        Toastr::success('Su formulario ha sido contestado exitosamente', 'Éxito');
+        return redirect()->route('investigacion.asignacion-evaluaciones.index');
+
 
     }
 

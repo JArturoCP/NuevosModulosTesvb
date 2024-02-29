@@ -2,6 +2,7 @@
 
 @section('content')
 
+    <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet">
 <style>
 
     .form-check-input[type="radio"]
@@ -9,6 +10,27 @@
         transform: scale(1.5);
         margin-right: 5px;
     }
+    #numero-header {
+        width: 30px;
+    }
+
+    #descripcion-header
+    {
+
+        width: 220px;
+    }
+
+    .cumple-header
+    {
+
+        width: 110px;
+    }
+
+    #comentarios-header
+    {
+        width: 255px;
+    }
+
 
 
 </style>
@@ -20,6 +42,7 @@
                 <h3 style="text-align: center; line-height: 1.5; font-weight: bold;">
                     SEGUIMIENTO Y EVALUACIÓN DE PROYECTOS DE INVESTIGACIÓN DEL
                     TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO</h3>
+
 
                 {{--@dd($asignacion->all());--}}
                 {{--<div class="col mr-2">
@@ -71,27 +94,28 @@
 
                     <form method="POST" action="{{ route('seguimiento-protocolo.store') }}">
                         @csrf
-
+    <input type="hidden" name="actualizar_informe" value="{{$asignacion->id_asigna_informes}}" >
                         <div class="table-responsive">
                             <table class="table table-bordered">
                                 <thead class="thead-light">
                                     <tr>
-                                        <th>#</th>
-                                        <th>Descripción</th>
-                                        <th>Cumple con la descripción</th>
-                                        <th>Comentarios</th>
+
+                                        <th id="descripcion-header">Descripción</th>
+                                        <th class="cumple-header">Cumple con la descripción</th>
+                                        <th id="comentarios-header">Comentarios</th>
 
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($preguntas as $pregunta)
-                                        <tr>
+                                        <tr >
                                             <input type="hidden" name="id_pregunta[]" value="{{$pregunta->id_pregunta}}">
-                                            <td>{{ $pregunta->id_pregunta }}</td>
+
                                             <td>{{ $pregunta->descripcion }}</td>
                                             <td>
                                                 <div class="form-check">
                                                     <input class="form-check-input" type="radio" name="evidencia_cronograma[{{ $pregunta->id_pregunta }}]" value="1" id="si_{{ $pregunta->id_pregunta }}">
+
                                                     <label class="form-check-label" for="si_{{ $pregunta->id_pregunta }}">Sí</label>
                                                 </div>
                                                 <div class="form-check">
@@ -102,7 +126,8 @@
 
 
                                             <td>
-                                               <textarea class="form-control" name="valores[{{ $pregunta->id_pregunta }}]" rows="3" ></textarea>
+                                               <textarea style="height: 120px" class="form-control" name="valores[{{ $pregunta->id_pregunta }}]" rows="3" ></textarea>
+
                                             </td>
 
 
@@ -138,7 +163,7 @@
 
                         <div class="form-group">
                             <label for="comentarios_generales"><b>Observaciones y comentarios de la evaluación</b></label>
-                            <textarea id="comentarios_generales" class="form-control" name="comentarios_generales" rows="4" placeholder ="Ingresa observaciones sy comentarios de la evaluación en esta parte..." maxlength="250" ></textarea>
+                            <textarea id="comentarios_generales" class="form-control" name="comentarios_generales" rows="4" placeholder ="Ingresa observaciones o comentarios de la evaluación..." maxlength="250" ></textarea>
                         </div>
 
                         @if($errors->has('comentarios_generales'))
@@ -159,4 +184,6 @@
             </div>
         </div>
     </div>
+
+
 @endsection

@@ -8,7 +8,7 @@
 use App\Http\Controllers\HomeController;
 //use Illuminate\Support\Facades\App;
 //use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\InvPregInformeController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -145,6 +145,8 @@ Route::group(['middleware' => ['web','auth']], function () {
     //Route::get('investigacion/seguimientos', 'Investigacion\InvSeguimientoController@index')->name('investigacion.seguimientos.index');
     Route::resource('seguimiento-protocolo',Investigacion\InvSeguimientoController::class);
 
+    Route::resource('periodos-informes',Investigacion\InvPeriodoEnvioInfController::class);
+
 
     //Route::resource('investigacion/asignacion-evaluaciones', Investigacion\InvAsignarInformerController::class);
     //Route::get('investigacion/asignacion-evaluaciones', [AsignarInformeController::class, 'index'])->name('investigacion.asignacion-evaluaciones.index');
@@ -156,8 +158,7 @@ Route::group(['middleware' => ['web','auth']], function () {
         ->name('investigacion.asignacion-evaluaciones.store');
 
 
-
-
+    Route::resource('preguntas-informe', Investigacion\InvPregInformeController::class);
 });
 
 
