@@ -145,6 +145,8 @@ Route::group(['middleware' => ['web','auth']], function () {
     //Route::get('investigacion/seguimientos', 'Investigacion\InvSeguimientoController@index')->name('investigacion.seguimientos.index');
     Route::resource('seguimiento-protocolo',Investigacion\InvSeguimientoController::class);
 
+    Route::resource('periodos-informes',Investigacion\InvPeriodoEnvioInfController::class);
+
 
     //Route::resource('investigacion/asignacion-evaluaciones', Investigacion\InvAsignarInformerController::class);
     //Route::get('investigacion/asignacion-evaluaciones', [AsignarInformeController::class, 'index'])->name('investigacion.asignacion-evaluaciones.index');

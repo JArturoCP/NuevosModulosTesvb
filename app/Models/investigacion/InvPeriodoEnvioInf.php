@@ -12,7 +12,7 @@ class InvPeriodoEnvioInf extends Model
     use SoftDeletes;
     protected $table="inv_periodo_envio_inf";
     protected $primaryKey = 'id_periodo_envio_inf';
-    protected $fillable=['id_periodo','fecha_inicio','fecha_fin'];
+    protected $fillable=['fecha_inicio','fecha_fin','observacion'];
 
     protected $dates=['fecha_inicio','fecha_fin'];
 }

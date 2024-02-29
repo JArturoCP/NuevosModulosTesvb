@@ -188,8 +188,11 @@ class InvProtocoloController extends Controller
 
         $convocatorias = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->get();
 
+        //Consulta para validar que haya por lo menos una fecha abierta para el envío de informes
         $inv_periodo_envio_inf = InvPeriodoEnvioInf::where('fecha_inicio','<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first();
 
+        //Verifica si existe algun informe realizado de un protocolo, tambien verifica que dicho informe tenga un periodo asignado
+        //En caso de haberlo regresa la variable protocolo con un campo adicional que es la llave para poder validar la condicion de la vista
         $proyectoAceptado->map(function($proyecto) use($inv_periodo_envio_inf) {
 
                     $informe_key = InvInforme::where('id_protocolo',$proyecto->id_protocolo)

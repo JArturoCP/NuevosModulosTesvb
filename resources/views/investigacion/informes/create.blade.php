@@ -45,6 +45,26 @@
                     <h5 class="card-title">Clave: <b>{{$protocolo->clave_registro}}</b></h5>
                     <h5 class="card-title">Tipo de informe: <b>{{$protocolo->f_fin<now()?"Final":"Trimestral"}}</b></h5>
                     <h5 class="card-title">Periodo: <b>Del {{$inicio->format('d-m-Y')}} Hasta {{$fin->format('d-m-Y')}}</b></h5>
+
+                    {{--Modificar investigadores--}}
+                    <div class="row">
+                        <h5 class="card-title ml-3 mr-2">Modificar investigadores:</h5>
+                        <a href="#" data-toggle="modal"
+                           data-target="#modal-investigadores-{{$protocolo->id_protocolo}}"
+                           title="Investigadores" class="btn btn-warning position-relative">
+                            <i class="fas fa-users text-light">
+                                @if($protocolo->investigadorestudiante->count() == 0 )
+                                    <span
+                                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                @endif
+                            </i>
+                        </a>
+                        @php
+                            $statusEdit = true;
+                        @endphp
+                    </div>
+                    {{--Sección para modificar alumnos--}}
+                    @include("investigacion.protocolos.investigadores")
                 </div>
             </div>
             <div class="card mt-5">
@@ -218,24 +238,6 @@
                     </div>
                 @endif
                 <textarea class="form-control" rows="4" cols="12" name="observacion_gnral" id="observacion_gnral">{{old('observacion_gnral')}}</textarea>
-
-                {{--Modificar investigadores--}}
-                <div class="row mt-3">
-                    <h4 class="ml-5 mr-5">Modificar investigadores</h4>
-                    <a href="#" data-toggle="modal"
-                       data-target="#modal-investigadores-{{$protocolo->id_protocolo}}"
-                       title="Investigadores" class="btn btn-warning position-relative mx-1">
-                        <i class="fas fa-users text-light">
-                            @if($protocolo->investigadorestudiante->count() == 0 )
-                                <span
-                                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
-                            @endif
-                        </i>
-                    </a>
-                    @php
-                        $statusEdit = true;
-                    @endphp
-                </div>
             </div>
 
             <div class="row mt-5">
@@ -296,8 +298,7 @@
             @endforeach
         </div>
         </form>
-        {{--Sección para modificar alumnos--}}
-        @include("investigacion.protocolos.investigadores")
+
 
 
     {{-- Ver informe. <div>
