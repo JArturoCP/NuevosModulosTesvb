@@ -55,23 +55,60 @@ class InvAsignarInformeController extends Controller
 
         $informesSinAsignar = $query->whereNotIn("id_informe", InvAsignaInforme::pluck("id_informe"))
             ->get();
+        //dd($informesSinAsignar);
 
       //select * from inv_informes join inv_asigna_informes on inv_informes.id_informe=inv_asigna_informes.id_informe
-        // where inv_asigna_informes.id_resultado=5;
-        $informesAsignados= InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
+        //// where inv_asigna_informes.id_resultado=5;
+
+        $informesAsignados = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
             ->where("inv_asigna_informes.id_resultado", "=", 5)
+            ->with('asignacionInforme.comite.investigador.user')
             ->get();
 
-      //  dd($informesAsignados);
-/*
-        $informeEvaluar=InvAsignaInforme::join("inv_informes", "inv_informes.id_informe","inv_asigna_informes.id_informe")
+        //Esto es para que cada miembro del comité pueda ver su propio informe que le asignaron, pero falta que los usuarios con mayor
+        //rango puedan ver todos.
+        /*$informesAsignados = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
+            ->where("inv_asigna_informes.id_resultado", "=", 5)
+            ->whereHas('asignacionInforme', function ($query) {
+                $query->whereHas('comite', function ($query) {
+                    $query->whereHas('investigador', function ($query) {
+                        $query->where('id_usuario', $this->id_usuario);
+                    });
+                });
+            })
+            ->get();*/
+
+
+        //dd($informesAsignados);
+
+        $informeEvaluar = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
             ->join("inv_comite", "inv_comite.id_comite","inv_asigna_informes.id_comite")
             ->join("inv_investigadores", "inv_investigadores.id_investigador","inv_comite.id_investigador")
             ->where("inv_investigadores.id_usuario",$this->id_usuario)
+            ->where("inv_asigna_informes.id_resultado", "=", 5)
+            ->with('asignacionInforme.comite.investigador.user')
             ->get();
 
-        dd($informeEvaluar);
-*/
+
+        $informesCumplidos= InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
+            ->where("inv_asigna_informes.id_resultado", "=", 3)
+            ->get();
+        //dd($informesCumplidos);
+
+        $informesNoCumplidos= InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
+            ->where("inv_asigna_informes.id_resultado", "=", 4)
+            ->get();
+        //dd($informesNoCumplidos);
+
+
+        /*$informeEvaluar=InvAsignaInforme::join("inv_informes", "inv_informes.id_informe","inv_asigna_informes.id_informe")
+            ->join("inv_comite", "inv_comite.id_comite","inv_asigna_informes.id_comite")
+            ->join("inv_investigadores", "inv_investigadores.id_investigador","inv_comite.id_investigador")
+            ->where("inv_investigadores.id_usuario",$this->id_usuario)
+            ->get();*/
+
+        /*dd($informeEvaluar);*/
+
         $comites = InvComite::with('investigador.user')->where('vigencia_fin', '>=', now())->get();
 
         $tiposInformes = InvTipoInforme::all();
@@ -86,6 +123,9 @@ class InvAsignarInformeController extends Controller
             'breadcrumbs' => $breadcrumbs,
             'informesAsignados' => $informesAsignados,
             'informesSinAsignar' => $informesSinAsignar,
+            'informesCumplidos' => $informesCumplidos,
+            'informesNoCumplidos' => $informesNoCumplidos,
+            'informeEvaluar' => $informeEvaluar,
             'comites' => $comites,
             'tiposInformes' => $tiposInformes,
             'investigadorAsignado' => $investigadorAsignado,

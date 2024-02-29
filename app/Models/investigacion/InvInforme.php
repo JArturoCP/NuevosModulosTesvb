@@ -27,5 +27,10 @@ class InvInforme extends Model
         return $this->belongsTo(InvTipoInforme::class, 'id_tipo_informe');
     }
 
+    public function asignacionInforme()
+    {
+        return $this->hasOne(InvAsignaInforme::class, 'id_informe');
+    }
+
 
 }

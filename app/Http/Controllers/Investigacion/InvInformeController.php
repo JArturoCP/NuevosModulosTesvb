@@ -41,7 +41,7 @@ class InvInformeController extends Controller
     public function index(Request $request)
     {
         //Vista el informe realizado
-        $id= 100;
+        $id= 101;
         //Periodo
         $date=Carbon::now();
 
