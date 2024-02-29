@@ -3,7 +3,11 @@
 @section('template_title')
     Asignación de Informes
 @endsection
-
+@if (Session::has('toast_success'))
+    <script>
+        toastr.success("{{ Session::get('toast_success') }}");
+    </script>
+@endif
 @section('css')
     <link href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css" rel="stylesheet">
     <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet">

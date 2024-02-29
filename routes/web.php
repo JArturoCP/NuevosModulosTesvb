@@ -8,7 +8,7 @@
 use App\Http\Controllers\HomeController;
 //use Illuminate\Support\Facades\App;
 //use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\InvPregInformeController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -156,8 +156,7 @@ Route::group(['middleware' => ['web','auth']], function () {
         ->name('investigacion.asignacion-evaluaciones.store');
 
 
-
-
+    Route::resource('preguntas-informe', Investigacion\InvPregInformeController::class);
 });
 
 

@@ -97,7 +97,7 @@
             @endcan
         </div>
 
-        
+
 
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Horas_Propuestas')
@@ -213,6 +213,15 @@
                 </div>
             @endcan
         </div>
+
+        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
+            @can('Ver-ProyectoConvenio')
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" href="{{route('preguntas-informe.index')}}">Preguntas Informe</a>
+                </div>
+            @endcan
+        </div>
+
     </li>
     @endcan
 
