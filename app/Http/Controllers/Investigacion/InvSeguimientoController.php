@@ -98,7 +98,16 @@ class InvSeguimientoController extends Controller
 
         $preguntas = InvPregInforme::all();
 
-        return view('investigacion.seguimientos.seguimiento', compact('asignacion', 'preguntas'));
+
+
+
+        $informes_todo=InvProtocolo::join("inv_informes","inv_informes.id_protocolo","=","inv_protocolos.id_protocolo")
+            ->join("inv_asigna_informes","inv_asigna_informes.id_informe","=","inv_informes.id_informe")
+            ->where("inv_asigna_informes.id_asigna_informes",$id)
+            ->first();
+
+        //dd($informes_todo);
+        return view('investigacion.seguimientos.seguimiento', compact('asignacion', 'preguntas', 'informes_todo'));
     }
 
 

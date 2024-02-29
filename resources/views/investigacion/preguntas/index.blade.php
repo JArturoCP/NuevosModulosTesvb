@@ -11,29 +11,28 @@
                 <table class="table">
                     <thead>
                     <tr>
-
+                        <th>#</th>
                         <th>Descripción</th>
                         <th>Acciones</th>
                     </tr>
                     </thead>
                     <tbody>
+                    @php $contador = 1; @endphp
                     @foreach($preguntas as $pregunta)
                         <tr>
-
+                            <td>{{ $contador }}</td>
                             <td>{{ $pregunta->descripcion }}</td>
                             <td>
-
                                 <a type="button" data-toggle="modal" data-target="#preguntas_edit" class="btn btn-warning mb-2">Editar</a>
                                 @include("investigacion.preguntas.edit")
-
-
-                                <form id="formEliminar_{{ $pregunta->id_pregunta }}" action="{{ route('preguntas-informe.destroy', $pregunta->id_pregunta) }}" method="POST" style="display: inline;" >
+                                <form id="formEliminar_{{ $pregunta->id_pregunta }}" action="{{ route('preguntas-informe.destroy', $pregunta->id_pregunta) }}" method="POST" style="display: inline;">
                                     @csrf
                                     @method('DELETE')
                                     <button type="button" class="btn btn-danger btnEliminar" data-id="{{ $pregunta->id_pregunta }}">Eliminar</button>
                                 </form>
                             </td>
                         </tr>
+                        @php $contador++; @endphp
                     @endforeach
                     </tbody>
                 </table>
