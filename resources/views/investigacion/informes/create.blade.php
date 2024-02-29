@@ -301,9 +301,9 @@
 
 
 
-    {{-- Ver informe. <div>
+    Ver informe. <div>
         <a href="{{ url("investigacion-jd-informe") }}" class="btn btn-danger btn-lg" type="button" title="ShowInforme">ver informe</a>
-    </div>--}}
+    </div>
     {{--</div>--}}
 
 

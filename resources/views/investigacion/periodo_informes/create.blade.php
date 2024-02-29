@@ -1,6 +1,6 @@
 <div class="modal fade" id="modalperiodo" role="dialog">
     <div class="modal-dialog">
-        <form method="POST" action="{{ route('periodos-informes.store') }}" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('periodos-informes.store') }}" enctype="multipart/form-data" id="periodos_create">
             @csrf
 
             <div class="modal-content">
@@ -55,22 +55,49 @@
                     </div>
                 </div>
 
-                @php
+                {{--@php
                     $fechaInicial = new \DateTime(old('fecha_inicial'));
                     $fechaFinal = new \DateTime(old('fecha_final'));
                     $diferencia = $fechaInicial->diff($fechaFinal);
                     $diffDias = $diferencia->days;
                 @endphp
 
-                {{--@dd($fechaInicial,$fechaFinal,$diferencia,$diffDias)--}}
+                @dd($fechaInicial,$fechaFinal,$diferencia,$diffDias)
 
-                <input type="hidden" name="diffDias" value="{{ $diffDias }}">
+                <input type="hidden" name="diffDias" value="{{ $diffDias }}">--}}
 
                 <div class="modal-footer border-white">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" class="btn btn-primary" id="guardar_periodo">Guardar</button>
                 </div>
             </div>
         </form>
     </div>
 </div>
+
+@push('scripts')
+    <script>
+        $('#guardar_periodo').click(function (){
+            var fecha_inicio = new Date($('#fecha_inicial').val());
+            var fecha_fin = new Date($('#fecha_final').val());
+            const diffmilisegundos = Math.abs(fecha_inicio - fecha_fin);
+            const diferenciadias = Math.ceil(diffmilisegundos / (1000 * 60 * 60 * 24));
+
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: '¿Deseas agregar un periodo de '+diferenciadias+' días?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, agregar',
+                cancelButtonText: 'Cancelar',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Si el usuario confirma, envía el formulario
+                    document.getElementById('periodos_create').submit();
+                }
+            });
+        })
+    </script>
+@endpush
+

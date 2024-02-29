@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Investigacion;
 use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvPeriodoEnvioInf;
 use Brian2694\Toastr\Facades\Toastr;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class InvPeriodoEnvioInfController extends Controller
@@ -39,12 +40,9 @@ class InvPeriodoEnvioInfController extends Controller
      */
     public function store(Request $request)
     {
-        //dd($request->all());
-
         $request->validate([
             'fecha_inicial' => 'required',
             'fecha_final' => 'required',
-            'diffDias' => 'required|numeric|min:10',
             'observacion_periodo' => 'required',
         ]);
 
