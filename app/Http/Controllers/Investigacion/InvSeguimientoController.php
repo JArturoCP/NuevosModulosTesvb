@@ -47,32 +47,32 @@ class InvSeguimientoController extends Controller
     public function store(Request $request)
     {
 
-
-       $request->validate([
-            'valores'=>'required|array',
-            'valores.*'=>'required',
-            'evidencia_cronograma'=>'required|array',
-            'evidencia_cronograma.*'=>'required',
-            'cumplimiento'=>'required',
-            'comentarios_generales'=>'required',
-
+        $request->validate([
+            'valores' => 'required|array',
+            'valores.*' => 'required',
+            'evidencia_cronograma' => 'required|array',
+            'evidencia_cronograma.*' => 'required',
+            'cumplimiento' => 'required',
+            'comentarios_generales' => 'required',
         ]);
-       //dd($request->all());
+
         $id_asigna = $request->actualizar_informe;
 
-       foreach ($request->id_pregunta as $pregunta)
-           $inv_asigna_eva_inf=InvAsignaEvaInf::create([
-            "id_resultado"=>$request->evidencia_cronograma[$pregunta],
-            "valor"=>$request->valores[$pregunta],
-            "id_asigna_informes"=>$id_asigna,
-            "id_pregunta"=>$pregunta,
-       ]);
-        $inv_asigna_informes= InvAsignaInforme::find($id_asigna);
+        // Guardar los datos en la tabla inv_asigna_eva_inf
+        foreach ($request->evidencia_cronograma as $id_pregunta => $resultado) {
+            InvAsignaEvaInf::create([
+                'id_asigna_informes' => $id_asigna,
+                'id_pregunta' => $id_pregunta,
+                'id_resultado' => $resultado,
+                'valor' => $request->valores[$id_pregunta],
+            ]);
+        }
 
-        $inv_asigna_informes->id_resultado=$request->cumplimiento;
-        $inv_asigna_informes->comentario=$request->comentarios_generales;
+        // Actualizar los campos en la tabla inv_asigna_informes
+        $inv_asigna_informes = InvAsignaInforme::find($id_asigna);
+        $inv_asigna_informes->id_resultado = $request->cumplimiento;
+        $inv_asigna_informes->comentario = $request->comentarios_generales;
         $inv_asigna_informes->save();
-
 
         Toastr::success('Su formulario ha sido contestado exitosamente', 'Éxito');
         return redirect()->route('investigacion.asignacion-evaluaciones.index');

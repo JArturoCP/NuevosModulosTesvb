@@ -304,6 +304,7 @@
                             <th>Período de Inicio</th>
                             <th>Periodo Fin</th>
                             <th>Investigador del comité</th>
+                            <th>Comentario</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -320,6 +321,15 @@
                                         {{ $informe->asignacionInforme->comite->investigador->user->name }}
                                     @else
                                         Sin datos registrados
+                                    @endif
+                                </td>
+                                <td>
+                                    @if (isset($comentarios[$informe->id_asigna_informes]) && !$comentarios[$informe->id_asigna_informes]->isEmpty())
+                                            @foreach($comentarios[$informe->id_asigna_informes] as $comentario)
+                                                {{ $comentario->comentario }}
+                                            @endforeach
+                                    @else
+                                        Sin comentarios
                                     @endif
                                 </td>
                             </tr>
@@ -349,6 +359,7 @@
                             <th>Período de Inicio</th>
                             <th>Periodo Fin</th>
                             <th>Investigador del comité</th>
+                            <th>Comentario</th>
                         </tr>
                         </thead>
                         <tbody>
@@ -365,6 +376,15 @@
                                         {{ $informe->asignacionInforme->comite->investigador->user->name }}
                                     @else
                                         Sin datos registrados
+                                    @endif
+                                </td>
+                                <td>
+                                    @if (isset($comentarios[$informe->id_asigna_informes]) && !$comentarios[$informe->id_asigna_informes]->isEmpty())
+                                            @foreach($comentarios[$informe->id_asigna_informes] as $comentario)
+                                                {{ $comentario->comentario }}
+                                            @endforeach
+                                    @else
+                                        Sin comentarios
                                     @endif
                                 </td>
                             </tr>
@@ -418,7 +438,11 @@
                                             <p><strong>Tipo de Informe:</strong> {{ $informe->tipoInforme->descripcion }}</p>
                                             <p><strong>Período de Inicio:</strong> {{ ucwords($informe->periodo_inicio->formatLocalized('%A %d %B %Y')) }}</p>
                                             <p><strong>Período de Fin:</strong> {{ ucwords($informe->periodo_fin->formatLocalized('%A %d %B %Y')) }}</p>
-                                            <p><strong>Investigador Encargado del Comité:</strong> {{ $investigadorAsignado[$index]->comite->investigador->user->name ?? 'Sin datos registrados' }}</p>
+                                            <p><strong>Investigador Encargado del Comité:</strong>  @if ($informe->asignacionInforme)
+                                                    {{ $informe->asignacionInforme->comite->investigador->user->name }}
+                                                @else
+                                                    Sin datos registrados
+                                                @endif</p>
                                     </div>
                                 </div>
                             </div>
@@ -552,7 +576,11 @@
                                             <p><strong>Tipo de Informe:</strong> {{ $informe->tipoInforme->descripcion }}</p>
                                             <p><strong>Período de Inicio:</strong> {{ ucwords($informe->periodo_inicio->formatLocalized('%A %d %B %Y')) }}</p>
                                             <p><strong>Período de Fin:</strong> {{ ucwords($informe->periodo_fin->formatLocalized('%A %d %B %Y')) }}</p>
-                                            <p><strong>Investigador Encargado del Comité:</strong> {{ $investigadorAsignado[$index]->comite->investigador->user->name ?? 'Sin datos registrados' }}</p>
+                                            <p><strong>Investigador Encargado del Comité:</strong> @if ($informe->asignacionInforme)
+                                                    {{ $informe->asignacionInforme->comite->investigador->user->name }}
+                                                @else
+                                                    Sin datos registrados
+                                                @endif</p>
                                     </div>
                                 </div>
                             </div>
