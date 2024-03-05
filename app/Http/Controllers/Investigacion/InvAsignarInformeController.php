@@ -115,6 +115,18 @@ class InvAsignarInformeController extends Controller
 
         $investigadorAsignado = InvAsignaInforme::with('comite.investigador.user')->get();
 
+        $comentarios = [];
+        foreach ($informesCumplidos as $informe) {
+            $comentarios[$informe->id_asigna_informes] = InvAsignaInforme::select('comentario')
+                ->where('id_asigna_informes', $informe->id_asigna_informes)
+                ->get();
+        }
+        foreach ($informesNoCumplidos as $informe) {
+            $comentarios[$informe->id_asigna_informes] = InvAsignaInforme::select('comentario')
+                ->where('id_asigna_informes', $informe->id_asigna_informes)
+                ->get();
+        }
+
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
         ];
@@ -129,6 +141,7 @@ class InvAsignarInformeController extends Controller
             'comites' => $comites,
             'tiposInformes' => $tiposInformes,
             'investigadorAsignado' => $investigadorAsignado,
+            'comentarios' => $comentarios,
         ]);
 
     }

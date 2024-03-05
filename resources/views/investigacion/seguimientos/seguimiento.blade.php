@@ -3,37 +3,37 @@
 @section('content')
 
     <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet">
-<style>
+    <style>
 
-    .form-check-input[type="radio"]
-    {
-        transform: scale(1.5);
-        margin-right: 5px;
-    }
-    #numero-header {
-        width: 30px;
-    }
+        .form-check-input[type="radio"]
+        {
+            transform: scale(1.5);
+            margin-right: 5px;
+        }
+        #numero-header {
+            width: 30px;
+        }
 
-    #descripcion-header
-    {
+        #descripcion-header
+        {
 
-        width: 220px;
-    }
+            width: 220px;
+        }
 
-    .cumple-header
-    {
+        .cumple-header
+        {
 
-        width: 110px;
-    }
+            width: 110px;
+        }
 
-    #comentarios-header
-    {
-        width: 255px;
-    }
+        #comentarios-header
+        {
+            width: 255px;
+        }
 
 
 
-</style>
+    </style>
 
     <div class="container">
         <div class="row">
@@ -44,95 +44,92 @@
                     TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO</h3>
 
 
-                {{--@dd($asignacion->all());--}}
-                {{--<div class="col mr-2">
-                    <h4 class="title mt-3 text-primary">{{$asignacion->titulo}}</h4>
-                    <div class="text-md text-primary mb-1">Clave Registro:
-                        <span class="text-md mb-0 mr-3 text-secondary">{{$asignacion->clave_registro}}</span>
+
+                    <div class="col mr-2">
+                        <h4 class="title mt-3 text-primary">{{$informes_todo->titulo}}</h4>
+                        <div class="text-md text-primary mb-1">Resumen
+                            <span class="text-md mb-0 mr-3 text-secondary">{{$informes_todo->resumen}}</span>
+                        </div>
+                        <div class="text-md text-primary mb-1">Fecha Inicio:
+                            <span class="text-md mb-0 mr-3 text-secondary">{{$informes_todo->f_inicio}}</span>
+                        </div>
+                        <div class="text-md  text-primary mb-1">Fecha Término:
+                            <span class="text-md mb-0 mr-3  text-secondary">{{$informes_todo->f_fin}}</span>
+                        </div>
+                        <div class="text-md  text-primary mb-1">Clave Registro:
+                            <span class="text-md mb-0 mr-3  text-secondary">{{$informes_todo->clave_registro}}</span>
+                        </div>
                     </div>
-                    <div class="text-md text-primary mb-1">Línea:
-                        <span class="text-md mb-0 mr-3 text-secondary">{{$asignacion->linea}}</span>
-                    </div>
-                    <div class="text-md  text-primary mb-1">Fecha Inicio:
-                        <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($asignacion->f_inicio))}}</span>
-                    </div>
-                    <div class="text-md  text-primary mb-1">Fecha Término:
-                        <span class="text-md mb-0 mr-3  text-secondary">{{date("j-m-Y",strtotime($asignacion->f_fin))}}</span>
-                    </div>
-                    <div class="text-md  text-primary mb-1">Resumen:
-                        <span class="text-md mb-0 mr-3  text-secondary">{{$asignacion->resumen}}</span>
-                    </div>
-                </div>--}}
+
+
+
+
+
+
+
 
                 <div class="card-body">
-
                     @if($errors->has('valores')||$errors->has('valores.*')||$errors->has('evidencia_cronograma')||$errors->has('evidencia_cronograma.*'))
-                            <div class="alert alert-danger">
-                                <ul>
-                                    @foreach($errors->get('valores') as $error)
-                                        <li>El arreglo no se esta enviando completo</li>
-                                    @endforeach
-                                </ul>
-                                <ul>
-                                    @foreach($errors->get('valores.*') as $error)
-                                        <li>No se contestado el campo de comentatios</li>
-                                    @endforeach
-                                </ul>
-                                    <ul>
-                                    @foreach($errors->get('evidencia_cronograma') as $error)
-                                        <li>No se selecciono Sí/No en el formulario</li>
-                                    @endforeach
-                                </ul>
-                                <ul>
-                                    @foreach($errors->get('evidencia_cronograma.*') as $error)
-                                        <li>No se a contestado el campo de Sí/No</li>
-                                    @endforeach
-                                </ul>
+                        <div class="alert alert-danger">
+                            <ul>
+                                @foreach($errors->get('valores') as $error)
+                                    <li>El arreglo no se esta enviando completo</li>
+                                @endforeach
+                            </ul>
+                            <ul>
+                                @foreach($errors->get('valores.*') as $error)
+                                    <li>No se contestado el campo de comentatios</li>
+                                @endforeach
+                            </ul>
+                            <ul>
+                                @foreach($errors->get('evidencia_cronograma') as $error)
+                                    <li>No se selecciono Sí/No en el formulario</li>
+                                @endforeach
+                            </ul>
+                            <ul>
+                                @foreach($errors->get('evidencia_cronograma.*') as $error)
+                                    <li>No se a contestado el campo de Sí/No</li>
+                                @endforeach
+                            </ul>
 
-                            </div>
+                        </div>
                     @endif
 
                     <form method="POST" action="{{ route('seguimiento-protocolo.store') }}">
                         @csrf
-    <input type="hidden" name="actualizar_informe" value="{{$asignacion->id_asigna_informes}}" >
+                        <input type="hidden" name="actualizar_informe" value="{{$asignacion->id_asigna_informes}}" >
                         <div class="table-responsive">
                             <table class="table table-bordered">
                                 <thead class="thead-light">
-                                    <tr>
-
-                                        <th id="descripcion-header">Descripción</th>
-                                        <th class="cumple-header">Cumple con la descripción</th>
-                                        <th id="comentarios-header">Comentarios</th>
-
-                                    </tr>
+                                <tr>
+                                    <th id="numero-header">#</th>
+                                    <th id="descripcion-header">Descripción</th>
+                                    <th class="cumple-header">Cumple con la descripción</th>
+                                    <th id="comentarios-header">Comentarios</th>
+                                </tr>
                                 </thead>
                                 <tbody>
-                                    @foreach ($preguntas as $pregunta)
-                                        <tr >
-                                            <input type="hidden" name="id_pregunta[]" value="{{$pregunta->id_pregunta}}">
-
-                                            <td>{{ $pregunta->descripcion }}</td>
-                                            <td>
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="evidencia_cronograma[{{ $pregunta->id_pregunta }}]" value="1" id="si_{{ $pregunta->id_pregunta }}">
-
-                                                    <label class="form-check-label" for="si_{{ $pregunta->id_pregunta }}">Sí</label>
-                                                </div>
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="evidencia_cronograma[{{ $pregunta->id_pregunta }}]" value="2" id="no_{{ $pregunta->id_pregunta }}">
-                                                    <label class="form-check-label" for="no_{{ $pregunta->id_pregunta }}">No</label>
-                                                </div>
-                                            </td>
-
-
-                                            <td>
-                                               <textarea style="height: 120px" class="form-control" name="valores[{{ $pregunta->id_pregunta }}]" rows="3" ></textarea>
-
-                                            </td>
-
-
-                                        </tr>
-                                    @endforeach
+                                @php $numero = 1; @endphp <!-- Inicializar contador -->
+                                @foreach ($preguntas as $pregunta)
+                                    <tr >
+                                        <td>{{ $numero }}</td>
+                                        <td>{{ $pregunta->descripcion }}</td>
+                                        <td>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="evidencia_cronograma[{{ $pregunta->id_pregunta }}]" value="1" id="si_{{ $pregunta->id_pregunta }}" {{ old('evidencia_cronograma.'.$pregunta->id_pregunta) == 1 ? 'checked' : '' }}>
+                                                <label class="form-check-label" for="si_{{ $pregunta->id_pregunta }}">Sí</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="radio" name="evidencia_cronograma[{{ $pregunta->id_pregunta }}]" value="2" id="no_{{ $pregunta->id_pregunta }}" {{ old('evidencia_cronograma.'.$pregunta->id_pregunta) == 2 ? 'checked' : '' }}>
+                                                <label class="form-check-label" for="no_{{ $pregunta->id_pregunta }}">No</label>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <textarea style="height: 120px" class="form-control" name="valores[{{ $pregunta->id_pregunta }}]" rows="3">{{ old('valores.'.$pregunta->id_pregunta) }}</textarea>
+                                        </td>
+                                    </tr>
+                                    @php $numero++; @endphp <!-- Incrementar contador -->
+                                @endforeach
                                 </tbody>
                             </table>
                         </div>
@@ -140,40 +137,40 @@
                         <div class="form-group">
                             <label><b>¿El proyecto cumple con los criterios para ser aceptado?</b></label>
                             <div class="form-check">
-                                <input class="form-check-input" type="radio" name="cumplimiento" id="cumplio" value="3" >
+                                <input class="form-check-input" type="radio" name="cumplimiento" id="cumplio" value="3" {{ old('cumplimiento') == 3 ? 'checked' : '' }}>
                                 <label class="form-check-label" for="cumplio">Cumplió</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="radio" name="cumplimiento" id="no_cumplio" value="4" >
+                                <input class="form-check-input" type="radio" name="cumplimiento" id="no_cumplio" value="4" {{ old('cumplimiento') == 4 ? 'checked' : '' }}>
                                 <label class="form-check-label" for="no_cumplio">No cumplió</label>
                             </div>
                         </div>
 
-                         @if($errors->has('cumplimiento'))
-                        <div class="alert alert-danger">
-                           @error('cumplimiento')
-                          <ul>
-                             <li>No se contesto si cumple con alguno de los criterios de evaluación</li>
-                          </ul>
-                          @enderror
-                        </div>
+                        @if($errors->has('cumplimiento'))
+                            <div class="alert alert-danger">
+                                @error('cumplimiento')
+                                <ul>
+                                    <li>No se contesto si cumple con alguno de los criterios de evaluación</li>
+                                </ul>
+                                @enderror
+                            </div>
                         @endif
 
 
 
                         <div class="form-group">
                             <label for="comentarios_generales"><b>Observaciones y comentarios de la evaluación</b></label>
-                            <textarea id="comentarios_generales" class="form-control" name="comentarios_generales" rows="4" placeholder ="Ingresa observaciones o comentarios de la evaluación..." maxlength="250" ></textarea>
+                            <textarea id="comentarios_generales" class="form-control" name="comentarios_generales" rows="4" placeholder ="Ingresa observaciones o comentarios de la evaluación..." maxlength="250" >{{ old('comentarios_generales') }}</textarea>
                         </div>
 
                         @if($errors->has('comentarios_generales'))
-                        <div class="alert alert-danger">
-                           @error('comentarios_generales')
-                          <ul>
-                             <li>No se contesto el campo de comentarios observacion</li>
-                          </ul>
-                          @enderror
-                        </div>
+                            <div class="alert alert-danger">
+                                @error('comentarios_generales')
+                                <ul>
+                                    <li>No se contesto el campo de comentarios observacion</li>
+                                </ul>
+                                @enderror
+                            </div>
                         @endif
 
                         <div class="form-group text-center">
