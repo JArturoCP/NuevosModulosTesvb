@@ -1,6 +1,6 @@
 <div class="modal fade" id="modal-edit-periodo{{$inv_periodo->id_periodo_envio_inf}}" role="dialog">
     <div class="modal-dialog">
-        <form method="POST" action="{{ route('periodos-informes.update', $inv_periodo->id_periodo_envio_inf) }}" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('periodos-informes.update', $inv_periodo->id_periodo_envio_inf) }}" enctype="multipart/form-data" id="periodos_update">
             {{ csrf_field() }}
             {{ method_field('PATCH') }}
             <input type="hidden" value="{{$inv_periodo->id_periodo_envio_inf}}" name="id_periodo_envio_inf">
@@ -56,22 +56,33 @@
                     </div>
                 </div>
 
-                @php
-                    $fechaInicial = new \DateTime(old('fecha_inicial'));
-                    $fechaFinal = new \DateTime(old('fecha_final'));
-                    $diferencia = $fechaInicial->diff($fechaFinal);
-                    $diffDias = $diferencia->days;
-                @endphp
-
-                {{--@dd($fechaInicial,$fechaFinal,$diferencia,$diffDias)--}}
-
-                <input type="hidden" name="diffDias" value="{{ $diffDias }}">
-
                 <div class="modal-footer border-white">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="submit" class="btn btn-primary" id="actualizar_periodo">Guardar</button>
                 </div>
             </div>
         </form>
     </div>
 </div>
+
+{{--@push('scripts')
+    <script>
+        $('#actualizar_periodo').click(function (){
+
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: '¿Deseas actualizar el periodo?',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Sí, agregar',
+                cancelButtonText: 'Cancelar',
+                reverseButtons: true
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Si el usuario confirma, envía el formulario
+                    document.getElementById('periodos_update').submit();
+                }
+            });
+        })
+    </script>
+@endpush--}}

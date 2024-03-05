@@ -92,7 +92,6 @@ class InvPeriodoEnvioInfController extends Controller
         $request->validate([
             'fecha_inicial' => 'required',
             'fecha_final' => 'required',
-            'diffDias' => 'required|numeric|min:10',
             'observacion_periodo' => 'required',
         ]);
 

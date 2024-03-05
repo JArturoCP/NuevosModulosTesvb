@@ -22,7 +22,7 @@
     @endpush
 
     {{--<div class="row content-wrapper p-5">--}}
-        <form method="POST" action="{{ route('investigacion-jd-informe.store') }}" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('investigacion-jd-informe.store') }}" enctype="multipart/form-data" id="informe_create">
         @csrf
 
             <input type="hidden" name="id_protocolo" value="{{$protocolo->id_protocolo}}">
@@ -75,77 +75,76 @@
                             <span> No hay productos esperados en este periodo </span>
                         </div>
                     @else
+                        <!--Validaciones-->
+                        @if($errors->has('metas_obtenidas')||$errors->has('metas_obtenidas.*')||$errors->has('observacion_metas')||$errors->has('observacion_metas.*')||$errors->has('doc_metas')||$errors->has('doc_metas.*'))
+                            <div class="alert alert-danger">
+                                <ul>
+                                    @foreach ($errors->get('metas_obtenidas') as $error)
+                                        <li>El arreglo no se envía completo</li>
+                                    @endforeach
+                                </ul>
+                                <ul>
+                                    @foreach ($errors->get('metas_obtenidas.*') as $error)
+                                        <li>Es necesario colocar la cantidad lograda</li>
+                                    @endforeach
+                                </ul>
+                                <ul>
+                                    @foreach ($errors->get('observacion_metas') as $error)
+                                        <li>El arreglo no se envia completo</li>
+                                    @endforeach
+                                </ul>
+                                <ul>
+                                    @foreach ($errors->get('observacion_metas.*') as $error)
+                                        <li>Es necesario colocar la observacion de metas</li>
+                                    @endforeach
+                                </ul>
+                                <ul>
+                                    @foreach ($errors->get('doc_metas') as $error)
+                                        <li>Asegurate de subir los archivos necesarios</li>
+                                    @endforeach
+                                </ul>
+                                <ul>
+                                    @foreach ($errors->get('doc_metas.*') as $error)
+                                        <li>Asegurate de subir los archivos en formato pdf</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
 
-                    <!--Validaciones-->
-                    @if($errors->has('metas_obtenidas')||$errors->has('metas_obtenidas.*')||$errors->has('observacion_metas')||$errors->has('observacion_metas.*')||$errors->has('doc_metas')||$errors->has('doc_metas.*'))
-                        <div class="alert alert-danger">
-                            <ul>
-                                @foreach ($errors->get('metas_obtenidas') as $error)
-                                    <li>El arreglo no se envía completo</li>
+                        <table id="tabla-metas" class="table table-striped hover" style="width: 100%"> <!-- 1800px -->
+                            <thead>
+                            <tr>
+                                <th class="text-center align-middle" style="max-width: 4%; min-width: 4%;">#</th>
+                                <th class="text-center align-middle" style="max-width: 40%; min-width: 40%;">Metas</th>
+                                <th class="text-center align-middle" style="max-width: 5%; min-width: 5%;">Cantidad programada</th>
+                                <th class="text-center align-middle" style="max-width: 5%; min-width: 5%;">Cantidad lograda</th>
+                                <th class="text-center align-middle" style="max-width: 10%; min-width: 10%;">Observación</th>
+                                <th class="text-center align-middle" style="max-width: 12%; min-width: 12%;">Documento de comprobación</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($metas_all as $meta)
+                                    <tr>
+                                        <input type="hidden" name="id_meta[]" value="{{$meta->id_protprod}}">
+                                        <td class="text-center">{{$loop->iteration}}</td>
+                                        <td class="text-center">{{$meta->descripcion_pe}}</td>  <!-- No hay metas programadas-->
+                                        <td class="text-center">1</td>
+                                        <td class="text-center">
+                                            <input type="number" class="form-control text-center" name="metas_obtenidas[{{$meta->id_protprod}}]" id="metas_obtenidas" value="{{old('metas_obtenidas.'.$meta->id_protprod)}}">
+                                        </td>
+                                        <td class="text-center">
+                                            {{--<textarea class="form-control" name="observacion_metas[{{$meta->id_protprod}}]" id="observacion_metas" rows="3"> {{old("observacion_metas.".$meta->id_protprod)}} </textarea>--}}
+                                            <a href="#" data-toggle="modal" data-target="#modal-observacion_metas{{$loop->index}}"
+                                               title="Realizar observación" class="btn btn-success mx-1"><i class="material-icons"><i
+                                               class="fas fa-edit"></i></i></a>
+                                        </td>
+                                        <td class="text-center">
+                                            <input class="form-control form-control-sm" name="doc_metas[{{$meta->id_protprod}}]" id="doc_metas" type="file" value="{{old('doc_metas.'.$meta->id_protprod)}}">
+                                        </td>
+                                    </tr>
                                 @endforeach
-                            </ul>
-                            <ul>
-                                @foreach ($errors->get('metas_obtenidas.*') as $error)
-                                    <li>Es necesario colocar la cantidad lograda</li>
-                                @endforeach
-                            </ul>
-                            <ul>
-                                @foreach ($errors->get('observacion_metas') as $error)
-                                    <li>El arreglo no se envia completo</li>
-                                @endforeach
-                            </ul>
-                            <ul>
-                                @foreach ($errors->get('observacion_metas.*') as $error)
-                                    <li>Es necesario colocar la observacion de metas</li>
-                                @endforeach
-                            </ul>
-                            <ul>
-                                @foreach ($errors->get('doc_metas') as $error)
-                                    <li>Asegurate de subir los archivos necesarios</li>
-                                @endforeach
-                            </ul>
-                            <ul>
-                                @foreach ($errors->get('doc_metas.*') as $error)
-                                    <li>Asegurate de subir los archivos en formato pdf</li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
-
-                    <table id="tabla-metas" class="table table-striped hover" style="width: 100%"> <!-- 1800px -->
-                        <thead>
-                        <tr>
-                            <th class="text-center align-middle" style="max-width: 4%; min-width: 4%;">#</th>
-                            <th class="text-center align-middle" style="max-width: 40%; min-width: 40%;">Metas</th>
-                            <th class="text-center align-middle" style="max-width: 5%; min-width: 5%;">Cantidad programada</th>
-                            <th class="text-center align-middle" style="max-width: 5%; min-width: 5%;">Cantidad lograda</th>
-                            <th class="text-center align-middle" style="max-width: 10%; min-width: 10%;">Observación</th>
-                            <th class="text-center align-middle" style="max-width: 12%; min-width: 12%;">Documento de comprobación</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($metas_all as $meta)
-                                <tr>
-                                    <input type="hidden" name="id_meta[]" value="{{$meta->id_protprod}}">
-                                    <td class="text-center">{{$loop->iteration}}</td>
-                                    <td class="text-center">{{$meta->descripcion_pe}}</td>  <!-- No hay metas programadas-->
-                                    <td class="text-center">1</td>
-                                    <td class="text-center">
-                                        <input type="number" class="form-control text-center" name="metas_obtenidas[{{$meta->id_protprod}}]" id="metas_obtenidas" value="{{old('metas_obtenidas.'.$meta->id_protprod)}}">
-                                    </td>
-                                    <td class="text-center">
-                                        {{--<textarea class="form-control" name="observacion_metas[{{$meta->id_protprod}}]" id="observacion_metas" rows="3"> {{old("observacion_metas.".$meta->id_protprod)}} </textarea>--}}
-                                        <a href="#" data-toggle="modal" data-target="#modal-observacion_metas{{$loop->index}}"
-                                           title="Realizar observación" class="btn btn-success mx-1"><i class="material-icons"><i
-                                           class="fas fa-edit"></i></i></a>
-                                    </td>
-                                    <td class="text-center">
-                                        <input class="form-control form-control-sm" name="doc_metas[{{$meta->id_protprod}}]" id="doc_metas" type="file" value="{{old('doc_metas.'.$meta->id_protprod)}}">
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                            </tbody>
+                        </table>
                     @endif
                 </div>
             </div>
@@ -153,77 +152,82 @@
             <div class="card mt-5">
                 <h4 class="ml-5">Actividades</h4>
                 <div class="table-responsive">
-
-                    @if($errors->has('act_obtenidas')||$errors->has('act_obtenidas.*')||$errors->has('observacion_act')||$errors->has('observacion_act.*')||$errors->has('doc_act')||$errors->has('doc_act.*'))
-                        <div class="alert alert-danger">
-                            <ul>
-                                @foreach ($errors->get('act_obtenidas') as $error)
-                                    <li>El arreglo no se envía completo</li>
-                                @endforeach
-                            </ul>
-                            <ul>
-                                @foreach ($errors->get('act_obtenidas.*') as $error)
-                                    <li>Es necesario colocar la cantidad lograda</li>
-                                @endforeach
-                            </ul>
-                            <ul>
-                                @foreach ($errors->get('observacion_act') as $error)
-                                    <li>El arreglo no se envia completo</li>
-                                @endforeach
-                            </ul>
-                            <ul>
-                                @foreach ($errors->get('observacion_act.*') as $error)
-                                    <li>Es necesario colocar la observacion de actividades</li>
-                                @endforeach
-                            </ul>
-                            <ul>
-                                @foreach ($errors->get('doc_act') as $error)
-                                    <li>Asegurate de subir los archivos necesarios</li>
-                                @endforeach
-                            </ul>
-                            <ul>
-                                @foreach ($errors->get('doc_act.*') as $error)
-                                    <li>Asegurate de subir los archivos en formato pdf</li>
-                                @endforeach
-                            </ul>
+                    @if($actividades_all->isEmpty())
+                        <div class="alert alert-info">
+                            <span> No hay actividades en este periodo </span>
                         </div>
-                    @endif
+                    @else
+                        @if($errors->has('act_obtenidas')||$errors->has('act_obtenidas.*')||$errors->has('observacion_act')||$errors->has('observacion_act.*')||$errors->has('doc_act')||$errors->has('doc_act.*'))
+                            <div class="alert alert-danger">
+                                <ul>
+                                    @foreach ($errors->get('act_obtenidas') as $error)
+                                        <li>El arreglo no se envía completo</li>
+                                    @endforeach
+                                </ul>
+                                <ul>
+                                    @foreach ($errors->get('act_obtenidas.*') as $error)
+                                        <li>Es necesario colocar la cantidad lograda</li>
+                                    @endforeach
+                                </ul>
+                                <ul>
+                                    @foreach ($errors->get('observacion_act') as $error)
+                                        <li>El arreglo no se envia completo</li>
+                                    @endforeach
+                                </ul>
+                                <ul>
+                                    @foreach ($errors->get('observacion_act.*') as $error)
+                                        <li>Es necesario colocar la observacion de actividades</li>
+                                    @endforeach
+                                </ul>
+                                <ul>
+                                    @foreach ($errors->get('doc_act') as $error)
+                                        <li>Asegurate de subir los archivos necesarios</li>
+                                    @endforeach
+                                </ul>
+                                <ul>
+                                    @foreach ($errors->get('doc_act.*') as $error)
+                                        <li>Asegurate de subir los archivos en formato pdf</li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        @endif
 
-                    <table id="tabla-actividades" class="table table-striped hover" style="width: 100%">
-                        <thead>
-                        <tr>
-                            <th class="text-center align-middle" style="max-width: 4%; min-width: 4%;">#</th>
-                            <th class="text-center align-middle" style="max-width: 40%; min-width: 40%;">Actividades programadas</th>
-                            <th class="text-center align-middle" style="max-width: 5%; min-width: 5%;">Cantidad programada</th>
-                            <th class="text-center align-middle" style="max-width: 5%; min-width: 5%;">Cantidad lograda</th>
-                            <th class="text-center align-middle" style="max-width: 15%; min-width: 15%;">Comprobatorio</th>
-                            <th class="text-center align-middle" style="max-width: 19%; min-width: 19%;">Observación</th>
-                            <th class="text-center align-middle" style="max-width: 12%; min-width: 12%;">Documento de comprobación</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                            @foreach ($actividades_all as $actividad)
-                                <tr>
-                                    <input type="hidden" name="id_actividad[]" value="{{$actividad->id_actividad}}">
-                                    <td class="text-center">{{$loop->iteration}}</td>
-                                    <td class="text-center">{{$actividad->descripcion}}</td>
-                                    <td class="text-center">1</td>
-                                    <td><input type="number" class="form-control text-center" name="act_obtenidas[{{$actividad->id_actividad}}]" id="act_obtenidas" value="{{old('act_obtenidas.'.$actividad->id_actividad)}}">
-                                    </td>
-                                    <td class="text-center">{{$actividad->etiqueta}}</td>
-                                    <td class="text-center">
-                                        {{--<textarea class="form-control" name="observacion_act[{{$actividad->id_actividad}}]" id="observacion_act" rows="3"> {{old("observacion_act.".$actividad->id_actividad)}} </textarea>--}}
-                                        <a href="#" data-toggle="modal" data-target="#modal-observacion_act{{$loop->index}}"
-                                           title="Realizar observación" class="btn btn-success mx-1"><i class="material-icons"><i
-                                                    class="fas fa-edit"></i></i></a>
-                                    </td>
-                                    <td class="text-center">
-                                        <input type="file" class="form-control form-control-sm" name="doc_act[{{$actividad->id_actividad}}]" id="doc_act" value="{{old('doc_act.'.$actividad->id_actividad)}}">
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+                        <table id="tabla-actividades" class="table table-striped hover" style="width: 100%">
+                            <thead>
+                            <tr>
+                                <th class="text-center align-middle" style="max-width: 4%; min-width: 4%;">#</th>
+                                <th class="text-center align-middle" style="max-width: 40%; min-width: 40%;">Actividades programadas</th>
+                                <th class="text-center align-middle" style="max-width: 5%; min-width: 5%;">Cantidad programada</th>
+                                <th class="text-center align-middle" style="max-width: 5%; min-width: 5%;">Cantidad lograda</th>
+                                <th class="text-center align-middle" style="max-width: 15%; min-width: 15%;">Comprobatorio</th>
+                                <th class="text-center align-middle" style="max-width: 19%; min-width: 19%;">Observación</th>
+                                <th class="text-center align-middle" style="max-width: 12%; min-width: 12%;">Documento de comprobación</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($actividades_all as $actividad)
+                                    <tr>
+                                        <input type="hidden" name="id_actividad[]" value="{{$actividad->id_actividad}}">
+                                        <td class="text-center">{{$loop->iteration}}</td>
+                                        <td class="text-center">{{$actividad->descripcion}}</td>
+                                        <td class="text-center">1</td>
+                                        <td><input type="number" class="form-control text-center" name="act_obtenidas[{{$actividad->id_actividad}}]" id="act_obtenidas" value="{{old('act_obtenidas.'.$actividad->id_actividad)}}">
+                                        </td>
+                                        <td class="text-center">{{$actividad->etiqueta}}</td>
+                                        <td class="text-center">
+                                            {{--<textarea class="form-control" name="observacion_act[{{$actividad->id_actividad}}]" id="observacion_act" rows="3"> {{old("observacion_act.".$actividad->id_actividad)}} </textarea>--}}
+                                            <a href="#" data-toggle="modal" data-target="#modal-observacion_act{{$loop->index}}"
+                                               title="Realizar observación" class="btn btn-success mx-1"><i class="material-icons"><i
+                                                        class="fas fa-edit"></i></i></a>
+                                        </td>
+                                        <td class="text-center">
+                                            <input type="file" class="form-control form-control-sm" name="doc_act[{{$actividad->id_actividad}}]" id="doc_act" value="{{old('doc_act.'.$actividad->id_actividad)}}">
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    @endif
                 </div>
             </div>
             <div class="card mt-5">
@@ -245,7 +249,7 @@
                     <a href="{{ url("investigacion-g-protocolo") }}" class="btn btn-danger btn-lg" type="button">Cancelar</a>
                 </div>
                 <div class="d-grid gap-2 mx-auto">
-                    <button class="btn btn-primary btn-lg" type="submit">Enviar</button>
+                    <button class="btn btn-primary btn-lg" type="button" id="crear_informe">Enviar</button>
                 </div>
             </div>
 
@@ -266,7 +270,7 @@
                                 <textarea class="form-control" name="observacion_metas[{{$meta->id_protprod}}]" id="observacion_metas" rows="14"> {{old("observacion_metas.".$meta->id_protprod)}} </textarea>
                             </div>
                             <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                                <button type="button" class="btn btn-facebook" data-dismiss="modal">Cargar</button>
                             </div>
                         </div>
                     </div>
@@ -290,7 +294,7 @@
                                 <textarea class="form-control" name="observacion_act[{{$actividad->id_actividad}}]" id="observacion_act" rows="14"> {{old("observacion_act.".$actividad->id_actividad)}} </textarea>
                             </div>
                             <div class="modal-footer">
-                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                                <button type="button" class="btn btn-facebook" data-dismiss="modal">Cargar</button>
                             </div>
                         </div>
                     </div>
@@ -298,14 +302,11 @@
             @endforeach
         </div>
         </form>
-
-
-
-    Ver informe. <div>
-        <a href="{{ url("investigacion-jd-informe") }}" class="btn btn-danger btn-lg" type="button" title="ShowInforme">ver informe</a>
-    </div>
-    {{--</div>--}}
-
+    {{--
+        Ver informe. <div>
+            <a href="{{ url("investigacion-jd-informe") }}" class="btn btn-danger btn-lg" type="button" title="ShowInforme">ver informe</a>
+        </div>
+        </div>--}}
 
     @push("scripts")
         <script type="text/javascript">
@@ -367,6 +368,27 @@
                           document.getElementById("myForm").reset();
                       }
                       --}}
+        </script>
+    @endpush
+    @push("scripts")
+        <script>
+            $('#crear_informe').click(function (){
+
+                Swal.fire({
+                    title: '¿Estás seguro?',
+                    text: '¿Deseas registrar los datos del informe? Una vez hecho no se podrán realizar cambios',
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonText: 'Sí, registrar',
+                    cancelButtonText: 'Cancelar',
+                    reverseButtons: true
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Si el usuario confirma, envía el formulario
+                        document.getElementById('informe_create').submit();
+                    }
+                });
+            })
         </script>
     @endpush
 @endsection
