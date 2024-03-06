@@ -232,7 +232,7 @@ class InvInformeController extends Controller
             ->select("inv_protprod.id_protprod","inv_productose.descripcion_pe")
             ->get();
 
-        /*dd($metas_all);
+        //dd($id);
 
             //dd($id);
         /* select id_actividad, descripcion, etiqueta from

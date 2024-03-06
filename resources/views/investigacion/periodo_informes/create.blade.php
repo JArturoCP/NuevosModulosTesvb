@@ -56,7 +56,7 @@
                 </div>
                 <div class="modal-footer border-white">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-                    <button type="button" class="btn btn-primary" id="guardar_periodo">Guardar</button>
+                    <button type="button" class="btn btn-primary" id="guardar_periodo">Aceptar</button>
                 </div>
             </div>
         </form>
@@ -73,10 +73,10 @@
 
             Swal.fire({
                 title: '¿Estás seguro?',
-                text: '¿Deseas agregar un periodo de '+diferenciadias+' días?',
+                text: 'Solo existen '+diferenciadias+' días para generar reportes',
                 icon: 'question',
                 showCancelButton: true,
-                confirmButtonText: 'Sí, agregar',
+                confirmButtonText: 'Aceptar',
                 cancelButtonText: 'Cancelar',
                 reverseButtons: true
             }).then((result) => {
