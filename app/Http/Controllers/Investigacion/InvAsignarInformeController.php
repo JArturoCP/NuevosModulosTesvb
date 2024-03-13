@@ -384,6 +384,8 @@ class InvAsignarInformeController extends Controller
             $urls[$informe->id_informe] = $docUrls;
         }
 
+        $productos_esperados_totales = [];
+
         foreach ($informeEvaluar as $informe) {
             $productos_esperados = InvProductose::select('descripcion_pe')
                 ->join('inv_protprod', 'inv_productose.id_productose', '=', 'inv_protprod.id_productoe')
@@ -397,10 +399,13 @@ class InvAsignarInformeController extends Controller
             }
 
             $informe->productos_esperados = $descripciones_productos;
+
+
+            $productos_esperados_totales[$informe->id_informe] = $descripciones_productos;
         }
 
-        // Pasar los datos a la vista incluso si está vacía
-        return view('investigacion.asignacion-evaluaciones.evaluacion', compact('actividadesPorInforme', 'evidenciasPorInforme', 'informeEvaluar', 'urls', 'productos_esperados'));
+        return view('investigacion.asignacion-evaluaciones.evaluacion', compact('actividadesPorInforme', 'evidenciasPorInforme', 'informeEvaluar', 'urls', 'productos_esperados_totales'));
+
     }
 
 
