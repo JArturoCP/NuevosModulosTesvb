@@ -9,6 +9,9 @@ use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvAsignaEvaInf;
 use App\Models\investigacion\InvPregInforme;
 use App\Models\investigacion\InvAsignaInforme;
+use App\Models\investigacion\InvSeguimientoAct;
+use DB;
+use Illuminate\Support\Facades\Storage;
 
 class InvSeguimientoController extends Controller
 {
@@ -20,6 +23,7 @@ class InvSeguimientoController extends Controller
 
     public function index()
     {
+
 
         $preguntas = InvPregInforme::all();
         return view('investigacion.seguimientos.seguimiento', ['preguntas' => $preguntas]);
@@ -90,25 +94,94 @@ class InvSeguimientoController extends Controller
 
     public function show($id)
     {
-       // dd($id);
-        //$protocolos = InvProtocolo::find($id);
-
+        // Obtener la asignación de informe
         $asignacion = InvAsignaInforme::find($id);
-        //dd($asignacion);
 
+        // Obtener todas las preguntas de informes
         $preguntas = InvPregInforme::all();
 
+        // Obtener metas y actividades relacionadas con el informe
+        $metas = $this->obtenerMetas($id);
+        $actividades = $this->obtenerActividades($id);
 
 
-
-        $informes_todo=InvProtocolo::join("inv_informes","inv_informes.id_protocolo","=","inv_protocolos.id_protocolo")
-            ->join("inv_asigna_informes","inv_asigna_informes.id_informe","=","inv_informes.id_informe")
-            ->where("inv_asigna_informes.id_asigna_informes",$id)
+        // Obtener información del protocolo y el informe asignado
+        $informes_todo = InvProtocolo::join("inv_informes", "inv_informes.id_protocolo", "=", "inv_protocolos.id_protocolo")
+            ->join("inv_asigna_informes", "inv_asigna_informes.id_informe", "=", "inv_informes.id_informe")
+            ->where("inv_asigna_informes.id_asigna_informes", $id)
             ->first();
 
-        //dd($informes_todo);
-        return view('investigacion.seguimientos.seguimiento', compact('asignacion', 'preguntas', 'informes_todo'));
+        // Obtener la descripción de los productos relacionados con el protocolo
+        $descripcionPE = $this->obtenerDescripcionPE($informes_todo->id_protocolo);
+
+        // Inicializar el arreglo de URLs de documentos
+        $urls = [];
+
+
+        if ($informes_todo) {
+
+            $documentos = InvSeguimientoAct::select('documento')
+                ->join('inv_actividades', 'inv_seguimiento_act.id_actividad', '=', 'inv_actividades.id_actividad')
+                ->join('inv_asigna_informes', 'inv_seguimiento_act.id_informe', '=', 'inv_asigna_informes.id_informe')
+                ->where('inv_asigna_informes.id_asigna_informes', $informes_todo->id_asigna_informes)
+                ->whereRaw("inv_actividades.f_final >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
+                ->whereRaw("inv_actividades.f_final <= curdate()")
+                ->pluck('documento')
+                ->toArray();
+
+
+            $docUrls = [];
+            foreach ($documentos as $doc) {
+                $docUrls[] = Storage::url($doc);
+            }
+
+
+            $urls[$informes_todo->id_asigna_informes] = $docUrls;
+        }
+
+
+        return view('investigacion.seguimientos.seguimiento', compact('asignacion', 'preguntas', 'informes_todo', 'metas', 'actividades', 'descripcionPE', 'urls'));
     }
+
+
+    private function obtenerMetas($id_asigna_informes)
+    {
+        return DB::table('inv_seguimiento_metas')
+            ->select('cantidad_lograda', 'justificacion')
+            ->where('id_informe', function($query) use ($id_asigna_informes) {
+                $query->select('id_informe')
+                    ->from('inv_asigna_informes')
+                    ->where('id_asigna_informes', $id_asigna_informes);
+            })
+            ->get();
+    }
+
+
+
+    private function obtenerActividades($id_asigna_informes)
+    {
+        return DB::table('inv_seguimiento_act as sa')
+            ->select('a.descripcion AS actividad_descripcion', 'sa.cantidad_lograda', 'sa.justificacion')
+            ->join('inv_actividades as a', 'sa.id_actividad', '=', 'a.id_actividad')
+            ->join('inv_asigna_informes as ai', 'sa.id_informe', '=', 'ai.id_informe')
+            ->where('ai.id_asigna_informes', $id_asigna_informes)
+            ->get();
+    }
+
+
+
+    private function obtenerDescripcionPE($id)
+    {
+        return DB::table('inv_productose')
+            ->select('descripcion_pe')
+            ->join('inv_protprod', 'inv_productose.id_productose', '=', 'inv_protprod.id_productoe')
+            ->where('inv_protprod.id_protocolo', $id)
+            ->get();
+    }
+
+
+
+
 
 
     /**

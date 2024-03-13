@@ -96,7 +96,13 @@ class InvInformeController extends Controller
 
         //VALIDACIONES
         $tam_array_act = count($request->id_actividad);
-        $tam_array_meta = count($request->id_meta);
+
+        if(isset($request->id_meta))    //Verifica si al arreglo existe, en caso de existir, lo valida
+        {
+            $tam_array_meta = count($request->id_meta);
+            Validator::extend('array_length_meta', function ($attribute, $value, $parameters, $validator) use ($tam_array_meta) {
+                return count($value) === $tam_array_meta;});
+        }
         //dd($tam_array_meta);
 
         //Validar arreglo en cada posición para comprobar que sea 0, si es 0
@@ -106,8 +112,7 @@ class InvInformeController extends Controller
         //Validacion personalizada para que el arreglo tenga un minimo de posiciones que dependen de la cantidad de las actividades y metas
         Validator::extend('array_length_act', function ($attribute, $value, $parameters, $validator) use ($tam_array_act) {
             return count($value) === $tam_array_act;});
-        Validator::extend('array_length_meta', function ($attribute, $value, $parameters, $validator) use ($tam_array_meta) {
-            return count($value) === $tam_array_meta;});
+
 
         if(isset($request->id_meta))    //Verifica si al arreglo existe, en caso de existir, lo valida
         {
@@ -164,19 +169,22 @@ class InvInformeController extends Controller
 
 
         //METAS
-        foreach ($request->id_meta as $meta)
+        if(isset($request->id_meta))
         {
-            //$documento_meta = $request->file('doc_metas.$meta');
-            $ruta_meta = $request->doc_metas[$meta]->store('doc_metas','public');
-            // dd($ruta_meta);
+                foreach ($request->id_meta as $meta)
+            {
+                //$documento_meta = $request->file('doc_metas.$meta');
+                $ruta_meta = $request->doc_metas[$meta]->store('doc_metas','public');
+                // dd($ruta_meta);
 
-            $inv_seg_meta = InvSeguimientoMeta::create([
-                "documento" => $ruta_meta,
-                "cantidad_lograda" => $request->metas_obtenidas[$meta],
-                "justificacion" => $request->observacion_metas[$meta],
-                "id_informe" => $inv_informe->id_informe,
-                "id_protprod" => $meta,
-                "id_estado_meta_act" => '0']);
+                $inv_seg_meta = InvSeguimientoMeta::create([
+                    "documento" => $ruta_meta,
+                    "cantidad_lograda" => $request->metas_obtenidas[$meta],
+                    "justificacion" => $request->observacion_metas[$meta],
+                    "id_informe" => $inv_informe->id_informe,
+                    "id_protprod" => $meta,
+                    "id_estado_meta_act" => '0']);
+            }
         }
 
 

@@ -39,32 +39,71 @@
         <div class="row">
 
             <div class="col-md-10 offset-md-1">
-                <h3 style="text-align: center; line-height: 1.5; font-weight: bold;">
-                    SEGUIMIENTO Y EVALUACIÓN DE PROYECTOS DE INVESTIGACIÓN DEL
+                <h3 style="text-align: center; line-height: 1.5; font-weight: bold;">SEGUIMIENTO Y EVALUACIÓN DE PROYECTOS DE INVESTIGACIÓN DEL
                     TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO</h3>
 
 
 
-                    <div class="col mr-2">
-                        <h4 class="title mt-3 text-primary">{{$informes_todo->titulo}}</h4>
-                        <div class="text-md text-primary mb-1">Resumen
-                            <span class="text-md mb-0 mr-3 text-secondary">{{$informes_todo->resumen}}</span>
-                        </div>
-                        <div class="text-md text-primary mb-1">Fecha Inicio:
-                            <span class="text-md mb-0 mr-3 text-secondary">{{$informes_todo->f_inicio}}</span>
-                        </div>
-                        <div class="text-md  text-primary mb-1">Fecha Término:
-                            <span class="text-md mb-0 mr-3  text-secondary">{{$informes_todo->f_fin}}</span>
-                        </div>
-                        <div class="text-md  text-primary mb-1">Clave Registro:
-                            <span class="text-md mb-0 mr-3  text-secondary">{{$informes_todo->clave_registro}}</span>
-                        </div>
+                <div class="col mr-2">
+                    <h4 class="title mt-3 text-primary">{{$informes_todo->titulo}}</h4>
+                    <div class="text-md text-primary mb-1">Resumen :
+                        <span class="text-md mb-0 mr-3 text-secondary">{{$informes_todo->resumen}}</span>
+                    </div>
+                    <div class="text-md text-primary mb-1">Fecha Inicio:
+                        <span class="text-md mb-0 mr-3 text-secondary">{{$informes_todo->f_inicio}}</span>
+                    </div>
+                    <div class="text-md  text-primary mb-1">Fecha Término:
+                        <span class="text-md mb-0 mr-3  text-secondary">{{$informes_todo->f_fin}}</span>
+                    </div>
+                    <div class="text-md  text-primary mb-1">Clave Registro:
+                        <span class="text-md mb-0 mr-3  text-secondary">{{$informes_todo->clave_registro}}</span>
                     </div>
 
+                    @if(isset($metas) && count($metas) > 0)
+                        <div class="text-md  text-primary mb-1">Metas:</div>
+                        <ul>
+                            @foreach($metas as $meta)
+                                <li type="circle"><b>Cantidad lograda:</b> {{ $meta->cantidad_lograda }}</li>
+                                <li type="circle"><b>Justificación:</b> {{ $meta->justificacion }}</li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <p class="text-md  text-primary mb-1">No hay metas registradas para este informe.</p>
+                    @endif
+
+                    @if(isset($actividades) && count($actividades) > 0)
+                        <div class="text-md  text-primary mb-1">Actividades:</div>
+                        <ul>
+                            @foreach($actividades as $actividad)
+                                <li type="circle"><b>Descripción:</b> {{ $actividad->actividad_descripcion }}</li>
+                                <li type="circle"><b>Cantidad lograda:</b> {{ $actividad->cantidad_lograda }}</li>
+                                <li type="circle"><b>Justificación:</b> {{ $actividad->justificacion }}</li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <p class="text-md  text-primary mb-1">No hay actividades registradas para este informe.</p>
+                    @endif
+
+                    <div class="text-md  text-primary mb-1">Descripción de productos esperados:</div>
+                    @if(isset($descripcionPE))
+                        <ul>
+                        <li type="circle">{{ $descripcionPE[0]->descripcion_pe }}</li>
+                        </ul>
+                    @endif
 
 
+                    @if(isset($urls[$informes_todo->id_asigna_informes]) && count($urls[$informes_todo->id_asigna_informes]) > 0)
+                        <ul>
+                            @foreach($urls[$informes_todo->id_asigna_informes] as $url)
+                                <li><a href="{{ $url }}" target="_blank">Documento PDF</a></li>
+                            @endforeach
+                        </ul>
+                    @else
+                        <p class="text-md  text-primary mb-1">No hay documentos disponibles para este informe.</p>
+                    @endif
 
 
+                </div>
 
 
 
