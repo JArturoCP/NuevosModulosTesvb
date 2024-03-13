@@ -25,7 +25,7 @@
                             <span> No hay periodos registrados </span>
                         </div>
                     @else
-                        <table id="tabla-metas" class="table table-striped hover" style="width: 100%"> <!-- 1800px -->
+                        <table id="tabla-metas" class="table table-striped hover" style="width: 100%">
                             <thead>
                             <tr>
                                 <th class="text-center align-middle" style="max-width: 3%; min-width: 3%;">#</th>
@@ -73,4 +73,19 @@
                 </div>
             </div>
         </div>
+
+        {{--Any() Verifica si al menos una de las variables está presente en la solicitud, en este caso verifica todas--}}
+        @if($errors->any() && old('mode'))
+            @push('scripts')
+                <script type="text/javascript">
+                    new bootstrap.Modal(document.getElementById('modalperiodo')).show();
+                </script>
+            @endpush
+        @elseif($errors->any() && old('id_periodo_envio_inf'))
+            @push('scripts')
+                <script type="text/javascript">
+                    new bootstrap.Modal(document.getElementById('modal-edit-periodo{{ old('id_periodo_envio_inf') }}')).show();
+                </script>
+            @endpush
+        @endif
 @endsection
