@@ -18,6 +18,14 @@ class InvSeguimientoController extends Controller
      * @return \Illuminate\Http\Response
      */
 
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Seguimiento-Informe|Crear-Seguimiento-Informe|Editar-Seguimiento-Informe|Borrar-Seguimiento-Informe',['only' => ['index','show']]);
+        $this->middleware('permission:Crear-Seguimiento-Informe', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Seguimiento-Informe', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Seguimiento-Informe', ['only' => ['destroy']]);
+    }
+
     public function index()
     {
 

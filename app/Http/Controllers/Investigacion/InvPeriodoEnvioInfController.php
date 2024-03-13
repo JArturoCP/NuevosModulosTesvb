@@ -15,6 +15,15 @@ class InvPeriodoEnvioInfController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Periodo-Envio-Inf|Crear-Periodo-Envio-Inf|Editar-Periodo-Envio-Inf|Borrar-Periodo-Envio-Inf',['only' => ['index','show']]);
+        $this->middleware('permission:Crear-Periodo-Envio-Inf', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Periodo-Envio-Inf', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Periodo-Envio-Inf', ['only' => ['destroy']]);
+    }
+
     public function index()
     {
         $inv_periodo_envio_inf = InvPeriodoEnvioInf::get();
