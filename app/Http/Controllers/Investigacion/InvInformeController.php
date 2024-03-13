@@ -38,6 +38,15 @@ class InvInformeController extends Controller
      * de infromes para Jefes de departamento
      */
 
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Informe|Crear-Informe|Editar-Informe|Borrar-Informe',['only' => ['index','show']]);
+        $this->middleware('permission:Crear-Informe', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Informe', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Informe', ['only' => ['destroy']]);
+    }
+
+
     public function index(Request $request)
     {
         //Vista el informe realizado
@@ -92,29 +101,29 @@ class InvInformeController extends Controller
      */
     public function store(Request $request)
     {
-        //dd($request->all());
-
         //VALIDACIONES
-        $tam_array_act = count($request->id_actividad);
-        $tam_array_meta = count($request->id_meta);
-        //dd($tam_array_meta);
 
         //Validar arreglo en cada posición para comprobar que sea 0, si es 0
         // deshabilitar la validación del documento en esa posición del arreglo.
-
-
+        $tam_array_act = count($request->id_actividad);
         //Validacion personalizada para que el arreglo tenga un minimo de posiciones que dependen de la cantidad de las actividades y metas
         Validator::extend('array_length_act', function ($attribute, $value, $parameters, $validator) use ($tam_array_act) {
             return count($value) === $tam_array_act;});
-        Validator::extend('array_length_meta', function ($attribute, $value, $parameters, $validator) use ($tam_array_meta) {
-            return count($value) === $tam_array_meta;});
+
+        if(isset($request->id_meta))
+        {
+            $tam_array_meta = count($request->id_meta);
+            Validator::extend('array_length_meta', function ($attribute, $value, $parameters, $validator) use ($tam_array_meta) {
+                return count($value) === $tam_array_meta;
+            });
+        }
 
         if(isset($request->id_meta))    //Verifica si al arreglo existe, en caso de existir, lo valida
         {
             $request->validate([
                 'id_meta' => 'required|array',
                 'metas_obtenidas' => 'required|array',      //Validando arreglo
-                'metas_obtenidas.*' => 'required|numeric',    //Validando cada elemento del arreglo
+                'metas_obtenidas.*' => 'required|numeric|min:0',    //Validando cada elemento del arreglo
                 'observacion_metas' => 'required|array',
                 'observacion_metas.*' => 'required',
                 'doc_metas' => 'required|array|array_length_meta',
@@ -127,14 +136,13 @@ class InvInformeController extends Controller
             'id_actividad' => 'required|array',
             'id_periodo_envio_inf' => 'required',       //
             'act_obtenidas' => 'required|array',
-            'act_obtenidas.*' => 'required|numeric',
+            'act_obtenidas.*' => 'required|numeric|min:0',
             'observacion_act' => 'required|array',
             'observacion_act.*' => 'required',
             'doc_act' => 'required|array|array_length_act',
             'doc_act.*' => 'required|mimes:pdf',
             'observacion_gnral' => 'required',
         ]);
-
 
 
         //INFORMES
@@ -164,19 +172,20 @@ class InvInformeController extends Controller
 
 
         //METAS
-        foreach ($request->id_meta as $meta)
-        {
-            //$documento_meta = $request->file('doc_metas.$meta');
-            $ruta_meta = $request->doc_metas[$meta]->store('doc_metas','public');
-            // dd($ruta_meta);
+        if(isset($request->id_meta)) {
+            foreach ($request->id_meta as $meta) {
+                //$documento_meta = $request->file('doc_metas.$meta');
+                $ruta_meta = $request->doc_metas[$meta]->store('doc_metas', 'public');
+                // dd($ruta_meta);
 
-            $inv_seg_meta = InvSeguimientoMeta::create([
-                "documento" => $ruta_meta,
-                "cantidad_lograda" => $request->metas_obtenidas[$meta],
-                "justificacion" => $request->observacion_metas[$meta],
-                "id_informe" => $inv_informe->id_informe,
-                "id_protprod" => $meta,
-                "id_estado_meta_act" => '0']);
+                $inv_seg_meta = InvSeguimientoMeta::create([
+                    "documento" => $ruta_meta,
+                    "cantidad_lograda" => $request->metas_obtenidas[$meta],
+                    "justificacion" => $request->observacion_metas[$meta],
+                    "id_informe" => $inv_informe->id_informe,
+                    "id_protprod" => $meta,
+                    "id_estado_meta_act" => '0']);
+            }
         }
 
 
@@ -184,7 +193,6 @@ class InvInformeController extends Controller
         foreach ($request->id_actividad as $actividad)
         {
             //dd($request->doc_act[$actividad]);
-
             //$documentoact = $request->file('doc_act.$actividad');
             $ruta_act= $request->doc_act[$actividad]->store('doc_acts','public');
 
@@ -199,14 +207,12 @@ class InvInformeController extends Controller
             ]);
         }
 
-
         Toastr::success('El informe ha sido registrado correctamente','Exito');
 
         return (redirect()->route('investigacion-g-protocolo.index'));
 
         //print_r($request->observacion_gnral);
         //dd($request->all());
-
     }
 
     /**
@@ -232,7 +238,7 @@ class InvInformeController extends Controller
             ->select("inv_protprod.id_protprod","inv_productose.descripcion_pe")
             ->get();
 
-        /*dd($metas_all);
+        //dd($id);
 
             //dd($id);
         /* select id_actividad, descripcion, etiqueta from
@@ -281,8 +287,15 @@ class InvInformeController extends Controller
             ->select('users.id as value',"gnral_personales.nombre as label")
             ->get(); //Usuarios docentes
 
+        /*
+         * $documento = InvSeguimientoAct::where('id_seguimiento_act',120)
+            ->select('documento')
+            ->first();
+        //dd($documento->all());
 
-        //dd($protocolo->all());
+        $url = Storage::url($documento->documento);
+        //dd($url);
+        */
 
         return view('investigacion.informes.create', compact("metas_all", "actividades_all", "protocolo","inicio","fin","inv_periodo_envio_inf","instituciones","usuarios_alumnos","now","usuarios_docentes"));
     }

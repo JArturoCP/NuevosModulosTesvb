@@ -64,7 +64,6 @@
                 <div class="row content-wrapper">
                     @foreach($proyectoCapura as $protocolo)
                         @include("investigacion.protocolos.protocolo")
-
                     @endforeach
                 </div>
             </div>
@@ -72,46 +71,38 @@
 
             {{--Enviados--}}
             <div class="tab-pane container fade" id="tabEnviados">
-                @foreach($proyectoEnviado as $protocolo)
-                    <div class="card">
-                        <div class="card-body">
-                            @include("investigacion.protocolos.protocoloesEnviados")
-                        </div>
-                    </div>
-                @endforeach
+                <div class="row content-wrapper">
+                    @foreach($proyectoEnviado as $protocolo)
+                        @include("investigacion.protocolos.protocoloesEnviados")
+                    @endforeach
+                </div>
             </div>
 
             {{--Aceptados--}}
             <div class="tab-pane container fade" id="tabAceptado">
-                @foreach($proyectoAceptado as $protocolo)
-                    <div class="card">
-                        <div class="card-body">
-                            @include("investigacion.protocolos.protocolosAceptados")
-                        </div>
-                    </div>
-                @endforeach
+                <div class="row content-wrapper">
+                    @foreach($proyectoAceptado as $protocolo)
+                        @include("investigacion.protocolos.protocolosAceptados")
+                    @endforeach
+                </div>
             </div>
 
             {{--Rechazados--}}
             <div class="tab-pane container fade" id="tabRechazado">
-                @foreach($proyectoRechazado as $protocolo)
-                    <div class="card">
-                        <div class="card-body">
-                            @include("investigacion.protocolos.protocolosAceptados")
-                        </div>
-                    </div>
-                @endforeach
+                <div class="row content-wrapper">
+                    @foreach($proyectoRechazado as $protocolo)
+                        @include("investigacion.protocolos.protocolosAceptados")
+                    @endforeach
+                </div>
             </div>
 
             {{--AceptadoConCambios--}}
             <div class="tab-pane container fade" id="tabAceptadoconCambios">
-                @foreach($proyectoAceptadoconCambios as $protocolo)
-                    <div class="card">
-                        <div class="card-body">
-                            @include("investigacion.protocolos.protocoloAceptadosCambios")
-                        </div>
-                    </div>
-                @endforeach
+                <div class="row content-wrapper">
+                    @foreach($proyectoAceptadoconCambios as $protocolo)
+                        @include("investigacion.protocolos.protocoloAceptadosCambios")
+                    @endforeach
+                </div>
             </div>
 
             {{--seguimiento de proyectos
@@ -123,8 +114,7 @@
                         </div>
                     </div>
                 @endforeach
-            </div>
---}}
+            </div>--}}
 
     </div>
     <!--fin Tab Panes-->

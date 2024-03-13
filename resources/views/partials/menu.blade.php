@@ -123,23 +123,28 @@
             @endcan
         </div>
 
-
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.index') }}">Asignación de <br>Informes</a>
-            </div>
-        </div>
-
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
+            @can('Ver-Seguimiento-Informe')
             <div class="bg-white py-2 collapse-inner rounded">
                 <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.evaluacion') }}">Evaluación de <br>Informes</a>
             </div>
+            @endcan
         </div>
 
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
+            @can('Ver-Asignacion-Informe')
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.index') }}">Asignación de <br>Informes</a>
+                </div>
+            @endcan
+        </div>
+
+        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
+            @can('Ver-Periodo-Envio-Inf')
             <div class="bg-white py-2 collapse-inner rounded">
                 <a class="collapse-item" href="{{ route('periodos-informes.index') }}">Abrir periodo <br>de informes</a>
             </div>
+            @endcan
         </div>
 
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
@@ -227,7 +232,7 @@
         </div>
 
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-ProyectoConvenio')
+            @can('Ver-Preguntas-Informe')
                 <div class="bg-white py-2 collapse-inner rounded">
                     <a class="collapse-item" href="{{route('preguntas-informe.index')}}">Preguntas Informe</a>
                 </div>

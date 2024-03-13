@@ -41,12 +41,11 @@ class InvProtocoloController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Ver-Protocolo|crear-Protocolo|Editar-Protocolo|Borrar-Protocolo',['only' => ['index']]);
+        $this->middleware('permission:Ver-Protocolo|crear-Protocolo|Editar-Protocolo|Borrar-Protocolo|Ver-Informe',['only' => ['index']]);
         $this->middleware('permission:Crear-Protocolo', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Protocolo', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Protocolo', ['only' => ['destroy']]);
-
-
+        //$this->middleware('permission:Ver-Informe', ['only' => ['index']]);
     }
 
 

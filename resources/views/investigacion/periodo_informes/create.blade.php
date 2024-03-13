@@ -1,8 +1,8 @@
 <div class="modal fade" id="modalperiodo" role="dialog">
     <div class="modal-dialog">
-        <form method="POST" action="{{ route('periodos-informes.store') }}" enctype="multipart/form-data" id="periodos_create">
+        <form method="POST" action="{{ route('periodos-informes.store') }}" role="form" enctype="multipart/form-data" id="periodos_create">
             @csrf
-
+            <input type="hidden" value="create" name="mode">
             <div class="modal-content">
                 <div class="modal-header">
                     <div class="row col-4">
@@ -54,21 +54,9 @@
                         </div>
                     </div>
                 </div>
-
-                {{--@php
-                    $fechaInicial = new \DateTime(old('fecha_inicial'));
-                    $fechaFinal = new \DateTime(old('fecha_final'));
-                    $diferencia = $fechaInicial->diff($fechaFinal);
-                    $diffDias = $diferencia->days;
-                @endphp
-
-                @dd($fechaInicial,$fechaFinal,$diferencia,$diffDias)
-
-                <input type="hidden" name="diffDias" value="{{ $diffDias }}">--}}
-
                 <div class="modal-footer border-white">
                     <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
-                    <button type="button" class="btn btn-primary" id="guardar_periodo">Guardar</button>
+                    <button type="button" class="btn btn-primary" id="guardar_periodo">Aceptar</button>
                 </div>
             </div>
         </form>
@@ -85,10 +73,10 @@
 
             Swal.fire({
                 title: '¿Estás seguro?',
-                text: '¿Deseas agregar un periodo de '+diferenciadias+' días?',
+                text: 'Solo existen '+diferenciadias+' días para generar reportes',
                 icon: 'question',
                 showCancelButton: true,
-                confirmButtonText: 'Sí, agregar',
+                confirmButtonText: 'Aceptar',
                 cancelButtonText: 'Cancelar',
                 reverseButtons: true
             }).then((result) => {

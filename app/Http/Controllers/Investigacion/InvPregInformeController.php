@@ -13,6 +13,15 @@ class InvPregInformeController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
+    function __construct()
+    {
+        $this->middleware('permission:Ver-Preguntas-Informe|Crear-Preguntas-Informe|Editar-Preguntas-Informe|Borrar-Preguntas-Informe',['only' => ['index','show']]);
+        $this->middleware('permission:Crear-Preguntas-Informe', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Preguntas-Informe', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Preguntas-Informe', ['only' => ['destroy']]);
+    }
+
     public function index()
     {
         $preguntas = InvPregInforme::all();

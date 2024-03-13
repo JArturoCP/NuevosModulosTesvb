@@ -20,14 +20,18 @@ use Illuminate\Support\Facades\Storage;
 
 class InvAsignarInformeController extends Controller
 {
-    public $id_usuario = 0;
-
-    public function __construct()
+    function __construct()
     {
-       // $this->id_usuario = Session::get("id_docente");
-        $this->id_usuario = auth()->user()->id;
+        $this->middleware('permission:Ver-Asignacion-Informe|Crear-Asignacion-Informe|Editar-Asignacion-Informe|Borrar-Asignacion-Informe',['only' => ['index','show']]);
+        $this->middleware('permission:Crear-Asignacion-Informe', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Asignacion-Informe', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Asignacion-Informe', ['only' => ['destroy']]);
 
+        // $this->id_usuario = Session::get("id_docente");
+        $this->id_usuario = auth()->user()->id;
     }
+
+    public $id_usuario = 0;
 
     /**
      * Display a listing of the resource.
