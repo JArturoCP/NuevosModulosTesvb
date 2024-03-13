@@ -75,7 +75,7 @@ class InvSeguimientoController extends Controller
         $inv_asigna_informes->save();
 
         Toastr::success('Su formulario ha sido contestado exitosamente', 'Éxito');
-        return redirect()->route('investigacion.asignacion-evaluaciones.index');
+        return redirect()->route('investigacion.asignacion-evaluaciones.evaluacion');
 
 
     }
