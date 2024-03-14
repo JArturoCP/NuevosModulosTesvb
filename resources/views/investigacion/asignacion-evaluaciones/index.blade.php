@@ -486,6 +486,12 @@
                                     @endif
                                 </div>
                             </div>
+                            <p><strong>Documentos de las Evidencias:</strong></p>
+                            <ul>
+                                @foreach($urls[$informe->id_informe] ?? [] as $url)
+                                    <li><a href="{{ $url }}" target="_blank">Documento</a></li>
+                                @endforeach
+                            </ul>
                             {{--<p><strong>Observación de las Actividades:</strong></p>
                                 <?php
                                 $justificacionesSeguimientosAct = DB::table('inv_seguimiento_act')
@@ -512,12 +518,6 @@
                             </ul>--}}
                             {{--<p><strong>Resumen:</strong> {{$informe->protocolo->resumen}}</p>--}}
                             <p><strong>Observaciones:</strong> {{ $informe->observaciones }}</p>
-                            <p><strong>Documentos:</strong></p>
-                            <ul>
-                                @foreach($urls[$informe->id_informe] ?? [] as $url)
-                                    <li><a href="{{ $url }}" target="_blank">Documento</a></li>
-                                @endforeach
-                            </ul>
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
@@ -610,7 +610,7 @@
                                     @endif
                                 </div>
                                 <div class="col-md-6">
-                                    <p><strong>Documentos:</strong></p>
+                                    <p><strong>Documentos de las Evidencias:</strong></p>
                                     <ul>
                                         @foreach($urls[$informe->id_informe] ?? [] as $url)
                                             <li><a href="{{ $url }}" target="_blank">Documento</a></li>

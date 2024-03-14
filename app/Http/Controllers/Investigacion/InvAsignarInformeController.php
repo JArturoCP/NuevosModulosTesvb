@@ -71,6 +71,7 @@ class InvAsignarInformeController extends Controller
         $informesAsignados = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
             ->where("inv_asigna_informes.id_resultado", "=", 5)
             ->with('asignacionInforme.comite.investigador.user')
+            ->whereNull('inv_asigna_informes.deleted_at')
             ->get();
 
         //dd($informesAsignados);
@@ -333,6 +334,7 @@ class InvAsignarInformeController extends Controller
             ->where("inv_investigadores.id_usuario", $this->id_usuario)
             ->where("inv_asigna_informes.id_resultado", "=", 5)
             ->with('asignacionInforme.comite.investigador.user')
+            ->whereNull('inv_asigna_informes.deleted_at')
             ->get();
 
         $actividadesPorInforme = [];
@@ -546,7 +548,7 @@ class InvAsignarInformeController extends Controller
             $asignacion = InvAsignaInforme::findOrFail($asignacionId);
 
             if ($asignacion->id_resultado == 5) {
-                $asignacion->forceDelete();
+                $asignacion->delete();
                 Toastr::success('Asignación eliminada correctamente', 'Éxito');
             } else {
                 $asignacion->delete();
@@ -558,7 +560,7 @@ class InvAsignarInformeController extends Controller
             $informe = InvInforme::find($informeId);
 
             if ($informe) {
-                $informe->forceDelete();
+                $informe->delete();
                 Toastr::success('Informe regresado correctamente', 'Éxito');
             } else {
                 Toastr::error('El informe no pudo ser encontrado', 'Error');
