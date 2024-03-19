@@ -20,13 +20,19 @@ use Illuminate\Support\Facades\Storage;
 
 class InvEvaluarInformeController extends Controller
 {
-    public $id_usuario = 0;
-
     function __construct()
     {
+        $this->middleware('permission:Ver-Seguimiento-Informe|Crear-Seguimiento-Informe|Editar-Seguimiento-Informe|Borrar-Seguimiento-Informe',['only' => ['index','show']]);
+        $this->middleware('permission:Crear-Seguimiento-Informe', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Seguimiento-Informe', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Seguimiento-Informe', ['only' => ['destroy']]);
+
         // $this->id_usuario = Session::get("id_docente");
         $this->id_usuario = auth()->user()->id;
     }
+
+    public $id_usuario = 0;
+
     /**
      * Display a listing of the resource.
      *

@@ -43,6 +43,10 @@ class InvAsignarInformeController extends Controller
         //   dd($this->id_usuario);
         $query = InvInforme::query();
 
+        $informesSinAsignar = $query->whereNotIn("id_informe", InvAsignaInforme::pluck("id_informe"))
+            ->get();
+        //dd($informesSinAsignar);
+
         if ($request->has('search')) {
             $search = $request->input('search');
             $query->where(function($q) use ($search) {
@@ -56,16 +60,11 @@ class InvAsignarInformeController extends Controller
                         $q->where('name', 'like', "%$search%");
                     });
             });
-        }
 
-
-        $informesSinAsignar = $query->whereNotIn("id_informe", InvAsignaInforme::pluck("id_informe"))
-            ->get();
-        //dd($informesSinAsignar);
-
-        if ($informesSinAsignar->isEmpty()) {
-            Toastr::error('No se encontraron resultados para el término de búsqueda proporcionado', 'Error');
-            return redirect()->back();
+            if ($query == null) {
+                Toastr::error('No se encontraron resultados para el término de búsqueda proporcionado', 'Error');
+                return redirect()->back();
+            }
         }
 
         $informesAsignados = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
@@ -191,7 +190,7 @@ class InvAsignarInformeController extends Controller
             ->where("inv_investigadores.id_usuario",$this->id_usuario)
             ->get();*/
 
-        /*dd($informeEvaluar);*/
+        //dd($informeEvaluar);
 
         //$comites = InvComite::with('investigador.user')->where('vigencia_fin', '>=', now())->get();
         $comites = InvComite::where('vigencia_fin','>=', now())
@@ -259,6 +258,7 @@ class InvAsignarInformeController extends Controller
         }
         //dd($urls);
 
+
         foreach ($informesSinAsignar as $informe) {
             $productos_esperados = InvProductose::select('descripcion_pe')
                 ->join('inv_protprod', 'inv_productose.id_productose', '=', 'inv_protprod.id_productoe')
@@ -314,7 +314,6 @@ class InvAsignarInformeController extends Controller
         return view('investigacion.asignacion-evaluaciones.index', [
             'breadcrumbs' => $breadcrumbs,
             'informesSinAsignar' => $informesSinAsignar,
-            'productos_esperados' => $productos_esperados,
             'informesAsignados' => $informesAsignados,
             'actividadesPorInforme' => $actividadesPorInforme,
             'evidenciasPorInforme' => $evidenciasPorInforme,
@@ -326,7 +325,6 @@ class InvAsignarInformeController extends Controller
             'tiposInformes' => $tiposInformes,
             'investigadorAsignado' => $investigadorAsignado,
             'comentarios' => $comentarios,
-            'documentos' => $documentos,
             //'seguimiento_act' => $seguimiento_act,
             'urls'=> $urls,
         ]);
