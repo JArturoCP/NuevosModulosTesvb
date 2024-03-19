@@ -155,7 +155,7 @@
                                                     ->get();
                                                 ?>
                                             @foreach($estudiantes as $estudiante)
-                                                <p>{{ $estudiante->nombre ?? '' }} {{ $estudiante->apaterno ?? '' }} {{ $estudiante->amaterno ?? '' }} {{ $estudiante->name ?? '' }}</p>
+                                                <p>{{ $estudiante->nombre ?? '' }} {{ $estudiante->apaterno ?? '' }} {{ $estudiante->amaterno ?? '' }}</p>
                                             @endforeach
                                         @else
                                             Sin investigador estudiante asignado
@@ -184,7 +184,7 @@
                                 @endif
                             </ul>
                             <div class="row">
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <p><strong>Actividades:</strong></p>
                                     @if(($actividadesPorInforme[$informe->id_informe]))
                                         <ul>
@@ -196,7 +196,7 @@
                                         <p>Sin actividades asignadas para este informe.</p>
                                     @endif
                                 </div>
-                                <div class="col-md-6">
+                                <div class="col-md-4">
                                     <p><strong>Evidencias:</strong></p>
                                     @if(($evidenciasPorInforme[$informe->id_informe]))
                                         <ul>
@@ -208,13 +208,15 @@
                                         <p>Sin evidencias asignadas para este informe.</p>
                                     @endif
                                 </div>
+                                <div class="col-md-4">
+                                <p><strong>Documentos de las Evidencias:</strong></p>
+                                <ul>
+                                    @foreach($urls[$informe->id_informe] ?? [] as $url)
+                                        <li><a href="{{ $url }}" target="_blank">Documento</a></li>
+                                    @endforeach
+                                </ul>
+                                </div>
                             </div>
-                            <p><strong>Documentos de las Evidencias:</strong></p>
-                            <ul>
-                                @foreach($urls[$informe->id_informe] ?? [] as $url)
-                                    <li><a href="{{ $url }}" target="_blank">Documento</a></li>
-                                @endforeach
-                            </ul>
                             {{--<p><strong>Observación de las Actividades:</strong></p>
                                 <?php
                                 $justificacionesSeguimientosAct = DB::table('inv_seguimiento_act')

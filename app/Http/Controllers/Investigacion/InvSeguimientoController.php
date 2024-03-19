@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
+use App\Models\investigacion\InvProductose;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
 use App\Models\investigacion\InvProtocolo;
@@ -109,7 +110,7 @@ class InvSeguimientoController extends Controller
         $preguntas = InvPregInforme::all();
 
         // Obtener metas y actividades relacionadas con el informe
-        $metas = $this->obtenerMetas($id);
+        //$metas = $this->obtenerMetas($id);
         $actividades = $this->obtenerActividades($id);
 
 
@@ -120,7 +121,14 @@ class InvSeguimientoController extends Controller
             ->first();
 
         // Obtener la descripción de los productos relacionados con el protocolo
-        $descripcionPE = $this->obtenerDescripcionPE($informes_todo->id_protocolo);
+        //$descripcionPE = $this->obtenerDescripcionPE($informes_todo->id_protocolo);
+        $descripcionPE= InvProductose::join('inv_protprod','inv_productose.id_productose', '=', 'inv_protprod.id_productoe')
+            ->join('inv_seguimiento_metas', 'inv_protprod.id_protprod', '=', 'inv_seguimiento_metas.id_protprod')
+            ->join('inv_informes', 'inv_seguimiento_metas.id_informe', '=', 'inv_informes.id_informe')
+            ->join('inv_asigna_informes', 'inv_informes.id_informe', '=', 'inv_asigna_informes.id_informe')
+            ->where('inv_asigna_informes.id_asigna_informes', '=', $id)
+            ->get();
+        //dd($descripcionPE);
 
         // Inicializar el arreglo de URLs de documentos
         $urls = [];
@@ -148,7 +156,7 @@ class InvSeguimientoController extends Controller
         }
 
 
-        return view('investigacion.seguimientos.seguimiento', compact('asignacion', 'preguntas', 'informes_todo', 'metas', 'actividades', 'descripcionPE', 'urls'));
+        return view('investigacion.seguimientos.seguimiento', compact('asignacion', 'preguntas', 'informes_todo', 'actividades', 'descripcionPE', 'urls'));
     }
 
 
@@ -178,13 +186,13 @@ class InvSeguimientoController extends Controller
 
 
 
-    private function obtenerDescripcionPE($id)
+    private function obtenerDescripcionPE($id_asign_informes)
     {
-        return DB::table('inv_productose')
+        /*return DB::table('inv_productose')
             ->select('descripcion_pe')
             ->join('inv_protprod', 'inv_productose.id_productose', '=', 'inv_protprod.id_productoe')
-            ->where('inv_protprod.id_protocolo', $id)
-            ->get();
+            ->where('inv_protprod.id_asigna_informes', $id_asign_informes)
+            ->get();*/
     }
 
 

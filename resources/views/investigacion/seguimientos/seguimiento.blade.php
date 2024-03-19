@@ -59,40 +59,49 @@
                         <span class="text-md mb-0 mr-3  text-secondary">{{$informes_todo->clave_registro}}</span>
                     </div>
 
-                    @if(isset($metas) && count($metas) > 0)
-                        <div class="text-md  text-primary mb-1">Metas:</div>
+                    <div class="text-md  text-primary mb-1">Metas:</div>
+                    @if(isset($descripcionPE) && count($descripcionPE) > 0)
                         <ul>
-                            @foreach($metas as $meta)
+                            @foreach($descripcionPE as $meta)
+                                <li type="circle"><b>Justificación:</b> {{ $meta->descripcion_pe }}</li>
                                 <li type="circle"><b>Cantidad lograda:</b> {{ $meta->cantidad_lograda }}</li>
                                 <li type="circle"><b>Justificación:</b> {{ $meta->justificacion }}</li>
+                                <div class="mt-4"></div>
                             @endforeach
                         </ul>
                     @else
-                        <p class="text-md  text-primary mb-1">No hay metas registradas para este informe.</p>
+                        <ul>
+                            <li>No hay metas registradas para este informe.</li>
+                        </ul>
                     @endif
 
+
+                    <div class="text-md  text-primary mb-1">Actividades:</div>
                     @if(isset($actividades) && count($actividades) > 0)
-                        <div class="text-md  text-primary mb-1">Actividades:</div>
                         <ul>
                             @foreach($actividades as $actividad)
                                 <li type="circle"><b>Descripción:</b> {{ $actividad->actividad_descripcion }}</li>
                                 <li type="circle"><b>Cantidad lograda:</b> {{ $actividad->cantidad_lograda }}</li>
                                 <li type="circle"><b>Justificación:</b> {{ $actividad->justificacion }}</li>
+                                <div class="mt-4"></div>
                             @endforeach
                         </ul>
                     @else
-                        <p class="text-md  text-primary mb-1">No hay actividades registradas para este informe.</p>
-                    @endif
-
-                    <div class="text-md  text-primary mb-1">Descripción de productos esperados:</div>
-                    @if(isset($descripcionPE))
                         <ul>
-                        <li type="circle">{{ $descripcionPE[0]->descripcion_pe }}</li>
+                            <li>No hay actividades registradas para este informe.</li>
                         </ul>
                     @endif
 
+                    {{--@if(isset($descripcionPE))
+                        <ul>
+                            @foreach($descripcionPE as $deee)
+                            <li type="circle">{{ $deee->descripcion_pe}}</li>
+                            @endforeach
+                        </ul>
+                    @endif--}}
 
-                    @if(isset($urls[$informes_todo->id_asigna_informes]) && count($urls[$informes_todo->id_asigna_informes]) > 0)
+                    <div class="text-md  text-primary mb-1">Documentos del Informe:</div>
+                @if(isset($urls[$informes_todo->id_asigna_informes]) && count($urls[$informes_todo->id_asigna_informes]) > 0)
                         <ul>
                             @foreach($urls[$informes_todo->id_asigna_informes] as $url)
                                 <li><a href="{{ $url }}" target="_blank">Documento PDF</a></li>

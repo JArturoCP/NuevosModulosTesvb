@@ -326,7 +326,7 @@ class InvAsignarInformeController extends Controller
 
     }
 
-    public function evaluaciones()
+    /*public function evaluaciones()
     {
         $informeEvaluar = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
             ->join("inv_comite", "inv_comite.id_comite", "=", "inv_asigna_informes.id_comite")
@@ -408,7 +408,7 @@ class InvAsignarInformeController extends Controller
 
         return view('investigacion.asignacion-evaluaciones.evaluacion', compact('actividadesPorInforme', 'evidenciasPorInforme', 'informeEvaluar', 'urls', 'productos_esperados_totales'));
 
-    }
+    }*/
 
 
     /**
