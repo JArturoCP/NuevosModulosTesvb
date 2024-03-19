@@ -262,9 +262,13 @@ class InvAsignarInformeController extends Controller
         foreach ($informesSinAsignar as $informe) {
             $productos_esperados = InvProductose::select('descripcion_pe')
                 ->join('inv_protprod', 'inv_productose.id_productose', '=', 'inv_protprod.id_productoe')
-                ->join('inv_informes', 'inv_protprod.id_protocolo', '=', 'inv_informes.id_protocolo')
+                ->join('inv_seguimiento_metas', 'inv_protprod.id_protprod', '=', 'inv_seguimiento_metas.id_protprod')
+                ->join('inv_informes', 'inv_seguimiento_metas.id_informe', '=', 'inv_informes.id_informe')
                 ->where('inv_informes.id_informe', $informe->id_informe)
+                ->whereRaw("inv_protprod.fecha >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
+                ->whereRaw("inv_protprod.fecha <= curdate()")
                 ->get();
+            //dd($productos_esperados);
 
             $descripciones_productos = [];
             foreach ($productos_esperados as $producto_esperado) {
@@ -277,8 +281,11 @@ class InvAsignarInformeController extends Controller
         foreach ($informesAsignados as $informe) {
             $productos_esperados = InvProductose::select('descripcion_pe')
                 ->join('inv_protprod', 'inv_productose.id_productose', '=', 'inv_protprod.id_productoe')
-                ->join('inv_informes', 'inv_protprod.id_protocolo', '=', 'inv_informes.id_protocolo')
+                ->join('inv_seguimiento_metas', 'inv_protprod.id_protprod', '=', 'inv_seguimiento_metas.id_protprod')
+                ->join('inv_informes', 'inv_seguimiento_metas.id_informe', '=', 'inv_informes.id_informe')
                 ->where('inv_informes.id_informe', $informe->id_informe)
+                ->whereRaw("inv_protprod.fecha >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
+                ->whereRaw("inv_protprod.fecha <= curdate()")
                 ->get();
 
             $descripciones_productos = [];

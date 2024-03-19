@@ -122,12 +122,16 @@ class InvSeguimientoController extends Controller
 
         // Obtener la descripción de los productos relacionados con el protocolo
         //$descripcionPE = $this->obtenerDescripcionPE($informes_todo->id_protocolo);
+
         $descripcionPE= InvProductose::join('inv_protprod','inv_productose.id_productose', '=', 'inv_protprod.id_productoe')
             ->join('inv_seguimiento_metas', 'inv_protprod.id_protprod', '=', 'inv_seguimiento_metas.id_protprod')
             ->join('inv_informes', 'inv_seguimiento_metas.id_informe', '=', 'inv_informes.id_informe')
             ->join('inv_asigna_informes', 'inv_informes.id_informe', '=', 'inv_asigna_informes.id_informe')
             ->where('inv_asigna_informes.id_asigna_informes', '=', $id)
+            ->whereRaw("inv_protprod.fecha >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
+            ->whereRaw("inv_protprod.fecha <= curdate()")
             ->get();
+
         //dd($descripcionPE);
 
         // Inicializar el arreglo de URLs de documentos
@@ -164,13 +168,16 @@ class InvSeguimientoController extends Controller
     {
         return DB::table('inv_seguimiento_metas')
             ->select('cantidad_lograda', 'justificacion')
-            ->where('id_informe', function($query) use ($id_asigna_informes) {
+            ->where('id_informe', function ($query) use ($id_asigna_informes) {
                 $query->select('id_informe')
                     ->from('inv_asigna_informes')
                     ->where('id_asigna_informes', $id_asigna_informes);
             })
+            ->whereRaw('DATE(fecha) BETWEEN DATE_SUB(CURDATE(), INTERVAL 3 MONTH) AND CURDATE()')
             ->get();
     }
+
+
 
 
 
@@ -181,8 +188,11 @@ class InvSeguimientoController extends Controller
             ->join('inv_actividades as a', 'sa.id_actividad', '=', 'a.id_actividad')
             ->join('inv_asigna_informes as ai', 'sa.id_informe', '=', 'ai.id_informe')
             ->where('ai.id_asigna_informes', $id_asigna_informes)
+            ->whereRaw("a.f_final >= DATE_SUB(CURDATE(), INTERVAL 3 MONTH)")
+            ->whereRaw("a.f_final <= CURDATE()")
             ->get();
     }
+
 
 
 
