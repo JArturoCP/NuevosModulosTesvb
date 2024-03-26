@@ -56,6 +56,7 @@ class SeederTPermisos extends Seeder
             'Ver-Periodo-Envio-Inf',
             'Ver-Preguntas-Informe',
             'Ver-Resultado',
+            'Ver-Resultado-EvaInforme',
             'Ver-Valor',
             'Ver-Catalogo-Investigaciones',
 
@@ -99,6 +100,7 @@ class SeederTPermisos extends Seeder
             'Crear-Periodo-Envio-Inf',
             'Crear-Preguntas-Informe',
             'Crear-Resultado',
+            'Crear-Resultado-EvaInforme',
             'Crear-Valor',
 
 
@@ -142,6 +144,7 @@ class SeederTPermisos extends Seeder
             'Editar-Periodo-Envio-Inf',
             'Editar-Preguntas-Informe',
             'Editar-Resultado',
+            'Editar-Resultado-EvaInforme',
             'Editar-Valor',
 
             //Eliminar planeaciones:
@@ -184,6 +187,7 @@ class SeederTPermisos extends Seeder
             'Borrar-Periodo-Envio-Inf',
             'Borrar-Preguntas-Informe',
             'Borrar-Resultado',
+            'Borrar-Resultado-EvaInforme',
             'Borrar-Valor',
         ];
 

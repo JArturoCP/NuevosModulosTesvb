@@ -128,6 +128,7 @@
             @endif
         </div>
 
+
         @foreach($informesCumplidos as $index => $informe)
             <div class="modal fade" id="modalDetalles{{$index}}" tabindex="-1" role="dialog" aria-labelledby="modalDetallesTitle{{$index}}" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
@@ -141,13 +142,15 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <h6>Preguntas:</h6>
-                                        @foreach($preguntas[$informe->id_asigna_informes] as $pregunta)
-                                            <p>{{ $pregunta->descripcion }}</p>
+                                        {{--Este foreach está iterando sobre la colección $valores[$informe->id_asigna_informes]. en su posicion id_asigna_informes.
+                                        Para cada elemento en este array, se crea una nueva variable $valor que contiene el elemento actual de la iteración y toda su información.--}}
+                                        @foreach($valores[$informe->id_asigna_informes] as $valor)
+                                            <p>{{ $valor->descripcion }}</p>
                                         @endforeach
                                     </div>
                                     <div class="col-md-6">
                                         <h6>Valores:</h6>
-                                        @foreach($valores[$informe->id_asigna_informes] as $key => $valor)
+                                        @foreach($valores[$informe->id_asigna_informes] as $valor)
                                             <p>{{ $valor->valor }}</p>
                                         @endforeach
                                     </div>
@@ -158,17 +161,6 @@
                 </div>
             </div>
         @endforeach
-
-
-
-
-
-
-
-
-
-
-
 
         <div id="tabInformesNoCumplidos" class="tab-pane container fade">
             @if (!is_null($informesNoCumplidos) && count($informesNoCumplidos) > 0)
@@ -229,36 +221,37 @@
             @endif
         </div>
     </div>
-@endsection
 
-@foreach($informesNoCumplidos as $index => $informe)
-    <div class="modal fade" id="modalDetalles2{{$index}}" tabindex="-1" role="dialog" aria-labelledby="modalDetallesTitle{{$index}}" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modalDetalleTitle{{ $index }}">{{ $informe->protocolo->titulo }}</h5>
-                    <button type="button" class="btn btn-dark ml-auto" data-dismiss="modal"><strong>x</strong></button>
-                </div>
-                <div class="modal-body">
-                    <div class="container">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <h6>Preguntas:</h6>
-                                @foreach($preguntas[$informe->id_asigna_informes] as $key => $pregunta)
-                                    <p>{{ $pregunta->descripcion }}</p>
-                                @endforeach
-                            </div>
-                            <div class="col-md-6">
-                                <h6>Valores:</h6>
-                                @foreach($valores[$informe->id_asigna_informes] as $key => $valor)
-                                    <p>{{ $valor->valor }}</p>
-                                @endforeach
-                            </div>
+    @foreach($informesNoCumplidos as $index => $informe)
+        <div class="modal fade" id="modalDetalles2{{$index}}" tabindex="-1" role="dialog" aria-labelledby="modalDetallesTitle{{$index}}" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalDetalleTitle{{$index}}">{{$informe->protocolo->titulo}}</h5>
+                        <button type="button" class="btn btn-dark ml-auto" data-dismiss="modal"><strong>x</strong></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h6>Preguntas:</h6>
+                                    @foreach($valores[$informe->id_asigna_informes] as $key => $valor)
+                                        <p>{{ $valor->descripcion }}</p>
+                                    @endforeach
+                                </div>
+                                <div class="col-md-6">
+                                    <h6>Valores:</h6>
 
+                                    @foreach($valores[$informe->id_asigna_informes] as $valor)
+                                        <p>{{ $valor->valor }}</p>
+                                    @endforeach
+                                </div>
+
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-@endforeach
+    @endforeach
+@endsection

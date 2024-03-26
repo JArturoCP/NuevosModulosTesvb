@@ -283,11 +283,16 @@
                         <div class="modal-dialog">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <div class="row col-4">
-                                        <h5 class="modal-title" id="exampleModalLongTitle">Añadir observación</h5>
-                                        <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
+                                    <div class="col">
+                                        <div class="row col-4">
+                                            <h4 class="modal-title" id="exampleModalLongTitle">Añadir observación</h4>
+                                            <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="row ml-1 mt-1">
+                                            <span style="color: #be2617">Es importante requisitar correctamente este campo, ya que formará parte del reporte 110</span>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="modal-body">
@@ -307,11 +312,16 @@
                         <div class="modal-dialog">
                             <div class="modal-content">
                                 <div class="modal-header">
-                                    <div class="row col-4">
-                                        <h5 class="modal-title" id="exampleModalLongTitle">Añadir observación</h5>
-                                        <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
-                                            <span aria-hidden="true">&times;</span>
-                                        </button>
+                                    <div class="col">
+                                        <div class="row col-4">
+                                            <h4 class="modal-title" id="exampleModalLongTitle">Añadir observación</h4>
+                                            <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
+                                                <span aria-hidden="true">&times;</span>
+                                            </button>
+                                        </div>
+                                        <div class="row ml-1 mt-1">
+                                            <span style="color: #be2617">Es importante requisitar correctamente este campo, ya que formará parte del reporte 110</span>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="modal-body">
