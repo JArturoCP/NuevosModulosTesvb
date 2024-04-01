@@ -366,7 +366,7 @@ class InvActividadController extends Controller
 
     public function actividades(InvProtocolo $investigacion_g_protocolo){
 
-
+       // dd($investigacion_g_protocolo->actividades());
         $actividades_por_mes = $investigacion_g_protocolo->actividadesPorMeses;
         $actividades_list = $investigacion_g_protocolo->actividades()->get();
         $actividades_lista = $investigacion_g_protocolo->actividades()->get();
