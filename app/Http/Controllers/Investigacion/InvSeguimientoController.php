@@ -59,7 +59,6 @@ class InvSeguimientoController extends Controller
 
     public function store(Request $request)
     {
-
         $request->validate([
             'valores' => 'required|array',
             'valores.*' => 'required',
@@ -68,7 +67,7 @@ class InvSeguimientoController extends Controller
             'cumplimiento' => 'required',
             'comentarios_generales' => 'required',
         ]);
-
+        //dd($request->all());
         $id_asigna = $request->actualizar_informe;
 
         // Guardar los datos en la tabla inv_asigna_eva_inf

@@ -32,7 +32,6 @@
         }
 
 
-
     </style>
 
     <div class="container">
@@ -46,7 +45,9 @@
 
                 <div class="col mr-2">
                     <h4 class="title mt-3 text-primary">{{$informes_todo->titulo}}</h4>
-
+                    <div class="text-md text-primary mb-1">Resumen :
+                        <span class="text-md mb-0 mr-3 text-secondary">{{$informes_todo->resumen}}</span>
+                    </div>
                     <div class="text-md text-primary mb-1">Fecha Inicio:
                         <span class="text-md mb-0 mr-3 text-secondary">{{$informes_todo->f_inicio}}</span>
                     </div>
@@ -59,36 +60,58 @@
 
                     <div class="text-md  text-primary mb-1">Metas:</div>
                     @if(isset($descripcionPE) && count($descripcionPE) > 0)
-                        <ul>
-                            @foreach($descripcionPE as $meta)
-                                <li type="circle"><b>Justificación:</b> {{ $meta->descripcion_pe }}</li>
-                                <li type="circle"><b>Cantidad lograda:</b> {{ $meta->cantidad_lograda }}</li>
-                                <li type="circle"><b>Actividad:</b> {{ $meta->justificacion }}</li>
-                                <div class="mt-4"></div>
-                            @endforeach
-                        </ul>
+                        <div class="table-responsive">
+                            <table class="table table-bordered  mt-3">
+                                <thead>
+                                <tr>
+                                    <th  class="bg-secondary text-white">Justificación</th>
+                                    <th  class="bg-secondary text-white">Cantidad lograda</th>
+                                    <th  class="bg-secondary text-white">Justificación</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($descripcionPE as $meta)
+                                    <tr>
+                                        <td>{{ $meta->descripcion_pe }}</td>
+                                        <td>{{ $meta->cantidad_lograda }}</td>
+                                        <td>{{ $meta->justificacion }}</td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     @else
-                        <ul>
-                            <li>No hay metas registradas para este informe.</li>
-                        </ul>
+                        <p>No hay metas registradas para este informe.</p>
                     @endif
+
 
 
                     <div class="text-md  text-primary mb-1">Actividades:</div>
                     @if(isset($actividades) && count($actividades) > 0)
-                        <ul>
-                            @foreach($actividades as $actividad)
-                                <li type="circle"><b>Descripción:</b> {{ $actividad->actividad_descripcion }}</li>
-                                <li type="circle"><b>Cantidad lograda:</b> {{ $actividad->cantidad_lograda }}</li>
-                                <li type="circle"><b>Actividad:</b> {{ $actividad->justificacion }}</li>
-                                <div class="mt-4"></div>
-                            @endforeach
-                        </ul>
+                        <div class="table-responsive">
+                            <table class="table table-bordered mt-3">
+                                <thead>
+                                <tr>
+                                    <th class="bg-secondary text-white">Descripción</th>
+                                    <th class="bg-secondary text-white">Cantidad lograda</th>
+                                    <th class="bg-secondary text-white">Justificación</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($actividades as $actividad)
+                                    <tr>
+                                        <td>{{ $actividad->actividad_descripcion }}</td>
+                                        <td>{{ $actividad->cantidad_lograda }}</td>
+                                        <td>{{ $actividad->justificacion }}</td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     @else
-                        <ul>
-                            <li>No hay actividades registradas para este informe.</li>
-                        </ul>
+                        <p>No hay actividades registradas para este informe.</p>
                     @endif
+
 
                     {{--@if(isset($descripcionPE))
                         <ul>
@@ -98,20 +121,56 @@
                         </ul>
                     @endif--}}
 
-                    <div class="text-md  text-primary mb-1">Documentos del Informe:</div>
-                @if(isset($urls[$informes_todo->id_asigna_informes]) && count($urls[$informes_todo->id_asigna_informes]) > 0)
-                        <ul>
-                            @foreach($urls[$informes_todo->id_asigna_informes] as $url)
-                                <li><a href="{{ $url }}" target="_blank">Documento PDF</a></li>
-                            @endforeach
-                        </ul>
+
+                    @if(isset($actividades) && count($actividades) > 0)
+                        <div class="table-responsive">
+                            <table class="table table-bordered  mt-3">
+                                <thead>
+                                <tr>
+                                    <th class="bg-secondary text-white">Descripción</th>
+                                    <th class="bg-secondary text-white">Cantidad lograda</th>
+                                    <th class="bg-secondary text-white">Justificación</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($actividades as $actividad)
+                                    <tr>
+                                        <td>{{ $actividad->actividad_descripcion }}</td>
+                                        <td>{{ $actividad->cantidad_lograda }}</td>
+                                        <td>{{ $actividad->justificacion }}</td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     @else
-                        <p class="text-md  text-primary mb-1">No hay documentos disponibles para este informe.</p>
+                        <p>No hay actividades registradas para este informe.</p>
+                    @endif
+
+
+                    @if(isset($urls[$informes_todo->id_asigna_informes]) && count($urls[$informes_todo->id_asigna_informes]) > 0)
+                        <div class="table-responsive">
+                            <table class="table table-bordered mt-3">
+                                <thead>
+                                <tr>
+                                    <th class="bg-secondary text-white">Evidencia de Actividades:</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($urls[$informes_todo->id_asigna_informes] as $url)
+                                    <tr>
+                                        <td><a href="{{ $url }}" target="_blank"><b>Documento PDF</b></a></td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @else
+                        <p class="text-md text-primary mb-1">No hay documentos disponibles para este informe.</p>
                     @endif
 
 
                 </div>
-
 
 
                 <div class="card-body">
