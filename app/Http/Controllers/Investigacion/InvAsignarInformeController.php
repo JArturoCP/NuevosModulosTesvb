@@ -260,6 +260,47 @@ class InvAsignarInformeController extends Controller
         }
         //dd($urls);
 
+        $urls_protprod = [];
+
+        foreach ($informesSinAsignar as $informe) {
+            $documentos = InvSeguimientoMeta::select('documento')
+                ->join('inv_protprod', 'inv_seguimiento_metas.id_protprod', '=', 'inv_protprod.id_protprod')
+                ->where('inv_seguimiento_metas.id_informe', $informe->id_informe)
+                ->where(function ($query) use ($informe) {
+                    $query->whereRaw("inv_protprod.fecha >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
+                        ->whereRaw("inv_protprod.fecha <= curdate()");
+                })
+                ->pluck('documento')
+                ->toArray();
+
+            $docUrls = [];
+            foreach ($documentos as $doc) {
+                $docUrls[] = Storage::url($doc);
+            }
+
+            $urls_protprod[$informe->id_informe] = $docUrls;
+        }
+
+        foreach ($informesAsignados as $informe) {
+            $documentos = InvSeguimientoMeta::select('documento')
+                ->join('inv_protprod', 'inv_seguimiento_metas.id_protprod', '=', 'inv_protprod.id_protprod')
+                ->where('inv_seguimiento_metas.id_informe', $informe->id_informe)
+                ->where(function ($query) use ($informe) {
+                    $query->whereRaw("inv_protprod.fecha >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
+                        ->whereRaw("inv_protprod.fecha <= curdate()");
+                })
+                ->pluck('documento')
+                ->toArray();
+
+            $docUrls = [];
+            foreach ($documentos as $doc) {
+                $docUrls[] = Storage::url($doc);
+            }
+
+            $urls_protprod[$informe->id_informe] = $docUrls;
+        }
+        //dd($urls_protprod);
+
 
         foreach ($informesSinAsignar as $informe) {
             $productos_esperados = InvProductose::select('descripcion_pe')
@@ -329,6 +370,7 @@ class InvAsignarInformeController extends Controller
             'comentarios' => $comentarios,
             //'seguimiento_act' => $seguimiento_act,
             'urls'=> $urls,
+            'urls_protprod'=> $urls_protprod,
         ]);
 
     }

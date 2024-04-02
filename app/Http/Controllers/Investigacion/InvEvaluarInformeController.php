@@ -98,6 +98,27 @@ class InvEvaluarInformeController extends Controller
             $urls[$informe->id_informe] = $docUrls;
         }
 
+        $urls_protprod = [];
+
+        foreach ($informeEvaluar as $informe) {
+            $documentos = InvSeguimientoMeta::select('documento')
+                ->join('inv_protprod', 'inv_seguimiento_metas.id_protprod', '=', 'inv_protprod.id_protprod')
+                ->where('inv_seguimiento_metas.id_informe', $informe->id_informe)
+                ->where(function ($query) use ($informe) {
+                    $query->whereRaw("inv_protprod.fecha >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
+                        ->whereRaw("inv_protprod.fecha <= curdate()");
+                })
+                ->pluck('documento')
+                ->toArray();
+
+            $docUrls = [];
+            foreach ($documentos as $doc) {
+                $docUrls[] = Storage::url($doc);
+            }
+
+            $urls_protprod[$informe->id_informe] = $docUrls;
+        }
+
         $productos_esperados_totales = [];
 
         foreach ($informeEvaluar as $informe) {
@@ -121,7 +142,7 @@ class InvEvaluarInformeController extends Controller
             $productos_esperados_totales[$informe->id_informe] = $descripciones_productos;
         }
 
-        return view('investigacion.asignacion-evaluaciones.evaluacion', compact('actividadesPorInforme', 'evidenciasPorInforme', 'informeEvaluar', 'urls', 'productos_esperados_totales'));
+        return view('investigacion.asignacion-evaluaciones.evaluacion', compact('actividadesPorInforme', 'evidenciasPorInforme', 'informeEvaluar', 'urls', 'productos_esperados_totales', 'urls_protprod'));
     }
 
     /**

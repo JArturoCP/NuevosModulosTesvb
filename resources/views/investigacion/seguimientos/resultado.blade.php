@@ -35,6 +35,7 @@
         }
 
         .modal-body {
+            background-color: #f8f9fa;
             padding: 20px;
         }
 
@@ -55,13 +56,28 @@
         h6 {
             color: white;
         }
+
+        .table-responsive {
+            overflow-y: auto;
+            max-height: 400px; /* Ajusta la altura máxima según tu diseño */
+        }
+
+        .table-header-preguntas {
+            background-color: #282727; /* Color llamativo para Preguntas */
+            color: white; /* Texto en color blanco para resaltar */
+        }
+
+        .table-header-valores {
+            background-color: #282727; /* Color llamativo para Valores */
+            color: white; /* Texto en color blanco para resaltar */
+        }
     </style>
 @endsection
 
 @section('content')
     <ul class="nav nav-pills">
         <li class="nav-item">
-            <a class="nav-link" data-toggle="pill" href="#tabInformesCumplidos">Informes Cumplidos</a>
+            <a class="nav-link active" data-toggle="pill" href="#tabInformesCumplidos">Informes Cumplidos</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" data-toggle="pill" href="#tabInformesNoCumplidos">Informes No Cumplidos</a>
@@ -69,7 +85,7 @@
     </ul>
 
     <div class="tab-content">
-        <div id="tabInformesCumplidos" class="tab-pane container fade">
+        <div id="tabInformesCumplidos" class="tab-pane fade show active">
             @if (!is_null($informesCumplidos) && count($informesCumplidos) > 0)
                 <div class="row pt-5 justify-content-center">
                     <table class="table table-bordered">
@@ -138,23 +154,23 @@
                             <button type="button" class="btn btn-dark ml-auto" data-dismiss="modal"><strong>x</strong></button>
                         </div>
                         <div class="modal-body">
-                            <div class="container">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <h6>Preguntas:</h6>
-                                        {{--Este foreach está iterando sobre la colección $valores[$informe->id_asigna_informes]. en su posicion id_asigna_informes.
-                                        Para cada elemento en este array, se crea una nueva variable $valor que contiene el elemento actual de la iteración y toda su información.--}}
-                                        @foreach($valores[$informe->id_asigna_informes] as $valor)
-                                            <p>{{ $valor->descripcion }}</p>
-                                        @endforeach
-                                    </div>
-                                    <div class="col-md-6">
-                                        <h6>Valores:</h6>
-                                        @foreach($valores[$informe->id_asigna_informes] as $valor)
-                                            <p>{{ $valor->valor }}</p>
-                                        @endforeach
-                                    </div>
-                                </div>
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover">
+                                    <thead>
+                                    <tr>
+                                        <th scope="col" class="table-header-preguntas">Preguntas</th>
+                                        <th scope="col" class="table-header-valores">Valores</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    @foreach($valores[$informe->id_asigna_informes] as $valor)
+                                        <tr>
+                                            <td>{{ $valor->descripcion }}</td>
+                                            <td>{{ $valor->valor }}</td>
+                                        </tr>
+                                    @endforeach
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
@@ -232,21 +248,23 @@
                     </div>
                     <div class="modal-body">
                         <div class="container">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <h6>Preguntas:</h6>
-                                    @foreach($valores[$informe->id_asigna_informes] as $key => $valor)
-                                        <p>{{ $valor->descripcion }}</p>
-                                    @endforeach
-                                </div>
-                                <div class="col-md-6">
-                                    <h6>Valores:</h6>
-
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover">
+                                    <thead>
+                                    <tr>
+                                        <th scope="col" class="table-header-preguntas">Preguntas</th>
+                                        <th scope="col" class="table-header-valores">Valores</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
                                     @foreach($valores[$informe->id_asigna_informes] as $valor)
-                                        <p>{{ $valor->valor }}</p>
+                                        <tr>
+                                            <td>{{ $valor->descripcion }}</td>
+                                            <td>{{ $valor->valor }}</td>
+                                        </tr>
                                     @endforeach
-                                </div>
-
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>

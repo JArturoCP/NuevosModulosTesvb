@@ -60,7 +60,7 @@
 @section('content')
     <ul class="nav nav-pills">
         <li class="nav-item">
-            <a class="nav-link" data-toggle="pill" href="#tabInformesEvaluar">Informes a Evaluar</a>
+            <a class="nav-link active" data-toggle="pill" href="#tabInformesEvaluar">Informes a Evaluar</a>
         </li>
     </ul>
 
@@ -173,6 +173,8 @@
                                 </div>
                             </div>
                             <hr>
+                            <div class="row">
+                                <div class="col-md-4">
                             <p><strong>Producto(s) Esperado(s):</strong></p>
                             <ul>
                                 @if (!empty($informe->productos_esperados))
@@ -183,6 +185,20 @@
                                     <li>No hay productos esperados</li>
                                 @endif
                             </ul>
+                                </div>
+                                <div class="col-md-4">
+                            <p><strong>Documento(s):</strong></p>
+                            <ul>
+                                @if (!empty($urls_protprod[$informe->id_informe]))
+                                    @foreach($urls_protprod[$informe->id_informe] as $url)
+                                        <li><a href="{{ $url }}" target="_blank">Documento</a></li>
+                                    @endforeach
+                                @else
+                                    <li>No hay documentos disponibles</li>
+                                @endif
+                            </ul>
+                                </div>
+                            </div>
                             <div class="row">
                                 <div class="col-md-4">
                                     <p><strong>Actividades:</strong></p>
