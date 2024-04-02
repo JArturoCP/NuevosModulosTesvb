@@ -84,6 +84,27 @@
                         <p>No hay metas registradas para este informe.</p>
                     @endif
 
+                    @if(isset($urls_protprod[$informes_todo->id_asigna_informes]) && count($urls_protprod[$informes_todo->id_asigna_informes]) > 0)
+                        <div class="table-responsive">
+                            <table class="table table-bordered mt-3">
+                                <thead>
+                                <tr>
+                                    <th class="bg-secondary text-white">Evidencia de Metas:</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($urls_protprod[$informes_todo->id_asigna_informes] as $url)
+                                    <tr>
+                                        <td><a href="{{ $url }}" target="_blank"><b>Documento PDF</b></a></td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    @else
+                        <p class="text-md text-primary mb-1">No hay documentos disponibles para este informe.</p>
+                    @endif
+
 
 
                     <div class="text-md  text-primary mb-1">Actividades:</div>
@@ -122,7 +143,7 @@
                     @endif--}}
 
 
-                    @if(isset($actividades) && count($actividades) > 0)
+                    {{--@if(isset($actividades) && count($actividades) > 0)
                         <div class="table-responsive">
                             <table class="table table-bordered  mt-3">
                                 <thead>
@@ -145,7 +166,7 @@
                         </div>
                     @else
                         <p>No hay actividades registradas para este informe.</p>
-                    @endif
+                    @endif--}}
 
 
                     @if(isset($urls[$informes_todo->id_asigna_informes]) && count($urls[$informes_todo->id_asigna_informes]) > 0)

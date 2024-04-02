@@ -11,6 +11,7 @@ use App\Models\investigacion\InvAsignaEvaInf;
 use App\Models\investigacion\InvPregInforme;
 use App\Models\investigacion\InvAsignaInforme;
 use App\Models\investigacion\InvSeguimientoAct;
+use App\Models\investigacion\InvSeguimientoMeta;
 use DB;
 use Illuminate\Support\Facades\Storage;
 
@@ -158,8 +159,35 @@ class InvSeguimientoController extends Controller
             $urls[$informes_todo->id_asigna_informes] = $docUrls;
         }
 
+        $urls_protprod = [];
 
-        return view('investigacion.seguimientos.seguimiento', compact('asignacion', 'preguntas', 'informes_todo', 'actividades', 'descripcionPE', 'urls'));
+
+        if ($informes_todo) {
+
+            $documentos = InvSeguimientoMeta::select('documento')
+                ->join('inv_protprod', 'inv_seguimiento_metas.id_protprod', '=', 'inv_protprod.id_protprod')
+                ->join('inv_asigna_informes', 'inv_seguimiento_metas.id_informe', '=', "inv_asigna_informes.id_informe")
+                ->where('inv_asigna_informes.id_asigna_informes', $informes_todo->id_asigna_informes)
+                ->where(function ($query) use ($informes_todo) {
+                    $query->whereRaw("inv_protprod.fecha >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
+                        ->whereRaw("inv_protprod.fecha <= curdate()");
+                })
+                ->pluck('documento')
+                ->toArray();
+
+
+            $docUrls = [];
+            foreach ($documentos as $doc) {
+                $docUrls[] = Storage::url($doc);
+            }
+
+
+            $urls_protprod[$informes_todo->id_asigna_informes] = $docUrls;
+        }
+        //dd($urls_protprod);
+
+
+        return view('investigacion.seguimientos.seguimiento', compact('asignacion', 'preguntas', 'informes_todo', 'actividades', 'descripcionPE', 'urls', 'urls_protprod'));
     }
 
 
