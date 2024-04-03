@@ -279,7 +279,7 @@
 
             {{--Modal metas--}}
             @foreach($metas_all as $index => $meta)
-                <div class="modal fade" id="modal-observacion_metas{{$loop->index}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal fade" data-backdrop="static" id="modal-observacion_metas{{$loop->index}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                     <div class="modal-dialog">
                         <div class="modal-content">
                             <div class="modal-header">
@@ -308,7 +308,7 @@
 
             {{--Modal actividades--}}
             @foreach($actividades_all as $index => $actividad)
-                <div class="modal fade" id="modal-observacion_act{{$loop->index}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal fade" data-backdrop="static" id="modal-observacion_act{{$loop->index}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
                     <div class="modal-dialog">
                         <div class="modal-content">
                             <div class="modal-header">
