@@ -45,26 +45,27 @@
 
                 <div class="col mr-2">
                     <h4 class="title mt-3 text-primary">{{$informes_todo->titulo}}</h4>
-                    <div class="text-md text-primary mb-1">Resumen :
-                        <span class="text-md mb-0 mr-3 text-secondary">{{$informes_todo->resumen}}</span>
-                    </div>
+
                     <div class="text-md text-primary mb-1">Fecha Inicio:
-                        <span class="text-md mb-0 mr-3 text-secondary">{{$informes_todo->f_inicio}}</span>
+                        <span class="text-md mb-0 mr-3 text-secondary">{{ \Carbon\Carbon::parse($informes_todo->f_inicio)->format('Y-m-d') }}</span>
                     </div>
-                    <div class="text-md  text-primary mb-1">Fecha Término:
-                        <span class="text-md mb-0 mr-3  text-secondary">{{$informes_todo->f_fin}}</span>
+                    <div class="text-md text-primary mb-1">Fecha Término:
+                        <span class="text-md mb-0 mr-3  text-secondary">{{ \Carbon\Carbon::parse($informes_todo->f_fin)->format('Y-m-d') }}</span>
                     </div>
+
                     <div class="text-md  text-primary mb-1">Clave Registro:
                         <span class="text-md mb-0 mr-3  text-secondary">{{$informes_todo->clave_registro}}</span>
                     </div>
+                    <p>
 
+                    </p>
                     <div class="text-md  text-primary mb-1">Metas:</div>
                     @if(isset($descripcionPE) && count($descripcionPE) > 0)
                         <div class="table-responsive">
                             <table class="table table-bordered  mt-3">
                                 <thead>
                                 <tr>
-                                    <th  class="bg-secondary text-white">Justificación</th>
+                                    <th  class="bg-secondary text-white">Descripción de Metas</th>
                                     <th  class="bg-secondary text-white">Cantidad lograda</th>
                                     <th  class="bg-secondary text-white">Justificación</th>
                                 </tr>
@@ -105,7 +106,9 @@
                         <p class="text-md text-primary mb-1">No hay documentos disponibles para este informe.</p>
                     @endif
 
+                    <p>
 
+                    </p>
 
                     <div class="text-md  text-primary mb-1">Actividades:</div>
                     @if(isset($actividades) && count($actividades) > 0)
@@ -113,7 +116,7 @@
                             <table class="table table-bordered mt-3">
                                 <thead>
                                 <tr>
-                                    <th class="bg-secondary text-white">Descripción</th>
+                                    <th class="bg-secondary text-white">Descripción de Actividades</th>
                                     <th class="bg-secondary text-white">Cantidad lograda</th>
                                     <th class="bg-secondary text-white">Justificación</th>
                                 </tr>
