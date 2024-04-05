@@ -66,6 +66,7 @@
                                 <thead>
                                 <tr>
                                     <th  class="bg-secondary text-white">Descripción de Metas</th>
+                                    <th  class="bg-secondary text-white">Cantidad programada</th>
                                     <th  class="bg-secondary text-white">Cantidad lograda</th>
                                     <th  class="bg-secondary text-white">Justificación</th>
                                 </tr>
@@ -74,6 +75,7 @@
                                 @foreach($descripcionPE as $meta)
                                     <tr>
                                         <td>{{ $meta->descripcion_pe }}</td>
+                                        <td>1</td>
                                         <td>{{ $meta->cantidad_lograda }}</td>
                                         <td>{{ $meta->justificacion }}</td>
                                     </tr>
@@ -117,6 +119,7 @@
                                 <thead>
                                 <tr>
                                     <th class="bg-secondary text-white">Descripción de Actividades</th>
+                                    <th  class="bg-secondary text-white">Cantidad programada</th>
                                     <th class="bg-secondary text-white">Cantidad lograda</th>
                                     <th class="bg-secondary text-white">Justificación</th>
                                 </tr>
@@ -125,6 +128,7 @@
                                 @foreach($actividades as $actividad)
                                     <tr>
                                         <td>{{ $actividad->actividad_descripcion }}</td>
+                                        <td>1</td>
                                         <td>{{ $actividad->cantidad_lograda }}</td>
                                         <td>{{ $actividad->justificacion }}</td>
                                     </tr>
