@@ -38,80 +38,68 @@ class InvResultadoInformeController extends Controller
 
     public function index()
     {
-        /*$informesCumplidos = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
-            ->where("inv_asigna_informes.id_resultado", "=", 3)
-            ->get();*/
+        // Consulta para obtener los informes cumplidos
         $informesCumplidos = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
             ->join("inv_protocolos", "inv_informes.id_protocolo", "=", "inv_protocolos.id_protocolo")
             ->join("inv_investigadores", "inv_protocolos.id_investigador", "=", "inv_investigadores.id_investigador")
             ->join("users", "inv_investigadores.id_usuario", "=", "users.id")
-            ->where("users.id",auth()->user()->id,)
-            ->where("inv_asigna_informes.id_resultado", "=", 3)
-            ->select("inv_informes.*","inv_asigna_informes.*","inv_protocolos.*")
+            ->where("users.id", auth()->user()->id)
+            ->where("inv_asigna_informes.id_resultado", 3)
+            ->select("inv_informes.*", "inv_asigna_informes.*", "inv_protocolos.*")
             ->get();
 
-        //Se crea la consulta que obtiene los datos necesarios, ademas se coloca como condicion que solo se muestren los del usuario activo
+        // Consulta para obtener los informes no cumplidos
         $informesNoCumplidos = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
             ->join("inv_protocolos", "inv_informes.id_protocolo", "=", "inv_protocolos.id_protocolo")
             ->join("inv_investigadores", "inv_protocolos.id_investigador", "=", "inv_investigadores.id_investigador")
             ->join("users", "inv_investigadores.id_usuario", "=", "users.id")
-            ->where("users.id",auth()->user()->id,)
-            ->where("inv_asigna_informes.id_resultado", "=", 4)
-            ->select("inv_informes.*","inv_asigna_informes.*","inv_protocolos.*")
+            ->where("users.id", auth()->user()->id)
+            ->where("inv_asigna_informes.id_resultado", 4)
+            ->select("inv_informes.*", "inv_asigna_informes.*", "inv_protocolos.*")
             ->get();
 
-        //dd($informesNoCumplidos);
-
-        //Se crea un objeto llamado comentarios para almacenar los mismos dentro de su posición asignada por el id del informe
-        $comentarios = [];
-        foreach ($informesCumplidos as $informe) {
-            $comentarios[$informe->id_asigna_informes] = InvAsignaInforme::select('comentario')
-                ->where('id_asigna_informes', $informe->id_asigna_informes)
-                ->get();
-        }
-        foreach ($informesNoCumplidos as $informe) {
-            $comentarios[$informe->id_asigna_informes] = InvAsignaInforme::select('comentario')
-                ->where('id_asigna_informes', $informe->id_asigna_informes)
-                ->get();
-        }
-
-        /*$preguntas = [];
-        foreach ($informesCumplidos as $informe) {
-            $preguntas[$informe->id_asigna_informes] = InvAsignaEvaInf::select('descripcion')
-                ->join('inv_preg_informes','inv_asigna_eva_inf.id_pregunta','inv_preg_informes.id_pregunta')
-                ->where('inv_asigna_eva_inf.id_asigna_informes', $informe->id_asigna_informes)
-                ->get();
-        }
-        foreach ($informesNoCumplidos as $informe) {
-            $preguntas[$informe->id_asigna_informes] = InvAsignaEvaInf::select('descripcion')
-                ->join('inv_preg_informes','inv_asigna_eva_inf.id_pregunta','inv_preg_informes.id_pregunta')
-                ->where('inv_asigna_eva_inf.id_asigna_informes', $informe->id_asigna_informes)
-                ->get();
-        }*/
-
-        //se crea el objeto valores para almacenar los valores de las preguntas, estos
-        //valores se colocan en la posición del objeto segun el id del asigna informe
-        //Para hacer eso se crea un foreach que recorre los informes cumplidos y no cumplidos y en cada iteracion crea el espacio correspondiente dentro del objeto valores
+        // Consulta para obtener las preguntas, valores y respuestas de los informes cumplidos y no cumplidos
         $valores = [];
         foreach ($informesCumplidos as $informe) {
-            $valores[$informe->id_asigna_informes] = InvAsignaEvaInf::select('descripcion','valor')
-                ->join('inv_preg_informes','inv_asigna_eva_inf.id_pregunta','inv_preg_informes.id_pregunta')
-                ->where('inv_asigna_eva_inf.id_asigna_informes', $informe->id_asigna_informes)
+            $valores[$informe->id_asigna_informes] = DB::table('inv_preg_informes AS pi')
+                ->select('pi.descripcion AS pregunta', 'ai.valor', 'r.descripcion_r AS respuesta')
+                ->join('inv_asigna_eva_inf AS ai', 'pi.id_pregunta', '=', 'ai.id_pregunta')
+                ->join('inv_resultados AS r', 'ai.id_resultado', '=', 'r.id_resultado')
+                ->where('ai.id_asigna_informes', $informe->id_asigna_informes)
                 ->get();
         }
-
         foreach ($informesNoCumplidos as $informe) {
-            $valores[$informe->id_asigna_informes] = InvAsignaEvaInf::select('descripcion','valor')
-                ->join('inv_preg_informes','inv_asigna_eva_inf.id_pregunta','inv_preg_informes.id_pregunta')
-                ->where('inv_asigna_eva_inf.id_asigna_informes', $informe->id_asigna_informes)
+            $valores[$informe->id_asigna_informes] = DB::table('inv_preg_informes AS pi')
+                ->select('pi.descripcion AS pregunta', 'ai.valor', 'r.descripcion_r AS respuesta')
+                ->join('inv_asigna_eva_inf AS ai', 'pi.id_pregunta', '=', 'ai.id_pregunta')
+                ->join('inv_resultados AS r', 'ai.id_resultado', '=', 'r.id_resultado')
+                ->where('ai.id_asigna_informes', $informe->id_asigna_informes)
                 ->get();
         }
-        //dd($comentarios, $valores);
 
+        // Consulta de comentariosConsulta
+        $comentariosConsulta = [];
+        foreach ($informesCumplidos as $informe) {
+            $comentariosConsulta[$informe->id_asigna_informes] = DB::table('inv_asigna_informes AS ai')
+                ->select('r.descripcion_r AS resultado_descripcion', 'ai.comentario')
+                ->join('inv_resultados AS r', 'ai.id_resultado', '=', 'r.id_resultado')
+                ->where('ai.id_asigna_informes', $informe->id_asigna_informes)
+                ->get();
+        }
+        foreach ($informesNoCumplidos as $informe) {
+            $comentariosConsulta[$informe->id_asigna_informes] = DB::table('inv_asigna_informes AS ai')
+                ->select('r.descripcion_r AS resultado_descripcion', 'ai.comentario')
+                ->join('inv_resultados AS r', 'ai.id_resultado', '=', 'r.id_resultado')
+                ->where('ai.id_asigna_informes', $informe->id_asigna_informes)
+                ->get();
+        }
 
-
-        return view('investigacion.seguimientos.resultado', compact('comentarios', 'informesCumplidos', 'informesNoCumplidos', 'valores'));
+        return view('investigacion.seguimientos.resultado', compact('comentariosConsulta', 'informesCumplidos', 'informesNoCumplidos', 'valores'));
     }
+
+
+
+
 
 
     /**
