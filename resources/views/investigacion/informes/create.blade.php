@@ -90,7 +90,7 @@
                                 </ul>
                                 <ul>
                                     @foreach ($errors->get('metas_obtenidas.*') as $error)
-                                        <li>Es necesario colocar la cantidad lograda o que no contenga un valor negativo</li>
+                                        <li>Es necesario colocar la cantidad lograda de metas</li>
                                     @endforeach
                                 </ul>
                                 <ul>
@@ -100,7 +100,7 @@
                                 </ul>
                                 <ul>
                                     @foreach ($errors->get('observacion_metas.*') as $error)
-                                        <li>El campo observación es importante requisitarlo, ya que formará parte del reporte 110</li>
+                                        <li>Es necesario colocar el campo de observación de metas</li>
                                     @endforeach
                                 </ul>
                                 <ul>
@@ -176,7 +176,7 @@
                                 </ul>
                                 <ul>
                                     @foreach ($errors->get('act_obtenidas.*') as $error)
-                                        <li>Es necesario colocar la cantidad lograda o que no contenga un valor negativo</li>
+                                        <li>Es necesario colocar la cantidad lograda de metas</li>
                                     @endforeach
                                 </ul>
                                 <ul>
@@ -186,7 +186,7 @@
                                 </ul>
                                 <ul>
                                     @foreach ($errors->get('observacion_act.*') as $error)
-                                        <li>El campo observación es importante requisitarlo, ya que formará parte del reporte 110</li>
+                                        <li>Es necesario agregar observación al campo de actividades</li>
                                     @endforeach
                                 </ul>
                                 <ul>
@@ -291,7 +291,7 @@
                                         </button>
                                     </div>
                                     <div class="row ml-1 mt-1">
-                                        <span style="color: #be2617">Es importante requisitar correctamente este campo, ya que formará parte del reporte 110</span>
+                                        <span style="color: #be2617">Es importante requisitar correctamente este campo, ya que formará parte del reporte 116</span>
                                     </div>
                                 </div>
                             </div>
@@ -320,7 +320,7 @@
                                         </button>
                                     </div>
                                     <div class="row ml-1 mt-1">
-                                        <span style="color: #be2617">Es importante requisitar correctamente este campo, ya que formará parte del reporte 110</span>
+                                        <span style="color: #be2617">Es importante requisitar correctamente este campo, ya que formará parte del reporte 116</span>
                                     </div>
                                 </div>
                             </div>

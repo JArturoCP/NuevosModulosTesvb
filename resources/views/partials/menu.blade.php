@@ -149,7 +149,7 @@
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Periodo-Envio-Inf')
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{ route('periodos-informes.index') }}">Periodos <br>de informes</a>
+                <a class="collapse-item" href="{{ route('periodos-informes.index') }}">Fechas <br>de informes</a>
             </div>
             @endcan
         </div>

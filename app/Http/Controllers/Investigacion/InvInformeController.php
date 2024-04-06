@@ -210,6 +210,7 @@ class InvInformeController extends Controller
         Toastr::success('El informe ha sido registrado correctamente','Exito');
 
         return (redirect()->route('investigacion-g-protocolo.index'));
+        //return (redirect()->route('investigacion-g-protocolo.index', compact("inv_informe")));
 
         //print_r($request->observacion_gnral);
         //dd($request->all());
