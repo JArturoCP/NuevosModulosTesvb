@@ -61,6 +61,8 @@
         .table-responsive {
             overflow-y: auto;
             max-height: 400px;
+            padding: 10px;
+            border-radius: 5px;
         }
 
         .table-header-preguntas,
@@ -82,12 +84,12 @@
             width: 10px;
         }
 
-
         .table-header-comentario,
         .table-header-resultado{
             background-color: #282727;
             color: white;
         }
+
         .table-header-comentario{
             width: 500px;
         }
@@ -96,60 +98,118 @@
             width: 500px;
         }
 
-
         .custom-modal .modal-dialog {
             max-width: 85%;
+        }
+
+        .informe-cumplido {
+            background-color: #28a745 !important;
+        }
+
+        .informe-no-cumplido {
+            background-color: #dc3545 !important;
         }
     </style>
 @endsection
 
 @section('content')
-    <ul class="nav nav-pills">
-        <li class="nav-item">
-            <a class="nav-link active" data-toggle="pill" href="#tabInformesCumplidos">Informes Cumplidos</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" data-toggle="pill" href="#tabInformesNoCumplidos">Informes No Cumplidos</a>
-        </li>
-    </ul>
+    <div class="tab-pane fade show active">
+        @if (!is_null($informesCumplidos) && count($informesCumplidos) > 0 || !is_null($informesNoCumplidos) && count($informesNoCumplidos) > 0)
+            <div class="row pt-5 justify-content-end">
+                @foreach($informesCumplidos as $informe)
+                    <div class="col-12 mb-4">
+                        <div class="table-header informe-cumplido" style="color: #fff; padding: 10px; border-top-left-radius: 5px; border-top-right-radius: 5px;">
+                            <h5>{{ $informe->protocolo->titulo }}</h5>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover table-bordered">
+                                <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Investigador del Protocolo</th>
+                                    <th>Tipo de Informe</th>
+                                    <th>Período de Inicio</th>
+                                    <th>Periodo Fin</th>
+                                    <th>Ver Resultados</th>
+                                    <th>Archivo de Resultados</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td>{{ $informe->protocolo->titulo }}</td>
+                                    <td>{{ $informe->protocolo->investigadorResponsable->user->gnralPersonal->nombre }}</td>
+                                    <td>{{ $informe->tipoInforme->descripcion }}</td>
+                                    <td>{{ ucwords($informe->periodo_inicio->formatLocalized('%A %d %B %Y')) }}</td>
+                                    <td>{{ ucwords($informe->periodo_fin->formatLocalized('%A %d %B %Y')) }}</td>
+                                    <td>
+                                        <button class="btn btn-warning" data-toggle="modal" data-target="#modalDetalles{{ $loop->index }}" title="Ver detalles">
+                                            <h6>Ver detalles</h6>
+                                        </button>
+                                    </td>
+                                    <td class="text-center">
+                                        <a class="btn btn-secondary" title="Imprimir informe" href="{{url("generarpdf/pdfevaluacion",126)}}" target="_blank">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-printer-fill" viewBox="0 0 16 16">
+                                                <path d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1"/>
+                                                <path d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/>
+                                            </svg>
+                                        </a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                @endforeach
 
-    <div id="tabInformesCumplidos" class="tab-pane fade show active">
-        @if (!is_null($informesCumplidos) && count($informesCumplidos) > 0)
-            <div class="row pt-5 justify-content-center">
-                <table class="table table-striped table-hover table table-bordered">
-                    <thead>
-                    <tr>
-                        <th>Título</th>
-                        <th>Investigador del Protocolo</th>
-                        <th>Tipo de Informe</th>
-                        <th>Período de Inicio</th>
-                        <th>Periodo Fin</th>
-                        <th>Ver Resultados</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @foreach($informesCumplidos as $informe)
-                        <tr>
-                            <td>{{ $informe->protocolo->titulo }}</td>
-                            <td>{{ $informe->protocolo->investigadorResponsable->user->gnralPersonal->nombre }}</td>
-                            <td>{{ $informe->tipoInforme->descripcion }}</td>
-                            <td>{{ ucwords($informe->periodo_inicio->formatLocalized('%A %d %B %Y')) }}</td>
-                            <td>{{ ucwords($informe->periodo_fin->formatLocalized('%A %d %B %Y')) }}</td>
-
-                            <td>
-                                <button class="btn btn-warning" data-toggle="modal" data-target="#modalDetalles{{ $loop->index }}" title="Ver detalles">
-                                    <h6>Ver detalles</h6>
-                                </button>
-                            </td>
-                        </tr>
-                    @endforeach
-                    </tbody>
-                </table>
+                @foreach($informesNoCumplidos as $informe)
+                    <div class="col-12 mb-4">
+                        <div class="table-header informe-no-cumplido" style="color: #fff; padding: 10px; border-top-right-radius-radius: 5px; border-top-right-radius: 5px;">
+                            <h5>{{ $informe->protocolo->titulo }}</h5>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover table-bordered">
+                                <thead>
+                                <tr>
+                                    <th>Título</th>
+                                    <th>Investigador del Protocolo</th>
+                                    <th>Tipo de Informe</th>
+                                    <th>Período de Inicio</th>
+                                    <th>Periodo Fin</th>
+                                    <th>Ver Resultados</th>
+                                    <th>Archivo de Resultados</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td>{{ $informe->protocolo->titulo }}</td>
+                                    <td>{{ $informe->protocolo->investigadorResponsable->user->gnralPersonal->nombre }}</td>
+                                    <td>{{ $informe->tipoInforme->descripcion }}</td>
+                                    <td>{{ ucwords($informe->periodo_inicio->formatLocalized('%A %d %B %Y')) }}</td>
+                                    <td>{{ ucwords($informe->periodo_fin->formatLocalized('%A %d %B %Y')) }}</td>
+                                    <td>
+                                        <button class="btn btn-warning" data-toggle="modal" data-target="#modalDetalles2{{ $loop->index }}" title="Ver detalles">
+                                            <h6>Ver detalles</h6>
+                                        </button>
+                                    </td>
+                                    <td class="text-center">
+                                        <a class="btn btn-secondary" title="Imprimir informe" href="{{url("generarpdf/pdfevaluacion",126)}}" target="_blank">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-printer-fill" viewBox="0 0 16 16">
+                                                <path d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1"/>
+                                                <path d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/>
+                                            </svg>
+                                        </a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                @endforeach
             </div>
         @else
             <div class="card col-12 mb-4 py-3 border-bottom-primary">
                 <div class="card-body text-center">
-                    No hay informes cumplidos
+                    No hay informes
                 </div>
             </div>
         @endif
@@ -203,50 +263,6 @@
             </div>
         </div>
     @endforeach
-
-
-
-    <div id="tabInformesNoCumplidos" class="tab-pane container fade">
-        @if (!is_null($informesNoCumplidos) && count($informesNoCumplidos) > 0)
-            <div class="row pt-5 justify-content-center">
-                <table class="table table-striped table-hover table table-bordered">
-                    <thead>
-                    <tr>
-                        <th>Título</th>
-                        <th>Investigador del Protocolo</th>
-                        <th>Tipo de Informe</th>
-                        <th>Período de Inicio</th>
-                        <th>Periodo Fin</th>
-                        <th>Ver Resultados</th>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    @foreach($informesNoCumplidos as $informe)
-                        <tr>
-                            <td>{{ $informe->protocolo->titulo }}</td>
-                            <td>{{ $informe->protocolo->investigadorResponsable->user->gnralPersonal->nombre }}</td>
-                            <td>{{ $informe->tipoInforme->descripcion }}</td>
-                            <td>{{ ucwords($informe->periodo_inicio->formatLocalized('%A %d %B %Y')) }}</td>
-                            <td>{{ ucwords($informe->periodo_fin->formatLocalized('%A %d %B %Y')) }}</td>
-
-                            <td>
-                                <button class="btn btn-warning" data-toggle="modal" data-target="#modalDetalles2{{ $loop->index }}" title="Ver detalles">
-                                    <h6>Ver detalles</h6>
-                                </button>
-                            </td>
-                        </tr>
-                    @endforeach
-                    </tbody>
-                </table>
-            </div>
-        @else
-            <div class="card col-12 mb-4 py-3 border-bottom-primary">
-                <div class="card-body text-center">
-                    No hay informes no cumplidos
-                </div>
-            </div>
-        @endif
-    </div>
 
     @foreach($informesNoCumplidos as $index => $informe)
         <div class="modal fade custom-modal" id="modalDetalles2{{$index}}" tabindex="-1" role="dialog" aria-labelledby="modalDetallesTitle{{$index}}" aria-hidden="true">
