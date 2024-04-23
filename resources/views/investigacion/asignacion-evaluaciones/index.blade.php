@@ -74,9 +74,13 @@
         <li class="nav-item">
             <a class="nav-link" data-toggle="pill" href="#tabInformesNoCumplidos">Informes No Cumplidos</a>
         </li>
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="pill" href="#tabInformesNoEnviados">Informes No Enviados</a>
+        </li>
     </ul>
 
     <div class="tab-content">
+
         <div id="tabInformes" class="tab-pane fade show active">
             <div style="height: 30px;"></div>
             <div class="row pb-3 justify-content-center">
@@ -201,7 +205,6 @@
                 </div>
             @endif
         </div>
-
 
         <div id="tabInformesAsignados" class="tab-pane container fade">
             @if (count($informesAsignados) == 0)
@@ -398,7 +401,60 @@
             @endif
         </div>
 
-        @foreach($informesAsignados as $index => $informe)
+        <div id="tabInformesNoEnviados" class="tab-pane container fade">
+            @if (count($informesNoEnviados) == 0)
+                <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                    <div class="card-body text-center">
+                        No hay informes no enviados
+                    </div>
+                </div>
+            @else
+                @foreach($informesNoEnviados as $titulo => $informes)
+                    <div class="row pt-5 justify-content-left">
+                        <div class="col-md-6">
+                            <div class="bg-primary text-white p-3 mb-3 rounded">
+                                <h4>{{ $titulo }}</h4>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="thead-dark">
+                                    <tr>
+                                        <th>Periodo inicio</th>
+                                        <th>Periodo fin</th>
+                                        <th>Observaciones</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    @for ($i = 0; $i < 4; $i++)
+                                        <tr>
+                                            @if(isset($informes[$i]))
+                                                <td>{{ $informes[$i]['fecha_inicio'] }}</td>
+                                                <td>{{ $informes[$i]['fecha_fin'] }}</td>
+                                                <td>{{ $informes[$i]['observacion'] }}</td>
+                                            @else
+                                                <td colspan="3" class="text-center">Informe no enviado</td>
+                                            @endif
+                                        </tr>
+                                    @endfor
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            @endif
+        </div>
+
+
+
+
+
+
+
+
+
+
+    @foreach($informesAsignados as $index => $informe)
             <div class="modal fade" id="modalDetalle{{ $index }}" tabindex="-1" role="dialog" aria-labelledby="modalDetalleTitle{{ $index }}" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
                     <div class="modal-content">

@@ -17,6 +17,8 @@ use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
+
 
 class InvAsignarInformeController extends Controller
 {
@@ -42,6 +44,17 @@ class InvAsignarInformeController extends Controller
     {
         //   dd($this->id_usuario);
         $query = InvInforme::query();
+
+
+
+        $informesAsignados = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
+            ->where("inv_asigna_informes.id_resultado", "=", 5)
+            ->with('asignacionInforme.comite.investigador.user')
+            ->whereNull('inv_asigna_informes.deleted_at')
+            ->get();
+
+        //dd($informesNoEnviados);
+
 
         $informesSinAsignar = $query->whereNotIn("id_informe", InvAsignaInforme::pluck("id_informe"))
             ->get();
@@ -350,6 +363,36 @@ class InvAsignarInformeController extends Controller
             ->get();*/
         //dd($seguimiento_act);
 
+        $informesNoEnviados = [];
+
+// Obtener todos los informes y sus títulos de protocolo asociados
+        $informesNE = DB::table('inv_informes')
+            ->join('inv_protocolos', 'inv_informes.id_protocolo', '=', 'inv_protocolos.id_protocolo')
+            ->join('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
+            ->select('inv_protocolos.titulo', 'inv_periodo_envio_inf.fecha_inicio', 'inv_periodo_envio_inf.fecha_fin', 'inv_periodo_envio_inf.observacion')
+            ->get();
+
+// Agrupar los informes por título del protocolo
+        foreach ($informesNE as $informe) {
+            $titulo = $informe->titulo;
+
+            // Verificar si ya existe un registro para este título
+            if (!isset($informesNoEnviados[$titulo])) {
+                $informesNoEnviados[$titulo] = [];
+            }
+
+            // Agregar el informe al arreglo asociado con el título del protocolo
+            $informesNoEnviados[$titulo][] = [
+                'fecha_inicio' => $informe->fecha_inicio,
+                'fecha_fin' => $informe->fecha_fin,
+                'observacion' => $informe->observacion
+            ];
+        }
+
+
+
+        //dd($informesNoEnviados);
+
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
         ];
@@ -371,6 +414,7 @@ class InvAsignarInformeController extends Controller
             //'seguimiento_act' => $seguimiento_act,
             'urls'=> $urls,
             'urls_protprod'=> $urls_protprod,
+            'informesNoEnviados'=> $informesNoEnviados,
         ]);
 
     }
