@@ -131,7 +131,6 @@
                     <th>Estado</th>
                     <th>Imprimir informe</th>
                     <th>Detalles de evaluación</th>
-                    <th>Detalles</th>
                 </tr>
                 </thead>
                 <tbody>
@@ -179,7 +178,6 @@
                                     @endif
                                 @endforeach
                             </td>
-                            <td><div class="btn-primary"> Ver detalles</div> </td>
                         </tr>
                     @endforeach
                 @endforeach
