@@ -44,4 +44,12 @@
             </form>
         </div>
     </div>
+    @push("scripts")
+
+        <script type="text/javascript">
+            $(document).ready(function (){
+                $("#open_modal_cargaPDF").modal()
+            })
+        </script>
+    @endpush
 @endif

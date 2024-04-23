@@ -38,4 +38,14 @@
             </form>
         </div>
     </div>
+
+
+    @push("scripts")
+
+        <script type="text/javascript">
+            $(document).ready(function (){
+                $("#open_modal_comp").modal()
+            })
+        </script>
+    @endpush
 @endif

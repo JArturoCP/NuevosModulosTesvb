@@ -18,13 +18,13 @@ class PlanEstrategiaController extends Controller
      *
      * @return Response
      */
-    function __construct()
+    /*function __construct()
     {
         $this->middleware('permission:Ver-Plan_Estrategia|Crear-Plan_Estrategia|Editar-Plan_Estrategia|Borrar-Plan_Estrategia',['only' => ['index']]);
         $this->middleware('permission:Crear-Plan_Estrategia', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Plan_Estrategia', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Plan_Estrategia', ['only' => ['destroy']]);
-    }
+    }*/
     public function index()
     {
         $planEstrategias = PlanEstrategia::paginate();
@@ -41,7 +41,7 @@ class PlanEstrategiaController extends Controller
     public function create()
     {
         $planEstrategia = new PlanEstrategia();
-        return redirect()->back()->with(['CreaEstra' => true]);
+        return view('plan-estrategia.create', compact('planEstrategia'));
         //return view('plan-estrategia.create');
     }
 
@@ -51,24 +51,20 @@ class PlanEstrategiaController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function store(Request $request,PlanTemarioController $id_temario,PlanUnidadeController $id_unidad,)
+    public function store(Request $request, PlanTemarioController $id_temario, PlanUnidadeController $id_unidad)
     {
         request()->validate(PlanEstrategia::$rules);
-        $planEstrategia = PlanEstrategia::create($request->all());
-        $grupo = $request->input('grupo'); // Obtener el valor de "grupo" de la solicitud
 
-        $parameters = [
-            'id_temario' => $request->id_temario,
-            'id_unidad' => $request->id_unidad,
-            'grupo' => $request->grupo
-        ];
+        // Crear la nueva estrategia
+        $planEstrategia = PlanEstrategia::create([
+            'estrategias' => $request->input('estrategias'), // Obtener solo el valor de "estrategias"
+        ]);
 
-
-        return redirect()->action(
-            [PlaneacionController::class, 'editPlanea'],
-            $parameters
-        );
+        // Redireccionar a la vista de índice de estrategias
+        return redirect()->route('plan-estrategia.index')->with('success', 'Estrategia creada exitosamente!');
     }
+
+
 
     /**
      * Display the specified resource.
@@ -89,19 +85,19 @@ class PlanEstrategiaController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id_estrategia)
+    public function edit(PlanEstrategia $planEstrategia)
     {
-        $planEstrategia = PlanEstrategia::find($id_estrategia);
-        return redirect("plan-estrategias")
-            ->with('edit', $planEstrategia);
+        return view('plan-estrategia.edit', compact('planEstrategia'));
     }
+
+
 
     /**
      * Update the specified resource in storage.
      *
      * @param Request $request
      * @param PlanEstrategia $planEstrategia
-     * @return Response
+     * @return RedirectResponse
      */
     public function update(Request $request, PlanEstrategia $planEstrategia)
     {
@@ -109,9 +105,10 @@ class PlanEstrategiaController extends Controller
 
         $planEstrategia->update($request->all());
 
-        return redirect()->route('plan-estrategias.index')
+        return redirect()->route('plan-estrategia.index')
             ->with('success', 'Estrategia Actualizada Correctamente!');
     }
+
 
     /**
      * @param int $id
@@ -121,7 +118,7 @@ class PlanEstrategiaController extends Controller
     public function destroy($id)
     {
         $planEstrategia = PlanEstrategia::find($id)->delete();
-        return redirect()->route('plan-estrategias.index')
+        return redirect()->route('plan-estrategia.index')
             ->with('success', 'Estrategia Eliminada Correctamente!');
     }
 

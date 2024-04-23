@@ -18,13 +18,13 @@ class PlanTemarioController extends Controller
      *
      * @return Response
      */
-    function __construct()
+    /*function __construct()
     {
         $this->middleware('permission:Ver-Plan_Temario|Crear-Plan_Temario|Editar-Plan_Temario|Borrar-Plan_Temario',['only' => ['index']]);
         $this->middleware('permission:Crear-Plan_Temario', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Plan_Temario', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Plan_Temario', ['only' => ['destroy']]);
-    }
+    }*/
     public function index()
     {
 
@@ -33,7 +33,7 @@ class PlanTemarioController extends Controller
         // $datos_materia = PlanTemario::datos_m('$id_materia');
         return view('plan-temarios.index', compact('planTemarios', 'gnral_materias'))
             ->with('i', (request()->input('page', 1) - 1) * $planTemarios->perPage());
-    dd($planTemarios);
+    //dd($planTemarios);
     }
 
 
@@ -144,7 +144,9 @@ class PlanTemarioController extends Controller
     }
 
     public function cargaCompetencia($id_materia){
+
         $datos_mat = PlanTemario::datos_m($id_materia);
+
         $planTemario = new PlanTemario();
         return redirect()->back()->with(['showTemarios' => true, "datos_materia"=> $datos_mat]);
     }

@@ -18,7 +18,7 @@
     <script src="{{mix('/js/app.js')}}" type="text/javascript"></script>
     <script src="{{asset('libs/bootstrap/js/bootstrap.js')}}" type="text/javascript"></script>
     <script src="{{asset('js/sb-admin-2.min.js')}}" type="text/javascript"></script>
-    <script src="{{asset('libs/jquery/jquery.js')}}" type="text/javascript"></script>
+    {{--<script src="{{asset('libs/jquery/jquery.js')}}" type="text/javascript"></script>--}}
     <script src="{{asset('js/toast.js')}}" type="text/javascript"></script>
     <script src="{{asset('js/sweetalert.js')}}" type="text/javascript"></script>
     <script src="{{asset('js/jquery_dataTables.js')}}" type="text/javascript"></script>
@@ -93,7 +93,6 @@
     </div>
 </div>
 {!! Toastr::message() !!}
-@stack("scripts")
 <script type="text/javascript">
     $(document).ready(function (){
         $('.datepicker').datepicker({
@@ -102,6 +101,22 @@
         });
     })
 </script>
+<script>
+    $(document).on('show.bs.modal', '.modal', function () {
+        var zIndex = 1040 + (10 * $('.modal:visible').length);
+        $(this).css('z-index', zIndex);
+        setTimeout(function () {
+            $('.modal-backdrop').not('.modal-stack').css('z-index', zIndex - 1).addClass('modal-stack');
+        }, 0);
+    }).on('hidden.bs.modal', '.modal', function () {
+        $('.modal:visible').length && $(document.body).addClass('modal-open');
+    });
+
+
+</script>
+@stack("scripts")
+
+
 </body>
 
 </html>
