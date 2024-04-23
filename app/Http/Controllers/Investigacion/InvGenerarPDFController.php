@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Investigacion;
 //use App\Http\Controllers\PDF\PDF;
 use App\Http\Controllers\Controller;
 use App\Http\Controllers\PDF\PDF116Controller;
+use App\Http\Controllers\PDF\PDF118Controller;
 use App\Models\investigacion\InvInforme;
 use App\Models\investigacion\InvProtocolo;
 use App\Models\User;
@@ -328,7 +329,7 @@ class InvGenerarPDFController extends Controller
 
 
         // Generar el PDF
-        $pdf = new PDF('P','mm','A4');
+        $pdf = new PDF118Controller('P','mm','A4');
         //$pdf->SetMargins(20,15,20);
         $pdf->AddPage();
         $pdf->SetFont('Arial', 'B', 7.5);
