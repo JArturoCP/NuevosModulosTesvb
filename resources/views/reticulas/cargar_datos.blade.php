@@ -1,4 +1,4 @@
-    @if(session("showTemarios"))
+@if(session("showTemarios"))
     @php $datos_mat=session()->get("datos_materia")->first(); @endphp
     {{--@php $subtemas=session()->get("datos_subtemas")@endphp--}}
     <div class="modal fade bd-example-modal-lg" id="modificar_temarios" tabindex="-1" role="dialog"
@@ -10,76 +10,76 @@
                 </div>
                 <div class="modal-body">
                     <table class="table table-bordered">
-                            <tr>
-                                <th scope="col">Materia</th>
-                                <td>{{ $datos_mat->nombre }}</td>
-                                <th scope="col">Semestre</th>
-                                <td colspan="3"> {{ $datos_mat->descripcion }}</td>
-                            </tr>
-                            <tbody>
-                            <tr>
-                                <th scope="row">Competencia</th>
-                                <td colspan="5">{{ $datos_mat->competencia_d }}
-                                    <button
-                                        type="button" class="btn" data-toggle="modal"
-                                        data-target="#modificar_competencia">
-                                        <i class="far fa-edit" data-toggle="tooltip"
-                                           title="Cargar competencia de  {{ $datos_mat->nombre }} "></i>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Referencias</th>
-                                <td colspan="5">
-                                    {{ $datos_mat->fuentes_i }}
-                                    <button type="button" class="btn" data-toggle="modal"
-                                            data-target="#modificar_referencias">
-                                        <i class="far fa-edit" data-toggle="tooltip"
-                                           title="Cargar Referencias de  {{ $datos_mat->nombre }} "></i>
-                                    </button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row"> Temario</th>
-                                <td colspan="1">
-                                    <div class="alert alert-danger" role="alert">
-                                        Mostrar el temario
-                                     </div>
-                                </td>
-                                <td colspan="4" style="text-align: center">
-                                    <div class="mb-3">
-                                        <button type="button" class="btn btn-info btn-icon-split"
-                                                data-toggle="modal"
-                                                data-target="#crear_unidad">
-                                            <div data-toggle="tooltip" title="Agregar Unidad">
+                        <tr>
+                            <th scope="col">Materia</th>
+                            <td>{{ $datos_mat->nombre }}</td>
+                            <th scope="col">Semestre</th>
+                            <td colspan="3"> {{ $datos_mat->descripcion }}</td>
+                        </tr>
+                        <tbody>
+                        <tr>
+                            <th scope="row">Competencia</th>
+                            <td colspan="5">{{ $datos_mat->competencia_d }}
+                                <button
+                                    type="button" class="btn" data-toggle="modal"
+                                    data-target="#modificar_competencia">
+                                    <i class="far fa-edit" data-toggle="tooltip"
+                                       title="Cargar competencia de  {{ $datos_mat->nombre }} "></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Referencias</th>
+                            <td colspan="5">
+                                {{ $datos_mat->fuentes_i }}
+                                <button type="button" class="btn" data-toggle="modal"
+                                        data-target="#modificar_referencias">
+                                    <i class="far fa-edit" data-toggle="tooltip"
+                                       title="Cargar Referencias de  {{ $datos_mat->nombre }} "></i>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row"> Temario</th>
+                            <td colspan="1">
+                                <div class="alert alert-danger" role="alert">
+                                    Mostrar el temario
+                                </div>
+                            </td>
+                            <td colspan="4" style="text-align: center">
+                                <div class="mb-3">
+                                    <button type="button" class="btn btn-info btn-icon-split"
+                                            data-toggle="modal"
+                                            data-target="#crear_unidad">
+                                        <div data-toggle="tooltip" title="Agregar Unidad">
                                                         <span class="icon text-white-50">
                                                         <i class="far fa-edit"></i>
                                                     </span>
-                                                <span class="text">Agregar Unidad</span>
-                                            </div>
-                                        </button>
-                                        <button type="button" class="btn btn-info btn-icon-split"
-                                                action="{{route('plan-unidades.create')}}" data-toggle="modal"
-                                                data-target="#myModal">
-                                            <div data-toggle="tooltip" title=" Cargar Temario">
+                                            <span class="text">Agregar Unidad</span>
+                                        </div>
+                                    </button>
+                                    <button type="button" class="btn btn-info btn-icon-split"
+                                            action="{{route('plan-unidades.create')}}" data-toggle="modal"
+                                            data-target="#myModal">
+                                        <div data-toggle="tooltip" title=" Cargar Temario">
                                                          <span class="icon text-white-50">
                                                              <i class="fas fa-book"></i>
                                                          </span>
-                                                <span class="text">Cargar Temario</span>
-                                            </div>
-                                        </button>
-                                        <a type="button" data-toggle="modal" data-target="#Addsubtema" class="btn btn-info btn-icon-split">
-                                            <div data-toggle="tooltip" title="Agregar Subtema">
+                                            <span class="text">Cargar Temario</span>
+                                        </div>
+                                    </button>
+                                    <a type="button" data-toggle="modal" data-target="#Addsubtema" class="btn btn-info btn-icon-split">
+                                        <div data-toggle="tooltip" title="Agregar Subtema">
                                                          <span class="icon text-white-50">
                                                              <i class="far fa-edit">{{route('plan-subtemas.create',$subtema->$id_subtema)}}</i>
                                                          </span>
-                                                <span class="text">Agregar Subtema</span>
-                                            </div>
-                                        </a>
-                                    </div>
-                                </td>
-                            </tr>
-                            </tbody>
+                                            <span class="text">Agregar Subtema</span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                        </tbody>
                     </table>
                     <div class="accordion" id="accordionExample"  class="nav-link collapsed">
                         @foreach($datos_mat->temas($datos_mat->id_materia) as  $subtema)
@@ -166,5 +166,3 @@
 @include("plan-subtemas.edit")
 @include("plan-subtemas.create")
 @include("plan-unidades.edit")
-
-

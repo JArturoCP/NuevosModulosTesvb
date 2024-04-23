@@ -1,11 +1,11 @@
-@if(session("edit"))
-    @php $planEstrategia=session()->get("edit") @endphp
+@if(isset($planEstrategia))
     <div class="modal fade" id="open_modal_edit" role="dialog">
         <div class="modal-dialog">
             <!-- Modal content-->
-            <form method="POST"
-                  action="{{ route('plan-estrategias.update', $planEstrategia->id_estrategia) }}"
-                  role="form" enctype="multipart/form-data">
+            <form method="POST" action="{{ route('plan-estrategias.update', $planEstrategia) }}" role="form" enctype="multipart/form-data">
+
+            @method('PUT') <!-- Utilizamos el método PUT para indicar una solicitud de actualización -->
+                @csrf
                 <div class="modal-content">
                     <div class="modal-header">
                         <h4 class="modal-title">Modificar estrategias</h4>
@@ -20,25 +20,11 @@
                                             <span class="card-title">Actualizar Estrategias</span>
                                         </div>
                                         <div class="card-body">
-                                            @method('PATCH')
-                                            @csrf
                                             <div class="box box-info padding-1">
                                                 <div class="box-body">
                                                     <div class="form-group">
-                                                        {{ Form::label('id_tema_sesion') }}
-                                                        <input type="text" name="id_tema_sesion"
-                                                               class="form-control{{$errors->has('id_tema_sesion') ? ' is-invalid' : ''}}"
-                                                               placeholder="id_tema_sesion"
-                                                               value="{{$planEstrategia->id_tema_sesion}}">
-                                                        {!! $errors->first('id_tema_sesion', '<div class="invalid-feedback">:message</p>') !!}
-                                                    </div>
-                                                    <div class="form-group">
-                                                        {{ Form::label('estrategias') }}
-                                                        <input type="text" name="estrategias"
-                                                               class="form-control{{$errors->has('estrategias') ? ' is-invalid' : ''}}"
-                                                               placeholder="estrategias"
-                                                               value="{{$planEstrategia->estrategias}}">
-                                                        {!! $errors->first('estrategias', '<div class="invalid-feedback">:message</p>') !!}
+                                                        <label for="estrategias">Estrategias</label>
+                                                        <input type="text" name="estrategias" class="form-control" value="{{ $planEstrategia->estrategias }}">
                                                     </div>
                                                 </div>
                                             </div>

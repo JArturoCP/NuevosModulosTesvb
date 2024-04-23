@@ -13,13 +13,13 @@ class GnralEjesController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    function __construct()
+    /*function __construct()
     {
         $this->middleware('permission:Ver-Ejes|Crear-Ejes|Editar-Ejes|Borrar-Ejes',['only' => ['index']]);
         $this->middleware('permission:Crear-Ejes', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Ejes', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Ejes', ['only' => ['destroy']]);
-    }
+    }*/
     public function index()
     {
         $ejes = Plan_ejes::all();
@@ -70,8 +70,12 @@ class GnralEjesController extends Controller
     public function edit($id)
     {
         $ejes = Plan_ejes::find($id);
-        return view('ejes.edit',compact('ejes'));
+        if (!$ejes) {
+            return redirect()->route('ejes.index')->with('error', 'El eje no existe');
+        }
+        return view('ejes.edit', compact('ejes'));
     }
+
 
     /**
      * Update the specified resource in storage.

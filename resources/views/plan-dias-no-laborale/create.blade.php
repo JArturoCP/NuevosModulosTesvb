@@ -1,7 +1,5 @@
 <div class="modal fade" id="open_modal_laborale" role="dialog">
     <div class="modal-dialog">
-
-        <!-- Modal content-->
         <form method="POST" action="{{ route('plan-dias-no-laborale.store') }}"  role="form" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
@@ -17,9 +15,8 @@
                                             <div class="box-body">
                                                 <div class="form-group">
                                                     {{ Form::label('Selecciona día no laboral') }}
-                                                    <input type="date" class="datepicker" name="fecha" class="form-control{{$errors->has('fecha') ? ' is-invalid' : ''}}" placeholder="fecha">
-
-                                                    {!! $errors->first('fecha', '<div class="invalid-feedback">:message</p>') !!}
+                                                    <input type="text" name="fecha" class="form-control datepicker {{$errors->has('fecha') ? 'is-invalid' : ''}}" placeholder="Selecciona día no laboral
+                                                    {!! $errors->first('f_inicio', '<div class="invalid-feedback">:message</p>') !!}
                                                 </div>
                                                 <div class="form-group">
                                                     {{ Form::label('id_periodo', 'Periodo') }}
@@ -31,16 +28,23 @@
                                                 </div>
                                             </div>
                                         </div>
-                            </div>
+                                    </div>
+                                </div>
+                            </section>
                         </div>
-                    </section>
-                </div>
-                <div class="modal-footer">
-                    <button type="submit" class="btn btn-primary">Guardar</button>
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-
-                </div>
+                        <div class="modal-footer">
+                            <button type="submit" class="btn btn-primary">Guardar</button>
+                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        </div>
+                    </div>
+                </form>
             </div>
-        </form>
-    </div>
-</div>
+        </div>
+<script type="text/javascript">
+    $(document).ready(function (){
+        $('.datepicker').datepicker({
+            format: 'yyyy/mm/dd',
+            autoclose: true,
+        });
+    })
+</script>

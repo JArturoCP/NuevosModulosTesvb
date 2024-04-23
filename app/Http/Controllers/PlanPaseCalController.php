@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 
 use App\Models\GnralPeriodo;
 use App\Models\Plan_Pase_Cal;
-use App\Models\PlanDiasVacaciones;
 use Illuminate\Http\Request;
 
 class PlanPaseCalController extends Controller
@@ -68,10 +67,11 @@ class PlanPaseCalController extends Controller
     public function edit($id_pase)
     {
         $plan_Pase_Cal = Plan_Pase_Cal::find($id_pase);
-
         $periodos = GnralPeriodo::all();
-        return redirect()->back()->with('editCalificacion',$plan_Pase_Cal);
+
+        return view('pase_cal.edit', compact('plan_Pase_Cal', 'periodos'));
     }
+
 
     /**
      * Update the specified resource in storage.

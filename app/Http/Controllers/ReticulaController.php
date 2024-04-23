@@ -34,6 +34,7 @@ class ReticulaController extends Controller
 
         $materias = $materias->groupBy('descripcion');
 
+
         return view("reticulas.mostrar_materias", compact("materias"));
     }
     public function show()

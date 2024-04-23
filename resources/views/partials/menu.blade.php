@@ -15,7 +15,7 @@
     <div class="sidebar-heading">
         Catalogos
     </div>
-    {{--@can('Ver-Catalogo_Planeaciones')
+    @can('Ver-Catalogo_Planeaciones')
     <li class="nav-item">
         <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos"
            aria-expanded="true" aria-controls="collapseProductos">
@@ -39,7 +39,7 @@
                 @endcan
                 @can('Ver-Estrategias')
             <div class="bg-white py-2 collapse-inner rounded" style="text-align: center">
-                <a class="collapse-item" href="{{url('plan-estrategias')}}">Estrategias</a>
+                <a class="collapse-item" href="{{url('plan-estrategia')}}">Estrategias</a>
             </div>
                 @endcan
         </div>
@@ -78,7 +78,7 @@
         </div>
 
     </li>
-    @endcan --}}
+    @endcan
 
     @can('Ver-Catalogo-Investigaciones')
     <li class="nav-item">

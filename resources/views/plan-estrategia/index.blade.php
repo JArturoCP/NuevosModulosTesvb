@@ -12,10 +12,10 @@
                             <span id="card_title">
                                 {{ __('Estrategias') }}
                             </span>
-                            <button type="button" action="{{route('plan-estrategias.create')}}" data-toggle="modal"
-                                    data-target="#modal_estrategias" class="btn btn-success btn-rounded btn-icon">
-                                <i class="fas fa-plus-circle"></i>
+                            <button type="button" data-toggle="modal" data-target="#open_modal_estrategia" class="btn btn-secondary">
+                                <i data-toggle="tooltip" data-placement="top" title="Agregar Estrategia" class="fas fa-plus-circle"></i>
                             </button>
+
                         </div>
                     </div>
                     @if ($message = Session::get('success'))
@@ -41,19 +41,18 @@
                                         {{--<td>{{ $planEstrategia->id_tema_sesion }}</td>--}}
                                         <td>{{ $planEstrategia->estrategias }}</td>
                                         <td>
-                                            <form
-                                                action="{{ route('plan-estrategias.destroy',$planEstrategia->id_estrategia) }}"
-                                                method="POST">
+                                            <form action="{{ route('plan-estrategia.destroy', $planEstrategia->id_estrategia) }}" method="POST">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm"
-                                                        onclick="return confirm('seguro?')"><i
-                                                        class="fas fa-trash-alt"></i></button>
+                                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro de eliminar esta estrategia?')">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
                                             </form>
-                                            <a type="button"
-                                               style="margin-left:40px;margin-top:-56px;width:35px;height:32px;"
-                                               href="{{ route('plan-estrategias.edit',$planEstrategia->id_estrategia) }}"
-                                               class="btn btn-sm btn-success"><i class="far fa-edit"></i> </a>
+
+                                            <button type="button" data-toggle="modal" data-target="#open_modal_edit" class="btn btn-secondary">
+                                                <i data-toggle="tooltip" data-placement="top" title="Agregar Estrategia" class="far fa-edit"></i>
+                                            </button>
+
                                         </td>
                                     </tr>
                                 @endforeach
