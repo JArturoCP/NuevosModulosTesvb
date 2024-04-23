@@ -157,6 +157,10 @@ Route::group(['middleware' => ['web','auth']], function () {
 
     Route::resource('periodos-informes',Investigacion\InvPeriodoEnvioInfController::class);
 
+    //Route::resource('investigacion-generarpdf',Investigacion\InvGenerarPDFController::class);
+    Route::get('generarpdf/pdfinforme/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfinforme'])->name('generarpdf/pdfinforme');
+    Route::get('generarpdf/pdfevaluacion/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfevaluacion'])->name('generarpdf/pdfevaluacion');
+
 
     //Route::resource('investigacion/asignacion-evaluaciones', Investigacion\InvAsignarInformerController::class);
     //Route::get('investigacion/asignacion-evaluaciones', [AsignarInformeController::class, 'index'])->name('investigacion.asignacion-evaluaciones.index');

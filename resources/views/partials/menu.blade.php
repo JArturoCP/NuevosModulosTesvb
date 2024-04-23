@@ -97,7 +97,13 @@
             @endcan
         </div>
 
-
+        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
+            @can('Ver-Asignacion')
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item"  href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de <br>Protocolos</a>
+                </div>
+            @endcan
+        </div>
 
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Horas_Propuestas')
@@ -115,11 +121,12 @@
             </div>
             @endcan
         </div>
+
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Asignacion')
-            <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item"  href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de <br>Protocolos</a>
-            </div>
+            @can('Ver-Asignacion-Informe')
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.index') }}">Informes</a>
+                </div>
             @endcan
         </div>
 
@@ -128,14 +135,6 @@
             <div class="bg-white py-2 collapse-inner rounded">
                 <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.evaluacion') }}">Evaluación de <br>Informes</a>
             </div>
-            @endcan
-        </div>
-
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Asignacion-Informe')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.index') }}">Informes</a>
-                </div>
             @endcan
         </div>
 
@@ -150,8 +149,16 @@
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Periodo-Envio-Inf')
             <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{ route('periodos-informes.index') }}">Periodos <br>de informes</a>
+                <a class="collapse-item" href="{{ route('periodos-informes.index') }}">Fechas <br>de informes</a>
             </div>
+            @endcan
+        </div>
+
+        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
+            @can('Ver-Preguntas-Informe')
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" href="{{route('preguntas-informe.index')}}">Preguntas Informe</a>
+                </div>
             @endcan
         </div>
 
@@ -235,14 +242,6 @@
             @can('Ver-ProyectoConvenio')
                 <div class="bg-white py-2 collapse-inner rounded">
                     <a class="collapse-item" href="{{route('resumen-protocolos.index')}}">Resumen de protocolos</a>
-                </div>
-            @endcan
-        </div>
-
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Preguntas-Informe')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{route('preguntas-informe.index')}}">Preguntas Informe</a>
                 </div>
             @endcan
         </div>

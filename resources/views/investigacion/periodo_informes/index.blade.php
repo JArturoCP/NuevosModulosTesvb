@@ -18,7 +18,7 @@
         @include('investigacion.periodo_informes.create')
         <div class="col">
             <div class="card mt-5">
-                <h4 class="ml-5">Periodos de informes</h4>
+                <h4 class="ml-5">Fechas de informes</h4>
                 <div class="table-responsive">
                     @if($inv_periodo_envio_inf->isEmpty())
                         <div class="alert alert-info mt-2">

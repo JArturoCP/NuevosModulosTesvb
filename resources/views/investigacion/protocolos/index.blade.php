@@ -61,10 +61,164 @@
                         <i class="fas fa-plus-circle"></i> Agregar
                     </button>
                 </div>
+
+                {{--Protocolos captura--}}
                 <div class="row content-wrapper">
+                    {{--De aqui para abajo es lo que ya estaban antes de cambiar el formato de presentar la información de los protocolos
                     @foreach($proyectoCapura as $protocolo)
                         @include("investigacion.protocolos.protocolo")
                     @endforeach
+                    De aqui para arriba es lo que ya estaba antes de cambiar el formato de presentar la información de los protocolos--}}
+
+                    {{--De aqui para abajo es lo que agregué para cambiar el formato de presentar la información de los protocolos--}}
+                    @if($proyectoCaputuraCount!=0)
+                            <div class="row pt-5 justify-content-center">
+                                <table class="table table-bordered w-100">
+                                    <thead>
+                                    <tr>
+                                        <th class="text-center align-middle">Titulo</th>
+                                        <th class="text-center align-middle">Clave registo</th>
+                                        <th class="text-center align-middle">Linea</th>
+                                        <th class="text-center align-middle">Fecha inicio</th>
+                                        <th class="text-center align-middle">Fecha término</th>
+                                        <th class="text-center align-middle">Resumen</th>
+                                        <th class="text-center align-middle" style="max-width: 20%; min-width: 20%;">Acciones</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+
+                                    @foreach($proyectoCapura as $protocolo)
+                                        <tr>
+                                            <td>{{$protocolo->titulo}}</td>
+                                            <td>{{$protocolo->clave_registro}}</td>
+                                            <td>{{$protocolo->linea->descripcion_l}}</td>
+                                            <td>{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</td>
+                                            <td>{{date("j-m-Y",strtotime($protocolo->f_fin))}}</td>
+                                            <td>
+                                                <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenCap{{ $loop->index }}" title="Ver resumen"><h6>Ver resumen</h6></button>
+                                            </td>
+                                            <td>
+                                                <div class="row">
+                                                    @php $statusEdit=$protocolo->estado==1||$protocolo->estado==8?true:false @endphp
+
+                                                    <a href="#" data-toggle="modal"
+                                                       data-target="#modal-tarjeta-tecnica-{{$protocolo->id_protocolo}}"
+                                                       title="Tarjeta Técnica"
+                                                       class="btn btn-light position-relative" style="margin: 3px;">
+                                                        <i class="fas fa-tasks"></i>
+                                                    </a>
+                                                    @include("investigacion.protocolos.tarjeta-tecnica")
+
+                                                    <a href="#" data-toggle="modal"
+                                                       data-target="#modal-productos-esperados-{{$protocolo->id_protocolo}}"
+                                                       title="Productos esperados"
+                                                       class="btn btn-success position-relative" style="margin: 3px;">
+                                                        <i class="fas fa-bookmark text-light">
+                                                            @if($protocolo->productosEsperados->count() == 0)
+                                                                <span
+                                                                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                            @endif
+                                                        </i>
+                                                    </a>
+                                                    @include("investigacion.protocolos.productos-esperados")
+
+                                                    <a href="#" data-toggle="modal"
+                                                       data-target="#modal-investigadores-{{$protocolo->id_protocolo}}"
+                                                       title="Investigadores" class="btn btn-warning position-relative" style="margin: 3px;">
+                                                        <i class="fas fa-users text-light">
+                                                            @if($protocolo->investigadorestudiante->count() == 0 )
+                                                                <span
+                                                                    class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                            @endif
+                                                        </i>
+                                                    </a>
+                                                    @include("investigacion.protocolos.investigadores")
+
+                                                    @if($statusEdit)
+                                                        <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}"
+                                                           class="btn btn-primary position-relative" style="margin: 3px;">
+                                                            <i class="material-icons" title="Actividades"><i
+                                                                    class="fas fa-clipboard"></i>
+                                                                @if(!$protocolo->actividadesPorMesesRegistradas)
+                                                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                                @endif
+                                                            </i>
+                                                        </a>
+                                                    @endif
+
+                                                    <!--Componente documento-->
+                                                    <a class="" style="margin: 3px;">
+                                                        @include('investigacion.componentes.documentos',
+                                                            ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
+                                                                'propietario_id' => $protocolo->id_protocolo,
+                                                                'propietario_type' => 'App\Models\investigacion\InvProtocolo',
+                                                                'propietario' => $protocolo,
+                                                                'evaluacion' => true,
+                                                                'registro' => true])
+                                                    </a>
+                                                    <!--End componente documento-->
+
+                                                    @if($statusEdit)
+                                                        <a href="#" data-toggle="modal"
+                                                           data-target="#modal-edit-{{$protocolo->id_protocolo}}"
+                                                           title="Editar" class="btn btn-success position-relative" style="margin: 3px;"><i
+                                                                class="material-icons"><i
+                                                                    class="fas fa-edit"></i></i></a>
+                                                        @include("investigacion.protocolos.edit")
+                                                    @endif
+
+                                                    @if($statusEdit)
+                                                        <a class="" style="margin: 3px;">
+                                                            <form
+                                                                action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}"
+                                                                method="POST" class="eliminar-protocolo">
+                                                                @csrf
+                                                                @method('DELETE')
+                                                                <button type="submit" title="Eliminar"
+                                                                        class="btn btn-danger position-relative"><i class="fas fa-trash"></i>
+                                                                </button>
+                                                            </form>
+                                                        </a>
+                                                    @endif
+
+                                                    @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && ($protocolo->estado==1||$protocolo->estado==8))
+                                                        <a class="" style="margin: 3px;">
+                                                            <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">
+                                                                @csrf
+                                                                @method("patch")
+                                                                <button type="submit" class="btn btn-success position-relative" title="Enviar"><i class="fas fa-paper-plane"></i></button>
+                                                            </form>
+                                                        </a>
+                                                    @endif
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                            @foreach($proyectoCapura as $index => $protocolo )
+                                <div class="modal fade" id="modalresumenCap{{$index}}" tabindex="-1" role="dialog" aria-labelledby="modalresumenCapTitle{{$index}}" aria-hidden="true">
+                                    <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                                        <div class="modal-content">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title" id="modalresumenCapTitle{{ $index }}">Resumen</h5>
+                                                <button type="button" class="btn btn-dark ml-auto" data-dismiss="modal"><strong>x</strong></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <div class="container">
+                                                    {{$protocolo->resumen}}
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                    @endif
+                    {{--De aqui para arriba es lo que agregué para cambiar el formato de presentar la información de los protocolos--}}
                 </div>
             </div>
         @endif
@@ -72,36 +226,641 @@
             {{--Enviados--}}
             <div class="tab-pane container fade" id="tabEnviados">
                 <div class="row content-wrapper">
+                    {{--De aqui para abajo es lo que ya estaban antes de cambiar el formato de presentar la información de los protocolos
                     @foreach($proyectoEnviado as $protocolo)
                         @include("investigacion.protocolos.protocoloesEnviados")
                     @endforeach
+                    De aqui para arriba es lo que ya estaba antes de cambiar el formato de presentar la información de los protocolos--}}
+
+                    {{--De aqui para abajo es lo que agregué para cambiar el formato de presentar la información de los protocolos--}}
+                    @if($proyectoEnviado->count()!=0)
+                        <div class="row pt-5 justify-content-center">
+                            <table class="table table-bordered w-100">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center align-middle">Titulo</th>
+                                        <th class="text-center align-middle">Clave registo</th>
+                                        <th class="text-center align-middle">Linea</th>
+                                        <th class="text-center align-middle">Fecha inicio</th>
+                                        <th class="text-center align-middle">Fecha término</th>
+                                        <th class="text-center align-middle">Resumen</th>
+                                        <th class="text-center align-middle" style="max-width: 20%; min-width: 20%;">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    @foreach($proyectoEnviado as $protocolo)
+                                        <tr>
+                                            <td>{{$protocolo->titulo}}</td>
+                                            <td>{{$protocolo->clave_registro}}</td>
+                                            <td>{{$protocolo->linea->descripcion_l}}</td>
+                                            <td>{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</td>
+                                            <td>{{date("j-m-Y",strtotime($protocolo->f_fin))}}</td>
+                                            <td>
+                                                <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenEnv{{ $loop->index }}" title="Ver resumen"><h6>Ver resumen</h6></button>
+                                            </td>
+                                            <td>
+                                                @php $statusEdit=$protocolo->estado==1?true:false @endphp
+
+                                                <div class="justify-content-start row">
+                                                    <!--Botones-->
+                                                    <a href="#" data-toggle="modal"
+                                                       data-target="#modal-tarjeta-tecnica-{{$protocolo->id_protocolo}}"
+                                                       title="Tarjeta Técnica"
+                                                       class="btn btn-light position-relative mx-1">
+                                                        <i class="fas fa-tasks"></i>
+                                                    </a>
+                                                    @include("investigacion.protocolos.tarjeta-tecnica")
+
+                                                    <a href="#" data-toggle="modal"
+                                                       data-target="#modal-productos-esperados-{{$protocolo->id_protocolo}}"
+                                                       title="Productos esperados"
+                                                       class="btn btn-success position-relative mx-1">
+                                                        <i class="fas fa-bookmark text-light">
+                                                            @if($protocolo->productosEsperados->count() == 0)
+                                                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                            @endif
+                                                        </i>
+                                                    </a>
+                                                    @include("investigacion.protocolos.productos-esperados")
+
+                                                    <a href="#" data-toggle="modal"
+                                                       data-target="#modal-investigadores-{{$protocolo->id_protocolo}}"
+                                                       title="Investigadores" class="btn btn-warning position-relative mx-1">
+                                                        <i class="fas fa-users text-light">
+                                                            @if($protocolo->investigadorestudiante->count() == 0 )
+                                                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                            @endif
+                                                        </i>
+                                                    </a>
+                                                    @include("investigacion.protocolos.investigadores")
+
+                                                    @if($statusEdit)
+                                                        <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}"
+                                                           class="btn btn-primary position-relative">
+                                                            <i class="material-icons" title="Actividades"><i
+                                                                    class="fas fa-clipboard"></i>
+                                                                @if(!$protocolo->actividadesPorMesesRegistradas)
+                                                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                                @endif
+                                                            </i>
+                                                        </a>
+                                                    @endif
+
+                                                    <!--Componente documento-->
+                                                    @include('investigacion.componentes.documentos',
+                                                        ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
+                                                            'propietario_id' => $protocolo->id_protocolo,
+                                                            'propietario_type' => 'App\Models\investigacion\InvProtocolo',
+                                                            'propietario' => $protocolo,
+                                                            'evaluacion' => true,
+                                                            'registro' => true])
+                                                    <!--End componente documento-->
+
+                                                    @if($statusEdit)
+                                                        <a href="#" data-toggle="modal"
+                                                           data-target="#modal-edit-{{$protocolo->id_protocolo}}"
+                                                           title="Editar" class="btn btn-success mx-1"><i
+                                                                class="material-icons"><i
+                                                                    class="fas fa-edit"></i></i></a>
+                                                        @include("investigacion.protocolos.edit")
+                                                    @endif
+
+                                                    @if($statusEdit)
+                                                        <form
+                                                            action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}"
+                                                            method="POST" class="eliminar-protocolo">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit" title="Eliminar"
+                                                                    class="btn btn-danger mx-1"><i class="fas fa-trash"></i>
+                                                            </button>
+                                                        </form>
+                                                    @endif
+
+                                                    @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && $protocolo->estado==1)
+                                                        <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">
+                                                            @csrf
+                                                            @method("patch")
+                                                            <button type="submit" class="btn btn-success mx-1 mt-1" title="Enviar"><i class="fas fa-paper-plane"></i></button>
+                                                        </form>
+                                                    @endif
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                        @foreach($proyectoEnviado as $index => $protocolo )
+                            <div class="modal fade" id="modalresumenEnv{{$index}}" tabindex="-1" role="dialog" aria-labelledby="modalresumenEnvTitle{{$index}}" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="modalresumenEnv{{ $index }}">Resumen</h5>
+                                            <button type="button" class="btn btn-dark ml-auto" data-dismiss="modal"><strong>x</strong></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="container">
+                                                {{$protocolo->resumen}}
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    @endif
+                    {{--De aqui para arriba es lo que agregué para cambiar el formato de presentar la información de los protocolos--}}
                 </div>
             </div>
 
             {{--Aceptados--}}
             <div class="tab-pane container fade" id="tabAceptado">
                 <div class="row content-wrapper">
+                    {{--De aqui para abajo es lo que ya estaban antes de cambiar el formato de presentar la información de los protocolos
                     @foreach($proyectoAceptado as $protocolo)
                         @include("investigacion.protocolos.protocolosAceptados")
                     @endforeach
+                    De aqui para arriba es lo que ya estaba antes de cambiar el formato de presentar la información de los protocolos--}}
+
+                    {{--De aqui para abajo es lo que agregué para cambiar el formato de presentar la información de los protocolos--}}
+                    @if($proyectoAceptado->count()!=0)
+                        <div class="row pt-5 justify-content-center">
+                            <table class="table table-bordered w-100">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center align-middle">Titulo</th>
+                                        <th class="text-center align-middle">Clave registo</th>
+                                        <th class="text-center align-middle">Linea</th>
+                                        <th class="text-center align-middle">Fecha inicio</th>
+                                        <th class="text-center align-middle">Fecha término</th>
+                                        <th class="text-center align-middle">Resumen</th>
+                                        <th class="text-center align-middle" style="max-width: 20%; min-width: 20%;">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach($proyectoAceptado as $protocolo)
+                                        <tr>
+                                            <td>{{$protocolo->titulo}}</td>
+                                            <td>{{$protocolo->clave_registro}}</td>
+                                            <td>{{$protocolo->linea->descripcion_l}}</td>
+                                            <td>{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</td>
+                                            <td>{{date("j-m-Y",strtotime($protocolo->f_fin))}}</td>
+                                            <td>
+                                                <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenAce{{ $loop->index }}" title="Ver resumen"><h6>Ver resumen</h6></button>
+                                            </td>
+                                            <td>
+                                                @php $statusEdit=$protocolo->estado==1?true:false @endphp
+
+                                                <div class="justify-content-start row">
+                                                    <!--Botones-->
+                                                    <a href="#" data-toggle="modal"
+                                                       data-target="#modal-tarjeta-tecnica-{{$protocolo->id_protocolo}}"
+                                                       title="Tarjeta Técnica"
+                                                       class="btn btn-light position-relative mx-1">
+                                                        <i class="fas fa-tasks"></i>
+                                                    </a>
+                                                    @include("investigacion.protocolos.tarjeta-tecnica")
+
+                                                    <a href="#" data-toggle="modal"
+                                                       data-target="#modal-productos-esperados-{{$protocolo->id_protocolo}}"
+                                                       title="Productos esperados"
+                                                       class="btn btn-success position-relative mx-1">
+                                                        <i class="fas fa-bookmark text-light">
+                                                            @if($protocolo->productosEsperados->count() == 0)
+                                                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                            @endif
+                                                        </i>
+                                                    </a>
+                                                    @include("investigacion.protocolos.productos-esperados")
+
+                                                    <a href="#" data-toggle="modal"
+                                                       data-target="#modal-investigadores-{{$protocolo->id_protocolo}}"
+                                                       title="Investigadores" class="btn btn-warning position-relative mx-1">
+                                                        <i class="fas fa-users text-light">
+                                                            @if($protocolo->investigadorestudiante->count() == 0 )
+                                                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                            @endif
+                                                        </i>
+                                                    </a>
+                                                    @include("investigacion.protocolos.investigadores")
+
+                                                    @if($statusEdit)
+                                                        <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}"
+                                                           class="btn btn-primary position-relative">
+                                                            <i class="material-icons" title="Actividades"><i
+                                                                    class="fas fa-clipboard"></i>
+                                                                @if(!$protocolo->actividadesPorMesesRegistradas)
+                                                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                                @endif
+                                                            </i>
+                                                        </a>
+                                                    @endif
+
+                                                    <!--Componente documento-->
+                                                    @include('investigacion.componentes.documentos',
+                                                        ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
+                                                            'propietario_id' => $protocolo->id_protocolo,
+                                                            'propietario_type' => 'App\Models\investigacion\InvProtocolo',
+                                                            'propietario' => $protocolo,
+                                                            'evaluacion' => true,
+                                                            'registro' => true])
+                                                    <!--End componente documento-->
+
+                                                    @if($statusEdit)
+                                                        <a href="#" data-toggle="modal"
+                                                           data-target="#modal-edit-{{$protocolo->id_protocolo}}"
+                                                           title="Editar" class="btn btn-success mx-1"><i
+                                                                class="material-icons"><i
+                                                                    class="fas fa-edit"></i></i></a>
+                                                        @include("investigacion.protocolos.edit")
+                                                    @endif
+
+                                                    @if($statusEdit)
+                                                        <form
+                                                            action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}"
+                                                            method="POST" class="eliminar-protocolo">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit" title="Eliminar"
+                                                                    class="btn btn-danger mx-1"><i class="fas fa-trash"></i>
+                                                            </button>
+                                                        </form>
+                                                    @endif
+
+                                                    @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && $protocolo->estado==1)
+                                                        <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">
+                                                            @csrf
+                                                            @method("patch")
+                                                            <button type="submit" class="btn btn-success mx-1 mt-1" title="Enviar"><i class="fas fa-paper-plane"></i></button>
+                                                        </form>
+                                                    @endif
+
+                                                    {{--@can('Ver-Informe')--}}
+                                                    @if($inv_periodo_envio_inf && $protocolo->informe_ok == 0 && $protocolo->estado == 5)
+                                                        <a class="btn btn-success mt-1 ml-1" title="Realizar informe" href="{{url("investigacion-jd-informe",$protocolo->id_protocolo)}}">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard2-plus-fill" viewBox="0 0 16 16">
+                                                                <path d="M10 .5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5.5.5 0 0 1-.5.5.5.5 0 0 0-.5.5V2a.5.5 0 0 0 .5.5h5A.5.5 0 0 0 11 2v-.5a.5.5 0 0 0-.5-.5.5.5 0 0 1-.5-.5"/>
+                                                                <path d="M4.085 1H3.5A1.5 1.5 0 0 0 2 2.5v12A1.5 1.5 0 0 0 3.5 16h9a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 12.5 1h-.585q.084.236.085.5V2a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 4 2v-.5q.001-.264.085-.5M8.5 6.5V8H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V9H6a.5.5 0 0 1 0-1h1.5V6.5a.5.5 0 0 1 1 0"/>
+                                                            </svg>
+                                                        </a>
+                                                    @endif
+                                                    {{--@endcan--}}
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                        @foreach($proyectoAceptado as $index => $protocolo )
+                            <div class="modal fade" id="modalresumenAce{{$index}}" tabindex="-1" role="dialog" aria-labelledby="modalresumenAceTitle{{$index}}" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="modalresumenAce{{ $index }}">Resumen</h5>
+                                            <button type="button" class="btn btn-dark ml-auto" data-dismiss="modal"><strong>x</strong></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="container">
+                                                {{$protocolo->resumen}}
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    @endif
+                    {{--De aqui para arriba es lo que agregué para cambiar el formato de presentar la información de los protocolos--}}
                 </div>
             </div>
 
             {{--Rechazados--}}
             <div class="tab-pane container fade" id="tabRechazado">
                 <div class="row content-wrapper">
+                    {{--De aqui para abajo es lo que ya estaban antes de cambiar el formato de presentar la información de los protocolos
                     @foreach($proyectoRechazado as $protocolo)
                         @include("investigacion.protocolos.protocolosAceptados")
                     @endforeach
+                    De aqui para arriba es lo que ya estaba antes de cambiar el formato de presentar la información de los protocolos--}}
+
+                    {{--De aqui para abajo es lo que agregué para cambiar el formato de presentar la información de los protocolos--}}
+                    @if($proyectoRechazado->count()!=0)
+                        <div class="row pt-5 justify-content-center">
+                            <table class="table table-bordered w-100">
+                                <thead>
+                                <tr>
+                                    <th class="text-center align-middle">Titulo</th>
+                                    <th class="text-center align-middle">Clave registo</th>
+                                    <th class="text-center align-middle">Linea</th>
+                                    <th class="text-center align-middle">Fecha inicio</th>
+                                    <th class="text-center align-middle">Fecha término</th>
+                                    <th class="text-center align-middle">Resumen</th>
+                                    <th class="text-center align-middle" style="max-width: 20%; min-width: 20%;">Acciones</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($proyectoRechazado as $protocolo)
+                                    <tr>
+                                        <td>{{$protocolo->titulo}}</td>
+                                        <td>{{$protocolo->clave_registro}}</td>
+                                        <td>{{$protocolo->linea->descripcion_l}}</td>
+                                        <td>{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</td>
+                                        <td>{{date("j-m-Y",strtotime($protocolo->f_fin))}}</td>
+                                        <td>
+                                            <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenRec{{ $loop->index }}" title="Ver resumen"><h6>Ver resumen</h6></button>
+                                        </td>
+                                        <td>
+                                            @php $statusEdit=$protocolo->estado==1?true:false @endphp
+
+                                            <div class="justify-content-start row">
+                                                <!--Botones-->
+                                                <a href="#" data-toggle="modal"
+                                                   data-target="#modal-tarjeta-tecnica-{{$protocolo->id_protocolo}}"
+                                                   title="Tarjeta Técnica"
+                                                   class="btn btn-light position-relative mx-1">
+                                                    <i class="fas fa-tasks"></i>
+                                                </a>
+                                                @include("investigacion.protocolos.tarjeta-tecnica")
+
+                                                <a href="#" data-toggle="modal"
+                                                   data-target="#modal-productos-esperados-{{$protocolo->id_protocolo}}"
+                                                   title="Productos esperados"
+                                                   class="btn btn-success position-relative mx-1">
+                                                    <i class="fas fa-bookmark text-light">
+                                                        @if($protocolo->productosEsperados->count() == 0)
+                                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                        @endif
+                                                    </i>
+                                                </a>
+                                                @include("investigacion.protocolos.productos-esperados")
+
+                                                <a href="#" data-toggle="modal"
+                                                   data-target="#modal-investigadores-{{$protocolo->id_protocolo}}"
+                                                   title="Investigadores" class="btn btn-warning position-relative mx-1">
+                                                    <i class="fas fa-users text-light">
+                                                        @if($protocolo->investigadorestudiante->count() == 0 )
+                                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                        @endif
+                                                    </i>
+                                                </a>
+                                                @include("investigacion.protocolos.investigadores")
+
+                                                @if($statusEdit)
+                                                    <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}"
+                                                       class="btn btn-primary position-relative">
+                                                        <i class="material-icons" title="Actividades"><i
+                                                                class="fas fa-clipboard"></i>
+                                                            @if(!$protocolo->actividadesPorMesesRegistradas)
+                                                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                            @endif
+                                                        </i>
+                                                    </a>
+                                                @endif
+
+                                                <!--Componente documento-->
+                                                @include('investigacion.componentes.documentos',
+                                                    ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
+                                                        'propietario_id' => $protocolo->id_protocolo,
+                                                        'propietario_type' => 'App\Models\investigacion\InvProtocolo',
+                                                        'propietario' => $protocolo,
+                                                        'evaluacion' => true,
+                                                        'registro' => true])
+                                                <!--End componente documento-->
+
+                                                @if($statusEdit)
+                                                    <a href="#" data-toggle="modal"
+                                                       data-target="#modal-edit-{{$protocolo->id_protocolo}}"
+                                                       title="Editar" class="btn btn-success mx-1"><i
+                                                            class="material-icons"><i
+                                                                class="fas fa-edit"></i></i></a>
+                                                    @include("investigacion.protocolos.edit")
+                                                @endif
+
+                                                @if($statusEdit)
+                                                    <form
+                                                        action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}"
+                                                        method="POST" class="eliminar-protocolo">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" title="Eliminar"
+                                                                class="btn btn-danger mx-1"><i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                @endif
+
+                                                @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && $protocolo->estado==1)
+                                                    <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">
+                                                        @csrf
+                                                        @method("patch")
+                                                        <button type="submit" class="btn btn-success mx-1 mt-1" title="Enviar"><i class="fas fa-paper-plane"></i></button>
+                                                    </form>
+                                                @endif
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                        @foreach($proyectoRechazado as $index => $protocolo )
+                            <div class="modal fade" id="modalresumenRec{{$index}}" tabindex="-1" role="dialog" aria-labelledby="modalresumenRecTitle{{$index}}" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="modalresumenRec{{ $index }}">Resumen</h5>
+                                            <button type="button" class="btn btn-dark ml-auto" data-dismiss="modal"><strong>x</strong></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="container">
+                                                {{$protocolo->resumen}}
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    @endif
+                    {{--De aqui para arriba es lo que agregué para cambiar el formato de presentar la información de los protocolos--}}
                 </div>
             </div>
 
             {{--AceptadoConCambios--}}
             <div class="tab-pane container fade" id="tabAceptadoconCambios">
                 <div class="row content-wrapper">
+                    {{--De aqui para abajo es lo que ya estaban antes de cambiar el formato de presentar la información de los protocolos
                     @foreach($proyectoAceptadoconCambios as $protocolo)
                         @include("investigacion.protocolos.protocoloAceptadosCambios")
                     @endforeach
+                    De aqui para arriba es lo que ya estaba antes de cambiar el formato de presentar la información de los protocolos--}}
+
+                    {{--De aqui para abajo es lo que agregué para cambiar el formato de presentar la información de los protocolos--}}
+                    @if($proyectoAceptadoconCambios->count()!=0)
+                        <div class="row pt-5 justify-content-center">
+                            <table class="table table-bordered w-100">
+                                <thead>
+                                <tr>
+                                    <th class="text-center align-middle">Titulo</th>
+                                    <th class="text-center align-middle">Clave registo</th>
+                                    <th class="text-center align-middle">Linea</th>
+                                    <th class="text-center align-middle">Fecha inicio</th>
+                                    <th class="text-center align-middle">Fecha término</th>
+                                    <th class="text-center align-middle">Resumen</th>
+                                    <th class="text-center align-middle" style="max-width: 20%; min-width: 20%;">Acciones</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($proyectoAceptadoconCambios as $protocolo)
+                                    <tr>
+                                        <td>{{$protocolo->titulo}}</td>
+                                        <td>{{$protocolo->clave_registro}}</td>
+                                        <td>{{$protocolo->linea->descripcion_l}}</td>
+                                        <td>{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</td>
+                                        <td>{{date("j-m-Y",strtotime($protocolo->f_fin))}}</td>
+                                        <td>
+                                            <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenAceC{{ $loop->index }}" title="Ver resumen"><h6>Ver resumen</h6></button>
+                                        </td>
+                                        <td>
+                                            @php $statusEdit=$protocolo->estado==1||$protocolo->estado==8?true:false @endphp
+
+                                            <div class="justify-content-start row">
+                                                <!--Botones-->
+                                                <a href="#" data-toggle="modal"
+                                                   data-target="#modal-tarjeta-tecnica-{{$protocolo->id_protocolo}}"
+                                                   title="Tarjeta Técnica"
+                                                   class="btn btn-light position-relative">
+                                                    <i class="fas fa-tasks"></i>
+                                                </a>
+
+                                                <a href="#" data-toggle="modal"
+                                                   data-target="#modal-productos-esperados-{{$protocolo->id_protocolo}}"
+                                                   title="Productos esperados"
+                                                   class="btn btn-success position-relative mx-1">
+                                                    <i class="fas fa-bookmark text-light">
+                                                        @if($protocolo->productosEsperados->count() == 0)
+                                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                        @endif
+                                                    </i>
+                                                </a>
+                                                @include("investigacion.protocolos.productos-esperados")
+
+                                                <a href="#" data-toggle="modal"
+                                                   data-target="#modal-investigadores-{{$protocolo->id_protocolo}}"
+                                                   title="Investigadores" class="btn btn-warning position-relative mx-1">
+                                                    <i class="fas fa-users text-light">
+                                                        @if($protocolo->investigadorestudiante->count() == 0 )
+                                                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                        @endif
+                                                    </i>
+                                                </a>
+                                                @include("investigacion.protocolos.investigadores")
+
+                                                @if($statusEdit)
+                                                    <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}"
+                                                       class="btn btn-primary position-relative">
+                                                        <i class="material-icons" title="Actividades"><i
+                                                                class="fas fa-clipboard"></i>
+                                                            @if(!$protocolo->actividadesPorMesesRegistradas)
+                                                                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                            @endif
+                                                        </i>
+                                                    </a>
+                                                @endif
+
+                                                <!--Componente documento-->
+                                                @include('investigacion.componentes.documentos',
+                                                    ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
+                                                        'propietario_id' => $protocolo->id_protocolo,
+                                                        'propietario_type' => 'App\Models\investigacion\InvProtocolo',
+                                                        'propietario' => $protocolo,
+                                                        'evaluacion' => true,
+                                                        'registro' => true])
+                                                <!--End componente documento-->
+
+                                                @if($statusEdit)
+                                                    <a href="#" data-toggle="modal"
+                                                       data-target="#modal-edit-{{$protocolo->id_protocolo}}"
+                                                       title="Editar" class="btn btn-success mt-1 mr-1"><i
+                                                            class="material-icons"><i
+                                                                class="fas fa-edit"></i></i></a>
+                                                    @include("investigacion.protocolos.edit")
+                                                @endif
+
+                                                @if($statusEdit)
+                                                    <form
+                                                        action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}"
+                                                        method="POST" class="eliminar-protocolo">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="submit" title="Eliminar"
+                                                                class="btn btn-danger mt-1"><i class="fas fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                @endif
+
+                                                @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && $protocolo->estado==1)
+                                                    <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">
+                                                        @csrf
+                                                        @method("patch")
+                                                        <button type="submit" class="btn btn-success mx-1 mt-1" title="Enviar"><i class="fas fa-paper-plane"></i></button>
+                                                    </form>
+                                                @endif
+
+                                                @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && ($protocolo->estado==1||$protocolo->estado==8))
+                                                    <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">
+                                                        @csrf
+                                                        @method("patch")
+                                                        <button type="submit" class="btn btn-success mx-1 mt-1" title="Enviar"><i class="fas fa-paper-plane"></i></button>
+                                                    </form>
+                                                @endif
+
+                                                @if($protocolo->estado==8)
+                                                    <a href="#" data-toggle="modal"
+                                                       data-target="#modal-resumen-resultados-{{$protocolo->id_protocolo}}"
+                                                       title="Comentarios"
+                                                       class="btn btn-warning position-relative mx-1">
+                                                        <i class="far fa-comment-dots"></i>
+                                                    </a>
+                                                    @include("investigacion.resultados.resume_resultados")
+                                                @endif
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                        @foreach($proyectoAceptadoconCambios as $index => $protocolo )
+                            <div class="modal fade" id="modalresumenAceC{{$index}}" tabindex="-1" role="dialog" aria-labelledby="modalresumenAceCTitle{{$index}}" aria-hidden="true">
+                                <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                                    <div class="modal-content">
+                                        <div class="modal-header">
+                                            <h5 class="modal-title" id="modalresumenAceC{{ $index }}">Resumen</h5>
+                                            <button type="button" class="btn btn-dark ml-auto" data-dismiss="modal"><strong>x</strong></button>
+                                        </div>
+                                        <div class="modal-body">
+                                            <div class="container">
+                                                {{$protocolo->resumen}}
+                                            </div>
+                                        </div>
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    @endif
+                    {{--De aqui para arriba es lo que agregué para cambiar el formato de presentar la información de los protocolos--}}
                 </div>
             </div>
 

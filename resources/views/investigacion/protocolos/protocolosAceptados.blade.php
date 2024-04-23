@@ -120,12 +120,11 @@
                         @csrf
                         @method("patch")
                         <button type="submit" class="btn btn-success mx-1 mt-1" title="Enviar"><i class="fas fa-paper-plane"></i></button>
-
                     </form>
                 @endif
 
                 {{--@can('Ver-Informe')--}}
-                    @if($inv_periodo_envio_inf && $protocolo->informe_ok == 0 )
+                    @if($inv_periodo_envio_inf && $protocolo->informe_ok == 0 && $protocolo->estado == 5)
                         <a class="btn btn-success" title="Realizar informe" href="{{url("investigacion-jd-informe",$protocolo->id_protocolo)}}">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard2-plus-fill" viewBox="0 0 16 16">
                                 <path d="M10 .5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5.5.5 0 0 1-.5.5.5.5 0 0 0-.5.5V2a.5.5 0 0 0 .5.5h5A.5.5 0 0 0 11 2v-.5a.5.5 0 0 0-.5-.5.5.5 0 0 1-.5-.5"/>
@@ -134,13 +133,6 @@
                         </a>
                     @endif
                 {{--@endcan--}}
-
-
-    {{--                <a class="btn btn-success" title="Seguimientos" href="{{url("seguimiento-protocolo",$protocolo->id_protocolo)}}">
-
-                    <i class="fas fa-arrow-circle-right"></i>
-                </a>
---}}
             </div>
         </div>
     </div>

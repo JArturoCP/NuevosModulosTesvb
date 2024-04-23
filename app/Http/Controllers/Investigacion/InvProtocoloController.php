@@ -50,7 +50,7 @@ class InvProtocoloController extends Controller
 
 
 
-    public function index()
+    public function index(Request $request)
     {
 
         $datosLineas = InvLinea::join("gnral_carreras",'gnral_carreras.id_carrera','inv_lineas.id_carrera')
@@ -73,6 +73,15 @@ class InvProtocoloController extends Controller
             ->orWhere("estado",8)
             ->select("inv_protocolos.*")
             ->get();
+
+        $proyectoCaputuraCount= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+            ->join("users","inv_investigadores.id_usuario","users.id")
+            ->where("users.id",auth()->user()->id)
+            ->where("estado",1)
+            ->orWhere("estado",8)
+            ->select("inv_protocolos.*")
+            ->count();
+        //dd($proyectoCaputuraCount);
 
         $proyectoEnviado= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
             ->join("users","inv_investigadores.id_usuario","users.id")
@@ -200,7 +209,6 @@ class InvProtocoloController extends Controller
                     return $proyecto['informe_ok'] = $informe_key;
         });
 
-
         //dd($informe_realizado);
 
         return view('investigacion.protocolos.index',
@@ -219,6 +227,7 @@ class InvProtocoloController extends Controller
                 'productos_esperados' => $productos_esperados,
                 'instituciones'=>$instituciones,
                 'convocatorias' => $convocatorias,
+                'proyectoCaputuraCount' =>$proyectoCaputuraCount,
             ],compact("datesEnd","datesStart",'convocatoria','inv_periodo_envio_inf'));
 
     }
