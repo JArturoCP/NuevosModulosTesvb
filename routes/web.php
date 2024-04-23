@@ -168,7 +168,7 @@ Route::group(['middleware' => ['web','auth']], function () {
 
     Route::resource('investigacion-resultados-informe', Investigacion\InvResultadoInformeController::class);
     //Route::get('investigacion/seguimientos/resultado', 'Investigacion\InvResultadoInformeController@index')->name('investigacion.seguimientos.resultado');
-
+    Route::get('/investigacion/seguimientos/resultado', 'InvResultadoInformeController@index')->name('investigacion.seguimientos.resultado');
 });
 
 

@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers\Investigacion;
 
-use App\Http\Controllers\PDF\PDF;
+//use App\Http\Controllers\PDF\PDF;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\PDF\PDF116Controller;
 use App\Models\investigacion\InvInforme;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rules\In;
@@ -26,7 +27,7 @@ class InvGenerarPDFController extends Controller
             ->join("inv_actividades","inv_seguimiento_act.id_actividad","=","inv_actividades.id_actividad")
             ->where("inv_informes.id_informe",$id)
             ->select("inv_informes.id_informe","inv_seguimiento_act.id_seguimiento_act","inv_actividades.id_actividad"
-                ,"inv_actividades.descripcion","inv_seguimiento_act.cantidad_lograda","inv_seguimiento_act.documento")
+                ,"inv_actividades.descripcion","inv_actividades.etiqueta","inv_seguimiento_act.cantidad_lograda")
             ->get();
 
         $metas=InvInforme::join("inv_seguimiento_metas","inv_informes.id_informe","=","inv_seguimiento_metas.id_informe")
@@ -36,8 +37,10 @@ class InvGenerarPDFController extends Controller
             ->select("inv_informes.id_informe","inv_seguimiento_metas.id_seguimiento_metas","inv_protprod.id_protprod","inv_productose.id_productose"
                 ,"inv_productose.descripcion_pe","inv_seguimiento_metas.cantidad_lograda","inv_seguimiento_metas.documento")
             ->get();
+        //dd($metas->all());
 
-        $protocolo=InvInforme::join("inv_protocolos","inv_informes.id_protocolo","=","inv_protocolos.id_protocolo")
+
+        $protocolos=InvInforme::join("inv_protocolos","inv_informes.id_protocolo","=","inv_protocolos.id_protocolo")
             ->join("inv_investigadores","inv_protocolos.id_investigador","=","inv_investigadores.id_investigador")
             ->join("users", "inv_investigadores.id_usuario", "=", "users.id")
             ->join("inv_lineas","inv_protocolos.id_linea","=","inv_lineas.id_linea")
@@ -59,35 +62,205 @@ class InvGenerarPDFController extends Controller
             ->join("users","inv_investigador_estudiante.id_usuario","=","users.id")
             ->where("inv_informes.id_informe",$id)
             ->get();
-        //dd($inv_colaboradores->all());
+        //dd($datos_informe->all());
 
-        //Titulo
-        $pdf = new PDF('P','mm','A4');
+       //Titulo
+        $pdf = new PDF116Controller('P','mm','A4');
+        //$pdf = new PDF116('P','mm','A4');
         $pdf->AddPage();
         $pdf->SetFont('Arial', 'B', 7.5);
 
+        //El ancho mide 190
+        //El alto mide 270 maso
+        //Establecer Y en cualquier valor: $pdf->SetY(270);
+
         $pdf->Ln(5);
+        //Fecha de elaboración
+        foreach($datos_informe as $dato_informe) {
+            $pdf->Cell(63.3, 5, utf8_decode(''), 0, 0, 'R');
+            $pdf->Cell(63.3, 5, utf8_decode('Fecha de elaboración:'), 0, 0, 'C');
+            $pdf->Cell(10.4, 5, utf8_decode(''), 0, 0, 'R');
+            $pdf->Cell(10.4, 5, utf8_decode(\Carbon\Carbon::parse($dato_informe->fecha_elaboracion)->format('d')), 1, 0, 'R');
+            $pdf->Cell(10.4, 5, utf8_decode(''), 0, 0, 'R');
+            $pdf->Cell(10.4, 5, utf8_decode(\Carbon\Carbon::parse($dato_informe->fecha_elaboracion)->format('m')), 1, 0, 'R');
+            $pdf->Cell(10.4, 5, utf8_decode(''), 0, 0, 'R');
+            $pdf->Cell(10.4, 5, utf8_decode(\Carbon\Carbon::parse($dato_informe->fecha_elaboracion)->format('Y')), 1, 1, 'R');
 
-        //Info
-        $pdf->SetFont('Arial', '', 7.5);
-        $x=$pdf->GetX()+50;
-        $y=$pdf->GetY();
-        $pdf->MultiCell(50,5,utf8_decode("Lorem ipsum dolor sit amet, consectetur adipisicing elit. Ab adipisci aliquid architecto beatae commodi dignissimos dolorum fuga iusto officia omnis praesentium quas quasi repellat similique, voluptas. Iste praesentium reiciendis vitae."),1,'C');
-        //$y=$pdf->GetY();
+            $pdf->Cell(126.6, 5, utf8_decode(''), 0, 0, 'R');
+            $pdf->Cell(21.1, 5, utf8_decode('DÍA'), 0, 0, 'R');
+            $pdf->Cell(21.1, 5, utf8_decode('MES'), 0, 0, 'R');
+            $pdf->Cell(21.1, 5, utf8_decode('AÑO'), 0, 1, 'R');
+        }
 
-        //  $pdf->SetY($y);
-        $pdf->SetX($x);
+        //Institución
+        $pdf->Ln(8);
+        $pdf->Cell(0, 8, utf8_decode('Institución: Tecnológico de Estudios Superiores de Valle de Bravo'), 1, 1, 'L');
+        $pdf->Ln(8);
+        $pdf->SetFillColor(163,163,163);
 
-        $pdf->Cell(100,5,utf8_decode("Fecha de elaboración"),1,0,'C');
-        $pdf->ln();
-        $pdf->Cell(100,5,utf8_decode("Fecha de elaboración"),1,1,'C');
+        //Protocolo datos
+        foreach ($protocolos as $protocolo) {
+            $pdf->Cell(95, 8, utf8_decode('Responsable del proyecto: '), 'TL', 0, 'L');
+            $pdf->Cell(95, 8, utf8_decode('Titulo: '), 'TRL', 1, 'L');
 
-        $pdf->Cell(10,5,"np",1,1,'C');
-        for($i=1; $i<10; $i++)
-            $pdf->Cell(10,5,$i,1,1,'C');
+            $pdf->Cell(95, 6, utf8_decode($protocolo->name),'L',0,'L');
+            $gety=$pdf->getY();
+            $pdf->MultiCell(95, 6, utf8_decode($protocolo->titulo), 'LR', 'L');
+            $set2=$pdf->getY()-$gety;
+            if($pdf->getY() > $set2) {
+                $pdf->setXY(10,$gety);
+                $pdf->Cell(95, 12, utf8_decode(''), 'L', 0, 'L');
+                $pdf->Cell(95, 12, utf8_decode(''), 'LR', 1, 'L');
+            }
+
+            $pdf->Cell(95, 8, utf8_decode('Correo electrónico: '.$protocolo->email), 'BL', 0, 'L');
+            $pdf->Cell(95, 8, utf8_decode('Linea de investigación: '.$protocolo->clave_linea), 'BRL', 1, 'L');
+
+            $pdf->Cell(95, 8, utf8_decode('Clave de registro: '), 'L', 0, 'L');
+            $pdf->Cell(95, 8, utf8_decode('Vigencia: '), 'LR', 1, 'L');
+            $pdf->Cell(95, 8, utf8_decode($protocolo->clave_registro), 'BL', 0, 'C');
+            $pdf->Cell(95, 8, utf8_decode('De '.\Carbon\Carbon::parse($protocolo->f_inicio)->format('d-m-Y').' Hasta '.\Carbon\Carbon::parse($protocolo->f_fin)->format('d-m-Y')), 'BRL', 1, 'C');
+        }
+        foreach($datos_informe as $dato_informe) {
+            $pdf->Cell(95, 8, utf8_decode('Tipo de informe: '), 'L', 0, 'L');
+            $pdf->Cell(95, 8, utf8_decode('Periodo de informe: '), 'LR', 1, 'L');
+            $pdf->Cell(95, 8, utf8_decode($dato_informe->descripcion), 'BL', 0, 'C');
+            $pdf->Cell(95, 8, utf8_decode('De '.\Carbon\Carbon::parse($dato_informe->periodo_inicio)->format('d-m-Y').' Hasta '.\Carbon\Carbon::parse($dato_informe->periodo_fin)->format('d-m-Y')), 'BRL', 1, 'C');
+        }
+
+        //Metas datos
+        $pdf->Ln(8);
+        $pdf->Cell(93,8, utf8_decode('Metas:'), 1, 0, 'C',true);
+        $this->funcionencabezado($pdf);
+        //dd($metas);
+        if ($metas->isEmpty()) {
+            $pdf->Cell(190, 8, utf8_decode('Sin metas registradas en este periodo'), 1, 1, 'C');
+        }
+        else{
+            foreach ($metas as $meta) {
+                $setY=$pdf->getY();
+                $pdf->MultiCell(93, 7, utf8_decode($meta->descripcion_pe), 1, 0,);
+                $set2=$pdf->getY()-$setY;
+                $pdf->setXY(103,$setY);
+                $pdf->Cell(29, $set2, utf8_decode('1'), 1, 0, 'C');
+                $pdf->Cell(28, $set2, utf8_decode($meta->cantidad_lograda), 1, 0, 'C');
+                $pdf->Cell(40, $set2, utf8_decode('Pdf cargado en el sistema'), 1, 1, 'C');
+            }
+        }
+
+        //Actividades datos
+        $pdf->Ln(8);
+        $pdf->Cell(93, 8, utf8_decode('Actividades programadas:'), 1, 0, 'C',true);
+        $this->funcionencabezado($pdf);
+
+        //Ver cual de las dos cadenas llega primero a su limite para agregarle espacios en blanco a la que no y asi aumente su tamaño
+
+        foreach ($actividades as $actividad) {
+
+            $actividad->descripcion = str_replace(array("\r", "\n"), '', $actividad->descripcion); // Quitar saltos de linea que contiene la cadena
+            $longDesc = strlen($actividad->descripcion);     //66,70,65,75
+            $longEtiq = strlen($actividad->etiqueta);        //23,20,27,26,30
+
+            if($longDesc > 62 && $longDesc < 130){
+                $actividad->etiqueta.=" "; $actividad->etiqueta = substr_replace($actividad->etiqueta, "\n", $longEtiq, 0);
+            }
+            elseif($longEtiq > 27 && $longEtiq < 50){
+                $actividad->descripcion.=" "; $actividad->descripcion = substr_replace($actividad->descripcion, "\n", $longDesc, 0);
+            }
+            if($longDesc > 131 && $longDesc < 200){
+                $actividad->etiqueta.=" "; $actividad->etiqueta = substr_replace($actividad->etiqueta, "\n \n", $longEtiq, 0);
+            }
+            elseif($longEtiq > 51 && $longEtiq < 83){
+                $actividad->descripcion.=" "; $actividad->descripcion = substr_replace($actividad->descripcion, "\n \n", $longDesc, 0);
+            }
+            if($longDesc > 201 && $longDesc < 260){
+                $actividad->etiqueta.=" "; $actividad->etiqueta = substr_replace($actividad->etiqueta, "\n \n", $longEtiq, 0);
+            }
+            elseif($longEtiq > 84 && $longEtiq < 110){
+                $actividad->descripcion.=" "; $actividad->descripcion = substr_replace($actividad->descripcion, "\n \n \n", $longDesc, 0);
+            }
+            if($longDesc > 261 && $longDesc < 338){
+                $actividad->etiqueta.=" "; $actividad->etiqueta = substr_replace($actividad->etiqueta, "\n \n \n \n", $longEtiq, 0);
+            }
+            elseif($longEtiq > 110 && $longEtiq < 137){
+                $actividad->descripcion.=" "; $actividad->descripcion = substr_replace($actividad->descripcion, "\n \n \n \n", $longDesc, 0);
+            }
+
+            $setY=$pdf->getY();
+            $pdf->MultiCell(93, 6, utf8_decode($actividad->descripcion), 1, 'L');
+            $setY=$pdf->getY()-$setY;   //Obtengo la posisicion de Y y le resto el alto de la multicell para que la siguiente cell se posicione en la altura donde inicia el multicell
+            $setY2=$pdf->getY();    //Obtengo la posicion de Y actual(Justo cuando termina el primer multicell)
+            //dd($setY2);
+            $pdf->setXY(103,$pdf->getY()-$setY);
+                        //Pensé en colocar el valor de setY2 ya que contiene el alto de la multicell pero se va bien lejos xd, no entiendo porque sety no
+            $pdf->Cell(29, $setY, utf8_decode('1'), 1, 0, 'C');
+            $pdf->Cell(28, $setY, utf8_decode($actividad->cantidad_lograda), 1, 0, 'C');
+                //En este multicell no puedo colocar $sety debido a que toma el valor como una sola celda pero en realidad hace dos celdas
+            $pdf->MultiCell(40, 6, utf8_decode($actividad->etiqueta), 1, 1);
+            $setY=$pdf->getY();     //Obtengo la posicion de Y actual(Justo cuando termina el segundo multicell)
+
+            $pdf->setXY(10,$setY2 > $setY ? $setY2 : $setY);        //Establezco la posicion de Y tomando el valor maximmo de los dos multicell
+        }
+
+        //Observación informe
+        $pdf->Ln(8);
+        $setY=$pdf->getY();
+        $pdf->Cell(0, 8, utf8_decode('Observaciones:'), 1, 1, 'C',true);
+        foreach ($datos_informe as $dato_informe) {
+            $pdf->MultiCell(0, 7, utf8_decode($dato_informe->observaciones), 1, 'C');
+        }
+        /*$setY2=$pdf->getY();
+        dd($setY2);
+        /*if(($setY2-$setY)>(276-$setY))
+            $pdf->Cell(0, 8, utf8_decode('Observaciones:'), 1, 1, 'C',true);*/
+        if($pdf->getY()>=200)
+            $pdf->AddPage();
+
+        //Impacto del proyecto                  dd($protocolos);
+        $pdf->Ln(8);
+        $pdf->Cell(0, 8, utf8_decode('Impacto del proyecto:'), 1, 1, 'C',true);
+        foreach ($protocolos as $protocolo) {
+            $pdf->MultiCell(0, 7, utf8_decode($protocolo->resumen), 1, 'J');
+        }
+
+        //Firmas
+        $setY=$pdf->getY();
+        $pdf->Cell(63.3, 8, utf8_decode('Responsable del proyecto:'), 'TL', 0, 'C');
+        $pdf->MultiCell(63.3, 5, utf8_decode('Departamento de Investigación en Ciencia y Tecnología:'), 'TLR', 'C');
+        $setY=$pdf->getY()-$setY;
+        $pdf->setXY(136.6,$pdf->getY()-$setY);
+        $pdf->Cell(63.3, 8, utf8_decode('Dirección Académica:'), 'TR', 1, 'C');
+
+        $pdf->Cell(63.3, 25, utf8_decode(''), 'L', 0, 'C');
+        $pdf->Cell(63.3, 25, utf8_decode(''), 'LR', 0, 'C');
+        $pdf->Cell(63.3, 25, utf8_decode(''), 'R', 1, 'C');
+
+        $pdf->Cell(63.3, 5, utf8_decode('___________________'), 'L', 0, 'C');
+        $pdf->Cell(63.3, 5, utf8_decode('___________________'), 'LR', 0, 'C');
+        $pdf->Cell(63.3, 5, utf8_decode('___________________'), 'R', 1, 'C');
+
+        $pdf->Cell(63.3, 8, utf8_decode('Nombre y firma'), 'LBR', 0, 'C');
+        $pdf->Cell(63.3, 8, utf8_decode('Nombre y firma'), 'B', 0, 'C');
+        $pdf->Cell(63.3, 8, utf8_decode('Nombre y firma'), 'BRL', 1, 'C');
+
+        //dd($pdf->getY());
+        if($pdf->getY()>=200)
+            $pdf->AddPage();
+
+        //Colaboradores estudiantes y Colaboradores
+        $pdf->Ln(8);
+        $pdf->Cell(95, 8, utf8_decode('Investigador(es) colaborador(es):'), 'TLR', 0, 'C');
+        $pdf->Cell(95, 8, utf8_decode('Estudiantes:'), 'TR', 1, 'C');
+
+        $pdf->Cell(95, 50, utf8_decode(''), 'LR', 0, 'C');
+        $pdf->Cell(95, 50, utf8_decode(''), 'R', 1, 'C');
+
+        $pdf->Cell(95, 8, utf8_decode('Nombre y firma'), 'LBR', 0, 'C');
+        $pdf->Cell(95, 8, utf8_decode('Nombre y firma'), 'BRL', 1, 'C');
 
         $pdf->Output();
         exit;
+        //B:Inferior  T:Superior  L:Derecha  R:Derecha
     }
     public function pdfevaluacion($id)
     {
@@ -233,5 +406,16 @@ class InvGenerarPDFController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    /**
+     * @param PDF116Controller $pdf
+     * @return void
+     */
+    public function funcionencabezado(PDF116Controller $pdf): void
+    {
+        $pdf->Cell(29, 8, utf8_decode('Cantidad programada:'), 1, 0, 'C', true);
+        $pdf->Cell(28, 8, utf8_decode('Cantidad lograda:'), 1, 0, 'C', true);
+        $pdf->Cell(40, 8, utf8_decode('Documento de comprobación:'), 1, 1, 'C', true);
     }
 }

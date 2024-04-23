@@ -592,6 +592,9 @@
                                 </div>
                             </div>
                             <hr>
+                            <div class="row ml-1">
+                                    <p><strong>Fecha de elaboración de informe:  </strong>  {{\Carbon\Carbon::parse($informe->fecha_elaboracion)->format('Y-m-d')}}</p>
+                            </div>
                             <div class="row">
                                 <div class="col-md-4">
                             <p><strong>Producto(s) Esperado(s):</strong></p>

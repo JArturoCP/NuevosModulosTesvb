@@ -141,7 +141,7 @@
         <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
             @can('Ver-Resultado-EvaInforme')
                 <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{ route('investigacion-resultados-informe.index') }}">Resutados de<br>Informes</a>
+                    <a class="collapse-item" href="{{ route('investigacion-resultados-informe.index') }}">Informes<br>Realizados</a>
                 </div>
             @endcan
         </div>

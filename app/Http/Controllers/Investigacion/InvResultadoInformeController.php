@@ -9,12 +9,16 @@ use App\Models\investigacion\InvAsignaInforme;
 use App\Models\investigacion\InvComite;
 use App\Models\investigacion\InvInforme;
 use App\Models\investigacion\InvInvestigador;
+use App\Models\investigacion\InvPeriodoEnvioInf;
+use App\Models\investigacion\InvPregInforme;
 use App\Models\investigacion\InvProductose;
+use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvSeguimientoAct;
 use App\Models\investigacion\InvSeguimientoMeta;
 use App\Models\investigacion\InvTipoInforme;
 use App\Models\investigacion\InvResultado;
 use Brian2694\Toastr\Facades\Toastr;
+use Faker\Provider\Lorem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
@@ -38,63 +42,69 @@ class InvResultadoInformeController extends Controller
 
     public function index()
     {
-        // Consulta para obtener los informes cumplidos
-        $informesCumplidos = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
-            ->join("inv_protocolos", "inv_informes.id_protocolo", "=", "inv_protocolos.id_protocolo")
-            ->join("inv_investigadores", "inv_protocolos.id_investigador", "=", "inv_investigadores.id_investigador")
-            ->join("users", "inv_investigadores.id_usuario", "=", "users.id")
+        $protocolos = InvProtocolo::join('inv_investigadores', 'inv_protocolos.id_investigador', '=', 'inv_investigadores.id_investigador')
+            ->join('users', 'inv_investigadores.id_usuario', '=', 'users.id')
+            ->whereIn('inv_protocolos.id_protocolo', function($query) {
+                $query->select('id_protocolo')->from('inv_informes');})
+            ->join('inv_informes', 'inv_protocolos.id_protocolo', '=', 'inv_informes.id_protocolo')
+            ->join('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
+            ->select('inv_protocolos.*')
+
             ->where("users.id", auth()->user()->id)
-            ->where("inv_asigna_informes.id_resultado", 3)
-            ->select("inv_informes.*", "inv_asigna_informes.*", "inv_protocolos.*")
+            //variables de sesión.
+
+            ->Where('inv_periodo_envio_inf.fecha_fin', '>=', now())
+            ->distinct()     // Evita duplicados
             ->get();
+        //dd($protocolos);
 
-        // Consulta para obtener los informes no cumplidos
-        $informesNoCumplidos = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
-            ->join("inv_protocolos", "inv_informes.id_protocolo", "=", "inv_protocolos.id_protocolo")
-            ->join("inv_investigadores", "inv_protocolos.id_investigador", "=", "inv_investigadores.id_investigador")
-            ->join("users", "inv_investigadores.id_usuario", "=", "users.id")
-            ->where("users.id", auth()->user()->id)
-            ->where("inv_asigna_informes.id_resultado", 4)
-            ->select("inv_informes.*", "inv_asigna_informes.*", "inv_protocolos.*")
-            ->get();
+        $protocolos->map(function($protocolo){
+            $informes = InvInforme::join("inv_protocolos", "inv_informes.id_protocolo", "=", "inv_protocolos.id_protocolo")
+                ->join("inv_investigadores", "inv_protocolos.id_investigador", "=", "inv_investigadores.id_investigador")
+                ->join("users", "inv_investigadores.id_usuario", "=", "users.id")
+                ->join('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
+                ->where("users.id", auth()->user()->id)
+                ->where('inv_informes.id_protocolo', $protocolo->id_protocolo)
+                ->Where('inv_periodo_envio_inf.fecha_fin', '>=', now())
+                ->select('inv_informes.*')
+                ->get();
 
-        // Consulta para obtener las preguntas, valores y respuestas de los informes cumplidos y no cumplidos
-        $valores = [];
-        foreach ($informesCumplidos as $informe) {
-            $valores[$informe->id_asigna_informes] = DB::table('inv_preg_informes AS pi')
-                ->select('pi.descripcion AS pregunta', 'ai.valor', 'r.descripcion_r AS respuesta')
-                ->join('inv_asigna_eva_inf AS ai', 'pi.id_pregunta', '=', 'ai.id_pregunta')
-                ->join('inv_resultados AS r', 'ai.id_resultado', '=', 'r.id_resultado')
-                ->where('ai.id_asigna_informes', $informe->id_asigna_informes)
-                ->get();
-        }
-        foreach ($informesNoCumplidos as $informe) {
-            $valores[$informe->id_asigna_informes] = DB::table('inv_preg_informes AS pi')
-                ->select('pi.descripcion AS pregunta', 'ai.valor', 'r.descripcion_r AS respuesta')
-                ->join('inv_asigna_eva_inf AS ai', 'pi.id_pregunta', '=', 'ai.id_pregunta')
-                ->join('inv_resultados AS r', 'ai.id_resultado', '=', 'r.id_resultado')
-                ->where('ai.id_asigna_informes', $informe->id_asigna_informes)
-                ->get();
-        }
+                $informes->map(function($informe){
+                    $preguntas_eva = InvAsignaEvaInf::join('inv_asigna_informes','inv_asigna_eva_inf.id_asigna_informes','=','inv_asigna_informes.id_asigna_informes')
+                        ->join('inv_informes','inv_asigna_informes.id_informe','=','inv_informes.id_informe')
+                        ->join("inv_protocolos", "inv_informes.id_protocolo", "=", "inv_protocolos.id_protocolo")
+                        ->join("inv_investigadores", "inv_protocolos.id_investigador", "=", "inv_investigadores.id_investigador")
+                        ->join("users", "inv_investigadores.id_usuario", "=", "users.id")
+                        ->join('inv_preg_informes','inv_asigna_eva_inf.id_pregunta','inv_preg_informes.id_pregunta') //Hacer join a las preguntas y a los resultados de cumple o no cumple
+                        ->where('inv_informes.id_informe','=',$informe->id_informe)
+                        ->where("users.id", auth()->user()->id)
+                        ->select('inv_asigna_eva_inf.*','inv_preg_informes.*')
+                        ->get();
+                    //dd($preguntas_eva);
+                    $informe['preguntas_eva'] = $preguntas_eva;
+                    return $informe;
+                });
 
-        // Consulta de comentariosConsulta
-        $comentariosConsulta = [];
-        foreach ($informesCumplidos as $informe) {
-            $comentariosConsulta[$informe->id_asigna_informes] = DB::table('inv_asigna_informes AS ai')
-                ->select('r.descripcion_r AS resultado_descripcion', 'ai.comentario')
-                ->join('inv_resultados AS r', 'ai.id_resultado', '=', 'r.id_resultado')
-                ->where('ai.id_asigna_informes', $informe->id_asigna_informes)
-                ->get();
-        }
-        foreach ($informesNoCumplidos as $informe) {
-            $comentariosConsulta[$informe->id_asigna_informes] = DB::table('inv_asigna_informes AS ai')
-                ->select('r.descripcion_r AS resultado_descripcion', 'ai.comentario')
-                ->join('inv_resultados AS r', 'ai.id_resultado', '=', 'r.id_resultado')
-                ->where('ai.id_asigna_informes', $informe->id_asigna_informes)
-                ->get();
-        }
+                $informes->map(function($informe){
+                    $comentario_eva = InvAsignaInforme::join('inv_informes','inv_asigna_informes.id_informe','=','inv_informes.id_informe')
+                        ->join("inv_protocolos", "inv_informes.id_protocolo", "=", "inv_protocolos.id_protocolo")
+                        ->join("inv_investigadores", "inv_protocolos.id_investigador", "=", "inv_investigadores.id_investigador")
+                        ->join("users", "inv_investigadores.id_usuario", "=", "users.id")
+                        ->where('inv_informes.id_informe','=',$informe->id_informe)
+                        ->where("users.id", auth()->user()->id)
+                        ->select('inv_asigna_informes.*')
+                        ->get();
+                    $informe['comentarios_eva'] = $comentario_eva;
+                    //dd($comentario_eva);
+                    return $informe;
+                });
 
-        return view('investigacion.seguimientos.resultado', compact('comentariosConsulta', 'informesCumplidos', 'informesNoCumplidos', 'valores'));
+            $protocolo['informes'] = $informes;
+            return $protocolo;
+        });
+        //dd($protocolos);
+
+        return view('investigacion.seguimientos.resultado', compact('protocolos'));
     }
 
 

@@ -176,7 +176,7 @@ class InvInformeController extends Controller
             foreach ($request->id_meta as $meta) {
                 //$documento_meta = $request->file('doc_metas.$meta');
                 $ruta_meta = $request->doc_metas[$meta]->store('doc_metas', 'public');
-                // dd($ruta_meta);
+                //dd($request->doc_metas[$meta]->getClientOriginalName());
 
                 $inv_seg_meta = InvSeguimientoMeta::create([
                     "documento" => $ruta_meta,
