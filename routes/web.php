@@ -49,12 +49,18 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::resource('plan-sec-did', PlanSecuenciaDidacticaController::class);
     Route::resource('ejes', GnralEjesController::class);
     Route::get('/home', [HomeController::class, 'index'])->name('home');
+    Route::get('/plan-estrategia/create', [PlanEstrategiaController::class, 'create'])->name('plan-estrategias.create');
+    Route::post('/plan-estrategias', 'PlanEstrategiaController@store')->name('plan-estrategias.store');
+    Route::get('/plan-estrategias/{id}/edit', 'PlanEstrategiaController@edit')->name('plan-estrategia.edit');
+    Route::patch('/plan-estrategias/{id}', 'PlanEstrategiaController@update')->name('plan-estrategias.update');
+
+
     Route::get("get_materias/{id_reticula}", [\App\Http\Controllers\ReticulaController::class, 'getMaterias']);
     Route::get("getDatos_materia", [\App\Http\Controllers\PlanTemarioController::class, 'getDatos']);
     Route::get("datos_materia", [\App\Http\Controllers\PlanTemarioController::class, 'materias_datos()']);
     Route::get("get_datos_unidades", [App\Http\Controllers\PlanUnidadeController::class, 'get_datos_unidades']);
     Route::get("get_carreras/{id_carreras}", [\App\Http\Controllers\VistaDocenteController::class, 'Listarcarrera']);
-    Route::resource('plan-estrategias', PlanEstrategiaController::class);
+    Route::resource('plan-estrategia', PlanEstrategiaController::class);
     Route::resource('planeacion', PlaneacionController::class);
     Route::resource('ProyectoPractica', ProyectoPracticaController::class);
     Route::get("get_temario/{id_temario}/{grupo}", [\App\Http\Controllers\VistaDocenteController::class, 'datos_matDoc']);
@@ -73,12 +79,16 @@ Route::group(['middleware' => ['web','auth']], function () {
 //Route::get('sistemaEvaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'DeletesistemaEva'])->name('DeleteSisEva');
     Route::get('analisisContexto/{id_unidad}/{grupo}',[App\Http\Controllers\VistaDocenteController::class, 'createAnalisis']);
     Route::get('fecha_evaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'fechaEva'])->name('CreateFechaEva');
+    Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', [PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');
+    Route::patch('/plan-estrategias/{id}', 'PlanEstrategiaController@update')->name('plan-estrategias.update');
+    Route::put('/plan-estrategias/{planEstrategia}', 'PlanEstrategiaController@update')->name('plan-estrategias.update');
+
 
 
     //RUTAS PROTOCOLOS INVESTIGACION
 
   //  Route::resource('plan-producto', App\Http\Controllers\PlanProductoController::class);
-    //Route::resource('plan-subtemas', App\Http\Controllers\PlanSubtemaController::class);
+    Route::resource('plan-subtemas', App\Http\Controllers\PlanSubtemaController::class);
     //   Route::resource('plan-estrategias', App\Http\Controllers\PlanEstrategiaController::class);
 // Route::resource('informes',App\Http\Controllers\InformeController::class);
 

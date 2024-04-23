@@ -31,10 +31,8 @@
             </tr>
             <tbody>
             <tr>
-
                 <th scope="row">Competencia</th>
                 <td colspan="5">{{ $datos_mat[0]->competencia_d }}
-
                     <a type="button" data-toggle="tooltip" title="Cargar competencia de  {{ $datos_mat[0]->nombre }}"
                        href="{{ route('cargaCompetencia', $datos_mat[0]->id_materia) }}"
                        class="btn">
@@ -132,6 +130,7 @@
                                 aria-controls="collapseOne">
                             Unidad {{$subtema[0]->numero}}: "{{$subtema[0]->nombre}}"
                         </button>
+
                         <a style="float:right;" data-toggle="tooltip" title="Modificar Unidad" type="button"
                            href="{{ route('plan-unidades.edit',$subtema[0]->id_unidad) }}"
                            class="btn">
@@ -169,6 +168,7 @@
                                                  </span>
                                             </div>
                                         </a>
+                                        @include("plan-subtemas.create")
                                     </th>
                                 </tr>
                                 </thead>
@@ -213,7 +213,7 @@
 @include("crear_datos.carga_pdf")
 @include("crear_datos.crear_unidad")
 @include("plan-subtemas.edit")
-@include("plan-subtemas.create")
+
 @include("plan-unidades.edit")
 @include("crear_datos.ver-pdf")
 @include("crear_datos.crear_subtema")

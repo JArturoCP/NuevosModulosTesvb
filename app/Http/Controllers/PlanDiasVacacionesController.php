@@ -15,13 +15,13 @@ class PlanDiasVacacionesController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    function __construct()
+    /*function __construct()
     {
         $this->middleware('permission:Ver-Fechas|crear-Fechas|Editar-Fechas|Borrar-Fechas',['only' => ['index']]);
         $this->middleware('permission:Crear-Fechas', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Fechas', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Fechas', ['only' => ['destroy']]);
-    }
+    }*/
 
     public function index()
     {
@@ -78,13 +78,15 @@ class PlanDiasVacacionesController extends Controller
      * @param  \App\Models\PlanDiasVacaciones  $planDiasVacaciones
      * @return \Illuminate\Http\Response
      */
-    public function edit($id_vacaciones)
+    public function edit($id)
     {
-        $planDiasVacaciones = PlanDiasVacaciones::find($id_vacaciones);
-      //  dd($planDiasVacaciones);
+        $planDiasVacaciones = PlanDiasVacaciones::findOrFail($id);
         $periodos = GnralPeriodo::all();
-        return redirect()->back()->with('editVacaciones',$planDiasVacaciones);
+
+        return view('dias_vacaciones.edit', compact('planDiasVacaciones', 'periodos'));
     }
+
+
 
     /**
      * Update the specified resource in storage.

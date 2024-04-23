@@ -23,6 +23,7 @@
                     </tr>
                     </thead>
                     <tbody>
+
                     @foreach($materias_docente as $materias)
                         <tr>
                             <td>{{$materias->materia}}

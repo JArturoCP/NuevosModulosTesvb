@@ -1,6 +1,8 @@
-@if(session("showReferencias"))
+
+@if(session()->has("showReferencias"))
+
     @php $datos_mat=session()->get("datos_materia")@endphp
-    <div  class="modal fade" id="open_modal_ref" role="dialog">
+    <div  class="modal fade" tabindex="-1" aria-hidden="true" id="open_modal_ref" role="dialog">
         <div class="modal-dialog">
             <form method="POST"
                   action="{{ route('plan-temarios.update', $datos_mat[0]->id_temario) }}"
@@ -38,4 +40,13 @@
             </form>
         </div>
     </div>
+
+    @push("scripts")
+
+        <script type="text/javascript">
+            $(document).ready(function (){
+                $("#open_modal_ref").modal()
+            })
+        </script>
+    @endpush
 @endif

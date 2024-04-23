@@ -1,13 +1,7 @@
-
-@if(session("editLaborales"))
-    @php $planDiasNoLaborale=session()->get("editLaborales") @endphp
-
-    <div class="modal fade" id="open_modal_edit" role="dialog">
+ <div class="modal fade" id="open_modal_editDiasnoLaborales{{$planDiasNoLaborale->id_fecha}}" role="dialog">
         <div class="modal-dialog">
-
-            <!-- Modal content-->
             <form method="POST"
-                  action="{{ route('plan-dias-no-laborale.update', $planDiasNoLaborale->id_fecha) }}"
+                  action="{{ route('plan-dias-no-laborale.update', $planDiasNoLaborale->first()->id_fecha) }}"
                   role="form" enctype="multipart/form-data">
                 <div class="modal-content">
                     <div class="modal-header">
@@ -27,9 +21,9 @@
 
                                                     <div class="form-group">
                                                         {{ Form::label('Dia no laboral') }}
-                                                        <input type="date" class="datepicker" name="fecha" class="form-control{{$errors->has('fecha') ? ' is-invalid' : ''}}"
+                                                        <br>
+                                                        <input type="text" class="datepicker" name="fecha" class="form-control{{$errors->has('fecha') ? ' is-invalid' : ''}}"
                                                                placeholder="fecha" value="{{$planDiasNoLaborale->fecha}}">
-
                                                         {!! $errors->first('fecha', '<div class="invalid-feedback">:message</p>') !!}
                                                     </div>
                                                     <div class="form-group">
@@ -59,5 +53,3 @@
 
         </div>
     </div>
-
-@endif

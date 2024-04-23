@@ -27,6 +27,7 @@ class GnralMaterias extends Model
             ->select("gnral_personales.nombre", "gnral_carreras.nombre as carrera", "gnral_periodos.periodo", "gnral_carreras.id_carrera")
             ->get();
         return $Vista_docente;
+
     }
 
     protected function materias_carrera($id_docente, $id_periodo)
@@ -58,25 +59,22 @@ class GnralMaterias extends Model
 
     protected function materias_docente($id_docente, $id_periodo,$id_carrera)
     {
-
+        //dd($id_docente."-".$id_periodo."-".$id_carrera);
         $materias_docente = GnralMaterias::join("gnral_reticulas", "gnral_materias.id_reticula", "gnral_reticulas.id_reticula")
-            //->join("gnral_carreras","gnral_carreras.id_carrera","gnral_reticulas.id_carrera")
             ->join("gnral_materias_perfiles", "gnral_materias_perfiles.id_materia", "gnral_materias.id_materia")
             ->join("gnral_horas_profesores", "gnral_materias_perfiles.id_materia_perfil", "gnral_horas_profesores.id_materia_perfil")
             ->join("gnral_horarios", "gnral_horarios.id_horario_profesor", "gnral_horas_profesores.id_horario_profesor")
             ->join("gnral_periodo_carreras", "gnral_periodo_carreras.id_periodo_carrera", "gnral_horarios.id_periodo_carrera")
-            // ->join("gnral_periodos", "gnral_periodos.id_periodo", "gnral_periodo_carreras.id_periodo")
-            // ->join("gnral_carreras", "gnral_carreras.id_carrera", "gnral_periodo_carreras.id_carrera")
-            ->join("plan_temarios", "gnral_materias.id_materia", "plan_temarios.id_materia")
-            ->select("gnral_horarios.id_personal", "gnral_materias.nombre as materia", DB::raw('CONCAT(gnral_materias.id_semestre,"0",gnral_horas_profesores.grupo) as grupo'),"gnral_reticulas.clave","gnral_periodo_carreras.id_periodo", "plan_temarios.id_temario",'gnral_materias.id_materia')
-            ->where("gnral_horarios.id_personal", $id_docente) //En esta parte de la consulta se reestringue las materias que solo estan autorizadas para cada docente
-            ->where("gnral_periodo_carreras.id_carrera",$id_carrera)//47
-            ->where("gnral_periodo_carreras.id_periodo", $id_periodo)
+           ->join("plan_temarios", "gnral_materias.id_materia", "plan_temarios.id_materia")
+           ->select("gnral_horarios.id_personal", "gnral_materias.nombre as materia", DB::raw('CONCAT(gnral_materias.id_semestre,"0",gnral_horas_profesores.grupo) as grupo'),"gnral_reticulas.clave","gnral_periodo_carreras.id_periodo", "plan_temarios.id_temario",'gnral_materias.id_materia')
+            ->where("gnral_horarios.id_personal", $id_docente)
+           ->where("gnral_periodo_carreras.id_carrera",$id_carrera)
+           ->where("gnral_periodo_carreras.id_periodo", $id_periodo)
             ->where("gnral_reticulas.id_carrera",$id_carrera)
             ->get();
-
         //dd($materias_docente);
         return $materias_docente;
+
     }
 
 }
