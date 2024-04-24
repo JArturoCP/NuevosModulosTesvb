@@ -325,7 +325,7 @@ class InvGenerarPDFController extends Controller
 
 
 
-        //dd($resultadosCumplimiento);
+        //dd($preguntasInforme);
 
 
         // Generar el PDF
@@ -378,9 +378,18 @@ class InvGenerarPDFController extends Controller
         //dd($valorY);
         foreach ($preguntasInforme as $preguntas)
         {
+            $preguntas->descripcion = str_replace(array("\r", "\n"), '', $preguntas->descripcion); // Quitar saltos de linea que contiene la cadena
+            $logDescripcion = $pdf->NbLines(63,$preguntas->descripcion);//Pregunta del informe
+
+            $logValor = $pdf->NbLines(63,$preguntas->valor);//Comentarios del informe
+
+
+            $bandera=$logDescripcion>$logValor;
+            $saltos=$bandera?$logDescripcion-$logValor:$logValor-$logDescripcion;
+
             $setY=$pdf->getY();
 
-            $pdf->MultiCell(63, 10, utf8_decode($preguntas->descripcion), 1, 'L');
+            $pdf->MultiCell(63, 10, utf8_decode($preguntas->descripcion).(!$bandera?str_repeat("\n",$saltos):"")." ", 1, 'L');
             $setY=$pdf->GetY()-$setY;
             $setY2=$pdf->getY();
 
@@ -388,12 +397,18 @@ class InvGenerarPDFController extends Controller
 
             $pdf->Cell(63, $setY, utf8_decode($preguntas->descripcion_r), 1, 0, 'C');
 
-
-            $pdf->MultiCell(63, 10, utf8_decode($preguntas->valor), 1, 'C');
+            $pdf->MultiCell(63, 10, utf8_decode($preguntas->valor).($bandera?str_repeat("\n",$saltos):""), 1, 'L');
             $setY= $pdf->GetY();
-
             $pdf->setXY(10, $setY2 > $setY ? $setY2 : $setY);
+
+            if($pdf->getY()>=250) {
+                $pdf->AddPage();
+
+            }
+
         }
+
+
 
 
         $pdf->Ln(55);
@@ -495,4 +510,6 @@ class InvGenerarPDFController extends Controller
         $pdf->Cell(28, 8, utf8_decode('Cantidad lograda:'), 1, 0, 'C', true);
         $pdf->Cell(40, 8, utf8_decode('Documento de comprobación:'), 1, 1, 'C', true);
     }
+
+
 }
