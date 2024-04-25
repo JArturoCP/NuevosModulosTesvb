@@ -23,6 +23,58 @@ class PDF116Controller extends Fpdf
         $this->SetY(-15);
         $this->SetFont('Arial', 'B', 8);
         // Número de página
-        $this->Cell(320,10,'FO-TESVB-116 V.0 04/11/2021 ',0,0,'C');
+        //$this->Cell(320,10,'FO-TESVB-116 V.0 04/11/2021 ',0,0,'C');
+    }
+
+    function SaltoLinea($w,$txt)
+    {
+
+        //calculate the number of lines a MultiCell of width w will take
+        $cw=&$this->CurrentFont['cw'];
+        if($w==0)
+            $w=$this->w-$this->rMargin-$this->x;
+        $wmax=($w-2*$this->cMargin)*1000/$this->FontSize;
+        $s=str_replace("\r",'',$txt);
+        $nb=strlen($s);
+        if($nb>0 and $s[$nb-1]=="\n")
+            $nb--;
+        $sep=-1;
+        $i=0;
+        $j=0;
+        $l=0;
+        $nl=1;
+        while($i<$nb)
+        {
+            $c=$s[$i];
+            if($c=="\n")
+            {
+                $i++;
+                $sep=-1;
+                $j=$i;
+                $l=0;
+                $nl++;
+                continue;
+            }
+            if($c==' ')
+                $sep=$i;
+            $l+=$cw[$c];
+            if($l>$wmax)
+            {
+                if($sep==-1)
+                {
+                    if($i==$j)
+                        $i++;
+                }
+                else
+                    $i=$sep+1;
+                $sep=-1;
+                $j=$i;
+                $l=0;
+                $nl++;
+            }
+            else
+                $i++;
+        }
+        return $nl;
     }
 }
