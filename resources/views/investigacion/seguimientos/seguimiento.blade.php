@@ -228,6 +228,8 @@
                         </div>
                     @endif
 
+                    <H4 class="alert-info">Aviso: todos los campos del formulario deben ser respondidos.</H4>
+
                     <form method="POST" action="{{ route('seguimiento-protocolo.store') }}">
                         @csrf
                         <input type="hidden" name="actualizar_informe" value="{{$asignacion->id_asigna_informes}}" >
@@ -249,11 +251,11 @@
                                         <td>{{ $pregunta->descripcion }}</td>
                                         <td>
                                             <div class="form-check">
-                                                <input class="form-check-input" type="radio" name="evidencia_cronograma[{{ $pregunta->id_pregunta }}]" value="1" id="si_{{ $pregunta->id_pregunta }}" {{ old('evidencia_cronograma.'.$pregunta->id_pregunta) == 1 ? 'checked' : '' }}>
+                                                <input class="form-check-input" type="radio" name="evidencia_cronograma[{{ $pregunta->id_pregunta }}]" value="10" id="si_{{ $pregunta->id_pregunta }}" {{ old('evidencia_cronograma.'.$pregunta->id_pregunta) == 10 ? 'checked' : '' }}>
                                                 <label class="form-check-label" for="si_{{ $pregunta->id_pregunta }}">Sí</label>
                                             </div>
                                             <div class="form-check">
-                                                <input class="form-check-input" type="radio" name="evidencia_cronograma[{{ $pregunta->id_pregunta }}]" value="2" id="no_{{ $pregunta->id_pregunta }}" {{ old('evidencia_cronograma.'.$pregunta->id_pregunta) == 2 ? 'checked' : '' }}>
+                                                <input class="form-check-input" type="radio" name="evidencia_cronograma[{{ $pregunta->id_pregunta }}]" value="11" id="no_{{ $pregunta->id_pregunta }}" {{ old('evidencia_cronograma.'.$pregunta->id_pregunta) == 11 ? 'checked' : '' }}>
                                                 <label class="form-check-label" for="no_{{ $pregunta->id_pregunta }}">No</label>
                                             </div>
                                         </td>
@@ -270,11 +272,11 @@
                         <div class="form-group">
                             <label><b>¿El proyecto cumple con los criterios para ser aceptado?</b></label>
                             <div class="form-check">
-                                <input class="form-check-input" type="radio" name="cumplimiento" id="cumplio" value="3" {{ old('cumplimiento') == 3 ? 'checked' : '' }}>
+                                <input class="form-check-input" type="radio" name="cumplimiento" id="cumplio" value="12" {{ old('cumplimiento') == 12 ? 'checked' : '' }}>
                                 <label class="form-check-label" for="cumplio">Cumplió</label>
                             </div>
                             <div class="form-check">
-                                <input class="form-check-input" type="radio" name="cumplimiento" id="no_cumplio" value="4" {{ old('cumplimiento') == 4 ? 'checked' : '' }}>
+                                <input class="form-check-input" type="radio" name="cumplimiento" id="no_cumplio" value="13" {{ old('cumplimiento') == 13 ? 'checked' : '' }}>
                                 <label class="form-check-label" for="no_cumplio">No cumplió</label>
                             </div>
                         </div>

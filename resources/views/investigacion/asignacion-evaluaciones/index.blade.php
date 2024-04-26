@@ -135,7 +135,7 @@
                                 <td>
                                     <form action="{{ route('investigacion.asignacion-evaluaciones.store') }}" method="post" id="asignarForm{{ $loop->index }}">
                                     @csrf
-                                        <input type="hidden" name="id_resultado" value="5">
+                                        <input type="hidden" name="id_resultado" value="3">
                                         <input type="hidden" name="id_informe" value="{{ $informe->id_informe }}">
                                         <div class="form-group">
                                             <select class="form-control @error('id_comite') is-invalid @enderror" id="id_comite" name="id_comite">

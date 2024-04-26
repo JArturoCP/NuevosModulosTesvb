@@ -44,7 +44,7 @@ class InvEvaluarInformeController extends Controller
             ->join("inv_comite", "inv_comite.id_comite", "=", "inv_asigna_informes.id_comite")
             ->join("inv_investigadores", "inv_investigadores.id_investigador", "=", "inv_comite.id_investigador")
             ->where("inv_investigadores.id_usuario", $this->id_usuario)
-            ->where("inv_asigna_informes.id_resultado", "=", 5)
+            ->where("inv_asigna_informes.id_resultado", "=", 3)
             ->with('asignacionInforme.comite.investigador.user')
             ->whereNull('inv_asigna_informes.deleted_at')
             ->get();

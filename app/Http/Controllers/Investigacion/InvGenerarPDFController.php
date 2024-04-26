@@ -292,10 +292,14 @@ class InvGenerarPDFController extends Controller
 
         //  Obtener el periodo de envío
         $fechaActual = now()->toDateString();
-        $periodo = InvPeriodoEnvioInf::where('fecha_inicio', '<=', $fechaActual)
-            ->where('fecha_fin', '>=', $fechaActual)
-            ->first(['fecha_inicio', 'fecha_fin']);
+        $periodo = InvPeriodoEnvioInf::join('inv_informes', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
+            ->join('inv_asigna_informes', 'inv_informes.id_informe', '=', 'inv_asigna_informes.id_informe')
+            ->where('inv_asigna_informes.id_asigna_informes',$id)
+            ->select('inv_periodo_envio_inf.fecha_inicio','inv_periodo_envio_inf.fecha_fin')
+            ->first();
 
+
+        //dd($periodo);
         // Formatear el periodo de envío
         $fechaInicio = Carbon::parse($periodo->fecha_inicio)->isoFormat('MMMM');
         $fechaFin = Carbon::parse($periodo->fecha_fin)->isoFormat('MMMM YYYY');

@@ -48,7 +48,7 @@ class InvAsignarInformeController extends Controller
 
 
         $informesAsignados = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
-            ->where("inv_asigna_informes.id_resultado", "=", 5)
+            ->where("inv_asigna_informes.id_resultado", "=", 3)
             ->with('asignacionInforme.comite.investigador.user')
             ->whereNull('inv_asigna_informes.deleted_at')
             ->get();
@@ -83,7 +83,7 @@ class InvAsignarInformeController extends Controller
         }
 
         $informesAsignados = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
-            ->where("inv_asigna_informes.id_resultado", "=", 5)
+            ->where("inv_asigna_informes.id_resultado", "=", 3)
             ->with('asignacionInforme.comite.investigador.user')
             ->whereNull('inv_asigna_informes.deleted_at')
             ->get();
@@ -189,12 +189,12 @@ class InvAsignarInformeController extends Controller
             ->get();*/
 
         $informesCumplidos= InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
-            ->where("inv_asigna_informes.id_resultado", "=", 3)
+            ->where("inv_asigna_informes.id_resultado", "=", 12)
             ->get();
         //dd($informesCumplidos);
 
         $informesNoCumplidos= InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
-            ->where("inv_asigna_informes.id_resultado", "=", 4)
+            ->where("inv_asigna_informes.id_resultado", "=", 13)
             ->get();
         //dd($informesNoCumplidos);
 

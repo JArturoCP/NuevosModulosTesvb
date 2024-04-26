@@ -55,7 +55,7 @@
                                                                 Enviado
                                                                 @php($bandera = false)
                                                             @else
-                                                                {{$evaluacion->id_resultado == 3 ? 'Cumplido' : 'No cumplido'}}
+                                                                {{$evaluacion->id_resultado == 12 ? 'Cumplido' : 'No cumplido'}}
                                                             @endif
                                                         @endforeach
                                                     @endif
@@ -96,7 +96,7 @@
                                                                                     <tr>
                                                                                         <td>{{$pregunta_eva->descripcion}}</td>
                                                                                         <td>{{$pregunta_eva->valor}}</td>
-                                                                                        <td>{{$pregunta_eva->id_resultado == 1 ? 'Si' : 'No'}}</td>
+                                                                                        <td>{{$pregunta_eva->id_resultado == 10 ? 'Si' : 'No'}}</td>
                                                                                     </tr>
                                                                                 @endforeach
                                                                                 </tbody>
@@ -112,7 +112,7 @@
                                                                                 @foreach($informe->comentarios_eva as $comentario_eva)
                                                                                     <tr>
                                                                                         <td>{{$comentario_eva->comentario}}</td>
-                                                                                        <td>{{$comentario_eva->id_resultado == 3 ? 'Cumplio' : 'No cumplio'}}</td>
+                                                                                        <td>{{$comentario_eva->id_resultado == 12 ? 'Cumplio' : 'No cumplio'}}</td>
                                                                                     </tr>
                                                                                 @endforeach
                                                                                 </tbody>
