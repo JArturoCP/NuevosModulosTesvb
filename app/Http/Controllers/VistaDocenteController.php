@@ -26,7 +26,6 @@ class VistaDocenteController extends Controller
         //return "prueba";
         $vista_docente = GnralMaterias::vista_docente( session('id_docente'),session('id_periodo'));
         $materias_carrera = GnralMaterias::materias_carrera( session('id_docente'), session('id_periodo'));
-        //$materias_carrera;
         //dd($materias_carrera);
         //return $vista_docente;
 
@@ -54,12 +53,14 @@ class VistaDocenteController extends Controller
         $encabezado = PlanEncabezado::where('id_carrera', $id_carrera)->get();
         //return $encabezado;
         $vista_docente = GnralMaterias::vista_docente( session('id_docente'), session('id_periodo'));
+
         $materias_docente = GnralMaterias::materias_docente( session('id_docente'), session('id_periodo'), $id_carrera);
-        //dd(session('id_docente'));
+        //dd($vista_docente);
         $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo')])->get();
         //return $planEncabezado;
         $materias = PlanEncabezado::materias_docente($id_carrera);
         $materiasGrup = $materias->groupBy('descripcion');
+
         //return compact("vista_docente", "materias_docente", "materias", "materiasGrup");
         //return $materias_docente;
        // dd($materias_docente);

@@ -51,4 +51,12 @@
             </form>
         </div>
     </div>
+    @push("scripts")
+
+        <script type="text/javascript">
+            $(document).ready(function (){
+                $("#open_modal_edit").modal()
+            })
+        </script>
+    @endpush
 @endif

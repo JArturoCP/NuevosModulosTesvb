@@ -1,4 +1,3 @@
-@if(session("CreaEstra"))
 <div class="modal fade" id="open_modal_estrategia" role="dialog">
     <div class="modal-dialog">
         <!-- Modal content-->
@@ -22,9 +21,11 @@
                                                       placeholder="Estrategia">
                                                         </textarea>
                                             {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
-                                            <input type="text" name="id_temario" hidden value="{{$datos_materia_docente[0]->id_temario}}">
+                                            @if(session("CreaEstra"))
+                                            <input type="text" name="id_temarzio" hidden value="{{$datos_materia_docente[0]->id_temario}}">
                                             <input type="text" name="id_unidad" hidden value="{{$subtema[0]->id_unidad}}">
                                             <input type="integer" name="grupo" hidden value="{{$datos_materia_docente[0]->grupo}}">
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
@@ -40,4 +41,4 @@
         </form>
     </div>
 </div>
-@endif
+

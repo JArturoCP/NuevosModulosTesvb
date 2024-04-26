@@ -15,7 +15,7 @@
                             @foreach($materias as $key=>$materia)
                                 <li class="nav-item" role="presentation">
                                     <button class="nav-link" id="{{$key}}-tabs" href="#{{$key}}btn"
-                                            data-bs-toggle="tab" data-bs-target="#{{$key}}" type="button"
+                                            data-toggle="tab" data-bs-target="#{{$key}}" type="button"
                                             role="tab" aria-controls="{{$key}}"
                                             aria-selected="false"
                                             data-toggle="tooltip" title="Semestre  {{$key}}  ">
@@ -49,7 +49,7 @@
                                                                href="{{url('plan-temarios',$mat->id_materia)}}"
                                                                data-toggle="tooltip"
                                                                title="Gestionar Planeaciòn de {{ $mat->nombre }} ">
-                                                               <i class="fas fa-external-link-alt">Planear</i>
+                                                                <i class="fas fa-external-link-alt">Planear</i>
                                                             </a>
                                                         </td>
                                                     </tr>
@@ -68,5 +68,3 @@
     </div>
     @include('reticulas.cargar_datos')
 @endsection
-
-

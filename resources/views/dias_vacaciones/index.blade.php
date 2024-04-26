@@ -24,10 +24,11 @@
                                    role="tab" aria-controls="calificacion-pane" aria-selected="false">Fechas de pase
                                     calificación</a>
                             </li>
-                            <li class="nav-item {{session("editLaborales")||session("successLaborales")?'active':''}}" role="presentation">
-                                <a class="nav-link " id="calificacion-tab" data-toggle="tab" href="#calificacion-pane"
-                                   role="tab" aria-controls="laborales-pane" aria-selected="false">Fechas días no laborales</a>
+                            <li class="nav-item {{ session("editLaborales") || session("successLaborales") ? 'active' : '' }}" role="presentation">
+                                <a class="nav-link" id="laborales-tab" data-toggle="tab" href="#laborales-pane" role="tab" aria-controls="laborales-pane"
+                                   aria-selected="false">Fechas días no laborales</a>
                             </li>
+
                         </ul>
                         <div class="tab-content">
                             <div class="tab-pane fade {{session("editVacaciones")||session("successVacaciones")?'show active':''}}" id="dias-vacaciones-pane" role="tabpanel"
@@ -69,11 +70,18 @@
                                                             <button type="submit" class="btn btn-danger btn-sm"><i
                                                                     class="fas fa-trash-alt"></i></button>
                                                         </form>
+
                                                         <a type="button"
                                                            style="margin-left:40px;margin-top:-56px;width:35px;height:32px;"
-                                                           href="{{ route('dias_vacaciones.edit', $vacaciones->id_vacaciones) }}"
-                                                           class="btn btn-sm btn-success"><i class="far fa-edit"></i>
+                                                           href="#open_modal_editVacaciones{{ $vacaciones->id_vacaciones }}"
+                                                           class="btn btn-sm btn-success"
+                                                           data-toggle="modal"
+                                                           data-id="{{ $vacaciones->id_vacaciones }}">
+
+                                                            <i class="far fa-edit"></i>
                                                         </a>
+                                                        @include("dias_vacaciones.edit")
+
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -98,7 +106,7 @@
                                                     <button type="button"
                                                             action="{{route('fecha_calificacion.create')}}"
                                                             data-toggle="modal"
-                                                            data-target="#open_modal_dias"
+                                                            data-target="#open_modal_calificacion"
                                                             class="btn btn-success btn-rounded btn-icon">
                                                         <i class="fas fa-plus-circle"></i>
                                                     </button>
@@ -109,7 +117,8 @@
                                             @foreach ($paseCal as $calificaciones)
                                                 <tr>
                                                     <th>{{$loop->index+1}}</th>
-                                                    <td>{{ $calificaciones->f_inicio }}</td>
+
+                                                    <td>{{ $calificaciones->f_inicio}}</td>
                                                     <td>{{ $calificaciones->f_final }}</td>
                                                     <td>{{ $calificaciones->periodo->periodo}}</td>
                                                     <td>
@@ -123,9 +132,15 @@
                                                         </form>
                                                         <a type="button"
                                                            style="margin-left:40px;margin-top:-56px;width:35px;height:32px;"
-                                                           href="{{ route('fecha_calificacion.edit',$calificaciones->id_pase) }}"
-                                                           class="btn btn-sm btn-success"><i class="far fa-edit"></i>
+                                                           href="#open_modal_editCalificaciones{{ $calificaciones->id_pase }}"
+                                                           class="btn btn-sm btn-success"
+                                                           data-toggle="modal"
+                                                           data-id="{{ $calificaciones->id_pase }}">
+
+                                                            <i class="far fa-edit"></i>
                                                         </a>
+                                                        @include("pase_cal.edit")
+
                                                     </td>
 
                                                 </tr>
@@ -136,8 +151,7 @@
                                 </div>
                             </div>
 
-                            <div class="tab-pane fade {{session("editLaborales")||session("successLaborales")?'show active':''}}" id="laborales-pane" role="tabpanel"
-                                 aria-labelledby="laborales-tab">
+                            <div class="tab-pane fade {{ session("editLaborales") || session("successLaborales") ? 'show active' : '' }}" id="laborales-pane" role="tabpanel" aria-labelledby="laborales-tab">
                                 <div class="container px-4 py-5" id="hanging-icons">
                                     <div class="my-3 p-3 bg-body rounded shadow-sm" style="background-color: white">
                                         <table class="table">
@@ -161,6 +175,7 @@
                                             <tbody>
                                             @foreach ($planDiasNoLaborales as $planDiasNoLaborale)
                                                 <tr>
+
                                                     <th>{{$loop->index+1}}</th>
                                                     <td>{{ $planDiasNoLaborale->fecha }}</td>
                                                     <td>{{ $planDiasNoLaborale->periodo->periodo}}</td>
@@ -176,9 +191,14 @@
                                                         </form>
                                                         <a type="button"
                                                            style="margin-left:40px;margin-top:-56px;width:35px;height:32px;"
-                                                           href="{{ route('plan-dias-no-laborale.edit',$planDiasNoLaborale->id_fecha) }}"
-                                                           class="btn btn-sm btn-success"><i class="far fa-edit"></i>
+                                                           href="#open_modal_editDiasnoLaborales{{ $planDiasNoLaborale->id_fecha }}"
+                                                           class="btn btn-sm btn-success"
+                                                           data-toggle="modal"
+                                                           data-id="{{ $planDiasNoLaborale->id_fecha }}">
+
+                                                            <i class="far fa-edit"></i>
                                                         </a>
+                                                        @include("plan-dias-no-laborale.edit")
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -195,10 +215,9 @@
         </div>
     </div>
     @include("dias_vacaciones.create")
-    @include("dias_vacaciones.edit")
+
     @include("pase_cal.create")
-    @include("pase_cal.edit")
     @include("plan-dias-no-laborale.create")
-    @include("plan-dias-no-laborale.edit")
+
 @endsection
 

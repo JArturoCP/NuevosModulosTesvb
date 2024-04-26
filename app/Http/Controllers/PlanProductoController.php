@@ -79,9 +79,10 @@ class PlanProductoController extends Controller
     public function edit($id_producto)
     {
         $planProducto = PlanProducto::find($id_producto);
-        return redirect("plan-productos")
-            ->with('edit', $planProducto);
+        session()->put('edit', $planProducto);
+        return view('tu_vista_de_edicion', compact('planProducto'));
     }
+
 
     /**
      * Update the specified resource in storage.

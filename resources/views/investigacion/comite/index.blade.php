@@ -46,7 +46,7 @@
                     <div class="row no-gutters align-items-center mt-2">
                         <div class="col mr-2">
                             <div class="text-md  text-primary mb-1">Nombre:
-                                <span class="text-md mb-0 mr-3  text-secondary">{{$investigador->investigador->user->name ?? 'Sin registros'}}</span>
+                                <span class="text-md mb-0 mr-3  text-secondary">{{$investigador->investigador->user->gnralPersonal->nombre ?? 'Sin registros'}}</span>
                             </div>
                             <div class="text-md  text-primary mb-1">Carrera:
 

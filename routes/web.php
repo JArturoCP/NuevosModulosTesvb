@@ -8,7 +8,7 @@
 use App\Http\Controllers\HomeController;
 //use Illuminate\Support\Facades\App;
 //use Illuminate\Support\Facades\Route;
-
+use App\Http\Controllers\InvPregInformeController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -49,12 +49,18 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::resource('plan-sec-did', PlanSecuenciaDidacticaController::class);
     Route::resource('ejes', GnralEjesController::class);
     Route::get('/home', [HomeController::class, 'index'])->name('home');
+    Route::get('/plan-estrategia/create', [PlanEstrategiaController::class, 'create'])->name('plan-estrategias.create');
+    Route::post('/plan-estrategias', 'PlanEstrategiaController@store')->name('plan-estrategias.store');
+    Route::get('/plan-estrategias/{id}/edit', 'PlanEstrategiaController@edit')->name('plan-estrategia.edit');
+    Route::patch('/plan-estrategias/{id}', 'PlanEstrategiaController@update')->name('plan-estrategias.update');
+
+
     Route::get("get_materias/{id_reticula}", [\App\Http\Controllers\ReticulaController::class, 'getMaterias']);
     Route::get("getDatos_materia", [\App\Http\Controllers\PlanTemarioController::class, 'getDatos']);
     Route::get("datos_materia", [\App\Http\Controllers\PlanTemarioController::class, 'materias_datos()']);
     Route::get("get_datos_unidades", [App\Http\Controllers\PlanUnidadeController::class, 'get_datos_unidades']);
     Route::get("get_carreras/{id_carreras}", [\App\Http\Controllers\VistaDocenteController::class, 'Listarcarrera']);
-    Route::resource('plan-estrategias', PlanEstrategiaController::class);
+    Route::resource('plan-estrategia', PlanEstrategiaController::class);
     Route::resource('planeacion', PlaneacionController::class);
     Route::resource('ProyectoPractica', ProyectoPracticaController::class);
     Route::get("get_temario/{id_temario}/{grupo}", [\App\Http\Controllers\VistaDocenteController::class, 'datos_matDoc']);
@@ -73,12 +79,16 @@ Route::group(['middleware' => ['web','auth']], function () {
 //Route::get('sistemaEvaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'DeletesistemaEva'])->name('DeleteSisEva');
     Route::get('analisisContexto/{id_unidad}/{grupo}',[App\Http\Controllers\VistaDocenteController::class, 'createAnalisis']);
     Route::get('fecha_evaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'fechaEva'])->name('CreateFechaEva');
+    Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', [PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');
+    Route::patch('/plan-estrategias/{id}', 'PlanEstrategiaController@update')->name('plan-estrategias.update');
+    Route::put('/plan-estrategias/{planEstrategia}', 'PlanEstrategiaController@update')->name('plan-estrategias.update');
+
 
 
     //RUTAS PROTOCOLOS INVESTIGACION
 
   //  Route::resource('plan-producto', App\Http\Controllers\PlanProductoController::class);
-    //Route::resource('plan-subtemas', App\Http\Controllers\PlanSubtemaController::class);
+    Route::resource('plan-subtemas', App\Http\Controllers\PlanSubtemaController::class);
     //   Route::resource('plan-estrategias', App\Http\Controllers\PlanEstrategiaController::class);
 // Route::resource('informes',App\Http\Controllers\InformeController::class);
 
@@ -107,7 +117,10 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::post('investigacion-g-protocolo/investigador-estudiante-destroy/{id_inv_estu}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorestudianteDestroy'])->name('investigacion-g-protocolo.investigador-estudiante-destroy');
     Route::post('investigacion-g-convocatoria.protocoloReactivado/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'protocoloReactivado'])->name('investigacion-g-convocatoria.protocoloReactivado');
 
+    //Route::post('investigacion-jd-informe',App\Http\Controllers\Investigacion\InvInformeController::class)
+
 //Investigacion Controller
+
 
 
 
@@ -137,6 +150,36 @@ Route::group(['middleware' => ['web','auth']], function () {
 
     Route::resource('instituciones-jd-instituciones', Investigacion\InvInstituciones::class);
     Route::patch("send-protocolo-evaluacion/{protocolo}", [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'sendProtocolo'])->name("sendProtocoloEvaluacion");
+
+    //Route::get('investigacion/seguimientos', [\App\Http\Controllers\SeguimientoController::class, 'index']);
+    //Route::get('investigacion/seguimientos', 'Investigacion\InvSeguimientoController@index')->name('investigacion.seguimientos.index');
+    Route::resource('seguimiento-protocolo',Investigacion\InvSeguimientoController::class);
+
+    Route::resource('periodos-informes',Investigacion\InvPeriodoEnvioInfController::class);
+
+    //Route::resource('investigacion-generarpdf',Investigacion\InvGenerarPDFController::class);
+    Route::get('generarpdf/pdfinforme/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfinforme'])->name('generarpdf/pdfinforme');
+    Route::get('generarpdf/pdfevaluacion/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfevaluacion'])->name('generarpdf/pdfevaluacion');
+    Route::get('generarpdf/pdfinformetecnico/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfinformetecnico'])->name('generarpdf/pdfinformetecnico');
+
+
+    //Route::resource('investigacion/asignacion-evaluaciones', Investigacion\InvAsignarInformerController::class);
+    //Route::get('investigacion/asignacion-evaluaciones', [AsignarInformeController::class, 'index'])->name('investigacion.asignacion-evaluaciones.index');
+
+    Route::get('investigacion/asignacion-evaluaciones', 'Investigacion\InvAsignarInformeController@index')->name('investigacion.asignacion-evaluaciones.index');
+    Route::delete('/asignacion-evaluaciones/{id}', 'Investigacion\InvAsignarInformeController@destroy')->name('investigacion.asignacion-evaluaciones.destroy');
+    Route::get('investigacion/asignacion-evaluaciones/evaluacion', 'Investigacion\InvEvaluarInformeController@index')->name('investigacion.asignacion-evaluaciones.evaluacion');
+    //Route::resource('investigacion.asignacion-evaluaciones', AsignarInformeController::class);
+
+    Route::post('/investigacion/asignacion-evaluaciones', 'Investigacion\InvAsignarInformeController@store')
+        ->name('investigacion.asignacion-evaluaciones.store');
+
+
+    Route::resource('preguntas-informe', Investigacion\InvPregInformeController::class);
+
+    Route::resource('investigacion-resultados-informe', Investigacion\InvResultadoInformeController::class);
+    //Route::get('investigacion/seguimientos/resultado', 'Investigacion\InvResultadoInformeController@index')->name('investigacion.seguimientos.resultado');
+    Route::get('/investigacion/seguimientos/resultado', 'InvResultadoInformeController@index')->name('investigacion.seguimientos.resultado');
 });
 
 

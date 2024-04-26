@@ -8,13 +8,13 @@ use Illuminate\Http\Request;
 
 class PlanUnidadeController extends Controller
 {
-    function __construct()
+    /*function __construct()
     {
         $this->middleware('permission:Ver-Plan_Unidad|Crear-Plan_Unidad|Editar-Plan_Unidad|Borrar-Plan_Unidad',['only' => ['index']]);
         $this->middleware('permission:Crear-Plan_Unidad', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Plan_Unidad', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Plan_Unidad', ['only' => ['destroy']]);
-    }
+    }*/
     public function index()
     {
         $planUnidades = PlanUnidade::getAll();

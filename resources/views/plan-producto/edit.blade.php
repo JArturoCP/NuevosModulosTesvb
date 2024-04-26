@@ -1,5 +1,4 @@
-@if(session("edit"))
-    @php $planProducto=session()->get("edit") @endphp
+@if(isset($planProducto))
     <div class="modal fade" id="open_modal_edit" role="dialog">
         <div class="modal-dialog">
             <form method="POST"
@@ -22,9 +21,7 @@
                                                 {{ Form::label('Producto Esperado') }}
                                                 <textarea rows="15" type="text" name="descripcion"
                                                           class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}"
-                                                          placeholder="Descripcion"
-                                                          value="{{$planProducto->descripcion}}">{{$planProducto->descripcion}}
-                                                      </textarea>
+                                                          placeholder="Descripcion">{{ $planProducto->descripcion }}</textarea>
                                                 {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
                                             </div>
                                         </div>

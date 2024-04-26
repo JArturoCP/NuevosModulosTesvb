@@ -1,7 +1,9 @@
+
 <div class="col-md-4 mb-5 ">
     <div class="card card-user border-bottom-primary">
         <div class="card-body" title="{{$protocolo->titulo}}">
             <div class="row no-gutters align-items-center mt-2">
+
                 <div class="col mr-2">
                     <h4 class="title mt-3 text-primary">{{$protocolo->titulo}}</h4>
                     <div class="text-md text-primary mb-1">Clave Registro:
@@ -25,6 +27,7 @@
                             class="text-md mb-0 mr-3  text-secondary">{{$protocolo->resumen}}</span>
                     </div>
                 </div>
+
             </div>
         </div>
         <div class="card-footer">
@@ -117,12 +120,20 @@
                         @csrf
                         @method("patch")
                         <button type="submit" class="btn btn-success mx-1 mt-1" title="Enviar"><i class="fas fa-paper-plane"></i></button>
-
                     </form>
                 @endif
 
+                {{--@can('Ver-Informe')--}}
+                    @if($inv_periodo_envio_inf && $protocolo->informe_ok == 0 && $protocolo->estado == 5)
+                        <a class="btn btn-success" title="Realizar informe" href="{{url("investigacion-jd-informe",$protocolo->id_protocolo)}}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard2-plus-fill" viewBox="0 0 16 16">
+                                <path d="M10 .5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5.5.5 0 0 1-.5.5.5.5 0 0 0-.5.5V2a.5.5 0 0 0 .5.5h5A.5.5 0 0 0 11 2v-.5a.5.5 0 0 0-.5-.5.5.5 0 0 1-.5-.5"/>
+                                <path d="M4.085 1H3.5A1.5 1.5 0 0 0 2 2.5v12A1.5 1.5 0 0 0 3.5 16h9a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 12.5 1h-.585q.084.236.085.5V2a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 4 2v-.5q.001-.264.085-.5M8.5 6.5V8H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V9H6a.5.5 0 0 1 0-1h1.5V6.5a.5.5 0 0 1 1 0"/>
+                            </svg>
+                        </a>
+                    @endif
+                {{--@endcan--}}
             </div>
-
         </div>
     </div>
 </div>

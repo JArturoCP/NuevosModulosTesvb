@@ -3,6 +3,8 @@ namespace App\Http\Controllers\Investigacion;
 
 use App\Models\investigacion\InvEstudiante;
 use App\Models\investigacion\InvEvaluacion;
+use App\Models\investigacion\InvInforme;
+use App\Models\investigacion\InvPeriodoEnvioInf;
 use App\Models\investigacion\InvProyectoVinculacion;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
@@ -39,17 +41,16 @@ class InvProtocoloController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Ver-Protocolo|crear-Protocolo|Editar-Protocolo|Borrar-Protocolo',['only' => ['index']]);
+        $this->middleware('permission:Ver-Protocolo|crear-Protocolo|Editar-Protocolo|Borrar-Protocolo|Ver-Informe',['only' => ['index']]);
         $this->middleware('permission:Crear-Protocolo', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Protocolo', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Protocolo', ['only' => ['destroy']]);
-
-
+        //$this->middleware('permission:Ver-Informe', ['only' => ['index']]);
     }
 
 
 
-    public function index()
+    public function index(Request $request)
     {
 
         $datosLineas = InvLinea::join("gnral_carreras",'gnral_carreras.id_carrera','inv_lineas.id_carrera')
@@ -72,6 +73,15 @@ class InvProtocoloController extends Controller
             ->orWhere("estado",8)
             ->select("inv_protocolos.*")
             ->get();
+
+        $proyectoCaputuraCount= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+            ->join("users","inv_investigadores.id_usuario","users.id")
+            ->where("users.id",auth()->user()->id)
+            ->where("estado",1)
+            ->orWhere("estado",8)
+            ->select("inv_protocolos.*")
+            ->count();
+        //dd($proyectoCaputuraCount);
 
         $proyectoEnviado= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
             ->join("users","inv_investigadores.id_usuario","users.id")
@@ -186,6 +196,21 @@ class InvProtocoloController extends Controller
 
         $convocatorias = InvConvocatoria::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->get();
 
+        //Consulta para validar que haya por lo menos una fecha abierta para el envío de informes
+        $inv_periodo_envio_inf = InvPeriodoEnvioInf::where('fecha_inicio','<=', date("Y-m-d"))->where('fecha_fin', '>=', date("Y-m-d"))->first();
+
+        //Verifica si existe algun informe realizado de un protocolo, tambien verifica que dicho informe tenga un periodo asignado
+        //En caso de haberlo regresa la variable protocolo con un campo adicional que es la llave para poder validar la condicion de la vista
+        $proyectoAceptado->map(function($proyecto) use($inv_periodo_envio_inf) {
+
+                    $informe_key = InvInforme::where('id_protocolo',$proyecto->id_protocolo)
+                        ->where('id_periodo_envio_inf',$inv_periodo_envio_inf->id_periodo_envio_inf??0)
+                        ->count();
+                    return $proyecto['informe_ok'] = $informe_key;
+        });
+
+        //dd($informe_realizado);
+
         return view('investigacion.protocolos.index',
             [   'breadcrumbs' => $breadcrumbs,
                 'proyectoCapura' => $proyectoCaputura,
@@ -202,7 +227,8 @@ class InvProtocoloController extends Controller
                 'productos_esperados' => $productos_esperados,
                 'instituciones'=>$instituciones,
                 'convocatorias' => $convocatorias,
-            ],compact("datesEnd","datesStart",'convocatoria'));
+                'proyectoCaputuraCount' =>$proyectoCaputuraCount,
+            ],compact("datesEnd","datesStart",'convocatoria','inv_periodo_envio_inf'));
 
     }
 
@@ -352,6 +378,8 @@ class InvProtocoloController extends Controller
 
         $validator = Validator::make($request->all(), InvColaborador::$rules);
 
+
+
         if ($validator->fails()) {
             //return view('investigacion.protocolos.investigadores',
             // ['investigador_lista' => $investigador_list]);
@@ -368,7 +396,9 @@ class InvProtocoloController extends Controller
         InvColaborador::firstOrCreate($datosInvestigador);
 
         Toastr::success('Investigador registrado correctamente','Exito');
-        return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
+
+        return redirect()->back()->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
+        //return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
 
     }
     public function investigadorestudiante(Request $request, InvProtocolo $investigacion_g_protocolo)
@@ -406,7 +436,9 @@ class InvProtocoloController extends Controller
         Toastr::success('Investigador registrado correctamente','Exito');
         //return view('investigacion.protocolos.investigadores',
         // ['investigador_lista' => $investigador_list]);
-        return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
+
+        return redirect()->back()->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
+        //return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
 
     }
     public function investigadorDestroy(Request $request,InvProtocolo $investigacion_g_protocolo)
@@ -419,8 +451,8 @@ class InvProtocoloController extends Controller
         $investigador_protocolo->delete();
         Toastr::success('investigador eliminado correctamente','Exito');
 
-        return redirect('investigacion-g-protocolo');
-
+        return redirect()->back();
+        //return redirect('investigacion-g-protocolo');
     }
     public function investigadorestudianteDestroy(Request $request,InvEstudiante $id_inv_estu)
     {
@@ -429,7 +461,8 @@ class InvProtocoloController extends Controller
         $id_inv_estu->delete();
         Toastr::success('investigador eliminado correctamente','Exito');
 
-        return redirect('investigacion-g-protocolo');
+        return redirect()->back();
+        //return redirect('investigacion-g-protocolo');
 
     }
 
@@ -459,6 +492,15 @@ class InvProtocoloController extends Controller
         Toastr::success('Investigador registrado correctamente','Exito');
         return redirect('investigacion-g-protocolo');
 
+    }
+
+    public function irASeguimientos($id)
+    {
+        // Aquí obtienes el protocolo u otra información según el $id proporcionado
+        $protocolo = InvProtocolo::find($id);
+
+        // Rediriges a la vista de seguimientos con la información del protocolo
+        return view('investigacion.seguimientos.index', ['protocolo' => $protocolo]);
     }
 
 }
