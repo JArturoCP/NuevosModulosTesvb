@@ -169,45 +169,25 @@ class InvGenerarPDFController extends Controller
         foreach ($actividades as $actividad) {
 
             $actividad->descripcion = str_replace(array("\r", "\n"), '', $actividad->descripcion); // Quitar saltos de linea que contiene la cadena
-            $longDesc = strlen($actividad->descripcion);     //66,70,65,75
-            $longEtiq = strlen($actividad->etiqueta);        //23,20,27,26,30
+            $longDesc = $pdf->SaltoLinea (93, $actividad->descripcion);     //66,70,65,75
+            $longEtiq = $pdf->SaltoLinea (40, $actividad->etiqueta);        //23,20,27,26,30
 
-            if($longDesc > 62 && $longDesc < 130){
-                $actividad->etiqueta.=" "; $actividad->etiqueta = substr_replace($actividad->etiqueta, "\n", $longEtiq, 0);
-            }
-            elseif($longEtiq > 27 && $longEtiq < 50){
-                $actividad->descripcion.=" "; $actividad->descripcion = substr_replace($actividad->descripcion, "\n", $longDesc, 0);
-            }
-            if($longDesc > 131 && $longDesc < 200){
-                $actividad->etiqueta.=" "; $actividad->etiqueta = substr_replace($actividad->etiqueta, "\n \n", $longEtiq, 0);
-            }
-            elseif($longEtiq > 51 && $longEtiq < 83){
-                $actividad->descripcion.=" "; $actividad->descripcion = substr_replace($actividad->descripcion, "\n \n", $longDesc, 0);
-            }
-            if($longDesc > 201 && $longDesc < 260){
-                $actividad->etiqueta.=" "; $actividad->etiqueta = substr_replace($actividad->etiqueta, "\n \n", $longEtiq, 0);
-            }
-            elseif($longEtiq > 84 && $longEtiq < 110){
-                $actividad->descripcion.=" "; $actividad->descripcion = substr_replace($actividad->descripcion, "\n \n \n", $longDesc, 0);
-            }
-            if($longDesc > 261 && $longDesc < 338){
-                $actividad->etiqueta.=" "; $actividad->etiqueta = substr_replace($actividad->etiqueta, "\n \n \n \n", $longEtiq, 0);
-            }
-            elseif($longEtiq > 110 && $longEtiq < 137){
-                $actividad->descripcion.=" "; $actividad->descripcion = substr_replace($actividad->descripcion, "\n \n \n \n", $longDesc, 0);
-            }
+            $bandera2=$longDesc>$longEtiq;
+            $saltos2=$bandera2?$longDesc-$longEtiq:$longEtiq-$longDesc;
 
             $setY=$pdf->getY();
-            $pdf->MultiCell(93, 6, utf8_decode($actividad->descripcion), 1, 'L');
+
+            $pdf->MultiCell(93, 6, utf8_decode($actividad->descripcion).(!$bandera2?str_repeat("\n",$saltos2):"")." ", 1, 'L');
             $setY=$pdf->getY()-$setY;   //Obtengo la posisicion de Y y le resto el alto de la multicell para que la siguiente cell se posicione en la altura donde inicia el multicell
             $setY2=$pdf->getY();    //Obtengo la posicion de Y actual(Justo cuando termina el primer multicell)
             //dd($setY2);
             $pdf->setXY(103,$pdf->getY()-$setY);
-                        //Pensé en colocar el valor de setY2 ya que contiene el alto de la multicell pero se va bien lejos xd, no entiendo porque sety no
+            //Pensé en colocar el valor de setY2 ya que contiene el alto de la multicell pero se va bien lejos xd, no entiendo porque sety no
             $pdf->Cell(29, $setY, utf8_decode('1'), 1, 0, 'C');
             $pdf->Cell(28, $setY, utf8_decode($actividad->cantidad_lograda), 1, 0, 'C');
-                //En este multicell no puedo colocar $sety debido a que toma el valor como una sola celda pero en realidad hace dos celdas
-            $pdf->MultiCell(40, 6, utf8_decode($actividad->etiqueta), 1, 1);
+
+            //En este multicell no puedo colocar $sety debido a que toma el valor como una sola celda pero en realidad hace dos celdas
+            $pdf->MultiCell(40, 6, utf8_decode($actividad->etiqueta).($bandera2?str_repeat("\n",$saltos2):"")." ", 1, 1);
             $setY=$pdf->getY();     //Obtengo la posicion de Y actual(Justo cuando termina el segundo multicell)
 
             $pdf->setXY(10,$setY2 > $setY ? $setY2 : $setY);        //Establezco la posicion de Y tomando el valor maximmo de los dos multicell
@@ -325,7 +305,7 @@ class InvGenerarPDFController extends Controller
 
 
 
-        //dd($resultadosCumplimiento);
+        //dd($preguntasInforme);
 
 
         // Generar el PDF
@@ -367,36 +347,51 @@ class InvGenerarPDFController extends Controller
 
         $pdf->Ln(8);
 
-        $pdf->Cell(63, 10, utf8_decode('Criterios de evalución'), 1, 0, 'C');
+        $pdf->Cell(65, 10, utf8_decode('Criterios de evalución'), 1, 0, 'C');
 
-        $pdf->Cell(63, 10, utf8_decode('Si/No'), 1, 0, 'C');
+        $pdf->Cell(29, 10, utf8_decode('Si/No'), 1, 0, 'C');
 
-        $pdf->Cell(63, 10, utf8_decode('Comentarios'), 1, 1, 'C');
+        $pdf->Cell(80, 10, utf8_decode('Comentarios'), 1, 1, 'C');
 
         $valorY= $pdf->GetY();
         $valorY2= $pdf->GetY();
         //dd($valorY);
         foreach ($preguntasInforme as $preguntas)
         {
+            $preguntas->descripcion = str_replace(array("\r", "\n"), '', $preguntas->descripcion); // Quitar saltos de linea que contiene la cadena
+            $logDescripcion = $pdf->NbLines(65,$preguntas->descripcion);//Pregunta del informe
+
+            $logValor = $pdf->NbLines(80,$preguntas->valor);//Comentarios del informe
+
+
+            $bandera=$logDescripcion>$logValor;
+            $saltos=$bandera?$logDescripcion-$logValor:$logValor-$logDescripcion;
+
             $setY=$pdf->getY();
 
-            $pdf->MultiCell(63, 10, utf8_decode($preguntas->descripcion), 1, 'L');
+            $pdf->MultiCell(65, 10, utf8_decode($preguntas->descripcion).(!$bandera?str_repeat("\n",$saltos):"")." ", 1, 'L');
             $setY=$pdf->GetY()-$setY;
             $setY2=$pdf->getY();
 
-            $pdf->setXY(73, $pdf->getY()-$setY);
+            $pdf->setXY(75, $pdf->getY()-$setY);
 
-            $pdf->Cell(63, $setY, utf8_decode($preguntas->descripcion_r), 1, 0, 'C');
+            $pdf->Cell(29, $setY, utf8_decode($preguntas->descripcion_r), 1, 0, 'C');
 
-
-            $pdf->MultiCell(63, 10, utf8_decode($preguntas->valor), 1, 'C');
+            $pdf->MultiCell(80, 10, utf8_decode($preguntas->valor).($bandera?str_repeat("\n",$saltos):"")." ", 1, 'L');
             $setY= $pdf->GetY();
-
             $pdf->setXY(10, $setY2 > $setY ? $setY2 : $setY);
+
+            if($pdf->getY()>=250) {
+                $pdf->AddPage();
+
+            }
+
         }
 
 
-        $pdf->Ln(55);
+
+
+        $pdf->Ln(45);
 
         $pdf->Cell(63, 5, 'Resultado:', 0, 2, 'L');
 
@@ -406,7 +401,7 @@ class InvGenerarPDFController extends Controller
         {
             $pdf->MultiCell(170, 7, utf8_decode($cumplimiento->comentario), 1, 'L');
         }
-        $pdf->Ln(15);
+        $pdf->Ln(5);
         $pdf->Cell(63, 5, 'Nombre y firma del evaluador:', 0, 0, 'L');
 
 
@@ -614,4 +609,6 @@ class InvGenerarPDFController extends Controller
         $pdf->Cell(28, 8, utf8_decode('Cantidad lograda:'), 1, 0, 'C', true);
         $pdf->Cell(40, 8, utf8_decode('Documento de comprobación:'), 1, 1, 'C', true);
     }
+
+
 }
