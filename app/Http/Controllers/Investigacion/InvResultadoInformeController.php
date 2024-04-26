@@ -54,10 +54,8 @@ class InvResultadoInformeController extends Controller
                 ->whereIn('inv_protocolos.id_protocolo', function ($query) {
                     $query->select('id_protocolo')->from('inv_informes');
                 })
-                ->join('inv_informes', 'inv_protocolos.id_protocolo', '=', 'inv_informes.id_protocolo')
-                ->join('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
                 ->select('inv_protocolos.*','users.name')
-                ->Where('inv_periodo_envio_inf.fecha_fin', '>=', now())
+                ->whereRaw("inv_protocolos.f_fin >= curdate()")
                 ->distinct()     // Evita duplicados
                 ->get();
         }
@@ -67,12 +65,12 @@ class InvResultadoInformeController extends Controller
                 ->whereIn('inv_protocolos.id_protocolo', function ($query) {
                     $query->select('id_protocolo')->from('inv_informes');
                 })
-                ->join('inv_informes', 'inv_protocolos.id_protocolo', '=', 'inv_informes.id_protocolo')
-                ->join('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
+                //->join('inv_informes', 'inv_protocolos.id_protocolo', '=', 'inv_informes.id_protocolo')
+                //->join('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
                 ->select('inv_protocolos.*','users.name')
                 ->where("users.id", auth()->user()->id)
                 //variables de sesión.
-                ->Where('inv_periodo_envio_inf.fecha_fin', '>=', now())
+                ->whereRaw("inv_protocolos.f_fin >= curdate()")
                 ->distinct()     // Evita duplicados
                 ->get();
         }
@@ -84,7 +82,7 @@ class InvResultadoInformeController extends Controller
                 ->join('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
                 //->where("users.id", auth()->user()->id)
                 ->where('inv_informes.id_protocolo', $protocolo->id_protocolo)
-                ->Where('inv_periodo_envio_inf.fecha_fin', '>=', now())
+                //->Where('inv_periodo_envio_inf.fecha_fin', '>=', now())
                 ->select('inv_informes.*')
                 ->get();
 
