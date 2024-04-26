@@ -33,7 +33,7 @@
                 @else
 
                     <!--Validaciones-->
-                    {{--@if($errors->has('metas_obtenidas')||$errors->has('metas_obtenidas.*')||$errors->has('observacion_metas')||$errors->has('observacion_metas.*')||$errors->has('doc_metas')||$errors->has('doc_metas.*'))
+                    @if($errors->has('metas_obtenidas')||$errors->has('metas_obtenidas.*')||$errors->has('observacion_metas')||$errors->has('observacion_metas.*')||$errors->has('doc_metas')||$errors->has('doc_metas.*'))
                         <div class="alert alert-danger">
                             <ul>
                                 @foreach ($errors->get('metas_obtenidas') as $error)
@@ -66,7 +66,7 @@
                                 @endforeach
                             </ul>
                         </div>
-                    @endif--}}
+                    @endif
 
                     <table id="tabla-metas" class="table table-striped hover" style="width: 100%"> <!-- 1800px -->
                         <thead>
@@ -111,7 +111,7 @@
             <h4 class="ml-5 mt-4">Actividades</h4>
             <div class="table-responsive">
 
-                {{--@if($errors->has('act_obtenidas')||$errors->has('act_obtenidas.*')||$errors->has('observacion_act')||$errors->has('observacion_act.*')||$errors->has('doc_act')||$errors->has('doc_act.*'))
+                @if($errors->has('act_obtenidas')||$errors->has('act_obtenidas.*')||$errors->has('observacion_act')||$errors->has('observacion_act.*')||$errors->has('doc_act')||$errors->has('doc_act.*'))
                     <div class="alert alert-danger">
                         <ul>
                             @foreach ($errors->get('act_obtenidas') as $error)
@@ -144,7 +144,7 @@
                             @endforeach
                         </ul>
                     </div>
-                @endif--}}
+                @endif
 
                 <table id="tabla-actividades" class="table table-striped hover" style="width: 100%">
                     <thead>

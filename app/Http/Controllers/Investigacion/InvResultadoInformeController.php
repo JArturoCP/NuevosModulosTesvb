@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
+use App\Models\GnralPersonal;
 use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\InvAsignaEvaInf;
 use App\Models\investigacion\InvAsignaInforme;
@@ -42,28 +43,46 @@ class InvResultadoInformeController extends Controller
 
     public function index()
     {
-        $protocolos = InvProtocolo::join('inv_investigadores', 'inv_protocolos.id_investigador', '=', 'inv_investigadores.id_investigador')
-            ->join('users', 'inv_investigadores.id_usuario', '=', 'users.id')
-            ->whereIn('inv_protocolos.id_protocolo', function($query) {
-                $query->select('id_protocolo')->from('inv_informes');})
-            ->join('inv_informes', 'inv_protocolos.id_protocolo', '=', 'inv_informes.id_protocolo')
-            ->join('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
-            ->select('inv_protocolos.*')
+        $hola = true;
 
-            ->where("users.id", auth()->user()->id)
-            //variables de sesión.
+        $personal= session('id_docente');   //Obtengo el id del usuario logueado
 
-            ->Where('inv_periodo_envio_inf.fecha_fin', '>=', now())
-            ->distinct()     // Evita duplicados
-            ->get();
-        //dd($protocolos);
+        //Es el id en gnral_personales de marisol(SuperAdmin)
+        if($personal==275) {
+            $protocolos = InvProtocolo::join('inv_investigadores', 'inv_protocolos.id_investigador', '=', 'inv_investigadores.id_investigador')
+                ->join('users', 'inv_investigadores.id_usuario', '=', 'users.id')
+                ->whereIn('inv_protocolos.id_protocolo', function ($query) {
+                    $query->select('id_protocolo')->from('inv_informes');
+                })
+                ->join('inv_informes', 'inv_protocolos.id_protocolo', '=', 'inv_informes.id_protocolo')
+                ->join('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
+                ->select('inv_protocolos.*','users.name')
+                ->Where('inv_periodo_envio_inf.fecha_fin', '>=', now())
+                ->distinct()     // Evita duplicados
+                ->get();
+        }
+        else if($personal !=275) {
+            $protocolos = InvProtocolo::join('inv_investigadores', 'inv_protocolos.id_investigador', '=', 'inv_investigadores.id_investigador')
+                ->join('users', 'inv_investigadores.id_usuario', '=', 'users.id')
+                ->whereIn('inv_protocolos.id_protocolo', function ($query) {
+                    $query->select('id_protocolo')->from('inv_informes');
+                })
+                ->join('inv_informes', 'inv_protocolos.id_protocolo', '=', 'inv_informes.id_protocolo')
+                ->join('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
+                ->select('inv_protocolos.*','users.name')
+                ->where("users.id", auth()->user()->id)
+                //variables de sesión.
+                ->Where('inv_periodo_envio_inf.fecha_fin', '>=', now())
+                ->distinct()     // Evita duplicados
+                ->get();
+        }
 
         $protocolos->map(function($protocolo){
             $informes = InvInforme::join("inv_protocolos", "inv_informes.id_protocolo", "=", "inv_protocolos.id_protocolo")
                 ->join("inv_investigadores", "inv_protocolos.id_investigador", "=", "inv_investigadores.id_investigador")
                 ->join("users", "inv_investigadores.id_usuario", "=", "users.id")
                 ->join('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
-                ->where("users.id", auth()->user()->id)
+                //->where("users.id", auth()->user()->id)
                 ->where('inv_informes.id_protocolo', $protocolo->id_protocolo)
                 ->Where('inv_periodo_envio_inf.fecha_fin', '>=', now())
                 ->select('inv_informes.*')
@@ -77,7 +96,7 @@ class InvResultadoInformeController extends Controller
                         ->join("users", "inv_investigadores.id_usuario", "=", "users.id")
                         ->join('inv_preg_informes','inv_asigna_eva_inf.id_pregunta','inv_preg_informes.id_pregunta') //Hacer join a las preguntas y a los resultados de cumple o no cumple
                         ->where('inv_informes.id_informe','=',$informe->id_informe)
-                        ->where("users.id", auth()->user()->id)
+                        //->where("users.id", auth()->user()->id)
                         ->select('inv_asigna_eva_inf.*','inv_preg_informes.*')
                         ->get();
                     //dd($preguntas_eva);
@@ -91,7 +110,7 @@ class InvResultadoInformeController extends Controller
                         ->join("inv_investigadores", "inv_protocolos.id_investigador", "=", "inv_investigadores.id_investigador")
                         ->join("users", "inv_investigadores.id_usuario", "=", "users.id")
                         ->where('inv_informes.id_informe','=',$informe->id_informe)
-                        ->where("users.id", auth()->user()->id)
+                        //->where("users.id", auth()->user()->id)
                         ->select('inv_asigna_informes.*')
                         ->get();
                     $informe['comentarios_eva'] = $comentario_eva;
@@ -104,7 +123,10 @@ class InvResultadoInformeController extends Controller
         });
         //dd($protocolos);
 
-        return view('investigacion.seguimientos.resultado', compact('protocolos'));
+        if($personal==275)
+            return view('investigacion.seguimientos.resultadoadmin', compact('protocolos'));
+        elseif($personal!=275)
+            return view('investigacion.seguimientos.resultadoinv', compact('protocolos'));
     }
 
 

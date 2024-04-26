@@ -432,7 +432,7 @@
                                                 <td>{{ $informes[$i]['fecha_fin'] }}</td>
                                                 <td>{{ $informes[$i]['observacion'] }}</td>
                                             @else
-                                                <td colspan="3" class="text-center">Informe no enviado</td>
+                                                <td colspan="3" class="text-center">Informe No Enviado (Período {{ $i + 1 }})</td>
                                             @endif
                                         </tr>
                                     @endfor

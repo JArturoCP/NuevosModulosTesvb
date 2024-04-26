@@ -155,7 +155,7 @@ class InvGenerarPDFController extends Controller
                 $pdf->setXY(103,$setY);
                 $pdf->Cell(29, $set2, utf8_decode('1'), 1, 0, 'C');
                 $pdf->Cell(28, $set2, utf8_decode($meta->cantidad_lograda), 1, 0, 'C');
-                $pdf->Cell(40, $set2, utf8_decode('Pdf cargado en el sistema'), 1, 1, 'C');
+                $pdf->Cell(40, $set2, utf8_decode('PDF cargado en el sistema'), 1, 1, 'C');
             }
         }
 
@@ -413,6 +413,125 @@ class InvGenerarPDFController extends Controller
         $pdf->Output();
         exit;
     }
+
+    public function pdfinformetecnico($id)
+    {
+        $datos_informe=InvInforme::join("inv_tipo_informes","inv_informes.id_tipo_informe","=", "inv_tipo_informes.id_tipo_informe")
+            ->where("id_informe", $id)
+            ->select("inv_informes.*","inv_tipo_informes.descripcion")
+            ->get();
+
+        $actividades=InvInforme::join("inv_seguimiento_act","inv_informes.id_informe","=","inv_seguimiento_act.id_informe")
+            ->join("inv_actividades","inv_seguimiento_act.id_actividad","=","inv_actividades.id_actividad")
+            ->where("inv_informes.id_informe",$id)
+            ->select("inv_informes.id_informe","inv_seguimiento_act.id_seguimiento_act","inv_actividades.id_actividad"
+                ,"inv_actividades.descripcion","inv_actividades.etiqueta","inv_seguimiento_act.cantidad_lograda")
+            ->get();
+
+        $metas=InvInforme::join("inv_seguimiento_metas","inv_informes.id_informe","=","inv_seguimiento_metas.id_informe")
+            ->join("inv_protprod","inv_seguimiento_metas.id_protprod","=","inv_protprod.id_protprod")
+            ->join("inv_productose","inv_protprod.id_productoe","=","inv_productose.id_productose")
+            ->where("inv_informes.id_informe",$id)
+            ->select("inv_informes.id_informe","inv_seguimiento_metas.id_seguimiento_metas","inv_protprod.id_protprod","inv_productose.id_productose"
+                ,"inv_productose.descripcion_pe","inv_seguimiento_metas.cantidad_lograda","inv_seguimiento_metas.documento","inv_seguimiento_metas.justificacion")
+            ->get();
+        //dd($metas->all());
+
+        $protocolos=InvInforme::join("inv_protocolos","inv_informes.id_protocolo","=","inv_protocolos.id_protocolo")
+            ->join("inv_investigadores","inv_protocolos.id_investigador","=","inv_investigadores.id_investigador")
+            ->join("users", "inv_investigadores.id_usuario", "=", "users.id")
+            ->join("inv_lineas","inv_protocolos.id_linea","=","inv_lineas.id_linea")
+            ->where("inv_informes.id_informe",$id)
+            ->select("inv_informes.id_informe","inv_protocolos.id_protocolo","inv_investigadores.id_investigador","users.id"
+                ,"users.name","users.email","inv_protocolos.clave_registro","inv_protocolos.resumen","inv_protocolos.f_inicio","inv_protocolos.f_fin"
+                ,"inv_protocolos.titulo","inv_lineas.clave_linea")
+            ->get();
+
+        $inv_colaboradores=InvInforme::join("inv_protocolos","inv_informes.id_protocolo","=","inv_protocolos.id_protocolo")
+            ->join("inv_colaboradores","inv_protocolos.id_protocolo","=","inv_colaboradores.id_protocolo")
+            ->join("inv_investigadores","inv_colaboradores.id_investigador","=","inv_investigadores.id_investigador")
+            ->join("users","inv_investigadores.id_usuario","=","users.id")
+            ->where("inv_informes.id_informe",$id)
+            ->get();
+
+        $inv_colab_estudiantes=InvInforme::join("inv_protocolos","inv_informes.id_protocolo","=","inv_protocolos.id_protocolo")
+            ->join("inv_investigador_estudiante","inv_protocolos.id_protocolo","=","inv_investigador_estudiante.id_protocolo")
+            ->join("users","inv_investigador_estudiante.id_usuario","=","users.id")
+            ->where("inv_informes.id_informe",$id)
+            ->get();
+        //dd($datos_informe->all());
+
+        //Titulo
+        $pdf = new PDF116Controller('P','mm','A4');
+        //$pdf = new PDF116('P','mm','A4');
+        $pdf->AddPage();
+        $pdf->SetFont('Arial', 'B', 9);
+
+        //El ancho mide 190
+        //El alto mide 270 maso
+        //Establecer Y en cualquier valor: $pdf->SetY(270);
+
+        //Institución
+        $pdf->Ln(6);
+        $pdf->Cell(0, 8, utf8_decode('INFORME TÉCNICO TRIMESTRAL'), 0, 1, 'C');
+        $pdf->Ln(4);
+        foreach ($protocolos as $protocolo) {
+            $pdf->Cell(0, 8, utf8_decode(strtoupper($protocolo->titulo)), 0, 1, 'C');
+        }
+        $pdf->SetFont('Arial', '', 7.5);
+        $pdf->SetFillColor(163,163,163);
+
+        $pdf->Ln(4);
+        foreach($datos_informe as $dato_informe) {
+            $pdf->Cell(95, 8, utf8_decode('Periodo de informe: De '.\Carbon\Carbon::parse($dato_informe->periodo_inicio)->format('d-m-Y').' Hasta '.\Carbon\Carbon::parse($dato_informe->periodo_fin)->format('d-m-Y')), 0, 1, 'L');
+        }
+
+        $pdf->Ln(4);
+
+        $pdf->SetFont('Arial', 'B', 8);
+        $pdf->Cell(0, 8, utf8_decode('METAS'), 0, 1, 'C');
+
+        $pdf->SetFont('Arial', '', 7.5);
+
+        //Metas datos
+        $pdf->Ln(3);
+        if ($metas->isEmpty()) {
+            $pdf->Cell(190, 8, utf8_decode('Sin metas registradas en este periodo'), 1, 1, 'C');
+        }
+        else{
+            foreach ($metas as $meta) {
+                $meta->descripcion_pe = str_replace(array("\r", "\n"), '', $meta->descripcion_pe);
+                $meta->justificacion= str_replace(array("\r", "\n"), '', $meta->justificacion);
+                $pdf->SetFont('Arial', 'B', 8);
+                $pdf->MultiCell(0, 7, utf8_decode($meta->descripcion_pe), 0, 1);
+                $pdf->SetY($pdf->gety());
+                $pdf->SetFont('Arial', '', 7.5);
+                $pdf->MultiCell(0, 7, utf8_decode($meta->justificacion),0, 1);
+                $pdf->SetY($pdf->gety());
+            }
+        }
+
+        $pdf->SetFont('Arial', 'B', 8);
+        $pdf->Cell(0, 8, utf8_decode('Actividades'), 0, 1, 'C');
+
+        //Actividades datos
+        $pdf->Ln(3);
+            foreach ($actividades as $act) {
+                $act->descripcion = str_replace(array("\r", "\n"), '', $act->descripcion); // Quitar saltos de linea que contiene la cadena
+                $act->etiqueta= str_replace(array("\r", "\n"), '', $act->descripcion);
+                $pdf->SetFont('Arial', 'B', 8);
+                $pdf->MultiCell(0, 7, utf8_decode($act->descripcion), 0, 1,);
+                $pdf->SetY($pdf->gety());
+                $pdf->SetFont('Arial', '', 7.5);
+                $pdf->MultiCell(0, 7, utf8_decode($act->etiqueta), 0, 1);
+                $pdf->SetY($pdf->gety());
+            }
+        $pdf->Output();
+        exit;
+        //B:Inferior  T:Superior  L:Derecha  R:Derecha
+    }
+
+
 
 
     public function index()
