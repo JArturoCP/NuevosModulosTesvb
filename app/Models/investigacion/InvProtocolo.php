@@ -34,7 +34,7 @@ class InvProtocolo extends Model
 
     public function productosEsperados()
     {
-        return $this->belongsToMany(InvProductose::class, 'inv_protprod', 'id_protocolo', 'id_productoe')->withPivot('fecha', 'id_protprod');
+        return $this->belongsToMany(InvProductose::class, 'inv_protprod', 'id_protocolo', 'id_productoe')->withPivot('fecha', 'id_protprod','monto_solicitado');
     }
 
     public function linea(){

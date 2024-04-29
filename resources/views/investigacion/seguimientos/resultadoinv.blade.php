@@ -13,7 +13,7 @@
     <div class="tab-pane fade show active">
         @if($protocolos->isEmpty())
             <div class="alert-info mb-4 py-3 rounded " style="width: 150%; background: #f8f9fc; color: black">
-                <H4 class="ml-3"><strong>No hay informes realizados en este periodo.</strong></H4>
+                <H4 class="ml-3"><strong>No tienes protocolos activos con informes realizados.</strong></H4>
             </div>
         @else
             <div class="alert-info mb-4 py-3 rounded " style="width: 150%; background: #f8f9fc; color: black">
@@ -52,7 +52,7 @@
                                                     @else
                                                         @foreach($informe->comentarios_eva as $evaluacion)
                                                             @if($evaluacion->comentario == null)
-                                                                Enviado
+                                                                Asignado para evaluación
                                                                 @php($bandera = false)
                                                             @else
                                                                 {{$evaluacion->id_resultado == 12 ? 'Cumplido' : 'No cumplido'}}
@@ -132,6 +132,8 @@
                                                             </a>
                                                         @endcan
                                                     --}}
+                                                    @else
+                                                        El informe no se ha evaluado
                                                     @endif
                                                 </td>
                                             </tr>
