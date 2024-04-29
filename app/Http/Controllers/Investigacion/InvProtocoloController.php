@@ -107,7 +107,7 @@ class InvProtocoloController extends Controller
         $proyectoAceptadoconCambios= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
             ->join("users","inv_investigadores.id_usuario","users.id")
             ->where("users.id",auth()->user()->id,)
-            ->where("estado","=",8)
+            ->where("estado","=",7)
             ->select("inv_protocolos.*")
             ->get();
 

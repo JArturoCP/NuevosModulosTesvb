@@ -49,11 +49,14 @@ class InvProtProdController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'monto_solicitado' => 'required|numeric|min:0',
+        ]);
 
 
         // $newProducto;
 
-       // dd($request->all());
+        //dd($request->all());
 
         if($request->newProducto!=null)
         {
@@ -82,6 +85,7 @@ class InvProtProdController extends Controller
             'id_protocolo'=>$request->id_protocolo,
             'id_productoe'=>$request->id_productose!=0?$request->id_productose:$newProducto->id_productose,
             'fecha'=>$request->fecha,
+            'monto_solicitado'=>$request->monto_solicitado,
         ]);
         Toastr::success('Producto registrado', 'Exito');
 

@@ -38,6 +38,7 @@
                                 </div>
                                 <div class="h5 mb-0 mr-3 font-weight-bold text-800">{{$producto->descripcion_pe}}</div>
                                 <p class="mb-">Fecha de Entrega: {{date("d-m-Y",strtotime($producto->pivot->fecha))}}</p>
+                                <p class="mb-">Monto Solicitado: {{$producto->pivot->monto_solicitado ?? 0}}</p>
 
                                 {{--<p class="mb-0">Evidencias Validas:</p>--}}
                                 <ul>
