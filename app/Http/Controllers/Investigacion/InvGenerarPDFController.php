@@ -306,8 +306,16 @@ class InvGenerarPDFController extends Controller
         $periodoEvaluacion = $fechaInicio . '-' . $fechaFin;
 
 
+        $resultadoCumple = InvAsignaInforme::where('id_asigna_informes', $id)
+            ->leftJoin('inv_resultados', 'inv_asigna_informes.id_resultado', '=', 'inv_resultados.id_resultado')
+            ->selectRaw('CASE
+                                WHEN inv_asigna_informes.id_resultado = 12 THEN "a) Cumplió"
+                                WHEN inv_asigna_informes.id_resultado = 13 THEN "b) No cumplió"
+                                ELSE "Otro resultado"
+                              END AS resultado')
+            ->value('resultado');
 
-
+        //dd($resultadoCumple);
 
         //dd($preguntasInforme);
 
@@ -397,15 +405,18 @@ class InvGenerarPDFController extends Controller
 
         $pdf->Ln(45);
 
-        $pdf->Cell(63, 5, 'Resultado:', 0, 2, 'L');
+        $pdf->Cell(63, 5, utf8_decode('Resultado:'), 0, 2, 'L');
+        $pdf->Ln(2);
 
-
-
+            $pdf->MultiCell(170, 7, utf8_decode($resultadoCumple), 0, 'L');
+        $pdf->Ln(5);
+        $pdf->Cell(63, 5, utf8_decode('Observaciones y comentarios de la evaluación:'), 0, 2, 'L');
+        $pdf->Ln(2);
         foreach ($resultadosCumplimiento as $cumplimiento)
         {
             $pdf->MultiCell(170, 7, utf8_decode($cumplimiento->comentario), 1, 'L');
         }
-        $pdf->Ln(5);
+        $pdf->Ln(10);
         $pdf->Cell(63, 5, 'Nombre y firma del evaluador:', 0, 0, 'L');
 
 
