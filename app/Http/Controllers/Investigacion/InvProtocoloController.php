@@ -111,6 +111,13 @@ class InvProtocoloController extends Controller
             ->select("inv_protocolos.*")
             ->get();
 
+        $proyectoExtensionVigencia= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+            ->join("users","inv_investigadores.id_usuario","users.id")
+            ->where("users.id",auth()->user()->id,)
+            ->where("estado","=",14)
+            ->select("inv_protocolos.*")
+            ->get();
+
         $accepteds = InvResultado::join('inv_evaluaciones', 'inv_resultados.id_resultado', '=', 'inv_evaluaciones.id_resultado')
             ->join('inv_asignaeva', 'inv_evaluaciones.id_asignaeva', '=', 'inv_asignaeva.id_asignaeva')
             ->join('inv_protocolos', 'inv_asignaeva.propietario_id', '=', 'inv_protocolos.id_protocolo')
@@ -228,6 +235,7 @@ class InvProtocoloController extends Controller
                 'instituciones'=>$instituciones,
                 'convocatorias' => $convocatorias,
                 'proyectoCaputuraCount' =>$proyectoCaputuraCount,
+                'proyectoExtensionVigencia' =>$proyectoExtensionVigencia,
             ],compact("datesEnd","datesStart",'convocatoria','inv_periodo_envio_inf'));
 
     }

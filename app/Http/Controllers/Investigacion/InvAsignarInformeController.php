@@ -18,6 +18,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
+use App\Models\investigacion\InvEstudiante;
 
 
 class InvAsignarInformeController extends Controller
@@ -47,11 +48,11 @@ class InvAsignarInformeController extends Controller
 
 
 
-        $informesAsignados = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
+        /*$informesAsignados = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
             ->where("inv_asigna_informes.id_resultado", "=", 3)
             ->with('asignacionInforme.comite.investigador.user')
             ->whereNull('inv_asigna_informes.deleted_at')
-            ->get();
+            ->get();*/
 
         //dd($informesNoEnviados);
 
@@ -69,17 +70,17 @@ class InvAsignarInformeController extends Controller
                     ->orWhereHas('tipoInforme', function($q) use ($search) {
                         $q->where('descripcion', 'like', "%$search%");
                     })
-                    ->orWhereHas('protocolo.investigadorResponsable.user', function($q) use ($search) {
+                    ->orWhereHas('protocolo.investigadorResponsable.user.gnralPersonal', function($q) use ($search) {
                         $q->where('name', 'like', "%$search%");
                     });
             });
 
             $informesSinAsignar = $query->get(); // Ejecutar la consulta después de aplicar el filtro
 
-            if ($informesSinAsignar->isEmpty()) {
+            /*if ($informesSinAsignar->isEmpty()) {
                 Toastr::error('No se encontraron resultados para el término de búsqueda proporcionado', 'Error');
-                return redirect()->back();
-            }
+                //return redirect()->back();
+            }*/
         }
 
         $informesAsignados = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
@@ -363,6 +364,40 @@ class InvAsignarInformeController extends Controller
             ->get();*/
         //dd($seguimiento_act);
 
+        $estudiantesColaboradores = [];
+        foreach ($informesSinAsignar as $informe) {
+            if ($informe->protocolo->investigadorestudiante->isNotEmpty()) {
+                $estudiantes = InvEstudiante::
+                    join('gnral_alumnos', 'inv_investigador_estudiante.id_usuario', '=', 'gnral_alumnos.id_usuario')
+                    ->leftJoin('users', 'gnral_alumnos.id_usuario', '=', 'users.id')
+                    ->select('gnral_alumnos.nombre', 'gnral_alumnos.apaterno', 'gnral_alumnos.amaterno', 'users.name')
+                    ->where('inv_investigador_estudiante.id_protocolo', $informe->protocolo->id_protocolo)
+                    ->whereNull('inv_investigador_estudiante.deleted_at')
+                    ->get();
+
+                $estudiantesColaboradores[$informe->id_informe] = $estudiantes;
+            } else {
+                $estudiantesColaboradores[$informe->id_informe] = [];
+            }
+        }
+
+        $estudiantesColaboradoresAsignados = [];
+        foreach ($informesAsignados as $informe) {
+            if ($informe->protocolo->investigadorestudiante->isNotEmpty()) {
+                $estudiantes = InvEstudiante::
+                    join('gnral_alumnos', 'inv_investigador_estudiante.id_usuario', '=', 'gnral_alumnos.id_usuario')
+                    ->leftJoin('users', 'gnral_alumnos.id_usuario', '=', 'users.id')
+                    ->select('gnral_alumnos.nombre', 'gnral_alumnos.apaterno', 'gnral_alumnos.amaterno', 'users.name')
+                    ->where('inv_investigador_estudiante.id_protocolo', $informe->protocolo->id_protocolo)
+                    ->whereNull('inv_investigador_estudiante.deleted_at')
+                    ->get();
+
+                $estudiantesColaboradoresAsignados[$informe->id_informe] = $estudiantes;
+            } else {
+                $estudiantesColaboradoresAsignados[$informe->id_informe] = [];
+            }
+        }
+
         $informesNoEnviados = [];
 
 // Obtener todos los informes y sus títulos de protocolo asociados
@@ -415,6 +450,8 @@ class InvAsignarInformeController extends Controller
             'urls'=> $urls,
             'urls_protprod'=> $urls_protprod,
             'informesNoEnviados'=> $informesNoEnviados,
+            'estudiantesColaboradores' => $estudiantesColaboradores,
+            'estudiantesColaboradoresAsignados'=> $estudiantesColaboradoresAsignados,
         ]);
 
     }
@@ -541,8 +578,16 @@ class InvAsignarInformeController extends Controller
         $informe = InvInforme::find($request->id_informe);
         $investigadorResponsable = $informe->protocolo->investigadorResponsable->user->gnralPersonal->nombre;
 
+        $investigadorCarrera1 = $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre;
+        $investigadorCarrera2 = $comite->investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre;
+
         if ($investigadorAsignado === $investigadorResponsable) {
             Toastr::warning('No se puede asignar el informe al mismo investigador responsable', 'Advertencia');
+            return redirect()->back();
+        }
+        //dd($investigadorCarrera2);
+        if ($investigadorCarrera1 === $investigadorCarrera2) {
+            Toastr::warning('No se puede asignar el informe a un investigador perteneciente a la misma carrera', 'Advertencia');
             return redirect()->back();
         }
 
@@ -640,7 +685,7 @@ class InvAsignarInformeController extends Controller
         if ($asignacionId) {
             $asignacion = InvAsignaInforme::findOrFail($asignacionId);
 
-            if ($asignacion->id_resultado == 5) {
+            if ($asignacion->id_resultado == 3) {
                 $asignacion->delete();
                 Toastr::success('Asignación eliminada correctamente', 'Éxito');
             } else {
