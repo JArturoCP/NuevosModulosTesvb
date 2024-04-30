@@ -107,7 +107,11 @@ class InvProtocolo extends Model
         }
 */
         $actividades = [];
-        $numeroDeMeses = $this->f_inicio->diff($this->f_fin);
+        //dd($this->estado);
+        if($this->estado == 14)
+            $numeroDeMeses = $this->f_inicio->diff($this->fecha_ampliacion);
+        else
+            $numeroDeMeses = $this->f_inicio->diff($this->f_fin);
 
         for ($i = 0; $i <= ($numeroDeMeses->m+($numeroDeMeses->y*12)); $i++) {
             //Regresa fecha proximo mes

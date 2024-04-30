@@ -280,6 +280,7 @@ class InvActividadController extends Controller
      */
     public function store(Request $request)
     {
+        //dd($request->all());
         /** Fecha de inicio y fin de un protocolo para vaidar que las fechas de la actividad se encuentre dentro del rango */
         $protocolo = InvProtocolo::find($request->id_protocolo);
         $request->request->add(['fecha_inicio_protocolo' => $protocolo->f_inicio,
@@ -366,11 +367,13 @@ class InvActividadController extends Controller
 
     public function actividades(InvProtocolo $investigacion_g_protocolo){
 
-       // dd($investigacion_g_protocolo->actividades());
+
         $actividades_por_mes = $investigacion_g_protocolo->actividadesPorMeses;
         $actividades_list = $investigacion_g_protocolo->actividades()->get();
         $actividades_lista = $investigacion_g_protocolo->actividades()->get();
         //dd($actividades->pluck("descripcion"));
+
+        //dd($actividades_por_mes);
         $breadcrumbs = [
             ['link' => 'investigacion-g-protocolo', 'name' => 'Protocolos'],
             ['name' => $investigacion_g_protocolo->titulo],

@@ -21,12 +21,13 @@
                 @endif
                 <div class="row m-3">
                     @forelse($protocolo->productosEsperados as $producto)
+
                     <div class="col-xl-6 col-md-6 mb-4">
                         <div class="card border-primary text-white {{$producto->estado==0?'alert-danger':'bg-success'}}">
 
                             <div class="card-body">
                                 <div class="row justify-content-end ">
-                                    @if($statusEdit)
+                                    @if($statusEdit && $producto->pivot->fecha > $protocolo->f_fin)
 
                                     <form action="{{route('investigacion-g-protprod.destroy', $producto->pivot->id_protprod)}}" method="POST" class="eliminar-investigador">
                                                 @csrf

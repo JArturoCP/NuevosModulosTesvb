@@ -118,6 +118,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::post('investigacion-g-convocatoria.protocoloReactivado/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'protocoloReactivado'])->name('investigacion-g-convocatoria.protocoloReactivado');
                     //URL
     Route::put('/investigacion-g-protocolo/{id}/solicitar_ampliacion', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'solicitarAmpliacion'])->name('investigacion-g-protocolo.solicitar_ampliacion');
+    Route::put('/resumen-protocolos/{id}/evaluar_protocolo', [App\Http\Controllers\Investigacion\InvResumenController::class, 'evaluarProtocolo'])->name('resumen-protocolos.evaluar_protocolo');
     //Route::post('investigacion-jd-informe',App\Http\Controllers\Investigacion\InvInformeController::class)
 
 //Investigacion Controller

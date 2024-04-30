@@ -452,7 +452,7 @@
                                                     </a>
                                                     @include("investigacion.protocolos.investigadores")
 
-                                                    @if($statusEdit)
+                                                    @if($statusEdit || $protocolo->estado==5)
                                                         <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}"
                                                            class="btn btn-primary position-relative">
                                                             <i class="material-icons" title="Actividades"><i
@@ -557,6 +557,7 @@
                                                                                                 </div>
                                                                                             </div>
                                                                                         @endif
+
                                                                                         <select class="form-control" style="width:75%; margin-left: auto; margin-right: auto;" id="fecha" name="fecha">
                                                                                             <option value="" selected disabled>Selecciona una Fecha de Ampliación</option>
                                                                                             @foreach($datesEnd as $date)
@@ -956,12 +957,6 @@
             {{--Extensión de Vigencia--}}
             <div class="tab-pane container fade" id="tabExtensionVigencia">
                 <div class="row content-wrapper">
-                    {{--De aqui para abajo es lo que ya estaban antes de cambiar el formato de presentar la información de los protocolos
-                    @foreach($proyectoExtensionVigencia as $protocolo)
-                        @include("investigacion.protocolos.proyectoExtensionVigencia")
-                    @endforeach
-                    De aqui para arriba es lo que ya estaba antes de cambiar el formato de presentar la información de los protocolos--}}
-
                     {{--De aqui para abajo es lo que agregué para cambiar el formato de presentar la información de los protocolos--}}
                     @if($proyectoExtensionVigencia->count()!=0)
                         <div class="row pt-5 justify-content-center">
@@ -989,7 +984,7 @@
                                             <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenVigen{{ $loop->index }}" title="Ver resumen"><h6>Ver resumen</h6></button>
                                         </td>
                                         <td>
-                                            @php $statusEdit=$protocolo->estado==1?true:false @endphp
+                                            @php $statusEdit=$protocolo->estado==1||$protocolo->estado==14?true:false @endphp
 
                                             <div class="justify-content-start row">
                                                 <!--Botones-->
@@ -1004,7 +999,7 @@
                                                 <a href="#" data-toggle="modal"
                                                    data-target="#modal-productos-esperados-{{$protocolo->id_protocolo}}"
                                                    title="Productos esperados"
-                                                   class="btn btn-success position-relative mx-1">
+                                                   class="btn btn-success position-relative" style="margin: 3px;">
                                                     <i class="fas fa-bookmark text-light">
                                                         @if($protocolo->productosEsperados->count() == 0)
                                                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
@@ -1024,9 +1019,10 @@
                                                 </a>
                                                 @include("investigacion.protocolos.investigadores")
 
+
                                                 @if($statusEdit)
                                                     <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}"
-                                                       class="btn btn-primary position-relative">
+                                                       class="btn btn-primary position-relative" style="margin: 3px;">
                                                         <i class="material-icons" title="Actividades"><i
                                                                 class="fas fa-clipboard"></i>
                                                             @if(!$protocolo->actividadesPorMesesRegistradas)
@@ -1035,6 +1031,7 @@
                                                         </i>
                                                     </a>
                                                 @endif
+
 
                                                 <!--Componente documento-->
                                                 @include('investigacion.componentes.documentos',
@@ -1067,7 +1064,7 @@
                                                     </form>
                                                 @endif
 
-                                                @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && $protocolo->estado==1)
+                                                @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && ($protocolo->estado==1 || $protocolo->estado == 14))
                                                     <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">
                                                         @csrf
                                                         @method("patch")

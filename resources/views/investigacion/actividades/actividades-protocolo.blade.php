@@ -82,7 +82,9 @@
             @endif
             @if($protocolo->asignacionEvaluacion == null)
                 <div class="justify-content-end row m-2">
-                    @php $statusEdit=$protocolo->estado==1||$protocolo->estado==8?true:false @endphp
+                    @php $statusEdit=$protocolo->estado==1||$protocolo->estado==8?true:false;
+                        $statusEdit = $protocolo->estado == 14 && $mes["f_inicio"] > $protocolo->f_fin;
+                    @endphp
                     @if($statusEdit)
                     <button type="button"  data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-5">
                         <i class="fas fa-plus-circle"></i> Agregar Actividades

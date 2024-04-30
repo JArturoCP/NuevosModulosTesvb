@@ -496,7 +496,14 @@ class InvProtocoloController extends Controller
 
     public function sendProtocolo(InvProtocolo $protocolo)
     {
-        $protocolo->update(["estado"=>$protocolo->estado==8?3:2]);
+        //$estado = $protocolo->estado==8?3:($protocolo->estado==14?15:2);
+        if($protocolo->estado==14){
+            $protocolo->update(["estado"=>$protocolo->estado=15]);
+        }
+        else
+        {
+            $protocolo->update(["estado"=>$protocolo->estado==8?3:2]);
+        }
         Toastr::success('Investigador registrado correctamente','Exito');
         return redirect('investigacion-g-protocolo');
 
