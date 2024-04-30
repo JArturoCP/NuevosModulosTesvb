@@ -16,9 +16,9 @@ class InvProtocolo extends Model
     use SoftDeletes;
     protected $table="inv_protocolos";
     protected $primaryKey="id_protocolo";
-    protected $fillable=['id_convocatoria', 'id_investigador','titulo','clave_registro','resumen','f_inicio','f_fin','id_linea','estado'];
+    protected $fillable=['id_convocatoria', 'id_investigador','titulo','clave_registro','resumen','f_inicio','f_fin','id_linea','estado','solicitar_ampliacion','fecha_ampliacion'];
 
-    protected $dates=['f_inicio','f_fin'];
+    protected $dates=['f_inicio','f_fin','fecha_ampliacion'];
 
     static $rules = [
 		'titulo' => 'required ',
@@ -107,7 +107,11 @@ class InvProtocolo extends Model
         }
 */
         $actividades = [];
-        $numeroDeMeses = $this->f_inicio->diff($this->f_fin);
+        //dd($this->estado);
+        if($this->estado == 14)
+            $numeroDeMeses = $this->f_inicio->diff($this->fecha_ampliacion);
+        else
+            $numeroDeMeses = $this->f_inicio->diff($this->f_fin);
 
         for ($i = 0; $i <= ($numeroDeMeses->m+($numeroDeMeses->y*12)); $i++) {
             //Regresa fecha proximo mes

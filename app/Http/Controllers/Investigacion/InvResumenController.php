@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
+use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\InvProtocolo;
+use App\Models\investigacion\InvProtprod;
 use App\Models\investigacion\InvProyectoVinculacion;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
@@ -33,6 +35,9 @@ class InvResumenController extends Controller
         $protocolosAceptadosconCambios = InvProtocolo::where('inv_protocolos.estado', 7)
             ->where("f_fin",">=", now())
             ->get(['inv_protocolos.*']);
+
+        $protocolosExtension = InvProtocolo::where('inv_protocolos.estado', 15)
+            ->get(['inv_protocolos.*']);
         //dd($protocolosAceptados);
 
         $instituciones=InvProyectoVinculacion::whereNotNull("convenio")->get();
@@ -42,9 +47,8 @@ class InvResumenController extends Controller
                 'instituciones'=>$instituciones,
                 'protocolosAceptados'=>$protocolosAceptados,
                 'protocolosRechazados'=>$protocolosRechazados,
-                'protocolosAceptadosconCambios'=>$protocolosAceptadosconCambios]);
-
-
+                'protocolosAceptadosconCambios'=>$protocolosAceptadosconCambios,
+                'protocolosExtension'=>$protocolosExtension,]);
     }
 
     /**
@@ -117,4 +121,47 @@ class InvResumenController extends Controller
     {
         //
     }
+
+    public function evaluarProtocolo(Request $request, $id)
+    {
+        //dd($request->dictamen);
+        $request->validate([
+            'acuerdo' => 'required',
+            'dictamen' => 'required',
+        ]);
+
+        $protocolo = InvProtocolo::find($id);
+
+        //dd($actividades = InvActividad::where('id_protocolo', $id)->get());
+        //fecha inicio actividad > fecha fin de protocolo
+
+        /*dd($productos = InvProtprod::where('id_protocolo', $id)
+            ->where('fecha','>', $protocolo->f_fin)
+            ->get());
+
+        dd($actividades = InvActividad::where('id_protocolo', $id)
+        ->where('f_inicial', '>', $protocolo->f_fin)
+        ->get());
+*/
+
+        if($request->dictamen == 5)
+        {
+            $protocolo->update(["f_fin"=>$protocolo->fecha_ampliacion,
+                "estado"=> 5]);
+        }
+        else if($request->dictamen == 6)
+        {
+            $protocolo->update(["f_fin"=>$protocolo->fecha_ampliacion,
+                "estado"=> 5]);
+            $productos = InvProtprod::where('id_protocolo', $id)
+                ->where('fecha','>', $protocolo->f_fin)
+                ->delete();
+            $actividades = InvActividad::where('id_protocolo', $id)
+                ->where('f_inicial', '>', $protocolo->f_fin)
+                ->delete();
+        }
+
+        return redirect()->back();
+    }
+
 }

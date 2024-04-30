@@ -16,7 +16,8 @@ class InvProtprod extends Model
     static $rules = [
         'id_protocolo'=> ['required'],
         'id_productose' => ['required'],
-        'fecha'=> ['required', 'after_or_equal:Fecha_de_inicio', 'before_or_equal:Fecha_de_termino'],
+       // 'fecha'=> ['required', 'after_or_equal:Fecha_de_inicio', 'before_or_equal:Fecha_de_termino'],
+        'fecha'=> ['required'],
     ];
 
     public function productose()

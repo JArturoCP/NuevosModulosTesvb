@@ -105,7 +105,7 @@ class InvActividadController extends Controller
             $productos=InvProtProd::join("inv_productose","inv_protprod.id_productoe","inv_productose.id_productose")
                 ->whereYear("inv_protprod.fecha",$i)
                 ->where("id_protocolo",$investigacion_g_protocolo->id_protocolo)
-                ->orderBy('fecha')->select('descripcion_pe','estado')->selectRaw("month(fecha) as mes")->get();
+                ->orderBy('fecha')->select('descripcion_pe','estado','inv_protprod.monto_solicitado')->selectRaw("month(fecha) as mes")->get();
             $datos->push(["year"=>$i,"actividades"=>$actividades,"productos"=>$productos]);
         }
         $count_act = 0;
@@ -113,6 +113,8 @@ class InvActividadController extends Controller
             if($mes['numero_actividades']>0)
                 $count_act++;
 
+
+        //dd($montos_solicitados);
         //Titulo
         $pdf = new PDF('P','mm','A4');
         $pdf->AddPage();
@@ -129,6 +131,8 @@ class InvActividadController extends Controller
         $pdf->Cell(0, 5, utf8_decode("Docente: " . $primerNombre->nombre), 0, 11);
         $pdf->Cell(0, 5,"Fecha de inicio: ". $investigacion_g_protocolo->f_inicio->format('d-m-Y'),0,11);
         $pdf->Cell(0, 5,utf8_decode("Fecha de término: "). $investigacion_g_protocolo->f_fin->format('d-m-Y'), 0, 11);
+
+
         $pdf->Cell(0, 5,$count_act==0 ? 'Sin actividades':($count_act==(count($actividades_por_mes))?'Actividades':'Nota: hay meses sin actividades planeadas'), 0, 11);
 
         //Cronograma
@@ -202,7 +206,7 @@ class InvActividadController extends Controller
 
             $pdf->Ln(20);
             //productos Esperados
-            $pdf->Cell(156, 5,utf8_decode("Sección II. Productos de la Investigación"), 1, 0,'C',0);
+            $pdf->Cell(0, 5,utf8_decode("Sección II. Productos de la Investigación"), 1, 0,'C',0);
             $pdf->Ln(5);
 
             $pdf->cell(8,5,"N.P.",1,0,0);
@@ -221,6 +225,7 @@ class InvActividadController extends Controller
             $pdf->Cell(9, 5, 'Oct', 1, 0, 0);
             $pdf->Cell(9, 5, 'Nov', 1, 0, 0);
             $pdf->Cell(9, 5, 'Dic', 1, 0, 0);
+            $pdf->Cell(34, 5, 'Monto solicitado', 1, 0, 0);
 
             $index=1;
             foreach ($dat['productos'] as $producto)
@@ -242,6 +247,11 @@ class InvActividadController extends Controller
                     for ($i = 1; $i <= 12; $i++) {
                         $pdf->Cell(9, $setY, ($i == $producto->mes ? 'X' : ''), 1, 0, 'C',true);
                     }
+
+
+                    $pdf->Cell(34, $setY,($producto->monto_solicitado),1, 0,'C', true);
+
+
                     $pdf->setY($pdf->getY() + $setY - 5);
                     $index++;
 
@@ -280,6 +290,7 @@ class InvActividadController extends Controller
      */
     public function store(Request $request)
     {
+        //dd($request->all());
         /** Fecha de inicio y fin de un protocolo para vaidar que las fechas de la actividad se encuentre dentro del rango */
         $protocolo = InvProtocolo::find($request->id_protocolo);
         $request->request->add(['fecha_inicio_protocolo' => $protocolo->f_inicio,
@@ -366,11 +377,13 @@ class InvActividadController extends Controller
 
     public function actividades(InvProtocolo $investigacion_g_protocolo){
 
-       // dd($investigacion_g_protocolo->actividades());
+
         $actividades_por_mes = $investigacion_g_protocolo->actividadesPorMeses;
         $actividades_list = $investigacion_g_protocolo->actividades()->get();
         $actividades_lista = $investigacion_g_protocolo->actividades()->get();
         //dd($actividades->pluck("descripcion"));
+
+        //dd($actividades_por_mes);
         $breadcrumbs = [
             ['link' => 'investigacion-g-protocolo', 'name' => 'Protocolos'],
             ['name' => $investigacion_g_protocolo->titulo],

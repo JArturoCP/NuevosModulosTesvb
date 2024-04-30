@@ -111,6 +111,13 @@ class InvProtocoloController extends Controller
             ->select("inv_protocolos.*")
             ->get();
 
+        $proyectoExtensionVigencia= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
+            ->join("users","inv_investigadores.id_usuario","users.id")
+            ->where("users.id",auth()->user()->id,)
+            ->where("estado","=",14)
+            ->select("inv_protocolos.*")
+            ->get();
+
         $accepteds = InvResultado::join('inv_evaluaciones', 'inv_resultados.id_resultado', '=', 'inv_evaluaciones.id_resultado')
             ->join('inv_asignaeva', 'inv_evaluaciones.id_asignaeva', '=', 'inv_asignaeva.id_asignaeva')
             ->join('inv_protocolos', 'inv_asignaeva.propietario_id', '=', 'inv_protocolos.id_protocolo')
@@ -228,6 +235,7 @@ class InvProtocoloController extends Controller
                 'instituciones'=>$instituciones,
                 'convocatorias' => $convocatorias,
                 'proyectoCaputuraCount' =>$proyectoCaputuraCount,
+                'proyectoExtensionVigencia' =>$proyectoExtensionVigencia,
             ],compact("datesEnd","datesStart",'convocatoria','inv_periodo_envio_inf'));
 
     }
@@ -488,7 +496,14 @@ class InvProtocoloController extends Controller
 
     public function sendProtocolo(InvProtocolo $protocolo)
     {
-        $protocolo->update(["estado"=>$protocolo->estado==8?3:2]);
+        //$estado = $protocolo->estado==8?3:($protocolo->estado==14?15:2);
+        if($protocolo->estado==14){
+            $protocolo->update(["estado"=>$protocolo->estado=15]);
+        }
+        else
+        {
+            $protocolo->update(["estado"=>$protocolo->estado==8?3:2]);
+        }
         Toastr::success('Investigador registrado correctamente','Exito');
         return redirect('investigacion-g-protocolo');
 
@@ -501,6 +516,25 @@ class InvProtocoloController extends Controller
 
         // Rediriges a la vista de seguimientos con la información del protocolo
         return view('investigacion.seguimientos.index', ['protocolo' => $protocolo]);
+    }
+
+    public function solicitarAmpliacion(Request $request,$id)
+    {
+        $request->validate([
+            'motivo' => 'required',
+            'fecha' => 'required|date',
+        ]);
+        //dd($id,$request->all());
+        $fecha = Carbon::createFromFormat('d-m-Y', $request->fecha)->format('Y-m-d');
+        InvProtocolo::where('id_protocolo',$id)->update([
+            'solicitar_ampliacion' => $request->motivo,
+            'fecha_ampliacion' => $fecha,
+            'estado' => 14,
+        ]);
+
+        Toastr::success('Se ha solicitado una ampliación de vigencia','Exito');
+        return redirect()->back();
+        //return redirect()->back()->with('tab', 'tabAceptado');
     }
 
 }

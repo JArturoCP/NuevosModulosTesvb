@@ -17,10 +17,13 @@ class InvActividad extends Model
     static $rules = [
 		'descripcion' =>  ['required'],
         'etiqueta' =>  ['required'],
-        'f_inicial' =>  ['required', 'after_or_equal:fecha_inicio_protocolo', 'before_or_equal:fecha_fin_protocolo'],
-        'f_final'=> ['required', 'after:f_inicial', 'after_or_equal:fecha_inicio_protocolo', 'before_or_equal:fecha_fin_protocolo'],
+       // 'f_inicial' =>  ['required', 'after_or_equal:fecha_inicio_protocolo', 'before_or_equal:fecha_fin_protocolo'],
+        //'f_final'=> ['required', 'after:f_inicial', 'after_or_equal:fecha_inicio_protocolo', 'before_or_equal:fecha_fin_protocolo'],
         'monto_solicitado' => [''],
-        'etiqueta' => ['required'],
+        ///'etiqueta' => ['required'],
+        /// Se modificó la fecha inicial y final porque cuando agregabas actividadescon las validaciones de arriba indicaba que los campos debian de ser obligatorios a pesar de que si se enviaban.
+        'f_inicial' => ['required'],
+        'f_final' => ['required'],
         'colaboracion'=>['required'],
     ];
 
