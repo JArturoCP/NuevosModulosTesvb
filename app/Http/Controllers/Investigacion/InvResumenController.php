@@ -124,7 +124,7 @@ class InvResumenController extends Controller
 
     public function evaluarProtocolo(Request $request, $id)
     {
-        //dd($request->dictamen);
+        //dd($request->acuerdo);
         $request->validate([
             'acuerdo' => 'required',
             'dictamen' => 'required',
@@ -146,7 +146,9 @@ class InvResumenController extends Controller
 
         if($request->dictamen == 5)
         {
+            //$protocolo::create(["estado"=> 5]);
             $protocolo->update(["f_fin"=>$protocolo->fecha_ampliacion,
+                "acuerdo"=> $request->acuerdo,
                 "estado"=> 5]);
         }
         else if($request->dictamen == 6)
