@@ -503,4 +503,23 @@ class InvProtocoloController extends Controller
         return view('investigacion.seguimientos.index', ['protocolo' => $protocolo]);
     }
 
+    public function solicitarAmpliacion(Request $request,$id)
+    {
+        $request->validate([
+            'motivo' => 'required',
+            'fecha' => 'required|date',
+        ]);
+        //dd($id,$request->all());
+        $fecha = Carbon::createFromFormat('d-m-Y', $request->fecha)->format('Y-m-d');
+        InvProtocolo::where('id_protocolo',$id)->update([
+            'solicitar_ampliacion' => $request->motivo,
+            'fecha_ampliacion' => $fecha,
+            'estado' => 14,
+        ]);
+
+        Toastr::success('Se ha solicitado una ampliación de vigencia','Exito');
+        return redirect()->back();
+        //return redirect()->back()->with('tab', 'tabAceptado');
+    }
+
 }

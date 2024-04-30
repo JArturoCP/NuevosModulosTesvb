@@ -95,7 +95,7 @@
                                             <td>{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</td>
                                             <td>{{date("j-m-Y",strtotime($protocolo->f_fin))}}</td>
                                             <td>
-                                                <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenCap{{ $loop->index }}" title="Ver resumen"><h6>Ver resumen</h6></button>
+                                                <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenCap{{ $loop->index }}" title="Ver resumen">Ver resumen</button>
                                             </td>
                                             <td>
                                                 <div class="row">
@@ -257,7 +257,7 @@
                                             <td>{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</td>
                                             <td>{{date("j-m-Y",strtotime($protocolo->f_fin))}}</td>
                                             <td>
-                                                <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenEnv{{ $loop->index }}" title="Ver resumen"><h6>Ver resumen</h6></button>
+                                                <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenEnv{{ $loop->index }}" title="Ver resumen">Ver resumen</button>
                                             </td>
                                             <td>
                                                 @php $statusEdit=$protocolo->estado==1?true:false @endphp
@@ -410,7 +410,7 @@
                                             <td>{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</td>
                                             <td>{{date("j-m-Y",strtotime($protocolo->f_fin))}}</td>
                                             <td>
-                                                <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenAce{{ $loop->index }}" title="Ver resumen"><h6>Ver resumen</h6></button>
+                                                <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenAce{{ $loop->index }}" title="Ver resumen">Ver resumen</button>
                                             </td>
                                             <td>
                                                 @php $statusEdit=$protocolo->estado==1?true:false @endphp
@@ -510,7 +510,7 @@
                                                     @endif
                                                     {{--@endcan--}}
 
-                                                    {{--
+
                                                     <a href="#" title="Solicitar ampliación" data-toggle="modal"
                                                        data-target="#modalsoli{{$protocolo->id_protocolo}}"
                                                        class="btn btn-secondary mt-1 ml-1">
@@ -518,7 +518,6 @@
                                                             <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
                                                         </svg>
                                                     </a>
-                                                    --}}
 
                                                     <div class="modal fade text-start mt-5" id="modalsoli{{$protocolo->id_protocolo}}" tabindex="-1" aria-labelledby="modalsoli{{$protocolo->id_protocolo}}" aria-hidden="true">
                                                         <div class="modal-dialog modal-lg">
@@ -534,23 +533,47 @@
                                                                 <div class="modal-body px-2 mb-3">
                                                                     <div class="row">
                                                                         <div class="col-12">
-                                                                            <form method="post" action="{{ route('investigacion-g-protocolo.edit', $protocolo) }}" enctype="multipart/form-data" id="soli_ampliacion">
+                                                                            <form method="post" action="{{ route('investigacion-g-protocolo.solicitar_ampliacion',$protocolo->id_protocolo) }}" enctype="multipart/form-data" id="soli_ampliacion" name="soli_ampliacion">
                                                                                 @csrf
                                                                                 @method('PUT')
-                                                                                <div class="form-group">
-                                                                                    <label for="motivo">Justificación</label>
-                                                                                    <center>
-                                                                                        <textarea class="form-control" style="width:75%" id="motivo" name="motivo" rows="3" required></textarea>
-                                                                                    </center>
-                                                                                </div>
-                                                                                <div class="row justify-content-center mt-5">
-                                                                                    <div class="col-6 text-center">
-                                                                                        <button type="submit" class="btn btn-primary">Enviar</button>
+                                                                                    <label> Justificación</label>
+                                                                                    @if($errors->has('motivo'))
+                                                                                        <div class="row ml-5">
+                                                                                            <div class="col ml-4">
+                                                                                                <span class="text-danger">La justificación es obligatoria</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    @endif
+                                                                                    <textarea class="form-control" style="width:75%; margin-left: auto; margin-right: auto;" id="motivo" name="motivo" rows="3">{{old('motivo')}}</textarea>
+                                                                                        <label class="mt-5"> Fecha Ampliación</label>
+                                                                                        @if($errors->has('fecha'))
+                                                                                            <div class="row ml-5">
+                                                                                                <div class="col ml-4">
+                                                                                                    <span class="text-danger">La fecha es obligatoria</span>
+                                                                                                </div>
+                                                                                            </div>
+                                                                                        @endif
+                                                                                        <select class="form-control" style="width:75%; margin-left: auto; margin-right: auto;" id="fecha" name="fecha">
+                                                                                            <option value="" selected disabled>Selecciona una Fecha de Ampliación</option>
+                                                                                            @foreach($datesEnd as $date)
+                                                                                                @php
+                                                                                                    $date_inicio = Carbon\Carbon::create($protocolo->f_inicio);
+                                                                                                    $date_fin = Carbon\Carbon::create($protocolo->f_fin);
+                                                                                                    $end_date = Carbon\Carbon::create($date)
+                                                                                                @endphp
+                                                                                                @if($end_date->diffInDays($date_inicio) < 750 && $end_date > $date_fin)
+                                                                                                    <option value="{{$date}}"{{old('fecha') == $date? "selected":""}}>{{$date}}</option>
+                                                                                                @endif
+                                                                                            @endforeach
+                                                                                        </select>
+                                                                                    <div class="row justify-content-center mt-5">
+                                                                                        <div class="col-6 text-center">
+                                                                                            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                                                                                        </div>
+                                                                                        <div class="col-6 text-center">
+                                                                                            <button type="submit" class="btn btn-primary">Enviar</button>
+                                                                                        </div>
                                                                                     </div>
-                                                                                    <div class="col-6 text-center">
-                                                                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-                                                                                    </div>
-                                                                                </div>
                                                                             </form>
                                                                         </div>
                                                                     </div>
@@ -630,7 +653,7 @@
                                         <td>{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</td>
                                         <td>{{date("j-m-Y",strtotime($protocolo->f_fin))}}</td>
                                         <td>
-                                            <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenRec{{ $loop->index }}" title="Ver resumen"><h6>Ver resumen</h6></button>
+                                            <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenRec{{ $loop->index }}" title="Ver resumen">Ver resumen</button>
                                         </td>
                                         <td>
                                             @php $statusEdit=$protocolo->estado==1?true:false @endphp
