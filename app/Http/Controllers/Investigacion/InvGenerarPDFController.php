@@ -552,6 +552,82 @@ class InvGenerarPDFController extends Controller
         //B:Inferior  T:Superior  L:Derecha  R:Derecha
     }
 
+    public function pdfprotocolovigencia($id)
+    {
+        $protocoloTitulo = InvProtocolo::select('inv_protocolos.titulo')
+            ->where('inv_protocolos.id_protocolo', $id)
+            ->get();
+
+        $justificaciones = InvProtocolo::select('inv_protocolos.solicitar_ampliacion')
+            ->where('inv_protocolos.id_protocolo', $id)
+            ->get();
+
+        $investigadores = InvProtocolo::select('gnral_personales.nombre')
+            ->join('inv_investigadores', 'inv_protocolos.id_investigador', '=', 'inv_investigadores.id_investigador')
+            ->join('users', 'inv_investigadores.id_usuario', '=', 'users.id')
+            ->join('gnral_personales', 'users.id', 'gnral_personales.tipo_usuario')
+            ->where('inv_protocolos.id_protocolo', $id)
+            ->get();
+
+        // Generar el PDF
+        $pdf = new PDF118Controller('P','mm','A4');
+        //$pdf->SetMargins(20,15,20);
+        $pdf->AddPage();
+
+        $pdf->Ln(10);
+
+        $pdf->SetFont('Arial', 'B', 8);
+        $pdf->Cell(40, 5, utf8_decode('Investigador:'), 0, 0, 'L');
+        $pdf->Ln(5);
+        foreach ($investigadores as $investigador) {
+            $pdf->SetFont('Arial', '', 9);
+            $pdf->Cell(50, 5, utf8_decode($investigador->nombre), 0, 1, 'L');
+        }
+
+        $pdf->Ln(5);
+
+        $pdf->SetFont('Arial', 'B', 8);
+        $pdf->Cell(40, 5, utf8_decode('Proyecto:'), 0, 0, 'L');
+        $pdf->Ln(5);
+        foreach ($protocoloTitulo as $titulo) {
+            $pdf->SetFont('Arial', '', 9);
+            $pdf->Cell(50, 5, utf8_decode($titulo->titulo), 0, 1, 'L');
+        }
+
+        $pdf->Ln(5);
+
+        $pdf->SetFont('Arial', 'B', 8);
+        $pdf->Cell(40, 5, utf8_decode('Justificacion:'), 0, 0, 'L');
+        $pdf->Ln(5);
+        foreach ($justificaciones as $justificacion) {
+            $pdf->SetFont('Arial', '', 9);
+            //$pdf->Cell(50, 5, utf8_decode($justificacion->solicitar_ampliacion), 0, 1, 'L');
+            $pdf->MultiCell(0, 5, utf8_decode($justificacion->solicitar_ampliacion), 0, 'J');
+        }
+
+        //HEREDAR CRONOGRAMA DE ACTIVIDADES PERO NO SE COMO XD
+
+        //FIRMA
+        $pdf->Ln(25);
+
+        $pdf->Cell(190, 5, utf8_decode('__________________________________'), '', 1, 'C');
+        $pdf->SetFont('Arial', 'B', 8);
+        $pdf->Cell(190, 5, utf8_decode('Atentamente'), 0, 0, 'C');
+        $pdf->Ln(5);
+        foreach ($investigadores as $investigador) {
+            $pdf->SetFont('Arial', '', 9);
+            $pdf->Cell(190, 5, utf8_decode($investigador->nombre), 0, 1, 'C');
+        }
+
+        $pdf->AddPage();
+
+        //pdf(InvProtocolo $investigacion_g_protocolo);
+
+        $pdf->Output();
+        exit;
+
+    }
+
 
 
 
