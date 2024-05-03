@@ -18,6 +18,7 @@ use FontLib\Table\Type\name;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rules\In;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use function Symfony\Component\String\u;
 
 class InvGenerarPDFController extends Controller
@@ -315,6 +316,14 @@ class InvGenerarPDFController extends Controller
                               END AS resultado')
             ->value('resultado');
 
+        $miembroComite = DB::table('inv_asigna_informes')
+            ->join('inv_comite', 'inv_asigna_informes.id_comite', '=', 'inv_comite.id_comite')
+            ->join('inv_investigadores', 'inv_comite.id_investigador', '=', 'inv_investigadores.id_investigador')
+            ->join('users', 'inv_investigadores.id_usuario', '=', 'users.id')
+            ->where('inv_asigna_informes.id_asigna_informes', $id)
+            ->select('users.name')
+            ->first();
+
         //dd($resultadoCumple);
 
         //dd($preguntasInforme);
@@ -358,12 +367,12 @@ class InvGenerarPDFController extends Controller
         $pdf->Cell(50, 5, 'INFORME TRIMESTRAL', 0, 1, 'L');
 
         $pdf->Ln(8);
+        $pdf->SetFillColor(163, 163, 163);
+        $pdf->Cell(75, 10, utf8_decode('Criterios de evalución'), 1, 0, 'C', true);
 
-        $pdf->Cell(65, 10, utf8_decode('Criterios de evalución'), 1, 0, 'C');
+        $pdf->Cell(29, 10, utf8_decode('Si/No'), 1, 0, 'C', true);
 
-        $pdf->Cell(29, 10, utf8_decode('Si/No'), 1, 0, 'C');
-
-        $pdf->Cell(80, 10, utf8_decode('Comentarios'), 1, 1, 'C');
+        $pdf->Cell(80, 10, utf8_decode('Comentarios'), 1, 1, 'C', true);
 
         $valorY= $pdf->GetY();
         $valorY2= $pdf->GetY();
@@ -371,7 +380,7 @@ class InvGenerarPDFController extends Controller
         foreach ($preguntasInforme as $preguntas)
         {
             $preguntas->descripcion = str_replace(array("\r", "\n"), '', $preguntas->descripcion); // Quitar saltos de linea que contiene la cadena
-            $logDescripcion = $pdf->NbLines(65,$preguntas->descripcion);//Pregunta del informe
+            $logDescripcion = $pdf->NbLines(75,$preguntas->descripcion);//Pregunta del informe
 
             $logValor = $pdf->NbLines(80,$preguntas->valor);//Comentarios del informe
 
@@ -381,11 +390,11 @@ class InvGenerarPDFController extends Controller
 
             $setY=$pdf->getY();
 
-            $pdf->MultiCell(65, 10, utf8_decode($preguntas->descripcion).(!$bandera?str_repeat("\n",$saltos):"")." ", 1, 'L');
+            $pdf->MultiCell(75, 10, utf8_decode($preguntas->descripcion).(!$bandera?str_repeat("\n",$saltos):"")." ", 1, 'L');
             $setY=$pdf->GetY()-$setY;
             $setY2=$pdf->getY();
 
-            $pdf->setXY(75, $pdf->getY()-$setY);
+            $pdf->setXY(85, $pdf->getY()-$setY);
 
             $pdf->Cell(29, $setY, utf8_decode($preguntas->descripcion_r), 1, 0, 'C');
 
@@ -403,7 +412,7 @@ class InvGenerarPDFController extends Controller
 
 
 
-        $pdf->Ln(45);
+        $pdf->Ln(35);
 
         $pdf->Cell(63, 5, utf8_decode('Resultado:'), 0, 2, 'L');
         $pdf->Ln(2);
@@ -417,7 +426,9 @@ class InvGenerarPDFController extends Controller
             $pdf->MultiCell(170, 7, utf8_decode($cumplimiento->comentario), 1, 'L');
         }
         $pdf->Ln(10);
-        $pdf->Cell(63, 5, 'Nombre y firma del evaluador:', 0, 0, 'L');
+        $pdf->Cell(42, 5, 'Nombre y firma del evaluador:', 0, 0, 'L');
+
+        $pdf->Cell(60,5, utf8_decode($miembroComite->name),0,0,'L');
 
 
         $pdf->Output();
