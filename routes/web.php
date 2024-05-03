@@ -163,7 +163,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::get('generarpdf/pdfinforme/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfinforme'])->name('generarpdf/pdfinforme');
     Route::get('generarpdf/pdfevaluacion/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfevaluacion'])->name('generarpdf/pdfevaluacion');
     Route::get('generarpdf/pdfinformetecnico/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfinformetecnico'])->name('generarpdf/pdfinformetecnico');
-
+    Route::get('generarpdf/pdfprotocolovigencia/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfprotocolovigencia'])->name('generarpdf/pdfprotocolovigencia');
 
     //Route::resource('investigacion/asignacion-evaluaciones', Investigacion\InvAsignarInformerController::class);
     //Route::get('investigacion/asignacion-evaluaciones', [AsignarInformeController::class, 'index'])->name('investigacion.asignacion-evaluaciones.index');

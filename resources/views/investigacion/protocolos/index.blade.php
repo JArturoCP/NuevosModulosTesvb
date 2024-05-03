@@ -1041,15 +1041,15 @@
                                                         'evaluacion' => true,
                                                         'registro' => true])
                                                 <!--End componente documento-->
-                                                                                                    {{--Hacer ruta en el web, metodo en el controlador y y pdf.  Tambien el modal del resumen ponerlo en otra vista para solo llamarlo y el modal de solicitar ampliación en enviados tambien ponerlo en otra vista para solo llamarlo--}}
-                                                <a title="Imprimir solicitud" data-toggle="modal" href="{{url("generarpdfsolicitud/pdfsolicitud",$protocolo->id_protocolo)}}"
-                                                   data-target="#modalsoli{{$protocolo->id_protocolo}}"
-                                                   class="btn btn-secondary mt-1 ml-1">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-printer-fill" viewBox="0 0 16 16">
-                                                        <path d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1"/>
-                                                        <path d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/>
-                                                    </svg>
-                                                </a>
+
+                                                @if($protocolo->actividadesPorMesesRegistradas)
+                                                    <a class="btn btn-secondary" title="Imprimir solicitud" href="{{url("generarpdf/pdfprotocolovigencia",$protocolo->id_protocolo)}}" target="_blank">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-printer-fill" viewBox="0 0 16 16">
+                                                            <path d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1"/>
+                                                            <path d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/>
+                                                        </svg>
+                                                    </a>
+                                                @endif
 
                                                 @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && ($protocolo->estado==1 || $protocolo->estado == 14))
                                                     <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">

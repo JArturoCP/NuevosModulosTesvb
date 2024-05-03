@@ -228,7 +228,10 @@
                         </div>
                     @endif
 
-                    <H4 class="alert-info">Aviso: todos los campos del formulario deben ser respondidos.</H4>
+
+                        <div class="alert alert-info" role="alert">
+                            Aviso: Todos los campos del formulario deben ser contestados
+                        </div>
 
                     <form method="POST" action="{{ route('seguimiento-protocolo.store') }}">
                         @csrf
