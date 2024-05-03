@@ -506,6 +506,7 @@
                         <tbody>
                         @foreach($protocolosExtension as $protocolo)
                             <tr>
+
                                 <td>{{$protocolo->titulo}}</td>
                                 <td>{{$protocolo->clave_registro}}</td>
                                 <td>{{$protocolo->linea->descripcion_l}}</td>
@@ -544,26 +545,19 @@
                                            title="Investigadores" class="btn btn-warning position-relative mx-1">
                                             <i class="fas fa-users text-light"></i>
                                         </a>
-
                                         @include("investigacion.protocolos.investigadores")
-
 
                                         <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}"
                                            class="btn btn-primary position-relative">
                                             <i class="material-icons" title="Actividades"><i
                                                     class="fas fa-clipboard"></i>
-
                                                 @if(!$protocolo->actividadesPorMesesRegistradas)
-
-                                                    <span
-                                                        class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
+                                                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
                                                 @endif
-
                                             </i>
                                         </a>
 
                                         <!--Componente documento-->
-
                                         @include('investigacion.componentes.documentos',
                                             ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
                                                 'propietario_id' => $protocolo->id_protocolo,
@@ -571,8 +565,8 @@
                                                 'propietario' => $protocolo,
                                                 'evaluacion' => true,
                                                 'registro' => true])
-
                                         <!--End componente documento-->
+
                                         @if($statusEdit)
                                             <a href="#" data-toggle="modal"
                                                data-target="#modal-edit-{{$protocolo->id_protocolo}}"
@@ -591,19 +585,22 @@
                                                         class="btn btn-danger mx-1"><i class="fas fa-trash"></i>
                                                 </button>
                                             </form>
-
                                         @endif
                                         @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && $protocolo->estado==1)
                                             <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">
                                                 @csrf
                                                 @method("patch")
                                                 <button type="submit" class="btn btn-success mx-1 mt-1" title="Enviar"><i class="fas fa-paper-plane"></i></button>
-
                                             </form>
                                         @endif
 
-                                        <button class="btn btn-success mx-1 mt-1" data-toggle="modal" data-target="#modalEva{{ $loop->index }}" title="Evaluar"><i class="fas fa-paper-plane"></i></button>
-
+                                        <button class="btn btn-secondary" data-toggle="modal" data-target="#modalEva{{ $loop->index }}" title="Evaluar">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-journal-text" viewBox="0 0 16 16">
+                                                <path d="M5 10.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5m0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5"/>
+                                                <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2"/>
+                                                <path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z"/>
+                                            </svg>
+                                        </button>
                                     </div>
                                 </td>
                             </tr>
@@ -642,10 +639,22 @@
                                 </div>
                                 <div class="modal-body">
                                     <div class="container">
+
+                                        <div class="row">
+                                            <div class="col">
+                                                <label><strong>Justificación:</strong></label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col">
+                                                <textarea class="form-control disabled" rows="9" readonly>{{$protocolo->solicitar_ampliacion}}</textarea>
+                                            </div>
+                                        </div>
+
                                         <form method="post" action="{{ route('resumen-protocolos.evaluar_protocolo',$protocolo->id_protocolo) }}" enctype="multipart/form-data" id="soli_ampliacion" name="soli_ampliacion">
                                             @csrf
                                             @method('PUT')
-                                            <label>Acuerdo</label>
+                                            <label><strong>Acuerdo:</strong></label>
                                             @if($errors->has('acuerdo'))
                                                 <div class="row">
                                                     <div class="col">
@@ -653,8 +662,8 @@
                                                     </div>
                                                 </div>
                                             @endif
-                                            <textarea class="form-control" rows="4" id="acuerdo" name="acuerdo" placeholder="Escribe tu acuerdo aquí..." style="resize: none;">{{old('acuerdo')}} </textarea>
-                                            <label for="dictamen">Dictamen</label>
+                                            <textarea class="form-control" rows="4" id="acuerdo" name="acuerdo" placeholder="Escribe tu acuerdo aquí...">{{old('acuerdo')}} </textarea>
+                                            <label class="mt-2" for="dictamen"><strong>Dictamen:</strong></label>
                                             @if($errors->has('acuerdo'))
                                                 <div class="row">
                                                     <div class="col">

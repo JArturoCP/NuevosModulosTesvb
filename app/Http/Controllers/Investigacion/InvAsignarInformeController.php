@@ -578,18 +578,18 @@ class InvAsignarInformeController extends Controller
         $informe = InvInforme::find($request->id_informe);
         $investigadorResponsable = $informe->protocolo->investigadorResponsable->user->gnralPersonal->nombre;
 
-        $investigadorCarrera1 = $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre;
-        $investigadorCarrera2 = $comite->investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre;
+        //$investigadorCarrera1 = $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre;
+        //$investigadorCarrera2 = $comite->investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre;
 
         if ($investigadorAsignado === $investigadorResponsable) {
             Toastr::warning('No se puede asignar el informe al mismo investigador responsable', 'Advertencia');
             return redirect()->back();
         }
         //dd($investigadorCarrera2);
-        if ($investigadorCarrera1 === $investigadorCarrera2) {
+        /*if ($investigadorCarrera1 === $investigadorCarrera2) {
             Toastr::warning('No se puede asignar el informe a un investigador perteneciente a la misma carrera', 'Advertencia');
             return redirect()->back();
-        }
+        }*/
 
         $idResultadoAsignado = InvResultado::where('descripcion_r', 'asignado')->value('id_resultado');
 

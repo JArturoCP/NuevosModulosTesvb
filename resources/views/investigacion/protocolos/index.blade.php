@@ -290,7 +290,7 @@
 
                                                     <a href="#" data-toggle="modal"
                                                        data-target="#modal-investigadores-{{$protocolo->id_protocolo}}"
-                                                       title="Investigadores" class="btn btn-warning position-relative mx-1">
+                                                       title="Investigadores" class="btn btn-warning position-relative mx-1" style="margin: 3px;">
                                                         <i class="fas fa-users text-light">
                                                             @if($protocolo->investigadorestudiante->count() == 0 )
                                                                 <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
@@ -1010,7 +1010,7 @@
 
                                                 <a href="#" data-toggle="modal"
                                                    data-target="#modal-investigadores-{{$protocolo->id_protocolo}}"
-                                                   title="Investigadores" class="btn btn-warning position-relative mx-1">
+                                                   title="Investigadores" class="btn btn-warning position-relative" style="margin: 3px;">
                                                     <i class="fas fa-users text-light">
                                                         @if($protocolo->investigadorestudiante->count() == 0 )
                                                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
@@ -1032,7 +1032,6 @@
                                                     </a>
                                                 @endif
 
-
                                                 <!--Componente documento-->
                                                 @include('investigacion.componentes.documentos',
                                                     ['modal' => 'documento-protocolo-'.$protocolo->id_protocolo,
@@ -1042,27 +1041,15 @@
                                                         'evaluacion' => true,
                                                         'registro' => true])
                                                 <!--End componente documento-->
-
-                                                @if($statusEdit)
-                                                    <a href="#" data-toggle="modal"
-                                                       data-target="#modal-edit-{{$protocolo->id_protocolo}}"
-                                                       title="Editar" class="btn btn-success mx-1"><i
-                                                            class="material-icons"><i
-                                                                class="fas fa-edit"></i></i></a>
-                                                    @include("investigacion.protocolos.edit")
-                                                @endif
-
-                                                @if($statusEdit)
-                                                    <form
-                                                        action="{{route('investigacion-g-protocolo.destroy', $protocolo->id_protocolo )}}"
-                                                        method="POST" class="eliminar-protocolo">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" title="Eliminar"
-                                                                class="btn btn-danger mx-1"><i class="fas fa-trash"></i>
-                                                        </button>
-                                                    </form>
-                                                @endif
+                                                                                                    {{--Hacer ruta en el web, metodo en el controlador y y pdf.  Tambien el modal del resumen ponerlo en otra vista para solo llamarlo y el modal de solicitar ampliación en enviados tambien ponerlo en otra vista para solo llamarlo--}}
+                                                <a title="Imprimir solicitud" data-toggle="modal" href="{{url("generarpdfsolicitud/pdfsolicitud",$protocolo->id_protocolo)}}"
+                                                   data-target="#modalsoli{{$protocolo->id_protocolo}}"
+                                                   class="btn btn-secondary mt-1 ml-1">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-printer-fill" viewBox="0 0 16 16">
+                                                        <path d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1"/>
+                                                        <path d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/>
+                                                    </svg>
+                                                </a>
 
                                                 @if($protocolo->productosEsperados->count() != 0 && $protocolo->investigadorestudiante->count()  != 0 && $protocolo->actividadesPorMesesRegistradas && $protocolo->documento && ($protocolo->estado==1 || $protocolo->estado == 14))
                                                     <form action="{{route("sendProtocoloEvaluacion",$protocolo)}}" method="post" class="enviar-a-evaluacion">
@@ -1071,73 +1058,6 @@
                                                         <button type="submit" class="btn btn-success mx-1 mt-1" title="Enviar"><i class="fas fa-paper-plane"></i></button>
                                                     </form>
                                                 @endif
-
-                                                {{--@can('Ver-Informe')--}}
-                                                @if($inv_periodo_envio_inf && $protocolo->informe_ok == 0 && $protocolo->estado == 5)
-                                                    <a class="btn btn-success mt-1 ml-1" title="Realizar informe" href="{{url("investigacion-jd-informe",$protocolo->id_protocolo)}}">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clipboard2-plus-fill" viewBox="0 0 16 16">
-                                                            <path d="M10 .5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5.5.5 0 0 1-.5.5.5.5 0 0 0-.5.5V2a.5.5 0 0 0 .5.5h5A.5.5 0 0 0 11 2v-.5a.5.5 0 0 0-.5-.5.5.5 0 0 1-.5-.5"/>
-                                                            <path d="M4.085 1H3.5A1.5 1.5 0 0 0 2 2.5v12A1.5 1.5 0 0 0 3.5 16h9a1.5 1.5 0 0 0 1.5-1.5v-12A1.5 1.5 0 0 0 12.5 1h-.585q.084.236.085.5V2a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 4 2v-.5q.001-.264.085-.5M8.5 6.5V8H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V9H6a.5.5 0 0 1 0-1h1.5V6.5a.5.5 0 0 1 1 0"/>
-                                                        </svg>
-                                                    </a>
-                                                @endif
-                                                {{--@endcan--}}
-
-                                                {{--
-                                                <a href="#" title="Solicitar ampliación" data-toggle="modal"
-                                                   data-target="#modalsoli{{$protocolo->id_protocolo}}"
-                                                   class="btn btn-secondary mt-1 ml-1">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-exclamation-triangle-fill" viewBox="0 0 16 16">
-                                                        <path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5m.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2"/>
-                                                    </svg>
-                                                </a>
-                                                --}}
-
-                                                <div class="modal fade text-start mt-5" id="modalsoli{{$protocolo->id_protocolo}}" tabindex="-1" aria-labelledby="modalsoli{{$protocolo->id_protocolo}}" aria-hidden="true">
-                                                    <div class="modal-dialog modal-lg">
-                                                        <div class="modal-content">
-                                                            <div class="modal-header">
-                                                                <div class="row col-8">
-                                                                    <h5 class="modal-title" id="exampleModalLongTitle">Solicitar ampliación </h5>
-                                                                    <button type="button" class="close col-3" data-dismiss="modal" aria-label="Close">
-                                                                        <span aria-hidden="true">&times;</span>
-                                                                    </button>
-                                                                </div>
-                                                            </div>
-                                                            <div class="modal-body px-2 mb-3">
-                                                                <div class="row">
-                                                                    <div class="col-12">
-                                                                        <form method="post" action="{{ route('investigacion-g-protocolo.edit', $protocolo) }}" enctype="multipart/form-data" id="soli_ampliacion">
-                                                                            @csrf
-                                                                            @method('PUT')
-                                                                            <div class="form-group">
-                                                                                <label for="motivo">Justificación</label>
-                                                                                <center>
-                                                                                    <textarea class="form-control" style="width:75%" id="motivo" name="motivo" rows="3" required></textarea>
-                                                                                </center>
-                                                                            </div>
-                                                                            <div class="row justify-content-center mt-5">
-                                                                                <div class="col-6 text-center">
-                                                                                    <button type="submit" class="btn btn-primary">Enviar</button>
-                                                                                </div>
-                                                                                <div class="col-6 text-center">
-                                                                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
-                                                                                </div>
-                                                                            </div>
-                                                                        </form>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                                @push("scripts")
-                                                    <script type="text/javascript">
-                                                        new bootstrap.Modal(document.getElementById('modalsoli{{$protocolo->id_protocolo}}'));
-                                                    </script>
-                                                @endpush
-
                                             </div>
                                         </td>
                                     </tr>
@@ -1151,7 +1071,7 @@
                                     <div class="modal-content">
                                         <div class="modal-header">
                                             <h5 class="modal-title" id="modalresumenVigen{{ $index }}">Resumen</h5>
-                                            <button type="button" class="btn btn-dark ml-auto" data-dismiss="modal"><strong>x</strong></button>
+                                            <button type="button" class="btn btn-dark ml-auto" data-dismiss="modal">x</button>
                                         </div>
                                         <div class="modal-body">
                                             <div class="container">
