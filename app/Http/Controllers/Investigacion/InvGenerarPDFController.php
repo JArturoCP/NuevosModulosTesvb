@@ -4,10 +4,13 @@ namespace App\Http\Controllers\Investigacion;
 
 //use App\Http\Controllers\PDF\PDF;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\PDF\PDF;
 use App\Http\Controllers\PDF\PDF116Controller;
 use App\Http\Controllers\PDF\PDF118Controller;
+use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\InvInforme;
 use App\Models\investigacion\InvProtocolo;
+use App\Models\investigacion\InvProtprod;
 use App\Models\User;
 use App\Models\investigacion\InvInvestigador;
 use App\Models\investigacion\InvAsignaInforme;
@@ -554,9 +557,11 @@ class InvGenerarPDFController extends Controller
 
     public function pdfprotocolovigencia($id)
     {
-        $protocoloTitulo = InvProtocolo::select('inv_protocolos.titulo')
+        $investigacion_g_protocolo = InvProtocolo::select('inv_protocolos.*')
             ->where('inv_protocolos.id_protocolo', $id)
-            ->get();
+            ->first();
+
+        //dd($investigacion_g_protocolo);
 
         $justificaciones = InvProtocolo::select('inv_protocolos.solicitar_ampliacion')
             ->where('inv_protocolos.id_protocolo', $id)
@@ -568,6 +573,12 @@ class InvGenerarPDFController extends Controller
             ->join('gnral_personales', 'users.id', 'gnral_personales.tipo_usuario')
             ->where('inv_protocolos.id_protocolo', $id)
             ->get();
+        //dd($investigadores);
+
+        $id_investigador = $investigacion_g_protocolo->id_investigador;
+        //dd($id_investigador);
+
+
 
         // Generar el PDF
         $pdf = new PDF118Controller('P','mm','A4');
@@ -589,10 +600,10 @@ class InvGenerarPDFController extends Controller
         $pdf->SetFont('Arial', 'B', 8);
         $pdf->Cell(40, 5, utf8_decode('Proyecto:'), 0, 0, 'L');
         $pdf->Ln(5);
-        foreach ($protocoloTitulo as $titulo) {
-            $pdf->SetFont('Arial', '', 9);
-            $pdf->Cell(50, 5, utf8_decode($titulo->titulo), 0, 1, 'L');
-        }
+
+        $pdf->SetFont('Arial', '', 9);
+        $pdf->Cell(50, 5, utf8_decode($investigacion_g_protocolo->titulo), 0, 1, 'L');
+
 
         $pdf->Ln(5);
 
@@ -621,7 +632,192 @@ class InvGenerarPDFController extends Controller
 
         $pdf->AddPage();
 
+
+
+
         //pdf(InvProtocolo $investigacion_g_protocolo);
+
+        $sNombres = InvProtocolo::select('gnral_personales.nombre')
+            ->join('inv_investigadores', 'inv_protocolos.id_investigador', '=', 'inv_investigadores.id_investigador')
+            ->join('users', 'inv_investigadores.id_usuario', '=', 'users.id')
+            ->join('gnral_personales', 'users.id', '=', 'gnral_personales.tipo_usuario')
+            ->where('inv_protocolos.id_investigador', $id_investigador)
+            ->get();
+
+
+
+        //return $investigacion_g_protocolo;
+        $actividades = InvActividad::all();
+        $actividades_por_mes = $investigacion_g_protocolo->actividadesPorMeses;
+        $actividades_list = $investigacion_g_protocolo->actividades()->get();
+        //dd($actividades->pluck("descripcion"));
+        $breadcrumbs = [
+            ['link' => 'investigacion-g-protocolo', 'name' => 'Protocolos'],
+            ['name' => $investigacion_g_protocolo->titulo],
+        ];
+        $id_protocolo = $investigacion_g_protocolo;
+        $datos=collect([]);
+
+        $starYear=$investigacion_g_protocolo->f_inicio->format('Y');
+        $endYear=$investigacion_g_protocolo->f_fin->format('Y');
+        for($i=$starYear;$i<=$endYear;$i++)
+        {
+            $actividades=InvActividad::whereYear("f_inicial",$i)
+                ->where("id_protocolo",$investigacion_g_protocolo->id_protocolo)
+                ->orderBy('f_inicial')
+                ->select("f_inicial",'descripcion','monto_solicitado','colaboracion')
+                ->selectRaw("month(f_inicial) as mes")
+                ->get();
+
+            $productos=InvProtProd::join("inv_productose","inv_protprod.id_productoe","inv_productose.id_productose")
+                ->whereYear("inv_protprod.fecha",$i)
+                ->where("id_protocolo",$investigacion_g_protocolo->id_protocolo)
+                ->orderBy('fecha')->select('descripcion_pe','estado','inv_protprod.monto_solicitado')->selectRaw("month(fecha) as mes")->get();
+            $datos->push(["year"=>$i,"actividades"=>$actividades,"productos"=>$productos]);
+        }
+        $count_act = 0;
+        foreach ($actividades_por_mes as $mes)
+            if($mes['numero_actividades']>0)
+                $count_act++;
+
+
+        //dd($montos_solicitados);
+        //Titulo
+
+        $pdf->SetFont('Arial', 'B', 7.5);
+
+        $pdf->Ln(5);
+        $pdf->Cell(0, 5, utf8_decode('CRONOGRAMA DE ACTIVIDADES PARA PROYECTO DE INVESTIGACIÓN DEL TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO'),0,11,'C');
+
+        //Info
+        $pdf->SetFont('Arial', '', 7.5);
+        $pdf->Cell(0, 5,utf8_decode("Nombre del Proyecto: ".$investigacion_g_protocolo->titulo), 0, 11);
+        //$pdf->Cell(0, 5, utf8_decode("Docente: ".$investigacion_g_protocolo->investigadorResponsable->user->name), 0, 11);
+        $primerNombre = $sNombres->first();
+        $pdf->Cell(0, 5, utf8_decode("Docente: " . $primerNombre->nombre), 0, 11);
+        $pdf->Cell(0, 5,"Fecha de inicio: ". $investigacion_g_protocolo->f_inicio->format('d-m-Y'),0,11);
+        $pdf->Cell(0, 5,utf8_decode("Fecha de término: "). $investigacion_g_protocolo->f_fin->format('d-m-Y'), 0, 11);
+
+
+        $pdf->Cell(0, 5,$count_act==0 ? 'Sin actividades':($count_act==(count($actividades_por_mes))?'Actividades':'Nota: hay meses sin actividades planeadas'), 0, 11);
+
+        //Cronograma
+
+        $pdf->SetFont('Arial', 'B', 7.5);
+        foreach ($datos as $dat) {
+
+
+            $pdf->Cell(0, 5, utf8_decode("AÑO: " . $dat['year']), 0, 11, 'C');
+
+            $pdf->Ln(5);
+            $pdf->Cell(0, 5, utf8_decode("Sección I. Programa de actividades, calendarización y presupuesto solicitado"), 1, 0, 'C', 0);
+
+
+            $pdf->Ln(5);
+            $pdf->cell(8, 5, "N.P.", 1, 0, 0);
+            $pdf->cell(40, 5, utf8_decode("Actividades"), 1, 0, 0);
+
+
+            //meses
+            $pdf->Cell(9, 5, 'Ene', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Feb', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Mar', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Abr', 1, 0, 0);
+            $pdf->Cell(9, 5, 'May', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Jun', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Jul', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Ago', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Sep', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Oct', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Nov', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Dic', 1, 0, 0);
+            $pdf->Cell(34, 5, 'Monto Solicitado', 1, 0, 'C');
+
+            $index = 1;
+            foreach ($dat['actividades'] as $actividad) {
+
+
+                $index % 2 == 1 ? $pdf->SetFillColor(253, 242, 208) : $pdf->SetFillColor(255, 255, 255);
+
+                $pdf->Ln(5);
+
+                $pdf->setX($pdf->getX() + 8);
+                $setY = $pdf->getY();
+                $pdf->multiCell(40, 5, utf8_decode($actividad->descripcion), 1, 0, $index % 2 == 1);
+                $setY = $pdf->getY() - $setY;
+
+
+                $pdf->setXY(10, $pdf->getY() - $setY);
+                $pdf->cell(8, $setY, $index, 1, 0, 0, $index % 2 == 1);       // Index enumerado
+                $pdf->setX(58);
+
+                for ($i = 1; $i <= 12; $i++) {
+                    $i == $actividad->mes && $actividad->colaboracion == 1 ? $pdf->setFillColor(135, 180, 61) : ($i == 2 || $i == 5 || $i == 8 || $i == 11 ? $pdf->setFillColor(251, 231, 163) : ($index % 2 == 1 ? $pdf->setFillColor(253, 242, 208) : $pdf->setFillColor(255, 255, 255)));
+
+                    $pdf->Cell(9, $setY, ($i == $actividad->mes ? 'X' : ''), 1, 0, 'C', true);
+                }
+                $pdf->Cell(34, $setY, $actividad->monto_solicitado, 1, 0, 'C', $index % 2 == 1);
+                $pdf->setY($pdf->getY() + $setY - 5);
+                $index++;
+
+                if ($pdf->getY() >= 235)
+                    $pdf->AddPage();
+            }
+
+            $pdf->Ln(20);
+            //productos Esperados
+            $pdf->Cell(0, 5, utf8_decode("Sección II. Productos de la Investigación"), 1, 0, 'C', 0);
+            $pdf->Ln(5);
+
+            $pdf->cell(8, 5, "N.P.", 1, 0, 0);
+            $pdf->cell(40, 5, utf8_decode("Productos de la investigación"), 1, 0, 0);
+
+            //meses
+            $pdf->Cell(9, 5, 'Ene', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Feb', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Mar', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Abr', 1, 0, 0);
+            $pdf->Cell(9, 5, 'May', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Jun', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Jul', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Ago', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Sep', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Oct', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Nov', 1, 0, 0);
+            $pdf->Cell(9, 5, 'Dic', 1, 0, 0);
+            $pdf->Cell(34, 5, 'Monto solicitado', 1, 0, 0);
+
+            $index = 1;
+            foreach ($dat['productos'] as $producto) {
+                if ($producto->estado) {
+                    $index % 2 == 1 ? $pdf->SetFillColor(228, 239, 220) : $pdf->SetFillColor(255, 255, 255);
+
+                    $pdf->Ln(5);
+                    $pdf->setX($pdf->getX() + 8);
+                    $setY = $pdf->getY();
+                    $pdf->multiCell(40, 5, utf8_decode($producto->descripcion_pe), 1, 'L', true);
+                    $setY = $pdf->getY() - $setY;
+
+
+                    $pdf->setXY(10, $pdf->getY() - $setY);
+                    $pdf->cell(8, $setY, $index, 1, 0, 0, true);
+                    $pdf->setX(58);
+
+                    for ($i = 1; $i <= 12; $i++) {
+                        $pdf->Cell(9, $setY, ($i == $producto->mes ? 'X' : ''), 1, 0, 'C', true);
+                    }
+
+
+                    $pdf->Cell(34, $setY, ($producto->monto_solicitado), 1, 0, 'C', true);
+
+
+                    $pdf->setY($pdf->getY() + $setY - 5);
+                    $index++;
+
+                }
+            }
+            $pdf->Ln(20);
+        }
 
         $pdf->Output();
         exit;
