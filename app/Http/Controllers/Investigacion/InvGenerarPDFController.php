@@ -429,9 +429,24 @@ class InvGenerarPDFController extends Controller
             $pdf->MultiCell(170, 7, utf8_decode($cumplimiento->comentario), 1, 'L');
         }
         $pdf->Ln(10);
-        $pdf->Cell(42, 5, 'Nombre y firma del evaluador:', 0, 0, 'L');
 
-        $pdf->Cell(60,5, utf8_decode($miembroComite->name),0,0,'L');
+        //FIRMA
+        $pdf->Ln(15);
+
+        $pdf->SetFont('Arial', 'B', 8);
+        $pdf->Cell(190, 5, utf8_decode('Nombre y firma del evaluador:'), 0, 0, 'C');
+        $pdf->Ln(5);
+
+            $pdf->SetFont('Arial', '', 9);
+            $pdf->Cell(190, 5, utf8_decode($miembroComite->name), 0, 1, 'C');
+        $pdf->Ln(7);
+            $pdf->Cell(190, 5, utf8_decode('__________________________________'), '', 1, 'C');
+
+
+
+
+
+        //$pdf->Cell(60,5, utf8_decode($miembroComite->name),0,0,'L');
 
 
         $pdf->Output();
