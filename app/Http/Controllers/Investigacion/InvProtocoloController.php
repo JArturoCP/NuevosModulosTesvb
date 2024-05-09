@@ -31,6 +31,7 @@ use Illuminate\Support\Facades\DB;
 
 use DateTime;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 
 class InvProtocoloController extends Controller
 {
@@ -337,7 +338,6 @@ class InvProtocoloController extends Controller
         if($convocatoria = null)
         {
             Toastr::warning('El protocolo no puede ser modificado, ya que no se encuentra dentro del periodo');
-
         }
         else {
             request()->validate(InvProtocolo::$rules);
@@ -346,7 +346,8 @@ class InvProtocoloController extends Controller
 
             Toastr::success('Protocolo editado correctamente', 'Exito');
         }
-        return redirect()->back();
+        return redirect()->back()->with(["tipo_protocolo" => $investigacion_g_protocolo->estado]);
+        //return redirect()->back();
     }
 
     /**
@@ -383,15 +384,14 @@ class InvProtocoloController extends Controller
 
     public function investigadores(Request $request, InvProtocolo $investigacion_g_protocolo)
     {
-
+        //dd($investigacion_g_protocolo->all());
         $validator = Validator::make($request->all(), InvColaborador::$rules);
-
-
 
         if ($validator->fails()) {
             //return view('investigacion.protocolos.investigadores',
             // ['investigador_lista' => $investigador_list]);
-            return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo,"error_user_register"=>true]);
+            return redirect()->back()->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo,"tipo_protocolo" => $investigacion_g_protocolo->estado,"error_user_register"=>true]);
+            //return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo,"error_user_register"=>true]);
         }
 
         $periodo = GnralPeriodo::where('fecha_inicio', '<=', date("Y-m-d"))->where('fecha_termino', '>=', date("Y-m-d"))->first();
@@ -405,9 +405,9 @@ class InvProtocoloController extends Controller
 
         Toastr::success('Investigador registrado correctamente','Exito');
 
-        return redirect()->back()->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
+        return redirect()->back()->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo,"tipo_protocolo" => $investigacion_g_protocolo->estado]);
+        //return redirect()->back()->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
         //return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
-
     }
     public function investigadorestudiante(Request $request, InvProtocolo $investigacion_g_protocolo)
     {
@@ -417,7 +417,8 @@ class InvProtocoloController extends Controller
         if ($validator->fails()) {
             //return view('investigacion.protocolos.investigadores',
             // ['investigador_lista' => $investigador_list]);
-            return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo,"error_user_register"=>true]);
+            return redirect()->back()->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo,"tipo_protocolo" => $investigacion_g_protocolo->estado,"error_user_register"=>true]);
+            //return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo,"error_user_register"=>true]);
         }
 
 
@@ -445,7 +446,7 @@ class InvProtocoloController extends Controller
         //return view('investigacion.protocolos.investigadores',
         // ['investigador_lista' => $investigador_list]);
 
-        return redirect()->back()->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
+        return redirect()->back()->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo,"tipo_protocolo" => $investigacion_g_protocolo->estado]);
         //return redirect('investigacion-g-protocolo')->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo]);
 
     }
@@ -459,17 +460,23 @@ class InvProtocoloController extends Controller
         $investigador_protocolo->delete();
         Toastr::success('investigador eliminado correctamente','Exito');
 
-        return redirect()->back();
+        return redirect()->back()->with(["open_modal_investigadores"=>$investigacion_g_protocolo->id_protocolo,"tipo_protocolo" => $investigacion_g_protocolo->estado]);
+        //return redirect()->back();
         //return redirect('investigacion-g-protocolo');
     }
     public function investigadorestudianteDestroy(Request $request,InvEstudiante $id_inv_estu)
     {
         //dd($id_inv_estu);
+        $protocolo = InvProtocolo::where('id_protocolo',$id_inv_estu->id_protocolo)
+            ->select('inv_protocolos.*')
+            ->first();
+        //dd($protocolo->all());
 
         $id_inv_estu->delete();
         Toastr::success('investigador eliminado correctamente','Exito');
 
-        return redirect()->back();
+        return redirect()->back()->with(["open_modal_investigadores"=>$protocolo->id_protocolo,"tipo_protocolo" => $protocolo->estado]);
+        //return redirect()->back();
         //return redirect('investigacion-g-protocolo');
 
     }
@@ -520,11 +527,21 @@ class InvProtocoloController extends Controller
 
     public function solicitarAmpliacion(Request $request,$id)
     {
-        $request->validate([
-            'motivo' => 'required',
-            'fecha' => 'required|date',
-        ]);
         //dd($id,$request->all());
+        $protocolo = InvProtocolo::where('id_protocolo',$id)
+            ->select('inv_protocolos.*')
+            ->first();
+        //dd($protocolo->all());
+
+        try {
+            $request->validate([
+                'motivo' => 'required',
+                'fecha' => 'required|date',
+            ]);
+        } catch (ValidationException $e) {
+            return redirect()->back()->with(["open_modal_evaluar"=>$protocolo->id_protocolo,"tipo_protocolo" => $protocolo->estado]);
+        }
+
         $fecha = Carbon::createFromFormat('d-m-Y', $request->fecha)->format('Y-m-d');
         InvProtocolo::where('id_protocolo',$id)->update([
             'solicitar_ampliacion' => $request->motivo,
@@ -533,7 +550,9 @@ class InvProtocoloController extends Controller
         ]);
 
         Toastr::success('Se ha solicitado una ampliación de vigencia','Exito');
-        return redirect()->back();
+
+        return redirect()->back()->with(["tipo_protocolo" => $protocolo->estado]);
+        //return redirect()->back();
         //return redirect()->back()->with('tab', 'tabAceptado');
     }
 

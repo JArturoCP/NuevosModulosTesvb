@@ -3,25 +3,23 @@
 @section('content')
 <ul class="nav nav-pills">
     <li class="nav-item">
-        <a class="nav-link active" data-toggle="pill" href="#tabAceptados">Protocolos Aceptados</a>
+        <a class="nav-link {{Session::has("tipo_protocolo")?(Session::get("tipo_protocolo")==5?"active":""):"active"}}" data-toggle="pill" href="#tabAceptados">Protocolos Aceptados</a>
     </li>
     <li class="nav-item">
-        <a class="nav-link" data-toggle="pill" href="#tabRechazados">Protocolos Rechazados</a>
+        <a class="nav-link {{Session::has("tipo_protocolo")?(Session::get("tipo_protocolo")==6?"active":""):""}}" data-toggle="pill" href="#tabRechazados">Protocolos Rechazados</a>
     </li>
     <li class="nav-item">
-        <a class="nav-link" data-toggle="pill" href="#tabAceptadosconCambios">Protocolos Aceptados con Cambios</a>
+        <a class="nav-link {{Session::has("tipo_protocolo")?(Session::get("tipo_protocolo")==7?"active":""):""}}" data-toggle="pill" href="#tabAceptadosconCambios">Protocolos Aceptados con Cambios</a>
     </li>
     <li class="nav-item">
-        <a class="nav-link" data-toggle="pill" href="#tabSolicitudVigencia">Solicitud de Extensión Vigencia</a>
+        <a class="nav-link {{Session::has("tipo_protocolo")?(Session::get("tipo_protocolo")==15?"active":""):""}}" data-toggle="pill" href="#tabSolicitudVigencia">Solicitud de Extensión Vigencia</a>
     </li>
 </ul>
 <div class="tab-content">
-    <div class="tab-pane container active" id="tabAceptados">
+    <div class="tab-pane container {{Session::has("tipo_protocolo")?(Session::get("tipo_protocolo")==5?"active":"fade"):"active"}}" id="tabAceptados">
         <div  class="row content-wrapper">
-
-
         {{--De aqui para abajo es lo que ya estaban antes de cambiar el formato de presentar la información de los protocolos
- @foreach($protocolosAceptados as $protocolo)
+            @foreach($protocolosAceptados as $protocolo)
                 @include("investigacion.resumen.resumenAceptados")
             @endforeach
         De aqui para arriba es lo que ya estaba antes de cambiar el formato de presentar la información de los protocolos--}}
@@ -171,7 +169,7 @@
         </div>
     </div>
 
-    <div class="tab-pane container fade" id="tabRechazados">
+    <div class="tab-pane container {{Session::has("tipo_protocolo")?(Session::get("tipo_protocolo")==6?"active":"fade"):"fade"}}" id="tabRechazados">
         <div  class="row content-wrapper">
         {{--@foreach($protocolosRechazados as $protocolo)
                 @include("investigacion.resumen.resumenRechazados")
@@ -323,7 +321,7 @@
         </div>
     </div>
 
-    <div class="tab-pane container fade" id="tabAceptadosconCambios">
+    <div class="tab-pane container {{Session::has("tipo_protocolo")?(Session::get("tipo_protocolo")==7?"active":"fade"):"fade"}}" id="tabAceptadosconCambios">
         <div  class="row content-wrapper">
         {{--@foreach($protocolosAceptadosconCambios as $protocolo)
                 @include("investigacion.resumen.resumenAceptadosconCambios")
@@ -481,8 +479,7 @@
         </div>
     </div>
 
-
-    <div class="tab-pane container fade" id="tabSolicitudVigencia">
+    <div class="tab-pane container {{Session::has("tipo_protocolo")?(Session::get("tipo_protocolo")==15?"active":"fade"):"fade"}}" id="tabSolicitudVigencia">
         <div  class="row content-wrapper">
             {{--@foreach($protocolosAceptadosconCambios as $protocolo)
                     @include("investigacion.resumen.resumenAceptadosconCambios")
@@ -594,7 +591,7 @@
                                             </form>
                                         @endif
 
-                                        <button class="btn btn-secondary" data-toggle="modal" data-target="#modalEva{{ $loop->index }}" title="Evaluar">
+                                        <button class="btn btn-secondary" data-toggle="modal" data-target="#modalEva{{$protocolo->id_protocolo}}" title="Evaluar">
                                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-journal-text" viewBox="0 0 16 16">
                                                 <path d="M5 10.5a.5.5 0 0 1 .5-.5h2a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5m0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5m0-2a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1h-5a.5.5 0 0 1-.5-.5"/>
                                                 <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2"/>
@@ -630,7 +627,7 @@
                 @endforeach
 
                 @foreach($protocolosExtension as $index => $protocolo )
-                    <div class="modal fade" id="modalEva{{$index}}" tabindex="-1" role="dialog" aria-labelledby="modalEvaTitle{{$index}}" aria-hidden="true">
+                    <div class="modal fade" id="modalEva{{$protocolo->id_protocolo}}" tabindex="-1" role="dialog" aria-labelledby="modalEvaTitle{{$protocolo->id_protocolo}}" aria-hidden="true">
                         <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -698,9 +695,20 @@
             @endif
             {{--De aqui para arriba es lo que agregué para cambiar el formato de presentar la información de los protocolos--}}
 
+            @push("scripts")
+                @if(Session::has("open_modal_evaluar"))
+                    @if(Session::get("open_modal_evaluar")==$protocolosExtension->id_protocolo)
+                        <script type="text/javascript">
+                            $('#modalEva{{$protocolosExtension->id_protocolo}}').modal();
+                        </script>
+                    @endif
+                @endif
+            @endpush
         </div>
     </div>
 </div>
+
+
 
 @endsection
 

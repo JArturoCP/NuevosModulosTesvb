@@ -86,3 +86,13 @@
         </form>
     </div>
 </div>
+
+@push("scripts")
+    @if(Session::has("open_modal_edit_proto"))
+        @if(Session::get("open_modal_edit_proto")==$protocolo->id_protocolo)
+            <script type="text/javascript">
+                $('#modal-edit-{{$protocolo->id_protocolo}}').modal();
+            </script>
+        @endif
+    @endif
+@endpush
