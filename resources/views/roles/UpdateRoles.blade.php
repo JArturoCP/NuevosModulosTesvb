@@ -39,7 +39,7 @@
                                 <div class="form-group">
                                     <label for="email">Permisos</label><br/>
                                     <div>
-                                        <button type="button" style="background-color: #0074D9; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;" onclick="marcarTodos()">Marcar Todos</button>
+                                        <button type="button" id="marcarTodosBtn" style="background-color: #0074D9; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">Marcar Todos</button>
                                     </div>
                                     <div class="card-deck" style="width: 27cm">
                                         <div class="card" style="width: 300px">
@@ -55,6 +55,7 @@
                                                 @endforeach
                                             </div>
                                         </div>
+
                                         <div class="card" style="width: 300px">
                                             <div class="card-header">Crear</div>
                                             <div class="card-body" style="font-size: 12px">
@@ -68,6 +69,7 @@
                                                 @endforeach
                                             </div>
                                         </div>
+
                                         <div class="card" style="width: 300px">
                                             <div class="card-header">Editar</div>
                                             <div class="card-body" style="font-size: 12px">
@@ -81,6 +83,7 @@
                                                 @endforeach
                                             </div>
                                         </div>
+
                                         <div class="card" style="width: 300px">
                                             <div class="card-header">Eliminar</div>
                                             <div class="card-body" style="font-size: 12px">
@@ -109,28 +112,11 @@
     </div>
 
     <script>
-        function marcarTodos() {
+        document.getElementById('marcarTodosBtn').addEventListener('click', function() {
             var checkboxes = document.querySelectorAll('input[type="checkbox"]');
-            for (var i = 0; i < checkboxes.length; i++) {
-                checkboxes[i].checked = true;
-                localStorage.setItem(checkboxes[i].id, true);
-            }
-        }
-
-        window.onload = function() {
-            var checkboxes = document.querySelectorAll('input[type="checkbox"]');
-            for (var i = 0; i < checkboxes.length; i++) {
-                var checkboxId = checkboxes[i].id;
-                if (localStorage.getItem(checkboxId) === "true") {
-                    checkboxes[i].checked = true;
-                } else {
-                    checkboxes[i].checked = false;
-                }
-
-                checkboxes[i].addEventListener('change', function() {
-                    localStorage.setItem(this.id, this.checked);
-                });
-            }
-        }
+            checkboxes.forEach(function(checkbox) {
+                checkbox.checked = true;
+            });
+        });
     </script>
 @endsection
