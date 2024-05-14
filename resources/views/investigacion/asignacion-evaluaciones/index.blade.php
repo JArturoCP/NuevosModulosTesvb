@@ -77,6 +77,9 @@
         <li class="nav-item">
             <a class="nav-link" data-toggle="pill" href="#tabInformesNoEnviados">Informes No Enviados</a>
         </li>
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="pill" href="#tabInformesFinales">Informes Finalizados</a>
+        </li>
     </ul>
 
     <div class="tab-content">
@@ -410,15 +413,13 @@
                 </div>
             @else
                 @foreach($informesNoEnviados as $titulo => $informes)
-                    <div class="row pt-5 justify-content-left">
-                        <div class="col-md-6">
-                            <div class="bg-primary text-white p-3 mb-3 rounded">
-                                <h4>{{ $titulo }}</h4>
-                            </div>
+                    <div class="row pt-5 justify-content-center">
+                        <div class="col-md-8">
                             <div class="table-responsive">
                                 <table class="table table-bordered">
                                     <thead class="thead-dark">
                                     <tr>
+                                        <th>Título</th>
                                         <th>Periodo inicio</th>
                                         <th>Periodo fin</th>
                                         <th>Observaciones</th>
@@ -428,11 +429,13 @@
                                     @for ($i = 0; $i < 4; $i++)
                                         <tr>
                                             @if(isset($informes[$i]))
+                                                <td style="font-weight: bold">{{ $titulo }}</td>
                                                 <td>{{ $informes[$i]['fecha_inicio'] }}</td>
                                                 <td>{{ $informes[$i]['fecha_fin'] }}</td>
-                                                <td>{{ $informes[$i]['observacion'] }}</td>
+                                                <td>{{ $informes[$i]['observaciones'] }}</td>
+
                                             @else
-                                                <td colspan="3" class="text-center">Informe No Enviado (Período {{ $i + 1 }})</td>
+                                                <td colspan="4" class="text-center">Informe No Enviado (Período {{ $i + 1 }})</td>
                                             @endif
                                         </tr>
                                     @endfor
@@ -445,12 +448,36 @@
             @endif
         </div>
 
-
-
-
-
-
-
+        <div id="tabInformesFinales" class="tab-pane container fade">
+            @if (count($informesFinales) == 0)
+                <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                    <div class="card-body text-center">
+                        No hay informes finales
+                    </div>
+                </div>
+            @else
+                <div class="row pt-5 justify-content-center">
+                    <div class="col-md-6">
+                        <div class="table-responsive">
+                            <table class="table table-bordered mx-auto">
+                                <thead class="thead-dark">
+                                <tr>
+                                    <th>Protocolo</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($informesFinales as $titulo => $informes)
+                                    <tr>
+                                        <td style="font-weight: bold">{{ $titulo }}</td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            @endif
+        </div>
 
 
 
@@ -471,7 +498,7 @@
                                         <p><strong>Convocatoria:</strong> {{$informe->protocolo->convocatoria->fecha_inicio }} a {{$informe->protocolo->convocatoria->fecha_fin}}</p>
                                         <p><strong>Nombre de la Convocatoria:</strong> {{$informe->protocolo->convocatoria->observaciones }}</p>
                                         <p><strong>Línea:</strong> {{$informe->protocolo->linea->descripcion_l  }}</p>
-                                        <p><strong>Carrera del Investigador:</strong> {{ $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre }} </p>
+                                        {{--<p><strong>Carrera del Investigador:</strong> {{ $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre }} </p>--}}
                                         <p><strong>Investigador Encargado del Protocolo:</strong> {{ $informe->protocolo->investigadorResponsable->user->gnralPersonal->nombre }} </p>
                                     </div>
                                     <div class="col-md-6">
@@ -611,7 +638,7 @@
                                     </div>
                                     <div class="col-md-6">
                                         <p><strong>Línea:</strong> {{$informe->protocolo->linea->descripcion_l }}</p>
-                                        <p><strong>Carrera del Investigador:</strong> {{ $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre }} </p>
+                                        {{--<p><strong>Carrera del Investigador:</strong> {{ $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre }} </p>--}}
                                         <p><strong>Tipo de Informe:</strong> {{ $informe->tipoInforme->descripcion }}</p>
                                         <p><strong>Estudiante(s) Colaborador(es):</strong>
                                         @if(isset($estudiantesColaboradores[$informe->id_informe]) && !empty($estudiantesColaboradores[$informe->id_informe]))

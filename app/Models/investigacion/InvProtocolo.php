@@ -108,7 +108,7 @@ class InvProtocolo extends Model
 */
         $actividades = [];
         //dd($this->estado);
-        if($this->estado == 14)
+        if($this->estado == 14 || $this->estado == 15 )
             $numeroDeMeses = $this->f_inicio->diff($this->fecha_ampliacion);
         else
             $numeroDeMeses = $this->f_inicio->diff($this->f_fin);

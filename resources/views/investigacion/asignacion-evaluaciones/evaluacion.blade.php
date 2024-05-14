@@ -138,7 +138,7 @@
                                         <p><strong>Convocatoria:</strong> {{$informe->protocolo->convocatoria->fecha_inicio }} a {{$informe->protocolo->convocatoria->fecha_fin}}</p>
                                         <p><strong>Nombre de la Convocatoria:</strong> {{$informe->protocolo->convocatoria->observaciones }}</p>
                                         <p><strong>Línea:</strong> {{$informe->protocolo->linea->descripcion_l  }}</p>
-                                        <p><strong>Carrera del Investigador:</strong> {{ $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre }} </p>
+                                        {{--<p><strong>Carrera del Investigador:</strong> {{ $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre }} </p>--}}
                                         <p><strong>Investigador Encargado del Protocolo:</strong> {{ $informe->protocolo->investigadorResponsable->user->gnralPersonal->nombre }} </p>
                                     </div>
                                     <div class="col-md-6">

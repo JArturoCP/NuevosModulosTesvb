@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvInvestigadorexterno;
+use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvProyectoVinculacion;
 use App\Models\investigacion\InvInstitucionesexternass;
 
@@ -41,11 +42,14 @@ class InvInvestigadorexternoController extends Controller
     public function store(Request $request)
     {
 
-       // dd($request->all());
+       //dd($request->all());
 
         request()->validate(InvInvestigadorexterno::$rules);
 
         $datosInvestigador = request()->except('_token');
+
+        $protocolo = InvProtocolo::find($request->id_protocolo);
+        //dd($protocolo);
 
         $institucion=$request->institucion;
         //dd($institucion);
@@ -65,9 +69,8 @@ class InvInvestigadorexternoController extends Controller
 
         Toastr::success('Investigador guardado correctamente','Exito');
 
-        return redirect()->back();
+        return redirect()->back()->with(["open_modal_investigadores"=>$protocolo->id_protocolo,"tipo_protocolo" => $protocolo->estado]);
     }
-
     /**
      * Display the specified resource.
      *
@@ -110,9 +113,13 @@ class InvInvestigadorexternoController extends Controller
      */
     public function destroy(InvInvestigadorexterno $investigacion_g_investigador_e)
     {
+        //dd($investigacion_g_investigador_e);
+        $protocolo = InvProtocolo::find($investigacion_g_investigador_e->id_protocolo);
+
         $investigacion_g_investigador_e->delete();
         Toastr::success('Investigador eliminado correctamente','Exito');
 
-        return redirect()->back();
+        return redirect()->back()->with(["open_modal_investigadores"=>$protocolo->id_protocolo,"tipo_protocolo" => $protocolo->estado]);
+        //return redirect()->back();
     }
 }

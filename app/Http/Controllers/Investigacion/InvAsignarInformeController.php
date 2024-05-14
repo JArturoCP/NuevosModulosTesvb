@@ -398,14 +398,14 @@ class InvAsignarInformeController extends Controller
             }
         }
 
-        $informesNoEnviados = [];
-
-// Obtener todos los informes y sus títulos de protocolo asociados
         $informesNE = DB::table('inv_informes')
             ->join('inv_protocolos', 'inv_informes.id_protocolo', '=', 'inv_protocolos.id_protocolo')
             ->join('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
-            ->select('inv_protocolos.titulo', 'inv_periodo_envio_inf.fecha_inicio', 'inv_periodo_envio_inf.fecha_fin', 'inv_periodo_envio_inf.observacion')
+            ->select('inv_protocolos.titulo', 'inv_periodo_envio_inf.fecha_inicio', 'inv_periodo_envio_inf.fecha_fin', 'inv_informes.observaciones')
             ->get();
+        //dd($informesNE);
+        $informesNoEnviados = [];
+        $informesFinales = [];
 
 // Agrupar los informes por título del protocolo
         foreach ($informesNE as $informe) {
@@ -420,8 +420,17 @@ class InvAsignarInformeController extends Controller
             $informesNoEnviados[$titulo][] = [
                 'fecha_inicio' => $informe->fecha_inicio,
                 'fecha_fin' => $informe->fecha_fin,
-                'observacion' => $informe->observacion
+                'observaciones' => $informe->observaciones
             ];
+
+            // Verificar si el informe tiene los cuatro períodos completos
+            if (count($informesNoEnviados[$titulo]) == 4) {
+                // Mover el informe de $informesNoEnviados a $informesFinales
+                $informesFinales[$titulo] = $informesNoEnviados[$titulo];
+
+                // Eliminar el informe de $informesNoEnviados
+                unset($informesNoEnviados[$titulo]);
+            }
         }
 
 
@@ -450,8 +459,10 @@ class InvAsignarInformeController extends Controller
             'urls'=> $urls,
             'urls_protprod'=> $urls_protprod,
             'informesNoEnviados'=> $informesNoEnviados,
+            'informesFinales'=> $informesFinales,
             'estudiantesColaboradores' => $estudiantesColaboradores,
             'estudiantesColaboradoresAsignados'=> $estudiantesColaboradoresAsignados,
+
         ]);
 
     }
@@ -581,15 +592,16 @@ class InvAsignarInformeController extends Controller
         $investigadorCarrera1 = $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->carrera;
         $investigadorCarrera2 = $comite->investigador->user->informacionPersonal->horarioActual()->carrera;
 
+
         if ($investigadorAsignado === $investigadorResponsable) {
             Toastr::warning('No se puede asignar el informe al mismo investigador responsable', 'Advertencia');
             return redirect()->back();
         }
         //dd($investigadorCarrera2);
-        if ($investigadorCarrera1 === $investigadorCarrera2) {
+        /*if ($investigadorCarrera1 === $investigadorCarrera2) {
             Toastr::warning('No se puede asignar el informe a un investigador perteneciente a la misma carrera', 'Advertencia');
             return redirect()->back();
-        }
+        }*/
 
         $idResultadoAsignado = InvResultado::where('descripcion_r', 'asignado')->value('id_resultado');
 

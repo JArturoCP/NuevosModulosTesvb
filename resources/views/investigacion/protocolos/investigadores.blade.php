@@ -119,13 +119,11 @@
 </div>
 
 @push("scripts")
-
-
-
     @if(Session::has("open_modal_investigadores"))
         @if(Session::get("open_modal_investigadores")==$protocolo->id_protocolo)
             <script type="text/javascript">
-                new bootstrap.Modal(document.getElementById('modal-investigadores-{{$protocolo->id_protocolo}}')).show();
+                //new bootstrap.Modal(document.getElementById('modal-investigadores-{ {$protocolo->id_protocolo}}')).show();
+                $('#modal-investigadores-{{$protocolo->id_protocolo}}').modal();
             </script>
         @endif
         @if (Session::has("error_user_register"))

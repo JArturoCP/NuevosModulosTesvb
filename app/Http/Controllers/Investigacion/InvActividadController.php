@@ -293,11 +293,23 @@ class InvActividadController extends Controller
         //dd($request->all());
         /** Fecha de inicio y fin de un protocolo para vaidar que las fechas de la actividad se encuentre dentro del rango */
         $protocolo = InvProtocolo::find($request->id_protocolo);
-        $request->request->add(['fecha_inicio_protocolo' => $protocolo->f_inicio,
-                                'fecha_fin_protocolo' => $protocolo->f_fin]);
+        //dd($protocolo);
 
-        request()->validate(InvActividad::$rules);
-        $datosActividades = request()->except('_token','mode','fecha_inicio_protocolo', 'fecha_fin_protocolo', 'mes');
+        $request->request->add(['fecha_inicio_protocolo' => $protocolo->f_inicio,
+                                'fecha_fin_protocolo' => $protocolo->f_fin,
+                                'fecha_solicitud_protocolo' => $protocolo->fecha_ampliacion]);
+        //dd($request->all());
+
+        //Esto se hace para que cuando el protocolo esté en estado 15, por medio de validaciones del modelo no me permita
+        //agregar actividades que no coincidan con las fechas del protocolo, es decir para que si extiendo la vigencia
+        //del protocolo, solo me deje insertar actividades dentro de la vigencia que se extendió, y viceversa con rules y rules2
+        //Hace falta hacer lo mismo con metas
+        if($protocolo->estado == 14)
+            request()->validate(InvActividad::$rules2);
+        else
+            request()->validate(InvActividad::$rules);
+
+        $datosActividades = request()->except('_token','mode','fecha_inicio_protocolo', 'fecha_fin_protocolo','fecha_solicitud_protocolo', 'mes');
 
         InvActividad::create($datosActividades);
         Toastr::success('Actividad guardada correctamente','Exito');

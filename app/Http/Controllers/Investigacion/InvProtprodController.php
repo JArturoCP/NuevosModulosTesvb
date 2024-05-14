@@ -9,6 +9,7 @@ use App\Models\investigacion\InvProtprod;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
+use Illuminate\Validation\ValidationException;
 
 class InvProtProdController extends Controller
 {
@@ -49,13 +50,7 @@ class InvProtProdController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'monto_solicitado' => 'required|numeric|min:0',
-        ]);
-
-
         // $newProducto;
-
         //dd($request->all());
 
         if($request->newProducto!=null)
@@ -72,11 +67,28 @@ class InvProtProdController extends Controller
             Toastr::warning('El producto no puede ser agregado ya que no contiene evidencia valida');
         }
         /** Rango de Fechas Productos esperados protocolo */
-        $protocolo = InvProtocolo::find($request->id_protocolo);
-        $request->request->add(['Fecha_de_inicio' => $protocolo->f_inicio,
-            'Fecha_de_termino' => $protocolo->f_fin]);
-        request()->validate(InvProtprod::$rules);
+        $protocolo = InvProtocolo::where('id_protocolo',$request->id_protocolo)
+        ->select('inv_protocolos.*')
+        ->first();
+        //dd($protocolo->all());
 
+        $request->request->add(['Fecha_de_inicio' => $protocolo->f_inicio,
+            'Fecha_de_termino' => $protocolo->f_fin,
+            'Fecha_ampliacion' => $protocolo->fecha_ampliacion]);
+
+        //dd($request->all());
+        try {
+            $request->validate([
+                'monto_solicitado' => 'required|numeric|min:0',
+            ]);
+            if($protocolo->estado == 14)
+                request()->validate(InvProtprod::$rules2);
+            else
+                request()->validate(InvProtprod::$rules);
+        } catch (ValidationException $e) {
+            Toastr::warning($e.'La fecha del producto debe estar dentro del rango permitido de acuerdo al estado del protocolo');
+            return redirect()->back()->with(["open_modal_protprod"=>$protocolo->id_protocolo,"tipo_protocolo" => $protocolo->estado]);
+        }
 
         $datosProt = request()->except('_token', 'mode', 'Fecha_de_inicio', 'Fecha_de_termino','newProducto');
 
@@ -89,7 +101,8 @@ class InvProtProdController extends Controller
         ]);
         Toastr::success('Producto registrado', 'Exito');
 
-        return redirect('investigacion-g-protocolo')->with(["open_modal_protprod"=>$protocolo->id_protocolo]);
+        //return redirect()->route('investigacion.protocolos.index')->with(["open_modal_protprod"=>$protocolo->id_protocolo]);
+        return redirect()->back()->with(["open_modal_protprod"=>$protocolo->id_protocolo,"tipo_protocolo" => $protocolo->estado]);
     }
 
     /**
@@ -135,10 +148,16 @@ class InvProtProdController extends Controller
     public function destroy(InvProtProd $investigacion_g_protprod)
     {
         //dd($investigacion_g_protprod);
+
+        $protocolo = InvProtocolo::where('id_protocolo',$investigacion_g_protprod->id_protocolo)
+            ->select('inv_protocolos.*')
+            ->first();
+        //dd($protocolo->all());
+
         $investigacion_g_protprod->delete();
         Toastr::success('Producto eliminado correctamente','Exito');
 
-        return redirect('investigacion-g-protocolo')->with(["open_modal_protprod"=>$investigacion_g_protprod->id_protocolo]);
-
+        return redirect()->back()->with(["open_modal_protprod"=>$protocolo->id_protocolo,"tipo_protocolo" => $protocolo->estado]);
+        //return redirect('investigacion-g-protocolo')->with(["open_modal_protprod"=>$investigacion_g_protprod->id_protocolo]);
     }
 }

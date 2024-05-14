@@ -131,7 +131,7 @@ class InvResumenController extends Controller
         ]);
 
         $protocolo = InvProtocolo::find($id);
-
+        //dd($protocolo->all());
         //dd($actividades = InvActividad::where('id_protocolo', $id)->get());
         //fecha inicio actividad > fecha fin de protocolo
 
@@ -142,7 +142,7 @@ class InvResumenController extends Controller
         dd($actividades = InvActividad::where('id_protocolo', $id)
         ->where('f_inicial', '>', $protocolo->f_fin)
         ->get());
-*/
+        */
 
         if($request->dictamen == 5)
         {
@@ -153,7 +153,7 @@ class InvResumenController extends Controller
         }
         else if($request->dictamen == 6)
         {
-            $protocolo->update(["f_fin"=>$protocolo->fecha_ampliacion,
+            $protocolo->update(["acuerdo"=>$request->acuerdo,
                 "estado"=> 5]);
             $productos = InvProtprod::where('id_protocolo', $id)
                 ->where('fecha','>', $protocolo->f_fin)
@@ -163,7 +163,8 @@ class InvResumenController extends Controller
                 ->delete();
         }
 
-        return redirect()->back();
+        return redirect()->back()->with(["tipo_protocolo" => $protocolo->estado]);
+        //return redirect()->back();
     }
 
 }
