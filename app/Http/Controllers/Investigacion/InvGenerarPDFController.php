@@ -107,21 +107,27 @@ class InvGenerarPDFController extends Controller
 
         //Protocolo datos
         foreach ($protocolos as $protocolo) {
-            $pdf->Cell(95, 8, utf8_decode('Responsable del proyecto: '), 'TL', 0, 'L');
-            $pdf->Cell(95, 8, utf8_decode('Titulo: '), 'TRL', 1, 'L');
+            $pdf->Cell(95, 6, utf8_decode('Responsable del proyecto: '), 'TL', 0, 'L');
+            $pdf->Cell(95, 6, utf8_decode('Titulo: '), 'TRL', 1, 'L');
 
             $pdf->Cell(95, 6, utf8_decode($protocolo->name), 'L', 0, 'L');
             $gety = $pdf->getY();
             $pdf->MultiCell(95, 6, utf8_decode($protocolo->titulo), 'LR', 'L');
+            $var = strlen($protocolo->titulo);
+            //dd($var);
             $set2 = $pdf->getY() - $gety;
             if ($pdf->getY() > $set2) {
                 $pdf->setXY(10, $gety);
                 $pdf->Cell(95, 12, utf8_decode(''), 'L', 0, 'L');
                 $pdf->Cell(95, 12, utf8_decode(''), 'LR', 1, 'L');
+                if($var > 128){
+                    $pdf->Cell(95, 12, utf8_decode(''), 'L', 0, 'L');
+                    $pdf->Cell(95, 12, utf8_decode(''), 'LR', 1, 'L');
+                }
             }
 
-            $pdf->Cell(95, 8, utf8_decode('Correo electrónico: ' . $protocolo->email), 'BL', 0, 'L');
-            $pdf->Cell(95, 8, utf8_decode('Linea de investigación: ' . $protocolo->clave_linea), 'BRL', 1, 'L');
+            $pdf->Cell(95, 6, utf8_decode('Correo electrónico: ' . $protocolo->email), 'BL', 0, 'L');
+            $pdf->Cell(95, 6, utf8_decode('Linea de investigación: ' . $protocolo->clave_linea), 'BRL', 1, 'L');
 
             $pdf->Cell(95, 8, utf8_decode('Clave de registro: '), 'L', 0, 'L');
             $pdf->Cell(95, 8, utf8_decode('Vigencia: '), 'LR', 1, 'L');
