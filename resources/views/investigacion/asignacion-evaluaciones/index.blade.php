@@ -429,14 +429,14 @@
                                         </tr>
                                         </thead>
                                         <tbody>
-                                        @foreach (['1', '2', '3', '4'] as $key)
-                                            <tr class="periodo" data-periodo="@if($key == '1') primer @elseif($key == '2') segundo @elseif($key == '3') tercer @endif">
-                                                @if(isset($informes[$key]))
-                                                    <td>{{ $informes[$key]->fecha_inicio }}</td>
-                                                    <td>{{ $informes[$key]->fecha_fin }}</td>
-                                                    <td>{{ $informes[$key]->observaciones }}</td>
+                                        @foreach (['1', '2', '3', '4'] as $periodo_num)
+                                            <tr class="periodo" data-periodo="@if($periodo_num == '1') primer @elseif($periodo_num == '2') segundo @elseif($periodo_num == '3') tercer @endif">
+                                                @if(isset($informes[$periodo_num]))
+                                                    <td>{{ $informes[$periodo_num]->fecha_inicio }}</td>
+                                                    <td>{{ $informes[$periodo_num]->fecha_fin }}</td>
+                                                    <td>{{ $informes[$periodo_num]->observaciones }}</td>
                                                 @else
-                                                    <td colspan="3" class="text-center">Informe Periodo {{ $key }}</td>
+                                                    <td colspan="3" class="text-center">Informe Periodo {{ $periodo_num }}</td>
                                                 @endif
                                             </tr>
                                         @endforeach
