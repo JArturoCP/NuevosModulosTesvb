@@ -52,7 +52,7 @@
 
                                 <span class="text-md mb-0 mr-3  text-secondary">{{$investigador->investigador ?(
                                     $investigador->investigador->user->informacionPersonal->horarioActual()?
-                                         $investigador->investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre
+                                         $investigador->investigador->user->informacionPersonal->horarioActual()->carrera
                                          :'Sin Horario Actual')
                                          : 'Sin Horario Actual'}}</span>
                             </div>

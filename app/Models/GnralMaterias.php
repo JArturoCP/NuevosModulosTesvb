@@ -16,7 +16,7 @@ class GnralMaterias extends Model
     protected $fillable = ['nombre', 'clave', 'hrs_practicas', 'hrs_teoria',
         'id_reticula', 'id_semestre', 'creditos', 'unidades', 'especial'];
 
-    protected function vista_docente($id_docente, $id_periodo)
+    public static function vista_docente($id_docente, $id_periodo)
     {
         $Vista_docente = GnralHorarios::join("gnral_personales", "gnral_horarios.id_personal", "gnral_personales.id_personal")
             ->join("gnral_periodo_carreras", "gnral_horarios.id_periodo_carrera", "gnral_periodo_carreras.id_periodo_carrera")
@@ -30,7 +30,7 @@ class GnralMaterias extends Model
 
     }
 
-    protected function materias_carrera($id_docente, $id_periodo)
+    public static function materias_carrera($id_docente, $id_periodo)
     {
         return GnralHorarios::join("gnral_personales", "gnral_horarios.id_personal", "gnral_personales.id_personal")
             ->join("gnral_periodo_carreras", "gnral_horarios.id_periodo_carrera", "gnral_periodo_carreras.id_periodo_carrera")
@@ -57,7 +57,7 @@ class GnralMaterias extends Model
             });
     }
 
-    protected function materias_docente($id_docente, $id_periodo,$id_carrera)
+    public static function materias_docente($id_docente, $id_periodo,$id_carrera)
     {
         //dd($id_docente."-".$id_periodo."-".$id_carrera);
         $materias_docente = GnralMaterias::join("gnral_reticulas", "gnral_materias.id_reticula", "gnral_reticulas.id_reticula")
