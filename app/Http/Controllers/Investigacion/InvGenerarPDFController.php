@@ -112,7 +112,10 @@ class InvGenerarPDFController extends Controller
 
             $pdf->Cell(95, 6, utf8_decode($protocolo->name), 'L', 0, 'L');
             $gety = $pdf->getY();
+
+            //$pdf->MultiCell(95, 6, iconv('UTF-8','ISO-8859-1',$protocolo->titulo), 'LR', 'L');
             $pdf->MultiCell(95, 6, utf8_decode($protocolo->titulo), 'LR', 'L');
+
             $var = strlen($protocolo->titulo);
             //dd($var);
             $set2 = $pdf->getY() - $gety;
@@ -120,7 +123,7 @@ class InvGenerarPDFController extends Controller
                 $pdf->setXY(10, $gety);
                 $pdf->Cell(95, 12, utf8_decode(''), 'L', 0, 'L');
                 $pdf->Cell(95, 12, utf8_decode(''), 'LR', 1, 'L');
-                if($var > 128){
+                if($var > 131){
                     $pdf->Cell(95, 12, utf8_decode(''), 'L', 0, 'L');
                     $pdf->Cell(95, 12, utf8_decode(''), 'LR', 1, 'L');
                 }
@@ -309,6 +312,12 @@ class InvGenerarPDFController extends Controller
             ->select('inv_resultados.descripcion_r', 'inv_asigna_informes.comentario')
             ->get();
 
+        $datos_informe = InvInforme::join("inv_tipo_informes", "inv_informes.id_tipo_informe", "=", "inv_tipo_informes.id_tipo_informe")
+            ->join("inv_asigna_informes", "inv_informes.id_informe",  "=", "inv_asigna_informes.id_informe")
+            ->where("inv_asigna_informes.id_asigna_informes", $id)
+            ->select("inv_informes.*", "inv_tipo_informes.descripcion")
+            ->get();
+
         $fechaEvaluacion = InvAsignaInforme::where('id_asigna_informes', $id)->value('created_at');
         $fechaEvaluacion = date('Y-m-d', strtotime($fechaEvaluacion));
 
@@ -378,7 +387,10 @@ class InvGenerarPDFController extends Controller
 
         $pdf->Ln(2);
         $pdf->Cell(40, 5, 'Periodo a evaluar:', 0, 0, 'L');
-        $pdf->Cell(63, 5, utf8_decode($periodoEvaluacion), 0, 1, 'L');
+        foreach ($datos_informe as $dato_informe)
+        {
+            $pdf->Cell(50, 5, utf8_decode('De ' . \Carbon\Carbon::parse($dato_informe->periodo_inicio)->format('d-m-Y') . ' Hasta ' . \Carbon\Carbon::parse($dato_informe->periodo_fin)->format('d-m-Y')), 0, 1, 'L');
+        }
 
         $pdf->Ln(2);
         $pdf->Cell(40, 5, utf8_decode('Fecha de evaluación:'), 0, 0, 'L');
