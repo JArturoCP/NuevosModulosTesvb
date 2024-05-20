@@ -30,6 +30,10 @@
         {
             width: 255px;
         }
+        .th-sm
+        {
+            width: 2px; /* Puedes ajustar el valor según tus necesidades */
+        }
 
 
     </style>
@@ -59,12 +63,13 @@
                     <p>
 
                     </p>
-                    <div class="text-md  text-primary mb-1">Metas:</div>
+                    <div class="text-md  text-primary mt-4">Metas:</div>
                     @if(isset($descripcionPE) && count($descripcionPE) > 0)
                         <div class="table-responsive">
                             <table class="table table-bordered  mt-3">
                                 <thead>
                                 <tr>
+                                    <th class="bg-secondary text-white">#</th>
                                     <th  class="bg-secondary text-white">Descripción de Metas</th>
                                     <th  class="bg-secondary text-white">Cantidad programada</th>
                                     <th  class="bg-secondary text-white">Cantidad lograda</th>
@@ -72,8 +77,12 @@
                                 </tr>
                                 </thead>
                                 <tbody>
+                                @php
+                                    $contador = 1;
+                                @endphp
                                 @foreach($descripcionPE as $meta)
                                     <tr>
+                                        <td>{{ $contador++ }}</td>
                                         <td>{{ $meta->descripcion_pe }}</td>
                                         <td>1</td>
                                         <td>{{ $meta->cantidad_lograda }}</td>
@@ -92,12 +101,17 @@
                             <table class="table table-bordered mt-3">
                                 <thead>
                                 <tr>
+                                    <th class="bg-secondary text-white th-sm">#</th>
                                     <th class="bg-secondary text-white">Evidencia de Metas:</th>
                                 </tr>
                                 </thead>
                                 <tbody>
+                                @php
+                                    $contador = 1;
+                                @endphp
                                 @foreach($urls_protprod[$informes_todo->id_asigna_informes] as $url)
                                     <tr>
+                                        <td>{{ $contador++ }}</td>
                                         <td><a href="{{ $url }}" target="_blank"><b>Documento PDF</b></a></td>
                                     </tr>
                                 @endforeach
@@ -108,16 +122,15 @@
                         <p class="text-md text-primary mb-1">No hay documentos disponibles para este informe.</p>
                     @endif
 
-                    <p>
 
-                    </p>
 
-                    <div class="text-md  text-primary mb-1">Actividades:</div>
+                    <div class="text-md  text-primary mt-4">Actividades:</div>
                     @if(isset($actividades) && count($actividades) > 0)
                         <div class="table-responsive">
                             <table class="table table-bordered mt-3">
                                 <thead>
                                 <tr>
+                                    <th class="bg-secondary text-white">#</th>
                                     <th class="bg-secondary text-white">Descripción de Actividades</th>
                                     <th  class="bg-secondary text-white">Cantidad programada</th>
                                     <th class="bg-secondary text-white">Cantidad lograda</th>
@@ -125,8 +138,12 @@
                                 </tr>
                                 </thead>
                                 <tbody>
+                                @php
+                                    $contador = 1;
+                                @endphp
                                 @foreach($actividades as $actividad)
                                     <tr>
+                                        <td>{{$contador++}}</td>
                                         <td>{{ $actividad->actividad_descripcion }}</td>
                                         <td>1</td>
                                         <td>{{ $actividad->cantidad_lograda }}</td>
@@ -140,56 +157,38 @@
                         <p>No hay actividades registradas para este informe.</p>
                     @endif
 
-
-                    {{--@if(isset($descripcionPE))
-                        <ul>
-                            @foreach($descripcionPE as $deee)
-                            <li type="circle">{{ $deee->descripcion_pe}}</li>
-                            @endforeach
-                        </ul>
-                    @endif--}}
-
-
-                    {{--@if(isset($actividades) && count($actividades) > 0)
-                        <div class="table-responsive">
-                            <table class="table table-bordered  mt-3">
-                                <thead>
-                                <tr>
-                                    <th class="bg-secondary text-white">Descripción</th>
-                                    <th class="bg-secondary text-white">Cantidad lograda</th>
-                                    <th class="bg-secondary text-white">Justificación</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @foreach($actividades as $actividad)
-                                    <tr>
-                                        <td>{{ $actividad->actividad_descripcion }}</td>
-                                        <td>{{ $actividad->cantidad_lograda }}</td>
-                                        <td>{{ $actividad->justificacion }}</td>
-                                    </tr>
-                                @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    @else
-                        <p>No hay actividades registradas para este informe.</p>
-                    @endif--}}
-
-
                     @if(isset($urls[$informes_todo->id_asigna_informes]) && count($urls[$informes_todo->id_asigna_informes]) > 0)
                         <div class="table-responsive">
                             <table class="table table-bordered mt-3">
                                 <thead>
                                 <tr>
+                                    <th class="bg-secondary text-white">#</th>
                                     <th class="bg-secondary text-white">Evidencia de Actividades:</th>
+                                    <th class="bg-secondary text-white">Lista de Actividades:</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($urls[$informes_todo->id_asigna_informes] as $url)
+                                @php
+                                    $contador = 1;
+                                @endphp
+                                @foreach($urls[$informes_todo->id_asigna_informes] as $key => $url)
                                     <tr>
+                                        <td>{{ $contador++ }}</td>
                                         <td><a href="{{ $url }}" target="_blank"><b>Documento PDF</b></a></td>
+                                        @if(isset($listas[$key]))
+                                            <td>{{ $listas[$key]->etiqueta }}</td>
+                                        @else
+                                            <td></td>
+                                        @endif
                                     </tr>
                                 @endforeach
+                                @for($i = count($urls[$informes_todo->id_asigna_informes]); $i < count($listas); $i++)
+                                    <tr>
+                                        <td>{{ $contador++ }}</td>
+                                        <td></td>
+                                        <td>{{ $listas[$i]->etiqueta }}</td>
+                                    </tr>
+                                @endfor
                                 </tbody>
                             </table>
                         </div>
@@ -229,9 +228,9 @@
                     @endif
 
 
-                        <div class="alert alert-info" role="alert">
-                            Aviso: Todos los campos del formulario deben ser contestados
-                        </div>
+                    <div class="alert alert-info" role="alert">
+                        Aviso: Todos los campos del formulario deben ser contestados
+                    </div>
 
                     <form method="POST" action="{{ route('seguimiento-protocolo.store') }}">
                         @csrf
@@ -254,11 +253,11 @@
                                         <td>{{ $pregunta->descripcion }}</td>
                                         <td>
                                             <div class="form-check">
-                                                <input class="form-check-input" type="radio" name="evidencia_cronograma[{{ $pregunta->id_pregunta }}]" value="10" id="si_{{ $pregunta->id_pregunta }}" {{ old('evidencia_cronograma.'.$pregunta->id_pregunta) == 10 ? 'checked' : '' }}>
+                                                <input class="form-check-input" type="radio" name="evidencia_cronograma[{{ $pregunta->id_pregunta }}]" value="10" id="si_{{ $pregunta->id_pregunta }}" {{ old('evidencia_cronograma.'.$pregunta->id_pregunta) == 10 ? 'checked' : '' }} required>
                                                 <label class="form-check-label" for="si_{{ $pregunta->id_pregunta }}">Sí</label>
                                             </div>
                                             <div class="form-check">
-                                                <input class="form-check-input" type="radio" name="evidencia_cronograma[{{ $pregunta->id_pregunta }}]" value="11" id="no_{{ $pregunta->id_pregunta }}" {{ old('evidencia_cronograma.'.$pregunta->id_pregunta) == 11 ? 'checked' : '' }}>
+                                                <input class="form-check-input" type="radio" name="evidencia_cronograma[{{ $pregunta->id_pregunta }}]" value="11" id="no_{{ $pregunta->id_pregunta }}" {{ old('evidencia_cronograma.'.$pregunta->id_pregunta) == 11 ? 'checked' : '' }} required>
                                                 <label class="form-check-label" for="no_{{ $pregunta->id_pregunta }}">No</label>
                                             </div>
                                         </td>
@@ -319,6 +318,42 @@
             </div>
         </div>
     </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Verificar si el mensaje "No hay metas registradas para este informe" está presente
+            var paragraphs = document.querySelectorAll('p');
+            var noMetasMensajePresente = Array.from(paragraphs).some(p => p.textContent.includes("No hay metas registradas para este informe"));
+
+            // Si el mensaje está presente
+            if (noMetasMensajePresente) {
+                // Buscar la fila de la pregunta específica "¿Se cumplen las metas planteadas?"
+                var preguntaFila = Array.from(document.querySelectorAll('tr')).find(tr => tr.textContent.includes("¿Se cumplen las metas planteadas?"));
+
+                if (preguntaFila) {
+                    // Buscar todos los botones "Sí" y "No" dentro de la fila de la pregunta específica
+                    var botonesSi = preguntaFila.querySelectorAll('input[type="radio"][value="10"]');
+                    var botonesNo = preguntaFila.querySelectorAll('input[type="radio"][value="11"]');
+
+                    // Verificar si hay al menos un botón "Sí" y "No"
+                    if (botonesSi.length > 0 && botonesNo.length > 0) {
+                        // Activar el botón "Sí"
+                        botonesSi[0].checked = true;
+                        // Desactivar el botón "No"
+                        botonesNo[0].disabled = true;
+                    }
+
+                    // Buscar el campo de texto dentro de la fila de la pregunta específica
+                    var textarea = preguntaFila.querySelector('textarea[name^="valores"]');
+
+                    // Establecer el mensaje en el campo de texto y hacerlo no editable
+                    if (textarea) {
+                        textarea.value = "No hay metas planeadas para este periodo.";
+                        textarea.readOnly = true;
+                    }
+                }
+            }
+        });
+    </script>
 
 
 @endsection
