@@ -27,6 +27,9 @@
                         <option value="0">Solicitar aprobación para nuevo producto</option>
                     </select>
 
+                    @if($errors->has('id_productose'))
+                        <span class="text-danger">Seleccione un producto esperado</span>
+                    @endif
 
 
                     <div id="contentActividad{{$protocolo->id_protocolo}}"  style="display: none">
@@ -51,7 +54,7 @@
                     </div>
 
                     @if($errors->has('monto_solicitado'))
-                        <span class="text-danger">Ingresa el monto y que sea numerico</span>
+                        <span class="text-danger">Ingresa el monto y que sea numérico (en caso de no requerir monto, colocar 0)</span>
                     @endif
 
                     <div class="col-12 mt-1">
