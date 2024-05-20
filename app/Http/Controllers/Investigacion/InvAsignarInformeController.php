@@ -623,8 +623,8 @@ class InvAsignarInformeController extends Controller
         $informe = InvInforme::find($request->id_informe);
         $investigadorResponsable = $informe->protocolo->investigadorResponsable->user->gnralPersonal->nombre;
 
-        $investigadorCarrera1 = $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->carrera;
-        $investigadorCarrera2 = $comite->investigador->user->informacionPersonal->horarioActual()->carrera;
+        //$investigadorCarrera1 = $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->carrera;
+        //$investigadorCarrera2 = $comite->investigador->user->informacionPersonal->horarioActual()->carrera;
 
 
         if ($investigadorAsignado === $investigadorResponsable) {
@@ -742,9 +742,24 @@ class InvAsignarInformeController extends Controller
 
         if ($informeId) {
             $informe = InvInforme::find($informeId);
+            $seguimiento_act = InvSeguimientoAct::join('inv_informes','inv_seguimiento_act.id_informe','=','inv_informes.id_informe')
+                ->where('inv_informes.id_informe',$informeId)
+                ->get();
+            //dd($seguimiento_act->all());
+
+            $seguimiento_met  = InvSeguimientoMeta::join('inv_informes','inv_seguimiento_metas.id_informe','=','inv_informes.id_informe')
+                ->where('inv_informes.id_informe',$informeId)
+                ->get();
 
             if ($informe) {
-                $informe->delete();
+                $informe->forceDelete();
+                foreach ($seguimiento_act as $actividad) {
+                    $actividad->forceDelete();
+                }
+                foreach ($seguimiento_met as $meta) {
+                    $meta->forceDelete();
+                }
+
                 Toastr::success('Informe regresado correctamente', 'Éxito');
             } else {
                 Toastr::error('El informe no pudo ser encontrado', 'Error');

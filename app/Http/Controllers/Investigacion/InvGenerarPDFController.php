@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Controllers\PDF\PDF;
 use App\Http\Controllers\PDF\PDF116Controller;
 use App\Http\Controllers\PDF\PDF118Controller;
+use App\Models\GnralPersonal;
 use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\InvInforme;
 use App\Models\investigacion\InvProtocolo;
@@ -54,7 +55,6 @@ class InvGenerarPDFController extends Controller
             ->get();
         //dd($metas->all());
 
-
         $protocolos = InvInforme::join("inv_protocolos", "inv_informes.id_protocolo", "=", "inv_protocolos.id_protocolo")
             ->join("inv_investigadores", "inv_protocolos.id_investigador", "=", "inv_investigadores.id_investigador")
             ->join("users", "inv_investigadores.id_usuario", "=", "users.id")
@@ -70,6 +70,21 @@ class InvGenerarPDFController extends Controller
             ->where("inv_informes.id_informe",$id)
             ->select("inv_protocolos.*")
             ->get();
+
+        //Departamento de Investigación en Ciencia y Tecnología:
+        $depto = GnralPersonal::join('gnral_unidad_personal','gnral_personales.id_personal','=','gnral_unidad_personal.id_personal')
+            ->join('gnral_unidad_administrativa','gnral_unidad_personal.id_unidad_admin','=','gnral_unidad_administrativa.id_unidad_admin')
+            ->select('gnral_personales.nombre')
+            ->where('gnral_unidad_administrativa.nom_departamento','DEPARTAMENTO DE INVESTIGACIÓN EN CIENCIA Y TECNOLOGÍA')
+            ->first();
+        //dd($depto);
+        //Dirección Académica:
+        $direccion = GnralPersonal::join('gnral_unidad_personal','gnral_personales.id_personal','=','gnral_unidad_personal.id_personal')
+            ->join('gnral_unidad_administrativa','gnral_unidad_personal.id_unidad_admin','=','gnral_unidad_administrativa.id_unidad_admin')
+            ->select('gnral_personales.nombre')
+            ->where('gnral_unidad_administrativa.nom_departamento','DIRECCIÓN ACADÉMICA')
+            ->first();
+        //dd($direccion);
 
         //Titulo
         $pdf = new PDF116Controller('P', 'mm', 'A4');
@@ -109,6 +124,7 @@ class InvGenerarPDFController extends Controller
         foreach ($protocolos as $protocolo) {
             $pdf->Cell(95, 6, utf8_decode('Responsable del proyecto: '), 'TL', 0, 'L');
             $pdf->Cell(95, 6, utf8_decode('Titulo: '), 'TRL', 1, 'L');
+            $protocolo->name = ($protocolo->name) ?? 'SIN DATOS REGISTRADOS';
 
             $pdf->Cell(95, 6, utf8_decode($protocolo->name), 'L', 0, 'L');
             $gety = $pdf->getY();
@@ -231,9 +247,18 @@ class InvGenerarPDFController extends Controller
         $pdf->Cell(63.3, 25, utf8_decode(''), 'LR', 0, 'C');
         $pdf->Cell(63.3, 25, utf8_decode(''), 'R', 1, 'C');
 
-        $pdf->Cell(63.3, 5, utf8_decode('___________________'), 'L', 0, 'C');
-        $pdf->Cell(63.3, 5, utf8_decode('___________________'), 'LR', 0, 'C');
-        $pdf->Cell(63.3, 5, utf8_decode('___________________'), 'R', 1, 'C');
+        foreach ($protocolos as $protocolo) {
+            $protocolo->name = strtoupper($protocolo->name) ?? 'SIN DATOS REGISTRADOS';
+            $pdf->Cell(63.3, 5, utf8_decode($protocolo->name), 'L', 0, 'C');
+        }
+        $depto->nombre = $depto->nombre ?? 'SIN DATOS REGISTRADOS';
+        $pdf->Cell(63.3, 5, utf8_decode($depto->nombre), 'LR', 0, 'C');
+        $direccion->nombre = $direccion->nombre ?? 'SIN DATOS REGISTRADOS';
+        $pdf->Cell(63.3, 5, utf8_decode($direccion->nombre), 'R', 1, 'C');
+
+        $pdf->Cell(63.3, 3, utf8_decode('___________________'), 'L', 0, 'C');
+        $pdf->Cell(63.3, 3, utf8_decode('___________________'), 'LR', 0, 'C');
+        $pdf->Cell(63.3, 3, utf8_decode('___________________'), 'R', 1, 'C');
 
         $pdf->Cell(63.3, 8, utf8_decode('Nombre y firma'), 'LBR', 0, 'C');
         $pdf->Cell(63.3, 8, utf8_decode('Nombre y firma'), 'B', 0, 'C');
@@ -268,8 +293,8 @@ class InvGenerarPDFController extends Controller
             }
         }
 
-        $pdf->Cell(95, 5, utf8_decode('___________________'), 'L', 0, 'C');
-        $pdf->Cell(95, 5, utf8_decode('___________________'), 'RL', 1, 'C');
+        $pdf->Cell(95, 3, utf8_decode('___________________'), 'L', 0, 'C');
+        $pdf->Cell(95, 3, utf8_decode('___________________'), 'RL', 1, 'C');
 
         $pdf->Cell(95, 5, utf8_decode('Nombre y firma'), 'LBR', 0, 'C');
         $pdf->Cell(95, 5, utf8_decode('Nombre y firma'), 'BRL', 1, 'C');
@@ -374,7 +399,7 @@ class InvGenerarPDFController extends Controller
         //$pdf->SetFontSize(8);
         $pdf->Cell(40, 5, utf8_decode('Título del proyecto:'), 0, 0, 'L');
         foreach ($tituloProtocolo as $titulo) {
-            $pdf->Cell(50, 5, utf8_decode($titulo->titulo), 0, 1, 'L');
+            $pdf->MultiCell(140, 5, utf8_decode($titulo->titulo), 0, 'L');
         }
 
         $pdf->Ln(2);
@@ -494,8 +519,9 @@ class InvGenerarPDFController extends Controller
             ->join("inv_actividades","inv_seguimiento_act.id_actividad","=","inv_actividades.id_actividad")
             ->where("inv_informes.id_informe",$id)
             ->select("inv_informes.id_informe","inv_seguimiento_act.id_seguimiento_act","inv_actividades.id_actividad"
-                ,"inv_actividades.descripcion","inv_actividades.etiqueta","inv_seguimiento_act.cantidad_lograda")
+                ,"inv_actividades.descripcion","inv_actividades.etiqueta","inv_seguimiento_act.cantidad_lograda","inv_seguimiento_act.justificacion")
             ->get();
+        //dd($actividades->all());
 
         $metas=InvInforme::join("inv_seguimiento_metas","inv_informes.id_informe","=","inv_seguimiento_metas.id_informe")
             ->join("inv_protprod","inv_seguimiento_metas.id_protprod","=","inv_protprod.id_protprod")
@@ -516,7 +542,7 @@ class InvGenerarPDFController extends Controller
                 ,"inv_protocolos.titulo","inv_lineas.clave_linea")
             ->get();
 
-        $inv_colaboradores=InvInforme::join("inv_protocolos","inv_informes.id_protocolo","=","inv_protocolos.id_protocolo")
+        /*$inv_colaboradores=InvInforme::join("inv_protocolos","inv_informes.id_protocolo","=","inv_protocolos.id_protocolo")
             ->join("inv_colaboradores","inv_protocolos.id_protocolo","=","inv_colaboradores.id_protocolo")
             ->join("inv_investigadores","inv_colaboradores.id_investigador","=","inv_investigadores.id_investigador")
             ->join("users","inv_investigadores.id_usuario","=","users.id")
@@ -527,14 +553,14 @@ class InvGenerarPDFController extends Controller
             ->join("inv_investigador_estudiante","inv_protocolos.id_protocolo","=","inv_investigador_estudiante.id_protocolo")
             ->join("users","inv_investigador_estudiante.id_usuario","=","users.id")
             ->where("inv_informes.id_informe",$id)
-            ->get();
+            ->get();*/
         //dd($datos_informe->all());
 
         //Titulo
         $pdf = new PDF116Controller('P','mm','A4');
         //$pdf = new PDF116('P','mm','A4');
         $pdf->AddPage();
-        $pdf->SetFont('Arial', 'B', 9);
+        $pdf->SetFont('Arial', '', 9);
 
         //El ancho mide 190
         //El alto mide 270 maso
@@ -543,9 +569,11 @@ class InvGenerarPDFController extends Controller
         //Institución
         $pdf->Ln(6);
         $pdf->Cell(0, 8, utf8_decode('INFORME TÉCNICO TRIMESTRAL'), 0, 1, 'C');
+
+        $pdf->SetFont('Arial', 'B', 9);
         $pdf->Ln(4);
         foreach ($protocolos as $protocolo) {
-            $pdf->Cell(0, 8, utf8_decode(strtoupper($protocolo->titulo)), 0, 1, 'C');
+            $pdf->MultiCell(0, 8, strtoupper(utf8_decode($protocolo->titulo)), 0, "C");
         }
         $pdf->SetFont('Arial', '', 7.5);
         $pdf->SetFillColor(163,163,163);
@@ -565,37 +593,41 @@ class InvGenerarPDFController extends Controller
         //Metas datos
 
         if ($metas->isEmpty()) {
-            $pdf->Cell(190, 8, utf8_decode('Sin metas registradas en este periodo'), 0, 1, 'C');
+            $pdf->Cell(190, 8, utf8_decode('Sin metas registradas en este periodo'), 0, 1, 0);
         }
         else{
             $pdf->Ln(3);
+            $cont = 1;
             foreach ($metas as $meta) {
-                $meta->descripcion_pe = str_replace(array("\r", "\n"), '', $meta->descripcion_pe);
+                $meta->descripcion_pe = str_replace(array("\r", "\n"), '',$cont.' '.$meta->descripcion_pe);
                 $meta->justificacion= str_replace(array("\r", "\n"), '', $meta->justificacion);
                 $pdf->SetFont('Arial', 'B', 8);
-                $pdf->MultiCell(0, 7, utf8_decode($meta->descripcion_pe), 0, 1);
+                $pdf->MultiCell(0, 7, utf8_decode($meta->descripcion_pe), 0, 'J');
                 $pdf->SetY($pdf->gety());
                 $pdf->SetFont('Arial', '', 7.5);
-                $pdf->MultiCell(0, 7, utf8_decode($meta->justificacion),0, 1);
+                $pdf->MultiCell(0, 7, utf8_decode($meta->justificacion),0, 'J');
                 $pdf->SetY($pdf->gety());
+                $cont ++;
             }
         }
 
         $pdf->Ln(3);
         $pdf->SetFont('Arial', 'B', 8);
-        $pdf->Cell(0, 8, utf8_decode('Actividades'), 0, 1, 'C');
+        $pdf->Cell(0, 8, utf8_decode('ACTIVIDADES'), 0, 1, 'C');
 
         //Actividades datos
         $pdf->Ln(3);
+        $cont1 = 1;
             foreach ($actividades as $act) {
                 $act->descripcion = str_replace(array("\r", "\n"), '', $act->descripcion); // Quitar saltos de linea que contiene la cadena
-                $act->etiqueta= str_replace(array("\r", "\n"), '', $act->descripcion);
+                $act->justifiacion= str_replace(array("\r", "\n"), '', $act->justificacion);   //Justificación que está en inv_seguimiento_act
                 $pdf->SetFont('Arial', 'B', 8);
-                $pdf->MultiCell(0, 7, utf8_decode($act->descripcion), 0, 1,);
+                $pdf->MultiCell(0, 7, utf8_decode($cont1.' '.$act->descripcion), 0, 'J');
                 $pdf->SetY($pdf->gety());
                 $pdf->SetFont('Arial', '', 7.5);
-                $pdf->MultiCell(0, 7, utf8_decode($act->etiqueta), 0, 1);
+                $pdf->MultiCell(0, 7, utf8_decode($act->justifiacion), 0, 'J');
                 $pdf->SetY($pdf->gety());
+                $cont1 ++;
             }
         $pdf->Output();
         exit;

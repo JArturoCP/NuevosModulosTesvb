@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvActividad;
+use App\Models\investigacion\InvConvocatoria;
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvProtprod;
 use App\Models\investigacion\InvProyectoVinculacion;
@@ -17,30 +18,70 @@ class InvResumenController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
+        //dd($request->all());
+
         $protocolos = InvProtocolo::all();
         //dd($protocolos);
 
-        $protocolosAceptados = InvProtocolo::where('inv_protocolos.estado', 5)
-            ->where("f_fin",">=", now())
-            ->get(['inv_protocolos.*']);
+        if(empty($request->convocatorias)) {
+            $protocolosAceptados = InvProtocolo::where('inv_protocolos.estado', 5)
+                ->where("f_fin", ">=", now())
+                ->get(['inv_protocolos.*']);
+        }
+        else
+        {
+            $protocolosAceptados = InvProtocolo::where('inv_protocolos.estado', 5)
+                ->where("f_fin",">=", now())
+                ->where('id_convocatoria',$request->convocatorias)
+                ->get(['inv_protocolos.*']);
+        }
 
+        if(empty($request->convocatorias)) {
+            $protocolosRechazados = InvProtocolo::where('inv_protocolos.estado', 6)
+                ->where("f_fin", ">=", now())
+                ->get(['inv_protocolos.*']);
+        }
+        else
+        {
+            $protocolosRechazados = InvProtocolo::where('inv_protocolos.estado', 6)
+                ->where("f_fin",">=", now())
+                ->where('id_convocatoria',$request->convocatorias)
+                ->get(['inv_protocolos.*']);
+        }
 
-        $protocolosRechazados = InvProtocolo::where('inv_protocolos.estado', 6)
-            ->where("f_fin",">=", now())
-            ->get(['inv_protocolos.*']);
+        if(empty($request->convocatorias)) {
+            $protocolosAceptadosconCambios = InvProtocolo::where('inv_protocolos.estado', 7)
+                ->where("f_fin",">=", now())
+                ->get(['inv_protocolos.*']);
+        }
+        else
+        {
+            $protocolosAceptadosconCambios = InvProtocolo::where('inv_protocolos.estado', 7)
+                ->where("f_fin",">=", now())
+                ->where('id_convocatoria',$request->convocatorias)
+                ->get(['inv_protocolos.*']);
+        }
 
+        if(empty($request->convocatorias)) {
+            $protocolosExtension = InvProtocolo::where('inv_protocolos.estado', 15)
+                ->get(['inv_protocolos.*']);
+        }
+        else
+        {
+            $protocolosExtension = InvProtocolo::where('inv_protocolos.estado', 15)
+                ->where("f_fin",">=", now())
+                ->where('id_convocatoria',$request->convocatorias)
+                ->get(['inv_protocolos.*']);
+        }
 
-        $protocolosAceptadosconCambios = InvProtocolo::where('inv_protocolos.estado', 7)
-            ->where("f_fin",">=", now())
-            ->get(['inv_protocolos.*']);
-
-        $protocolosExtension = InvProtocolo::where('inv_protocolos.estado', 15)
-            ->get(['inv_protocolos.*']);
         //dd($protocolosAceptados);
 
         $instituciones=InvProyectoVinculacion::whereNotNull("convenio")->get();
+
+        $convocatorias = InvConvocatoria::all();
+        //dd($convocatorias->all());
 
         return view("investigacion.resumen.index",
             [   'protocolos' => $protocolos,
@@ -48,6 +89,7 @@ class InvResumenController extends Controller
                 'protocolosAceptados'=>$protocolosAceptados,
                 'protocolosRechazados'=>$protocolosRechazados,
                 'protocolosAceptadosconCambios'=>$protocolosAceptadosconCambios,
+                'convocatorias'=>$convocatorias,
                 'protocolosExtension'=>$protocolosExtension,]);
     }
 

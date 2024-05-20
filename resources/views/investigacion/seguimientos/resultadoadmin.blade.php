@@ -21,9 +21,9 @@
             <table id="table-aspectos" class="table table-striped table-bordered">
                 <thead>
                     <tr>
-                        <th>Protocolo</th>
-                        <th>Responsable</th>
-                        <th>Detalles</th>
+                        <th style="width: 70%">Protocolo</th>
+                        <th style="width: 20%">Responsable</th>
+                        <th style="width: 10%">Detalles</th>
                     </tr>
                 </thead>
                 <tbody>

@@ -144,6 +144,7 @@ class InvSeguimientoController extends Controller
                 ->join('inv_actividades', 'inv_seguimiento_act.id_actividad', '=', 'inv_actividades.id_actividad')
                 ->join('inv_asigna_informes', 'inv_seguimiento_act.id_informe', '=', 'inv_asigna_informes.id_informe')
                 ->where('inv_asigna_informes.id_asigna_informes', $informes_todo->id_asigna_informes)
+                //->whereNull('inv_seguimiento_act.deleted_at') //si tiene un borrado suave se quitara de la tabla (no se mostrara en la tabla)
                 ->whereRaw("inv_actividades.f_final >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
                 ->whereRaw("inv_actividades.f_final <= curdate()")
                 ->pluck('documento')
@@ -168,6 +169,7 @@ class InvSeguimientoController extends Controller
                 ->join('inv_protprod', 'inv_seguimiento_metas.id_protprod', '=', 'inv_protprod.id_protprod')
                 ->join('inv_asigna_informes', 'inv_seguimiento_metas.id_informe', '=', "inv_asigna_informes.id_informe")
                 ->where('inv_asigna_informes.id_asigna_informes', $informes_todo->id_asigna_informes)
+                //->whereNull('inv_seguimiento_metas.deleted_at') //si tiene un borrado suave se quitara de la tabla (no se mostrara en la tabla)
                 ->where(function ($query) use ($informes_todo) {
                     $query->whereRaw("inv_protprod.fecha >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
                         ->whereRaw("inv_protprod.fecha <= curdate()");
