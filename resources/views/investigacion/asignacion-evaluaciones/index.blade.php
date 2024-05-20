@@ -436,7 +436,7 @@
                                                     <td>{{ $informes[$periodo_num]->fecha_fin }}</td>
                                                     <td>{{ $informes[$periodo_num]->observaciones }}</td>
                                                 @else
-                                                    <td colspan="3" class="text-center">Informe Periodo {{ $periodo_num }}</td>
+                                                    <td style="background-color: #e9e9e9" colspan="3" class="text-center">Informe Periodo {{ $periodo_num }}</td>
                                                 @endif
                                             </tr>
                                         @endforeach
