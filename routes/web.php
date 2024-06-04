@@ -88,7 +88,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     //RUTAS PROTOCOLOS INVESTIGACION
 
   //  Route::resource('plan-producto', App\Http\Controllers\PlanProductoController::class);
-    Route::resource('plan-subtemas', App\Http\Controllers\PlanSubtemaController::class);
+    Route::resource('plan-subtemas', PlanSubtemaController::class);
     //   Route::resource('plan-estrategias', App\Http\Controllers\PlanEstrategiaController::class);
 // Route::resource('informes',App\Http\Controllers\InformeController::class);
 
@@ -180,6 +180,5 @@ Route::group(['middleware' => ['web','auth']], function () {
     //Route::get('investigacion/seguimientos/resultado', 'Investigacion\InvResultadoInformeController@index')->name('investigacion.seguimientos.resultado');
 
 });
-
 
 

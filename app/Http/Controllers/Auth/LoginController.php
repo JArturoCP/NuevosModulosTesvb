@@ -86,12 +86,12 @@ class LoginController extends Controller
             $this->createSessions();
             return $this->sendLoginResponse($request);
         }
-       // dd("ok");
+        // dd("ok");
 
         // If the login attempt was unsuccessful we will increment the number of attempts
         // to login and redirect the user back to the login form. Of course, when this
         // user surpasses their maximum number of attempts they will get locked out.
-      //  dd($this->incrementLoginAttempts($request));
+        //  dd($this->incrementLoginAttempts($request));
 
         return $this->sendFailedLoginResponse($request);
     }
@@ -111,8 +111,8 @@ class LoginController extends Controller
         $docente = GnralPersonal::where('tipo_usuario',$user->id)->first();
 
 
-            if ($docente == null)
-                abort(404, 'Not found');
+        if ($docente == null)
+            abort(404, 'Not found');
 
         $idCarrera = Gnra_Jefes_Periodos::where('id_periodo', $this->verificarPeriodo())
             ->where('id_personal', $docente->id_personal)
@@ -125,7 +125,7 @@ class LoginController extends Controller
             ->get();
 
 
-
+        //dd($docente->id_personal);
         session(['id_docente' =>$docente->id_personal,
             'id_periodo'=> $this->verificarPeriodo(),
             'id_carrera'=>$idCarrera,

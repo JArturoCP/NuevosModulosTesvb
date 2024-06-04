@@ -24,17 +24,19 @@ class UsuarioController extends Controller
 
     public function index(Request $request)
     {
-        //Sin paginación
-        /* $usuarios = User::all();
-        return view('usuarios.index',compact('usuarios')); */
+        $busqueda = $request->get('busqueda');
+        $usuarios = User::when($busqueda, function ($query, $busqueda) {
+            return $query->where('name', 'like', "%$busqueda%")
+                ->orWhere('email', 'like', "%$busqueda%");
+        })->paginate(5);
 
+        if ($request->ajax()) {
+            return view('usuarios.partials.table', compact('usuarios', 'busqueda'))->render();
+        }
 
-        //$usuarios = User::paginate(5);
-        $usuarios = User::all();
-        return view('usuarios.TableUsuarios',compact('usuarios'));
-
-        //al usar esta paginacion, recordar poner en el el index.blade.php este codigo  {!! $usuarios->links() !!}
+        return view('usuarios.TableUsuarios', compact('usuarios', 'busqueda'));
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -60,7 +62,7 @@ class UsuarioController extends Controller
             'name',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|same:confirm-password',
-            'roles' 
+            'roles'
         ]);
 
         $input = $request->all();

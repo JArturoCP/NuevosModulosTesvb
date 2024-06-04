@@ -160,6 +160,7 @@
                                 <tr>
                                     <th>Temas</th>
                                     <th></th>
+
                                     <th>
                                         <a type="button" href="{{route('createSubtema', $subtema[0]->id_unidad)}}"  class="btn btn-info btn-icon-split" style="float:right">
                                             <div data-toggle="tooltip" title="Agregar Subtema">
@@ -168,7 +169,8 @@
                                                  </span>
                                             </div>
                                         </a>
-                                        @include("plan-subtemas.create")
+
+
                                     </th>
                                 </tr>
                                 </thead>
@@ -213,7 +215,7 @@
 @include("crear_datos.carga_pdf")
 @include("crear_datos.crear_unidad")
 @include("plan-subtemas.edit")
-
+@include("plan-subtemas.create")
 @include("plan-unidades.edit")
 @include("crear_datos.ver-pdf")
 @include("crear_datos.crear_subtema")
