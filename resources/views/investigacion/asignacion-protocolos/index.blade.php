@@ -154,7 +154,7 @@
                                    Evaluador
                                 </td>
                                 <td>
-                                {{$protocolo->getEvaluador()->getInvestigador->investigador->user->gnralPersonal->nombre}}
+                                {{$protocolo->getEvaluador()->getInvestigador->investigador->user->gnralPersonal->nombre ?? ''}}
                                 </td>
                                 {{--
                                     @if ($protocolo->asignacionEvaluacion == true)
@@ -173,7 +173,7 @@
 
                             <tr>Protocolos Asignados
                                 <td>Numero de Protocolos</td>
-                                <td>{{$protocolo->getEvaluador()->countProtocolos()}}</td>
+                                <td>{{$protocolo->getEvaluador()?$protocolo->getEvaluador()->countProtocolos():''}}</td>
                             </tr>
 
                             </tbody>
@@ -193,7 +193,7 @@
     <script type="text/javascript">
         var datasrcInvestigador = [
             @foreach($investigadores as $investigador)
-                {label: '{{$investigador->investigador->user->name ?? 'Sin registros'}} - {{$investigador->investigador->user->informacionPersonal->horarioActual() ?$investigador->investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre : 'Sin registros'}}', value: {{$investigador->id_investigador}}},
+                {label: '{{$investigador->investigador->user->name ?? 'Sin registros'}} - {{$investigador->investigador->user->informacionPersonal->horarioActual() ?$investigador->investigador->user->informacionPersonal->horarioActual()->carrera : 'Sin registros'}}', value: {{$investigador->id_investigador}}},
             @endforeach
         ];
 

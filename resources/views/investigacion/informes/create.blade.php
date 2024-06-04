@@ -59,6 +59,13 @@
                         $statusEdit = true;
                     @endphp
                 </div>
+                <div class="row mt-1">
+                    <div class="col">
+                        <div class="alert alert-danger">
+                            Aviso: Si realizará alguna modificación a los colaboradores del proyecto, hagalo antes de iniciar con la captura del informe.
+                        </div>
+                    </div>
+                </div>
                 {{--Sección para modificar alumnos--}}
                 @include("investigacion.protocolos.investigadores")
             </div>
@@ -110,7 +117,7 @@
                                 </ul>
                                 <ul>
                                     @foreach ($errors->get('doc_metas.*') as $error)
-                                        <li>Asegurate de subir los archivos en formato pdf</li>
+                                        <li>Asegurate de que el archivo no sea mayor a 3Mb</li>
                                     @endforeach
                                 </ul>
                             </div>
@@ -196,7 +203,7 @@
                                 </ul>
                                 <ul>
                                     @foreach ($errors->get('doc_act.*') as $error)
-                                        <li>Asegurate de subir los archivos en formato pdf</li>
+                                        <li>Asegurate de que el archivo no sea mayor a 3Mb</li>
                                     @endforeach
                                 </ul>
                             </div>

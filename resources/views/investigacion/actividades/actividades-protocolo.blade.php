@@ -34,13 +34,17 @@
         <li class="breadcrumb-item active" aria-current="page">Actividades</li>
     </ol>
 </nav>
+
 <div class="row content-wrapper">
 @foreach ($actividades_por_mes as $mes)
 
     <div class="p-1 col-md-4">
-        <div class="card col-lg-12 card-user border-bottom-primary" >
-            <div  class="card-body" title="{{$mes['mes']}}">
-
+        @if($protocolo->f_fin < $mes['f_inicio'])
+            <div class="card col-lg-12 card-user border-bottom-success"> {{--succes--}}
+        @else
+            <div class="card col-lg-12 card-user border-bottom-primary">
+        @endif
+                <div  class="card-body" title="{{$mes['mes']}}">
                 <div class="text-xs font-weight-bold text-gray-800 text-uppercase mb-1">Mes
                 </div>
                 <div class="row no-gutters align-items-center">
@@ -82,7 +86,8 @@
             @endif
             @if($protocolo->asignacionEvaluacion == null)
                 <div class="justify-content-end row m-2">
-                    @php $statusEdit=$protocolo->estado==1||$protocolo->estado==8?true:false @endphp
+                    @php $statusEdit=$protocolo->estado==1||$protocolo->estado==8?true:( $protocolo->estado == 14 && $mes["f_inicio"] > $protocolo->f_fin?true:false) @endphp
+
                     @if($statusEdit)
                     <button type="button"  data-toggle="modal" data-target="#modal-actividad-{{$mes['mes']}}" class="btn btn-warning btn-rounded btn-icon mr-5">
                         <i class="fas fa-plus-circle"></i> Agregar Actividades

@@ -11,6 +11,7 @@ class Plan_Pase_Cal extends Model
 
     protected $fillable = ['f_inicio','f_final','id_periodo'];
     protected $primaryKey = 'id_pase';
+    protected $table = 'plan_pase_cal';
     public $incrementing = false;
 
     public function periodo()

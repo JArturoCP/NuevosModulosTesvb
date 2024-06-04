@@ -68,10 +68,19 @@ class InvSeguimientoController extends Controller
             'cumplimiento' => 'required',
             'comentarios_generales' => 'required',
         ]);
-        //dd($request->all());
-        $id_asigna = $request->actualizar_informe;
 
-        // Guardar los datos en la tabla inv_asigna_eva_inf
+        $respondidas = 0;
+        foreach ($request->evidencia_cronograma as $resultado) {
+            if ($resultado == 10 || $resultado == 11) {
+                $respondidas++;
+            }
+        }
+
+        if ($respondidas == 0) {
+            return redirect()->back()->withErrors(['evidencia_cronograma' => 'Debes responder al menos una pregunta con Sí o No.'])->withInput();
+        }
+
+        $id_asigna = $request->actualizar_informe;
         foreach ($request->evidencia_cronograma as $id_pregunta => $resultado) {
             InvAsignaEvaInf::create([
                 'id_asigna_informes' => $id_asigna,
@@ -81,7 +90,7 @@ class InvSeguimientoController extends Controller
             ]);
         }
 
-        // Actualizar los campos en la tabla inv_asigna_informes
+
         $inv_asigna_informes = InvAsignaInforme::find($id_asigna);
         $inv_asigna_informes->id_resultado = $request->cumplimiento;
         $inv_asigna_informes->comentario = $request->comentarios_generales;
@@ -89,12 +98,12 @@ class InvSeguimientoController extends Controller
 
         Toastr::success('Su formulario ha sido contestado exitosamente', 'Éxito');
         return redirect()->route('investigacion.asignacion-evaluaciones.evaluacion');
-
-
     }
 
 
-     /**
+
+
+    /**
      * Display the specified resource.
      *
      * @param  int  $id
@@ -112,6 +121,8 @@ class InvSeguimientoController extends Controller
         // Obtener metas y actividades relacionadas con el informe
         //$metas = $this->obtenerMetas($id);
         $actividades = $this->obtenerActividades($id);
+
+        $listas = $this->actividadesLista($id);
 
 
         // Obtener información del protocolo y el informe asignado
@@ -144,6 +155,7 @@ class InvSeguimientoController extends Controller
                 ->join('inv_actividades', 'inv_seguimiento_act.id_actividad', '=', 'inv_actividades.id_actividad')
                 ->join('inv_asigna_informes', 'inv_seguimiento_act.id_informe', '=', 'inv_asigna_informes.id_informe')
                 ->where('inv_asigna_informes.id_asigna_informes', $informes_todo->id_asigna_informes)
+                //->whereNull('inv_seguimiento_act.deleted_at') //si tiene un borrado suave se quitara de la tabla (no se mostrara en la tabla)
                 ->whereRaw("inv_actividades.f_final >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
                 ->whereRaw("inv_actividades.f_final <= curdate()")
                 ->pluck('documento')
@@ -168,6 +180,7 @@ class InvSeguimientoController extends Controller
                 ->join('inv_protprod', 'inv_seguimiento_metas.id_protprod', '=', 'inv_protprod.id_protprod')
                 ->join('inv_asigna_informes', 'inv_seguimiento_metas.id_informe', '=', "inv_asigna_informes.id_informe")
                 ->where('inv_asigna_informes.id_asigna_informes', $informes_todo->id_asigna_informes)
+                //->whereNull('inv_seguimiento_metas.deleted_at') //si tiene un borrado suave se quitara de la tabla (no se mostrara en la tabla)
                 ->where(function ($query) use ($informes_todo) {
                     $query->whereRaw("inv_protprod.fecha >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
                         ->whereRaw("inv_protprod.fecha <= curdate()");
@@ -187,7 +200,7 @@ class InvSeguimientoController extends Controller
         //dd($urls_protprod);
 
 
-        return view('investigacion.seguimientos.seguimiento', compact('asignacion', 'preguntas', 'informes_todo', 'actividades', 'descripcionPE', 'urls', 'urls_protprod'));
+        return view('investigacion.seguimientos.seguimiento', compact('asignacion', 'preguntas', 'informes_todo', 'actividades','listas' ,'descripcionPE', 'urls', 'urls_protprod'));
     }
 
 
@@ -204,6 +217,18 @@ class InvSeguimientoController extends Controller
             ->get();
     }
 
+    private function actividadesLista($id_asigna_informes)
+    {
+        return DB::table('inv_actividades')
+            ->select('inv_actividades.etiqueta')
+            ->join('inv_protocolos', 'inv_actividades.id_protocolo', '=', 'inv_protocolos.id_protocolo')
+            ->join('inv_informes', 'inv_protocolos.id_protocolo', '=', 'inv_informes.id_protocolo')
+            ->join('inv_asigna_informes', 'inv_informes.id_informe', '=', 'inv_asigna_informes.id_informe')
+            ->where('inv_asigna_informes.id_asigna_informes', $id_asigna_informes)
+            ->whereRaw('inv_actividades.f_final >= DATE_SUB(CURDATE(), INTERVAL 3 MONTH)')
+            ->whereRaw('inv_actividades.f_final <= CURDATE()')
+            ->get();
+    }
 
 
 

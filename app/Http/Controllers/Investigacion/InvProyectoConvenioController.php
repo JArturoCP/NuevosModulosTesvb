@@ -47,9 +47,12 @@ class InvProyectoConvenioController extends Controller
      */
     public function store(Request $request)
     {
+        //dd($request->all());
+
+
         $request->validate([
             'institucion'=>'required',
-            'convenio'=>'required',
+            'convenio'=>'required|file',
             'terminos'=>'required'
         ]);
         $documento = $request->file('convenio');

@@ -138,27 +138,18 @@
                                         <p><strong>Convocatoria:</strong> {{$informe->protocolo->convocatoria->fecha_inicio }} a {{$informe->protocolo->convocatoria->fecha_fin}}</p>
                                         <p><strong>Nombre de la Convocatoria:</strong> {{$informe->protocolo->convocatoria->observaciones }}</p>
                                         <p><strong>Línea:</strong> {{$informe->protocolo->linea->descripcion_l  }}</p>
-                                        <p><strong>Carrera:</strong> {{$informe->protocolo->linea->carrera->nombre }}</p>
+                                        {{--<p><strong>Carrera del Investigador:</strong> {{ $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre }} </p>--}}
                                         <p><strong>Investigador Encargado del Protocolo:</strong> {{ $informe->protocolo->investigadorResponsable->user->gnralPersonal->nombre }} </p>
                                     </div>
                                     <div class="col-md-6">
                                         <h6>Otros Detalles:</h6>
                                         <p><strong>Estudiante(s) Colaborador(es):</strong>
-                                        @if($informe->protocolo->investigadorestudiante->isNotEmpty())
-                                                <?php
-                                                $estudiantes = DB::table('inv_investigador_estudiante')
-                                                    ->join('gnral_alumnos', 'inv_investigador_estudiante.id_usuario', '=', 'gnral_alumnos.id_usuario')
-                                                    ->leftJoin('users', 'gnral_alumnos.id_usuario', '=', 'users.id')
-                                                    ->select('gnral_alumnos.nombre', 'gnral_alumnos.apaterno', 'gnral_alumnos.amaterno', 'users.name')
-                                                    ->where('inv_investigador_estudiante.id_protocolo', $informe->protocolo->id_protocolo)
-                                                    ->whereNull('inv_investigador_estudiante.deleted_at')
-                                                    ->get();
-                                                ?>
-                                            @foreach($estudiantes as $estudiante)
+                                        @if(isset($estudiantesColaboradores[$informe->id_informe]) && !empty($estudiantesColaboradores[$informe->id_informe]))
+                                            @foreach($estudiantesColaboradores[$informe->id_informe] as $estudiante)
                                                 <p>{{ $estudiante->nombre ?? '' }} {{ $estudiante->apaterno ?? '' }} {{ $estudiante->amaterno ?? '' }}</p>
                                             @endforeach
                                         @else
-                                            Sin investigador estudiante asignado
+                                            <p>Sin investigador estudiante</p>
                                             @endif
                                             </p>
                                             <p><strong>Tipo de Informe:</strong> {{ $informe->tipoInforme->descripcion }}</p>

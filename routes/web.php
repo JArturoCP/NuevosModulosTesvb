@@ -116,7 +116,9 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::delete('investigacion-g-protocolo/investigador-destroy/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorDestroy'])->name('investigacion-g-protocolo.investigador-destroy');
     Route::post('investigacion-g-protocolo/investigador-estudiante-destroy/{id_inv_estu}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorestudianteDestroy'])->name('investigacion-g-protocolo.investigador-estudiante-destroy');
     Route::post('investigacion-g-convocatoria.protocoloReactivado/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'protocoloReactivado'])->name('investigacion-g-convocatoria.protocoloReactivado');
-
+                    //URL
+    Route::put('/investigacion-g-protocolo/{id}/solicitar_ampliacion', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'solicitarAmpliacion'])->name('investigacion-g-protocolo.solicitar_ampliacion');
+    Route::put('/resumen-protocolos/{id}/evaluar_protocolo', [App\Http\Controllers\Investigacion\InvResumenController::class, 'evaluarProtocolo'])->name('resumen-protocolos.evaluar_protocolo');
     //Route::post('investigacion-jd-informe',App\Http\Controllers\Investigacion\InvInformeController::class)
 
 //Investigacion Controller
@@ -160,7 +162,8 @@ Route::group(['middleware' => ['web','auth']], function () {
     //Route::resource('investigacion-generarpdf',Investigacion\InvGenerarPDFController::class);
     Route::get('generarpdf/pdfinforme/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfinforme'])->name('generarpdf/pdfinforme');
     Route::get('generarpdf/pdfevaluacion/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfevaluacion'])->name('generarpdf/pdfevaluacion');
-
+    Route::get('generarpdf/pdfinformetecnico/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfinformetecnico'])->name('generarpdf/pdfinformetecnico');
+    Route::get('generarpdf/pdfprotocolovigencia/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfprotocolovigencia'])->name('generarpdf/pdfprotocolovigencia');
 
     //Route::resource('investigacion/asignacion-evaluaciones', Investigacion\InvAsignarInformerController::class);
     //Route::get('investigacion/asignacion-evaluaciones', [AsignarInformeController::class, 'index'])->name('investigacion.asignacion-evaluaciones.index');
@@ -178,7 +181,7 @@ Route::group(['middleware' => ['web','auth']], function () {
 
     Route::resource('investigacion-resultados-informe', Investigacion\InvResultadoInformeController::class);
     //Route::get('investigacion/seguimientos/resultado', 'Investigacion\InvResultadoInformeController@index')->name('investigacion.seguimientos.resultado');
-
+    Route::get('/investigacion/seguimientos/resultado', 'InvResultadoInformeController@index')->name('investigacion.seguimientos.resultado');
 });
 
 

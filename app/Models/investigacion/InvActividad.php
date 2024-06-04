@@ -20,7 +20,15 @@ class InvActividad extends Model
         'f_inicial' =>  ['required', 'after_or_equal:fecha_inicio_protocolo', 'before_or_equal:fecha_fin_protocolo'],
         'f_final'=> ['required', 'after:f_inicial', 'after_or_equal:fecha_inicio_protocolo', 'before_or_equal:fecha_fin_protocolo'],
         'monto_solicitado' => [''],
-        'etiqueta' => ['required'],
+        'colaboracion'=>['required'],
+    ];
+
+    static $rules2 = [
+        'descripcion' =>  ['required'],
+        'etiqueta' =>  ['required'],
+        'f_inicial' => ['required','after_or_equal:fecha_fin_protocolo', 'before_or_equal:fecha_solicitud_protocolo'],
+        'f_final' => ['required','after:f_inicial', 'after_or_equal:fecha_fin_protocolo', 'before_or_equal:fecha_solicitud_protocolo'],
+        'monto_solicitado' => [''],
         'colaboracion'=>['required'],
     ];
 

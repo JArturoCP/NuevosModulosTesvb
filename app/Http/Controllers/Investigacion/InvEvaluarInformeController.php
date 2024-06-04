@@ -17,6 +17,8 @@ use App\Models\investigacion\InvResultado;
 use Brian2694\Toastr\Facades\Toastr;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\DB;
+use App\Models\investigacion\InvEstudiante;
 
 class InvEvaluarInformeController extends Controller
 {
@@ -44,7 +46,7 @@ class InvEvaluarInformeController extends Controller
             ->join("inv_comite", "inv_comite.id_comite", "=", "inv_asigna_informes.id_comite")
             ->join("inv_investigadores", "inv_investigadores.id_investigador", "=", "inv_comite.id_investigador")
             ->where("inv_investigadores.id_usuario", $this->id_usuario)
-            ->where("inv_asigna_informes.id_resultado", "=", 5)
+            ->where("inv_asigna_informes.id_resultado", "=", 3)
             ->with('asignacionInforme.comite.investigador.user')
             ->whereNull('inv_asigna_informes.deleted_at')
             ->get();
@@ -142,7 +144,24 @@ class InvEvaluarInformeController extends Controller
             $productos_esperados_totales[$informe->id_informe] = $descripciones_productos;
         }
 
-        return view('investigacion.asignacion-evaluaciones.evaluacion', compact('actividadesPorInforme', 'evidenciasPorInforme', 'informeEvaluar', 'urls', 'productos_esperados_totales', 'urls_protprod'));
+        $estudiantesColaboradores = [];
+        foreach ($informeEvaluar as $informe) {
+            if ($informe->protocolo->investigadorestudiante->isNotEmpty()) {
+                $estudiantes = InvEstudiante::
+                     join('gnral_alumnos', 'inv_investigador_estudiante.id_usuario', '=', 'gnral_alumnos.id_usuario')
+                    ->leftJoin('users', 'gnral_alumnos.id_usuario', '=', 'users.id')
+                    ->select('gnral_alumnos.nombre', 'gnral_alumnos.apaterno', 'gnral_alumnos.amaterno', 'users.name')
+                    ->where('inv_investigador_estudiante.id_protocolo', $informe->protocolo->id_protocolo)
+                    ->whereNull('inv_investigador_estudiante.deleted_at')
+                    ->get();
+
+                $estudiantesColaboradores[$informe->id_informe] = $estudiantes;
+            } else {
+                $estudiantesColaboradores[$informe->id_informe] = [];
+            }
+        }
+
+        return view('investigacion.asignacion-evaluaciones.evaluacion', compact('actividadesPorInforme', 'evidenciasPorInforme', 'informeEvaluar', 'urls', 'productos_esperados_totales', 'urls_protprod', 'estudiantesColaboradores'));
     }
 
     /**

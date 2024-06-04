@@ -74,9 +74,16 @@
         <li class="nav-item">
             <a class="nav-link" data-toggle="pill" href="#tabInformesNoCumplidos">Informes No Cumplidos</a>
         </li>
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="pill" href="#tabInformesNoEnviados">Informes No Enviados</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="pill" href="#tabInformesFinales">Informes Finalizados</a>
+        </li>
     </ul>
 
     <div class="tab-content">
+
         <div id="tabInformes" class="tab-pane fade show active">
             <div style="height: 30px;"></div>
             <div class="row pb-3 justify-content-center">
@@ -131,7 +138,7 @@
                                 <td>
                                     <form action="{{ route('investigacion.asignacion-evaluaciones.store') }}" method="post" id="asignarForm{{ $loop->index }}">
                                     @csrf
-                                        <input type="hidden" name="id_resultado" value="5">
+                                        <input type="hidden" name="id_resultado" value="3">
                                         <input type="hidden" name="id_informe" value="{{ $informe->id_informe }}">
                                         <div class="form-group">
                                             <select class="form-control @error('id_comite') is-invalid @enderror" id="id_comite" name="id_comite">
@@ -201,7 +208,6 @@
                 </div>
             @endif
         </div>
-
 
         <div id="tabInformesAsignados" class="tab-pane container fade">
             @if (count($informesAsignados) == 0)
@@ -398,7 +404,88 @@
             @endif
         </div>
 
-        @foreach($informesAsignados as $index => $informe)
+        <div id="tabInformesNoEnviados" class="tab-pane container fade">
+            <div id="informesContent">
+                @if (count($informesNoEnviados) == 0)
+                    <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                        <div class="card-body text-center">
+                            No hay informes no enviados
+                        </div>
+                    </div>
+                @else
+                    @foreach($informesNoEnviados as $titulo => $informes)
+                        <div class="row pt-5 justify-content-center periodo-informe" data-periodo="general">
+                            <div class="col-md-8">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead class="thead-dark">
+                                        <tr>
+                                            <th colspan="3" class="text-center">Título: {{ $titulo }}</th>
+                                        </tr>
+                                        <tr>
+                                            <th>Periodo inicio</th>
+                                            <th>Periodo fin</th>
+                                            <th>Observaciones</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        @foreach (['1', '2', '3', '4'] as $periodo_num)
+                                            <tr class="periodo" data-periodo="@if($periodo_num == '1') primer @elseif($periodo_num == '2') segundo @elseif($periodo_num == '3') tercer @endif">
+                                                @if(isset($informes[$periodo_num]))
+                                                    <td>{{ $informes[$periodo_num]->fecha_inicio }}</td>
+                                                    <td>{{ $informes[$periodo_num]->fecha_fin }}</td>
+                                                    <td>{{ $informes[$periodo_num]->observaciones }}</td>
+                                                @else
+                                                    <td style="background-color: #e9e9e9" colspan="3" class="text-center">Informe Periodo {{ $periodo_num }}</td>
+                                                @endif
+                                            </tr>
+                                        @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                @endif
+            </div>
+        </div>
+
+
+        <div id="tabInformesFinales" class="tab-pane container fade">
+            @if (count($informesFinales) == 0)
+                <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                    <div class="card-body text-center">
+                        No hay informes finales
+                    </div>
+                </div>
+            @else
+                <div class="row pt-5 justify-content-center">
+                    <div class="col-md-8">
+                        <div class="table-responsive">
+                            <table class="table table-bordered">
+                                <thead class="thead-dark">
+                                <tr>
+                                    <th>Título del Protocolo</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @foreach($informesFinales as $titulo)
+                                    <tr>
+                                        <td>{{ $titulo }}</td>
+                                    </tr>
+                                @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            @endif
+        </div>
+
+
+
+
+    @foreach($informesAsignados as $index => $informe)
             <div class="modal fade" id="modalDetalle{{ $index }}" tabindex="-1" role="dialog" aria-labelledby="modalDetalleTitle{{ $index }}" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
                     <div class="modal-content">
@@ -415,27 +502,18 @@
                                         <p><strong>Convocatoria:</strong> {{$informe->protocolo->convocatoria->fecha_inicio }} a {{$informe->protocolo->convocatoria->fecha_fin}}</p>
                                         <p><strong>Nombre de la Convocatoria:</strong> {{$informe->protocolo->convocatoria->observaciones }}</p>
                                         <p><strong>Línea:</strong> {{$informe->protocolo->linea->descripcion_l  }}</p>
-                                        <p><strong>Carrera:</strong> {{$informe->protocolo->linea->carrera->nombre }}</p>
+                                        {{--<p><strong>Carrera del Investigador:</strong> {{ $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre }} </p>--}}
                                         <p><strong>Investigador Encargado del Protocolo:</strong> {{ $informe->protocolo->investigadorResponsable->user->gnralPersonal->nombre }} </p>
                                     </div>
                                     <div class="col-md-6">
                                         <h6>Otros Detalles:</h6>
                                         <p><strong>Estudiante(s) Colaborador(es):</strong>
-                                        @if($informe->protocolo->investigadorestudiante->isNotEmpty())
-                                                <?php
-                                                $estudiantes = DB::table('inv_investigador_estudiante')
-                                                    ->join('gnral_alumnos', 'inv_investigador_estudiante.id_usuario', '=', 'gnral_alumnos.id_usuario')
-                                                    ->leftJoin('users', 'gnral_alumnos.id_usuario', '=', 'users.id')
-                                                    ->select('gnral_alumnos.nombre', 'gnral_alumnos.apaterno', 'gnral_alumnos.amaterno', 'users.name')
-                                                    ->where('inv_investigador_estudiante.id_protocolo', $informe->protocolo->id_protocolo)
-                                                    ->whereNull('inv_investigador_estudiante.deleted_at')
-                                                    ->get();
-                                                ?>
-                                            @foreach($estudiantes as $estudiante)
+                                        @if(isset($estudiantesColaboradoresAsignados[$informe->id_informe]) && !empty($estudiantesColaboradoresAsignados[$informe->id_informe]))
+                                            @foreach($estudiantesColaboradoresAsignados[$informe->id_informe] as $estudiante)
                                                 <p>{{ $estudiante->nombre ?? '' }} {{ $estudiante->apaterno ?? '' }} {{ $estudiante->amaterno ?? '' }}</p>
                                             @endforeach
                                         @else
-                                            Sin investigador estudiante asignado
+                                            <p>Sin investigador estudiante</p>
                                             @endif
                                             </p>
                                             <p><strong>Tipo de Informe:</strong> {{ $informe->tipoInforme->descripcion }}</p>
@@ -564,34 +642,24 @@
                                     </div>
                                     <div class="col-md-6">
                                         <p><strong>Línea:</strong> {{$informe->protocolo->linea->descripcion_l }}</p>
-                                        <p><strong>Carrera:</strong> {{$informe->protocolo->linea->carrera->nombre }}</p>
+                                        {{--<p><strong>Carrera del Investigador:</strong> {{ $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre }} </p>--}}
                                         <p><strong>Tipo de Informe:</strong> {{ $informe->tipoInforme->descripcion }}</p>
                                         <p><strong>Estudiante(s) Colaborador(es):</strong>
-                                        @if($informe->protocolo->investigadorestudiante->isNotEmpty())
-
-                                                    <?php
-                                                    $estudiantes = DB::table('inv_investigador_estudiante')
-                                                        ->join('gnral_alumnos', 'inv_investigador_estudiante.id_usuario', '=', 'gnral_alumnos.id_usuario')
-                                                        ->leftJoin('users', 'gnral_alumnos.id_usuario', '=', 'users.id')
-                                                        ->select('gnral_alumnos.nombre', 'gnral_alumnos.apaterno', 'gnral_alumnos.amaterno', 'users.name')
-                                                        ->where('inv_investigador_estudiante.id_protocolo', $informe->protocolo->id_protocolo)
-                                                        ->whereNull('inv_investigador_estudiante.deleted_at')
-                                                        ->get();
-                                                    ?>
-                                                @foreach($estudiantes as $estudiante)
-                                                    <p>
-                                                        {{ $estudiante->nombre ?? '' }} {{ $estudiante->apaterno ?? '' }} {{ $estudiante->amaterno ?? '' }}
-                                                    </p>
-                                                @endforeach
-
+                                        @if(isset($estudiantesColaboradores[$informe->id_informe]) && !empty($estudiantesColaboradores[$informe->id_informe]))
+                                            @foreach($estudiantesColaboradores[$informe->id_informe] as $estudiante)
+                                                <p>{{ $estudiante->nombre ?? '' }} {{ $estudiante->apaterno ?? '' }} {{ $estudiante->amaterno ?? '' }}</p>
+                                            @endforeach
                                         @else
-                                            Sin investigador estudiante asignado
+                                            <p>Sin investigador estudiante</p>
                                             @endif
                                             </p>
                                     </div>
                                 </div>
                             </div>
                             <hr>
+                            <div class="row ml-1">
+                                    <p><strong>Fecha de elaboración de informe:  </strong>  {{\Carbon\Carbon::parse($informe->fecha_elaboracion)->format('Y-m-d')}}</p>
+                            </div>
                             <div class="row">
                                 <div class="col-md-4">
                             <p><strong>Producto(s) Esperado(s):</strong></p>

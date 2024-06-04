@@ -27,6 +27,9 @@
                         <option value="0">Solicitar aprobación para nuevo producto</option>
                     </select>
 
+                    @if($errors->has('id_productose'))
+                        <span class="text-danger">Seleccione un producto esperado</span>
+                    @endif
 
 
                     <div id="contentActividad{{$protocolo->id_protocolo}}"  style="display: none">
@@ -37,11 +40,12 @@
                     </div>
 
                     <div class="input-group date datepicker" id="datepicker">
-                        <label class="mt-1" for="date">Fecha de Entrega<small class="text-danger">*</small> </label>
-                        <input type="text"  name="fecha" class="form-control" placeholder="YYYY/MM/DD" value="{{old('fecha') ?? ''}}">
                         @if(old("mode")=='producto-esperado-create')
                             @error('fecha') <span class="text-danger">{{ $message }}</span> @enderror
                         @endif
+                        <label class="mt-1" for="date">Fecha de Entrega<small class="text-danger">*</small> </label>
+                        <input type="text"  name="fecha" class="form-control" placeholder="YYYY/MM/DD" value="{{old('fecha') ?? ''}}">
+
                         <span class="input-group-append">
                     <span class="input-group-text bg-light d-block">
                         <i class="fa fa-calendar"></i>
@@ -49,8 +53,22 @@
                     </span>
                     </div>
 
+                    @if($errors->has('monto_solicitado'))
+                        <span class="text-danger">Ingresa el monto y que sea numérico (en caso de no requerir monto, colocar 0)</span>
+                    @endif
 
-
+                    <div class="col-12 mt-1">
+                        <label for="monto_solicitado">Monto Solicitado <small class="text-danger">*</small> </label>
+                        <div class="input-group mb-3">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">$</span>
+                            </div>
+                            <input type="number" id ='monto_solicitado' name="monto_solicitado" class="form-control" value="{{ old('monto_solicitado') }}">
+                            <div class="input-group-append">
+                                <span class="input-group-text">.00</span>
+                            </div>
+                        </div>
+                    </div>
 
                     <div class="mt-4 justify-content-center row">
                         <button type="submit" class="btn btn-default" data-dismiss="modal">Cancelar</button>
