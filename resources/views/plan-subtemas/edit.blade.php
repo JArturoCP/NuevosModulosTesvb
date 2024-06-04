@@ -1,4 +1,6 @@
+
 @if(session("editSubtema"))
+
     @php $planSubtema=session()->get("subtema") @endphp
     <div class="modal fade" id="open_modal_edit" role="dialog">
         <div class="modal-dialog">
@@ -43,4 +45,13 @@
             </form>
         </div>
     </div>
+    @push("scripts")
+        <script type="text/javascript">
+            $(document).ready(function (){
+
+                    $("#open_modal_edit").modal('show');
+
+            });
+        </script>
+    @endpush
 @endif

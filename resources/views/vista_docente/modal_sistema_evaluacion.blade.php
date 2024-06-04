@@ -1,4 +1,4 @@
-@if(session("sistema"))
+
     @php
         $id_unidad = session()->get("id_unidad");
         $grupo= session()->get("grupo");
@@ -78,7 +78,7 @@
         </div>
     </div>
 
-@endif
+
 
 
 

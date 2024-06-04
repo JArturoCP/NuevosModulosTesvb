@@ -26,6 +26,7 @@
 
                     @foreach($materias_docente as $materias)
                         <tr>
+
                             <td>{{$materias->materia}}
                             </td>
                             <td>{{$materias->grupo}}</td>

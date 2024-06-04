@@ -3,7 +3,7 @@
         <form method="POST" action="{{ route('dias_vacaciones.store') }}" role="form" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Agregar fechas de vacacionesss</h4>
+                    <h4 class="modal-title">Agregar fechas de vacaciones</h4>
                 </div>
                 <div class="modal-body">
                     <section class="content container-fluid">
@@ -52,5 +52,34 @@
             format: 'yyyy/mm/dd',
             autoclose: true,
         });
-    })
+
+        // Obtener la fecha actual
+        var currentDate = new Date();
+
+
+        $("select[name='id_periodo'] option").each(function() {
+            var periodoStartDate = new Date($(this).data("start-date"));
+            var periodoEndDate = new Date($(this).data("end-date"));
+
+
+            if ((currentDate >= periodoStartDate && currentDate <= periodoEndDate) ||
+                (currentDate < periodoStartDate && currentDate < periodoEndDate)) {
+                $(this).show();
+            } else {
+                $(this).hide();
+            }
+        });
+
+        $('input[name="f_final"]').change(function() {
+            var fechaInicio = new Date($('input[name="f_inicio"]').val());
+            var fechaFin = new Date($(this).val());
+
+
+            if (fechaFin <= fechaInicio) {
+                alert("La fecha de fin no puede ser menor que la fecha de inicio");
+                $(this).val('');
+            }
+        });
+    });
 </script>
+

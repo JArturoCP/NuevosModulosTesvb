@@ -3,29 +3,29 @@
         <form method="POST" action="{{ route('fecha_calificacion.store') }}" role="form" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Agregar fechas de pase de calificaciones</h4>
+                    <h4 class="modal-title">Agregar fechas de vacaciones</h4>
                 </div>
                 <div class="modal-body">
                     <section class="content container-fluid">
                         <div class="row">
-                            <div class="col-md-12">
+                            <div class="col-md-13">
                                 @includeif('partials.errors')
                                 @csrf
                                 <div class="box box-info padding-1">
                                     <div class="box-body">
-                                        <div class="form-group" style="margin-bottom: 10px;">
-                                            {{ Form::label('Selecciona Inicio de Pase de Calificaciones') }}
-                                            <input type="date" name="f_inicio" class="form-control datepicker {{$errors->has('f_inicio') ? ' is-invalid' : ''}}" style="width: 300px;" placeholder="Inicio de Pase de Calificaciones">
-                                            {!! $errors->first('f_inicio', '<div class="invalid-feedback">:message</div>') !!}
+                                        <div class="form-group">
+                                            {{ Form::label('Selecciona Inicio de Vacaciones') }}
+                                            <input type="text" name="f_inicio" class="form-control datepicker {{$errors->has('f_inicio') ? 'is-invalid' : ''}}" placeholder="Selecciona Inicio de Vacaciones">
+                                            {!! $errors->first('f_inicio', '<div class="invalid-feedback">:message</p>') !!}
                                         </div>
-                                        <div class="form-group" style="margin-bottom: 10px;">
-                                            {{ Form::label('Selecciona Fin de Pase de Calificaciones') }}
-                                            <input type="date" name="f_final" class="form-control datepicker {{$errors->has('f_final') ? ' is-invalid' : ''}}" style="width: 300px;" placeholder="Fin de Pase de Calificaciones">
-                                            {!! $errors->first('f_final', '<div class="invalid-feedback">:message</div>') !!}
+                                        <div class="form-group">
+                                            {{ Form::label('Selecciona Fin Vacaciones') }}
+                                            <input type="text" name="f_final" class="form-control datepicker {{$errors->has('f_final') ? 'is-invalid' : ''}}" placeholder="Selecciona Fin Vacaciones">
+                                            {!! $errors->first('f_final', '<div class="invalid-feedback">:message</p>') !!}
                                         </div>
-                                        <div class="form-group" style="margin-bottom: 10px;">
+                                        <div class="form-group">
                                             {{ Form::label('id_periodo', 'Periodo') }}
-                                            <select name="id_periodo" class="form-control" style="width: 300px;">
+                                            <select name="id_periodo" class="form-control">
                                                 @foreach ($periodos as $periodo)
                                                     <option value="{{ $periodo->id_periodo }}">{{ $periodo->periodo }}</option>
                                                 @endforeach
@@ -45,11 +45,23 @@
         </form>
     </div>
 </div>
+
 <script type="text/javascript">
     $(document).ready(function (){
         $('.datepicker').datepicker({
             format: 'yyyy/mm/dd',
             autoclose: true,
         });
-    })
+
+        $('input[name="f_final"]').change(function() {
+            var fechaInicio = new Date($('input[name="f_inicio"]').val());
+            var fechaFin = new Date($(this).val());
+
+
+            if (fechaFin <= fechaInicio) {
+                alert("La fecha de fin no puede ser menor que la fecha de inicio");
+                $(this).val('');
+            }
+        });
+    });
 </script>

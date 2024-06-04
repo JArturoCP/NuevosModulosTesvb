@@ -405,48 +405,51 @@
         </div>
 
         <div id="tabInformesNoEnviados" class="tab-pane container fade">
-            @if (count($informesNoEnviados) == 0)
-                <div class="card col-12 mb-4 py-3 border-bottom-primary">
-                    <div class="card-body text-center">
-                        No hay informes no enviados
-                    </div>
-                </div>
-            @else
-                @foreach($informesNoEnviados as $titulo => $informes)
-                    <div class="row pt-5 justify-content-center">
-                        <div class="col-md-8">
-                            <div class="table-responsive">
-                                <table class="table table-bordered">
-                                    <thead class="thead-dark">
-                                    <tr>
-                                        <th>Título</th>
-                                        <th>Periodo inicio</th>
-                                        <th>Periodo fin</th>
-                                        <th>Observaciones</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    @for ($i = 0; $i < 4; $i++)
-                                        <tr>
-                                            @if(isset($informes[$i]))
-                                                <td style="font-weight: bold">{{ $titulo }}</td>
-                                                <td>{{ $informes[$i]['fecha_inicio'] }}</td>
-                                                <td>{{ $informes[$i]['fecha_fin'] }}</td>
-                                                <td>{{ $informes[$i]['observaciones'] }}</td>
-
-                                            @else
-                                                <td colspan="4" class="text-center">Informe No Enviado (Período {{ $i + 1 }})</td>
-                                            @endif
-                                        </tr>
-                                    @endfor
-                                    </tbody>
-                                </table>
-                            </div>
+            <div id="informesContent">
+                @if (count($informesNoEnviados) == 0)
+                    <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                        <div class="card-body text-center">
+                            No hay informes no enviados
                         </div>
                     </div>
-                @endforeach
-            @endif
+                @else
+                    @foreach($informesNoEnviados as $titulo => $informes)
+                        <div class="row pt-5 justify-content-center periodo-informe" data-periodo="general">
+                            <div class="col-md-8">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered">
+                                        <thead class="thead-dark">
+                                        <tr>
+                                            <th colspan="3" class="text-center">Título: {{ $titulo }}</th>
+                                        </tr>
+                                        <tr>
+                                            <th>Periodo inicio</th>
+                                            <th>Periodo fin</th>
+                                            <th>Observaciones</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        @foreach (['1', '2', '3', '4'] as $periodo_num)
+                                            <tr class="periodo" data-periodo="@if($periodo_num == '1') primer @elseif($periodo_num == '2') segundo @elseif($periodo_num == '3') tercer @endif">
+                                                @if(isset($informes[$periodo_num]))
+                                                    <td>{{ $informes[$periodo_num]->fecha_inicio }}</td>
+                                                    <td>{{ $informes[$periodo_num]->fecha_fin }}</td>
+                                                    <td>{{ $informes[$periodo_num]->observaciones }}</td>
+                                                @else
+                                                    <td style="background-color: #e9e9e9" colspan="3" class="text-center">Informe Periodo {{ $periodo_num }}</td>
+                                                @endif
+                                            </tr>
+                                        @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                @endif
+            </div>
         </div>
+
 
         <div id="tabInformesFinales" class="tab-pane container fade">
             @if (count($informesFinales) == 0)
@@ -457,18 +460,18 @@
                 </div>
             @else
                 <div class="row pt-5 justify-content-center">
-                    <div class="col-md-6">
+                    <div class="col-md-8">
                         <div class="table-responsive">
-                            <table class="table table-bordered mx-auto">
+                            <table class="table table-bordered">
                                 <thead class="thead-dark">
                                 <tr>
-                                    <th>Protocolo</th>
+                                    <th>Título del Protocolo</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($informesFinales as $titulo => $informes)
+                                @foreach($informesFinales as $titulo)
                                     <tr>
-                                        <td style="font-weight: bold">{{ $titulo }}</td>
+                                        <td>{{ $titulo }}</td>
                                     </tr>
                                 @endforeach
                                 </tbody>
@@ -478,6 +481,7 @@
                 </div>
             @endif
         </div>
+
 
 
 

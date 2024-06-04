@@ -87,7 +87,11 @@ class InvProtProdController extends Controller
                 request()->validate(InvProtprod::$rules);
         } catch (ValidationException $e) {
             Toastr::warning($e.'La fecha del producto debe estar dentro del rango permitido de acuerdo al estado del protocolo');
-            return redirect()->back()->with(["open_modal_protprod"=>$protocolo->id_protocolo,"tipo_protocolo" => $protocolo->estado]);
+            //return redirect()->back()->with(["open_modal_protprod"=>$protocolo->id_protocolo,"tipo_protocolo" => $protocolo->estado]);
+            return redirect()->back()->withErrors($e->validator)->withInput()->with([
+                'open_modal_protprod' => $protocolo->id_protocolo,
+                'tipo_protocolo' => $protocolo->estado,
+            ]);
         }
 
         $datosProt = request()->except('_token', 'mode', 'Fecha_de_inicio', 'Fecha_de_termino','newProducto');

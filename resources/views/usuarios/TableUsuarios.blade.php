@@ -3,15 +3,19 @@
 @section("usuarios")
     active
 @endsection
+
 @section("content")
     <div class="w3-container">
         <div class="w3-card-4 " style="width:100%;">
             <header class="w3-container" style="background-color: #1a386a">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <h1 style="color:white;font-size: 1.75rem;">Usuarios</h1>
-                    <input type="text" id="buscador" placeholder="Buscar usuario...">
-                    <a href="{{route('usuarios.create')}}" class="btn btn-primary"><i data-toggle="tooltip"
-                                                                                      data-placement="top" title="Nuevo Usuario" class="fas fa-plus-circle"></i>
+                    <form method="GET" action="{{ route('usuarios.index') }}" style="display: flex;" id="form-busqueda">
+                        <input type="text" name="busqueda" id="buscador" placeholder="Buscar usuario..." value="{{ $busqueda }}" class="form-control" style="margin-right: 10px;">
+                        <button type="submit" class="btn btn-primary">Buscar</button>
+                    </form>
+                    <a href="{{route('usuarios.create')}}" class="btn btn-primary">
+                        <i data-toggle="tooltip" data-placement="top" title="Nuevo Usuario" class="fas fa-plus-circle"></i>
                     </a>
                 </div>
             </header>
@@ -22,75 +26,54 @@
                     </div>
                 @endif
                 <div class="card-body">
-                    <div class="table-responsive">
-                        <table class="table  ">
-                            <thead class="thead">
-                            <tr>
-                                <th>Nombre</th>
-                                <th>Correo</th>
-                                <th>Rol</th>
-                                <th>Acciones</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            @foreach($usuarios as $datos)
-                                <tr>
-                                    <td>{{$datos->name}}</td>
-                                    <td>{{$datos->email}}</td>
-                                    <td>@if(!empty($datos->getRoleNames()))
-                                            @foreach($datos->getRoleNames() as $rolName)
-                                                <h5>{{$rolName}}</h5>
-                                            @endforeach
-                                        @endif
-                                    </td>
-                                    <td style="display: flex">
-                                        <a data-toggle="tooltip" data-placement="bottom"
-                                           title="Editar usuario"
-                                           type="button"
-                                           href="{{route('usuarios.edit',$datos->id)}}"
-                                           class="btn btn-sm btn-success"><i class="far fa-edit"></i>
-                                        </a>
-                                        <form method="POST" action="{{route('usuarios.destroy',$datos->id)}}" style="width: auto">
-                                            @csrf
-                                            @method('delete')
-                                            <button data-toggle="tooltip" data-placement="left"
-                                                    title="Eliminar usuario"
-                                                    type="submit"
-                                                    class="btn btn-danger btn-sm" style="margin-left: 10px">
-                                                <i class="fas fa-trash-alt">
-                                                </i>
-                                            </button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            @endforeach
-                            </tbody>
-                        </table>
+                    <div class="table-responsive" id="tabla-usuarios">
+                        @include('usuarios.partials.table', ['usuarios' => $usuarios])
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
+    <style>
+        .pagination {
+            display: flex;
+            justify-content: center;
+            padding-left: 0;
+            list-style: none;
+            border-radius: 0.25rem;
+        }
+
+        .pagination li {
+            margin: 0 5px;
+        }
+
+        .pagination li a {
+            color: #007bff;
+            text-decoration: none;
+            padding: 10px 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 0.25rem;
+        }
+
+        .pagination li a:hover {
+            background-color: #f8f9fa;
+            border-color: #e9ecef;
+        }
+    </style>
+
     <script>
-        const buscador = document.getElementById('buscador');
-        const tabla = document.querySelector('table tbody');
-
-        buscador.addEventListener('keyup', function(e) {
-            const term = e.target.value.toLowerCase();
-            const filas = tabla.getElementsByTagName('tr');
-
-            Array.from(filas).forEach(function(fila) {
-                const nombre = fila.getElementsByTagName('td')[0].textContent.toLowerCase();
-                const email = fila.getElementsByTagName('td')[1].textContent.toLowerCase();
-                const rol = fila.getElementsByTagName('td')[2].textContent.toLowerCase();
-                const coincide = nombre.indexOf(term) > -1 || email.indexOf(term) > -1 || rol.indexOf(term) > -1;
-
-                if (coincide) {
-                    fila.style.display = '';
-                } else {
-                    fila.style.display = 'none';
+        document.getElementById('buscador').addEventListener('keyup', function() {
+            const term = this.value.toLowerCase();
+            fetch(`{{ route('usuarios.index') }}?busqueda=${term}`, {
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
                 }
-            });
+            })
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('tabla-usuarios').innerHTML = html;
+                })
+                .catch(error => console.error('Error:', error));
         });
     </script>
 @endsection

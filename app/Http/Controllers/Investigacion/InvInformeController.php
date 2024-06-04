@@ -127,7 +127,7 @@ class InvInformeController extends Controller
                 'observacion_metas' => 'required|array',
                 'observacion_metas.*' => 'required',
                 'doc_metas' => 'required|array|array_length_meta',
-                'doc_metas.*' => 'required|mimes:pdf',
+                'doc_metas.*' => 'required|mimes:pdf|max:3000',
             ]);
         }
         $request->validate([
@@ -140,7 +140,7 @@ class InvInformeController extends Controller
             'observacion_act' => 'required|array',
             'observacion_act.*' => 'required',
             'doc_act' => 'required|array|array_length_act',
-            'doc_act.*' => 'required|mimes:pdf',
+            'doc_act.*' => 'required|mimes:pdf|max:3000',
             'observacion_gnral' => 'required',
         ]);
 

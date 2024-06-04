@@ -45,7 +45,10 @@ class PlanDiasVacacionesController extends Controller
     {
         $planDiasVacaciones = new PlanDiasVacaciones();
         $periodos = GnralPeriodo::all();
+
+
         return view('dias_vacaciones.create', compact('periodos'));
+
     }
 
     /**

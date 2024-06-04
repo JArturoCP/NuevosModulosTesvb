@@ -91,16 +91,22 @@ class InvComiteController extends Controller
     public function store(Request $request)
     {
 
-       // dd($request->all());
+        //dd($request->all());
         request()->validate(InvComite::$rules);
 
         $comite = InvComite::whereBetween('vigencia_inicio', [$request->vigencia_inicio, $request->vigencia_fin])->orWhereBetween('vigencia_fin',[$request->vigencia_inicio, $request->vigencia_fin])->get();
-        //dd($investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre);
+        //dd($in->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre);
         $ifExist = false;
+
         $inv = InvInvestigador::find($request->id_investigador);
-        //dd($inv->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre);
+
+
+        //dd($inv->user->informacionPersonal->horarioActual()->carrera);
+
+
         foreach($comite as $dato){
-            if($inv->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre == $dato->investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre){
+
+            if($inv->user->informacionPersonal->horarioActual()->carrera == $dato->investigador->user->informacionPersonal->horarioActual()->carrera){
                 $ifExist = true;
                 break;
             }
@@ -112,6 +118,7 @@ class InvComiteController extends Controller
         }
         else
         {
+
             InvComite::firstOrCreate([
                 "vigencia_inicio"=>$request->vigencia_inicio,
                 "vigencia_fin"=>$request->vigencia_fin,

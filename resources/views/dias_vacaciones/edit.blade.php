@@ -52,3 +52,21 @@
         </form>
     </div>
 </div>
+<script>
+    $(document).ready(function(){
+        $('.datepicker').datepicker({
+            format: 'yyyy-mm-dd',
+            autoclose: true,
+        });
+        $('input[name="fecha_final"]').change(function() {
+            var fechaInicio = new Date($('input[name="fecha_inicio"]').val());
+            var fechaFin = new Date($(this).val());
+
+
+            if (fechaFin <= fechaInicio) {
+                alert("La fecha de fin no puede ser menor que la fecha de inicio");
+                $(this).val('');
+            }
+        });
+    });
+</script>

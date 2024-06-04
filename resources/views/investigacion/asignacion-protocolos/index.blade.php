@@ -193,7 +193,7 @@
     <script type="text/javascript">
         var datasrcInvestigador = [
             @foreach($investigadores as $investigador)
-                {label: '{{$investigador->investigador->user->name ?? 'Sin registros'}} - {{$investigador->investigador->user->informacionPersonal->horarioActual() ?$investigador->investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre : 'Sin registros'}}', value: {{$investigador->id_investigador}}},
+                {label: '{{$investigador->investigador->user->name ?? 'Sin registros'}} - {{$investigador->investigador->user->informacionPersonal->horarioActual() ?$investigador->investigador->user->informacionPersonal->horarioActual()->carrera : 'Sin registros'}}', value: {{$investigador->id_investigador}}},
             @endforeach
         ];
 

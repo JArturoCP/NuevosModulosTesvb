@@ -1,7 +1,7 @@
 <?php
-
 namespace Database\Seeders;
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -13,10 +13,6 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        $this->call([
-            RolSeeder::class,
-            ResultadoSeeder::class,
-            TipoSeeder::class,
-        ]);
+        $this->call([UsersTableSeeder::class]);
     }
 }

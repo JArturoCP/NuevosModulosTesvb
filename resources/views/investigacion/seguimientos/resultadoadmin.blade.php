@@ -21,9 +21,9 @@
             <table id="table-aspectos" class="table table-striped table-bordered">
                 <thead>
                     <tr>
-                        <th>Protocolo</th>
-                        <th>Responsable</th>
-                        <th>Detalles</th>
+                        <th style="width: 70%">Protocolo</th>
+                        <th style="width: 20%">Responsable</th>
+                        <th style="width: 10%">Detalles</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -50,6 +50,7 @@
                                                         <th>Fecha elaboración</th>
                                                         <th>Estado</th>
                                                         <th>Imprimir informe</th>
+                                                        <th>Imprimir informe técnico</th>
                                                         <th>Imprimir evaluación</th>
                                                     </tr>
                                                     </thead>
@@ -76,6 +77,14 @@
                                                                 </td>
                                                                 <td class="align-intem-center">
                                                                     <a class="btn btn-secondary" title="Imprimir informe" href="{{url("generarpdf/pdfinforme",$informe->id_informe)}}" target="_blank">
+                                                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-printer-fill" viewBox="0 0 16 16">
+                                                                            <path d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1"/>
+                                                                            <path d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/>
+                                                                        </svg>
+                                                                    </a>
+                                                                </td>
+                                                                <td class="align-intem-center">
+                                                                    <a class="btn btn-secondary" title="Imprimir informe técnico" href="{{url("generarpdf/pdfinformetecnico",$informe->id_informe)}}" target="_blank">
                                                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-printer-fill" viewBox="0 0 16 16">
                                                                             <path d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1"/>
                                                                             <path d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1"/>

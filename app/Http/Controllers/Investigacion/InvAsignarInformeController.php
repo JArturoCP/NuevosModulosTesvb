@@ -398,44 +398,78 @@ class InvAsignarInformeController extends Controller
             }
         }
 
-        $informesNE = DB::table('inv_informes')
-            ->join('inv_protocolos', 'inv_informes.id_protocolo', '=', 'inv_protocolos.id_protocolo')
-            ->join('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
-            ->select('inv_protocolos.titulo', 'inv_periodo_envio_inf.fecha_inicio', 'inv_periodo_envio_inf.fecha_fin', 'inv_informes.observaciones')
+
+        $protocolos = DB::table('inv_protocolos')
+            ->leftJoin('inv_informes', function($join)
+            {
+                $join->on('inv_protocolos.id_protocolo', '=', 'inv_informes.id_protocolo')
+                    ->whereNull('inv_informes.deleted_at');//si tiene un borrado suave se quitara de la tabla (no se mostrara en la tabla)
+            })
+            ->leftJoin('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
+            ->select('inv_protocolos.id_protocolo', 'inv_protocolos.titulo', 'inv_periodo_envio_inf.fecha_inicio', 'inv_periodo_envio_inf.fecha_fin', 'inv_informes.observaciones', 'inv_informes.deleted_at')
+            ->where('inv_protocolos.estado', 5)
             ->get();
-        //dd($informesNE);
+
+
         $informesNoEnviados = [];
         $informesFinales = [];
 
-// Agrupar los informes por título del protocolo
-        foreach ($informesNE as $informe) {
-            $titulo = $informe->titulo;
+        foreach ($protocolos as $protocolo)
+        {
+            $titulo = $protocolo->titulo;
 
-            // Verificar si ya existe un registro para este título
-            if (!isset($informesNoEnviados[$titulo])) {
-                $informesNoEnviados[$titulo] = [];
+            if (!isset($informesNoEnviados[$titulo]))
+            {
+                $informesNoEnviados[$titulo] = [
+                    '1' => null,
+                    '2' => null,
+                    '3' => null,
+                    '4' => null,
+                ];
             }
 
-            // Agregar el informe al arreglo asociado con el título del protocolo
-            $informesNoEnviados[$titulo][] = [
-                'fecha_inicio' => $informe->fecha_inicio,
-                'fecha_fin' => $informe->fecha_fin,
-                'observaciones' => $informe->observaciones
-            ];
+            /*
+            Periodo uno = 1
+            Periodo dos = 2
+            Periodo tres = 3
+            Periodo cuatro = 4
 
-            // Verificar si el informe tiene los cuatro períodos completos
-            if (count($informesNoEnviados[$titulo]) == 4) {
-                // Mover el informe de $informesNoEnviados a $informesFinales
-                $informesFinales[$titulo] = $informesNoEnviados[$titulo];
+            enero,febrero y marzo = 1 a 3
+            abril, mayo y junio = 4 a 6
+            julio, agosto y septiembre = 7 a 9
+            octubre, noviembre, diciembre = 10 a 12
+             */
 
+            if ($protocolo->fecha_inicio && $protocolo->fecha_fin)
+            {
+                $mesInicio = date('m', strtotime($protocolo->fecha_inicio));
+                if ($mesInicio >= 1 && $mesInicio <= 3)
+                {
+                    $informesNoEnviados[$titulo]['1'] = $protocolo;
+                } elseif ($mesInicio >= 4 && $mesInicio <= 6)
+                {
+                    $informesNoEnviados[$titulo]['2'] = $protocolo;
+                } elseif ($mesInicio >= 7 && $mesInicio <= 9)
+                {
+                    $informesNoEnviados[$titulo]['3'] = $protocolo;
+                } elseif ($mesInicio >= 10 && $mesInicio <= 12)
+                {
+                    $informesNoEnviados[$titulo]['4'] = $protocolo;
+                }
+            }
+
+            // Verificar si el protocolo tiene los cuatro períodos completos
+            if (count(array_filter($informesNoEnviados[$titulo])) == 4)
+            {
+                // Mover el título del protocolo de $informesNoEnviados a $informesFinales
+                $informesFinales[] = $titulo;
                 // Eliminar el informe de $informesNoEnviados
                 unset($informesNoEnviados[$titulo]);
             }
         }
 
 
-
-        //dd($informesNoEnviados);
+        //dd($protocolos);
 
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
@@ -589,8 +623,9 @@ class InvAsignarInformeController extends Controller
         $informe = InvInforme::find($request->id_informe);
         $investigadorResponsable = $informe->protocolo->investigadorResponsable->user->gnralPersonal->nombre;
 
-        //$investigadorCarrera1 = $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre;
-        //$investigadorCarrera2 = $comite->investigador->user->informacionPersonal->horarioActual()->periodoCarrera->carrera->nombre;
+        //$investigadorCarrera1 = $informe->protocolo->investigadorResponsable->user->informacionPersonal->horarioActual()->carrera;
+        //$investigadorCarrera2 = $comite->investigador->user->informacionPersonal->horarioActual()->carrera;
+
 
         if ($investigadorAsignado === $investigadorResponsable) {
             Toastr::warning('No se puede asignar el informe al mismo investigador responsable', 'Advertencia');
@@ -707,9 +742,24 @@ class InvAsignarInformeController extends Controller
 
         if ($informeId) {
             $informe = InvInforme::find($informeId);
+            $seguimiento_act = InvSeguimientoAct::join('inv_informes','inv_seguimiento_act.id_informe','=','inv_informes.id_informe')
+                ->where('inv_informes.id_informe',$informeId)
+                ->get();
+            //dd($seguimiento_act->all());
+
+            $seguimiento_met  = InvSeguimientoMeta::join('inv_informes','inv_seguimiento_metas.id_informe','=','inv_informes.id_informe')
+                ->where('inv_informes.id_informe',$informeId)
+                ->get();
 
             if ($informe) {
-                $informe->delete();
+                $informe->forceDelete();
+                foreach ($seguimiento_act as $actividad) {
+                    $actividad->forceDelete();
+                }
+                foreach ($seguimiento_met as $meta) {
+                    $meta->forceDelete();
+                }
+
                 Toastr::success('Informe regresado correctamente', 'Éxito');
             } else {
                 Toastr::error('El informe no pudo ser encontrado', 'Error');
