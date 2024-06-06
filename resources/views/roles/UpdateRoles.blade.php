@@ -43,55 +43,120 @@
                                     </div>
                                     <div class="card-deck" style="width: 27cm">
                                         <div class="card" style="width: 300px">
-                                            <div class="card-header">Ver</div>
+                                            <div class="card-header">Planeaciones - Ver</div>
                                             <div class="card-body" style="font-size: 12px">
                                                 @foreach($permission as $value)
-                                                    @if(str_contains($value->name, 'Ver'))
+                                                    @if(str_contains($value->name, 'Ver-Planeacion'))
                                                         <label>
-                                                            <input type="checkbox" name="permission[]" value="{{ $value->id }}" {{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
-                                                            {{ str_replace('ver', '', $value->name) }}
+                                                            <input type="checkbox" name="permission[]" value="{{ $value->id }}"{{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
+                                                            {{ str_replace('Ver-Planeacion-', '', $value->name) }}
+                                                        </label><br/>
+                                                    @endif
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                        <!-- Agrega aquí las tres columnas restantes para Planeaciones -->
+
+                                        <!-- Columna para Crear -->
+                                        <div class="card" style="width: 300px">
+                                            <div class="card-header">Planeaciones - Crear</div>
+                                            <div class="card-body" style="font-size: 12px">
+                                                @foreach($permission as $value)
+                                                    @if(str_contains($value->name, 'Crear-Planeacion'))
+                                                        <label>
+                                                            <input type="checkbox" name="permission[]" value="{{ $value->id }}"{{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
+                                                            {{ str_replace('Crear-Planeacion-', '', $value->name) }}
                                                         </label><br/>
                                                     @endif
                                                 @endforeach
                                             </div>
                                         </div>
 
+                                        <!-- Columna para Editar -->
                                         <div class="card" style="width: 300px">
-                                            <div class="card-header">Crear</div>
+                                            <div class="card-header">Planeaciones - Editar</div>
                                             <div class="card-body" style="font-size: 12px">
                                                 @foreach($permission as $value)
-                                                    @if(str_contains($value->name, 'Crear'))
+                                                    @if(str_contains($value->name, 'Editar-Planeacion'))
                                                         <label>
-                                                            <input type="checkbox" name="permission[]" value="{{ $value->id }}" {{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
-                                                            {{ str_replace('crear', '', $value->name) }}
+                                                            <input type="checkbox" name="permission[]" value="{{ $value->id }}"{{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
+                                                            {{ str_replace('Editar-Planeacion-', '', $value->name) }}
                                                         </label><br/>
                                                     @endif
                                                 @endforeach
                                             </div>
                                         </div>
 
+                                        <!-- Columna para Borrar -->
                                         <div class="card" style="width: 300px">
-                                            <div class="card-header">Editar</div>
+                                            <div class="card-header">Planeaciones - Borrar</div>
                                             <div class="card-body" style="font-size: 12px">
                                                 @foreach($permission as $value)
-                                                    @if(str_contains($value->name, 'Editar'))
+                                                    @if(str_contains($value->name, 'Borrar-Planeacion'))
                                                         <label>
-                                                            <input type="checkbox" name="permission[]" value="{{ $value->id }}" {{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
-                                                            {{ str_replace('editar', '', $value->name) }}
+                                                            <input type="checkbox" name="permission[]" value="{{ $value->id }}"{{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
+                                                            {{ str_replace('Borrar-Planeacion-', '', $value->name) }}
+                                                        </label><br/>
+                                                    @endif
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Investigaciones -->
+                                    <div class="card-deck" style="width: 27cm">
+                                        <div class="card" style="width:300px">
+                                            <div class="card-header">Investigaciones - Ver</div>
+                                            <div class="card-body" style="font-size: 12px">
+                                                @foreach($permission as $value)
+                                                    @if(str_contains($value->name, 'Ver-Investigacion'))
+                                                        <label>
+                                                            <input type="checkbox" name="permission[]" value="{{ $value->id }}"{{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
+                                                            {{ str_replace('Ver-Investigacion-', '', $value->name) }}
                                                         </label><br/>
                                                     @endif
                                                 @endforeach
                                             </div>
                                         </div>
 
+                                        <!-- Columna para Crear -->
                                         <div class="card" style="width: 300px">
-                                            <div class="card-header">Eliminar</div>
+                                            <div class="card-header">Investigaciones - Crear</div>
                                             <div class="card-body" style="font-size: 12px">
                                                 @foreach($permission as $value)
-                                                    @if(str_contains($value->name, 'Borrar'))
+                                                    @if(str_contains($value->name, 'Crear-Investigacion'))
                                                         <label>
-                                                            <input type="checkbox" name="permission[]" value="{{ $value->id }}" {{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
-                                                            {{ str_replace('eliminar', '', $value->name) }}
+                                                            <input type="checkbox" name="permission[]" value="{{ $value->id }}"{{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
+                                                            {{ str_replace('Crear-Investigacion-', '', $value->name) }}
+                                                        </label><br/>
+                                                    @endif
+                                                @endforeach
+                                            </div>
+                                        </div>
+
+                                        <!-- Columna para Editar -->
+                                        <div class="card" style="width: 300px">
+                                            <div class="card-header">Investigaciones - Editar</div>
+                                            <div class="card-body" style="font-size: 12px">
+                                                @foreach($permission as $value)
+                                                    @if(str_contains($value->name, 'Editar-Investigacion'))
+                                                        <label>
+                                                            <input type="checkbox" name="permission[]" value="{{ $value->id }}"{{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
+                                                            {{ str_replace('Editar-Investigacion-', '', $value->name) }}
+                                                        </label><br/>
+                                                    @endif
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                        <!-- Columna para Borrar -->
+                                        <div class="card" style="width: 300px">
+                                            <div class="card-header">Investigaciones - Borrar</div>
+                                            <div class="card-body" style="font-size: 12px">
+                                                @foreach($permission as $value)
+                                                    @if(str_contains($value->name, 'Borrar-Investigacion'))
+                                                        <label>
+                                                            <input type="checkbox" name="permission[]" value="{{ $value->id }}"{{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
+                                                            {{ str_replace('Borrar-Investigacion-', '', $value->name) }}
                                                         </label><br/>
                                                     @endif
                                                 @endforeach
@@ -109,14 +174,14 @@
                 </div>
             </div>
         </div>
-    </div>
 
-    <script>
-        document.getElementById('marcarTodosBtn').addEventListener('click', function() {
-            var checkboxes = document.querySelectorAll('input[type="checkbox"]');
-            checkboxes.forEach(function(checkbox) {
-                checkbox.checked = true;
+        <script>
+            document.getElementById('marcarTodosBtn').addEventListener('click', function() {
+                var checkboxes = document.querySelectorAll('input[type="checkbox"]');
+                checkboxes.forEach(function(checkbox) {
+                    checkbox.checked = true;
+                });
             });
-        });
-    </script>
+        </script>
+
 @endsection
