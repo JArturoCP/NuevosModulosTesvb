@@ -13,10 +13,10 @@ class ReticulaController extends Controller
 {
     function __construct()
     {
-        $this->middleware('permission:Ver-Retícula|crear-Retícula|Editar-Retícula|Borrar-Retícula',['only' => ['index']]);
-        $this->middleware('permission:Crear-Retícula', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Retícula', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Retícula', ['only' => ['destroy']]);
+        $this->middleware('permission:Ver-Planeacion-Retícula|crear-Planeacion-Retícula|Editar-Planeacion-Retícula|Borrar-Planeacion-Retícula',['only' => ['index']]);
+        $this->middleware('permission:Crear-Planeacion-Retícula', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Planeacion-Retícula', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Planeacion-Retícula', ['only' => ['destroy']]);
     }
     public function create(){
     }

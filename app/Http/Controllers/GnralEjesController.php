@@ -13,13 +13,13 @@ class GnralEjesController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    /*function __construct()
+    function __construct()
     {
-        $this->middleware('permission:Ver-Ejes|Crear-Ejes|Editar-Ejes|Borrar-Ejes',['only' => ['index']]);
-        $this->middleware('permission:Crear-Ejes', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Ejes', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Ejes', ['only' => ['destroy']]);
-    }*/
+        $this->middleware('permission:Ver-Planeacion-Ejes|Crear-Ejes|Editar-Planeacion-Ejes|Borrar-Planeacion-Ejes',['only' => ['index']]);
+        $this->middleware('permission:Crear-Planeacion-Ejes', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Planeacion-Ejes', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Planeacion-Ejes', ['only' => ['destroy']]);
+    }
     public function index()
     {
         $ejes = Plan_ejes::all();
