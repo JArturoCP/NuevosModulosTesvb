@@ -15,13 +15,13 @@ class PlanDiasVacacionesController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    /*function __construct()
+    function __construct()
     {
-        $this->middleware('permission:Ver-Fechas|crear-Fechas|Editar-Fechas|Borrar-Fechas',['only' => ['index']]);
-        $this->middleware('permission:Crear-Fechas', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Fechas', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Fechas', ['only' => ['destroy']]);
-    }*/
+        $this->middleware('permission:Ver-Planeacion-Fechas|crear-Planeacion-Fechas|Editar-Planeacion-Fechas|Borrar-Planeacion-Fechas',['only' => ['index']]);
+        $this->middleware('permission:Crear-Planeacion-Fechas', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Planeacion-Fechas', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Planeacion-Fechas', ['only' => ['destroy']]);
+    }
 
     public function index()
     {

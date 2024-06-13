@@ -19,13 +19,13 @@ class FactoresController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-/*    function __construct()
+   function __construct()
     {
-        $this->middleware('permission:Ver-Vista_Administrador|Crear-Vista_Administrador|Editar-Vista_Administrador|Borrar-Vista_Administrador',['only' => ['index']]);
-        $this->middleware('permission:Crear-Vista_Administrador', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Vista_Administrador', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Vista_Administrador', ['only' => ['destroy']]);
-    }*/
+        $this->middleware('permission:Ver-Planeacion-Vista_Administrador|Crear-Planeacion-Vista_Administrador|Editar-Planeacion-Vista_Administrador|Borrar-Planeacion-Vista_Administrador',['only' => ['index']]);
+        $this->middleware('permission:Crear-Planeacion-Vista_Administrador', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Planeacion-Vista_Administrador', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Planeacion-Vista_Administrador', ['only' => ['destroy']]);
+    }
     public function index()
     {
         //Con paginación

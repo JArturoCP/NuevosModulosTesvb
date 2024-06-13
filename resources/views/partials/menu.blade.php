@@ -15,7 +15,7 @@
     <div class="sidebar-heading">
         Catalogos
     </div>
-    @can('Ver-Planeaciones-Catalogo_Planeaciones')
+    @can('Ver-Planeacion-Catalogo_Planeaciones')
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos"
                aria-expanded="true" aria-controls="collapseProductos">
@@ -25,7 +25,7 @@
 
 
             <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-                @can('Ver-Planeaciones-Plan_Producto')
+                @can('Ver-Planeacion-Plan_Producto')
                     <div class="bg-white py-2 collapse-inner rounded">
 
                         <a class="collapse-item" href="{{url('plan-productos')}}">Productos Esperados</a>

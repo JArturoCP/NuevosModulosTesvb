@@ -11,13 +11,13 @@ class EstrategiasController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    /*function __construct()
+    function __construct()
     {
-        $this->middleware('permission:Ver-Estrategias|Crear-Estrategias|Editar-Estrategias|Borrar-Estrategias',['only' => ['index']]);
-        $this->middleware('permission:Crear-Estrategias', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Estrategias', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Estrategias', ['only' => ['destroy']]);
-    }*/
+        $this->middleware('permission:Ver-Planeacion-Estrategias|Crear-Planeacion-Estrategias|Editar-Planeacion-Estrategias|Borrar-Planeacion-Estrategias',['only' => ['index']]);
+        $this->middleware('permission:Crear-Planeacion-Estrategias', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Planeacion-Estrategias', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Planeacion-Estrategias', ['only' => ['destroy']]);
+    }
     public function index()
     {
         //
