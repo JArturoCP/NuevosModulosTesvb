@@ -215,7 +215,6 @@
         </div>
     </div>
     @include("dias_vacaciones.create")
-
     @include("pase_cal.create")
     @include("plan-dias-no-laborale.create")
 

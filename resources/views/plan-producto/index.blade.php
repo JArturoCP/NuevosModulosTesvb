@@ -4,11 +4,11 @@
 @endsection
 @section('content')
     <div class="w3-container">
-        <div class="w3-card-4 " style="width:100%;">
+        <div class="w3-card-4" style="width:100%;">
             <header class="w3-container" style="background-color: #1a386a">
                 <div style="display: flex; justify-content: space-between; align-items: center;">
                     <h1 style="color:white;font-size: 1.75rem;">Productos esperados</h1>
-                    <button type="button" action="{{route('plan-productos.create')}}" data-toggle="modal"
+                    <button type="button" action="{{ route('plan-productos.create') }}" data-toggle="modal"
                             data-target="#myModal" class="btn btn-secondary">
                         <i data-toggle="tooltip" data-placement="top" title="Agregar Producto Esperado"
                            class="fas fa-plus-circle"></i>
@@ -23,7 +23,7 @@
                 @endif
                 <div class="card-body">
                     <div class="table-responsive">
-                        <table class="table  ">
+                        <table class="table">
                             <thead class="thead">
                             <tr>
                                 <th>#</th>
@@ -37,7 +37,6 @@
                                     <td>{{ $loop->iteration }}</td>
                                     <td>{{ $planProducto->descripcion }}</td>
                                     <td>
-
                                         <form action="{{ route('plan-productos.destroy', $planProducto->id_producto) }}" method="POST" style="display: inline-block;">
                                             @csrf
                                             @method('DELETE')
@@ -46,12 +45,12 @@
                                             </button>
                                         </form>
 
-                                        <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#open_modal_edit">
+                                        <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#editModal{{ $planProducto->id_producto }}">
                                             <i class="far fa-edit"></i>
                                         </button>
-
                                     </td>
                                 </tr>
+                                @include('plan-producto.edit', ['planProducto' => $planProducto])
                             @endforeach
                             </tbody>
                         </table>
@@ -61,7 +60,6 @@
             {!! $planProductos->links() !!}
         </div>
     </div>
-    @include("plan-producto.create")
-    @include("plan-producto.edit")
-    @include("plan-producto.show")
+
+    @include('plan-producto.create')
 @endsection

@@ -3,7 +3,7 @@
         <form method="POST" action="{{ route('fecha_calificacion.store') }}" role="form" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Agregar fechas de vacaciones</h4>
+                    <h4 class="modal-title">Agregar fechas de calificaciones</h4>
                 </div>
                 <div class="modal-body">
                     <section class="content container-fluid">
@@ -30,6 +30,7 @@
                                                     <option value="{{ $periodo->id_periodo }}">{{ $periodo->periodo }}</option>
                                                 @endforeach
                                             </select>
+                                            {!! $errors->first('id_periodo', '<div class="invalid-feedback">:message</p>') !!}
                                         </div>
                                     </div>
                                 </div>
@@ -45,23 +46,3 @@
         </form>
     </div>
 </div>
-
-<script type="text/javascript">
-    $(document).ready(function (){
-        $('.datepicker').datepicker({
-            format: 'yyyy/mm/dd',
-            autoclose: true,
-        });
-
-        $('input[name="f_final"]').change(function() {
-            var fechaInicio = new Date($('input[name="f_inicio"]').val());
-            var fechaFin = new Date($(this).val());
-
-
-            if (fechaFin <= fechaInicio) {
-                alert("La fecha de fin no puede ser menor que la fecha de inicio");
-                $(this).val('');
-            }
-        });
-    });
-</script>

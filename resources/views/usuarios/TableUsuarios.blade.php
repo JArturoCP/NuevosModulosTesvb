@@ -12,7 +12,6 @@
                     <h1 style="color:white;font-size: 1.75rem;">Usuarios</h1>
                     <form method="GET" action="{{ route('usuarios.index') }}" style="display: flex;" id="form-busqueda">
                         <input type="text" name="busqueda" id="buscador" placeholder="Buscar usuario..." value="{{ $busqueda }}" class="form-control" style="margin-right: 10px;">
-                        <button type="submit" class="btn btn-primary">Buscar</button>
                     </form>
                     <a href="{{route('usuarios.create')}}" class="btn btn-primary">
                         <i data-toggle="tooltip" data-placement="top" title="Nuevo Usuario" class="fas fa-plus-circle"></i>

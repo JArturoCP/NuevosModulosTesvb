@@ -1,29 +1,24 @@
 @if(isset($planProducto))
-    <div class="modal fade" id="open_modal_edit" role="dialog">
+    <div class="modal fade" id="editModal{{ $planProducto->id_producto }}" role="dialog">
         <div class="modal-dialog">
-            <form method="POST"
-                  action="{{ route('plan-productos.update', $planProducto->id_producto) }}"
-                  role="form" enctype="multipart/form-data">
+            <form method="POST" action="{{ route('plan-productos.update', $planProducto->id_producto) }}" role="form" enctype="multipart/form-data">
+                @method('PATCH')
+                @csrf
                 <div class="modal-content">
                     <div class="modal-header">
                         <h4 class="modal-title">Modificar producto esperado</h4>
+                        <button type="button" class="close" data-dismiss="modal">&times;</button>
                     </div>
                     <div class="modal-body">
                         <section class="content container-fluid">
-                            <div>
-                                <div class="col-md-12">
-                                    @includeif('partials.errors')
-                                    @method('PATCH')
-                                    @csrf
-                                    <div class="box box-info padding-1">
-                                        <div class="box-body">
-                                            <div class="form-group">
-                                                {{ Form::label('Producto Esperado') }}
-                                                <textarea rows="15" type="text" name="descripcion"
-                                                          class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}"
-                                                          placeholder="Descripcion">{{ $planProducto->descripcion }}</textarea>
-                                                {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
-                                            </div>
+                            <div class="col-md-12">
+                                @includeif('partials.errors')
+                                <div class="box box-info padding-1">
+                                    <div class="box-body">
+                                        <div class="form-group">
+                                            {{ Form::label('Producto Esperado') }}
+                                            <textarea rows="15" type="text" name="descripcion" class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}" placeholder="Descripcion">{{ $planProducto->descripcion }}</textarea>
+                                            {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
                                         </div>
                                     </div>
                                 </div>

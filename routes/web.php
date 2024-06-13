@@ -1,6 +1,6 @@
 <?php
 
-//use App\Http\Controllers\PlaneacionController;
+use App\Http\Controllers\PlaneacionController;
 //use App\Http\Controllers\VistaDocenteController;
 
 //use App\Http\Controllers\ReticulaController;
@@ -46,6 +46,8 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::resource('plan-temarios', PlanTemarioController::class);
     Route::resource('plan-unidades', PlanUnidadeController::class);
     //Route::resource('plan-subtemas', PlanSubtemaController::class);
+    Route::post('/guardar-descripcion', [VistaDocenteController::class, 'guardarDescripcionDiscapacidad'])->name('guardar.descripcion');
+    Route::get('/mostrar-descripcion/{id_temario}', [VistaDocenteController::class, 'mostrarDescripcionDiscapacidad'])->name('mostrar.descripcion');
     Route::resource('plan-sec-did', PlanSecuenciaDidacticaController::class);
     Route::resource('ejes', GnralEjesController::class);
     Route::get('/home', [HomeController::class, 'index'])->name('home');
@@ -76,7 +78,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::get('planeacion/download-pdf/{id_temario}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'downloadPdf'])->name('downloadPdf');
     Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');
     Route::get('sistemaEvaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'sistemaEva'])->name('createSisEva');
-//Route::get('sistemaEvaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'DeletesistemaEva'])->name('DeleteSisEva');
+    Route::get('sistemaEvaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'DeletesistemaEva'])->name('DeleteSisEva');
     Route::get('analisisContexto/{id_unidad}/{grupo}',[App\Http\Controllers\VistaDocenteController::class, 'createAnalisis']);
     Route::get('fecha_evaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'fechaEva'])->name('CreateFechaEva');
     Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', [PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');
@@ -89,7 +91,7 @@ Route::group(['middleware' => ['web','auth']], function () {
 
   //  Route::resource('plan-producto', App\Http\Controllers\PlanProductoController::class);
     Route::resource('plan-subtemas', PlanSubtemaController::class);
-    //   Route::resource('plan-estrategias', App\Http\Controllers\PlanEstrategiaController::class);
+    Route::resource('plan-estrategias', App\Http\Controllers\PlanEstrategiaController::class);
 // Route::resource('informes',App\Http\Controllers\InformeController::class);
 
 //investigacion View

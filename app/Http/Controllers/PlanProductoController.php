@@ -79,8 +79,7 @@ class PlanProductoController extends Controller
     public function edit($id_producto)
     {
         $planProducto = PlanProducto::find($id_producto);
-        session()->put('edit', $planProducto);
-        return view('tu_vista_de_edicion', compact('planProducto'));
+        return view('plan-producto.edit', compact('planProducto'));
     }
 
 

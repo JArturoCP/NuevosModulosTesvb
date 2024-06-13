@@ -187,6 +187,29 @@ class VistaDocenteController extends Controller
     }
 
 
+    public function guardarDescripcionDiscapacidad(Request $request)
+    {
+        $request->validate([
+            'id_temario' => 'required|exists:plan_temarios,id_temario',
+            'descripcion' => 'required|string',
+        ]);
+
+        DiscapacidadDescripcion::create([
+            'id_temario' => $request->id_temario,
+            'descripcion' => $request->descripcion,
+        ]);
+
+        return redirect()->back()->with('success', 'Descripción de discapacidad guardada exitosamente.');
+    }
+
+    public function mostrarDescripcionDiscapacidad($id_temario)
+    {
+        $descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)->first();
+
+        return view('vista_docente.mostrar_descripcion', compact('descripcion'));
+    }
+
+
 
 
 

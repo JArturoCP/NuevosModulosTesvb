@@ -2,6 +2,7 @@
     @php $datos_mat=session()->get("datos_materia") @endphp
     @php $subtemas=session()->get("datos_subtemas") @endphp
     @php $planUnidades=session()->get("unidades") @endphp
+    @php $unidad=session()->get("unidad") @endphp
 
     <div class="modal fade" id="Addsubtema" role="dialog" data-backdrop="static" data-keyboard="false">
         <div class="modal-dialog">
@@ -19,17 +20,8 @@
 
                     <div class="modal-body">
                         <div class="form-group">
-                            <label for="id_unidad" class="col-form-label">Unidad</label>
-                            <select id="id_unidad" class="form-control" name="id_unidad" required>
-                                <option value="">---Selecciona la Unidad---</option>
-                                @if(isset($planUnidades))
-                                    @foreach($planUnidades as $planUnidade)
-                                        <option value="{{ $planUnidade->id }}" @if($planUnidade->id === $unidad->id_unidad) selected @endif>
-                                            {{ $planUnidade->nombre }}
-                                        </option>
-                                    @endforeach
-                                @endif
-                            </select>
+                            <label for="id_unidad" class="col-form-label">Unidad: {{$unidad->nombre}}</label>
+
                         </div>
 
                         <div class="form-group">
@@ -37,8 +29,8 @@
                             <input type="text" class="form-control" id="descripcion" name="descripcion" required>
                         </div>
 
-                        <!-- Campo oculto para imprimir el valor de la unidad -->
-                        <input type="hidden" id="unidad_seleccionada" name="unidad_seleccionada">
+
+                        <input type="hidden" id="id_unidad"  name="id_unidad" value="{{$unidad->id_unidad}}">
                     </div>
 
                     <div class="modal-footer">
