@@ -72,9 +72,9 @@ class PlanEstrategiaController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show($id)
+    public function show($id_estrategia)
     {
-        $planEstrategia = PlanEstrategia::find($id);
+        $planEstrategia = PlanEstrategia::find($id_estrategia);
 
         return view('plan-estrategia.show', compact('planEstrategia'));
     }
@@ -85,8 +85,9 @@ class PlanEstrategiaController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit(PlanEstrategia $planEstrategia)
+    public function edit($id_estrategia)
     {
+        $planEstrategia = PlanEstrategia::find($id_estrategia);
         return view('plan-estrategia.edit', compact('planEstrategia'));
     }
 

@@ -45,7 +45,7 @@
                                             </button>
                                         </form>
 
-                                        <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#editModal{{ $planProducto->id_producto }}">
+                                        <button type="button" class="btn btn-secondary btn-sm" data-toggle="modal" data-target="#editModal{{ $planProducto}}">
                                             <i class="far fa-edit"></i>
                                         </button>
                                     </td>
