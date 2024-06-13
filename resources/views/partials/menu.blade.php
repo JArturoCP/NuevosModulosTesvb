@@ -43,16 +43,13 @@
                     </div>
                 @endcan
             </div>
-
-
             <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-                @can('Ver-Planeacion-Ejes')
+                @can('Ver-Planeacion-Ejes-Evaluacion')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" style="text-align: center" href="{{url('ejes')}}">Ejes</a>
                     </div>
                 @endcan
             </div>
-
             <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                 @can('Ver-Planeacion-Fechas')
                     <div class="bg-white py-2 collapse-inner rounded">
@@ -60,7 +57,6 @@
                     </div>
                 @endcan
             </div>
-
             <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                 @can('Ver-Planeacion-Retícula')
                     <div class="bg-white py-2 collapse-inner rounded">
@@ -68,7 +64,6 @@
                     </div>
                 @endcan
             </div>
-
             <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
                 @can('Ver-Planeacion-Planeacion')
                     <div class="bg-white py-2 collapse-inner rounded">
