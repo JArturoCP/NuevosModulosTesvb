@@ -15,7 +15,6 @@
                             <button type="button" data-toggle="modal" data-target="#open_modal_estrategia" class="btn btn-secondary">
                                 <i data-toggle="tooltip" data-placement="top" title="Agregar Estrategia" class="fas fa-plus-circle"></i>
                             </button>
-
                         </div>
                     </div>
                     @if ($message = Session::get('success'))
@@ -31,30 +30,27 @@
                                     <th>#</th>
                                     <th>Descripción</th>
                                     <th>Acciones</th>
-                                    <th></th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                 @foreach ($planEstrategias as $planEstrategia)
                                     <tr>
-                                        <th>{{$loop->index+1}}</th>
-                                        {{--<td>{{ $planEstrategia->id_tema_sesion }}</td>--}}
+                                        <th>{{ $loop->index + 1 }}</th>
                                         <td>{{ $planEstrategia->estrategias }}</td>
                                         <td>
-                                            <form action="{{ route('plan-estrategia.destroy', $planEstrategia->id_estrategia) }}" method="POST">
+                                            <form action="{{ route('plan-estrategia.destroy', $planEstrategia->id_estrategia) }}" method="POST" style="display:inline">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('¿Estás seguro de eliminar esta estrategia?')">
                                                     <i class="fas fa-trash-alt"></i>
                                                 </button>
                                             </form>
-
-                                            <button type="button" data-toggle="modal" data-target="#open_modal_edit" class="btn btn-secondary">
-                                                <i data-toggle="tooltip" data-placement="top" title="Agregar Estrategia" class="far fa-edit"></i>
+                                            <button type="button" data-toggle="modal" data-target="#editModal{{ $planEstrategia->id_estrategia }}" class="btn btn-secondary btn-sm">
+                                                <i data-toggle="tooltip" data-placement="top" title="Editar Estrategia" class="far fa-edit"></i>
                                             </button>
-
                                         </td>
                                     </tr>
+                                    @include('plan-estrategia.edit', ['planEstrategia' => $planEstrategia])
                                 @endforeach
                                 </tbody>
                             </table>
@@ -66,5 +62,4 @@
         </div>
     </div>
     @include("plan-estrategia.create")
-    @include("plan-estrategia.edit")
 @endsection

@@ -16,10 +16,10 @@
                                     <div class="box-body">
                                         <div class="form-group">
                                             {{ Form::label('estrategia esperada') }}
-                                            <textarea  rows="15" type="text" name="estrategias"
+                                            <input  rows="15" type="text" name="estrategias"
                                                       class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}"
                                                       placeholder="Estrategia">
-                                                        </textarea>
+                                                        </input>
                                             {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
                                             @if(session("CreaEstra"))
                                             <input type="text" name="id_temarzio" hidden value="{{$datos_materia_docente[0]->id_temario}}">
