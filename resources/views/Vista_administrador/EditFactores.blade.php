@@ -24,8 +24,8 @@
                         </div>
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <div class="form-group">
-                                <label for="">Ejes</label>
-                                {!! Form::select('descripcion[]', $ejes,[], array('class' => 'form-control')) !!}
+                                <label for="id_eje">Ejes</label>
+                                {!! Form::select('id_eje', $ejes, $factores->id_eje, ['class' => 'form-control']) !!}
                             </div>
                         </div>
                         <div class="col-xs-12 col-sm-12 col-md-10 my-1 text-center">
