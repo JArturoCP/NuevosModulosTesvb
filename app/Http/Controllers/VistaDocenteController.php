@@ -1,9 +1,12 @@
 <?php
 namespace App\Http\Controllers;
+use App\Models\DiscapacidadDescripcion;
 use App\Models\GnralMaterias;
 use App\Models\GnralPeriodoCarreras;
 use App\Models\PlanControlAdmin;
+use App\Models\plandiscapacidad_descripciones;
 use App\Models\PlanEncabezado;
+use App\Models\PlanResDiagnostico;
 use App\Models\PlanTemario;
 use App\Models\PlanUnidade;
 use App\Models\Plan_sistema_evaluacion;
@@ -26,8 +29,6 @@ class VistaDocenteController extends Controller
         //return "prueba";
         $vista_docente = GnralMaterias::vista_docente( session('id_docente'),session('id_periodo'));
         $materias_carrera = GnralMaterias::materias_carrera( session('id_docente'), session('id_periodo'));
-        //dd($materias_carrera);
-        //return $vista_docente;
 
         $id_temario = session('id_temario');
         $grupo = session('grupo');
@@ -165,6 +166,14 @@ class VistaDocenteController extends Controller
 
         $grupo = substr($grupo,2,1);
 
+        //$descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)->first();
+        $descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
 
         $result = DB::table('eva_carga_academica AS e')
             ->join('gnral_alumnos AS a', 'e.id_alumno', '=', 'a.id_alumno')
@@ -182,35 +191,86 @@ class VistaDocenteController extends Controller
 
 
         //dd($sistema_eva);
-        return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas", "result","ejes","factores"));
+        //return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas", "result","ejes","factores"));
+        return view('vista_docente.modal_planear', compact(
+            'datos_materia_docente', 'fechas_no_laborales', 'vista_docente', 'datos_mat',
+            'planEncabezado', 'sesion', 'fechas_no_laborales', 'fechas_sesion',
+            'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
+            'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario','grupo','descripcion'
+        ,'descripciondiagnostico'// Aquí pasamos id_temario
+        ));
 
     }
 
 
-    public function guardarDescripcionDiscapacidad(Request $request)
+    public function guardarDescripcionDiscapacidad($id_temario, $grupo)
+    {
+        request()->validate([
+            'descripcion' => 'required|string'
+        ]);
+
+        $descripcion = new DiscapacidadDescripcion();
+        $descripcion->id_temario = $id_temario;
+        $descripcion->grupo = $grupo;
+        $descripcion->descripcion = request('descripcion');
+        $descripcion->save();
+
+        return redirect()->back()->with('success', 'Descripción guardada con éxito.');
+    }
+
+    public function editarDescripcionDiscapacidad($id_temario, $grupo) {
+        $descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        return view('vista_docente.modal_editar_discapacidad', compact('descripcion', 'id_temario', 'grupo'));
+    }
+
+    public function actualizarDescripcionDiscapacidad(Request $request, $id_temario, $grupo) {
+        $request->validate([
+            'descripcion' => 'required|string|max:1000',
+        ]);
+
+        $descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        $descripcion->descripcion = $request->input('descripcion');
+        $descripcion->save();
+
+        return redirect()->back()->with('success', 'Descripción actualizada con éxito');
+    }
+
+    public function guardarDescripcionDiagnostico(Request $request, $id_temario, $grupo)
     {
         $request->validate([
-            'id_temario' => 'required|exists:plan_temarios,id_temario',
-            'descripcion' => 'required|string',
+            'descripcion' => 'required|string'
         ]);
 
-        DiscapacidadDescripcion::create([
-            'id_temario' => $request->id_temario,
-            'descripcion' => $request->descripcion,
+        PlanResDiagnostico::create([
+            'id_temario' => $id_temario,
+            'grupo' => $grupo,
+            'descripcion' => $request->descripcion
         ]);
 
-        return redirect()->back()->with('success', 'Descripción de discapacidad guardada exitosamente.');
+        return redirect()->back()->with('success', 'Descripción guardada con éxito.');
     }
 
-    public function mostrarDescripcionDiscapacidad($id_temario)
+    public function actualizarDescripcionDiagnostico(Request $request, $id_temario, $grupo)
     {
-        $descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)->first();
+        $request->validate([
+            'descripcion' => 'required|string|max:1000',
+        ]);
 
-        return view('vista_docente.mostrar_descripcion', compact('descripcion'));
+        $descripcion = PlanResDiagnostico::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        $descripcion->descripcion = $request->input('descripcion');
+        $descripcion->save();
+
+        return redirect()->back()->with('success', 'Descripción actualizada con éxito');
     }
-
-
-
 
 
 }

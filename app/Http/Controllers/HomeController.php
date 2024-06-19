@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\GnralPeriodo;
 use App\Models\investigacion\InvConvocatoria;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-
+use Illuminate\Support\Facades\Session;
 class HomeController extends Controller
 {
     /**
@@ -60,4 +61,21 @@ class HomeController extends Controller
 
         return view('home', compact('hayConvocatoriaAbierta', 'fechaInicioConvocatoriaAbierta', 'fechaFinConvocatoriaAbierta','convocatoriaDownload'));
     }
+
+    public function seleccionar(Request $request)
+    {
+        $request->validate([
+            'periodo_id' => 'required|exists:gnral_periodos,id_periodo',
+        ]);
+        $periodoId = $request->input('periodo_id');
+        session(['id_periodo' => $periodoId]);
+        $periodo = GnralPeriodo::find($periodoId);
+        $periodoNombre = $periodo ? $periodo->periodo : 'Período desconocido';
+        Session::save();
+
+
+
+        return redirect()->back()->with('success', "Período seleccionado correctamente: $periodoNombre");
+    }
+
 }

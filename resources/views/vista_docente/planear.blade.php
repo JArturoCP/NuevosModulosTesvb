@@ -1,7 +1,11 @@
 @extends('layouts.template')
 @section('content')
-    <span class="badge badge-pill badge-primary"
-          style="float: right;margin-top: -35px; background: #43a1d2;"> <label>{{$vista_docente[0]->nombre}}  </label> {{$vista_docente[0]->periodo}} </span>
+    @if(isset($vista_docente) && count($vista_docente) > 0)
+        <span class="badge badge-pill badge-primary"
+              style="float: right;margin-top: -35px; background: #43a1d2;">
+            <label>{{ $vista_docente[0]->nombre }}</label> {{ $vista_docente[0]->periodo }}
+        </span>
+    @endif
     <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="/vista_docentes">Inicio</a></li>

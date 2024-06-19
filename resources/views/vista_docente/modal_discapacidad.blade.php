@@ -1,16 +1,11 @@
-<!-- resources/views/vista_docente/modal_discapacidad.blade.php -->
-<div class="modal fade" id="myModal" role="dialog">
+<div class="modal fade" id="myModalD" role="dialog">
     <div class="modal-dialog">
         <!-- Modal content-->
-        <form method="POST" action="{{ route('guardar.descripcion') }}" role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('guardar.descripcion', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" role="form" enctype="multipart/form-data">
             @csrf
-            @php
-                $id_temario = session()->get("id_temario");
-            @endphp
-            <input type="hidden" name="id_temario" value="{{ $id_temario }}">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Agregar descripcion de discapacidad</h4>
+                    <h4 class="modal-title">Agregar Descripción de Discapacidad</h4>
                     <button type="button" class="close" data-dismiss="modal">&times;</button>
                 </div>
                 <div class="modal-body">
@@ -21,8 +16,8 @@
                                 <div class="box box-info padding-1">
                                     <div class="box-body">
                                         <div class="form-group">
-                                            {{ Form::label('Descripcion de discapacidad') }}
-                                            <textarea rows="8" name="descripcion" class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}" placeholder="Producto esperado" onclick="setCursorToStart(this)" data-first-click="true"></textarea>
+                                            {{ Form::label('Descripción de Discapacidad') }}
+                                            <textarea style="width: 65%" rows="8" name="descripcion" class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}" placeholder="Descripción de la discapacidad" onclick="setCursorToStart(this)" data-first-click="true"></textarea>
 
                                             <script>
                                                 function setCursorToStart(element) {
