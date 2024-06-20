@@ -8,6 +8,7 @@
             <header class="w3-container" style="background-color: #1a386a">
                 <h1 style="color:white;font-size: 1.75rem;">Asignaturas Disponibles</h1>
             </header>
+
             <div class="w3-container">
                 <div class="card-body">
                     <div class="container-fluid py-5">

@@ -134,8 +134,6 @@
                             </tr>
                         </tbody>
                     </table>
-
-                    Z
     @include('vista_docente.modal_discapacidad')
     @include('vista_docente.modal_fechas_disp')
     @include('vista_docente.modal_sistema_evaluacion')
