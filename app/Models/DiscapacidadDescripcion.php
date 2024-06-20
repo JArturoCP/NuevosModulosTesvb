@@ -9,7 +9,9 @@ class DiscapacidadDescripcion extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['id_temario', 'descripcion'];
+    protected $table = 'plan_discapacidad_descripciones';
+
+    protected $fillable = ['id_temario', 'grupo','descripcion'];
 
     public function planTemario()
     {

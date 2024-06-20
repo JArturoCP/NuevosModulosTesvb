@@ -21,3 +21,11 @@
         </div>
     </div>
 @endif
+@push("scripts")
+
+    <script type="text/javascript">
+        $(document).ready(function (){
+            $("#open_modal_edit").modal()
+        })
+    </script>
+@endpush

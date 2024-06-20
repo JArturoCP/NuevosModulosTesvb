@@ -100,9 +100,10 @@ class FactoresController extends Controller
     public function edit($id)
     {
         $factores = plan_factores::find($id);
-        $ejes = plan_ejes::pluck('descripcion','descripcion')->all();
-        return view('Vista_administrador.EditFactores',compact('factores','ejes'));
+        $ejes = plan_ejes::pluck('descripcion', 'id')->all();
+        return view('Vista_administrador.EditFactores', compact('factores', 'ejes'));
     }
+
 
     /**
      * Update the specified resource in storage.
@@ -115,15 +116,18 @@ class FactoresController extends Controller
     {
         $this->validate($request, [
             'desc_factor' => 'required',
-            'descripcion' => 'required',
+            'id_eje' => 'required|integer',  // Validación corregida
         ]);
+
         $factore = plan_factores::find($id);
-        $eje= plan_ejes::pluck('descripcion','descripcion')->all();
-        $factore-> desc_factor = $request->input('desc_factor');
+        $factore->desc_factor = $request->input('desc_factor');
+        $factore->id_eje = $request->input('id_eje');
         $factore->save();
 
-        return redirect()->route('factores.index');
+        return redirect()->route('factores.index')->with('success', 'Factor actualizado correctamente');
     }
+
+
 
     /**
      * Remove the specified resource from storage.

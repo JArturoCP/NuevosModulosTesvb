@@ -284,7 +284,12 @@
                 <span>Usuarios</span></a>
         @endcan
     </li>
-
+    <li class="nav-item">
+        <button type="button" class="btn btn-link nav-link text-white" data-toggle="modal" data-target="#selectPeriodModal">
+            <i class="fas fa-fw fa-table"></i>
+            <span>Seleccionar Período</span>
+        </button>
+    </li>
     <li class="nav-item">
         <a class="nav-link" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
             <i class="fas fa-sign-out-alt"></i>
@@ -295,6 +300,6 @@
         </form>
     </li>
 
-
+@include('partials.modal_periodo')
 
 </ul>

@@ -29,7 +29,7 @@ class PlanDiasVacacionesController extends Controller
         $paseCal = Plan_Pase_Cal::all();
         $planDiasNoLaborales = PlanDiasNoLaborale::all();
         $periodos = GnralPeriodo::all();
-        //dd($planDiasNoLaborales);
+        //dd($periodos);
 
 
         return view('dias_vacaciones.index', compact('planDiasVacaciones','paseCal','planDiasNoLaborales','periodos'));
@@ -84,10 +84,11 @@ class PlanDiasVacacionesController extends Controller
     public function edit($id)
     {
         $planDiasVacaciones = PlanDiasVacaciones::findOrFail($id);
-        $periodos = GnralPeriodo::all();
-
+        $periodos = GnralPeriodo::all(); // Obtener todos los periodos
+        dd($periodos);
         return view('dias_vacaciones.edit', compact('planDiasVacaciones', 'periodos'));
     }
+
 
 
 

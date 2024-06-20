@@ -125,7 +125,6 @@ class LoginController extends Controller
             ->get();
 
 
-        //dd($docente->id_personal);
         session(['id_docente' =>$docente->id_personal,
             'id_periodo'=> $this->verificarPeriodo(),
             'id_carrera'=>$idCarrera,

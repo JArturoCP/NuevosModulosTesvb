@@ -15,13 +15,13 @@
                                     <div class="box-body">
                                         <div class="form-group">
                                             {{ Form::label('Selecciona Inicio de Vacaciones') }}
-                                            <input type="text" name="f_inicio" class="form-control datepicker {{$errors->has('f_inicio') ? 'is-invalid' : ''}}" placeholder="Selecciona Inicio de Vacaciones">
-                                            {!! $errors->first('f_inicio', '<div class="invalid-feedback">:message</p>') !!}
+                                            <input type="text" id="f_inicio" name="f_inicio" class="form-control datepicker {{$errors->has('f_inicio') ? 'is-invalid' : ''}}" placeholder="Selecciona Inicio de Vacaciones">
+                                            {!! $errors->first('f_inicio', '<div class="invalid-feedback">:message</div>') !!}
                                         </div>
                                         <div class="form-group">
                                             {{ Form::label('Selecciona Fin Vacaciones') }}
-                                            <input type="text" name="f_final" class="form-control datepicker {{$errors->has('f_final') ? 'is-invalid' : ''}}" placeholder="Selecciona Fin Vacaciones">
-                                            {!! $errors->first('f_final', '<div class="invalid-feedback">:message</p>') !!}
+                                            <input type="text" id="f_final" name="f_final" class="form-control datepicker {{$errors->has('f_final') ? 'is-invalid' : ''}}" placeholder="Selecciona Fin Vacaciones">
+                                            {!! $errors->first('f_final', '<div class="invalid-feedback">:message</div>') !!}
                                         </div>
                                         <div class="form-group">
                                             {{ Form::label('id_periodo', 'Periodo') }}
@@ -30,7 +30,7 @@
                                                     <option value="{{ $periodo->id_periodo }}">{{ $periodo->periodo }}</option>
                                                 @endforeach
                                             </select>
-                                            {!! $errors->first('id_periodo', '<div class="invalid-feedback">:message</p>') !!}
+                                            {!! $errors->first('id_periodo', '<div class="invalid-feedback">:message</div>') !!}
                                         </div>
                                     </div>
                                 </div>
@@ -46,3 +46,20 @@
         </form>
     </div>
 </div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('.datepicker').datepicker({
+            format: 'yyyy/mm/dd',
+            autoclose: true,
+        });
+
+        // Set the date in 'Selecciona Fin Vacaciones' when the datepicker is shown
+        $('#f_final').on('show', function(e) {
+            var inicioVal = $('#f_inicio').val();
+            if (inicioVal) {
+                $('#f_final').datepicker('update', inicioVal);
+            }
+        });
+    });
+</script>

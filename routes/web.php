@@ -46,8 +46,24 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::resource('plan-temarios', PlanTemarioController::class);
     Route::resource('plan-unidades', PlanUnidadeController::class);
     //Route::resource('plan-subtemas', PlanSubtemaController::class);
-    Route::post('/guardar-descripcion', [VistaDocenteController::class, 'guardarDescripcionDiscapacidad'])->name('guardar.descripcion');
-    Route::get('/mostrar-descripcion/{id_temario}', [VistaDocenteController::class, 'mostrarDescripcionDiscapacidad'])->name('mostrar.descripcion');
+    //Route::post('/guardar-descripcion', [\App\Http\Controllers\VistaDocenteController::class, 'guardarDescripcionDiscapacidad'])->name('guardar.descripcion');
+    //Route::get('/crear-descripcion', [VistaDocenteController::class, 'mostrarFormulario'])->name('crear.descripcion');
+    Route::post('/guardar-descripcion/{id_temario}/{grupo}', [\App\Http\Controllers\VistaDocenteController::class, 'guardarDescripcionDiscapacidad'])->name('guardar.descripcion');
+    Route::get('editar-descripcion/{id_temario}/{grupo}', [\App\Http\Controllers\VistaDocenteController::class, 'editarDescripcionDiscapacidad'])->name('editar.descripcion');
+    Route::put('actualizar-descripcion/{id_temario}/{grupo}', [\App\Http\Controllers\VistaDocenteController::class, 'actualizarDescripcionDiscapacidad'])->name('actualizar.descripcion');
+    Route::post('/guardar-descripcion-diagnostico/{id_temario}/{grupo}', [\App\Http\Controllers\VistaDocenteController::class, 'guardarDescripcionDiagnostico'])->name('guardarDescripcionDiagnostico');
+    Route::get('/editar-descripcion-diagnostico/{id_temario}/{grupo}', [\App\Http\Controllers\VistaDocenteController::class, 'editarDescripcionDiscapacidad'])
+        ->name('editar.descripcion');
+
+    Route::put('/actualizar-descripcion-diagnostico/{id_temario}/{grupo}', [\App\Http\Controllers\VistaDocenteController::class, 'actualizarDescripcionDiagnostico'])
+        ->name('actualizarDescripcionDiagnostico');
+    Route::post('/seleccionar-periodo', [HomeController::class, 'seleccionar'])->name('periodo.seleccionar');
+
+
+
+
+
+    Route::get('/mostrar-descripcion/{id_temario}', [\App\Http\Controllers\VistaDocenteController::class, 'mostrarDescripcionDiscapacidad'])->name('mostrar.descripcion');
     Route::resource('plan-sec-did', PlanSecuenciaDidacticaController::class);
     Route::resource('ejes', GnralEjesController::class);
     Route::get('/home', [HomeController::class, 'index'])->name('home');

@@ -138,6 +138,8 @@ class PlaneacionController extends Controller
         $temas_doc=true;
         $subtema=$temas;
         $fecha_eva_no=$fecha_eva;
+
+        dd($fechas_sesion);
         return redirect()->back()->with(compact('temas_doc' , "subtema", "estrategias", "productos" ,"fechas_no_laborales"
                                                 ,"fechas_sesion", 'sub_sesion' ,'estra_sesion', 'prod_sesion','fecha_eva_no'));
     }
