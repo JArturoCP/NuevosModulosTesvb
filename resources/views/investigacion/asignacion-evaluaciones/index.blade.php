@@ -60,7 +60,11 @@
 @section('content')
     <ul class="nav nav-pills">
         <li class="nav-item">
-            <a class="nav-link active" data-toggle="pill" href="#tabInformes">Informes</a>
+            @if($active)
+                <a class="nav-link" data-toggle="pill" href="#tabInformes">Informes</a>
+            @else
+                <a class="nav-link active" data-toggle="pill" href="#tabInformes">Informes</a>
+            @endif
         </li>
         <li class="nav-item">
             <a class="nav-link" data-toggle="pill" href="#tabInformesAsignados">Informes Asignados</a>
@@ -69,7 +73,11 @@
             <a class="nav-link" data-toggle="pill" href="#tabInformesEvaluar">Informes a Evaluar</a>
         </li>--}}
         <li class="nav-item">
-            <a class="nav-link" data-toggle="pill" href="#tabInformesCumplidos">Informes Cumplidos</a>
+            @if($active)
+                <a class="nav-link active" data-toggle="pill" href="#tabInformesCumplidos">Informes Cumplidos</a>
+            @else
+                <a class="nav-link" data-toggle="pill" href="#tabInformesCumplidos">Informes Cumplidos</a>
+            @endif
         </li>
         <li class="nav-item">
             <a class="nav-link" data-toggle="pill" href="#tabInformesNoCumplidos">Informes No Cumplidos</a>
@@ -83,8 +91,11 @@
     </ul>
 
     <div class="tab-content">
-
-        <div id="tabInformes" class="tab-pane fade show active">
+        @if($active)
+            <div id="tabInformes" class="tab-pane fade">
+        @else
+            <div id="tabInformes" class="tab-pane fade show active">
+        @endif
             <div style="height: 30px;"></div>
             <div class="row pb-3 justify-content-center">
                 <div class="col-md-6">
@@ -294,11 +305,34 @@
             @endif
         </div>
 
-        <div id="tabInformesCumplidos" class="tab-pane container fade">
+        @if($active)
+            <div id="tabInformesCumplidos" class="tab-pane container fade show active">
+        @else
+            <div id="tabInformesCumplidos" class="tab-pane container fade">
+        @endif
+            <form method="GET" action="" enctype="multipart/form-data" id="buscar_convocatoria">
+                <div class="row mt-5 mb-1 justify-content-start">
+                    <div class="col-6">
+                        <select class="form-control" name="convocatorias" aria-labelledby="dropdownMenuButton">
+                            <option value="todos_periodos" selected>Seleccionar todos los periodos</option>
+                            @foreach($convocatorias as $convocatoria)
+                                <option class="dropdown-item" value="{{$convocatoria->id_periodo_envio_inf}}">{{$convocatoria->fecha_inicio}} - {{$convocatoria->fecha_fin->format('d/m/Y')}} {{$convocatoria->observacion}}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="col-6">
+                        <button type="submit" class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </form>
             @if (count($informesCumplidos) == 0)
                 <div class="card col-12 mb-4 py-3 border-bottom-primary">
                     <div class="card-body text-center">
-                        No hay informes cumplidos
+                        No hay informes cumplidos en este periodo
                     </div>
                 </div>
             @else
