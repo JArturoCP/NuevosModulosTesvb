@@ -9,6 +9,8 @@ use App\Http\Controllers\PDF\PDF116Controller;
 use App\Http\Controllers\PDF\PDF118Controller;
 use App\Models\GnralPersonal;
 use App\Models\investigacion\InvActividad;
+use App\Models\investigacion\InvAspeval;
+use App\Models\investigacion\InvEvaluacion;
 use App\Models\investigacion\InvInforme;
 use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvProtprod;
@@ -462,13 +464,9 @@ class InvGenerarPDFController extends Controller
 
             if($pdf->getY()>=250) {
                 $pdf->AddPage();
-
             }
 
         }
-
-
-
 
         $pdf->Ln(35);
 
@@ -507,7 +505,6 @@ class InvGenerarPDFController extends Controller
         $pdf->Output();
         exit;
     }
-
     public function pdfinformetecnico($id)
     {
         $datos_informe=InvInforme::join("inv_tipo_informes","inv_informes.id_tipo_informe","=", "inv_tipo_informes.id_tipo_informe")
@@ -633,7 +630,6 @@ class InvGenerarPDFController extends Controller
         exit;
         //B:Inferior  T:Superior  L:Derecha  R:Derecha
     }
-
     public function pdfprotocolovigencia($id)
     {
         $investigacion_g_protocolo = InvProtocolo::select('inv_protocolos.*')
@@ -903,7 +899,129 @@ class InvGenerarPDFController extends Controller
 
     }
 
+    public function pdfEvaluacionProtocolo($id){
 
+        //AREA DE CONSULTAS, juasjuas
+        $protocolos = InvProtocolo::where('inv_protocolos.id_protocolo',$id)->first();
+        //dd($protocolos);
+        $investigador = GnralPersonal::join('users','gnral_personales.tipo_usuario','=','users.id')
+            ->join('inv_investigadores','users.id','=','inv_investigadores.id_usuario')
+            ->join('inv_protocolos','inv_investigadores.id_investigador','=','inv_protocolos.id_investigador')
+            ->where('inv_protocolos.id_protocolo',$id)
+            ->select('gnral_personales.nombre')
+            ->first();
+        //dd($investigador);
+        $f_evaluacion_prot = InvEvaluacion::with(['resultado'])
+            ->join('inv_protocolos','inv_evaluaciones.id_protocolo','=','inv_protocolos.id_protocolo')
+            ->where('inv_protocolos.id_protocolo',$id)
+            ->first();
+        //dd($f_evaluacion_prot->resultado);
+        $evaluaciones = InvAspeval::with(['aspecto','valor'])
+                                    //Con el with me traigo la información de los otros modelos que se relacionan para asi ya no hacer mas consultas
+                                    //los datos de estos modelos solo son cargados hasta que intento acceder a ellos
+            ->join('inv_evaluaciones','inv_aspeval.id_evaluacion','=','inv_evaluaciones.id_evaluacion')
+            ->join('inv_protocolos','inv_evaluaciones.id_protocolo','=','inv_protocolos.id_protocolo')
+            ->where('inv_protocolos.id_protocolo',$id)
+            ->select('inv_aspeval.*')
+            ->get();
+        //dd($evaluaciones[0]->aspecto);
+        $evaluador = GnralPersonal::join('users','gnral_personales.tipo_usuario','=','users.id')
+            ->join('inv_investigadores','users.id','=','inv_investigadores.id_usuario')
+            ->join('inv_comite','inv_investigadores.id_investigador','=','inv_comite.id_investigador')
+            ->join('inv_evaluaciones','inv_comite.id_comite','=','inv_evaluaciones.id_comite')
+            ->where('inv_evaluaciones.id_protocolo',$id)
+            ->select('gnral_personales.nombre')
+            ->first();
+        //dd($evaluador);
+
+        //Se crea una instancia de la clase si k si
+        $pdf = new PDF118Controller('P','mm','A4');
+        //$pdf = new PDF116('P','mm','A4');
+        $pdf->AddPage();
+        $pdf->SetFont('Arial', '', 10);
+
+        //El ancho mide 190
+        //El alto mide 270 maso
+        //Establecer Y en cualquier valor: $pdf->SetY(270);
+
+        //Titulo de documento, awilson
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->Ln(2);
+        $pdf->Cell(0, 8, utf8_decode('FORMATO PARA EVALUACIÓN DE PROTOCOLOS DE INVESTIGACIÓN'), 0, 1, 'C');
+
+        //Información del documento
+        $pdf->SetFont('Arial', '', 9);
+        $pdf->Ln(4);
+        $pdf->MultiCell(0, 7, utf8_decode('Título de proyecto: '.($protocolos->titulo)), 0, "L");
+        $pdf->MultiCell(0, 7, utf8_decode('Nombre del investigador: '.($investigador->nombre)), 0, "L");
+        $pdf->MultiCell(0, 7, utf8_decode('Periodo de vigencia del proyecto: '.($protocolos->f_inicio->format('d/m/Y')).' al '.($protocolos->f_fin->format('d/m/Y'))), 0, "L");
+        $fecha = new \DateTime($f_evaluacion_prot->fecha);
+        $f_evaluacion_prot->fecha = $fecha->format('d/m/Y');
+        $pdf->MultiCell(0, 7, utf8_decode('Fecha de evaluación: '.($f_evaluacion_prot->fecha)), 0, "L");
+        $pdf->Ln(1);
+
+        $pdf->SetFont('Arial', 'IB', 9);
+        $pdf->MultiCell(0, 7, utf8_decode('Estructura del protocolo'), 0, "L");
+
+        //Encabezado de tabla
+        $pdf->SetFont('Arial', 'B', 9);
+        $pdf->Ln(3);
+        $pdf->SetFillColor(163, 163, 163);
+        $pdf->Cell(70, 10, utf8_decode(''), 1, 0, 'C', true);
+        $pdf->Cell(30, 10, utf8_decode('SI/NO/NO APLICA'), 1, 0, 'C', true);
+        $pdf->Cell(90, 10, utf8_decode('COMENTARIOS'), 1, 1, 'C', true);
+
+        //Información de la tabla con funciones para que se adapte el tamaño de las celdas dependiendo del largo del texto
+        $pdf->SetFont('Arial', '', 9);
+        foreach($evaluaciones as $evaluacion){
+            $logDescripcion_a = $pdf->NbLines(70,$evaluacion->aspecto->descripcion_a);
+            $logComentario = $pdf->NbLines(90,$evaluacion->comentario);
+
+            $bandera=$logDescripcion_a>$logComentario;
+            $saltos=$bandera?$logDescripcion_a-$logComentario:$logComentario-$logDescripcion_a;
+
+            $setY=$pdf->getY();
+
+            $pdf->MultiCell(70,10,utf8_decode($evaluacion->aspecto->descripcion_a).(!$bandera?str_repeat("\n",$saltos):"")." ",1,'L');
+            $setY=$pdf->GetY()-$setY;
+            $setY2=$pdf->getY();
+
+            $pdf->setXY(80, $pdf->getY()-$setY);
+
+            $pdf->Cell(30,$setY,utf8_decode($evaluacion->valor->descripcion_v),1,0,'C');
+
+            $pdf->MultiCell(90,10,utf8_decode($evaluacion->comentario).($bandera?str_repeat("\n",$saltos):"")." ",1,'L');
+            $setY= $pdf->GetY();
+            $pdf->setXY(10, $setY2 > $setY ? $setY2 : $setY);
+
+            if($pdf->getY()>=250) {
+                $pdf->AddPage();
+                $pdf->Ln(3);
+            }
+        }
+
+        $pdf->SetFont('Arial', 'B', 9);
+        $pdf->Ln(4);
+        $pdf->Cell(0,10,utf8_decode('RESULTADO DE LA EVALUACIÓN.'),0,1,'l');
+        $pdf->SetFont('Arial', 'BU', 9);
+        $pdf->Ln(-1);
+        $pdf->Cell(0,7,utf8_decode($f_evaluacion_prot->resultado->descripcion_r),0,1,'l');
+
+        $pdf->SetFont('Arial', 'B', 9);
+        $pdf->Ln(4);
+        $pdf->Cell(0,10,utf8_decode('COMENTARIOS.'),'LTR',1,'l');
+        $pdf->SetFont('Arial', '', 9);
+        $pdf->MultiCell(0,10,utf8_decode($f_evaluacion_prot->comentario),'LRB','J');
+
+        $pdf->Ln(18);
+        $pdf->Cell(60,10,utf8_decode('Nombre y firma del evaluador:'),0,0,'l');
+        $pdf->SetFont('Arial', 'U', 9);
+        $pdf->Cell(80,10,utf8_decode('            '.$evaluador->nombre.'           '),0,1,'l');
+
+        $pdf->Output();
+        exit;
+        //B:Inferior  T:Superior  L:Derecha  R:Derecha
+    }
 
 
     public function index()
