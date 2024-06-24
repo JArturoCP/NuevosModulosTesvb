@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Models\investigacion\InvActividad;
 use App\Models\investigacion\InvAsignaInforme;
 use App\Models\investigacion\InvComite;
+use App\Models\investigacion\InvConvocatoria;
 use App\Models\investigacion\InvInforme;
 use App\Models\investigacion\InvInvestigador;
+use App\Models\investigacion\InvPeriodoEnvioInf;
 use App\Models\investigacion\InvProductose;
 use App\Models\investigacion\InvSeguimientoAct;
 use App\Models\investigacion\InvSeguimientoMeta;
@@ -189,10 +191,34 @@ class InvAsignarInformeController extends Controller
             })
             ->get();*/
 
-        $informesCumplidos= InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
-            ->where("inv_asigna_informes.id_resultado", "=", 12)
-            ->get();
-        //dd($informesCumplidos);
+        $active = false;
+        $periodo_seleccionado = "todos_periodos";
+        if(empty($request->convocatorias))
+        {
+            $informesCumplidos= InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
+                ->where("inv_asigna_informes.id_resultado", "=", 12)
+                ->get();
+        }
+        elseif($request->convocatorias == 'todos_periodos') {
+            $informesCumplidos = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
+                ->where("inv_asigna_informes.id_resultado", "=", 12)
+                ->get();
+
+            $active = true;
+        }
+        else{
+            $informesCumplidos= InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
+                ->where("inv_informes.id_periodo_envio_inf",$request->convocatorias)
+                ->where("inv_asigna_informes.id_resultado", "=", 12)
+                ->get();
+
+            $periodo_seleccionado = InvPeriodoEnvioInf::where('inv_periodo_envio_inf.id_periodo_envio_inf',$request->convocatorias)->first();
+            //dd($periodo_seleccionado);
+
+            $active = true;
+        }
+
+        //dd($request->convocatorias);
 
         $informesNoCumplidos= InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
             ->where("inv_asigna_informes.id_resultado", "=", 13)
@@ -468,6 +494,7 @@ class InvAsignarInformeController extends Controller
             }
         }
 
+        $convocatorias = InvPeriodoEnvioInf::all();
 
         //dd($protocolos);
 
@@ -496,7 +523,9 @@ class InvAsignarInformeController extends Controller
             'informesFinales'=> $informesFinales,
             'estudiantesColaboradores' => $estudiantesColaboradores,
             'estudiantesColaboradoresAsignados'=> $estudiantesColaboradoresAsignados,
-
+            'convocatorias'=>$convocatorias,
+            'active' => $active,
+            'periodo_seleccionado' => $periodo_seleccionado,
         ]);
 
     }
