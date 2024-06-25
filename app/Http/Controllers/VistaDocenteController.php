@@ -199,7 +199,7 @@ class VistaDocenteController extends Controller
 
 
 
-        dd($sessions);
+        //dd($sessions);
 
 
         $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)
@@ -220,6 +220,7 @@ class VistaDocenteController extends Controller
             ->selectRaw("COUNT(CASE WHEN a.discapacidad = 2 THEN 1 END) AS estudiantes_discapacidad")
             ->first();
 
+        $registros = Plan_sistema_evaluacion::where('id_encabezado', $id_temario)->get();
 
 
 
@@ -230,7 +231,7 @@ class VistaDocenteController extends Controller
             'planEncabezado', 'sesion', 'fechas_no_laborales', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario','grupo','descripcion'
-        ,'descripciondiagnostico','sessions'
+        ,'descripciondiagnostico','sessions','registros'
         ));
 
     }
@@ -306,4 +307,15 @@ class VistaDocenteController extends Controller
     }
 
 
+    public function eliminarSistemaEvaluacion(Request $request)
+    {
+        $id_unidad = $request->input('id_unidad');
+        $id_encabezado = $request->input('id_encabezado');
+
+        Plan_sistema_evaluacion::where('id_unidad', $id_unidad)
+            ->where('id_encabezado', $id_encabezado)
+            ->delete();
+
+        return redirect()->back()->with('success', 'Registros eliminados con éxito.');
+    }
 }
