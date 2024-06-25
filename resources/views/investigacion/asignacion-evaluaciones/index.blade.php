@@ -60,11 +60,7 @@
 @section('content')
     <ul class="nav nav-pills">
         <li class="nav-item">
-            @if($active)
-                <a class="nav-link" data-toggle="pill" href="#tabInformes">Informes</a>
-            @else
-                <a class="nav-link active" data-toggle="pill" href="#tabInformes">Informes</a>
-            @endif
+            <a class="nav-link {{$active==0?'active':""}}" data-toggle="pill" href="#tabInformes">Informes</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" data-toggle="pill" href="#tabInformesAsignados">Informes Asignados</a>
@@ -73,29 +69,23 @@
             <a class="nav-link" data-toggle="pill" href="#tabInformesEvaluar">Informes a Evaluar</a>
         </li>--}}
         <li class="nav-item">
-            @if($active)
-                <a class="nav-link active" data-toggle="pill" href="#tabInformesCumplidos">Informes Cumplidos</a>
-            @else
-                <a class="nav-link" data-toggle="pill" href="#tabInformesCumplidos">Informes Cumplidos</a>
-            @endif
+            <a class="nav-link {{$active==1?'active':""}}" data-toggle="pill" href="#tabInformesCumplidos">Informes Cumplidos</a>
         </li>
         <li class="nav-item">
             <a class="nav-link" data-toggle="pill" href="#tabInformesNoCumplidos">Informes No Cumplidos</a>
         </li>
+
         <li class="nav-item">
-            <a class="nav-link" data-toggle="pill" href="#tabInformesNoEnviados">Informes No Enviados</a>
+            <a class="nav-link {{$active==2?'active':""}}" data-toggle="pill" href="#tabInformesNoEnviados">Protocolos con Informes No Enviados</a>
         </li>
+
         <li class="nav-item">
             <a class="nav-link" data-toggle="pill" href="#tabInformesFinales">Informes Finalizados</a>
         </li>
     </ul>
 
     <div class="tab-content">
-        @if($active)
-            <div id="tabInformes" class="tab-pane fade">
-        @else
-            <div id="tabInformes" class="tab-pane fade show active">
-        @endif
+        <div id="tabInformes" class="tab-pane fade {{$active==0?'show active':""}}">
             <div style="height: 30px;"></div>
             <div class="row pb-3 justify-content-center">
                 <div class="col-md-6">
@@ -305,18 +295,14 @@
             @endif
         </div>
 
-        @if($active)
-            <div id="tabInformesCumplidos" class="tab-pane container fade show active">
-        @else
-            <div id="tabInformesCumplidos" class="tab-pane container fade">
-        @endif
+        <div id="tabInformesCumplidos" class="tab-pane container fade {{$active==1?'show active':""}}">
             <form method="GET" action="" enctype="multipart/form-data" id="buscar_convocatoria">
                 <div class="row mt-5 mb-1 justify-content-start">
                     <div class="col-6">
-                        <select class="form-control" name="convocatorias" aria-labelledby="dropdownMenuButton">
+                        <select class="form-control" name="convocatoriasCumplidos" aria-labelledby="dropdownMenuButton">
                             <option value="todos_periodos" selected>Seleccionar todos los periodos</option>
                             @foreach($convocatorias as $convocatoria)
-                                <option class="dropdown-item" value="{{$convocatoria->id_periodo_envio_inf}}">{{$convocatoria->fecha_inicio}} - {{$convocatoria->fecha_fin->format('d/m/Y')}} {{$convocatoria->observacion}}</option>
+                                <option class="dropdown-item" value="{{$convocatoria->id_periodo_envio_inf}}">{{$convocatoria->fecha_inicio->format('d/m/Y')}} - {{$convocatoria->fecha_fin->format('d/m/Y')}} {{$convocatoria->observacion}}</option>
                             @endforeach
                         </select>
                     </div>
@@ -351,23 +337,23 @@
                         </thead>
                         <tbody>
 
-                        @foreach($informesCumplidos as $informe)
+                        @foreach($informesCumplidos as $informee)
                             <tr>
-                                <td>{{ $informe->protocolo->titulo }}</td>
-                                <td>{{ $informe->protocolo->investigadorResponsable->user->gnralPersonal->nombre }}</td>
-                                <td>{{ $informe->tipoInforme->descripcion }}</td>
-                                <td>{{ ucwords($informe->periodo_inicio->formatLocalized('%A %d %B %Y')) }}</td>
-                                <td>{{ ucwords($informe->periodo_fin->formatLocalized('%A %d %B %Y')) }}</td>
+                                <td>{{ $informee->protocolo->titulo }}</td>
+                                <td>{{ $informee->protocolo->investigadorResponsable->user->gnralPersonal->nombre }}</td>
+                                <td>{{ $informee->tipoInforme->descripcion }}</td>
+                                <td>{{ ucwords($informee->periodo_inicio->formatLocalized('%A %d %B %Y')) }}</td>
+                                <td>{{ ucwords($informee->periodo_fin->formatLocalized('%A %d %B %Y')) }}</td>
                                 <td>
-                                    @if ($informe->asignacionInforme)
-                                        {{ $informe->asignacionInforme->comite->investigador->user->gnralPersonal->nombre }}
+                                    @if ($informee->asignacionInforme)
+                                        {{ $informee->asignacionInforme->comite->investigador->user->gnralPersonal->nombre }}
                                     @else
                                         Sin datos registrados
                                     @endif
                                 </td>
                                 <td>
-                                    @if (isset($comentarios[$informe->id_asigna_informes]) && !$comentarios[$informe->id_asigna_informes]->isEmpty())
-                                            @foreach($comentarios[$informe->id_asigna_informes] as $comentario)
+                                    @if (isset($comentarios[$informee->id_asigna_informes]) && !$comentarios[$informee->id_asigna_informes]->isEmpty())
+                                            @foreach($comentarios[$informee->id_asigna_informes] as $comentario)
                                                 {{ $comentario->comentario }}
                                             @endforeach
                                     @else
@@ -376,7 +362,6 @@
                                 </td>
                             </tr>
                         @endforeach
-
                         </tbody>
                     </table>
                 </div>
@@ -438,50 +423,99 @@
             @endif
         </div>
 
-        <div id="tabInformesNoEnviados" class="tab-pane container fade">
-            <div id="informesContent">
-                @if (count($informesNoEnviados) == 0)
-                    <div class="card col-12 mb-4 py-3 border-bottom-primary">
-                        <div class="card-body text-center">
-                            No hay informes no enviados
-                        </div>
+        <div id="tabInformesNoEnviados" class="tab-pane container fade {{$active==2?'show active':""}}">
+            <form method="GET" action="" enctype="multipart/form-data" id="buscar_convocatoria1">
+                <div class="row mt-5 mb-1 justify-content-start">
+                    <div class="col-6">
+                        <select class="form-control" name="convocatoriasNoEnviadas" aria-labelledby="dropdownMenuButton">
+                            <option value="todos_periodos" selected>Seleccionar todos los periodos</option>
+                            @foreach($convocatorias as $convocatoria)
+                                <option class="dropdown-item" value="{{$convocatoria->id_periodo_envio_inf}}">{{$convocatoria->fecha_inicio->format('d/m/Y')}} - {{$convocatoria->fecha_fin->format('d/m/Y')}} {{$convocatoria->observacion}}</option>
+                            @endforeach
+                        </select>
                     </div>
-                @else
-                    @foreach($informesNoEnviados as $titulo => $informes)
-                        <div class="row pt-5 justify-content-center periodo-informe" data-periodo="general">
-                            <div class="col-md-8">
-                                <div class="table-responsive">
-                                    <table class="table table-bordered">
-                                        <thead class="thead-dark">
-                                        <tr>
-                                            <th colspan="3" class="text-center">Título: {{ $titulo }}</th>
-                                        </tr>
-                                        <tr>
-                                            <th>Periodo inicio</th>
-                                            <th>Periodo fin</th>
-                                            <th>Observaciones</th>
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-                                        @foreach (['1', '2', '3', '4'] as $periodo_num)
-                                            <tr class="periodo" data-periodo="@if($periodo_num == '1') primer @elseif($periodo_num == '2') segundo @elseif($periodo_num == '3') tercer @endif">
-                                                @if(isset($informes[$periodo_num]))
-                                                    <td>{{ $informes[$periodo_num]->fecha_inicio }}</td>
-                                                    <td>{{ $informes[$periodo_num]->fecha_fin }}</td>
-                                                    <td>{{ $informes[$periodo_num]->observaciones }}</td>
-                                                @else
-                                                    <td style="background-color: #e9e9e9" colspan="3" class="text-center">Informe Periodo {{ $periodo_num }}</td>
-                                                @endif
-                                            </tr>
-                                        @endforeach
-                                        </tbody>
-                                    </table>
+                    <div class="col-6">
+                        <button type="submit" class="btn btn-secondary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            @if (count($informesNoEnviadosNueva) == 0)
+                <div class="card col-12 mb-4 py-3 border-bottom-primary">
+                    <div class="card-body text-center">
+                        No hay protocolos con informes sin enviar en este periodo.
+                    </div>
+                </div>
+            @else
+                <div class="row pt-5 justify-content-center">
+                    <table class="table table-bordered w-100">
+                        <thead>
+                        <tr>
+                            <th class="text-center align-middle">Titulo</th>
+                            <th class="text-center align-middle">Clave registo</th>
+                            <th class="text-center align-middle">Linea</th>
+                            <th class="text-center align-middle">Fecha inicio</th>
+                            <th class="text-center align-middle">Fecha término</th>
+                            <th class="text-center align-middle">Resumen</th>
+                            <th class="text-center align-middle" style="max-width: 10%; min-width: 10%;">Tarjeta técnica</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($informesNoEnviadosNueva as $protocolo)
+                            <tr>
+                                <td>{{$protocolo->titulo}}</td>
+                                <td>{{$protocolo->clave_registro}}</td>
+                                <td>{{$protocolo->linea->descripcion_l}}</td>
+                                <td>{{date("j-m-Y",strtotime($protocolo->f_inicio))}}</td>
+                                <td>{{date("j-m-Y",strtotime($protocolo->f_fin))}}</td>
+                                <td>
+                                    <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenAce{{ $loop->index }}" title="Ver resumen">Ver resumen</button>
+                                </td>
+                                <td>
+                                    @php $statusEdit=$protocolo->estado==1?true:false @endphp
+
+                                    <div class="justify-content-start row">
+                                        <!--Botones-->
+                                        <a href="#" data-toggle="modal"
+                                           data-target="#modal-tarjeta-tecnica-{{$protocolo->id_protocolo}}"
+                                           title="Tarjeta Técnica"
+                                           class="btn btn-light position-relative mx-1">
+                                            <i class="fas fa-tasks"></i>
+                                        </a>
+                                        @include("investigacion.protocolos.tarjeta-tecnica")
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+                </div>
+                @foreach($informesNoEnviadosNueva as $index => $protocolo )
+                    <div class="modal fade" id="modalresumenAce{{$index}}" tabindex="-1" role="dialog" aria-labelledby="modalresumenAceTitle{{$index}}" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered modal-lg" role="document">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="modalresumenAce{{ $index }}">Resumen</h5>
+                                    <button type="button" class="btn btn-dark ml-auto" data-dismiss="modal"><strong>x</strong></button>
+                                </div>
+                                <div class="modal-body">
+                                    <div class="container">
+                                        <p class="text-justify">{{$protocolo->resumen}}</p>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
                                 </div>
                             </div>
                         </div>
-                    @endforeach
-                @endif
-            </div>
+                    </div>
+                @endforeach
+            @endif
+
         </div>
 
 

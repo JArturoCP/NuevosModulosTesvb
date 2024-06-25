@@ -20,7 +20,7 @@
     <div class="tab-content">
         {{--SIN EVALUAR--}}
         <div class="tab-pane container {{Session::has("tipo_protocolo")?(Session::get("tipo_protocolo")==5?"active":"fade"):"active"}}" id="tabSinEvaluar">
-            <div  class="row content-wrapper">
+            <div  class="row content-wrapper mt-4">
 
                     @if (count($protocolos)==null)
                         <div class="card col-12 mb-4 py-3 border-bottom-primary">

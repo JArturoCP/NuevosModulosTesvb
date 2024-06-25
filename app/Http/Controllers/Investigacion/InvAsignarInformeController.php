@@ -11,6 +11,7 @@ use App\Models\investigacion\InvInforme;
 use App\Models\investigacion\InvInvestigador;
 use App\Models\investigacion\InvPeriodoEnvioInf;
 use App\Models\investigacion\InvProductose;
+use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvSeguimientoAct;
 use App\Models\investigacion\InvSeguimientoMeta;
 use App\Models\investigacion\InvTipoInforme;
@@ -48,17 +49,6 @@ class InvAsignarInformeController extends Controller
         //   dd($this->id_usuario);
         $query = InvInforme::query();
 
-
-
-        /*$informesAsignados = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
-            ->where("inv_asigna_informes.id_resultado", "=", 3)
-            ->with('asignacionInforme.comite.investigador.user')
-            ->whereNull('inv_asigna_informes.deleted_at')
-            ->get();*/
-
-        //dd($informesNoEnviados);
-
-
         $informesSinAsignar = $query->whereNotIn("id_informe", InvAsignaInforme::pluck("id_informe"))
             ->get();
         //dd($informesSinAsignar);
@@ -78,11 +68,6 @@ class InvAsignarInformeController extends Controller
             });
 
             $informesSinAsignar = $query->get(); // Ejecutar la consulta después de aplicar el filtro
-
-            /*if ($informesSinAsignar->isEmpty()) {
-                Toastr::error('No se encontraron resultados para el término de búsqueda proporcionado', 'Error');
-                //return redirect()->back();
-            }*/
         }
 
         $informesAsignados = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
@@ -90,16 +75,6 @@ class InvAsignarInformeController extends Controller
             ->with('asignacionInforme.comite.investigador.user')
             ->whereNull('inv_asigna_informes.deleted_at')
             ->get();
-
-        //dd($informesAsignados);
-
-        /*$informeEvaluar = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
-            ->join("inv_comite", "inv_comite.id_comite","inv_asigna_informes.id_comite")
-            ->join("inv_investigadores", "inv_investigadores.id_investigador","inv_comite.id_investigador")
-            ->where("inv_investigadores.id_usuario",$this->id_usuario)
-            ->where("inv_asigna_informes.id_resultado", "=", 5)
-            ->with('asignacionInforme.comite.investigador.user')
-            ->get();*/
 
         $actividadesPorInforme = [];
         $evidenciasPorInforme = [];
@@ -151,90 +126,72 @@ class InvAsignarInformeController extends Controller
             $evidenciasPorInforme[$informe->id_informe] = $evidencias;
         }
 
-        /*foreach ($informeEvaluar as $informe) {
-            $actividades = InvActividad::select('descripcion')
-                ->join('inv_informes', 'inv_actividades.id_protocolo', '=', 'inv_informes.id_protocolo')
-                ->where('inv_informes.id_informe', $informe->id_informe)
-                ->where(function ($query) use ($informe) {
-                    $query->whereRaw("inv_actividades.f_final >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
-                        ->whereRaw("inv_actividades.f_final <= curdate()");
-                })
-                ->get();
 
-            $actividadesPorInforme[$informe->id_informe] = $actividades;
 
-            $evidencias = InvActividad::select('etiqueta')
-                ->join('inv_informes', 'inv_actividades.id_protocolo', '=', 'inv_informes.id_protocolo')
-                ->where('inv_informes.id_informe', $informe->id_informe)
-                ->where(function ($query) use ($informe) {
-                    $query->whereRaw("inv_actividades.f_final >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
-                        ->whereRaw("inv_actividades.f_final <= curdate()");
-                })
-                ->get();
 
-            $evidenciasPorInforme[$informe->id_informe] = $evidencias;
-        }*/
-
-        //select * from inv_informes join inv_asigna_informes on inv_informes.id_informe=inv_asigna_informes.id_informe
-        //// where inv_asigna_informes.id_resultado=5;
-
-        //Esto es para que cada miembro del comité pueda ver su propio informe que le asignaron, pero falta que los usuarios con mayor
-        //rango puedan ver todos.
-        /*$informesAsignados = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
-            ->where("inv_asigna_informes.id_resultado", "=", 5)
-            ->whereHas('asignacionInforme', function ($query) {
-                $query->whereHas('comite', function ($query) {
-                    $query->whereHas('investigador', function ($query) {
-                        $query->where('id_usuario', $this->id_usuario);
-                    });
-                });
-            })
-            ->get();*/
-
-        $active = false;
-        $periodo_seleccionado = "todos_periodos";
-        if(empty($request->convocatorias))
+        $active = 0;
+        if(empty($request->convocatoriasCumplidos))
         {
             $informesCumplidos= InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
                 ->where("inv_asigna_informes.id_resultado", "=", 12)
                 ->get();
         }
-        elseif($request->convocatorias == 'todos_periodos') {
+        elseif($request->convocatoriasCumplidos == 'todos_periodos') {
             $informesCumplidos = InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
                 ->where("inv_asigna_informes.id_resultado", "=", 12)
                 ->get();
-
-            $active = true;
+            $active = 1;
         }
         else{
             $informesCumplidos= InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
-                ->where("inv_informes.id_periodo_envio_inf",$request->convocatorias)
+                ->where("inv_informes.id_periodo_envio_inf",$request->convocatoriasCumplidos)
                 ->where("inv_asigna_informes.id_resultado", "=", 12)
                 ->get();
-
-            $periodo_seleccionado = InvPeriodoEnvioInf::where('inv_periodo_envio_inf.id_periodo_envio_inf',$request->convocatorias)->first();
-            //dd($periodo_seleccionado);
-
-            $active = true;
+            $active = 1;
         }
 
-        //dd($request->convocatorias);
+        /*dd($request->convocatorias);
+        $informesNoEnviadosNueva = InvProtocolo::leftjoin('inv_informes','inv_protocolos.id_protocolo','=','inv_informes.id_protocolo')
+            ->where('inv_informes.id_periodo_envio_inf',18)
+            ->whereNull('inv_informes.id_protocolo')
+            ->select('inv_protocolos.*')
+            ->get();*/
+
+        if(empty($request->convocatoriasNoEnviadas))
+        {
+            $informesNoEnviadosNueva = InvProtocolo::leftJoin('inv_informes', function($join) {
+                $join->on('inv_protocolos.id_protocolo', '=', 'inv_informes.id_protocolo')
+                    /*->where('inv_informes.id_periodo_envio_inf', 18)*/;})
+                ->whereNull('inv_informes.id_protocolo')
+                ->select('inv_protocolos.*')
+                ->get();
+        }
+        elseif($request->convocatoriasNoEnviadas == 'todos_periodos') {
+            $informesNoEnviadosNueva = InvProtocolo::leftJoin('inv_informes', function($join) {
+                $join->on('inv_protocolos.id_protocolo', '=', 'inv_informes.id_protocolo')
+                    /*->where('inv_informes.id_periodo_envio_inf', 18)*/;})
+                ->whereNull('inv_informes.id_protocolo')
+                ->select('inv_protocolos.*')
+                ->get();
+            $active = 2;
+        }
+        else{
+            $informesNoEnviadosNueva = InvProtocolo::leftJoin('inv_informes', function($join)  use ($request) {
+                $join->on('inv_protocolos.id_protocolo', '=', 'inv_informes.id_protocolo')
+                    ->where('inv_informes.id_periodo_envio_inf', $request->convocatoriasNoEnviadas);})
+                ->whereNull('inv_informes.id_protocolo')
+                ->select('inv_protocolos.*')
+                ->get();
+            $active = 2;
+        }
+
+        $convocatorias = InvPeriodoEnvioInf::all();
+
 
         $informesNoCumplidos= InvInforme::join("inv_asigna_informes", "inv_informes.id_informe", "=", "inv_asigna_informes.id_informe")
             ->where("inv_asigna_informes.id_resultado", "=", 13)
             ->get();
-        //dd($informesNoCumplidos);
 
-
-        /*$informeEvaluar=InvAsignaInforme::join("inv_informes", "inv_informes.id_informe","inv_asigna_informes.id_informe")
-            ->join("inv_comite", "inv_comite.id_comite","inv_asigna_informes.id_comite")
-            ->join("inv_investigadores", "inv_investigadores.id_investigador","inv_comite.id_investigador")
-            ->where("inv_investigadores.id_usuario",$this->id_usuario)
-            ->get();*/
-
-        //dd($informeEvaluar);
-
-        //$comites = InvComite::with('investigador.user')->where('vigencia_fin', '>=', now())->get();
         $comites = InvComite::where('vigencia_fin','>=', now())
             ->join('inv_investigadores','inv_investigadores.id_investigador','inv_comite.id_investigador')
             ->join('users','users.id','inv_investigadores.id_usuario')
@@ -256,9 +213,7 @@ class InvAsignarInformeController extends Controller
                 ->where('id_asigna_informes', $informe->id_asigna_informes)
                 ->get();
         }
-
         $urls = [];
-
         foreach ($informesSinAsignar as $informe) {
             $documentos = InvSeguimientoAct::select('documento')
                 ->join('inv_informes', 'inv_seguimiento_act.id_informe', '=', 'inv_informes.id_informe')
@@ -278,7 +233,6 @@ class InvAsignarInformeController extends Controller
 
             $urls[$informe->id_informe] = $docUrls;
         }
-
         foreach ($informesAsignados as $informe) {
             $documentos = InvSeguimientoAct::select('documento')
                 ->join('inv_informes', 'inv_seguimiento_act.id_informe', '=', 'inv_informes.id_informe')
@@ -299,9 +253,7 @@ class InvAsignarInformeController extends Controller
             $urls[$informe->id_informe] = $docUrls;
         }
         //dd($urls);
-
         $urls_protprod = [];
-
         foreach ($informesSinAsignar as $informe) {
             $documentos = InvSeguimientoMeta::select('documento')
                 ->join('inv_protprod', 'inv_seguimiento_metas.id_protprod', '=', 'inv_protprod.id_protprod')
@@ -320,7 +272,6 @@ class InvAsignarInformeController extends Controller
 
             $urls_protprod[$informe->id_informe] = $docUrls;
         }
-
         foreach ($informesAsignados as $informe) {
             $documentos = InvSeguimientoMeta::select('documento')
                 ->join('inv_protprod', 'inv_seguimiento_metas.id_protprod', '=', 'inv_protprod.id_protprod')
@@ -340,8 +291,6 @@ class InvAsignarInformeController extends Controller
             $urls_protprod[$informe->id_informe] = $docUrls;
         }
         //dd($urls_protprod);
-
-
         foreach ($informesSinAsignar as $informe) {
             $productos_esperados = InvProductose::select('descripcion_pe')
                 ->join('inv_protprod', 'inv_productose.id_productose', '=', 'inv_protprod.id_productoe')
@@ -360,7 +309,6 @@ class InvAsignarInformeController extends Controller
 
             $informe->productos_esperados = $descripciones_productos;
         }
-
         foreach ($informesAsignados as $informe) {
             $productos_esperados = InvProductose::select('descripcion_pe')
                 ->join('inv_protprod', 'inv_productose.id_productose', '=', 'inv_protprod.id_productoe')
@@ -378,18 +326,6 @@ class InvAsignarInformeController extends Controller
 
             $informe->productos_esperados = $descripciones_productos;
         }
-        /*$urls = [];
-        foreach ($documentosPorInforme as $doc){
-            $urls[] = Storage::url($doc);
-        }*/
-
-        //dd($urls);
-        /*$seguimiento_act=InvActividad::join("inv_seguimiento_act","inv_actividades.id_actividad","=", "inv_seguimiento_act.id_actividad")
-            ->join("inv_informes","inv_seguimiento_act.id_informe", "=", "inv_informes.id_informe")
-            ->where("inv_informes.id_informe", $informe->id_informe)
-            ->get();*/
-        //dd($seguimiento_act);
-
         $estudiantesColaboradores = [];
         foreach ($informesSinAsignar as $informe) {
             if ($informe->protocolo->investigadorestudiante->isNotEmpty()) {
@@ -406,7 +342,6 @@ class InvAsignarInformeController extends Controller
                 $estudiantesColaboradores[$informe->id_informe] = [];
             }
         }
-
         $estudiantesColaboradoresAsignados = [];
         foreach ($informesAsignados as $informe) {
             if ($informe->protocolo->investigadorestudiante->isNotEmpty()) {
@@ -423,8 +358,6 @@ class InvAsignarInformeController extends Controller
                 $estudiantesColaboradoresAsignados[$informe->id_informe] = [];
             }
         }
-
-
         $protocolos = DB::table('inv_protocolos')
             ->leftJoin('inv_informes', function($join)
             {
@@ -439,7 +372,6 @@ class InvAsignarInformeController extends Controller
 
         $informesNoEnviados = [];
         $informesFinales = [];
-
         foreach ($protocolos as $protocolo)
         {
             $titulo = $protocolo->titulo;
@@ -453,18 +385,6 @@ class InvAsignarInformeController extends Controller
                     '4' => null,
                 ];
             }
-
-            /*
-            Periodo uno = 1
-            Periodo dos = 2
-            Periodo tres = 3
-            Periodo cuatro = 4
-
-            enero,febrero y marzo = 1 a 3
-            abril, mayo y junio = 4 a 6
-            julio, agosto y septiembre = 7 a 9
-            octubre, noviembre, diciembre = 10 a 12
-             */
 
             if ($protocolo->fecha_inicio && $protocolo->fecha_fin)
             {
@@ -494,9 +414,6 @@ class InvAsignarInformeController extends Controller
             }
         }
 
-        $convocatorias = InvPeriodoEnvioInf::all();
-
-        //dd($protocolos);
 
         $breadcrumbs = [
             ['link' => '/home', 'name' => 'Inicio'],
@@ -525,7 +442,8 @@ class InvAsignarInformeController extends Controller
             'estudiantesColaboradoresAsignados'=> $estudiantesColaboradoresAsignados,
             'convocatorias'=>$convocatorias,
             'active' => $active,
-            'periodo_seleccionado' => $periodo_seleccionado,
+            //'periodo_seleccionado' => $periodo_seleccionado,
+            'informesNoEnviadosNueva' => $informesNoEnviadosNueva
         ]);
 
     }
