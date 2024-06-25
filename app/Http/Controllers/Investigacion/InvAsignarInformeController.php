@@ -358,61 +358,15 @@ class InvAsignarInformeController extends Controller
                 $estudiantesColaboradoresAsignados[$informe->id_informe] = [];
             }
         }
-        $protocolos = DB::table('inv_protocolos')
-            ->leftJoin('inv_informes', function($join)
-            {
-                $join->on('inv_protocolos.id_protocolo', '=', 'inv_informes.id_protocolo')
-                    ->whereNull('inv_informes.deleted_at');//si tiene un borrado suave se quitara de la tabla (no se mostrara en la tabla)
-            })
-            ->leftJoin('inv_periodo_envio_inf', 'inv_informes.id_periodo_envio_inf', '=', 'inv_periodo_envio_inf.id_periodo_envio_inf')
-            ->select('inv_protocolos.id_protocolo', 'inv_protocolos.titulo', 'inv_periodo_envio_inf.fecha_inicio', 'inv_periodo_envio_inf.fecha_fin', 'inv_informes.observaciones', 'inv_informes.deleted_at')
-            ->where('inv_protocolos.estado', 5)
+
+        $informesFinales = DB::table('inv_protocolos as p')
+            ->join('inv_informes as inf', 'p.id_protocolo', '=', 'inf.id_protocolo')
+            ->join('inv_investigadores as i', 'p.id_investigador', '=', 'i.id_investigador')
+            ->join('users as u', 'i.id_usuario', '=', 'u.id')
+            ->select('p.titulo', 'u.name as investigador', 'p.f_inicio', 'p.f_fin')
+            ->where('inf.id_tipo_informe', 2)
             ->get();
 
-
-        $informesNoEnviados = [];
-        $informesFinales = [];
-        foreach ($protocolos as $protocolo)
-        {
-            $titulo = $protocolo->titulo;
-
-            if (!isset($informesNoEnviados[$titulo]))
-            {
-                $informesNoEnviados[$titulo] = [
-                    '1' => null,
-                    '2' => null,
-                    '3' => null,
-                    '4' => null,
-                ];
-            }
-
-            if ($protocolo->fecha_inicio && $protocolo->fecha_fin)
-            {
-                $mesInicio = date('m', strtotime($protocolo->fecha_inicio));
-                if ($mesInicio >= 1 && $mesInicio <= 3)
-                {
-                    $informesNoEnviados[$titulo]['1'] = $protocolo;
-                } elseif ($mesInicio >= 4 && $mesInicio <= 6)
-                {
-                    $informesNoEnviados[$titulo]['2'] = $protocolo;
-                } elseif ($mesInicio >= 7 && $mesInicio <= 9)
-                {
-                    $informesNoEnviados[$titulo]['3'] = $protocolo;
-                } elseif ($mesInicio >= 10 && $mesInicio <= 12)
-                {
-                    $informesNoEnviados[$titulo]['4'] = $protocolo;
-                }
-            }
-
-            // Verificar si el protocolo tiene los cuatro períodos completos
-            if (count(array_filter($informesNoEnviados[$titulo])) == 4)
-            {
-                // Mover el título del protocolo de $informesNoEnviados a $informesFinales
-                $informesFinales[] = $titulo;
-                // Eliminar el informe de $informesNoEnviados
-                unset($informesNoEnviados[$titulo]);
-            }
-        }
 
 
         $breadcrumbs = [
@@ -436,14 +390,13 @@ class InvAsignarInformeController extends Controller
             //'seguimiento_act' => $seguimiento_act,
             'urls'=> $urls,
             'urls_protprod'=> $urls_protprod,
-            'informesNoEnviados'=> $informesNoEnviados,
-            'informesFinales'=> $informesFinales,
             'estudiantesColaboradores' => $estudiantesColaboradores,
             'estudiantesColaboradoresAsignados'=> $estudiantesColaboradoresAsignados,
             'convocatorias'=>$convocatorias,
             'active' => $active,
             //'periodo_seleccionado' => $periodo_seleccionado,
-            'informesNoEnviadosNueva' => $informesNoEnviadosNueva
+            'informesNoEnviadosNueva' => $informesNoEnviadosNueva,
+            'informesFinales' => $informesFinales
         ]);
 
     }

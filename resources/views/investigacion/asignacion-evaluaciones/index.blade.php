@@ -530,16 +530,22 @@
                 <div class="row pt-5 justify-content-center">
                     <div class="col-md-8">
                         <div class="table-responsive">
-                            <table class="table table-bordered">
-                                <thead class="thead-dark">
+                            <table class="table table-bordered w-100">
+                                <thead>
                                 <tr>
                                     <th>Título del Protocolo</th>
+                                    <th>Investigador</th>
+                                    <th>Fecha de Inicio</th>
+                                    <th>Fecha de Fin</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @foreach($informesFinales as $titulo)
+                                @foreach($informesFinales as $informe)
                                     <tr>
-                                        <td>{{ $titulo }}</td>
+                                        <td>{{ $informe->titulo }}</td>
+                                        <td>{{ $informe->investigador }}</td>
+                                        <td>{{ $informe->f_inicio }}</td>
+                                        <td>{{ $informe->f_fin }}</td>
                                     </tr>
                                 @endforeach
                                 </tbody>
@@ -549,6 +555,7 @@
                 </div>
             @endif
         </div>
+
 
 
 
