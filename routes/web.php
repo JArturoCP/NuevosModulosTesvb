@@ -95,8 +95,6 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::get('planeacion/download-pdf/{id_temario}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'downloadPdf'])->name('downloadPdf');
     Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');
     Route::get('sistemaEvaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'sistemaEva'])->name('createSisEva');
-
-    //Route::get('sistemaEvaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'DeletesistemaEva'])->name('DeleteSisEva');
     Route::get('analisisContexto/{id_unidad}/{grupo}',[App\Http\Controllers\VistaDocenteController::class, 'createAnalisis']);
     Route::get('fecha_evaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'fechaEva'])->name('CreateFechaEva');
     Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', [PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');
@@ -179,11 +177,13 @@ Route::group(['middleware' => ['web','auth']], function () {
 
     Route::resource('periodos-informes',Investigacion\InvPeriodoEnvioInfController::class);
 
+    //RUTAS PARA LOS PDF DE INFORMES Y RESULTADO DE EVALUACIÓN DE PROTOCOLOS
     //Route::resource('investigacion-generarpdf',Investigacion\InvGenerarPDFController::class);
     Route::get('generarpdf/pdfinforme/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfinforme'])->name('generarpdf/pdfinforme');
     Route::get('generarpdf/pdfevaluacion/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfevaluacion'])->name('generarpdf/pdfevaluacion');
     Route::get('generarpdf/pdfinformetecnico/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfinformetecnico'])->name('generarpdf/pdfinformetecnico');
     Route::get('generarpdf/pdfprotocolovigencia/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfprotocolovigencia'])->name('generarpdf/pdfprotocolovigencia');
+    Route::get('generarpdf/pdfEvaluacionProtocolo/{id}', [App\Http\Controllers\Investigacion\InvGenerarPDFController::class, 'pdfEvaluacionProtocolo'])->name('generarpdf/pdfEvaluacionProtocolo');
 
     //Route::resource('investigacion/asignacion-evaluaciones', Investigacion\InvAsignarInformerController::class);
     //Route::get('investigacion/asignacion-evaluaciones', [AsignarInformeController::class, 'index'])->name('investigacion.asignacion-evaluaciones.index');

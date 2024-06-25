@@ -223,12 +223,23 @@ class InvComiteController extends Controller
 
       //  dd($protocolos);
 
+        $protocolosEvaluados = InvProtocolo::join("inv_evaluaciones","inv_evaluaciones.id_protocolo","inv_protocolos.id_protocolo")
+            ->join("inv_comite","inv_comite.id_comite","inv_evaluaciones.id_comite")
+            ->join("inv_investigadores","inv_investigadores.id_investigador","inv_comite.id_investigador")
+            ->join("users","inv_investigadores.id_usuario","users.id")
+            ->where("users.id",auth()->user()->id)
+            ->whereNotNull('inv_evaluaciones.id_resultado')
+            ->where("f_fin", ">=", now())
+            ->orderBy('inv_evaluaciones.fecha','desc')
+            ->get(['inv_protocolos.*']);
+
 
         return view('investigacion.comite.evaluacion-protocolos',
-            ['protocolos' => $protocolos,
-                    'investigadores' => $investigadores,
-                    /*'ultimosDatos'=>$ultimosDatos,*/
-                    'comite_investigacion' => $comite_investigacion
+            [   'protocolos' => $protocolos,
+                'investigadores' => $investigadores,
+                /*'ultimosDatos'=>$ultimosDatos,*/
+                'comite_investigacion' => $comite_investigacion,
+                'protocolosEvaluados' => $protocolosEvaluados
             ]);
     }
 

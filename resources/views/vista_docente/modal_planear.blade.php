@@ -302,92 +302,103 @@
                                                     </tbody>
                                                 </table>
 
-                                                <table class="borde">
-                                                    <tr class="borde">
-                                                        <th colspan="3" class="borde" style="text-align: center; background-color: #A6A6A6">CRITERIOS DE EVALUACIÓN</th>
+                                                @php $total = 0; @endphp
+                                                @foreach($ejes as $eje)
+                                                    @php
+                                                        $factores = $eje->getFactoresEjes($subtema[0]->id_unidad, $eje->id, $planEncabezado[0]->id_encabezado);
+                                                        foreach ($factores as $factor) {
+                                                            $total += $factor->ponderacion;
+                                                        }
+                                                    @endphp
+                                                @endforeach
 
-                                                    </tr>
-                                                    <tr class="borde" style="text-align: center; background-color: #A6A6A6">
-                                                        <th colspan="2" style="text-align: end; margin-right: 20px" >UNIDAD {{$subtema[0]->numero}}</th>
-                                                        <td>
-                                                            <form>
-                                                                @csrf
-                                                                @method('delete')
-                                                                <button data-toggle="tooltip" data-placement="left"
-                                                                        title="Eliminar sistema"
-                                                                        type="submit"
-                                                                        class="btn btn-danger btn-sm" style="margin-left: 10px">
-                                                                    <i class="fas fa-trash-alt">
-                                                                    </i>
-                                                                </button>
-                                                                <a data-toggle="tooltip" data-placement="bottom" title="Editar evaluacion" type="button" href="{{ route('createSisEva', [$subtema[0]->id_unidad, $datos_materia_docente[0]->grupo]) }}" class="btn btn-sm btn-success"><i class="far fa-edit"></i></a>
 
-                                                            </form>
-
-                                                        </td>
-                                                    </tr>
-                                                    <tr class="borde" style="text-align: center; background-color: #A6A6A6;">
-                                                        <th class="borde" >Ejes</th>
-                                                        <th class="borde" >Factores</th>
-                                                        <th class="borde">Ponderaciones</th>
-                                                    </tr>
-                                                    @php $total=0; @endphp
-                                                    @foreach($ejes as $eje)
-                                                        @php $aux=count($eje->getFactoresEjes($subtema[0]->id_unidad,$eje->id,$planEncabezado[0]->id_encabezado));
-                                                        @endphp
-                                                        <tr class="borde" style="text-align: center; background-color: #D9D9D9;">
-                                                            <th class="borde" {{$aux>0?"rowspan=".$aux:""}}>{{$eje->descripcion}}</th>
-
-                                                            @foreach($eje->getFactoresEjes($subtema[0]->id_unidad,$eje->id,$planEncabezado[0]->id_encabezado) as $factor)
-                                                                @if($loop->index==0)
+                                                @if ($total > 0)
+                                                    <table class="borde">
+                                                        <tr class="borde">
+                                                            <th colspan="3" class="borde" style="text-align: center; background-color: #A6A6A6">CRITERIOS DE EVALUACIÓN</th>
+                                                        </tr>
+                                                        <tr class="borde" style="text-align: center; background-color: #A6A6A6">
+                                                            <th colspan="2" style="text-align: end; margin-right: 20px">UNIDAD {{$subtema[0]->numero}}</th>
+                                                            <td>
+                                                                <form>
+                                                                    @csrf
+                                                                    @method('delete')
+                                                                    <button data-toggle="tooltip" data-placement="left" title="Eliminar sistema" type="submit" class="btn btn-danger btn-sm" style="margin-left: 10px">
+                                                                        <i class="fas fa-trash-alt"></i>
+                                                                    </button>
+                                                                     <a data-toggle="tooltip" data-placement="bottom" title="Editar evaluacion" type="button" href="{{ route('createSisEva', [$subtema[0]->id_unidad, $datos_materia_docente[0]->grupo]) }}" class="btn btn-sm btn-success"><i class="far fa-edit"></i></a>
+                                                                </form>
+                                                            </td>
+                                                        </tr>
+                                                        <tr class="borde" style="text-align: center; background-color: #A6A6A6;">
+                                                            <th class="borde">Ejes</th>
+                                                            <th class="borde">Factores</th>
+                                                            <th class="borde">Ponderaciones</th>
+                                                        </tr>
+                                                        @foreach($ejes as $eje)
+                                                            @php
+                                                                $factores = $eje->getFactoresEjes($subtema[0]->id_unidad, $eje->id, $planEncabezado[0]->id_encabezado);
+                                                                $aux = count($factores);
+                                                            @endphp
+                                                            <tr class="borde" style="text-align: center; background-color: #D9D9D9;">
+                                                                <th class="borde" {{$aux > 0 ? "rowspan=" . $aux : ""}}>{{$eje->descripcion}}</th>
+                                                                @foreach($factores as $factor)
+                                                                    @if($loop->index == 0)
+                                                                        <th class="borde" style="background-color: white">{{$factor->desc_factor}}</th>
+                                                                        <th class="borde" style="background-color: white">{{$factor->ponderacion}}%</th>
+                                                            </tr>
+                                                            @else
+                                                                <tr class="borde" style="text-align: center">
                                                                     <th class="borde" style="background-color: white">{{$factor->desc_factor}}</th>
                                                                     <th class="borde" style="background-color: white">{{$factor->ponderacion}}%</th>
-                                                        </tr>
-                                                        @else
-                                                            <tr class="borde" style="text-align: center">
-                                                                <th class="borde" style="background-color: white">{{$factor->desc_factor}}</th>
-                                                                <th class="borde" style="background-color: white">{{$factor->ponderacion}}%</th>
+                                                                </tr>
+                                                            @endif
+                                                        @endforeach
+
+                                                        @if($aux == 0)
+                                                            <th></th>
+                                                            <th></th>
                                                             </tr>
                                                         @endif
-                                                        @php $total+=$factor->ponderacion;@endphp
-                                                    @endforeach
-
-                                                    @if($aux==0)
-                                                        <th></th>
-                                                        <th></th>
+                                                        @endforeach
+                                                        <tr class="borde" style="text-align: center">
+                                                            <th class="borde" style="background-color:#D9D9D9" colspan="2">TOTAL: </th>
+                                                            <th class="borde" colspan="1" style="background-color: #D9D9D9">{{$total}}%</th>
                                                         </tr>
-                                                    @endif
-                                                    @endforeach
-
-                                                    <tr class="borde" style="text-align: center">
-                                                        <th class="borde" style="background-color:#D9D9D9" colspan="2">TOTAL: </th>
-                                                        <th class="borde" colspan="1" style="background-color: #D9D9D9">{{$total}}%</th>
-                                                    </tr>
-
-
-                                                    {{--<tr class="borde" style="text-align: center">
-                                                        <th class="borde" style="background-color:#D9D9D9">Ponderación Total</th>
-                                                        <td class="borde" width="15%">ser</td>
-                                                        <td class="borde" width="15%">convivir</td>
-                                                        <td class="borde">hacer</td>
-                                                        <td class="borde">Saber</td>
-                                                        <td class="borde"></td>
-                                                    </tr>--}}
-                                                </table>
+                                                    </table>
+                                                @endif
                                             </div>
-                                            @if(!(isset($pp[$subtema[0]->id_unidad]) && count($pp) > 0))
-                                                <div style="text-align: center; padding: 10px;" >
-                                                    <a  type="button" data-toggle="tooltip"
-                                                        href="{{route('ProyectoPractica.create').'/?unidad='.$subtema[0]->id_unidad .  '& grupo='.$datos_materia_docente[0]->grupo}}"
-                                                        class="btn btn-info btn-icon-split">
-                                                        <span  class="icon text-white-50">
-                                                            <i  class="fas fa-plus-circle"></i>
-                                                        </span>
-                                                        <span  class="text">Agregar Proyecto y/o practica</span>
-                                                    </a>
-                                                </div>
-                                            @endif
-                                            @if(!(count($contenido) > 0 && isset($contenido[$subtema[0]->id_unidad])) && (isset($pp[$subtema[0]->id_unidad]) && count($pp) > 0))
+                                            <div style="text-align: center; padding: 10px;">
+                                                @if($total==0)
+                                                    <div style="display: inline-block; margin-right: 10px;">
+                                                        <a type="button" data-toggle="tooltip"
+                                                           href="{{ route('createSisEva', [$subtema[0]->id_unidad, $datos_materia_docente[0]->grupo]) }}"
+                                                           class="btn btn-info btn-icon-split">
+                                                            <span class="icon text-white-50">
+                                                                <i class="fas fa-plus-circle"></i>
+                                                            </span>
+                                                            <span class="text">Agregar criterios de evaluación</span>
+                                                        </a>
+                                                    </div>
+                                                @endif
+
+                                                @if(!(isset($pp[$subtema[0]->id_unidad]) && count($pp) > 0))
+                                                    <div style="display: inline-block;">
+                                                        <a type="button" data-toggle="tooltip"
+                                                           href="{{ route('ProyectoPractica.create').'/?unidad='.$subtema[0]->id_unidad . '&grupo='.$datos_materia_docente[0]->grupo }}"
+                                                           class="btn btn-info btn-icon-split">
+                                                            <span class="icon text-white-50">
+                                                                <i class="fas fa-plus-circle"></i>
+                                                            </span>
+                                                            <span class="text">Agregar Proyecto y/o práctica</span>
+                                                        </a>
+                                                    </div>
+                                                @endif
+                                            </div>
+
+
+                                        @if(!(count($contenido) > 0 && isset($contenido[$subtema[0]->id_unidad])) && (isset($pp[$subtema[0]->id_unidad]) && count($pp) > 0))
                                                 <div style="text-align: center; padding: 10px;">
                                                     <a  type="button" data-toggle="tooltip"
                                                         href="{{route('createSisEva',[$subtema[0]->id_unidad,$datos_materia_docente[0]->grupo])}}"
@@ -485,6 +496,7 @@
                 </div>
             </div>
         </div>
+
     @include('vista_docente.modal_discapacidad')
     @include('vista_docente.modal_editar_discapacidad')
     @include('vista_docente.modal_fechas_disp')
