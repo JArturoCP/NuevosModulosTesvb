@@ -129,6 +129,7 @@ class LoginController extends Controller
             'id_periodo'=> $this->verificarPeriodo(),
             'id_carrera'=>$idCarrera,
             'id_periodo_carrera'=>$idPeriodoCarrera]);
+
         Session::save();
     }
 }

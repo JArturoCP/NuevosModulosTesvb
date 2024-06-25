@@ -40,6 +40,7 @@ class PlaneacionController extends Controller
         return redirect()->back()->with(['temas_doc' => true, "subtema" => $temas]);
     }
     protected function sistemaEva(Request $request, $id_unidad, $grupo){
+        session()->put('show_modal', true);
         $unidad = PlanUnidade::findOrFail($id_unidad);
         return redirect()->back()->with(['sistema'=>true, 'id_unidad'=> $id_unidad, 'grupo'=>$grupo, 'unidad'=>$unidad]);
     }
@@ -99,7 +100,6 @@ class PlaneacionController extends Controller
 
         $temario = PlanTemario::findOrFail($id_temario);
         $temas = PlanTemario::temasPlaneacion($temario->id_materia, $id_unidad);
-
         $estrategias = PlanEstrategia::all();
         $productos = PlanProducto::all();
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),$grupo,$temario->id_materia);
@@ -139,12 +139,13 @@ class PlaneacionController extends Controller
         $subtema=$temas;
         $fecha_eva_no=$fecha_eva;
 
-        dd($fechas_sesion);
+
         return redirect()->back()->with(compact('temas_doc' , "subtema", "estrategias", "productos" ,"fechas_no_laborales"
                                                 ,"fechas_sesion", 'sub_sesion' ,'estra_sesion', 'prod_sesion','fecha_eva_no'));
     }
 
-    protected function store(Request $request){ dd($request->all());
+    protected function store(Request $request){
+        //dd($request->all());
      $v = $request->validate(['fecha' => 'required','subtemaSelected' => 'required', 'estrategiaSelected' => 'required', 'productoSelected' => 'required','tipoDeHora' => 'required']);
         $request['fecha'] = Carbon::createFromFormat('d-m-Y', $request->fecha)->format('Y-m-d');
         if ($request->tipoDeHora == 1) {

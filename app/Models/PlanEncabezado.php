@@ -69,4 +69,9 @@ class PlanEncabezado extends Model
             ->get();
         return $datos;
     }
+
+    public function temario()
+    {
+        return $this->belongsTo(PlanTemario::class, 'id_temario');
+    }
 }

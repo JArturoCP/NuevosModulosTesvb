@@ -28,4 +28,15 @@ class PlanUnidade extends Model
             ->get();
         return $datos_materia;
     }
+
+    public function temario()
+    {
+        return $this->belongsTo(PlanTemario::class, 'id_temario');
+    }
+
+    public function producto()
+    {
+        return $this->hasOne(PlanProducto::class, 'id_producto', 'id_unidad'); // Ajustar según tu esquema
+    }
+
 }

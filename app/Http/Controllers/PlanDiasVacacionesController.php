@@ -85,7 +85,7 @@ class PlanDiasVacacionesController extends Controller
     {
         $planDiasVacaciones = PlanDiasVacaciones::findOrFail($id);
         $periodos = GnralPeriodo::all(); // Obtener todos los periodos
-        dd($periodos);
+
         return view('dias_vacaciones.edit', compact('planDiasVacaciones', 'periodos'));
     }
 

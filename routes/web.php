@@ -80,6 +80,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::get("get_carreras/{id_carreras}", [\App\Http\Controllers\VistaDocenteController::class, 'Listarcarrera']);
     Route::resource('plan-estrategia', PlanEstrategiaController::class);
     Route::resource('planeacion', PlaneacionController::class);
+    Route::post('/planeacion', [PlaneacionController::class, 'store'])->name('planeacion.store');
     Route::resource('ProyectoPractica', ProyectoPracticaController::class);
     Route::get("get_temario/{id_temario}/{grupo}", [\App\Http\Controllers\VistaDocenteController::class, 'datos_matDoc']);
     Route::get("crea_competencia/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'cargaCompetencia'])->name('cargaCompetencia');
@@ -99,6 +100,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', [PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');
     Route::patch('/plan-estrategias/{id}', 'PlanEstrategiaController@update')->name('plan-estrategias.update');
     Route::put('/plan-estrategias/{planEstrategia}', 'PlanEstrategiaController@update')->name('plan-estrategias.update');
+    Route::delete('/eliminar-sistema-evaluacion', [\App\Http\Controllers\VistaDocenteController::class, 'eliminarSistemaEvaluacion'])->name('eliminarSistemaEvaluacion');
 
 
 

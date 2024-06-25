@@ -202,6 +202,14 @@
             </form>
         </div>
     </div>
+    @push("scripts")
+
+        <script type="text/javascript">
+            $(document).ready(function (){
+                $("#unidad_subtema").modal()
+            })
+        </script>
+    @endpush
 @endif
 @include("plan-subtemas.edit")
 @include("plan-estrategia.create")

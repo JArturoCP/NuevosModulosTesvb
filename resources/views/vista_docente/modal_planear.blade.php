@@ -142,6 +142,7 @@
                                                     data-target="#collapse{{$subtema[0]->id_unidad}}" aria-expanded="true"
                                                     aria-controls="collapseOne">
                                                 Unidad {{$subtema[0]->numero}}: "{{$subtema[0]->nombre}}"
+
                                             </button>
                                         </h5>
                                     </div>
@@ -252,7 +253,6 @@
                                                                     </td>
                                                                     <td style="word-wrap:break-word">
                                                                         @foreach($productos_sesion[$s->unidad] as $prod)
-
                                                                             @if($prod->unidad == $subtema[0]->numero && $prod->fecha_sesion == $s->fecha_sesion)
                                                                                 <li>{{$prod->producto}}</li>
                                                                             @endif
@@ -264,6 +264,7 @@
                                                                             method="POST">
                                                                             @csrf
                                                                             @method('DELETE')
+                                                                            <input type="hidden" name="keepOpen" value="true">
                                                                             <button type="submit" data-toggle="tooltip"
                                                                                     title="Eliminar Subtema"
                                                                                     class="btn"
@@ -312,6 +313,7 @@
                                                     @endphp
                                                 @endforeach
 
+
                                                 @if ($total > 0)
                                                     <table class="borde">
                                                         <tr class="borde">
@@ -320,13 +322,17 @@
                                                         <tr class="borde" style="text-align: center; background-color: #A6A6A6">
                                                             <th colspan="2" style="text-align: end; margin-right: 20px">UNIDAD {{$subtema[0]->numero}}</th>
                                                             <td>
-                                                                <form>
+                                                                <form action="{{ route('eliminarSistemaEvaluacion') }}" method="POST" onsubmit="return confirm('¿Estás seguro de que quieres eliminar estos registros?');">
                                                                     @csrf
-                                                                    @method('delete')
+                                                                    @method('DELETE')
+                                                                    <input type="hidden" name="id_unidad" value="{{ $subtema[0]->id_unidad }}">
+                                                                    <input type="hidden" name="id_encabezado" value="{{ $planEncabezado[0]->id_encabezado }}">
                                                                     <button data-toggle="tooltip" data-placement="left" title="Eliminar sistema" type="submit" class="btn btn-danger btn-sm" style="margin-left: 10px">
                                                                         <i class="fas fa-trash-alt"></i>
                                                                     </button>
-                                                                     <a data-toggle="tooltip" data-placement="bottom" title="Editar evaluacion" type="button" href="{{ route('createSisEva', [$subtema[0]->id_unidad, $datos_materia_docente[0]->grupo]) }}" class="btn btn-sm btn-success"><i class="far fa-edit"></i></a>
+                                                                    <a data-toggle="tooltip" data-placement="bottom" title="Editar evaluación" type="button" href="{{ route('createSisEva', [$subtema[0]->id_unidad, $datos_materia_docente[0]->grupo]) }}" class="btn btn-sm btn-success">
+                                                                        <i class="far fa-edit"></i>
+                                                                    </a>
                                                                 </form>
                                                             </td>
                                                         </tr>
@@ -495,6 +501,23 @@
                 </div>
             </div>
         </div>
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                var urlParams = new URLSearchParams(window.location.search);
+                var keepOpen = urlParams.has('keepOpen');
+
+                if (keepOpen) {
+                    var collapseId = 'collapse{{$subtema[0]->id_unidad}}';
+                    var collapseElement = document.getElementById(collapseId);
+
+                    if (collapseElement) {
+                        collapseElement.classList.add('show');
+                    }
+                }
+            });
+        </script>
+
+
 
     @include('vista_docente.modal_discapacidad')
     @include('vista_docente.modal_editar_discapacidad')

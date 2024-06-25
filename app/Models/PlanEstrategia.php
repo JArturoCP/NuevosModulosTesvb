@@ -25,4 +25,7 @@ class PlanEstrategia extends Model
     protected $table = 'plan_estrategias';
 
     public $incrementing = false;
+
+
+
 }
