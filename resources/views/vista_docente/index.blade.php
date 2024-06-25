@@ -1,7 +1,6 @@
 @extends('layouts.template')
 @section('content')
     @if(isset($vista_docente[0]))
-
     @endif
     <div>
         <div>
@@ -23,6 +22,7 @@
                                                      title="Gestionar Materias de {{$materias_carreras[0]->carrera}} "
                                                     class="list-group-item list-group-item-action">
                                                      {{$materias_carreras[0]->carrera}}
+
                                                  </a>
                                             </div>
                                             @endif

@@ -44,7 +44,7 @@
    // array_push($array, $controlAdmin->fecha_entrega);
 
 @endphp
-<div class="modal fade bd-example-modal-lg" id="unidad_subtema" tabindex="-1" role="dialog"
+<div class="modal fade bd-example-modal-lg" id="edit_subtema" tabindex="-1" role="dialog"
          aria-labelledby="myLargeModalLabel" aria-hidden="true">
         <div class="modal-dialog  modal-xl ">
             <form method="POST" action="{{ route('ControlAdmin.update', $controlAdmin->id_control_admin)}}" role="form" enctype="multipart/form-data">
@@ -137,15 +137,19 @@
             }
         }
     }
+    $(document).ready(function (){
+        $("#edit_subtema").modal()
+    })
 </script>
+
 <style>
     select {
-        -webkit-appearance: none; /* para eliminar la flecha en Chrome, Safari y Opera */
-        -moz-appearance: none; /* para eliminar la flecha en Firefox */
-        appearance: none; /* para eliminar la flecha en IE y Edge */
-        padding: 0 20px; /* para dar espacio para mostrar el texto seleccionado */
-        border: none; /* para eliminar el borde predeterminado */
-        background-color: #f2f2f2; /* para dar un color de fondo al campo */
-        cursor: pointer; /* para mostrar el cursor de selección al pasar sobre el campo */
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
+        padding: 0 20px;
+        border: none;
+        background-color: #f2f2f2;
+        cursor: pointer;
     }
 </style>

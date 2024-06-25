@@ -13,4 +13,14 @@ class PlanProdSesion extends Model
     protected $primaryKey = 'id_prod_sesion';
     protected $table = 'plan_prod_sesion';
 
+
+    public function producto()
+    {
+        return $this->belongsTo(PlanProducto::class, 'id_productos');
+    }
+
+    public function secuenciaDidactica()
+    {
+        return $this->belongsTo(PlanSecuenciaDidactica::class, 'id_secuencia');
+    }
 }

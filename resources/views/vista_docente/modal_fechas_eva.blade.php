@@ -28,7 +28,7 @@
         $array = array_diff($fechas_semestre, $fechas_evaluacion);
         $fechas_evaluacion=array_diff($fechas_semestre,$fechas_evaluacion);
     @endphp
-    <div class="modal fade bd-example-modal-lg" id="unidad_subtema" tabindex="-1" role="dialog"
+    <div class="modal fade bd-example-modal-lg" id="FechaEva" tabindex="-1" role="dialog"
          aria-labelledby="myLargeModalLabel" aria-hidden="true">
         <div class="modal-dialog  modal-xl ">
             <form method="POST" action="{{ route('ControlAdmin.store')}}" role="form" enctype="multipart/form-data">
@@ -119,7 +119,11 @@
             }
         }
     }
+    $(document).ready(function (){
+        $("#FechaEva").modal()
+    })
 </script>
+
 <style>
     select {
         -webkit-appearance: none; /* para eliminar la flecha en Chrome, Safari y Opera */

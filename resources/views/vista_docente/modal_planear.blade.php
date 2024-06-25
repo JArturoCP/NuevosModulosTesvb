@@ -142,6 +142,7 @@
                                                     data-target="#collapse{{$subtema[0]->id_unidad}}" aria-expanded="true"
                                                     aria-controls="collapseOne">
                                                 Unidad {{$subtema[0]->numero}}: "{{$subtema[0]->nombre}}"
+
                                             </button>
                                         </h5>
                                     </div>
@@ -252,7 +253,6 @@
                                                                     </td>
                                                                     <td style="word-wrap:break-word">
                                                                         @foreach($productos_sesion[$s->unidad] as $prod)
-
                                                                             @if($prod->unidad == $subtema[0]->numero && $prod->fecha_sesion == $s->fecha_sesion)
                                                                                 <li>{{$prod->producto}}</li>
                                                                             @endif
@@ -320,7 +320,8 @@
                                                                     <i class="fas fa-trash-alt">
                                                                     </i>
                                                                 </button>
-                                                                {{-- <a data-toggle="tooltip" data-placement="bottom" title="Editar evaluacion" type="button" href="{{ route('createSisEva', [$subtema[0]->id_unidad, $datos_materia_docente[0]->grupo]) }}" class="btn btn-sm btn-success"><i class="far fa-edit"></i></a>--}}
+                                                                <a data-toggle="tooltip" data-placement="bottom" title="Editar evaluacion" type="button" href="{{ route('createSisEva', [$subtema[0]->id_unidad, $datos_materia_docente[0]->grupo]) }}" class="btn btn-sm btn-success"><i class="far fa-edit"></i></a>
+
                                                             </form>
 
                                                         </td>

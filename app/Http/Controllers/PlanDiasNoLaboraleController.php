@@ -61,7 +61,7 @@ class PlanDiasNoLaboraleController extends Controller
     public function show($id)
     {
         $planDiasNoLaborale = PlanDiasNoLaborale::find($id);
-        dd($planDiasNoLaborale);
+
         return view('dias_vacaciones.show', compact('planDiasNoLaborale'));
     }
 

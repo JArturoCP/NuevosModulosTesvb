@@ -99,4 +99,14 @@ class PlanTemario extends Model
         dd($datos_materia_docente);
         return $datos_materia_docente;
     }
+
+    public function unidades()
+    {
+        return $this->hasMany(PlanUnidade::class, 'id_temario');
+    }
+
+    public function secuencias()
+    {
+        return $this->hasMany(PlanSecuenciaDidactica::class, 'id_temario', 'id_temario');
+    }
 }

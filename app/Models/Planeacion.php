@@ -43,6 +43,7 @@ class Planeacion extends Model
             ->where(DB::raw('CONCAT(gnral_materias.id_semestre,"0",gnral_horas_profesores.grupo)'), $grupo)
             ->get();
 
+
         return $datos_materia_docente;
     }
 

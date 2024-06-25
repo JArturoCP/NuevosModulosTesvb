@@ -7,6 +7,7 @@ use App\Models\PlanControlAdmin;
 use App\Models\plandiscapacidad_descripciones;
 use App\Models\PlanEncabezado;
 use App\Models\PlanResDiagnostico;
+use App\Models\PlanSecuenciaDidactica;
 use App\Models\PlanTemario;
 use App\Models\PlanUnidade;
 use App\Models\Plan_sistema_evaluacion;
@@ -159,8 +160,11 @@ class VistaDocenteController extends Controller
                 'grupo' => $grupo,
                 'id_personal' =>  session('id_docente')
             ]);
+
+
             //$planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         }
+
 
         //$sistema_eva= plan_sistema_evaluacion::getFactoresPonderacion($id_unidad,$grupo,28);
 
@@ -170,6 +174,33 @@ class VistaDocenteController extends Controller
         $descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)
             ->where('grupo', $grupo)
             ->first();
+
+
+
+        $sessions = PlanSecuenciaDidactica::with([
+            'encabezado.temario.unidades',
+            'estrategias',
+            'productos'
+        ])->get()->groupBy(function ($secuencia) {
+            return $secuencia->encabezado->temario->unidades->first()->nombre;
+        })->map(function ($items, $unidad) {
+            return $items->map(function ($secuencia) {
+                $estrategia = $secuencia->estrategias->first();
+                $producto = $secuencia->productos->first();
+                return [
+                    'sesion' => $secuencia->numero_sesion,
+                    'fecha_sesion' => $secuencia->fecha_sesion,
+                    'estrategia' => optional($estrategia)->estrategias,
+                    'producto' => optional($producto)->descripcion,
+                    'id_secuencia' => $secuencia->id_secuencia,
+                ];
+            });
+        });
+
+
+
+        dd($sessions);
+
 
         $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)
             ->where('grupo', $grupo)
@@ -190,6 +221,8 @@ class VistaDocenteController extends Controller
             ->first();
 
 
+
+
         //dd($sistema_eva);
         //return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas", "result","ejes","factores"));
         return view('vista_docente.modal_planear', compact(
@@ -197,7 +230,7 @@ class VistaDocenteController extends Controller
             'planEncabezado', 'sesion', 'fechas_no_laborales', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario','grupo','descripcion'
-        ,'descripciondiagnostico'// Aquí pasamos id_temario
+        ,'descripciondiagnostico','sessions'
         ));
 
     }
