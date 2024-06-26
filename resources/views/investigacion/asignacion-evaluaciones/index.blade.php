@@ -529,23 +529,41 @@
             @else
                 <div class="row pt-5 justify-content-center">
                     <div class="col-md-8">
+                        <div class="d-flex justify-content-start mb-4">
+                            <div class="form-group d-flex">
+                                <select class="form-control" id="filterYear">
+                                    <option value="all">Seleccionar todos los años</option>
+                                    @foreach($anios as $anio)
+                                        <option value="{{ $anio }}">{{ $anio }}</option>
+                                    @endforeach
+                                </select>
+                                <button id="applyFilter" class="btn btn-secondary ml-2">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                        <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
                         <div class="table-responsive">
-                            <table class="table table-bordered w-100">
+                            <table class="table table-bordered" id="informesTable">
                                 <thead>
                                 <tr>
                                     <th>Título del Protocolo</th>
                                     <th>Investigador</th>
                                     <th>Fecha de Inicio</th>
                                     <th>Fecha de Fin</th>
+                                    <th>Fecha de Elaboración</th>
                                 </tr>
                                 </thead>
                                 <tbody>
                                 @foreach($informesFinales as $informe)
-                                    <tr>
+                                    <tr data-year="{{ date('Y', strtotime($informe->fecha_elaboracion)) }}">
                                         <td>{{ $informe->titulo }}</td>
                                         <td>{{ $informe->investigador }}</td>
                                         <td>{{ $informe->f_inicio }}</td>
                                         <td>{{ $informe->f_fin }}</td>
+                                        <td>{{ date('Y-m-d', strtotime($informe->fecha_elaboracion)) }}</td>
                                     </tr>
                                 @endforeach
                                 </tbody>
@@ -556,7 +574,20 @@
             @endif
         </div>
 
+        <script>
+            document.getElementById('applyFilter').addEventListener('click', function() {
+                var year = document.getElementById('filterYear').value;
+                var rows = document.querySelectorAll('#informesTable tbody tr');
 
+                rows.forEach(function(row) {
+                    if (year === 'all' || row.getAttribute('data-year') === year) {
+                        row.style.display = '';
+                    } else {
+                        row.style.display = 'none';
+                    }
+                });
+            });
+        </script>
 
 
 

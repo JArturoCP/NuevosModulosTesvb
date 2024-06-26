@@ -363,9 +363,15 @@ class InvAsignarInformeController extends Controller
             ->join('inv_informes as inf', 'p.id_protocolo', '=', 'inf.id_protocolo')
             ->join('inv_investigadores as i', 'p.id_investigador', '=', 'i.id_investigador')
             ->join('users as u', 'i.id_usuario', '=', 'u.id')
-            ->select('p.titulo', 'u.name as investigador', 'p.f_inicio', 'p.f_fin')
+            ->select('p.titulo', 'u.name as investigador', 'p.f_inicio', 'p.f_fin', 'inf.fecha_elaboracion')
             ->where('inf.id_tipo_informe', 2)
             ->get();
+
+        $anios = DB::table('inv_informes')
+            ->select(DB::raw('YEAR(fecha_elaboracion) as anio'))
+            ->distinct()
+            ->orderBy('anio', 'asc')
+            ->pluck('anio');
 
 
 
@@ -396,7 +402,8 @@ class InvAsignarInformeController extends Controller
             'active' => $active,
             //'periodo_seleccionado' => $periodo_seleccionado,
             'informesNoEnviadosNueva' => $informesNoEnviadosNueva,
-            'informesFinales' => $informesFinales
+            'informesFinales' => $informesFinales,
+            'anios' => $anios
         ]);
 
     }
