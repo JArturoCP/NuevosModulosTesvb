@@ -264,7 +264,7 @@
                                                                             method="POST">
                                                                             @csrf
                                                                             @method('DELETE')
-                                                                            <input type="hidden" name="keepOpen" value="true">
+                                                                            
                                                                             <button type="submit" data-toggle="tooltip"
                                                                                     title="Eliminar Subtema"
                                                                                     class="btn"
@@ -501,21 +501,7 @@
                 </div>
             </div>
         </div>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                var urlParams = new URLSearchParams(window.location.search);
-                var keepOpen = urlParams.has('keepOpen');
 
-                if (keepOpen) {
-                    var collapseId = 'collapse{{$subtema[0]->id_unidad}}';
-                    var collapseElement = document.getElementById(collapseId);
-
-                    if (collapseElement) {
-                        collapseElement.classList.add('show');
-                    }
-                }
-            });
-        </script>
 
 
 
