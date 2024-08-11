@@ -307,7 +307,7 @@ class Planeacion extends Model
                 "plan_proyecto_practicas.id_unidad",
                 "plan_unidades.competencia as competenciaU",
                 "plan_proyecto_practicas.grupo",
-                "plan_proyecto_practicas.ponderacion")
+                "plan_proyecto_practicas.Descripcion_p",)
             ->where("plan_unidades.id_temario", $id_temario)
             ->where("plan_proyecto_practicas.grupo", $grupo)
             ->get()->groupBy('id_unidad');

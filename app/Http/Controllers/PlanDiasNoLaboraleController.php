@@ -12,13 +12,13 @@ use Illuminate\Http\Response;
 
 class PlanDiasNoLaboraleController extends Controller
 {
-    function __construct()
+/*function __construct()
     {
         $this->middleware('permission:Ver-Días-No-laborables|Crear-Días-No-laborables|Editar-Días-No-laborables|Borrar-Días-No-laborables',['only' => ['index']]);
         $this->middleware('permission:Crear-Días-No-laborables', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Días-No-laborables', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Días-No-laborables', ['only' => ['destroy']]);
-    }
+    }*/
     public function index()
     {
         $planDiasNoLaborales = PlanDiasNoLaborale::all();

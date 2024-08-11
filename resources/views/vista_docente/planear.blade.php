@@ -1,15 +1,43 @@
 @extends('layouts.template')
 @section('content')
-
+    <style>
+        .custom-badge {
+            background-color: #43a1d2;
+            color: white;
+            border-radius: 12px;
+            padding: 5px 10px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin: 0;
+        }
+        .custom-badge i {
+            margin-right: 5px;
+        }
+        .custom-badge .text {
+            display: flex;
+            flex-direction: column;
+        }
+        .custom-badge .name {
+            font-weight: bold;
+        }
+    </style>
     <div class="w3-card-4" style="max-width: 1000rem;">
 
-    @if(isset($vista_docente) && count($vista_docente) > 0)
-        <span class="badge badge-pill badge-primary"
-              style="float: right;margin-top: -35px; background: #43a1d2;">
-            <label>{{ $vista_docente[0]->nombre }}</label> {{ $vista_docente[0]->periodo }}
-        </span>
-    @endif
-    <div class="w3-card-4 " style="max-width: 1000rem;">
+        @if(isset($vista_docente) && count($vista_docente) > 0)
+            <div class="d-flex justify-content-end align-items-center mb-2">
+                <div class="custom-badge">
+                    <i class="fas fa-user-tie"></i>
+                    <div class="text">
+                        <div class="name">{{ $vista_docente[0]->nombre }}</div>
+                        <div class="small">{{ $vista_docente[0]->periodo }}</div>
+                    </div>
+                </div>
+            </div>
+        @endif
+
+        <div class="w3-card-4 " style="max-width: 1000rem;">
 
         <header class="w3-container" style="background-color: #1a386a">
             <h1 style="color: white; font-size: 1.75rem;">Asignaturas del Programas De Estudio</h1>

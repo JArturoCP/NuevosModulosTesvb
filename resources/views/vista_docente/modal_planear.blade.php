@@ -264,7 +264,7 @@
                                                                             method="POST">
                                                                             @csrf
                                                                             @method('DELETE')
-                                                                            
+
                                                                             <button type="submit" data-toggle="tooltip"
                                                                                     title="Eliminar Subtema"
                                                                                     class="btn"
@@ -322,12 +322,12 @@
                                                         <tr class="borde" style="text-align: center; background-color: #A6A6A6">
                                                             <th colspan="2" style="text-align: end; margin-right: 20px">UNIDAD {{$subtema[0]->numero}}</th>
                                                             <td>
-                                                                <form action="{{ route('eliminarSistemaEvaluacion') }}" method="POST" onsubmit="return confirm('¿Estás seguro de que quieres eliminar estos registros?');">
+                                                                <form id="eliminarSistemaEvaluacionForm" action="{{ route('eliminarSistemaEvaluacion') }}" method="POST">
                                                                     @csrf
                                                                     @method('DELETE')
                                                                     <input type="hidden" name="id_unidad" value="{{ $subtema[0]->id_unidad }}">
                                                                     <input type="hidden" name="id_encabezado" value="{{ $planEncabezado[0]->id_encabezado }}">
-                                                                    <button data-toggle="tooltip" data-placement="left" title="Eliminar sistema" type="submit" class="btn btn-danger btn-sm" style="margin-left: 10px">
+                                                                    <button data-toggle="tooltip" data-placement="left" title="Eliminar sistema" type="button" class="btn btn-danger btn-sm" style="margin-left: 10px" onclick="confirmarEliminacion(event)">
                                                                         <i class="fas fa-trash-alt"></i>
                                                                     </button>
                                                                     <a data-toggle="tooltip" data-placement="bottom" title="Editar evaluación" type="button" href="{{ route('createSisEva', [$subtema[0]->id_unidad, $datos_materia_docente[0]->grupo]) }}" class="btn btn-sm btn-success">
@@ -430,6 +430,7 @@
                                 <tr class="borde" style="text-align: center;">
                                     <td style="background-color: #D9D9D9;" class="borde" width="10%">No. de Proyecto /Práctica</td>
                                     <td style="background-color: #D9D9D9;" class="borde" width="25%">Unidad</td>
+                                    <td style="background-color: #D9D9D9;" class="borde" width="25%">Nombre del proyecto /práctica: </td>
                                     <td style="background-color: #D9D9D9;" class="borde" width="50%">Competencia</td>
                                     <td style="background-color: #D9D9D9;" class="borde" width="50%">Acciones</td>
                                 </tr>
@@ -440,18 +441,25 @@
                                         <tr class="borde" style="text-align: center">
                                             <td style="text-align: center;" class="borde" >{{$num_pp = $num_pp + 1}}</td>
                                             <td style="padding-left: 30px; text-align: center;" class="borde">{{$p->numero}}</td>
+                                            <td style="padding-left: 30px; text-align: center;" class="borde">{{$p->Descripcion_p}}</td>
                                             <td style="text-align: justify; padding: 10px;" class="borde">{{$p->competenciaU}}</td>
                                             <td>
                                                 <form method="POST" action="{{route('ProyectoPractica.destroy',$p->id_plan_proyecto_practica)}}">
                                                     @csrf
                                                     @method('delete')
-                                                    <button data-toggle="tooltip" data-placement="left"
-                                                            title="Eliminar proyecto/practica"
-                                                            type="submit"
-                                                            class="btn btn-danger btn-sm" style="margin-left: 10px">
-                                                        <i class="fas fa-trash-alt">
-                                                        </i>
-                                                    </button>
+                                                    <div class="btn-group" role="group" aria-label="Acciones">
+                                                        <form method="POST" action="{{ route('ProyectoPractica.destroy', $p->id_plan_proyecto_practica) }}">
+                                                            @csrf
+                                                            @method('delete')
+                                                            <button data-toggle="tooltip" data-placement="left" title="Eliminar proyecto/practica" type="submit" class="btn btn-danger btn-sm">
+                                                                <i class="fas fa-trash-alt"></i>
+                                                            </button>
+                                                        </form>
+                                                        <a href="{{ route('ProyectoPractica.edit', $p->id_plan_proyecto_practica) }}" class="btn btn-primary btn-sm" data-toggle="tooltip" data-placement="left" title="Editar proyecto/practica">
+                                                            <i class="fas fa-edit"></i>
+                                                        </a>
+                                                    </div>
+
                                                 </form>
                                             </td>
                                         </tr>
@@ -501,7 +509,33 @@
                 </div>
             </div>
         </div>
-
+        <script>
+            function confirmarEliminacion(event) {
+                event.preventDefault(); // Previene el envío del formulario
+                swal({
+                    title: "¿Estás seguro de que quieres eliminar estos registros?",
+                    text: "Esta acción no se puede deshacer.",
+                    icon: "warning",
+                    buttons: ["Cancelar", "Eliminar"],
+                    dangerMode: true,
+                }).then((willDelete) => {
+                    if (willDelete) {
+                        // Muestra un toast antes de enviar el formulario
+                        swal({
+                            title: "Eliminando...",
+                            text: "Por favor, espera mientras se eliminan los registros.",
+                            icon: "info",
+                            buttons: false,
+                            timer: 2000, // Puedes ajustar el tiempo
+                        }).then(() => {
+                            document.getElementById('eliminarSistemaEvaluacionForm').submit(); // Envía el formulario
+                        });
+                    } else {
+                        swal("Acción cancelada", "Los registros no han sido eliminados", "info");
+                    }
+                });
+            }
+        </script>
 
 
 
@@ -514,4 +548,5 @@
     @include('vista_docente.modal_edit_fechas_eva')
     @include('vista_docente.modal_guardar_diagnostico')
     @include('vista_docente.modal_editar_diagnostico')
+    @include('vista_docente.editproyectopractica')
 @endsection

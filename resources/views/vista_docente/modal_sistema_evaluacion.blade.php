@@ -1,11 +1,10 @@
-@php
-    $id_unidad = session()->get("id_unidad");
-    $grupo = session()->get("grupo");
-    $unidad = session()->get("unidad");
-    //$planEncabezado = session()->get("id_encabezado");
-    $show_modal = session()->get("show_modal", false);
-    session()->forget("show_modal"); // Eliminar la variable para que no se vuelva a usar
-@endphp
+<?php
+$id_unidad = session()->get("id_unidad");
+$grupo = session()->get("grupo");
+$unidad = session()->get("unidad");
+$show_modal = session()->get("show_modal", false);
+session()->forget("show_modal");
+?>
 
 <style>
     .modal-content {
@@ -29,39 +28,39 @@
             <div class="modal-header" style="background-color: #1a386a; color: white; border-bottom: none; text-align: center">
                 <h5 class="modal-title" id="myLargeModalLabel" style="text-align: center">Criterios de Evaluación</h5>
             </div>
-            <form method="POST" action="{{ route('plan-sec-did.store') }}" role="form" onsubmit="return validar()" enctype="multipart/form-data" id="form" class="verificar">
-                @csrf
+            <form method="POST" action="<?php echo e(route('plan-sec-did.store')); ?>" role="form" onsubmit="return validar()" enctype="multipart/form-data" id="form" class="verificar">
+                <?php echo csrf_field(); ?>
                 <div class="modal-body w1-container" style="background-color: white; font-family: sans-serif;">
-                    <input type="number" name="id_unidad" value="{{$id_unidad}}" hidden>
-                    <input type="number" name="grupo" value="{{$grupo}}" hidden>
-                    <input type="number" name="id_encabezado" value="{{$planEncabezado[0]->id_encabezado}}" hidden>
+                    <input type="number" name="id_unidad" value="<?php echo e($id_unidad); ?>" hidden>
+                    <input type="number" name="grupo" value="<?php echo e($grupo); ?>" hidden>
+                    <input type="number" name="id_encabezado" value="<?php echo e($planEncabezado[0]->id_encabezado); ?>" hidden>
 
                     <table class="table" style="table-layout: initial">
                         <tr>
                             <th>Ejes</th>
                             <th>Factor</th>
                         </tr>
-                        @foreach($ejes as $eje)
-                            <tr class="border-2 border-bottom-primary">
-                                <td>{{ $eje->descripcion }}</td>
-                                <td>
-                                    <div class="row g-1">
-                                        @foreach($eje->getFactores() as $key => $factor)
-                                            {{$key}}
-                                            <div class="col-2">
-                                                <label>
-                                                    <input type="checkbox" name="factores[]" value="{{ $key }}" data-id="{{$key}}" class="factor-checkbox btn_factor">
-                                                    {{ $factor }}
-                                                </label>
-                                            </div>
-                                            <div class="col-2">
-                                                <input type="number" hidden id="ponderacion{{$key}}" name="ponderacion[{{ $key }}]" class="form-control ponderacion-input" value="0">
-                                            </div>
-                                        @endforeach
+                        <?php $__currentLoopData = $ejes; $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $eje): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                        <tr class="border-2 border-bottom-primary">
+                            <td><?php echo e($eje->descripcion); ?></td>
+                            <td>
+                                <div class="row g-1">
+                                        <?php $__currentLoopData = $eje->getFactores(); $__env->addLoop($__currentLoopData); foreach($__currentLoopData as $key => $factor): $__env->incrementLoopIndices(); $loop = $__env->getLastLoop(); ?>
+                                    <div class="col-2">
+                                        <label>
+                                            <input type="checkbox" name="factores[]" value="<?php echo e($key); ?>" data-id="<?php echo e($key); ?>" class="factor-checkbox btn_factor">
+                                                <?php echo e($factor); ?>
+
+                                        </label>
                                     </div>
-                                </td>
-                            </tr>
-                        @endforeach
+                                    <div class="col-2">
+                                        <input type="number" hidden id="ponderacion<?php echo e($key); ?>" name="ponderacion[<?php echo e($key); ?>]" class="form-control ponderacion-input" value="0">
+                                    </div>
+                                    <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
+                                </div>
+                            </td>
+                        </tr>
+                        <?php endforeach; $__env->popLoop(); $loop = $__env->getLastLoop(); ?>
                     </table>
                     <h5 class="alert alert-primary" id="messageTotal">
                         Total:
@@ -116,46 +115,51 @@
     }
 </script>
 
-@push("scripts")
-    <script type="text/javascript">
-        $(document).ready(function() {
-            $(".btn_factor").click(function() {
-                var id = $(this).data("id");
+<?php $__env->startPush("scripts"); ?>
+<script type="text/javascript">
+    $(document).ready(function() {
+        $(".btn_factor").click(function() {
+            var id = $(this).data("id");
 
-                if (!$(this).is(":checked"))
-                    $("#ponderacion" + id).prop("hidden", true)
-                else
-                    $("#ponderacion" + id).prop("hidden", false)
-                sumPonderacion();
-            });
-            $(".ponderacion-input").keyup(function() {
-                sumPonderacion();
-            });
-
-            @if($show_modal)
-            $("#criterios").modal();
-            @endif
+            if (!$(this).is(":checked"))
+                $("#ponderacion" + id).prop("hidden", true)
+            else
+                $("#ponderacion" + id).prop("hidden", false)
+            sumPonderacion();
+        });
+        $(".ponderacion-input").keyup(function() {
+            sumPonderacion();
         });
 
-        function sumPonderacion() {
-            var totalFactores = 0;
-            var banAll = true;
-            $("#btnSubmit").prop("disabled", true)
+        <?php if($show_modal): ?>
+        $("#criterios").modal();
+        <?php endif; ?>
+    });
 
-            $(".btn_factor").each(function() {
-                if ($(this).is(":checked")) {
-                    var id = $(this).data("id");
+    function sumPonderacion() {
+        var totalFactores = 0;
+        var banAll = true;
+        $("#btnSubmit").prop("disabled", true)
 
-                    if (parseInt($("#ponderacion" + id).val()) > 0)
-                        totalFactores += parseInt($("#ponderacion" + id).val());
-                    else
-                        banAll = false;
-                }
-            });
+        $(".btn_factor").each(function() {
+            if ($(this).is(":checked")) {
+                var id = $(this).data("id");
 
-            $("#messageTotal").text("Total: " + totalFactores)
-            if (totalFactores == 100 && banAll)
-                $("#btnSubmit").prop("disabled", false)
+                if (parseInt($("#ponderacion" + id).val()) > 0)
+                    totalFactores += parseInt($("#ponderacion" + id).val());
+                else
+                    banAll = false;
+            }
+        });
+
+        $("#messageTotal").text("Total: " + totalFactores)
+
+        if (totalFactores == 100 && banAll) {
+            $("#btnSubmit").prop("disabled", false);
+            $(".btn_factor").not(':checked').prop("disabled", true);
+        } else {
+            $(".btn_factor").prop("disabled", false);
         }
-    </script>
-@endpush
+    }
+</script>
+<?php $__env->stopPush(); ?>

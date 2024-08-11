@@ -6,6 +6,7 @@ use App\Models\GnralPeriodoCarreras;
 use App\Models\PlanControlAdmin;
 use App\Models\plandiscapacidad_descripciones;
 use App\Models\PlanEncabezado;
+use App\Models\PlanProyectoPractica;
 use App\Models\PlanResDiagnostico;
 use App\Models\PlanSecuenciaDidactica;
 use App\Models\PlanTemario;
@@ -177,7 +178,7 @@ class VistaDocenteController extends Controller
 
 
 
-        $sessions = PlanSecuenciaDidactica::with([
+        /*$sessions = PlanSecuenciaDidactica::with([
             'encabezado.temario.unidades',
             'estrategias',
             'productos'
@@ -195,11 +196,9 @@ class VistaDocenteController extends Controller
                     'id_secuencia' => $secuencia->id_secuencia,
                 ];
             });
-        });
+        });*/
 
 
-
-        //dd($sessions);
 
 
         $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)
@@ -224,6 +223,7 @@ class VistaDocenteController extends Controller
 
 
 
+
         //dd($sistema_eva);
         //return view("vista_docente.modal_planear", compact("datos_materia_docente", "fechas_no_laborales", "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "contenido", "fecha_eva", "pp", "subtemas", "result","ejes","factores"));
         return view('vista_docente.modal_planear', compact(
@@ -231,13 +231,13 @@ class VistaDocenteController extends Controller
             'planEncabezado', 'sesion', 'fechas_no_laborales', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario','grupo','descripcion'
-        ,'descripciondiagnostico','sessions','registros'
+        ,'descripciondiagnostico','registros'
         ));
 
     }
 
 
-    public function guardarDescripcionDiscapacidad($id_temario, $grupo)
+   function guardarDescripcionDiscapacidad($id_temario, $grupo)
     {
         request()->validate([
             'descripcion' => 'required|string'

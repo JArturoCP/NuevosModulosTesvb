@@ -25,11 +25,19 @@ class ProyectoPracticaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Request $request)
+    /*public function create(Request $request)
     {
         $unidad = PlanUnidade::findOrFail($request->unidad);
         return redirect()->back()->with(['proyectoPractica'=>true, 'unidad'=>$unidad, 'grupo'=>$request->grupo]);
+    }*/
+
+    public function create(Request $request)
+    {
+        $unidad = PlanUnidade::findOrFail($request->unidad);
+        return redirect()->back()->with(['proyectoPractica' => true, 'unidad' => $unidad, 'grupo' => $request->grupo]);
     }
+
+
     /**
      * Store a newly created resource in storage.
      *
@@ -40,8 +48,8 @@ class ProyectoPracticaController extends Controller
     {
         $request->validate([
             'id_unidad' => 'required',
+            'Descripcion_p' => 'required',
             'grupo' => 'required',
-            'ponderacion' => 'required',
         ]);
 
         PlanProyectoPractica::create($request->all());
@@ -66,10 +74,20 @@ class ProyectoPracticaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
+    public function edits($id)
+    {
+        $plan = PlanProyectoPractica::findOrFail($id);
+
+        return view('', compact('plan'));
+    }
+
     public function edit($id)
     {
-        //
+        $plan = PlanProyectoPractica::findOrFail($id);
+        //dd($plan);
+        return view('vista_docente.editproyectopractica', compact('plan'));
     }
+
 
     /**
      * Update the specified resource in storage.
@@ -78,16 +96,18 @@ class ProyectoPracticaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, PlanProyectoPractica $planProyectoPractica)
+    public function update(Request $request, $id)
     {
         $request->validate([
-            'id_unidad' => 'required',
-            'grupo' => 'required',
-            'ponderacion' => 'required',
+            'id_unidad' => 'required|integer',
+            'grupo' => 'required|integer',
+            'Descripcion_p' => 'nullable|string',
         ]);
 
-        $planProyectoPractica->update($request->all());
-        return redirect()->back();
+        $plan = PlanProyectoPractica::findOrFail($id);
+        $plan->update($request->all());
+
+        return redirect()->route('vista_docente.modal_planear')->with('success', 'Registro actualizado con éxito.');
     }
 
     /**

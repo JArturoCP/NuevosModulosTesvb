@@ -38,12 +38,18 @@
                 </div>
                 <div class="modal-footer">
                     <button type="submit" class="btn btn-primary">Guardar</button>
-                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-secondary" id="closeModalButton">Cerrar</button>
                 </div>
             </div>
         </form>
     </div>
 </div>
+<script>
+    document.getElementById('closeModalButton').addEventListener('click', function() {
+        $('#exampleModal').modal('hide'); // Cierra el modal
+        window.location.href = "{{ route('factores.index') }}"; // Redirige a la vista de factores
+    });
+</script>
 @endsection
 
 

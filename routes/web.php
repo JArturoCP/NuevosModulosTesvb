@@ -101,6 +101,11 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::patch('/plan-estrategias/{id}', 'PlanEstrategiaController@update')->name('plan-estrategias.update');
     Route::put('/plan-estrategias/{planEstrategia}', 'PlanEstrategiaController@update')->name('plan-estrategias.update');
     Route::delete('/eliminar-sistema-evaluacion', [\App\Http\Controllers\VistaDocenteController::class, 'eliminarSistemaEvaluacion'])->name('eliminarSistemaEvaluacion');
+    Route::get('plan_proyecto_practicas/{id}/edit', [ProyectoPracticaController::class, 'edit'])->name('plan_proyecto_practicas.edit');
+
+    Route::resource('plan_proyecto_practicas', ProyectoPracticaController::class);
+
+
 
 
 
