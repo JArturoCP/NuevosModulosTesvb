@@ -109,7 +109,7 @@
                                             <div class="card-header">Investigaciones - Ver</div>
                                             <div class="card-body" style="font-size: 12px">
                                                 @foreach($permission as $value)
-                                                    @if(str_contains($value->name, 'Ver-Investigacion'))
+                                                    @if(str_contains($value->name, 'Ver'))
                                                         <label>
                                                             <input type="checkbox" name="permission[]" value="{{ $value->id }}"{{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
                                                             {{ str_replace('Ver-Investigacion-', '', $value->name) }}
@@ -124,7 +124,7 @@
                                             <div class="card-header">Investigaciones - Crear</div>
                                             <div class="card-body" style="font-size: 12px">
                                                 @foreach($permission as $value)
-                                                    @if(str_contains($value->name, 'Crear-Investigacion'))
+                                                    @if(str_contains($value->name, 'Crear'))
                                                         <label>
                                                             <input type="checkbox" name="permission[]" value="{{ $value->id }}"{{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
                                                             {{ str_replace('Crear-Investigacion-', '', $value->name) }}
@@ -139,7 +139,7 @@
                                             <div class="card-header">Investigaciones - Editar</div>
                                             <div class="card-body" style="font-size: 12px">
                                                 @foreach($permission as $value)
-                                                    @if(str_contains($value->name, 'Editar-Investigacion'))
+                                                    @if(str_contains($value->name, 'Editar'))
                                                         <label>
                                                             <input type="checkbox" name="permission[]" value="{{ $value->id }}"{{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
                                                             {{ str_replace('Editar-Investigacion-', '', $value->name) }}
@@ -153,7 +153,7 @@
                                             <div class="card-header">Investigaciones - Borrar</div>
                                             <div class="card-body" style="font-size: 12px">
                                                 @foreach($permission as $value)
-                                                    @if(str_contains($value->name, 'Borrar-Investigacion'))
+                                                    @if(str_contains($value->name, 'Borrar'))
                                                         <label>
                                                             <input type="checkbox" name="permission[]" value="{{ $value->id }}"{{ in_array($value->id, $rolePermissions) ? 'checked' : '' }} id="permission_{{ $role->id }}_{{ $value->id }}">
                                                             {{ str_replace('Borrar-Investigacion-', '', $value->name) }}
