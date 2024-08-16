@@ -35,10 +35,10 @@ class InvResultadoInformeController extends Controller
 
     function __construct()
     {
-        $this->middleware('permission:Ver-Resultado-EvaInforme|Crear-Resultado-EvaInforme|Editar-Resultado-EvaInforme|Borrar-Resultado-EvaInforme',['only' => ['index','show']]);
-        $this->middleware('permission:Crear-Resultado-EvaInforme', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Resultado-EvaInforme', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Resultado-EvaInforme', ['only' => ['destroy']]);
+        $this->middleware('permission:Ver-Resultado-Evaluacion-Informe|Crear-Resultado-Evaluacion-Informe|Editar-Resultado-Evaluacion-Informe|Borrar-Resultado-Evaluacion-Informe',['only' => ['index','show']]);
+        $this->middleware('permission:Crear-Resultado-Evaluacion-Informe', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Resultado-Evaluacion-Informe', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Resultado-Evaluacion-Informe', ['only' => ['destroy']]);
     }
 
     public function index()
