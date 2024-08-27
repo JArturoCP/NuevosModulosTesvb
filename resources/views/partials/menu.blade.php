@@ -32,7 +32,7 @@
                     </div>
                 @endcan
 
-                @can('Ver-Planeacion-Vista_Administrador')
+                    @can('Ver-Planeacion-Ejes-Evaluacion')
                     <div class="bg-white py-2 collapse-inner rounded" style="text-align: center">
                         <a class="collapse-item" href="{{url('factores')}}">Factores</a>
                     </div>
@@ -75,7 +75,7 @@
         </li>
     @endcan
 
-    @can('Ver-Investigacion-Catalogo-Investigaciones')
+
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseInvestigacion"
                aria-expanded="true" aria-controls="collapseInvestigacion">
@@ -242,7 +242,7 @@
             </div>
 
         </li>
-    @endcan
+
 
 
     {{--<li class="nav-item">

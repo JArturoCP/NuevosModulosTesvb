@@ -176,11 +176,23 @@
         </div>
 
         <script>
+            var todoMarcado = false;
+
             document.getElementById('marcarTodosBtn').addEventListener('click', function() {
                 var checkboxes = document.querySelectorAll('input[type="checkbox"]');
-                checkboxes.forEach(function(checkbox) {
-                    checkbox.checked = true;
-                });
+
+
+                if (!todoMarcado) {
+                    checkboxes.forEach(function(checkbox) {
+                        checkbox.checked = true;
+                    });
+                    todoMarcado = true;
+                } else {
+                    checkboxes.forEach(function(checkbox) {
+                        checkbox.checked = false;
+                    });
+                    todoMarcado = false;
+                }
             });
         </script>
 

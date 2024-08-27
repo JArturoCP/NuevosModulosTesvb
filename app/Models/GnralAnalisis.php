@@ -4,12 +4,6 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\GnralAlumnos;
-use App\Models\GnralCargaAcademica;
-use App\Models\PlanControlAdmin;
-use App\Models\PlanProyectoPractica;
-use App\Models\PlanSecuenciaDidactica;
-use App\Models\plan_sistema_evaluacion;
 
 class GnralAnalisis extends Model
 {

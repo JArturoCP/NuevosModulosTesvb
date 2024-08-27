@@ -1,14 +1,14 @@
 <?php
 
-use App\Http\Controllers\PlaneacionController;
-//use App\Http\Controllers\VistaDocenteController;
-
-//use App\Http\Controllers\ReticulaController;
-//use App\Http\Controllers\VistaDocenteController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InvPregInformeController;
+
+//use App\Http\Controllers\Planeaciones\VistaDocenteController;
+
+//use App\Http\Controllers\Planeaciones\ReticulaController;
+//use App\Http\Controllers\Planeaciones\VistaDocenteController;
 //use Illuminate\Support\Facades\App;
 //use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\InvPregInformeController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -34,28 +34,28 @@ Auth::routes();
 Route::group(['middleware' => ['web','auth']], function () {
     Route::resource("roles",RolController::class);
     Route::post('logout', [\App\Http\Controllers\Auth\LoginController::class, 'logout'])->name('logout');
-    Route::resource("dias_vacaciones",PlanDiasVacacionesController::class);
+    Route::resource("dias_vacaciones",Planeaciones\PlanDiasVacacionesController::class);
     Route::resource("usuarios",UsuarioController::class);
-    Route::resource('fecha_calificacion',PlanPaseCalController::class);Route::resource('plan-dias-no-laborale', PlanDiasNoLaboraleController::class);
-    Route::resource('plan-productos', PlanProductoController::class);
-    Route::resource('plan-encabezado', PlanEncabezadoController::class);
-    Route::resource('reticulas',ReticulaController::class);
-    Route::resource('vista_docentes',VistaDocenteController::class);
-    Route::resource('factores',FactoresController::class);
-    Route::resource('fecha_calificacion',PlanPaseCalController::class);
-    Route::resource('plan-temarios', PlanTemarioController::class);
-    Route::resource('plan-unidades', PlanUnidadeController::class);
+    Route::resource('fecha_calificacion',Planeaciones\PlanPaseCalController::class);Route::resource('plan-dias-no-laborale', Planeaciones\PlanDiasNoLaboraleController::class);
+    Route::resource('plan-productos', Planeaciones\PlanProductoController::class);
+    Route::resource('plan-encabezado', Planeaciones\PlanEncabezadoController::class);
+    Route::resource('reticulas',Planeaciones\ReticulaController::class);
+    Route::resource('vista_docentes',Planeaciones\VistaDocenteController::class);
+    Route::resource('factores',Planeaciones\FactoresController::class);
+    Route::resource('fecha_calificacion',Planeaciones\PlanPaseCalController::class);
+    Route::resource('plan-temarios', Planeaciones\PlanTemarioController::class);
+    Route::resource('plan-unidades', Planeaciones\PlanUnidadeController::class);
     //Route::resource('plan-subtemas', PlanSubtemaController::class);
-    //Route::post('/guardar-descripcion', [\App\Http\Controllers\VistaDocenteController::class, 'guardarDescripcionDiscapacidad'])->name('guardar.descripcion');
+    //Route::post('/guardar-descripcion', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'guardarDescripcionDiscapacidad'])->name('guardar.descripcion');
     //Route::get('/crear-descripcion', [VistaDocenteController::class, 'mostrarFormulario'])->name('crear.descripcion');
-    Route::post('/guardar-descripcion/{id_temario}/{grupo}', [\App\Http\Controllers\VistaDocenteController::class, 'guardarDescripcionDiscapacidad'])->name('guardar.descripcion');
-    Route::get('editar-descripcion/{id_temario}/{grupo}', [\App\Http\Controllers\VistaDocenteController::class, 'editarDescripcionDiscapacidad'])->name('editar.descripcion');
-    Route::put('actualizar-descripcion/{id_temario}/{grupo}', [\App\Http\Controllers\VistaDocenteController::class, 'actualizarDescripcionDiscapacidad'])->name('actualizar.descripcion');
-    Route::post('/guardar-descripcion-diagnostico/{id_temario}/{grupo}', [\App\Http\Controllers\VistaDocenteController::class, 'guardarDescripcionDiagnostico'])->name('guardarDescripcionDiagnostico');
-    Route::get('/editar-descripcion-diagnostico/{id_temario}/{grupo}', [\App\Http\Controllers\VistaDocenteController::class, 'editarDescripcionDiscapacidad'])
+    Route::post('/guardar-descripcion/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'guardarDescripcionDiscapacidad'])->name('guardar.descripcion');
+    Route::get('editar-descripcion/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'editarDescripcionDiscapacidad'])->name('editar.descripcion');
+    Route::put('actualizar-descripcion/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'actualizarDescripcionDiscapacidad'])->name('actualizar.descripcion');
+    Route::post('/guardar-descripcion-diagnostico/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'guardarDescripcionDiagnostico'])->name('guardarDescripcionDiagnostico');
+    Route::get('/editar-descripcion-diagnostico/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'editarDescripcionDiscapacidad'])
         ->name('editar.descripcion');
 
-    Route::put('/actualizar-descripcion-diagnostico/{id_temario}/{grupo}', [\App\Http\Controllers\VistaDocenteController::class, 'actualizarDescripcionDiagnostico'])
+    Route::put('/actualizar-descripcion-diagnostico/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'actualizarDescripcionDiagnostico'])
         ->name('actualizarDescripcionDiagnostico');
     Route::post('/seleccionar-periodo', [HomeController::class, 'seleccionar'])->name('periodo.seleccionar');
 
@@ -63,47 +63,50 @@ Route::group(['middleware' => ['web','auth']], function () {
 
 
 
-    Route::get('/mostrar-descripcion/{id_temario}', [\App\Http\Controllers\VistaDocenteController::class, 'mostrarDescripcionDiscapacidad'])->name('mostrar.descripcion');
-    Route::resource('plan-sec-did', PlanSecuenciaDidacticaController::class);
-    Route::resource('ejes', GnralEjesController::class);
+    Route::get('/mostrar-descripcion/{id_temario}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'mostrarDescripcionDiscapacidad'])->name('mostrar.descripcion');
+    Route::resource('plan-sec-did', Planeaciones\PlanSecuenciaDidacticaController::class);
+    Route::resource('ejes', Planeaciones\GnralEjesController::class);
     Route::get('/home', [HomeController::class, 'index'])->name('home');
-    Route::get('/plan-estrategia/create', [PlanEstrategiaController::class, 'create'])->name('plan-estrategias.create');
-    Route::post('/plan-estrategias', 'PlanEstrategiaController@store')->name('plan-estrategias.store');
-    Route::get('/plan-estrategias/{id}/edit', 'PlanEstrategiaController@edit')->name('plan-estrategia.edit');
-    Route::patch('/plan-estrategias/{id}', 'PlanEstrategiaController@update')->name('plan-estrategias.update');
+    Route::get('/plan-estrategia/create', [Planeaciones\PlanEstrategiaController::class, 'create'])->name('plan-estrategias.create');
+    Route::post('/plan-estrategias', 'Planeaciones\PlanEstrategiaController@store')->name('plan-estrategias.store');
+    Route::get('/plan-estrategias/{id}/edit', 'Planeaciones\PlanEstrategiaController@edit')->name('plan-estrategia.edit');
+    Route::patch('/plan-estrategias/{id}', 'Planeaciones\PlanEstrategiaController@update')->name('plan-estrategias.update');
 
 
-    Route::get("get_materias/{id_reticula}", [\App\Http\Controllers\ReticulaController::class, 'getMaterias']);
-    Route::get("getDatos_materia", [\App\Http\Controllers\PlanTemarioController::class, 'getDatos']);
-    Route::get("datos_materia", [\App\Http\Controllers\PlanTemarioController::class, 'materias_datos()']);
-    Route::get("get_datos_unidades", [App\Http\Controllers\PlanUnidadeController::class, 'get_datos_unidades']);
-    Route::get("get_carreras/{id_carreras}", [\App\Http\Controllers\VistaDocenteController::class, 'Listarcarrera']);
-    Route::resource('plan-estrategia', PlanEstrategiaController::class);
-    Route::resource('planeacion', PlaneacionController::class);
-    Route::post('/planeacion', [PlaneacionController::class, 'store'])->name('planeacion.store');
-    Route::resource('ProyectoPractica', ProyectoPracticaController::class);
-    Route::get("get_temario/{id_temario}/{grupo}", [\App\Http\Controllers\VistaDocenteController::class, 'datos_matDoc']);
-    Route::get("crea_competencia/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'cargaCompetencia'])->name('cargaCompetencia');
-    Route::get("crea_referencia/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'cargaReferencia'])->name('cargaReferencia');
-    Route::get("Carga_PDF/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'cargaPDF'])->name('cargaPDF');
-    Route::POST("guardar_PDF", [\App\Http\Controllers\PlanTemarioController::class, 'guardarPDF'])->name('guardarPDF');
-    Route::get("verPDF/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'verPDF'])->name('verPDF');
-    Route::get("crear_subtema/{id_unidad}", [\App\Http\Controllers\PlanSubtemaController::class, 'createSubtema'])->name('createSubtema');
-    Route::get("editaPDF/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'editaPDF'])->name('editaPDF');
-    Route::resource('ControlAdmin', PlanControlAdminController::class);
-    Route::get("crear_unidad/{id_materia}", [\App\Http\Controllers\PlanTemarioController::class, 'crearUnidad'])->name('creaunidad');
-    Route::get('planeacion/download-pdf/{id_temario}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'downloadPdf'])->name('downloadPdf');
-    Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');
-    Route::get('sistemaEvaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'sistemaEva'])->name('createSisEva');
-    Route::get('analisisContexto/{id_unidad}/{grupo}',[App\Http\Controllers\VistaDocenteController::class, 'createAnalisis']);
-    Route::get('fecha_evaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\PlaneacionController::class, 'fechaEva'])->name('CreateFechaEva');
-    Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', [PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');
-    Route::patch('/plan-estrategias/{id}', 'PlanEstrategiaController@update')->name('plan-estrategias.update');
-    Route::put('/plan-estrategias/{planEstrategia}', 'PlanEstrategiaController@update')->name('plan-estrategias.update');
-    Route::delete('/eliminar-sistema-evaluacion', [\App\Http\Controllers\VistaDocenteController::class, 'eliminarSistemaEvaluacion'])->name('eliminarSistemaEvaluacion');
-    Route::get('plan_proyecto_practicas/{id}/edit', [ProyectoPracticaController::class, 'edit'])->name('plan_proyecto_practicas.edit');
+    Route::get("get_materias/{id_reticula}", [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'getMaterias']);
+    Route::get("getDatos_materia", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'getDatos']);
+    Route::get("datos_materia", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'materias_datos()']);
+    Route::get("get_datos_unidades", [\App\Http\Controllers\Planeaciones\PlanUnidadeController::class, 'get_datos_unidades']);
+    Route::get("get_carreras/{id_carreras}", [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'Listarcarrera']);
+    Route::resource('plan-estrategia', Planeaciones\PlanEstrategiaController::class);
+    Route::resource('planeacion', \App\Http\Controllers\Planeaciones\PlaneacionController::class);
+    Route::post('/planeacion', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'store'])->name('planeacion.store');
+    Route::resource('ProyectoPractica', Planeaciones\ProyectoPracticaController::class);
+    Route::get("get_temario/{id_temario}/{grupo}", [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'datos_matDoc']);
+    Route::get("crea_competencia/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'cargaCompetencia'])->name('cargaCompetencia');
+    Route::get("crea_referencia/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'cargaReferencia'])->name('cargaReferencia');
+    Route::get("Carga_PDF/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'cargaPDF'])->name('cargaPDF');
+    Route::POST("guardar_PDF", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'guardarPDF'])->name('guardarPDF');
+    Route::get("verPDF/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'verPDF'])->name('verPDF');
+    Route::get("crear_subtema/{id_unidad}", [\App\Http\Controllers\Planeaciones\PlanSubtemaController::class, 'createSubtema'])->name('createSubtema');
+    Route::get("editaPDF/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'editaPDF'])->name('editaPDF');
+    Route::resource('ControlAdmin', Planeaciones\PlanControlAdminController::class);
+    Route::get("crear_unidad/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'crearUnidad'])->name('creaunidad');
+    Route::get('planeacion/download-pdf/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'downloadPdf'])->name('downloadPdf');
+    Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');
+    Route::get('sistemaEvaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'sistemaEva'])->name('createSisEva');
+    Route::get('analisisContexto/{id_unidad}/{grupo}',[\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'createAnalisis']);
+    Route::get('fecha_evaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'fechaEva'])->name('CreateFechaEva');
+    Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');
+    Route::patch('/plan-estrategias/{id}', 'Planeaciones\PlanEstrategiaController@update')->name('plan-estrategias.update');
+    Route::put('/plan-estrategias/{planEstrategia}', 'Planeaciones\PlanEstrategiaController@update')->name('plan-estrategias.update');
+    Route::delete('/eliminar-sistema-evaluacion', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'eliminarSistemaEvaluacion'])->name('eliminarSistemaEvaluacion');
+    //Route::get('plan_proyecto_practicas/{id}/edit', [Planeaciones\ProyectoPracticaController::class, 'edit'])->name('plan_proyecto_practicas.edit');
+    Route::get('/plan_proyecto_practicas/{id}/edit', [Planeaciones\ProyectoPracticaController::class, 'edit'])->name('plan_proyecto_practicas.edit');
+    Route::get('get_temario/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'datos_matDoc'])->name('get_temario');
 
-    Route::resource('plan_proyecto_practicas', ProyectoPracticaController::class);
+
+    Route::resource('plan_proyecto_practicas', Planeaciones\ProyectoPracticaController::class);
 
 
 
@@ -111,9 +114,9 @@ Route::group(['middleware' => ['web','auth']], function () {
 
     //RUTAS PROTOCOLOS INVESTIGACION
 
-  //  Route::resource('plan-producto', App\Http\Controllers\PlanProductoController::class);
-    Route::resource('plan-subtemas', PlanSubtemaController::class);
-    Route::resource('plan-estrategias', PlanEstrategiaController::class);
+  //  Route::resource('plan-producto', App\Http\Controllers\Planeaciones\PlanProductoController::class);
+    Route::resource('plan-subtemas', Planeaciones\PlanSubtemaController::class);
+    Route::resource('plan-estrategias', Planeaciones\PlanEstrategiaController::class);
 // Route::resource('informes',App\Http\Controllers\InformeController::class);
 
 //investigacion View
