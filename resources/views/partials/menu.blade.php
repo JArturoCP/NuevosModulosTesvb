@@ -75,11 +75,7 @@
         </li>
     @endcan
 
-<<<<<<< HEAD
-
-=======
     @can('Ver-Catalogo-Investigaciones')
->>>>>>> 5beffdab80c439cb472d8d86194f54138143d2ab
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseInvestigacion"
                aria-expanded="true" aria-controls="collapseInvestigacion">
@@ -246,6 +242,7 @@
             </div>
 
         </li>
+    @endcan
 
 
 
