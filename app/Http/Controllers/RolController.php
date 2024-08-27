@@ -80,7 +80,7 @@ class RolController extends Controller
         $rolePermissions = DB::table("role_has_permissions")->where("role_has_permissions.role_id",$id)
             ->pluck('role_has_permissions.permission_id')
             ->all();
-
+       // dd($permission);
         return view('roles.UpdateRoles', compact('role', 'permission', 'rolePermissions'));
     }
 
