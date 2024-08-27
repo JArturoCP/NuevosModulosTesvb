@@ -80,7 +80,6 @@ class SeederTPermisos extends Seeder
             'Borrar-Investigacion-Valor'
         ];
 
-        // Combine all permissions
         $permisos = array_merge(
             $planeacionesVer, $planeacionesCrear, $planeacionesEditar, $planeacionesBorrar,
             $investigacionesVer, $investigacionesCrear, $investigacionesEditar, $investigacionesBorrar
