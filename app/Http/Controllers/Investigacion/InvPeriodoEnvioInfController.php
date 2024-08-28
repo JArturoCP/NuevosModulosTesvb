@@ -18,11 +18,12 @@ class InvPeriodoEnvioInfController extends Controller
 
     function __construct()
     {
-        $this->middleware('permission:Ver-Periodo-Envio-Inf|Crear-Periodo-Envio-Inf|Editar-Periodo-Envio-Inf|Borrar-Periodo-Envio-Inf',['only' => ['index','show']]);
-        $this->middleware('permission:Crear-Periodo-Envio-Inf', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Periodo-Envio-Inf', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Periodo-Envio-Inf', ['only' => ['destroy']]);
+        $this->middleware('permission:Investigacion Ver Periodo Envio|Investigacion Crear Periodo Envio|Investigacion Editar Periodo Envio|Investigacion Borrar Periodo Envio', ['only' => ['index', 'show']]);
+        $this->middleware('permission:Investigacion Crear Periodo Envio', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Editar Periodo Envio', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Borrar Periodo Envio', ['only' => ['destroy']]);
     }
+
 
     public function index()
     {

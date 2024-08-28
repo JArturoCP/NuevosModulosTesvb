@@ -16,11 +16,12 @@ class InvProyectoConvenioController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Ver-ProyectoConvenio|crear-ProyectoConvenio|Editar-ProyectoConvenio|Borrar-ProyectoConvenio',['only' => ['index']]);
-        $this->middleware('permission:Crear-ProyectoConvenio', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-ProyectoConvenio', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-ProyectoConvenio', ['only' => ['destroy']]);
+        $this->middleware('permission:Investigacion Ver Proyecto Convenio|Investigacion Crear Proyecto Convenio|Investigacion Editar Proyecto Convenio|Investigacion Borrar Proyecto Convenio', ['only' => ['index']]);
+        $this->middleware('permission:Investigacion Crear Proyecto Convenio', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Editar Proyecto Convenio', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Borrar Proyecto Convenio', ['only' => ['destroy']]);
     }
+
     public function index()
     {
         //

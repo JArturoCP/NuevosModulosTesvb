@@ -15,7 +15,7 @@
     <div class="sidebar-heading">
         Catalogos
     </div>
-    @can('Ver-Planeacion-Catalogo_Planeaciones')
+    @can('Planeacion Ver Catalogo Planeaciones')
         <li class="nav-item">
             <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos"
                aria-expanded="true" aria-controls="collapseProductos">
@@ -23,252 +23,163 @@
                 <span>Planeaciones</span>
             </a>
 
-
             <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-                @can('Ver-Planeacion-Plan_Producto')
+                @can('Planeacion Ver Plan Producto')
                     <div class="bg-white py-2 collapse-inner rounded">
-
                         <a class="collapse-item" href="{{url('plan-productos')}}">Productos Esperados</a>
                     </div>
                 @endcan
 
-                @can('Ver-Planeacion-Ejes-Evaluacion')
+                @can('Planeacion Ver Ejes Evaluacion')
                     <div class="bg-white py-2 collapse-inner rounded" style="text-align: center">
                         <a class="collapse-item" href="{{url('factores')}}">Factores</a>
                     </div>
                 @endcan
-                @can('Ver-Planeacion-Estrategias')
+                @can('Planeacion Ver Estrategias')
                     <div class="bg-white py-2 collapse-inner rounded" style="text-align: center">
                         <a class="collapse-item" href="{{url('plan-estrategia')}}">Estrategias</a>
                     </div>
                 @endcan
-            </div>
-            <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-                @can('Ver-Planeacion-Ejes-Evaluacion')
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" style="text-align: center" href="{{url('ejes')}}">Ejes</a>
-                    </div>
-                @endcan
-            </div>
-            <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-                @can('Ver-Planeacion-Fechas')
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" style="text-align: center" href="{{url('dias_vacaciones')}}">Fechas</a>
-                    </div>
-                @endcan
-            </div>
-            <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-                @can('Ver-Planeacion-Retícula')
+                @can('Planeacion Ver Reticula')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" style="text-align: center" href="{{url('reticulas')}}">Reticulas</a>
                     </div>
                 @endcan
-            </div>
-            <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-                @can('Ver-Planeacion-Planeacion')
+                @can('Planeacion Ver Fechas')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" style="text-align: center" href="{{url('dias_vacaciones')}}">Fechas</a>
+                    </div>
+                @endcan
+                @can('Planeacion Ver Planeacion')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" style="text-align: center" href="{{url('vista_docentes')}}">Planear</a>
                     </div>
                 @endcan
             </div>
-
         </li>
     @endcan
 
+    @can('Investigacion Ver Catalogo Investigaciones')
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseInvestigacion"
+               aria-expanded="true" aria-controls="collapseInvestigacion">
+                <i class="fas fa-layer-group"></i>
+                <span>Proyectos de Investigación</span>
+            </a>
 
-    <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseInvestigacion"
-           aria-expanded="true" aria-controls="collapseInvestigacion">
-            <i class="fas fa-layer-group"></i>
-            <span>Proyectos de Investigación</span>
-        </a>
+            <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
+                @can('Investigacion Ver Protocolo')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-g-protocolo.index')}}">Protocolos</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Protocolo')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    {{-- <h6 class="collapse-header">Custom Components:</h6>--}}
-                    <a class="collapse-item" href="{{route('investigacion-g-protocolo.index')}}">Protocolos</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Asignacion')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de <br>Protocolos</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Asignacion')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item"  href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de <br>Protocolos</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Horas Propuestas')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-jd-horasPro.index')}}">Propuesta de <br>Horas</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Horas_Propuestas')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    {{-- <h6 class="collapse-header">Custom Components:</h6>--}}
-                    <a class="collapse-item" href="{{route('investigacion-jd-horasPro.index')}}">Propuesta de <br>Horas</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Evaluacion')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación de <br>Protocolos</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Evaluacion')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación de <br>Protocolos</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Asignacion Informe')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.index') }}">Informes</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Asignacion-Informe')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.index') }}">Informes</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Seguimiento Informe')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.evaluacion') }}">Evaluación de <br>Informes</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Seguimiento-Informe')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.evaluacion') }}">Evaluación de <br>Informes</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Resultado Evaluacion Informe')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{ route('investigacion-resultados-informe.index') }}">Informes<br>Realizados</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Resultado-Evaluacion-Informe')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{ route('investigacion-resultados-informe.index') }}">Informes<br>Realizados</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Periodo Envio Informe')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{ route('periodos-informes.index') }}">Fechas <br>de informes</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Periodo-Envio-Informe')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{ route('periodos-informes.index') }}">Fechas <br>de informes</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Preguntas Informe')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('preguntas-informe.index')}}">Preguntas Informe</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Preguntas-Informe')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{route('preguntas-informe.index')}}">Preguntas Informe</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Productose')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Registro de <br>Metas</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Productose')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Registro de <br>Metas</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Aspecto')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-jd-aspecto.index')}}">Aspectos de <br>Evaluación</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Aspecto')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{route('investigacion-jd-aspecto.index')}}">Aspectos de <br>Evaluación</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Valor')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-jd-valor.index')}}">Registro de <br>Métricas</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Valor')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{route('investigacion-jd-valor.index')}}">Registro de <br>Métricas</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Resultado')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-jd-resultado.index')}}">Registro de <br>Dictamen</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Resultado')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{route('investigacion-jd-resultado.index')}}">Registro de <br>Dictamen</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Linea')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-jd-linea.index')}}">Líneas de <br>Investigación</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Linea')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{route('investigacion-jd-linea.index')}}">Líneas de <br>Investigación</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Convocatoria')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-g-convocatoria.index')}}">Cargar Convocatoria</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Convocatoria')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{route('investigacion-g-convocatoria.index')}}">Cargar Convocatoria</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Comite')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-jd-comite.index')}}">Comité de <br>Investigación</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-Comite')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{route('investigacion-jd-comite.index')}}">Comité de <br>Investigación</a>
-                </div>
-            @endcan
-        </div>
+                @can('Investigacion Ver Proyecto Convenio')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-jd-convenios.index')}}">Convenios/Vinculación</a>
+                    </div>
+                @endcan
 
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-ProyectoConvenio')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{route('investigacion-jd-convenios.index')}}">Convenios/Vinculación</a>
-                </div>
-            @endcan
-        </div>
-
-
-        {{--<div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            <div class="bg-white py-2 collapse-inner rounded"> //PERMISOS PARA REVISAR PORQUE SON
-                <a class="collapse-item" href="{{route('investigacion-jd-informe.index')}}">Informes Trimestrales</a>
+                {{-- @can('Investigacion Ver Protprod')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('resumen-protocolos.index')}}">Resumen de protocolos</a>
+                    </div>
+                @endcan --}}
             </div>
-        </div>--}}
+        </li>
+    @endcan
 
-        {{--<div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            <div class="bg-white py-2 collapse-inner rounded">
-                <a class="collapse-item" href="{{route('investigacion-jd-rol.index')}}">Roles</a>
-            </div>
-        </div>--}}
-        <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-            @can('Ver-Investigacion-ProyectoConvenio')
-                <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" href="{{route('resumen-protocolos.index')}}">Resumen de protocolos</a>
-                </div>
-            @endcan
-        </div>
-
-    </li>
-
-
-
-    {{--<li class="nav-item">
-         <a class="nav-link" href="{{url('dias_vacaciones')}}">
-             <i class="fas fa-fw fa-table"></i>
-             <span>Fechas</span></a>
-     </li>--}}
-
-    {{---<hr class="sidebar-divider">
-    <div class="sidebar-heading">
-        Planeación
-    </div>
-
-    <li class="nav-item">
-        <a class="nav-link" href="{{url('reticulas')}}">
-            <i class="fas fa-fw fa-table"></i>
-            <span>Reticulas</span></a>
-    </li>--}}
-    {{--<li class="nav-item">
-        <a class="nav-link" href="{{url('vista_docentes')}}">
-            <i class="fas fa-fw fa-table"></i>
-            <span>Planear</span></a>
-    </li>--}}
-
-
-    @can('Ver-Planeacion-Rol')
+    @can('Planeacion Ver Rol')
         <li class="nav-item">
             <a class="nav-link" href="{{url('roles')}}">
                 <i class="fas fa-fw fa-table"></i>
@@ -276,20 +187,22 @@
         </li>
     @endcan
 
-
-    <li class="nav-item">
-        @can('Ver-Planeacion-Usuario')
+    @can('Planeacion Ver Usuario')
+        <li class="nav-item">
             <a class="nav-link" href="{{url('usuarios')}}">
                 <i class="fas fa-fw fa-table"></i>
                 <span>Usuarios</span></a>
-        @endcan
-    </li>
+        </li>
+    @endcan
+
+    @can('Planeacion Ver Cambio Periodo')
     <li class="nav-item">
         <button type="button" class="btn btn-link nav-link text-white" data-toggle="modal" data-target="#selectPeriodModal">
             <i class="fas fa-fw fa-table"></i>
             <span>Seleccionar Período</span>
         </button>
     </li>
+    @endcan
     <li class="nav-item">
         <a class="nav-link" href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
             <i class="fas fa-sign-out-alt"></i>

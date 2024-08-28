@@ -19,11 +19,12 @@ class InvLineaController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Ver-Linea|crear-Linea|Editar-Linea|Borrar-Linea',['only' => ['index']]);
-        $this->middleware('permission:Crear-Linea', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Linea', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Linea', ['only' => ['destroy']]);
+        $this->middleware('permission:Investigacion Ver Linea|Investigacion Crear Linea|Investigacion Editar Linea|Investigacion Borrar Linea', ['only' => ['index']]);
+        $this->middleware('permission:Investigacion Crear Linea', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Editar Linea', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Borrar Linea', ['only' => ['destroy']]);
     }
+
     public function index()
     {
         $lineas = InvLinea::all();

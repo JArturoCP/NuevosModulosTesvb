@@ -11,74 +11,79 @@ class SeederTPermisos extends Seeder
     {
         // Planeaciones - Ver, Crear, Editar, Borrar
         $planeacionesVer = [
-            'Ver-Planeacion-Dias-No-laborables', 'Ver-Planeacion-Estrategias', 'Ver-Planeacion-Ejes-Evaluacion', 'Ver-Planeacion-Fechas',
-            'Ver-Planeacion-Plan_Control_Administrativo', 'Ver-Planeacion-Plan_Encabezado', 'Ver-Planeacion-Plan_Estrategia',
-            'Ver-Planeacion-Plan_Producto', 'Ver-Planeacion-Plan_Secuencia_Didáctica', 'Ver-Planeacion-Plan_Subtema',
-            'Ver-Planeacion-Plan_Temario', 'Ver-Planeacion-Plan_Unidad', 'Ver-Planeacion-Proyecto_Práctica', 'Ver-Planeacion-Retícula',
-            'Ver-Planeacion-Rol', 'Ver-Planeacion-Usuario', 'Ver-Planeacion-Planeacion', 'Ver-Planeacion-Vista_Administrador',
-            'Ver-Planeacion-Catalogo_Planeaciones'
+            'Planeacion Ver Dias No Laborables', 'Planeacion Ver Estrategias', 'Planeacion Ver Ejes Evaluacion', 'Planeacion Ver Fechas',
+            'Planeacion Ver Plan Control Administrativo', 'Planeacion Ver Plan Encabezado', 'Planeacion Ver Plan Estrategia',
+            'Planeacion Ver Plan Producto', 'Planeacion Ver Plan Secuencia Didactica', 'Planeacion Ver Plan Subtema',
+            'Planeacion Ver Plan Temario', 'Planeacion Ver Plan Unidad', 'Planeacion Ver Proyecto Practica', 'Planeacion Ver Reticula',
+            'Planeacion Ver Rol', 'Planeacion Ver Usuario', 'Planeacion Ver Planeacion', 'Planeacion Ver Vista Administrador',
+            'Planeacion Ver Catalogo Planeaciones','Planeacion Ver Cambio Periodo'
         ];
 
         $planeacionesCrear = [
-            'Crear-Planeacion-Dias-No-laborables', 'Crear-Planeacion-Estrategias', 'Crear-Planeacion-Ejes', 'Crear-Planeacion-Fechas',
-            'Crear-Planeacion-Plan_Control_Administrativo', 'Crear-Planeacion-Plan_Encabezado', 'Crear-Planeacion-Plan_Estrategia',
-            'Crear-Planeacion-Plan_Producto', 'Crear-Planeacion-Plan_Secuencia_Didáctica', 'Crear-Planeacion-Plan_Subtema',
-            'Crear-Planeacion-Plan_Temario', 'Crear-Planeacion-Plan_Unidad', 'Crear-Planeacion-Proyecto_Práctica', 'Crear-Planeacion-Retícula',
-            'Crear-Planeacion-Rol', 'Crear-Planeacion-Usuario', 'Crear-Planeacion-Planeacion', 'Crear-Planeacion-Vista_Administrador'
+            'Planeacion Crear Dias No Laborables', 'Planeacion Crear Estrategias', 'Planeacion Crear Ejes', 'Planeacion Crear Fechas',
+            'Planeacion Crear Plan Control Administrativo', 'Planeacion Crear Plan Encabezado', 'Planeacion Crear Plan Estrategia',
+            'Planeacion Crear Plan Producto', 'Planeacion Crear Plan Secuencia Didactica', 'Planeacion Crear Plan Subtema',
+            'Planeacion Crear Plan Temario', 'Planeacion Crear Plan Unidad', 'Planeacion Crear Proyecto Practica', 'Planeacion Crear Reticula',
+            'Planeacion Crear Rol', 'Planeacion Crear Usuario', 'Planeacion Crear Planeacion', 'Planeacion Crear Vista Administrador'
         ];
 
         $planeacionesEditar = [
-            'Editar-Planeacion-Dias-No-laborables', 'Editar-Planeacion-Estrategias', 'Editar-Planeacion-Ejes', 'Editar-Planeacion-Fechas',
-            'Editar-Planeacion-Plan_Control_Administrativo', 'Editar-Planeacion-Plan_Encabezado', 'Editar-Planeacion-Plan_Estrategia',
-            'Editar-Planeacion-Plan_Producto', 'Editar-Planeacion-Plan_Secuencia_Didáctica', 'Editar-Planeacion-Plan_Subtema',
-            'Editar-Planeacion-Plan_Temario', 'Editar-Planeacion-Plan_Unidad', 'Editar-Planeacion-Proyecto_Práctica', 'Editar-Planeacion-Retícula',
-            'Editar-Planeacion-Rol', 'Editar-Planeacion-Usuario', 'Editar-Planeacion-Planeacion', 'Editar-Planeacion-Vista_Administrador'
+            'Planeacion Editar Dias No Laborables', 'Planeacion Editar Estrategias', 'Planeacion Editar Ejes', 'Planeacion Editar Fechas',
+            'Planeacion Editar Plan Control Administrativo', 'Planeacion Editar Plan Encabezado', 'Planeacion Editar Plan Estrategia',
+            'Planeacion Editar Plan Producto', 'Planeacion Editar Plan Secuencia Didactica', 'Planeacion Editar Plan Subtema',
+            'Planeacion Editar Plan Temario', 'Planeacion Editar Plan Unidad', 'Planeacion Editar Proyecto Practica', 'Planeacion Editar Reticula',
+            'Planeacion Editar Rol', 'Planeacion Editar Usuario', 'Planeacion Editar Planeacion', 'Planeacion Editar Vista Administrador'
         ];
 
         $planeacionesBorrar = [
-            'Borrar-Planeacion-Dias-No-laborables', 'Borrar-Planeacion-Estrategias', 'Borrar-Planeacion-Ejes', 'Borrar-Planeacion-Fechas',
-            'Borrar-Planeacion-Plan_Control_Administrativo', 'Borrar-Planeacion-Plan_Encabezado', 'Borrar-Planeacion-Plan_Estrategia',
-            'Borrar-Planeacion-Plan_Producto', 'Borrar-Planeacion-Plan_Secuencia_Didáctica', 'Borrar-Planeacion-Plan_Subtema',
-            'Borrar-Planeacion-Plan_Temario', 'Borrar-Planeacion-Plan_Unidad', 'Borrar-Planeacion-Proyecto_Práctica', 'Borrar-Planeacion-Retícula',
-            'Borrar-Planeacion-Rol', 'Borrar-Planeacion-Usuario', 'Borrar-Planeacion-Planeacion', 'Borrar-Planeacion-Vista_Administrador'
+            'Planeacion Borrar Dias No Laborables', 'Planeacion Borrar Estrategias', 'Planeacion Borrar Ejes', 'Planeacion Borrar Fechas',
+            'Planeacion Borrar Plan Control Administrativo', 'Planeacion Borrar Plan Encabezado', 'Planeacion Borrar Plan Estrategia',
+            'Planeacion Borrar Plan Producto', 'Planeacion Borrar Plan Secuencia Didactica', 'Planeacion Borrar Plan Subtema',
+            'Planeacion Borrar Plan Temario', 'Planeacion Borrar Plan Unidad', 'Planeacion Borrar Proyecto Practica', 'Planeacion Borrar Reticula',
+            'Planeacion Borrar Rol', 'Planeacion Borrar Usuario', 'Planeacion Borrar Planeacion', 'Planeacion Borrar Vista Administrador'
         ];
+
 
         // Investigaciones - Ver, Crear, Editar, Borrar
         $investigacionesVer = [
-            'Ver-Investigacion-Actividad', 'Ver-Investigacion-Asignacion', 'Ver-Investigacion-Asignacion-Informe', 'Ver-Investigacion-Aspecto',
-            'Ver-Investigacion-Comite', 'Ver-Investigacion-Convocatoria', 'Ver-Investigacion-Documento', 'Ver-Investigacion-Evaluacion',
-            'Ver-Investigacion-Horas_Propuestas', 'Ver-Investigacion-Informe', 'Ver-Investigacion-Linea', 'Ver-Investigacion-Seguimiento-Informe',
-            'Ver-Investigacion-Productose', 'Ver-Investigacion-Protocolo', 'Ver-Investigacion-Protprod', 'Ver-Investigacion-ProyectoConvenio',
-            'Ver-Investigacion-Periodo-Envio-Informe', 'Ver-Investigacion-Preguntas-Informe', 'Ver-Investigacion-Resultado', 'Ver-Investigacion-Resultado-Evaluacion-Informe',
-            'Ver-Investigacion-Valor', 'Ver-Investigacion-Catalogo-Investigaciones'
+            'Investigacion Ver Actividad', 'Investigacion Ver Asignacion', 'Investigacion Ver Asignacion Informe', 'Investigacion Ver Aspecto',
+            'Investigacion Ver Comite', 'Investigacion Ver Convocatoria', 'Investigacion Ver Documento', 'Investigacion Ver Evaluacion',
+            'Investigacion Ver Horas Propuestas', 'Investigacion Ver Informe', 'Investigacion Ver Linea', 'Investigacion Ver Seguimiento Informe',
+            'Investigacion Ver Productose', 'Investigacion Ver Protocolo', 'Investigacion Ver Protprod', 'Investigacion Ver Proyecto Convenio',
+            'Investigacion Ver Periodo Envio Informe', 'Investigacion Ver Preguntas Informe', 'Investigacion Ver Resultado', 'Investigacion Ver Resultado Evaluacion Informe',
+            'Investigacion Ver Valor', 'Investigacion Ver Catalogo Investigaciones'
         ];
+
 
         $investigacionesCrear = [
-            'Crear-Investigacion-Actividad', 'Crear-Investigacion-Asignacion', 'Crear-Investigacion-Asignacion-Informe', 'Crear-Investigacion-Aspecto',
-            'Crear-Investigacion-Comite', 'Crear-Investigacion-Convocatoria', 'Crear-Investigacion-Documento', 'Crear-Investigacion-Evaluacion',
-            'Crear-Investigacion-Horas_Propuestas', 'Crear-Investigacion-Informe', 'Crear-Investigacion-Linea', 'Crear-Investigacion-Seguimiento-Informe',
-            'Crear-Investigacion-Productose', 'Crear-Investigacion-Protocolo', 'Crear-Investigacion-Protprod', 'Crear-Investigacion-ProyectoConvenio',
-            'Crear-Investigacion-Periodo-Envio-Informe', 'Crear-Investigacion-Preguntas-Informe', 'Crear-Investigacion-Resultado', 'Crear-Investigacion-Resultado-Evaluacion-Informe',
-            'Crear-Investigacion-Valor'
+            'Investigacion Crear Actividad', 'Investigacion Crear Asignacion', 'Investigacion Crear Asignacion Informe', 'Investigacion Crear Aspecto',
+            'Investigacion Crear Comite', 'Investigacion Crear Convocatoria', 'Investigacion Crear Documento', 'Investigacion Crear Evaluacion',
+            'Investigacion Crear Horas Propuestas', 'Investigacion Crear Informe', 'Investigacion Crear Linea', 'Investigacion Crear Seguimiento Informe',
+            'Investigacion Crear Productose', 'Investigacion Crear Protocolo', 'Investigacion Crear Protprod', 'Investigacion Crear Proyecto Convenio',
+            'Investigacion Crear Periodo Envio Informe', 'Investigacion Crear Preguntas Informe', 'Investigacion Crear Resultado', 'Investigacion Crear Resultado Evaluacion Informe',
+            'Investigacion Crear Valor'
         ];
+
 
         $investigacionesEditar = [
-            'Editar-Investigacion-Actividad', 'Editar-Investigacion-Asignacion', 'Editar-Investigacion-Asignacion-Informe', 'Editar-Investigacion-Aspecto',
-            'Editar-Investigacion-Comite', 'Editar-Investigacion-Convocatoria', 'Editar-Investigacion-Documento', 'Editar-Investigacion-Evaluacion',
-            'Editar-Investigacion-Horas_Propuestas', 'Editar-Investigacion-Informe', 'Editar-Investigacion-Linea', 'Editar-Investigacion-Seguimiento-Informe',
-            'Editar-Investigacion-Productose', 'Editar-Investigacion-Protocolo', 'Editar-Investigacion-Protprod', 'Editar-Investigacion-ProyectoConvenio',
-            'Editar-Investigacion-Periodo-Envio-Informe', 'Editar-Investigacion-Preguntas-Informe', 'Editar-Investigacion-Resultado', 'Editar-Investigacion-Resultado-Evaluacion-Informe',
-            'Editar-Investigacion-Valor'
+            'Investigacion Editar Actividad', 'Investigacion Editar Asignacion', 'Investigacion Editar Asignacion Informe', 'Investigacion Editar Aspecto',
+            'Investigacion Editar Comite', 'Investigacion Editar Convocatoria', 'Investigacion Editar Documento', 'Investigacion Editar Evaluacion',
+            'Investigacion Editar Horas Propuestas', 'Investigacion Editar Informe', 'Investigacion Editar Linea', 'Investigacion Editar Seguimiento Informe',
+            'Investigacion Editar Productose', 'Investigacion Editar Protocolo', 'Investigacion Editar Protprod', 'Investigacion Editar Proyecto Convenio',
+            'Investigacion Editar Periodo Envio Informe', 'Investigacion Editar Preguntas Informe', 'Investigacion Editar Resultado', 'Investigacion Editar Resultado Evaluacion Informe',
+            'Investigacion Editar Valor'
         ];
 
+
         $investigacionesBorrar = [
-            'Borrar-Investigacion-Actividad', 'Borrar-Investigacion-Asignacion', 'Borrar-Investigacion-Asignacion-Informe', 'Borrar-Investigacion-Aspecto',
-            'Borrar-Investigacion-Comite', 'Borrar-Investigacion-Convocatoria', 'Borrar-Investigacion-Documento', 'Borrar-Investigacion-Evaluacion',
-            'Borrar-Investigacion-Horas_Propuestas', 'Borrar-Investigacion-Informe', 'Borrar-Investigacion-Linea', 'Borrar-Investigacion-Seguimiento-Informe',
-            'Borrar-Investigacion-Productose', 'Borrar-Investigacion-Protocolo', 'Borrar-Investigacion-Protprod', 'Borrar-Investigacion-ProyectoConvenio',
-            'Borrar-Investigacion-Periodo-Envio-Informe', 'Borrar-Investigacion-Preguntas-Informe', 'Borrar-Investigacion-Resultado', 'Borrar-Investigacion-Resultado-Evaluacion-Informe',
-            'Borrar-Investigacion-Valor'
+            'Investigacion Borrar Actividad', 'Investigacion Borrar Asignacion', 'Investigacion Borrar Asignacion Informe', 'Investigacion Borrar Aspecto',
+            'Investigacion Borrar Comite', 'Investigacion Borrar Convocatoria', 'Investigacion Borrar Documento', 'Investigacion Borrar Evaluacion',
+            'Investigacion Borrar Horas Propuestas', 'Investigacion Borrar Informe', 'Investigacion Borrar Linea', 'Investigacion Borrar Seguimiento Informe',
+            'Investigacion Borrar Productose', 'Investigacion Borrar Protocolo', 'Investigacion Borrar Protprod', 'Investigacion Borrar Proyecto Convenio',
+            'Investigacion Borrar Periodo Envio Informe', 'Investigacion Borrar Preguntas Informe', 'Investigacion Borrar Resultado', 'Investigacion Borrar Resultado Evaluacion Informe',
+            'Investigacion Borrar Valor'
         ];
+
 
         $permisos = array_merge(
             $planeacionesVer, $planeacionesCrear, $planeacionesEditar, $planeacionesBorrar,
@@ -88,5 +93,6 @@ class SeederTPermisos extends Seeder
         foreach ($permisos as $permiso) {
             Permission::create(['name' => $permiso]);
         }
+
     }
 }

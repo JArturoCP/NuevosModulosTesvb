@@ -29,6 +29,26 @@
     @yield('css')
     @yield('load_var_js')
 </head>
+<style>
+    /* Asegura que el nombre del usuario se muestre en una sola línea */
+    .navbar-nav .nav-link.text-truncate {
+        white-space: nowrap; /* Evita el salto de línea */
+        overflow: hidden; /* Oculta el texto que se desborda */
+        text-overflow: ellipsis; /* Muestra "..." si el texto es demasiado largo */
+        max-width: 400px; /* Ajusta el ancho máximo según sea necesario */
+        margin-left: -20px;
+    }
+
+    /* Asegura que el dropdown se alinee correctamente */
+    .dropdown-menu {
+        min-width: 250px; /* Ajusta el ancho mínimo del menú desplegable si es necesario */
+    }
+
+    /* Asegura que el texto dentro del dropdown no se recorte */
+    .dropdown-item {
+        white-space: nowrap;
+    }
+</style>
 <body id="page-top">
 <div id="wrapper">
     @include("partials.menu")
@@ -41,25 +61,28 @@
                     <i class="fa fa-bars"></i>
                 </button>
                 <ul class="navbar-nav ml-auto">
+                    <!-- Dropdown User Menu -->
                     <li class="nav-item dropdown no-arrow">
-                        <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button"
-                           data-toggle="dropdown" style="color:#62636b" aria-haspopup="true"
-                           aria-expanded="true" v-pre>
+                        <a id="navbarDropdown" class="nav-link dropdown-toggle text-truncate" href="#" role="button"
+                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="color: #62636b; font-weight: 600;">
+                            <!-- Nombre del Usuario -->
                             {{ Auth::user()->name }}
                         </a>
-                        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in"
-                             aria-labelledby="userDropdown">
-                            <a class="dropdown-item" href="{{ route('logout') }}"
-                               onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
-                                {{ __('Salir') }}
+                        <!-- Dropdown Menu -->
+                        <div class="dropdown-menu dropdown-menu-right shadow-sm animated--fade-in" aria-labelledby="navbarDropdown">
+                            <!-- Opción de Salida -->
+                            <a class="dropdown-item text-danger" href="{{ route('logout') }}"
+                               onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2"></i> {{ __('Salir') }}
                             </a>
+                            <!-- Formulario de Logout -->
                             <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                 @csrf
                             </form>
                         </div>
                     </li>
                 </ul>
+
 
             </nav>
             <div class="container-fluid">

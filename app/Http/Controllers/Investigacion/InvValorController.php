@@ -16,11 +16,12 @@ class InvValorController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Ver-Valor|crear-Valor|Editar-Valor|Borrar-Valor',['only' => ['index']]);
-        $this->middleware('permission:Crear-Valor', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Valor', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Valor', ['only' => ['destroy']]);
+        $this->middleware('permission:Investigacion Ver Valor|Investigacion Crear Valor|Investigacion Editar Valor|Investigacion Borrar Valor', ['only' => ['index']]);
+        $this->middleware('permission:Investigacion Crear Valor', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Editar Valor', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Borrar Valor', ['only' => ['destroy']]);
     }
+
     public function index()
     {
         $valores = InvValor::all();

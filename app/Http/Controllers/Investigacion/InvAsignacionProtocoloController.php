@@ -23,6 +23,16 @@ class InvAsignacionProtocoloController extends Controller
      * Se muestran solo aquellos protocolos que no
      * tengan asignado un evaluador.
      */
+
+    function __construct()
+    {
+        $this->middleware('permission:Investigacion Ver Asignacion de Protocolos|Investigacion Crear Protocolo|Investigacion Editar Protocolo|Investigacion Borrar Protocolo|Investigacion Ver Informe', ['only' => ['index']]);
+        $this->middleware('permission:Investigacion Crear Protocolo', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Editar Protocolo', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Borrar Protocolo', ['only' => ['destroy']]);
+    }
+
+
     public function index()
     {
 

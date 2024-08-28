@@ -28,14 +28,15 @@ class InvAsignarInformeController extends Controller
 {
     function __construct()
     {
-        $this->middleware('permission:Ver-Asignacion-Informe|Crear-Asignacion-Informe|Editar-Asignacion-Informe|Borrar-Asignacion-Informe',['only' => ['index','show']]);
-        $this->middleware('permission:Crear-Asignacion-Informe', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Asignacion-Informe', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Asignacion-Informe', ['only' => ['destroy']]);
+        $this->middleware('permission:Investigacion Ver Asignacion de Informe|Investigacion Crear Asignacion de Informe|Investigacion Editar Asignacion de Informe|Investigacion Borrar Asignacion de Informe', ['only' => ['index', 'show']]);
+        $this->middleware('permission:Investigacion Crear Asignacion de Informe', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Editar Asignacion de Informe', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Borrar Asignacion de Informe', ['only' => ['destroy']]);
 
         // $this->id_usuario = Session::get("id_docente");
         $this->id_usuario = auth()->user()->id;
     }
+
 
     public $id_usuario = 0;
 

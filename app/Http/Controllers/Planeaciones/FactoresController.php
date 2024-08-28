@@ -16,13 +16,14 @@ class FactoresController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-   function __construct()
+    function __construct()
     {
-        $this->middleware('permission:Ver-Planeacion-Ejes|Crear-Ejes|Editar-Planeacion-Ejes|Borrar-Planeacion-Ejes',['only' => ['index']]);
-        $this->middleware('permission:Crear-Planeacion-Ejes', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Planeacion-Ejes', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Planeacion-Ejes', ['only' => ['destroy']]);
+        $this->middleware('permission:Planeacion ver Factores|Planeacion Crear Factores|Planeacion Editar Factores|Planeacion Borrar Factores', ['only' => ['index']]);
+        $this->middleware('permission:Planeacion Crear Factores', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Planeacion Editar Factores', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Planeacion Borrar Factores', ['only' => ['destroy']]);
     }
+
     public function index()
     {
         //Con paginación

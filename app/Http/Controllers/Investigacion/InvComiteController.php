@@ -37,16 +37,19 @@ class InvComiteController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Ver-Comite|crear-Comite|Editar-Comite|Borrar-Comite',['only' => ['index']]);
-        $this->middleware('permission:Crear-Comite', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Comite', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Comite', ['only' => ['destroy']]);
+        // Middleware para permisos relacionados con el Comité
+        $this->middleware('permission:Investigacion Ver Comite|Investigacion Crear Comite|Investigacion Editar Comite|Investigacion Borrar Comite', ['only' => ['index']]);
+        $this->middleware('permission:Investigacion Crear Comite', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Editar Comite', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Borrar Comite', ['only' => ['destroy']]);
 
-        $this->middleware('permission:Ver-Evaluacion|crear-Evaluacion|Editar-Evaluacion|Borrar-Evaluacion',['only' => ['evaluacionProtocolo']]);
-        $this->middleware('permission:Crear-Evaluacion', ['only' => ['evaluacionProtocolo']]);
-        $this->middleware('permission:Editar-Evaluacion', ['only' => ['evaluacionProtocolo']]);
-        $this->middleware('permission:Borrar-Evaluacion', ['only' => ['evaluacionProtocolo']]);
+        // Middleware para permisos relacionados con la Evaluación
+        $this->middleware('permission:Investigacion Ver Evaluacion|Investigacion Crear Evaluacion|Investigacion Editar Evaluacion|Investigacion Borrar Evaluacion', ['only' => ['evaluacionProtocolo']]);
+        $this->middleware('permission:Investigacion Crear Evaluacion', ['only' => ['evaluacionProtocolo']]);
+        $this->middleware('permission:Investigacion Editar Evaluacion', ['only' => ['evaluacionProtocolo']]);
+        $this->middleware('permission:Investigacion Borrar Evaluacion', ['only' => ['evaluacionProtocolo']]);
     }
+
     public function index()
     {
 

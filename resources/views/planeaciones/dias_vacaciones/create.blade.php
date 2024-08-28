@@ -3,7 +3,7 @@
         <form method="POST" action="{{ route('fecha_calificacion.store') }}" role="form" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Agregar fechas de calificaciones</h4>
+                    <h4 class="modal-title">Agregar fechas de Vacaciones</h4>
                 </div>
                 <div class="modal-body">
                     <section class="content container-fluid">

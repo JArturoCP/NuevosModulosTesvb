@@ -16,13 +16,14 @@ class PlanEstrategiaController extends Controller
      *
      * @return Response
      */
-    /*function __construct()
+    function __construct()
     {
-        $this->middleware('permission:Ver-Plan_Estrategia|Crear-Plan_Estrategia|Editar-Plan_Estrategia|Borrar-Plan_Estrategia',['only' => ['index']]);
-        $this->middleware('permission:Crear-Plan_Estrategia', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Plan_Estrategia', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Plan_Estrategia', ['only' => ['destroy']]);
-    }*/
+        $this->middleware('permission:Planeacion ver Estrategias|Planeacion Crear Estrategias|Planeacion Editar Estrategias|Planeacion Borrar Estrategias', ['only' => ['index']]);
+        $this->middleware('permission:Planeacion Crear Estrategias', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Planeacion Editar Estrategias', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Planeacion Borrar Estrategias', ['only' => ['destroy']]);
+    }
+
     public function index()
     {
         $planEstrategias = PlanEstrategia::paginate();

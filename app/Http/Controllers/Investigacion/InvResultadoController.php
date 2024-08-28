@@ -16,11 +16,12 @@ class InvResultadoController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Ver-Resultado|crear-Resultado|Editar-Resultado|Borrar-Resultado',['only' => ['index']]);
-        $this->middleware('permission:Crear-Resultado', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Resultado', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Resultado', ['only' => ['destroy']]);
+        $this->middleware('permission:Investigacion Ver Resultado|Investigacion Crear Resultado|Investigacion Editar Resultado|Investigacion Borrar Resultado', ['only' => ['index']]);
+        $this->middleware('permission:Investigacion Crear Resultado', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Editar Resultado', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Borrar Resultado', ['only' => ['destroy']]);
     }
+
     public function index()
     {
         $resultados = InvResultado::all();

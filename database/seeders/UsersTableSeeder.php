@@ -12,7 +12,7 @@ class UsersTableSeeder extends Seeder
      *
      * @return void
      */
-    public function run()
+    /*public function run()
     {
         DB::table('users')->insert([
             'name' => 'Admin Admin',
@@ -22,5 +22,5 @@ class UsersTableSeeder extends Seeder
             'created_at' => now(),
             'updated_at' => now()
         ]);
-    }
+    }*/
 }

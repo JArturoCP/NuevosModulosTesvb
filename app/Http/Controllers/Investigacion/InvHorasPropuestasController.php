@@ -14,11 +14,12 @@ class InvHorasPropuestasController extends Controller
 {
     function __construct()
     {
-        $this->middleware('permission:Ver-Horas_Propuestas|Crear-Horas_Propuestas|Editar-Horas_Propuestas|Borrar-Horas_Propuestas',['only' => ['index']]);
-        $this->middleware('permission:Crear-Horas_Propuestas', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Horas_Propuestas', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Horas_Propuestas', ['only' => ['destroy']]);
+        $this->middleware('permission:Investigacion Horas Propuestas Ver|Investigacion Horas Propuestas Crear|Investigacion Horas Propuestas Editar|Investigacion Horas Propuestas Borrar', ['only' => ['index']]);
+        $this->middleware('permission:Investigacion Horas Propuestas Crear', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Horas Propuestas Editar', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Horas Propuestas Borrar', ['only' => ['destroy']]);
     }
+
     public function index()
     {
         $periodoVigente=GnralPeriodo::find(session()->get("id_periodo"));
