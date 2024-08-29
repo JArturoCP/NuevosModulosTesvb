@@ -200,17 +200,35 @@ class VistaDocenteController extends Controller
 
         $result = DB::table('eva_carga_academica AS e')
             ->join('gnral_alumnos AS a', 'e.id_alumno', '=', 'a.id_alumno')
+            ->leftJoin('eva_validacion_de_cargas AS v', function($join) {
+                $join->on('e.id_alumno', '=', 'v.id_alumno')
+                    ->on('e.id_periodo', '=', 'v.id_periodo');
+            })
             ->where('e.id_periodo', $periodo)
             ->where('e.id_status_materia', 1)
             ->where('e.id_materia', $temario->id_materia)
             ->where('e.grupo', $grupo)
+            ->whereNotExists(function($query) {
+                $query->select(DB::raw(1))
+                    ->from('eva_validacion_de_cargas AS v')
+                    ->whereColumn('v.id_alumno', 'e.id_alumno')
+                    ->whereColumn('v.id_periodo', 'e.id_periodo')
+                    ->where('v.estado_validacion', 8); // Excluir alumnos con estado_validacion = 8
+            })
             ->selectRaw('COUNT(*) AS total_alumnos')
             ->selectRaw("COUNT(CASE WHEN a.genero = 'M' THEN 1 END) AS estudiantes_hombres")
             ->selectRaw("COUNT(CASE WHEN a.genero = 'F' THEN 1 END) AS estudiantes_mujeres")
             ->selectRaw("COUNT(CASE WHEN e.id_tipo_curso = 2 THEN 1 END) AS estudiantes_repeticion")
             ->selectRaw("COUNT(CASE WHEN e.id_tipo_curso = 3 THEN 1 END) AS estudiantes_especial")
             ->selectRaw("COUNT(CASE WHEN a.discapacidad = 2 THEN 1 END) AS estudiantes_discapacidad")
+            ->selectRaw("COUNT(CASE WHEN v.estado_validacion = 1 THEN 1 END) AS validaciones_aprobadas")
+            ->selectRaw("COUNT(CASE WHEN v.estado_validacion = 2 THEN 1 END) AS validaciones_rechazadas")
             ->first();
+
+
+
+        //dd($result);
+
 
         $registros = Plan_sistema_evaluacion::where('id_encabezado', $id_temario)->get();
 

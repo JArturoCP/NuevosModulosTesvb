@@ -40,13 +40,11 @@
                         <a class="collapse-item" href="{{url('plan-estrategia')}}">Estrategias</a>
                     </div>
                 @endcan
-                    <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
-                        @can('Planeacion Ver Ejes Evaluacion')
-                            <div class="bg-white py-2 collapse-inner rounded">
-                                <a class="collapse-item" style="text-align: center" href="{{url('ejes')}}">Ejes</a>
-                            </div>
-                        @endcan
-                    </div>
+                    @can('Planeacion Ver Ejes Evaluacion')
+                        <div class="bg-white py-2 collapse-inner rounded" style="text-align: center">
+                            <a class="collapse-item" style="text-align: center" href="{{url('ejes')}}">Ejes</a>
+                        </div>
+                    @endcan
                 @can('Planeacion Ver Reticula')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" style="text-align: center" href="{{url('reticulas')}}">Reticulas</a>
