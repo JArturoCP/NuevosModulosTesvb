@@ -1,6 +1,6 @@
 <div class="modal fade" id="open_modal_vacaciones" role="dialog">
     <div class="modal-dialog">
-        <form method="POST" action="{{ route('fecha_calificacion.store') }}" role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('dias_vacaciones.store') }}" role="form" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title">Agregar fechas de Vacaciones</h4>
@@ -25,9 +25,9 @@
                                         </div>
                                         <div class="form-group">
                                             {{ Form::label('id_periodo', 'Periodo') }}
-                                            <select style="width: 65%" name="id_periodo" class="form-control">
+                                            <select style="width: 65%" name="id_periodo" id="periodo_select" class="form-control">
                                                 @foreach ($periodos as $periodo)
-                                                    <option value="{{ $periodo->id_periodo }}">{{ $periodo->periodo }}</option>
+                                                    <option value="{{ $periodo->id_periodo }}" data-fecha="{{ $periodo->fecha_inicio }}">{{ $periodo->periodo }}</option>
                                                 @endforeach
                                             </select>
                                             {!! $errors->first('id_periodo', '<div class="invalid-feedback">:message</div>') !!}
@@ -48,16 +48,53 @@
 </div>
 
 <script type="text/javascript">
-    $(document).ready(function () {
-        $('.datepicker').datepicker({
-            format: 'yyyy/mm/dd',
+    $(document).ready(function() {
+        // Inicializar el datepicker para el campo de inicio
+        $('#f_inicio').datepicker({
+            format: 'dd/mm/yyyy',
             autoclose: true,
+            todayHighlight: true
+        }).on('changeDate', function(e) {
+            // Obtener la fecha seleccionada en f_inicio
+            var startDate = $('#f_inicio').datepicker('getDate');
+            // Establecer la fecha mínima seleccionada en f_inicio para el campo f_final
+            $('#f_final').datepicker('setStartDate', startDate);
+            // Abrir el datepicker de f_final automáticamente cuando se selecciona una fecha en f_inicio
+            $('#f_final').datepicker('show');
         });
 
-        // Actualizar 'Selecciona Fin Vacaciones' cuando cambia 'Selecciona Inicio de Vacaciones'
-        $('#f_inicio').on('change', function() {
-            var inicioVal = $(this).val();
-            $('#f_final').datepicker('setDate', inicioVal);
+        // Inicializar el datepicker para el campo de fin
+        $('#f_final').datepicker({
+            format: 'dd/mm/yyyy',
+            autoclose: true,
+            todayHighlight: true,
+            startView: 1, // Comienza en la vista de días
+            clearBtn: true // Añadir un botón para limpiar la selección
+        }).on('show', function(e) {
+            // Asegurarse de que el calendario de f_final permite el cambio de mes
+            $(this).datepicker('setStartDate', null);
         });
     });
+
+    $(document).ready(function() {
+        // Asumimos que los periodos vienen ordenados de más antiguo a más reciente
+        var options = $('#periodo_select option');
+        var currentDate = new Date();
+        var closest = null;
+        var closestDifference = Infinity;
+
+        options.each(function() {
+            var optionDate = new Date($(this).data('fecha'));
+            var difference = Math.abs(currentDate - optionDate);
+            if (difference < closestDifference) {
+                closestDifference = difference;
+                closest = this;
+            }
+        });
+
+        var closestIndex = $(closest).index();
+        var visibleOptions = options.slice(Math.max(0, closestIndex - 1), closestIndex + 2);
+        $('#periodo_select').empty().append(visibleOptions);
+    });
+
 </script>
