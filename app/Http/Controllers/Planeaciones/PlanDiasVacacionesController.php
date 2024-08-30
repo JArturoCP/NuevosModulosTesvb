@@ -18,7 +18,7 @@ class PlanDiasVacacionesController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Planeacion Ver Fechas  |Planeacion crear fechas|Planeacion Editar fechas|Planeacion Borrar fechas', ['only' => ['index']]);
+        $this->middleware('permission:Planeacion Ver Fechas  | Planeacion Crear Fechas|Planeacion Editar Fechas|Planeacion Borrar Fechas', ['only' => ['index']]);
         $this->middleware('permission: Planeacion Crear Fechas  ', ['only' => ['create', 'store']]);
         $this->middleware('permission: Planeacion Editar Fechas ', ['only' => ['edit', 'update']]);
         $this->middleware('permission: Planeacion Borrar Fechas ', ['only' => ['destroy']]);
