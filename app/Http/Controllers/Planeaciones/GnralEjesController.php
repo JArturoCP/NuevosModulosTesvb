@@ -48,7 +48,7 @@ class GnralEjesController extends Controller
     public function store(Request $request)
     {
         $ejes = Plan_ejes::create($request->all());
-        return redirect()->route('ejes.index');
+        return redirect()->route('ejes.index')->with('success', 'Eje creado exitosamente!');
     }
 
     /**
@@ -95,7 +95,7 @@ class GnralEjesController extends Controller
         $eje-> descripcion = $request->input('descripcion');
         $eje->save();
 
-        return redirect()->route('ejes.index');
+        return redirect()->route('ejes.index')->with('success', 'Eje actualizado exitosamente!');
     }
 
     /**
@@ -107,6 +107,6 @@ class GnralEjesController extends Controller
     public function destroy($id)
     {
         DB::table("plan_ejes")->where('id',$id)->delete();
-        return redirect()->route('ejes.index');
+        return redirect()->route('ejes.index')->with('success', 'Eje eliminado exitosamente!');
     }
 }

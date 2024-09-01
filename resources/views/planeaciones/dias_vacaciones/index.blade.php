@@ -10,6 +10,11 @@
             <header class="w3-container" style="background-color: #1a386a">
                 <h1 style="color:white;font-size: 1.75rem;">Fechas Disponibles</h1>
             </header>
+            @if ($message = Session::get('success'))
+                <div class="alert alert-success">
+                    <p>{{ $message }}</p>
+                </div>
+            @endif
             <div class="w3-container">
                 <div class="card-body">
                     <div class="container-fluid py-5">
@@ -73,7 +78,8 @@
                                                                 method="POST">
                                                             @csrf
                                                             @method('DELETE')
-                                                            <button type="submit" class="btn btn-danger btn-sm"><i
+                                                            <button type="submit" class="btn btn-danger btn-sm"
+                                                                    onclick="return confirm('¿Estás seguro de eliminar esta fecha?')"><i
                                                                         class="fas fa-trash-alt"></i></button>
                                                         </form>
 
@@ -134,7 +140,8 @@
                                                                 method="POST">
                                                             @csrf
                                                             @method('DELETE')
-                                                            <button type="submit" class="btn btn-danger btn-sm"><i
+                                                            <button type="submit" class="btn btn-danger btn-sm"
+                                                                    onclick="return confirm('¿Estás seguro de eliminar esta fecha?')"><i
                                                                         class="fas fa-trash-alt"></i></button>
                                                         </form>
                                                         <a type="button"
@@ -193,7 +200,8 @@
                                                                 method="POST">
                                                             @csrf
                                                             @method('DELETE')
-                                                            <button type="submit" class="btn btn-danger btn-sm"                                                             ><i
+                                                            <button type="submit" class="btn btn-danger btn-sm"
+                                                                    onclick="return confirm('¿Estás seguro de eliminar este día?')"><i
                                                                         class="fas fa-trash-alt"></i></button>
                                                         </form>
                                                         <a type="button"
