@@ -44,8 +44,11 @@
                                                   method="POST" style="display:inline">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm"
-                                                        onclick="return confirm('¿Estás seguro de eliminar esta estrategia?')">
+                                                <button data-toggle="tooltip" data-placement="left"
+                                                        title="Eliminar estrategia"
+                                                        type="button"
+                                                        class="btn btn-danger btn-sm" style="margin-left: 10px"
+                                                        onclick="confirmDeletion('{{ route('plan-estrategia.destroy', $planEstrategia->id_estrategia) }}')">
                                                     <i class="fas fa-trash-alt"></i>
                                                 </button>
                                             </form>
@@ -69,4 +72,32 @@
         </div>
     </div>
     @include("planeaciones.plan-estrategia.create")
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function confirmDeletion(url) {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "No podrás revertir esto!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Sí, eliminarlo!',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Crear y enviar el formulario
+                    var form = document.createElement('form');
+                    form.action = url;
+                    form.method = 'POST';
+                    form.innerHTML = `
+                    @csrf
+                    @method('DELETE')
+                    `;
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            });
+        }
+    </script>
 @endsection

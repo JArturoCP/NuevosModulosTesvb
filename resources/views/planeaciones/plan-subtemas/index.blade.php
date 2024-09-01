@@ -47,8 +47,13 @@
                                                   method="POST">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-sm"><i
-                                                            class="fas fa-trash-alt"></i></button>
+                                                <button data-toggle="tooltip" data-placement="left"
+                                                        title="Eliminar subtema"
+                                                        type="button"
+                                                        class="btn btn-danger btn-sm" style="margin-left: 10px"
+                                                        onclick="confirmDeletion('{{ route('plan-subtemas.destroy',$planSubtema->id_subtema) }}')">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
                                             </form>
                                             <a type="button"
                                                style="margin-left:40px;margin-top:-56px;width:35px;height:32px;"
@@ -68,4 +73,31 @@
     </div>
     @include("planeaciones.plan-subtemas.create")
     @include("plan-subtemas.edit")
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function confirmDeletion(url) {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "No podrás revertir esto!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Sí, eliminarlo!',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    var form = document.createElement('form');
+                    form.action = url;
+                    form.method = 'POST';
+                    form.innerHTML = `
+                    @csrf
+                    @method('DELETE')
+                    `;
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            });
+        }
+    </script>
 @endsection
