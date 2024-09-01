@@ -103,7 +103,14 @@ class LoginController extends Controller
         $periodo = GnralPeriodo::where('fecha_inicio', '<=', $fechaActual)
             ->where('fecha_termino', '>=', $fechaActual)
             ->first();
-        return($periodo->id_periodo);
+
+        if ($periodo) {
+            return $periodo->id_periodo;
+        } else {
+            // Aquí puedes agregar un mensaje con toast para indicar que no hay un periodo activo
+            session()->flash('toast', 'No hay un periodo activo actualmente.');
+            return null;
+        }
     }
 
     private function createSessions(){
@@ -123,7 +130,6 @@ class LoginController extends Controller
             ->where('id_periodo', $this->verificarPeriodo())
             ->where('id_carrera', $idCarrera)
             ->get();
-
 
         session(['id_docente' =>$docente->id_personal,
             'id_periodo'=> $this->verificarPeriodo(),

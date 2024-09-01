@@ -13,7 +13,7 @@
                     <div class="form-group">
                         <label for="periodoSelect">Período</label>
                         <select name="periodo_id" id="periodoSelect" class="form-control border-0 shadow-sm rounded-pill">
-                            @foreach(App\Models\GnralPeriodo::all() as $periodo)
+                            @foreach(App\Models\GnralPeriodo::orderBy('id_periodo', 'desc')->get() as $periodo)
                                 <option value="{{ $periodo->id_periodo }}">{{ $periodo->periodo }}</option>
                             @endforeach
                         </select>
