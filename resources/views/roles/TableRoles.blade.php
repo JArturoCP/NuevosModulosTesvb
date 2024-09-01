@@ -48,7 +48,8 @@
                                             <button data-toggle="tooltip" data-placement="left"
                                                     title="Eliminar rol"
                                                     type="submit"
-                                                    class="btn btn-danger btn-sm" style="margin-left: 10px">
+                                                    class="btn btn-danger btn-sm" style="margin-left: 10px"
+                                                    onclick="return confirm('¿Estás seguro de eliminar este rol?')">
                                                 <i class="fas fa-trash-alt">
                                                 </i>
                                             </button>

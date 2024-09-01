@@ -42,7 +42,8 @@
                                             @method('DELETE')
                                             <button data-toggle="tooltip" data-placement="left"
                                                     title="Eliminar Producto Esperado" type="submit"
-                                                    class="btn btn-danger btn-sm">
+                                                    class="btn btn-danger btn-sm"
+                                                    onclick="return confirm('¿Estás seguro de eliminar este producto?')">
                                                 <i class="fas fa-trash-alt"></i>
                                             </button>
                                         </form>

@@ -12,6 +12,11 @@
                     <a href="{{route('factores.create')}}" class="btn btn-primary">
                         <i data-toggle="tooltip" data-placement="top" title="Agregar Factor" class="fas fa-plus-circle" ></i></a>
                 </div>
+                @if ($message = Session::get('success'))
+                    <div class="alert alert-success">
+                        <p>{{ $message }}</p>
+                    </div>
+                @endif
             </header>
             <div class="w3-container">
 
@@ -46,7 +51,8 @@
                                             <button data-toggle="tooltip" data-placement="left"
                                                     title="Eliminar eje"
                                                     type="submit"
-                                                    class="btn btn-danger btn-sm" style="margin-left: 10px">
+                                                    class="btn btn-danger btn-sm" style="margin-left: 10px"
+                                                    onclick="return confirm('¿Estás seguro de eliminar este factor?')">
                                                 <i class="fas fa-trash-alt">
                                                 </i>
                                             </button>
