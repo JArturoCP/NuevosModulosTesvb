@@ -18,9 +18,6 @@ class InvConvocatoriaController extends Controller
     function __construct()
     {
         $this->middleware('permission:Investigacion Ver Convocatoria|Investigacion Crear Convocatoria|Investigacion Editar Convocatoria|Investigacion Borrar Convocatoria', ['only' => ['index']]);
-        $this->middleware('permission:Investigacion Crear Convocatoria', ['only' => ['create', 'store']]);
-        $this->middleware('permission:Investigacion Editar Convocatoria', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:Investigacion Borrar Convocatoria', ['only' => ['destroy']]);
     }
 
     public function index()

@@ -18,10 +18,10 @@ class FactoresController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Planeacion ver Factores|Planeacion Crear Factores|Planeacion Editar Factores|Planeacion Borrar Factores', ['only' => ['index']]);
-        $this->middleware('permission:Planeacion Crear Factores', ['only' => ['create', 'store']]);
-        $this->middleware('permission:Planeacion Editar Factores', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:Planeacion Borrar Factores', ['only' => ['destroy']]);
+        $this->middleware('permission:Planeacion Ver Ejes Evaluacion|Planeacion Crear Ejes|Planeacion Editar Ejes|Planeacion Borrar Ejes', ['only' => ['index']]);
+        /*$this->middleware('permission:Planeacion Crear Ejes ', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Planeacion Editar Ejes ', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Planeacion Borrar Ejes ', ['only' => ['destroy']]);*/
     }
 
     public function index()

@@ -22,10 +22,10 @@ class PlanProductoController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Planeacion Ver Producto|Planeacion Crear Producto|Planeacion Editar Producto|Planeacion Borrar Producto', ['only' => ['index']]);
-        $this->middleware('permission:Planeacion Crear Producto', ['only' => ['create', 'store']]);
-        $this->middleware('permission:Planeacion Editar Producto', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:Planeacion Borrar Producto', ['only' => ['destroy']]);
+        $this->middleware('permission:Planeacion Ver Plan Producto|Planeacion Crear Producto|Planeacion Editar Producto|Planeacion Borrar Producto', ['only' => ['index']]);
+        $this->middleware('permission:Planeacion Crear Plan Producto', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Planeacion Editar Plan Producto', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Planeacion Borrar Plan Producto', ['only' => ['destroy']]);
     }
 
     public function index()
