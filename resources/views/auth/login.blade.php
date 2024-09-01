@@ -7,6 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>Iniciar sesión</title>
     <link href="{{asset('css/app.css')}}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
 </head>
 
 <body>
@@ -54,14 +55,6 @@
                                 </p>
                             @endif
                         </div>
-                        <!-- <div class="form-group mx-2">
-                                <input class="" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-
-                                <label class="form-check-label" for="remember">
-                                    {{ __('Recordarme') }}
-                        </label>
-
-                    </div> -->
 
                         <div class="form-group col-11">
                             <button type="submit" class=" m-2 col-12 btn btn-primary">
@@ -81,6 +74,16 @@
         </div>
     </div>
 </div>
+
+<!-- Incluir jQuery y toastr.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+
+@if (session('toast'))
+    <script>
+        toastr.warning("{{ session('toast') }}");
+    </script>
+@endif
 
 <footer class="footer mt-auto mb-0 bg-light">
     <div class="text-center p-4" style="background-color: rgba(0, 0, 0, 0.05);">
