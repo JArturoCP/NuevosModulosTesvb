@@ -62,8 +62,7 @@ class PlanDiasVacacionesController extends Controller
     public function store(Request $request)
     {
         $planDiasVacaciones = PlanDiasVacaciones::create($request->all());
-        return redirect()->route('dias_vacaciones.index')
-            ->with('successVacaciones', ' Creado Correctamente');
+        return redirect()->route('dias_vacaciones.index')->with('success', 'Creado exitosamente.');
     }
 
     /**
@@ -114,8 +113,7 @@ class PlanDiasVacacionesController extends Controller
         $planDiasVacaciones->f_final = $request->fecha_final;
         $planDiasVacaciones->id_periodo = $request->id_periodo;
         $planDiasVacaciones->save();
-        return redirect()->route('dias_vacaciones.index')
-            ->with('successVacaciones','Actualizado Correctamente ');
+        return redirect()->route('dias_vacaciones.index')->with('success', 'Actualizado exitosamente.');
     }
 
     /**
@@ -128,6 +126,6 @@ class PlanDiasVacacionesController extends Controller
     {
         $planDiasVacaciones = PlanDiasVacaciones::find($id_vacaciones)->delete();
         return redirect()->route('dias_vacaciones.index')
-            ->with('successVacaciones', 'Eliminado Correctamente');
+            ->with('success', 'Eliminado exitosamente.');
     }
 }
