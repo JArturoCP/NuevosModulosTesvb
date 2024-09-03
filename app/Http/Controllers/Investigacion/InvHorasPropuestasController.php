@@ -14,10 +14,10 @@ class InvHorasPropuestasController extends Controller
 {
     function __construct()
     {
-        $this->middleware('permission:Investigacion Horas Propuestas Ver|Investigacion Horas Propuestas Crear|Investigacion Horas Propuestas Editar|Investigacion Horas Propuestas Borrar', ['only' => ['index']]);
-        $this->middleware('permission:Investigacion Horas Propuestas Crear', ['only' => ['create', 'store']]);
-        $this->middleware('permission:Investigacion Horas Propuestas Editar', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:Investigacion Horas Propuestas Borrar', ['only' => ['destroy']]);
+        $this->middleware('permission:Investigacion Ver Horas Propuestas|Investigacion Crear Horas Propuestas|Investigacion Editar Horas Propuestas|Investigacion Borrar Horas Propuestas', ['only' => ['index']]);
+        $this->middleware('permission:Investigacion Crear Horas Propuestas', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Editar Horas Propuestas', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Borrar Horas Propuestas', ['only' => ['destroy']]);
     }
 
     public function index()

@@ -40,10 +40,10 @@ class InvInformeController extends Controller
 
     function __construct()
     {
-        $this->middleware('permission:Ver-Investigacion-Informe|Crear-Investigacion-Informe|Editar-Investigacion-Informe|Borrar-Investigacion-Informe', ['only' => ['index', 'show']]);
-        $this->middleware('permission:Crear-Investigacion-Informe', ['only' => ['create', 'store']]);
-        $this->middleware('permission:Editar-Investigacion-Informe', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:Borrar-Investigacion-Informe', ['only' => ['destroy']]);
+        $this->middleware('permission:Investigacion Ver Informe|Investigacion Crear Informe|Investigacion Editar Informe|Investigacion Borrar Informe', ['only' => ['index', 'show']]);
+        $this->middleware('permission:Investigacion Crear Informe', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Editar Informe', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Borrar Informe', ['only' => ['destroy']]);
     }
 
 

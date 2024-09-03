@@ -18,9 +18,9 @@ class InvDocumentoController extends Controller
     function __construct()
     {
         $this->middleware('permission:Ver-Documento|crear-Documento|Editar-Documento|Borrar-Documento',['only' => ['index']]);
-        $this->middleware('permission:Crear-Documento', ['only' => ['create','store']]);
+        /*$this->middleware('permission:Crear-Documento', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Documento', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Documento', ['only' => ['destroy']]);
+        $this->middleware('permission:Borrar-Documento', ['only' => ['destroy']]);*/
     }
     public function index()
     {

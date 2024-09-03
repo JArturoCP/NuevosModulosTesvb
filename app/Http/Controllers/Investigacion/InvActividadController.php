@@ -25,9 +25,9 @@ class InvActividadController extends Controller
     function __construct()
     {
         $this->middleware('permission:Ver-Actividad|crear-Actividad|Editar-Actividad|Borrar-Actividad',['only' => ['index']]);
-        $this->middleware('permission:Crear-Actividad', ['only' => ['create','store']]);
+        /*$this->middleware('permission:Crear-Actividad', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Actividad', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Actividad', ['only' => ['destroy']]);
+        $this->middleware('permission:Borrar-Actividad', ['only' => ['destroy']]);*/
     }
 
 
