@@ -48,53 +48,43 @@
 </div>
 
 <script type="text/javascript">
-    $(document).ready(function() {
-        // Inicializar el datepicker para el campo de inicio
-        $('#f_inicio').datepicker({
-            format: 'dd/mm/yyyy',
-            autoclose: true,
-            todayHighlight: true
-        }).on('changeDate', function(e) {
-            // Obtener la fecha seleccionada en f_inicio
-            var startDate = $('#f_inicio').datepicker('getDate');
-            // Establecer la fecha mínima seleccionada en f_inicio para el campo f_final
-            $('#f_final').datepicker('setStartDate', startDate);
-            // Abrir el datepicker de f_final automáticamente cuando se selecciona una fecha en f_inicio
-            $('#f_final').datepicker('show');
+    $(document).ready(function (){
+        // Inicializar el datepicker para el campo de fecha
+        $('.datepicker').datepicker({
+            format: 'yyyy/mm/dd', // Formato de la fecha
+            autoclose: true,       // Cierra el datepicker automáticamente después de seleccionar una fecha
+            todayHighlight: true   // Resalta el día actual
         });
 
-        // Inicializar el datepicker para el campo de fin
-        $('#f_final').datepicker({
-            format: 'dd/mm/yyyy',
-            autoclose: true,
-            todayHighlight: true,
-            startView: 1, // Comienza en la vista de días
-            clearBtn: true // Añadir un botón para limpiar la selección
-        }).on('show', function(e) {
-            // Asegurarse de que el calendario de f_final permite el cambio de mes
-            $(this).datepicker('setStartDate', null);
-        });
-    });
-
-    $(document).ready(function() {
-        // Asumimos que los periodos vienen ordenados de más antiguo a más reciente
-        var options = $('#periodo_select option');
+        // Seleccionar el período actual, el anterior y el siguiente basado en la fecha actual del dispositivo
+        var options = $('select[name="id_periodo"] option');
         var currentDate = new Date();
         var closest = null;
+        var closestIndex = -1;
         var closestDifference = Infinity;
 
-        options.each(function() {
+        options.each(function(index) {
             var optionDate = new Date($(this).data('fecha'));
+            // Calcular la diferencia en milisegundos
             var difference = Math.abs(currentDate - optionDate);
+            // Comprobar si esta es la opción más cercana
             if (difference < closestDifference) {
                 closestDifference = difference;
                 closest = this;
+                closestIndex = index;
             }
         });
 
-        var closestIndex = $(closest).index();
-        var visibleOptions = options.slice(Math.max(0, closestIndex - 1), closestIndex + 2);
-        $('#periodo_select').empty().append(visibleOptions);
-    });
+        if (closest) {
+            // Calcular los índices del anterior y siguiente periodos
+            var previousIndex = Math.max(closestIndex - 1, 0);
+            var nextIndex = Math.min(closestIndex + 1, options.length - 1);
 
+            // Mostrar solo el anterior, el actual, y el siguiente
+            var visibleOptions = options.slice(previousIndex, nextIndex + 1);
+            $('select[name="id_periodo"]').empty().append(visibleOptions);
+            $(closest).prop('selected', true);
+        }
+    });
 </script>
+

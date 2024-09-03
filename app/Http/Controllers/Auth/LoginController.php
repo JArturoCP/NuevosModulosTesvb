@@ -125,11 +125,16 @@ class LoginController extends Controller
             ->get();
 
 
-        session(['id_docente' =>$docente->id_personal,
-            'id_periodo'=> $this->verificarPeriodo(),
-            'id_carrera'=>$idCarrera,
-            'id_periodo_carrera'=>$idPeriodoCarrera]);
+        session([
+            'id_docente' => $docente->id_personal,
+            'id_periodo' => $this->verificarPeriodo(),
+            'id_carrera' => $idCarrera,
+            'id_periodo_carrera' => $idPeriodoCarrera,
+        ]);
 
         Session::save();
+
+
+
     }
 }

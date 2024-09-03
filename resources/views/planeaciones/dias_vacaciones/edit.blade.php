@@ -29,9 +29,9 @@
 
                                             <div class="form-group">
                                                 {{ Form::label('id_periodo', 'Periodo') }}
-                                                <select name="id_periodo" class="form-control">
+                                                <select name="id_periodo" id="periodo_select2" class="form-control">
                                                     @foreach ($periodos as $periodo)
-                                                        <option value="{{ $periodo->id_periodo }}" {{ $vacaciones->periodo->id_periodo == $periodo->id_periodo ? 'selected' : '' }}>
+                                                        <option value="{{ $periodo->id_periodo }}" {{ $vacaciones->periodo->id_periodo == $periodo->id_periodo ? 'selected' : '' }} data-fecha="{{ $periodo->fecha_inicio }}">
                                                             {{ $periodo->periodo }}
                                                         </option>
                                                     @endforeach
@@ -52,21 +52,56 @@
         </form>
     </div>
 </div>
+
 <script>
     $(document).ready(function(){
+        // Inicializar el datepicker para los campos de fecha
         $('.datepicker').datepicker({
             format: 'yyyy-mm-dd',
             autoclose: true,
         });
+
+        // Validación de la fecha de fin
         $('input[name="fecha_final"]').change(function() {
             var fechaInicio = new Date($('input[name="fecha_inicio"]').val());
             var fechaFin = new Date($(this).val());
-
 
             if (fechaFin <= fechaInicio) {
                 alert("La fecha de fin no puede ser menor que la fecha de inicio");
                 $(this).val('');
             }
         });
+
+        // Filtrar los periodos
+        function filterPeriodos() {
+            var options = $('#periodo_select2 option');
+            var currentDate = new Date();
+            var currentYear = currentDate.getFullYear();
+            var currentMonth = currentDate.getMonth();
+            var previousPeriod = null;
+            var currentPeriod = null;
+            var nextPeriod = null;
+
+            options.each(function() {
+                var optionDate = new Date($(this).data('fecha'));
+                if (!currentPeriod && (optionDate.getFullYear() > currentYear || (optionDate.getFullYear() === currentYear && optionDate.getMonth() > currentMonth))) {
+                    nextPeriod = this;
+                } else if (optionDate.getFullYear() < currentYear || (optionDate.getFullYear() === currentYear && optionDate.getMonth() < currentMonth)) {
+                    previousPeriod = this;
+                } else if (!currentPeriod) {
+                    currentPeriod = this;
+                }
+            });
+
+            var visibleOptions = [];
+            if (previousPeriod) visibleOptions.push(previousPeriod);
+            if (currentPeriod) visibleOptions.push(currentPeriod);
+            if (nextPeriod) visibleOptions.push(nextPeriod);
+
+            $('#periodo_select2').empty().append(visibleOptions);
+        }
+
+        // Ejecutar el filtro al cargar la página
+        filterPeriodos();
     });
 </script>
