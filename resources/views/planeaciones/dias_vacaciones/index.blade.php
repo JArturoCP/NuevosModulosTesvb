@@ -9,7 +9,6 @@
             <header class="w3-container" style="background-color: #1a386a">
                 <h1 style="color:white;font-size: 1.75rem;">Fechas Disponibles</h1>
             </header>
-
             <div class="w3-container">
                 <div class="card-body">
                     <div class="container-fluid py-5">
@@ -26,14 +25,12 @@
                                    role="tab" aria-controls="calificacion-pane" aria-selected="false">Fechas de pase
                                     calificación</a>
                             </li>
-
                             <li class="nav-item {{ session("editLaborales") || session("successLaborales") ? 'active' : '' }}"
                                 role="presentation">
                                 <a class="nav-link" id="laborales-tab" data-toggle="tab" href="#laborales-pane"
                                    role="tab" aria-controls="laborales-pane"
                                    aria-selected="false">Fechas días no laborales</a>
                             </li>
-
                         </ul>
                         <div class="tab-content">
                             <div class="tab-pane fade {{session("editVacaciones")||session("success")?'show active':''}}"
@@ -173,7 +170,7 @@
                                 </div>
                             </div>
 
-                            <div class="tab-pane fade {{ session("editLaborales") || session("successLaborales") ? 'show active' : '' }}"
+                            <div class="tab-pane fade {{ session("editLaborales") || session("successLaborales")?'show active':'' }}"
                                  id="laborales-pane" role="tabpanel" aria-labelledby="laborales-tab">
                                 <div class="container px-4 py-5" id="hanging-icons">
                                     @if($message = Session::get('successLaborales'))
