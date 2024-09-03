@@ -63,11 +63,18 @@
                 <ul class="navbar-nav ml-auto">
                     <!-- Dropdown User Menu -->
                     <li class="nav-item dropdown no-arrow">
-                        <a id="navbarDropdown" class="nav-link dropdown-toggle text-truncate" href="#" role="button"
-                           data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="color: #62636b; font-weight: 600;">
+                        <a id="navbarDropdown"
+                           class="nav-link dropdown-toggle text-truncate"
+                           href="#"
+                           role="button"
+                           data-toggle="dropdown"
+                           aria-haspopup="true"
+                           aria-expanded="false"
+                           style="color: #62636b; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; margin-left: -40%;">
                             <!-- Nombre del Usuario -->
                             {{ Auth::user()->name }}
                         </a>
+
                         <!-- Dropdown Menu -->
                         <div class="dropdown-menu dropdown-menu-right shadow-sm animated--fade-in" aria-labelledby="navbarDropdown">
                             <!-- Opción de Salida -->
