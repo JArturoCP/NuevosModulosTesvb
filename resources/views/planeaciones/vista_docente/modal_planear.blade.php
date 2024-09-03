@@ -159,7 +159,6 @@
                                                     aria-expanded="true"
                                                     aria-controls="collapseOne">
                                                 Unidad {{$subtema[0]->numero}}: "{{$subtema[0]->nombre}}"
-
                                             </button>
                                         </h5>
                                     </div>
@@ -201,6 +200,7 @@
                                                                     </span>
                                                                     <span class="text">Agregar sesion</span>
                                                                 </a>
+
                                                             </th>
                                                             <th>
                                                                 @if(!(isset($fecha_eva[$subtema[0]->id_unidad]) && count($fecha_eva) > 0))

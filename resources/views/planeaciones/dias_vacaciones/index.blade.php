@@ -59,6 +59,11 @@
                                                             class="btn btn-success btn-rounded btn-icon">
                                                         <i class="fas fa-plus-circle"></i>
                                                     </button>
+                                                    @if ($message = Session::get('success'))
+                                                        <div class="alert alert-success">
+                                                            <p>{{ $message }}</p>
+                                                        </div>
+                                                    @endif
                                                 </th>
                                             </tr>
                                             </thead>
@@ -123,6 +128,11 @@
                                                             class="btn btn-success btn-rounded btn-icon">
                                                         <i class="fas fa-plus-circle"></i>
                                                     </button>
+                                                    @if ($message = Session::get('success'))
+                                                        <div class="alert alert-success">
+                                                            <p>{{ $message }}</p>
+                                                        </div>
+                                                    @endif
                                                 </th>
                                             </tr>
                                             </thead>
@@ -188,6 +198,11 @@
                                                             class="btn btn-success btn-rounded btn-icon">
                                                         <i class="fas fa-plus-circle"></i>
                                                     </button>
+                                                    @if ($message = Session::get('success'))
+                                                        <div class="alert alert-success">
+                                                            <p>{{ $message }}</p>
+                                                        </div>
+                                                    @endif
                                                 </th>
                                             </tr>
                                             </thead>
