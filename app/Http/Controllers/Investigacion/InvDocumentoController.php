@@ -17,10 +17,10 @@ class InvDocumentoController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Ver-Documento|crear-Documento|Editar-Documento|Borrar-Documento',['only' => ['index']]);
-        /*$this->middleware('permission:Crear-Documento', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Documento', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Documento', ['only' => ['destroy']]);*/
+        $this->middleware('permission:Investigacion Ver Documento|Investigacion Crear Documento|Investigacion Editar Documento|Investigacion Borrar Documento',['only' => ['index']]);
+        $this->middleware('permission:Investigacion Crear Documento', ['only' => ['create','store']]);
+        $this->middleware('permission:Investigacion Editar Documento', ['only' => ['edit','update']]);
+        $this->middleware('permission:Investigacion Borrar Documento', ['only' => ['destroy']]);
     }
     public function index()
     {
