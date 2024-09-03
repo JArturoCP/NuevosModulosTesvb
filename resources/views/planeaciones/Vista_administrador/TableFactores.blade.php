@@ -12,6 +12,11 @@
                     <a href="{{route('factores.create')}}" class="btn btn-primary">
                         <i data-toggle="tooltip" data-placement="top" title="Agregar Factor" class="fas fa-plus-circle" ></i></a>
                 </div>
+                @if ($message = Session::get('success'))
+                    <div class="alert alert-success">
+                        <p>{{ $message }}</p>
+                    </div>
+                @endif
             </header>
             <div class="w3-container">
 
@@ -44,11 +49,11 @@
                                             @csrf
                                             @method('delete')
                                             <button data-toggle="tooltip" data-placement="left"
-                                                    title="Eliminar eje"
-                                                    type="submit"
-                                                    class="btn btn-danger btn-sm" style="margin-left: 10px">
-                                                <i class="fas fa-trash-alt">
-                                                </i>
+                                                    title="Eliminar factor"
+                                                    type="button"
+                                                    class="btn btn-danger btn-sm" style="margin-left: 10px"
+                                                    onclick="confirmDeletion('{{ route('factores.destroy',$f->id_factor) }}')">
+                                                <i class="fas fa-trash-alt"></i>
                                             </button>
                                         </form>
                                     </td>
@@ -61,4 +66,32 @@
             </div>
         </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function confirmDeletion(url) {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "No podrás revertir esto!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Sí, eliminarlo!',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Crear y enviar el formulario
+                    var form = document.createElement('form');
+                    form.action = url;
+                    form.method = 'POST';
+                    form.innerHTML = `
+                    @csrf
+                    @method('DELETE')
+                    `;
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            });
+        }
+    </script>
 @endsection

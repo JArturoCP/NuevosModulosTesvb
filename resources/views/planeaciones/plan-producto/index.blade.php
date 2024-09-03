@@ -41,8 +41,9 @@
                                             @csrf
                                             @method('DELETE')
                                             <button data-toggle="tooltip" data-placement="left"
-                                                    title="Eliminar Producto Esperado" type="submit"
-                                                    class="btn btn-danger btn-sm">
+                                                    title="Eliminar Producto Esperado" type="button"
+                                                    class="btn btn-danger btn-sm"
+                                                    onclick="confirmDeletion('{{ route('plan-productos.destroy', $planProducto->id_producto) }}')">
                                                 <i class="fas fa-trash-alt"></i>
                                             </button>
                                         </form>
@@ -65,4 +66,32 @@
     </div>
 
     @include('planeaciones.plan-producto.create')
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function confirmDeletion(url) {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "No podrás revertir esto!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Sí, eliminarlo!',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Crear y enviar el formulario
+                    var form = document.createElement('form');
+                    form.action = url;
+                    form.method = 'POST';
+                    form.innerHTML = `
+                    @csrf
+                    @method('DELETE')
+                    `;
+                    document.body.appendChild(form);
+                    form.submit();
+                }
+            })
+        }
+    </script>
 @endsection

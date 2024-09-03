@@ -137,7 +137,7 @@ class FactoresController extends Controller
     {
 
         DB::table("plan_factores")->where('id_factor',$id)->delete();
-        return redirect()->route('factores.index');
+        return redirect()->route('factores.index')->with('success', 'Estrategia eliminada exitosamente!');;
 
     }
 }

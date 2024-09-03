@@ -10,6 +10,11 @@
             <header class="w3-container" style="background-color: #1a386a">
                 <h1 style="color:white;font-size: 1.75rem;">Fechas Disponibles</h1>
             </header>
+            @if ($message = Session::get('success'))
+                <div class="alert alert-success">
+                    <p>{{ $message }}</p>
+                </div>
+            @endif
             <div class="w3-container">
                 <div class="card-body">
                     <div class="container-fluid py-5">
@@ -32,7 +37,6 @@
                                    role="tab" aria-controls="laborales-pane"
                                    aria-selected="false">Fechas días no laborales</a>
                             </li>
-
                         </ul>
                         <div class="tab-content">
                             <div class="tab-pane fade {{session("editVacaciones")||session("successVacaciones")?'show active':''}}"
@@ -56,8 +60,6 @@
                                                         <i class="fas fa-plus-circle"></i>
                                                     </button>
                                                 </th>
-
-
                                             </tr>
                                             </thead>
                                             <tbody>
@@ -68,26 +70,31 @@
                                                     <td>{{ $vacaciones->f_final }}</td>
                                                     <td>{{ $vacaciones->periodo->periodo}}</td>
                                                     <td>
-                                                        <form
-                                                                action="{{ route('dias_vacaciones.destroy',$vacaciones->id_vacaciones) }}"
-                                                                method="POST">
+                                                        <!-- Formulario Oculto para Eliminación -->
+                                                        <form id="delete-form-{{ $vacaciones->id_vacaciones }}"
+                                                              action="{{ route('dias_vacaciones.destroy', $vacaciones->id_vacaciones) }}"
+                                                              method="POST" style="display: none;">
                                                             @csrf
                                                             @method('DELETE')
-                                                            <button type="submit" class="btn btn-danger btn-sm"><i
-                                                                        class="fas fa-trash-alt"></i></button>
                                                         </form>
 
+                                                        <!-- Botón de Eliminación -->
+                                                        <button type="button" class="btn btn-danger btn-sm"
+                                                                onclick="confirmDeletion({{ $vacaciones->id_vacaciones }})"
+                                                                style="margin-right: 10px;">
+                                                            <i class="fas fa-trash-alt"></i>
+                                                        </button>
+
+                                                        <!-- Botón de Edición -->
                                                         <a type="button"
-                                                           style="margin-left:40px;margin-top:-56px;width:35px;height:32px;"
                                                            href="#open_modal_editVacaciones{{ $vacaciones->id_vacaciones }}"
-                                                           class="btn btn-sm btn-success"
+                                                           class="btn btn-success btn-sm"
                                                            data-toggle="modal"
                                                            data-id="{{ $vacaciones->id_vacaciones }}">
-
                                                             <i class="far fa-edit"></i>
                                                         </a>
-                                                        @include("planeaciones.dias_vacaciones.edit")
 
+                                                        @include("planeaciones.dias_vacaciones.edit")
                                                     </td>
                                                 </tr>
                                             @endforeach
@@ -111,7 +118,6 @@
                                                 <th>Acciones</th>
                                                 <th>
                                                     <button type="button"
-                                                            action="{{route('fecha_calificacion.create')}}"
                                                             data-toggle="modal"
                                                             data-target="#open_modal_calificacion"
                                                             class="btn btn-success btn-rounded btn-icon">
@@ -129,25 +135,31 @@
                                                     <td>{{ $calificaciones->f_final }}</td>
                                                     <td>{{ $calificaciones->periodo->periodo}}</td>
                                                     <td>
-                                                        <form
-                                                                action="{{ route('fecha_calificacion.destroy',$calificaciones->id_pase) }}"
-                                                                method="POST">
+                                                        <!-- Formulario Oculto para Eliminación -->
+                                                        <form id="delete-form-{{ $calificaciones->id_pase }}"
+                                                              action="{{ route('fecha_calificacion.destroy', $calificaciones->id_pase) }}"
+                                                              method="POST" style="display: none;">
                                                             @csrf
                                                             @method('DELETE')
-                                                            <button type="submit" class="btn btn-danger btn-sm"><i
-                                                                        class="fas fa-trash-alt"></i></button>
                                                         </form>
+
+                                                        <!-- Botón de Eliminación -->
+                                                        <button type="button" class="btn btn-danger btn-sm"
+                                                                onclick="confirmDeletion({{ $calificaciones->id_pase }})"
+                                                                style="margin-right: 10px;">
+                                                            <i class="fas fa-trash-alt"></i>
+                                                        </button>
+
+                                                        <!-- Botón de Edición -->
                                                         <a type="button"
-                                                           style="margin-left:40px;margin-top:-56px;width:35px;height:32px;"
                                                            href="#open_modal_editCalificaciones{{ $calificaciones->id_pase }}"
-                                                           class="btn btn-sm btn-success"
+                                                           class="btn btn-success btn-sm"
                                                            data-toggle="modal"
                                                            data-id="{{ $calificaciones->id_pase }}">
-
                                                             <i class="far fa-edit"></i>
                                                         </a>
-                                                        @include("planeaciones.pase_cal.edit")
 
+                                                        @include("planeaciones.pase_cal.edit")
                                                     </td>
 
                                                 </tr>
@@ -171,7 +183,6 @@
                                                 <th>Acciones</th>
                                                 <th>
                                                     <button type="button"
-                                                            action="{{route('plan-dias-no-laborale.create')}}"
                                                             data-toggle="modal"
                                                             data-target="#open_modal_laborale"
                                                             class="btn btn-success btn-rounded btn-icon">
@@ -183,30 +194,37 @@
                                             <tbody>
                                             @foreach ($planDiasNoLaborales as $planDiasNoLaborale)
                                                 <tr>
-
                                                     <th>{{$loop->index+1}}</th>
                                                     <td>{{ $planDiasNoLaborale->fecha }}</td>
                                                     <td>{{ $planDiasNoLaborale->periodo->periodo}}</td>
                                                     <td>
-                                                        <form
-                                                                action="{{ route('plan-dias-no-laborale.destroy',$planDiasNoLaborale->id_fecha) }}"
-                                                                method="POST">
+                                                        <!-- Formulario Oculto para Eliminación -->
+                                                        <form id="delete-form-{{ $planDiasNoLaborale->id_fecha }}"
+                                                              action="{{ route('plan-dias-no-laborale.destroy', $planDiasNoLaborale->id_fecha) }}"
+                                                              method="POST" style="display: none;">
                                                             @csrf
                                                             @method('DELETE')
-                                                            <button type="submit" class="btn btn-danger btn-sm"                                                             ><i
-                                                                        class="fas fa-trash-alt"></i></button>
                                                         </form>
+
+                                                        <!-- Botón de Eliminación -->
+                                                        <button type="button" class="btn btn-danger btn-sm"
+                                                                onclick="confirmDeletion({{ $planDiasNoLaborale->id_fecha }})"
+                                                                style="margin-right: 10px;">
+                                                            <i class="fas fa-trash-alt"></i>
+                                                        </button>
+
+                                                        <!-- Botón de Edición -->
                                                         <a type="button"
-                                                           style="margin-left:40px;margin-top:-56px;width:35px;height:32px;"
                                                            href="#open_modal_editDiasnoLaborales{{ $planDiasNoLaborale->id_fecha }}"
-                                                           class="btn btn-sm btn-success"
+                                                           class="btn btn-success btn-sm"
                                                            data-toggle="modal"
                                                            data-id="{{ $planDiasNoLaborale->id_fecha }}">
-
                                                             <i class="far fa-edit"></i>
                                                         </a>
+
                                                         @include("planeaciones.plan-dias-no-laborale.edit")
                                                     </td>
+
                                                 </tr>
                                             @endforeach
                                             </tbody>
@@ -214,7 +232,6 @@
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
@@ -224,6 +241,30 @@
     @include("planeaciones.dias_vacaciones.create")
     @include("planeaciones.pase_cal.create")
     @include("planeaciones.plan-dias-no-laborale.create")
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function confirmDeletion(id) {
+            const form = document.getElementById(`delete-form-${id}`);
 
+            if (!form) {
+                console.error(`No se encontró el formulario con id delete-form-${id}`);
+                return;
+            }
+
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "No podrás revertir esto!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Sí, eliminarlo!',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    form.submit(); // Envía el formulario
+                }
+            });
+        }
+    </script>
 @endsection
-

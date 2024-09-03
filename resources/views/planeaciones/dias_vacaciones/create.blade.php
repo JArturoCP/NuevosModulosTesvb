@@ -59,8 +59,6 @@
         // Seleccionar el período actual, el anterior y el siguiente basado en la fecha actual del dispositivo
         var options = $('select[name="id_periodo"] option');
         var currentDate = new Date();
-        var closest = null;
-        var closestIndex = -1;
         var closestDifference = Infinity;
 
         options.each(function(index) {
