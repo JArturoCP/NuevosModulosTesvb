@@ -3,18 +3,13 @@
 @section('template_title')
     Fechas Disponibles
 @endsection
-
 @section('content')
     <div class="w3-container">
         <div class="w3-card-4" style="width:100%;">
             <header class="w3-container" style="background-color: #1a386a">
                 <h1 style="color:white;font-size: 1.75rem;">Fechas Disponibles</h1>
             </header>
-            @if ($message = Session::get('success'))
-                <div class="alert alert-success">
-                    <p>{{ $message }}</p>
-                </div>
-            @endif
+
             <div class="w3-container">
                 <div class="card-body">
                     <div class="container-fluid py-5">
@@ -31,18 +26,25 @@
                                    role="tab" aria-controls="calificacion-pane" aria-selected="false">Fechas de pase
                                     calificación</a>
                             </li>
+
                             <li class="nav-item {{ session("editLaborales") || session("successLaborales") ? 'active' : '' }}"
                                 role="presentation">
                                 <a class="nav-link" id="laborales-tab" data-toggle="tab" href="#laborales-pane"
                                    role="tab" aria-controls="laborales-pane"
                                    aria-selected="false">Fechas días no laborales</a>
                             </li>
+
                         </ul>
                         <div class="tab-content">
-                            <div class="tab-pane fade {{session("editVacaciones")||session("successVacaciones")?'show active':''}}"
+                            <div class="tab-pane fade {{session("editVacaciones")||session("success")?'show active':''}}"
                                  id="dias-vacaciones-pane" role="tabpanel"
                                  aria-labelledby="dias-vacaciones-tab">
                                 <div class="container px-4 py-5" id="hanging-icons">
+                                    @if($message = Session::get('success'))
+                                        <div class="alert alert-success">
+                                            <p>{{$message}}</p>
+                                        </div>
+                                    @endif
                                     <div class="my-3 p-3 bg-body rounded shadow-sm" style="background-color: white">
                                         <table class="table">
                                             <thead>
@@ -70,7 +72,6 @@
                                                     <td>{{ $vacaciones->f_final }}</td>
                                                     <td>{{ $vacaciones->periodo->periodo}}</td>
                                                     <td>
-                                                        <!-- Formulario Oculto para Eliminación -->
                                                         <form id="delete-form-{{ $vacaciones->id_vacaciones }}"
                                                               action="{{ route('dias_vacaciones.destroy', $vacaciones->id_vacaciones) }}"
                                                               method="POST" style="display: none;">
@@ -78,14 +79,12 @@
                                                             @method('DELETE')
                                                         </form>
 
-                                                        <!-- Botón de Eliminación -->
                                                         <button type="button" class="btn btn-danger btn-sm"
                                                                 onclick="confirmDeletion({{ $vacaciones->id_vacaciones }})"
                                                                 style="margin-right: 10px;">
                                                             <i class="fas fa-trash-alt"></i>
                                                         </button>
 
-                                                        <!-- Botón de Edición -->
                                                         <a type="button"
                                                            href="#open_modal_editVacaciones{{ $vacaciones->id_vacaciones }}"
                                                            class="btn btn-success btn-sm"
@@ -97,6 +96,7 @@
                                                         @include("planeaciones.dias_vacaciones.edit")
                                                     </td>
                                                 </tr>
+
                                             @endforeach
                                             </tbody>
                                         </table>
@@ -107,6 +107,11 @@
                                  id="calificacion-pane" role="tabpanel"
                                  aria-labelledby="calificacion-tab">
                                 <div class="container px-4 py-5" id="hanging-icons">
+                                    @if($message = Session::get('successCalificacion'))
+                                        <div class="alert alert-success">
+                                            <p>{{$message}}</p>
+                                        </div>
+                                    @endif
                                     <div class="my-3 p-3 bg-body rounded shadow-sm" style="background-color: white">
                                         <table class="table">
                                             <thead>
@@ -123,6 +128,7 @@
                                                             class="btn btn-success btn-rounded btn-icon">
                                                         <i class="fas fa-plus-circle"></i>
                                                     </button>
+
                                                 </th>
                                             </tr>
                                             </thead>
@@ -135,7 +141,6 @@
                                                     <td>{{ $calificaciones->f_final }}</td>
                                                     <td>{{ $calificaciones->periodo->periodo}}</td>
                                                     <td>
-                                                        <!-- Formulario Oculto para Eliminación -->
                                                         <form id="delete-form-{{ $calificaciones->id_pase }}"
                                                               action="{{ route('fecha_calificacion.destroy', $calificaciones->id_pase) }}"
                                                               method="POST" style="display: none;">
@@ -143,14 +148,12 @@
                                                             @method('DELETE')
                                                         </form>
 
-                                                        <!-- Botón de Eliminación -->
                                                         <button type="button" class="btn btn-danger btn-sm"
                                                                 onclick="confirmDeletion({{ $calificaciones->id_pase }})"
                                                                 style="margin-right: 10px;">
                                                             <i class="fas fa-trash-alt"></i>
                                                         </button>
 
-                                                        <!-- Botón de Edición -->
                                                         <a type="button"
                                                            href="#open_modal_editCalificaciones{{ $calificaciones->id_pase }}"
                                                            class="btn btn-success btn-sm"
@@ -173,6 +176,11 @@
                             <div class="tab-pane fade {{ session("editLaborales") || session("successLaborales") ? 'show active' : '' }}"
                                  id="laborales-pane" role="tabpanel" aria-labelledby="laborales-tab">
                                 <div class="container px-4 py-5" id="hanging-icons">
+                                    @if($message = Session::get('successLaborales'))
+                                        <div class="alert alert-success">
+                                            <p>{{$message}}</p>
+                                        </div>
+                                    @endif
                                     <div class="my-3 p-3 bg-body rounded shadow-sm" style="background-color: white">
                                         <table class="table">
                                             <thead>
@@ -188,6 +196,11 @@
                                                             class="btn btn-success btn-rounded btn-icon">
                                                         <i class="fas fa-plus-circle"></i>
                                                     </button>
+                                                    @if ($message = Session::get('success'))
+                                                        <div class="alert alert-success">
+                                                            <p>{{ $message }}</p>
+                                                        </div>
+                                                    @endif
                                                 </th>
                                             </tr>
                                             </thead>
@@ -198,7 +211,6 @@
                                                     <td>{{ $planDiasNoLaborale->fecha }}</td>
                                                     <td>{{ $planDiasNoLaborale->periodo->periodo}}</td>
                                                     <td>
-                                                        <!-- Formulario Oculto para Eliminación -->
                                                         <form id="delete-form-{{ $planDiasNoLaborale->id_fecha }}"
                                                               action="{{ route('plan-dias-no-laborale.destroy', $planDiasNoLaborale->id_fecha) }}"
                                                               method="POST" style="display: none;">
@@ -206,14 +218,12 @@
                                                             @method('DELETE')
                                                         </form>
 
-                                                        <!-- Botón de Eliminación -->
                                                         <button type="button" class="btn btn-danger btn-sm"
                                                                 onclick="confirmDeletion({{ $planDiasNoLaborale->id_fecha }})"
                                                                 style="margin-right: 10px;">
                                                             <i class="fas fa-trash-alt"></i>
                                                         </button>
 
-                                                        <!-- Botón de Edición -->
                                                         <a type="button"
                                                            href="#open_modal_editDiasnoLaborales{{ $planDiasNoLaborale->id_fecha }}"
                                                            class="btn btn-success btn-sm"
@@ -262,7 +272,7 @@
                 cancelButtonText: 'Cancelar'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    form.submit(); // Envía el formulario
+                    form.submit();
                 }
             });
         }
