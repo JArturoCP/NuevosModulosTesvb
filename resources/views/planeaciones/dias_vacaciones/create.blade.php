@@ -80,7 +80,9 @@
         // Asumimos que los periodos vienen ordenados de más antiguo a más reciente
         var options = $('#periodo_select option');
         var currentDate = new Date();
-        var closest = null;
+        var
+
+            losest = null;
         var closestDifference = Infinity;
 
         options.each(function() {

@@ -47,4 +47,27 @@
             autoclose: true,
         });
     })
+
+    $(document).ready(function() {
+        // Asumimos que los periodos vienen ordenados de más antiguo a más reciente
+        var options = $('#periodo_select option');
+        var currentDate = new Date();
+        var
+
+            losest = null;
+        var closestDifference = Infinity;
+
+        options.each(function() {
+            var optionDate = new Date($(this).data('fecha'));
+            var difference = Math.abs(currentDate - optionDate);
+            if (difference < closestDifference) {
+                closestDifference = difference;
+                closest = this;
+            }
+        });
+
+        var closestIndex = $(closest).index();
+        var visibleOptions = options.slice(Math.max(0, closestIndex - 1), closestIndex + 2);
+        $('#periodo_select').empty().append(visibleOptions);
+    });
 </script>
