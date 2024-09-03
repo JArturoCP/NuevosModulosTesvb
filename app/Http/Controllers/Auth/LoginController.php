@@ -137,5 +137,8 @@ class LoginController extends Controller
             'id_periodo_carrera'=>$idPeriodoCarrera]);
 
         Session::save();
+
+
+
     }
 }
