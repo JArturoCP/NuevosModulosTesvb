@@ -173,7 +173,7 @@ class VistaDocenteController extends Controller
 
 
 
-        $sessions = PlanSecuenciaDidactica::with([
+        /*$sessions = PlanSecuenciaDidactica::with([
             'encabezado.temario.unidades',
             'estrategias',
             'productos'
@@ -191,7 +191,7 @@ class VistaDocenteController extends Controller
                     'id_secuencia' => $secuencia->id_secuencia,
                 ];
             });
-        });
+        });*/
 
 
         $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)
