@@ -213,7 +213,7 @@ class VistaDocenteController extends Controller
                     ->from('eva_validacion_de_cargas AS v')
                     ->whereColumn('v.id_alumno', 'e.id_alumno')
                     ->whereColumn('v.id_periodo', 'e.id_periodo')
-                    ->where('v.estado_validacion', 8); // Excluir alumnos con estado_validacion = 8
+                    ->where('v.estado_validacion', 8);
             })
             ->selectRaw('COUNT(*) AS total_alumnos')
             ->selectRaw("COUNT(CASE WHEN a.genero = 'M' THEN 1 END) AS estudiantes_hombres")
@@ -223,11 +223,13 @@ class VistaDocenteController extends Controller
             ->selectRaw("COUNT(CASE WHEN a.discapacidad = 2 THEN 1 END) AS estudiantes_discapacidad")
             ->selectRaw("COUNT(CASE WHEN v.estado_validacion = 1 THEN 1 END) AS validaciones_aprobadas")
             ->selectRaw("COUNT(CASE WHEN v.estado_validacion = 2 THEN 1 END) AS validaciones_rechazadas")
-            ->first();
+            ->addSelect('a.nombre', 'a.apaterno', 'a.amaterno')
+            ->groupBy('a.id_alumno', 'a.nombre', 'a.apaterno', 'a.amaterno')
+            ->get();
 
 
 
-        //dd($result);
+        dd($result);
 
 
         $registros = Plan_sistema_evaluacion::where('id_encabezado', $id_temario)->get();
