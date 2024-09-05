@@ -34,11 +34,20 @@ class InvProtocoloController extends Controller
      */
     function __construct()
     {
+    /*
         $this->middleware('permission:Ver-Investigacion-Protocolo|crear-Investigacion-Protocolo|Editar-Investigacion-Protocolo|Borrar-Investigacion-Protocolo|Ver-Informe',['only' => ['index']]);
         $this->middleware('permission:Crear-Investigacion-Protocolo', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Investigacion-Protocolo', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Investigacion-Protocolo', ['only' => ['destroy']]);
         //$this->middleware('permission:Ver-Informe', ['only' => ['index']]);
+        */
+                $this->middleware('permission:Investigacion Ver Protocolo|Investigacion Crear Protocolo|Investigacion Editar Protocolo|Investigacion Borrar Protocolo|Investigacion Ver Informe', ['only' => ['index']]);
+
+        $this->middleware('permission:Investigacion Crear Protocolo', ['only' => ['create', 'store']]);
+
+        $this->middleware('permission:Investigacion Editar Protocolo', ['only' => ['edit', 'update']]);
+
+        $this->middleware('permission:Investigacion Borrar Protocolo', ['only' => ['destroy']]);
     }
 
 
@@ -97,11 +106,11 @@ class InvProtocoloController extends Controller
             ->select("inv_protocolos.*")
             ->get();
 
-        ///change for 8 cesar
+        ///value 8 actual 7
         $proyectoAceptadoconCambios= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
             ->join("users","inv_investigadores.id_usuario","users.id")
             ->where("users.id",auth()->user()->id,)
-            ->where("estado","=",8)
+            ->where("estado","=",7)
             ->select("inv_protocolos.*")
             ->get();
 
