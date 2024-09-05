@@ -42,11 +42,24 @@ class InvProtocoloController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Investigacion Ver Protocolo|Investigacion Crear Protocolo|Investigacion Editar Protocolo|Investigacion Borrar Protocolo|Investigacion Ver Informe', ['only' => ['index']]);
+    /*
+        $this->middleware('permission:Ver-Investigacion-Protocolo|crear-Investigacion-Protocolo|Editar-Investigacion-Protocolo|Borrar-Investigacion-Protocolo|Ver-Informe',['only' => ['index']]);
+        $this->middleware('permission:Crear-Investigacion-Protocolo', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Investigacion-Protocolo', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Investigacion-Protocolo', ['only' => ['destroy']]);
+        //$this->middleware('permission:Ver-Informe', ['only' => ['index']]);
+        */
+                $this->middleware('permission:Investigacion Ver Protocolo|Investigacion Crear Protocolo|Investigacion Editar Protocolo|Investigacion Borrar Protocolo|Investigacion Ver Informe', ['only' => ['index']]);
+
         $this->middleware('permission:Investigacion Crear Protocolo', ['only' => ['create', 'store']]);
+
         $this->middleware('permission:Investigacion Editar Protocolo', ['only' => ['edit', 'update']]);
+
         $this->middleware('permission:Investigacion Borrar Protocolo', ['only' => ['destroy']]);
     }
+
+
+
     public function index(Request $request)
     {
 
@@ -101,6 +114,7 @@ class InvProtocoloController extends Controller
             ->select("inv_protocolos.*")
             ->get();
 
+        ///value 8 actual 7
         $proyectoAceptadoconCambios= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
             ->join("users","inv_investigadores.id_usuario","users.id")
             ->where("users.id",auth()->user()->id,)
@@ -176,19 +190,18 @@ class InvProtocoloController extends Controller
         $dateNow = Carbon::now();
         $dateEnd = Carbon::now()->addYears(3)->addMonth(3);
         $period = CarbonPeriod::create($dateNow , $dateEnd);
+
         foreach ($period as $date)
         {
-
-            $first = $date->copy();
-            $first = ($first->firstOfMonth()->isweekDay()?$first:($first->addDay(1)->isweekDay()?$first:($first->addDay(1))));
-            if(($first->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==9||$date->month==3))
+            $first = $date->copy()->endOfMonth();
+            $first = $first->copy()->previous(Carbon::MONDAY);
+            if(($first->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==8||$date->month==1))
                 $datesStart->push( $date->format('d-m-Y'));
-            $last = $date->copy();
-            $last = ($last->lastOfMonth()->isweekDay()?$last:($last->subDay(1)->isweekDay()?$last:($last->subDay(1))));
-            if(($last->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==8||$date->month==2)&&!$datesStart->isEmpty())
+            $last = $date->copy()->endOfMonth();
+            $last = $last->copy()->previous(Carbon::FRIDAY)->subWeek(1);
+            if(($last->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==8||$date->month==1)&&!$datesStart->isEmpty())
                 $datesEnd->push( $date->format("d-m-Y"));
         }
-
 
         $instituciones=InvProyectoVinculacion::whereNotNull("convenio")->get();
       //  dd($instituciones);
