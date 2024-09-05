@@ -1,35 +1,27 @@
 <?php
 namespace App\Http\Controllers\Investigacion;
 
+use App\Http\Controllers\Common\Controller;
+use App\Models\Common\User;
+use App\Models\general\GnralPeriodo;
+use App\Models\investigacion\InvAsignaeva;
+use App\Models\investigacion\InvColaborador;
+use App\Models\investigacion\InvConvocatoria;
 use App\Models\investigacion\InvEstudiante;
-use App\Models\investigacion\InvEvaluacion;
 use App\Models\investigacion\InvInforme;
+use App\Models\investigacion\InvInvestigadorexterno;
+use App\Models\investigacion\InvLinea;
 use App\Models\investigacion\InvPeriodoEnvioInf;
+use App\Models\investigacion\InvProductose;
+use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvProyectoVinculacion;
+use App\Models\investigacion\InvResultado;
+use Brian2694\Toastr\Facades\Toastr;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
-use App\Models\investigacion\InvProtocolo;
-use App\Models\investigacion\InvLinea;
-use App\Models\investigacion\InvActividad;
-use App\Models\User;
-use App\Models\investigacion\InvAsignaeva;
-use App\Models\investigacion\InvConvocatoria;
-use App\Models\investigacion\InvInvestigador;
-use App\Models\investigacion\InvRol;
-use App\Models\investigacion\InvProductose;
-use App\Models\investigacion\InvResultado;
-use App\Models\general\GnralPeriodo;
-use App\Models\investigacion\InvColaborador;
-use App\Models\investigacion\InvInvestigadorexterno;
-use App\Models\investigacion\InvProtprod;
-use App\Models\investigacion\InvInstitucion;
 use Illuminate\Http\Request;
-use Brian2694\Toastr\Facades\Toastr;
-use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-
-use DateTime;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
@@ -42,11 +34,15 @@ class InvProtocoloController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Investigacion Ver Protocolo|Investigacion Crear Protocolo|Investigacion Editar Protocolo|Investigacion Borrar Protocolo|Investigacion Ver Informe', ['only' => ['index']]);
-        $this->middleware('permission:Investigacion Crear Protocolo', ['only' => ['create', 'store']]);
-        $this->middleware('permission:Investigacion Editar Protocolo', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:Investigacion Borrar Protocolo', ['only' => ['destroy']]);
+        $this->middleware('permission:Ver-Investigacion-Protocolo|crear-Investigacion-Protocolo|Editar-Investigacion-Protocolo|Borrar-Investigacion-Protocolo|Ver-Informe',['only' => ['index']]);
+        $this->middleware('permission:Crear-Investigacion-Protocolo', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Investigacion-Protocolo', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Investigacion-Protocolo', ['only' => ['destroy']]);
+        //$this->middleware('permission:Ver-Informe', ['only' => ['index']]);
     }
+
+
+
     public function index(Request $request)
     {
 
@@ -101,10 +97,11 @@ class InvProtocoloController extends Controller
             ->select("inv_protocolos.*")
             ->get();
 
+        ///change for 8 cesar
         $proyectoAceptadoconCambios= InvProtocolo::join("inv_investigadores","inv_investigadores.id_investigador","inv_protocolos.id_investigador")
             ->join("users","inv_investigadores.id_usuario","users.id")
             ->where("users.id",auth()->user()->id,)
-            ->where("estado","=",7)
+            ->where("estado","=",8)
             ->select("inv_protocolos.*")
             ->get();
 
@@ -176,19 +173,18 @@ class InvProtocoloController extends Controller
         $dateNow = Carbon::now();
         $dateEnd = Carbon::now()->addYears(3)->addMonth(3);
         $period = CarbonPeriod::create($dateNow , $dateEnd);
+
         foreach ($period as $date)
         {
-
-            $first = $date->copy();
-            $first = ($first->firstOfMonth()->isweekDay()?$first:($first->addDay(1)->isweekDay()?$first:($first->addDay(1))));
-            if(($first->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==9||$date->month==3))
+            $first = $date->copy()->endOfMonth();
+            $first = $first->copy()->previous(Carbon::MONDAY);
+            if(($first->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==8||$date->month==1))
                 $datesStart->push( $date->format('d-m-Y'));
-            $last = $date->copy();
-            $last = ($last->lastOfMonth()->isweekDay()?$last:($last->subDay(1)->isweekDay()?$last:($last->subDay(1))));
-            if(($last->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==8||$date->month==2)&&!$datesStart->isEmpty())
+            $last = $date->copy()->endOfMonth();
+            $last = $last->copy()->previous(Carbon::FRIDAY)->subWeek(1);
+            if(($last->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==8||$date->month==1)&&!$datesStart->isEmpty())
                 $datesEnd->push( $date->format("d-m-Y"));
         }
-
 
         $instituciones=InvProyectoVinculacion::whereNotNull("convenio")->get();
       //  dd($instituciones);
