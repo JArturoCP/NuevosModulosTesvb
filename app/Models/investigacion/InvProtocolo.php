@@ -105,7 +105,7 @@ class InvProtocolo extends Model
             $fechaFinProtocolo = $this->f_fin;
         }
 
-        for ($i = 0; $i <= ($numeroDeMeses->m + ($numeroDeMeses->y * 12)) + 1; $i++) {
+        for ($i = 0; $i <= ($numeroDeMeses->m + ($numeroDeMeses->y * 12)); $i++) {
             // Fecha del próximo mes
             $fechaProximoMes = strtotime('+' . $i . ' month', strtotime($this->f_inicio));
             $mesEnEspanol = $meses[date('n', $fechaProximoMes) - 1] . "-" . date('Y', $fechaProximoMes);
