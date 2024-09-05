@@ -24,8 +24,8 @@ class PlaneacionController extends Controller
 {
     function __construct()
     {
-        $this->middleware('permission:Planeacion ver Planeaciones|Planeacion crear Planeaciones|Planeacion Editar Planeaciones|Planeacion Borrar Planeaciones', ['only' => ['index']]);
-        $this->middleware('permission:Planeacion crear Planeaciones', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Planeacion Ver Planeaciones|Planeacion Crear Planeaciones|Planeacion Editar Planeaciones|Planeacion Borrar Planeaciones', ['only' => ['index']]);
+        $this->middleware('permission:Planeacion Crear Planeaciones', ['only' => ['create', 'store']]);
         $this->middleware('permission:Planeacion Editar Planeaciones', ['only' => ['edit', 'update']]);
         $this->middleware('permission:Planeacion Borrar Planeaciones', ['only' => ['destroy']]);
     }
@@ -141,40 +141,68 @@ class PlaneacionController extends Controller
                                                 ,"fechas_sesion", 'sub_sesion' ,'estra_sesion', 'prod_sesion','fecha_eva_no'));
     }
 
-    protected function store(Request $request){
-        //dd($request->all());
-     $v = $request->validate(['fecha' => 'required','subtemaSelected' => 'required', 'estrategiaSelected' => 'required', 'productoSelected' => 'required','tipoDeHora' => 'required']);
+
+    protected function store(Request $request)
+    {
+        dd($request->all());
+        // Validar los datos del formulario
+        $v = $request->validate([
+            'fecha' => 'required',
+            'subtemaSelected' => 'required',
+            'estrategiaSelected' => 'required',
+            'productoSelected' => 'required',
+            'tipoDeHora' => 'required|array' // Asegurarse de que es un array para múltiples opciones
+        ]);
+
+        // Convertir la fecha al formato correcto
         $request['fecha'] = Carbon::createFromFormat('d-m-Y', $request->fecha)->format('Y-m-d');
-        if ($request->tipoDeHora == 1) {
-            $hora_teo = 1;
-            $hora_prac = 0;
-        }else{
-            $hora_prac = 1;
-            $hora_teo = 0;
+
+        // Inicializar variables para horas teóricas y prácticas
+        $hora_teo = 0;
+        $hora_prac = 0;
+
+        // Iterar sobre los tipos de hora seleccionados
+        foreach ($request->tipoDeHora as $tipo) {
+            if ($tipo == 1) {
+                $hora_teo = 1; // Si selecciona teoría
+            }
+            if ($tipo == 2) {
+                $hora_prac = 1; // Si selecciona práctica
+            }
         }
+
+        // Insertar un solo registro con horas teóricas y prácticas
         $idPlnSecDidact = DB::table('plan_secuencia_didacticas')->insertGetId([
             'id_encabezado' => $request->id_encabezado,
             'horas_teoria' => $hora_teo,
             'horas_practica' => $hora_prac,
             'fecha_sesion' => $request->fecha,
-            'numero_sesion' => $request->numeroSesion
+            'numero_sesion' => $request->numeroSesion,
+            'created_at' => now(),
+            'updated_at' => now(),
         ]);
-        foreach($request->subtemaSelected as $subtema){
-            $planSubSesion = PlanSubSesion::create([
-                'id_secuencia'    => $idPlnSecDidact,
-                'id_subtema'    => $subtema
+
+        // Guardar subtemas asociados a la secuencia didáctica
+        foreach ($request->subtemaSelected as $subtema) {
+            PlanSubSesion::create([
+                'id_secuencia' => $idPlnSecDidact,
+                'id_subtema' => $subtema
             ]);
         }
+
+        // Guardar estrategias asociadas a la secuencia didáctica
         foreach ($request->estrategiaSelected as $estrategia) {
-            $planEstrategia = PlanEstraSesion::create([
-                'id_secuencia'    => $idPlnSecDidact,
-                'id_estrategia'     => $estrategia
+            PlanEstraSesion::create([
+                'id_secuencia' => $idPlnSecDidact,
+                'id_estrategia' => $estrategia
             ]);
         }
+
+        // Guardar productos asociados a la secuencia didáctica
         foreach ($request->productoSelected as $producto) {
-            $planProd = PlanProdSesion::create([
-                'id_secuencia'    => $idPlnSecDidact,
-                'id_productos'      => $producto
+            PlanProdSesion::create([
+                'id_secuencia' => $idPlnSecDidact,
+                'id_productos' => $producto
             ]);
         }
 

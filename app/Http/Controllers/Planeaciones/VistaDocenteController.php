@@ -68,7 +68,7 @@ class VistaDocenteController extends Controller
 
     public function datos_matDoc(Request $request, $id_temario, $grupo)
     {
-
+        //dd($request->all());
 
         $periodo = session('id_periodo');
 
@@ -104,15 +104,21 @@ class VistaDocenteController extends Controller
             $total_p = 0;
             $total_t = 0;
             foreach($ss as $s){
-                if($s->horas_practica ){
-                    $total_p++;
-                }else{
-                    $total_t++;
+                // Sumar las horas de práctica
+                if($s->horas_practica) {
+                    $total_p += $s->horas_practica;
+                }
+
+                // Sumar las horas de teoría
+                if($s->horas_teoria) {
+                    $total_t += $s->horas_teoria;
                 }
             }
+            // Asignar los totales al array
             $ss['total_t'] = $total_t;
             $ss['total_p'] = $total_p;
         }
+
         foreach ($fecha_eva as $key => $fecha )
         {
             foreach ($fecha as $key => $f) {

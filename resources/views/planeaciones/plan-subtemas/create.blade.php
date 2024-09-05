@@ -4,6 +4,7 @@
     @php $planUnidades=session()->get("unidades") @endphp
     @php $unidad=session()->get("unidad") @endphp
 
+
     <div class="modal fade" id="Addsubtemas" role="dialog" data-backdrop="static" data-keyboard="false">
         <div class="modal-dialog">
             <!-- Modal content-->

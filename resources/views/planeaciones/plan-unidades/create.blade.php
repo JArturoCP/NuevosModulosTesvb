@@ -4,7 +4,7 @@
         <form method="POST" action="{{ route('plan-unidades.store') }}" role="form" enctype="multipart/form-data">
             <div class="modal-content">
                 <div class="modal-header">
-                    <h4 class="modal-title">Agregar unidad </h4>
+                    <h4 class="modal-title">Agregar unidad</h4>
                 </div>
                 <div class="modal-body">
                     <section class="content container-fluid">
@@ -16,11 +16,11 @@
                                         @csrf
                                         <div class="box box-info padding-1">
                                             <div class="box-body">
-                                                <div class="form-group">
+                                                <<div class="form-group">
                                                     {{ Form::label('numero') }}
-                                                    <input type="text" name="numero"
+                                                    <input type="text" name="numero" value="{{ $nextNumero }}"
                                                            class="form-control{{$errors->has('numero') ? ' is-invalid' : ''}}"
-                                                           placeholder="numero">
+                                                           placeholder="numero" readonly>
                                                     {!! $errors->first('numero', '<div class="invalid-feedback">:message</p>') !!}
                                                 </div>
                                                 <div class="form-group">
