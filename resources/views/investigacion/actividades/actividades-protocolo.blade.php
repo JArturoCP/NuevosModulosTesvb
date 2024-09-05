@@ -36,6 +36,7 @@
 </nav>
 
 <div class="row content-wrapper">
+
 @foreach ($actividades_por_mes as $mes)
 
     <div class="p-1 col-md-4">

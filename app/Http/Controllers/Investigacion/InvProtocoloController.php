@@ -285,6 +285,7 @@ class InvProtocoloController extends Controller
             $investigador = Auth::user()->investigador($periodo_en_curso->id_periodo)->first();
 
             $f_inicio = $request->input('f_inicio');
+
             $mes_anio = date('m-Y', strtotime($f_inicio));
 
             $ultimo_consecutivo = InvProtocolo::where('clave_registro', 'LIKE', "INVES-{$mes_anio}-%")

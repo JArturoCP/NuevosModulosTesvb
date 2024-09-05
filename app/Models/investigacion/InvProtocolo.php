@@ -93,48 +93,61 @@ class InvProtocolo extends Model
     public function getactividadesPorMesesAttribute()
     {
         $meses = array("Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre");
-        /*
-        $meses = collect();
-        $start_date = Carbon::parse("01-03-2023");
-        $end_date = Carbon::parse("28-02-2025");
-        $periodTwo = CarbonPeriod::create($start_date , $end_date);
-        foreach ($periodTwo as $date)
-        {
-            $first = $date->copy();
-            $first = ($first->firstOfMonth()->isweekDay()?$first:($first->addDay(1)->isweekDay()?$first:($first->addDay(1))));
-            if(($first->format("d-m-Y")==$date->format("d-m-Y")))
-                $meses->push( $date->format('F-Y'));
-        }
-*/
-        $actividades = [];
-        //dd($this->estado);
-        if($this->estado == 14 || $this->estado == 15 )
-            $numeroDeMeses = $this->f_inicio->diff($this->fecha_ampliacion);
-        else
-            $numeroDeMeses = $this->f_inicio->diff($this->f_fin);
 
-        for ($i = 0; $i <= ($numeroDeMeses->m+($numeroDeMeses->y*12)); $i++) {
-            //Regresa fecha proximo mes
-            $fechaProximoMes = strtotime ('+'.$i.' month', strtotime($this->f_inicio));
-            $mesEnEspanol = $meses[date('n', $fechaProximoMes)-1]."-".date('Y', $fechaProximoMes);
-            $actividades_mes = $this->actividades()->whereMonth('f_final', date('m', $fechaProximoMes))
-                ->whereYear("f_final", date("Y", $fechaProximoMes))->get();
-            // Guarda actividades correspondientes al mes
+        $actividades = [];
+
+        // Verificación del estado para determinar fecha final
+        if ($this->estado == 14 || $this->estado == 15) {
+            $numeroDeMeses = $this->f_inicio->diff($this->fecha_ampliacion);
+            $fechaFinProtocolo = $this->fecha_ampliacion;
+        } else {
+            $numeroDeMeses = $this->f_inicio->diff($this->f_fin);
+            $fechaFinProtocolo = $this->f_fin;
+        }
+
+        for ($i = 0; $i <= ($numeroDeMeses->m + ($numeroDeMeses->y * 12)); $i++) {
+            // Fecha del próximo mes
+            $fechaProximoMes = strtotime('+' . $i . ' month', strtotime($this->f_inicio));
+            $mesEnEspanol = $meses[date('n', $fechaProximoMes) - 1] . "-" . date('Y', $fechaProximoMes);
+
+            // Obtener actividades correspondientes al mes
+            $actividades_mes = $this->actividades()
+                ->whereMonth('f_final', date('m', $fechaProximoMes))
+                ->whereYear("f_final", date("Y", $fechaProximoMes))
+                ->get();
+
+            // Información de actividades
             $actividades[$mesEnEspanol]['actividades'] = $actividades_mes;
             $actividades[$mesEnEspanol]['mes'] = $mesEnEspanol;
             $actividades[$mesEnEspanol]['numero_actividades'] = $actividades_mes->count();
-            $actividades[$mesEnEspanol]['monto_total_solicitado'] =$actividades_mes->sum('monto_solicitado');
+            $actividades[$mesEnEspanol]['monto_total_solicitado'] = $actividades_mes->sum('monto_solicitado');
             $actividades[$mesEnEspanol]['codigo'] = $fechaProximoMes;
 
-            $firstDay = Carbon::parse($fechaProximoMes)->firstOfMonth();
-            $firstDay = ($firstDay->isweekDay()?$firstDay:($firstDay->addDay(1)->isweekDay()?$firstDay:$firstDay->addDay(1)));
+            // Ajuste de fechas para el primer y último mes
+            if ($i == 0) {
+                // Primer mes: usar la fecha exacta de inicio del protocolo
+                $firstDay = $this->f_inicio->format("Y-m-d");
+            } else {
+                // Otros meses: usar el primer día laborable del mes
+                $firstDay = Carbon::parse($fechaProximoMes)->firstOfMonth();
+                $firstDay = ($firstDay->isWeekday() ? $firstDay : ($firstDay->addDay(1)->isWeekday() ? $firstDay : $firstDay->addDay(1)));
+                $firstDay = $firstDay->format("Y-m-d");
+            }
 
-            $lastDay = Carbon::parse($fechaProximoMes)->lastOfMonth();
-            $lastDay = ($lastDay->isWeekday()?$lastDay:($lastDay->subDay(1)->isweekDay()?$lastDay:$lastDay->subDay(1)));
-            $actividades[$mesEnEspanol]['f_inicio'] = $firstDay->format("Y-m-d");
-            $actividades[$mesEnEspanol]['f_fin'] = $lastDay->format("Y-m-d");
+            if ($i == ($numeroDeMeses->m + ($numeroDeMeses->y * 12))) {
+                // Último mes: usar la fecha exacta de finalización del protocolo
+                $lastDay = $fechaFinProtocolo->format("Y-m-d");
+            } else {
+                // Otros meses: usar el último día laborable del mes
+                $lastDay = Carbon::parse($fechaProximoMes)->lastOfMonth();
+                $lastDay = ($lastDay->isWeekday() ? $lastDay : ($lastDay->subDay(1)->isWeekday() ? $lastDay : $lastDay->subDay(1)));
+                $lastDay = $lastDay->format("Y-m-d");
+            }
 
+            $actividades[$mesEnEspanol]['f_inicio'] = $firstDay;
+            $actividades[$mesEnEspanol]['f_fin'] = $lastDay;
         }
+
         return $actividades;
     }
 
