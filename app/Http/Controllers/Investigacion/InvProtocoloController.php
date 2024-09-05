@@ -1,27 +1,35 @@
 <?php
 namespace App\Http\Controllers\Investigacion;
 
-use App\Http\Controllers\Common\Controller;
-use App\Models\Common\User;
-use App\Models\general\GnralPeriodo;
-use App\Models\investigacion\InvAsignaeva;
-use App\Models\investigacion\InvColaborador;
-use App\Models\investigacion\InvConvocatoria;
 use App\Models\investigacion\InvEstudiante;
+use App\Models\investigacion\InvEvaluacion;
 use App\Models\investigacion\InvInforme;
-use App\Models\investigacion\InvInvestigadorexterno;
-use App\Models\investigacion\InvLinea;
 use App\Models\investigacion\InvPeriodoEnvioInf;
-use App\Models\investigacion\InvProductose;
-use App\Models\investigacion\InvProtocolo;
 use App\Models\investigacion\InvProyectoVinculacion;
-use App\Models\investigacion\InvResultado;
-use Brian2694\Toastr\Facades\Toastr;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
+use App\Models\investigacion\InvProtocolo;
+use App\Models\investigacion\InvLinea;
+use App\Models\investigacion\InvActividad;
+use App\Models\User;
+use App\Models\investigacion\InvAsignaeva;
+use App\Models\investigacion\InvConvocatoria;
+use App\Models\investigacion\InvInvestigador;
+use App\Models\investigacion\InvRol;
+use App\Models\investigacion\InvProductose;
+use App\Models\investigacion\InvResultado;
+use App\Models\general\GnralPeriodo;
+use App\Models\investigacion\InvColaborador;
+use App\Models\investigacion\InvInvestigadorexterno;
+use App\Models\investigacion\InvProtprod;
+use App\Models\investigacion\InvInstitucion;
 use Illuminate\Http\Request;
+use Brian2694\Toastr\Facades\Toastr;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+
+use DateTime;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
 
