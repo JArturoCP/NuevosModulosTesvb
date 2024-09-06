@@ -20,12 +20,12 @@ class InvConvocatoriaController extends Controller
         $this->middleware('permission:Investigacion Ver Convocatoria|Investigacion Crear Convocatoria|Investigacion Editar Convocatoria|Investigacion Borrar Convocatoria', ['only' => ['index']]);
         $this->middleware('permission:Investigacion Crear Convocatoria', ['only' => ['create', 'store']]);
         $this->middleware('permission:Investigacion Editar Convocatoria', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:Investigacion Borrar Convocatoria', ['only' => ['destroy']]);
+        //$this->middleware('permission:Investigacion Borrar Convocatoria', ['only' => ['destroy']]);
     }
 
     public function index()
     {
-        $convocatorias = InvConvocatoria::with('estadoconv')->get();
+        $convocatorias = InvConvocatoria::with('estadoconv')->withoutTrashed()->get();
         $allestados=InvEstadoconv::all();
 
         $estados = InvEstadoconv::join('inv_convocatorias', 'inv_estadoconv.id_estado', '=', 'inv_convocatorias.id_estado')
@@ -118,14 +118,21 @@ class InvConvocatoriaController extends Controller
      */
     public function destroy(InvConvocatoria $investigacion_g_convocatorium)
     {
-        if($investigacion_g_convocatorium->protocolos->count() == '0')
+        // Verificar si no hay protocolos asociados
+        if ($investigacion_g_convocatorium->protocolos->count() == 0)
         {
+            // Usar SoftDeletes
             $investigacion_g_convocatorium->delete();
-            Toastr::success('Registro eliminado correctamente','Exito');
+
+            Toastr::success('Registro eliminado correctamente', 'Éxito');
         }
         else {
-            Toastr::warning('El registro no puede ser eliminado, ya que se encuentran protocolos registros relacionados.');
+            // Si hay protocolos asociados, mostrar mensaje
+            Toastr::warning('El registro no puede ser eliminado, ya que se encuentran protocolos relacionados.');
         }
-        return redirect('investigacion-g-convocatoria');
+
+        return redirect()->route('investigacion-g-convocatoria.index');
     }
+
+
 }
