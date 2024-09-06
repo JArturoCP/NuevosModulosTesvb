@@ -34,30 +34,30 @@ class HomeController extends Controller
 
         $fechaFormateada = $fechaHoy->format('Y-m-d');
 
-        $convocatorias = InvConvocatoria::with('estadoconv')
+        /*$convocatorias = InvConvocatoria::with('Estadoconv')
             ->whereDate('fecha_inicio', '<=', now())
             ->select('fecha_inicio', 'fecha_fin')
             ->get();
 
         $convocatoriaDownload = InvConvocatoria::with('estadoconv')
             ->where('fecha_inicio', '=', $fechaFormateada)
-            ->first();
+            ->first();*/
 
-        $fechasInicio = $convocatorias->pluck('fecha_inicio');
-        $fechasFin = $convocatorias->pluck('fecha_fin');
+        //$fechasInicio = $convocatorias->pluck('fecha_inicio');
+        //$fechasFin = $convocatorias->pluck('fecha_fin');
 
         $hayConvocatoriaAbierta = false;
         $fechaInicioConvocatoriaAbierta = null;
         $fechaFinConvocatoriaAbierta = null;
 
-        foreach ($fechasInicio as $fechaInicio) {
+        /*foreach ($fechasInicio as $fechaInicio) {
             if ($fechaFormateada >= $fechaInicio) {
                 $hayConvocatoriaAbierta = true;
                 $fechaInicioConvocatoriaAbierta = Carbon::parse($fechaInicio)->format('d-m-Y');
                 $fechaFinConvocatoriaAbierta = Carbon::parse($fechasFin->first())->format('d-m-Y');
                 break;
             }
-        }
+        }*/
 
         return view('home', compact('hayConvocatoriaAbierta', 'fechaInicioConvocatoriaAbierta', 'fechaFinConvocatoriaAbierta','convocatoriaDownload'));
     }
