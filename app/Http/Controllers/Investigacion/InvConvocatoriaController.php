@@ -25,7 +25,7 @@ class InvConvocatoriaController extends Controller
 
     public function index()
     {
-        $convocatorias = InvConvocatoria::with('estadoconv')->withoutTrashed()->get();
+        $convocatorias = InvConvocatoria::with('estadoconv')->get();
         $allestados=InvEstadoconv::all();
 
         $estados = InvEstadoconv::join('inv_convocatorias', 'inv_estadoconv.id_estado', '=', 'inv_convocatorias.id_estado')
@@ -121,17 +121,18 @@ class InvConvocatoriaController extends Controller
     {
         // Verificar si tiene protocolos relacionados
         if ($investigacion_g_convocatorium->protocolos->count() == 0) {
-            // SoftDeletes elimina el registro marcándolo como eliminado
-            $investigacion_g_convocatorium->delete();
+            // Eliminar el registro de manera permanente
+            $investigacion_g_convocatorium->forceDelete();
 
-            Toastr::success('Registro eliminado correctamente', 'Exito');
+            Toastr::success('Registro eliminado correctamente', 'Éxito');
         } else {
             // Si tiene relaciones no permite eliminar
-            Toastr::warning('El registro no puede ser eliminado, ya que se encuentran protocolos registros relacionados.');
+            Toastr::warning('El registro no puede ser eliminado, ya que se encuentran protocolos registrados relacionados.');
         }
 
         return redirect()->route('investigacion-g-convocatoria.index');
     }
+
 
 
 }

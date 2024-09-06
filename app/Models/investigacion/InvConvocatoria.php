@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class InvConvocatoria extends Model
 {
     use HasFactory;
-    use SoftDeletes;
+    //use SoftDeletes;
     protected $table="inv_convocatorias";
     protected $primaryKey="id_convocatoria";
     protected $dates = ['deleted_at'];  // Asegúrate de tener esta línea

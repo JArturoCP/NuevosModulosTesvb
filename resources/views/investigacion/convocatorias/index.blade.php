@@ -109,18 +109,18 @@
     $('.eliminar-convocatoria').submit(function(e){
         e.preventDefault();
         Swal.fire({
-            title: '¿Esta seguro de eliminar este registro?',
+            title: '¿Está seguro de eliminar este registro?',
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
             cancelButtonColor: '#d33',
             confirmButtonText: 'Eliminar',
             cancelButtonText: 'Cancelar'
-            }).then((result) => {
+        }).then((result) => {
             if (result.isConfirmed) {
                 this.submit();
             }
-        })
+        });
     });
 
     $('.eliminar-documento').submit(function(e){
