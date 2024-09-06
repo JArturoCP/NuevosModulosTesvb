@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\Investigacion;
+namespace App\Models\investigacion;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
