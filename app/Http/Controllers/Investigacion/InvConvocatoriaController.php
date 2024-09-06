@@ -117,21 +117,24 @@ class InvConvocatoriaController extends Controller
      * @return \Illuminate\Http\Response
      */
 
-    public function destroy(InvConvocatoria $investigacion_g_convocatorium)
+    public function destroy($id)
     {
-        // Verificar si tiene protocolos relacionados
-        if ($investigacion_g_convocatorium->protocolos->count() == 0) {
-            // Eliminar el registro de manera permanente
-            $investigacion_g_convocatorium->forceDelete();
+        $convocatoria = InvConvocatoria::findOrFail($id);
 
-            Toastr::success('Registro eliminado correctamente', 'Éxito');
-        } else {
-            // Si tiene relaciones no permite eliminar
-            Toastr::warning('El registro no puede ser eliminado, ya que se encuentran protocolos registrados relacionados.');
+        // Verificar si tiene protocolos asociados
+        if ($convocatoria->protocolos()->count() > 0) {
+            return redirect()->route('investigacion-g-convocatoria.index')
+                ->with('error', 'No se puede eliminar la convocatoria, tiene protocolos asociados.');
         }
 
-        return redirect()->route('investigacion-g-convocatoria.index');
+        // Si no tiene protocolos, proceder a la eliminación
+        $convocatoria->delete();
+
+        return redirect()->route('investigacion-g-convocatoria.index')
+            ->with('success', 'Convocatoria eliminada correctamente.');
     }
+
+
 
 
 

@@ -10,7 +10,19 @@
 @endsection
 
 @section('content')
-<div class="col-sm-12 col-md-12 text-right mb-2">
+    @if (session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
+
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <div class="col-sm-12 col-md-12 text-right mb-2">
     <button type="button"  data-toggle="modal" data-target="#modal-convocatoria" class="btn btn-primary btn-rounded btn-icon">
         <i class="fas fa-plus-circle"></i> Agregar
     </button>
@@ -96,48 +108,53 @@
 @endsection
 
 @push('scripts')
-<script type="text/javascript">
-    $(document).ready( function () {
-        $('#table-convocatoria').DataTable({
-            pageLength : 5,
-            lengthMenu: [[5, 10, 20, -1], [5, 10, 20, 'Todos']],
-            "language": {
-                "url": "//cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/Spanish.json"
-            },
-        });
-    });
-    $('.eliminar-convocatoria').submit(function(e){
-        e.preventDefault();
-        Swal.fire({
-            title: '¿Está seguro de eliminar este registro?',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Eliminar',
-            cancelButtonText: 'Cancelar'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                this.submit();
-            }
-        });
-    });
+    <!-- Incluir Toastr JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
 
-    $('.eliminar-documento').submit(function(e){
-        e.preventDefault();
-        Swal.fire({
-            title: '¿Esta seguro de eliminar este documento?',
-            icon: 'warning',
-            showCancelButton: true,
-            confirmButtonColor: '#3085d6',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Eliminar',
-            cancelButtonText: 'Cancelar'
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('#table-convocatoria').DataTable({
+                pageLength: 5,
+                lengthMenu: [[5, 10, 20, -1], [5, 10, 20, 'Todos']],
+                "language": {
+                    "url": "https://cdn.datatables.net/plug-ins/9dcbecd42ad/i18n/Spanish.json"
+                },
+            });
+        });
+
+        $('.eliminar-convocatoria').submit(function(e){
+            e.preventDefault();
+            Swal.fire({
+                title: '¿Está seguro de eliminar este registro?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Eliminar',
+                cancelButtonText: 'Cancelar'
             }).then((result) => {
-            if (result.isConfirmed) {
-                this.submit();
-            }
-        })
-    });
-</script>
+                if (result.isConfirmed) {
+                    this.submit();
+                }
+            });
+        });
+
+        $('.eliminar-documento').submit(function(e){
+            e.preventDefault();
+            Swal.fire({
+                title: '¿Está seguro de eliminar este documento?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.submit();
+                }
+            })
+        });
+    </script>
 @endpush
+
