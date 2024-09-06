@@ -21,14 +21,15 @@ class InvConvocatoria extends Model
         'id_estado' => 'required',
     ];
 
-    public function protocolos(){
-        return $this->hasMany(InvProtocolo::class, 'id_convocatoria');
+    public function protocolos()
+    {
+        return $this->hasMany(InvProtocolo::class, 'id_convocatoria', 'id_convocatoria');
     }
     public function estadoconv()
     {
-        return $this->belongsTo(InvEstadoconv::class, 'id_estado');
         return $this->belongsTo(InvEstadoconv::class, 'id_estado', 'id_estado');
     }
+
     public function documento()
     {
         return $this->morphOne(InvDocumento::class, 'propietario');
