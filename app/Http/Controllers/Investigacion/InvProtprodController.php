@@ -20,10 +20,10 @@ class InvProtProdController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Ver-Protprod|crear-Protprod|Editar-Protprod|Borrar-Protprod',['only' => ['index']]);
-        $this->middleware('permission:Crear-Protprod', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Protprod', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Protprod', ['only' => ['destroy']]);
+        $this->middleware('permission:Investigacion Ver Producto Protocolo|Investigacion Crear Producto Protocolo|Investigacion Editar Producto Protocolo|Investigacion Borrar Producto Protocolo',['only' => ['index']]);
+        $this->middleware('permission:Investigacion Crear Producto Protocolo', ['only' => ['create','store']]);
+        $this->middleware('permission:Investigacion Editar Producto Protocolo', ['only' => ['edit','update']]);
+        $this->middleware('permission:Investigacion Borrar Producto Protocolo', ['only' => ['destroy']]);
 
 
     }

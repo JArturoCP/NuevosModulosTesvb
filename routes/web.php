@@ -144,7 +144,9 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::delete('investigacion-g-protocolo/investigador-destroy/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorDestroy'])->name('investigacion-g-protocolo.investigador-destroy');
     Route::post('investigacion-g-protocolo/investigador-estudiante-destroy/{id_inv_estu}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorestudianteDestroy'])->name('investigacion-g-protocolo.investigador-estudiante-destroy');
     Route::post('investigacion-g-convocatoria.protocoloReactivado/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'protocoloReactivado'])->name('investigacion-g-convocatoria.protocoloReactivado');
-                    //URL
+    Route::resource('investigacion-g-convocatoria', InvConvocatoriaController::class);
+
+    //URL
     Route::put('/investigacion-g-protocolo/{id}/solicitar_ampliacion', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'solicitarAmpliacion'])->name('investigacion-g-protocolo.solicitar_ampliacion');
     Route::put('/resumen-protocolos/{id}/evaluar_protocolo', [App\Http\Controllers\Investigacion\InvResumenController::class, 'evaluarProtocolo'])->name('resumen-protocolos.evaluar_protocolo');
     //Route::post('investigacion-jd-informe',App\Http\Controllers\Investigacion\InvInformeController::class)

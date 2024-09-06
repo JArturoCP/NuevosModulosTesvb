@@ -30,6 +30,9 @@ class PlanUnidadeController extends Controller
         return view('plan-unidades.create', compact('planUnidade'));
     }
 
+
+
+
     public function store(Request $request)
     {
         // Validar los datos aquí si es necesario

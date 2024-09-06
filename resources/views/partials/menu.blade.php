@@ -35,7 +35,7 @@
                         </div>
                     @endcan
 
-                @can('Planeacion Ver Ejes Evaluacion')
+                @can('Planeacion Ver Factores')
                     <div class="bg-white py-2 collapse-inner rounded" style="text-align: center">
                         <a class="collapse-item" href="{{url('factores')}}">Factores</a>
                     </div>
@@ -97,7 +97,7 @@
                     </div>
                 @endcan
 
-                @can('Investigacion Ver Asignacion Informe')
+                @can('Investigacion Ver Asignacion Informe ')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.index') }}">Informes</a>
                     </div>
@@ -127,7 +127,7 @@
                     </div>
                 @endcan
 
-                @can('Investigacion Ver Productose')
+                @can('Investigacion Ver Productos Esperados')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Registro de <br>Metas</a>
                     </div>

@@ -68,7 +68,7 @@ class VistaDocenteController extends Controller
 
     public function datos_matDoc(Request $request, $id_temario, $grupo)
     {
-
+        //dd($request->all());
 
         $periodo = session('id_periodo');
 
@@ -104,15 +104,21 @@ class VistaDocenteController extends Controller
             $total_p = 0;
             $total_t = 0;
             foreach($ss as $s){
-                if($s->horas_practica ){
-                    $total_p++;
-                }else{
-                    $total_t++;
+                // Sumar las horas de práctica
+                if($s->horas_practica) {
+                    $total_p += $s->horas_practica;
+                }
+
+                // Sumar las horas de teoría
+                if($s->horas_teoria) {
+                    $total_t += $s->horas_teoria;
                 }
             }
+            // Asignar los totales al array
             $ss['total_t'] = $total_t;
             $ss['total_p'] = $total_p;
         }
+
         foreach ($fecha_eva as $key => $fecha )
         {
             foreach ($fecha as $key => $f) {
@@ -173,6 +179,7 @@ class VistaDocenteController extends Controller
 
 
 
+<<<<<<< HEAD
         // $sessions = PlanSecuenciaDidactica::with([
            // 'encabezado.temario.unidades',
             //'estrategias',
@@ -192,6 +199,27 @@ class VistaDocenteController extends Controller
         //      ];
         //  });
         //});
+=======
+        /*$sessions = PlanSecuenciaDidactica::with([
+            'encabezado.temario.unidades',
+            'estrategias',
+            'productos'
+        ])->get()->groupBy(function ($secuencia) {
+            return optional($secuencia->encabezado->temario->unidades->first())->nombre;
+        })->map(function ($items, $unidad) {
+            return $items->map(function ($secuencia) {
+                $estrategia = $secuencia->estrategias->first();
+                $producto = $secuencia->productos->first();
+                return [
+                    'sesion' => $secuencia->numero_sesion,
+                    'fecha_sesion' => $secuencia->fecha_sesion,
+                    'estrategia' => optional($estrategia)->estrategias,
+                    'producto' => optional($producto)->descripcion,
+                    'id_secuencia' => $secuencia->id_secuencia,
+                ];
+            });
+        });*/
+>>>>>>> 47971511d9b2e5aca315b9289b44ee526214a696
 
 
         $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)

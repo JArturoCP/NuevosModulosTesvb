@@ -18,10 +18,17 @@ class InvAspectoController extends Controller
 
     function __construct()
     {
+<<<<<<< HEAD
         $this->middleware('permission:Ver Aspecto|crear-Aspecto|Editar-Aspecto|Borrar-Aspecto',['only' => ['index']]);
         $this->middleware('permission:Crear-Aspecto', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Aspecto', ['only' => ['edit','update']]);
         $this->middleware('permission:Borrar-Aspecto', ['only' => ['destroy']]);
+=======
+        $this->middleware('permission:Investigacion Ver Aspecto|Investigacion Crear Aspecto|Investigacion Editar Aspecto|Investigacion Borrar Aspecto',['only' => ['index']]);
+        $this->middleware('permission:Investigacion Crear Aspecto', ['only' => ['create','store']]);
+        $this->middleware('permission:Investigacion Editar Aspecto', ['only' => ['edit','update']]);
+        $this->middleware('permission:Investigacion Borrar Aspecto', ['only' => ['destroy']]);
+>>>>>>> 47971511d9b2e5aca315b9289b44ee526214a696
     }
     public function index()
     {

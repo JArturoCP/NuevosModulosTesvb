@@ -25,9 +25,9 @@ class InvActividadController extends Controller
     function __construct()
     {
         $this->middleware('permission:Ver-Actividad|crear-Actividad|Editar-Actividad|Borrar-Actividad',['only' => ['index']]);
-        $this->middleware('permission:Crear-Actividad', ['only' => ['create','store']]);
+        /*$this->middleware('permission:Crear-Actividad', ['only' => ['create','store']]);
         $this->middleware('permission:Editar-Actividad', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Actividad', ['only' => ['destroy']]);
+        $this->middleware('permission:Borrar-Actividad', ['only' => ['destroy']]);*/
     }
 
 
@@ -82,6 +82,7 @@ class InvActividadController extends Controller
         //return $investigacion_g_protocolo;
         $actividades = InvActividad::all();
         $actividades_por_mes = $investigacion_g_protocolo->actividadesPorMeses;
+
         $actividades_list = $investigacion_g_protocolo->actividades()->get();
         //dd($actividades->pluck("descripcion"));
         $breadcrumbs = [
@@ -108,6 +109,7 @@ class InvActividadController extends Controller
                 ->orderBy('fecha')->select('descripcion_pe','estado','inv_protprod.monto_solicitado')->selectRaw("month(fecha) as mes")->get();
             $datos->push(["year"=>$i,"actividades"=>$actividades,"productos"=>$productos]);
         }
+
         $count_act = 0;
         foreach ($actividades_por_mes as $mes)
             if($mes['numero_actividades']>0)
@@ -277,9 +279,13 @@ class InvActividadController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create($id)
     {
+        // Obtener el protocolo desde la base de datos por su ID
+        $protocolo = InvProtocolo::find($id);
 
+        // Retornar la vista con el protocolo (que incluye la fecha de inicio)
+        return view('investigacion.actividades.create', compact('protocolo'));
     }
 
     /**
@@ -391,11 +397,13 @@ class InvActividadController extends Controller
 
 
         $actividades_por_mes = $investigacion_g_protocolo->actividadesPorMeses;
+
+        
+
         $actividades_list = $investigacion_g_protocolo->actividades()->get();
         $actividades_lista = $investigacion_g_protocolo->actividades()->get();
         //dd($actividades->pluck("descripcion"));
 
-        //dd($actividades_por_mes);
         $breadcrumbs = [
             ['link' => 'investigacion-g-protocolo', 'name' => 'Protocolos'],
             ['name' => $investigacion_g_protocolo->titulo],

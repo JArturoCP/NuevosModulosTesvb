@@ -118,6 +118,10 @@ class InvProtocolo extends Model
             $fechaProximoMes = $fechaInicio->copy()->addMonths($i);
             $mesEnEspanol = $meses[$fechaProximoMes->month - 1] . "-" . $fechaProximoMes->year;
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 47971511d9b2e5aca315b9289b44ee526214a696
             // Obtener actividades correspondientes al mes
             $actividades_mes = $this->actividades()
                 ->whereMonth('f_final', $fechaProximoMes->month)

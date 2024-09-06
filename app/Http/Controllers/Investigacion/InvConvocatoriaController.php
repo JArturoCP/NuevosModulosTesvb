@@ -18,6 +18,9 @@ class InvConvocatoriaController extends Controller
     function __construct()
     {
         $this->middleware('permission:Investigacion Ver Convocatoria|Investigacion Crear Convocatoria|Investigacion Editar Convocatoria|Investigacion Borrar Convocatoria', ['only' => ['index']]);
+        $this->middleware('permission:Investigacion Crear Convocatoria', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Editar Convocatoria', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Borrar Convocatoria', ['only' => ['destroy']]);
     }
 
     public function index()
@@ -113,16 +116,26 @@ class InvConvocatoriaController extends Controller
      * @param  \App\Models\InvConvocatoria  $InvConvocatoria
      * @return \Illuminate\Http\Response
      */
-    public function destroy(InvConvocatoria $investigacion_g_convocatorium)
+
+    public function destroy($id)
     {
-        if($investigacion_g_convocatorium->protocolos->count() == '0')
-        {
-            $investigacion_g_convocatorium->delete();
-            Toastr::success('Registro eliminado correctamente','Exito');
+        $convocatoria = InvConvocatoria::findOrFail($id);
+
+        // Verificar si tiene protocolos asociados
+        if ($convocatoria->protocolos()->count() > 0) {
+            return redirect()->route('investigacion-g-convocatoria.index')
+                ->with('error', 'No se puede eliminar la convocatoria, tiene protocolos asociados.');
         }
-        else {
-            Toastr::warning('El registro no puede ser eliminado, ya que se encuentran protocolos registros relacionados.');
-        }
-        return redirect('investigacion-g-convocatoria');
+
+        // Si no tiene protocolos, proceder a la eliminación
+        $convocatoria->delete();
+
+        return redirect()->route('investigacion-g-convocatoria.index')
+            ->with('success', 'Convocatoria eliminada correctamente.');
     }
+
+
+
+
+
 }

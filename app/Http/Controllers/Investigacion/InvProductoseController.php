@@ -18,10 +18,10 @@ class InvProductoseController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Ver-Productose|crear-Productose|Editar-Productose|Borrar-Productose',['only' => ['index']]);
-        $this->middleware('permission:Crear-Productose', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Productose', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Productose', ['only' => ['destroy']]);
+        $this->middleware('permission:Investigacion Ver Productos Esperados|Investigacion Ver Productos Esperados|Investigacion Crear Productos Esperados|Investigacion Borrar Productos Esperados',['only' => ['index']]);
+        $this->middleware('permission:Investigacion Crear Productos Esperados', ['only' => ['create','store']]);
+        $this->middleware('permission:Investigacion Editar Productos Esperados', ['only' => ['edit','update']]);
+        $this->middleware('permission:Investigacion Borrar Productos Esperados', ['only' => ['destroy']]);
     }
     public function index()
     {

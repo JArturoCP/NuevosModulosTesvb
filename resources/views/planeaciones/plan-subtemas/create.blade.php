@@ -6,6 +6,7 @@
         $unidad = session()->get("unidad");
     @endphp
 
+
     <div class="modal fade" id="Addsubtemas" role="dialog" data-backdrop="static" data-keyboard="false">
         <div class="modal-dialog">
             <form method="POST" action="{{ route('plan-subtemas.store') }}">

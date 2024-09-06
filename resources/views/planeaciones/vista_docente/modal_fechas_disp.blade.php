@@ -184,12 +184,12 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <p>Seleccione el tipo de sesion:</p>
-                            <input type="radio" name="tipoDeHora" value="1"> Teorica
-                            <input type="radio" name="tipoDeHora" value="2"> Practica
-                        </div>
-                        <div class="form-group">
+                                <div class="form-group">
+                                    <p>Seleccione el tipo de sesion:</p>
+                                    <input type="checkbox" name="tipoDeHora[]" value="1"> Teórica
+                                    <input type="checkbox" name="tipoDeHora[]" value="2"> Práctica
+                                </div>
+                                <div class="form-group">
                             <input type="text" name="id_temario"  value="{{$datos_materia_docente[0]->id_temario}}" hidden>
                         </div>
 

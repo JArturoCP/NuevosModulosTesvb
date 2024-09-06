@@ -26,10 +26,10 @@ class InvAsignacionProtocoloController extends Controller
 
     function __construct()
     {
-        $this->middleware('permission:Investigacion Ver Asignacion de Protocolos|Investigacion Crear Protocolo|Investigacion Editar Protocolo|Investigacion Borrar Protocolo|Investigacion Ver Informe', ['only' => ['index']]);
-        $this->middleware('permission:Investigacion Crear Protocolo', ['only' => ['create', 'store']]);
-        $this->middleware('permission:Investigacion Editar Protocolo', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:Investigacion Borrar Protocolo', ['only' => ['destroy']]);
+        $this->middleware('permission:Investigacion Ver Asignacion Protocolo|Investigacion Crear Protocolo|Investigacion Editar Protocolo|Investigacion Borrar Protocolo|Investigacion Ver Asignacion Protocolo', ['only' => ['index']]);
+        $this->middleware('permission:Investigacion Crear Asignacion Protocolo', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Editar Asignacion Protocolo', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Borrar Asignacion Protocolo', ['only' => ['destroy']]);
     }
 
 
