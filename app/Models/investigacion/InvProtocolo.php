@@ -110,13 +110,14 @@ class InvProtocolo extends Model
         $fechaInicio = Carbon::parse($fechaInicioProtocolo);
         $fechaFin = Carbon::parse($fechaFinProtocolo);
 
-        $totalMeses = $fechaInicio->diffInMonths($fechaFin) + 1; // Se suma 1 para incluir el mes parcial final
+        $totalMeses = $fechaInicio->diffInMonths($fechaFin) + 2; // Se suma 1 para incluir el mes parcial final
 
         // Recorrer cada mes desde la fecha de inicio hasta la fecha de fin
         for ($i = 0; $i < $totalMeses; $i++) {
             // Obtener la fecha del próximo mes
             $fechaProximoMes = $fechaInicio->copy()->addMonths($i);
             $mesEnEspanol = $meses[$fechaProximoMes->month - 1] . "-" . $fechaProximoMes->year;
+
 
             // Obtener actividades correspondientes al mes
             $actividades_mes = $this->actividades()
