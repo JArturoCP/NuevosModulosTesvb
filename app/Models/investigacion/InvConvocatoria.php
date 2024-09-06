@@ -1,41 +1,25 @@
 <?php
 
-namespace App\Models\Investigacion;
+use App\Models\Investigacion;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class InvConvocatoria extends Model
+class InvEstadoconv extends Model
 {
-    use HasFactory, SoftDeletes;
+    use HasFactory;
+    use SoftDeletes;
+    protected $table="inv_estadoconv";
+    protected $primaryKey = 'id_estado';
 
-    protected $table = "inv_convocatorias";
-    protected $primaryKey = "id_convocatoria";
-    protected $fillable = ['fecha_inicio', 'fecha_fin', 'observaciones', 'id_estado'];
 
-    // Agregar el campo para SoftDeletes
-    protected $dates = ['deleted_at'];
-
-    static $rules = [
-        'observaciones' => 'required',
-        'fecha_inicio' => 'required',
-        'fecha_fin' => 'required',
-        'id_estado' => 'required',
-    ];
-
-    public function protocolos()
+    public function convocatoria(){
+        return $this->hasMany(InvConvocatoria::class, 'id_estado');
+    }
+    public function convocatorias()
     {
-        return $this->hasMany(InvProtocolo::class, 'id_convocatoria', 'id_convocatoria');
+        return $this->hasMany(InvConvocatoria::class, 'id_estado');
     }
 
-    public function estadoconv()
-    {
-        return $this->belongsTo(InvEstadoconv::class, 'id_estado');
-    }
-
-    public function documento()
-    {
-        return $this->morphOne(InvDocumento::class, 'propietario');
-    }
 }

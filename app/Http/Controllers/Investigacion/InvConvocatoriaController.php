@@ -20,12 +20,11 @@ class InvConvocatoriaController extends Controller
         $this->middleware('permission:Investigacion Ver Convocatoria|Investigacion Crear Convocatoria|Investigacion Editar Convocatoria|Investigacion Borrar Convocatoria', ['only' => ['index']]);
         $this->middleware('permission:Investigacion Crear Convocatoria', ['only' => ['create', 'store']]);
         $this->middleware('permission:Investigacion Editar Convocatoria', ['only' => ['edit', 'update']]);
-        //$this->middleware('permission:Investigacion Borrar Convocatoria', ['only' => ['destroy']]);
+        $this->middleware('permission:Investigacion Borrar Convocatoria', ['only' => ['destroy']]);
     }
 
     public function index()
     {
-
         $convocatorias = InvConvocatoria::with('estadoconv')->withoutTrashed()->get();
         $allestados=InvEstadoconv::all();
 
@@ -119,21 +118,16 @@ class InvConvocatoriaController extends Controller
      */
     public function destroy(InvConvocatoria $investigacion_g_convocatorium)
     {
-        // Verificar si no hay protocolos asociados
         if ($investigacion_g_convocatorium->protocolos->count() == 0)
         {
-            // Usar SoftDeletes
             $investigacion_g_convocatorium->delete();
-
             Toastr::success('Registro eliminado correctamente', 'Éxito');
         }
         else {
-            // Si hay protocolos asociados, mostrar mensaje
             Toastr::warning('El registro no puede ser eliminado, ya que se encuentran protocolos relacionados.');
         }
 
         return redirect()->route('investigacion-g-convocatoria.index');
     }
-
 
 }
