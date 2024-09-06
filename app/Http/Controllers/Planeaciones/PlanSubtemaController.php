@@ -53,13 +53,25 @@ class PlanSubtemaController extends Controller
      */
     public function store(Request $request)
     {
-     $request->all();
-     $id = $request->id_unidad;
-     request()->validate(PlanSubtema::$rules);
-     $planSubtema = PlanSubtema::create($request->all());
+        $request->validate([
+            'descripcion' => [
+                'required',
+                'string',
+                'max:255',
+                \Illuminate\Validation\Rule::unique('plan_subtemas')
+                    ->where(function ($query) use ($request) {
+                        return $query->where('id_unidad', $request->id_unidad);
+                    }),
+            ],
+            'id_unidad' => 'required|exists:plan_unidades,id_unidad'
+        ]);
 
-     return redirect()->back()->with(["success" => 'Subtema Agregado Exitosamente', 'id'=>$id]);
+        $id_unidad = $request->id_unidad;
+        PlanSubtema::create($request->all());
 
+        $request->session()->put('unidad_abierta', $id_unidad);
+
+        return redirect()->back()->with(["success" => 'Subtema Agregado Exitosamente', 'id' => $id_unidad]);
     }
 
     /**
@@ -120,7 +132,14 @@ class PlanSubtemaController extends Controller
     public function createSubtema($id_unidad){
         $planSubtema = new PlanSubtema();
         $unidad = PlanUnidade::findOrFail($id_unidad);
-        return redirect()->back()->with(['showSubtemas' => true, 'unidad' => $unidad, 'createSubtema' => true]);
+
+        return redirect()->back()->with([
+            'showSubtemas' => true,
+            'unidad' => $unidad,
+            'createSubtema' => true,
+            'unidad_abierta' => $id_unidad
+        ]);
     }
+
 
 }

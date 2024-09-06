@@ -173,7 +173,7 @@
                             <div class="tab-pane fade {{ session("editLaborales") || session("successLaborales")?'show active':'' }}"
                                  id="laborales-pane" role="tabpanel" aria-labelledby="laborales-tab">
                                 <div class="container px-4 py-5" id="hanging-icons">
-                                    @if($message = Session::get('successLaborales'))
+                                    @if($message = Session::get('success'))
                                         <div class="alert alert-success">
                                             <p>{{$message}}</p>
                                         </div>

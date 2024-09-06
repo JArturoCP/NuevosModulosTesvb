@@ -173,25 +173,25 @@ class VistaDocenteController extends Controller
 
 
 
-        $sessions = PlanSecuenciaDidactica::with([
-            'encabezado.temario.unidades',
-            'estrategias',
-            'productos'
-        ])->get()->groupBy(function ($secuencia) {
-            return optional($secuencia->encabezado->temario->unidades->first())->nombre;
-        })->map(function ($items, $unidad) {
-            return $items->map(function ($secuencia) {
-                $estrategia = $secuencia->estrategias->first();
-                $producto = $secuencia->productos->first();
-                return [
-                    'sesion' => $secuencia->numero_sesion,
-                    'fecha_sesion' => $secuencia->fecha_sesion,
-                    'estrategia' => optional($estrategia)->estrategias,
-                    'producto' => optional($producto)->descripcion,
-                    'id_secuencia' => $secuencia->id_secuencia,
-                ];
-            });
-        });
+        // $sessions = PlanSecuenciaDidactica::with([
+           // 'encabezado.temario.unidades',
+            //'estrategias',
+        // 'productos'
+        //])->get()->groupBy(function ($secuencia) {
+        //  return optional($secuencia->encabezado->temario->unidades->first())->nombre;
+        //})->map(function ($items, $unidad) {
+        //  return $items->map(function ($secuencia) {
+        //      $estrategia = $secuencia->estrategias->first();
+        //      $producto = $secuencia->productos->first();
+        //      return [
+        //          'sesion' => $secuencia->numero_sesion,
+        //          'fecha_sesion' => $secuencia->fecha_sesion,
+        //          'estrategia' => optional($estrategia)->estrategias,
+        //          'producto' => optional($producto)->descripcion,
+        //          'id_secuencia' => $secuencia->id_secuencia,
+        //      ];
+        //  });
+        //});
 
 
         $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)

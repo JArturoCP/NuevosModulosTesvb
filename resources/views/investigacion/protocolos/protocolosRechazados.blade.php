@@ -4,7 +4,7 @@
         <table class="table table-bordered w-100">
             <thead>
             <tr>
-                <th class="text-center align-middle">Titulo</th>
+                <th class="text-center align-middle">Ttulo</th>
                 <th class="text-center align-middle">Clave registo</th>
                 <th class="text-center align-middle">Linea</th>
                 <th class="text-center align-middle">Fecha inicio</th>

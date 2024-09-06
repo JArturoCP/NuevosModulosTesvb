@@ -18,10 +18,10 @@ class PlanControlAdminController extends Controller
      */
     function __construct()
     {
-        $this->middleware('permission:Ver-Plan_Control_Administrativo|Crear-Plan_Control_Administrativo|Editar-Plan_Control_Administrativo|Borrar-Plan_Control_Administrativo',['only' => ['index']]);
-        $this->middleware('permission:Crear-Plan_Control_Administrativo', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Plan_Control_Administrativo', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Plan_Control_Administrativo', ['only' => ['destroy']]);
+        $this->middleware('permission:Planeacion Ver Control Administrativo|Planeacion Crear Control Administrativo|Planeacion Editar Control Administrativo|Planeacion Borrar Control Administrativo',['only' => ['index']]);
+        $this->middleware('permission:Planeacion Crear Control Administrativo', ['only' => ['create','store']]);
+        $this->middleware('permission:Planeacion Editar Control Administrativo', ['only' => ['edit','update']]);
+        $this->middleware('permission:Planeacion Borrar Control Administrativo', ['only' => ['destroy']]);
     }
     public function index()
     {

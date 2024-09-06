@@ -24,10 +24,10 @@ class PlaneacionController extends Controller
 {
     function __construct()
     {
-        $this->middleware('permission:Planeacion ver Planeaciones|Planeacion crear Planeaciones|Planeacion Editar Planeaciones|Planeacion Borrar Planeaciones', ['only' => ['index']]);
-        $this->middleware('permission:Planeacion crear Planeaciones', ['only' => ['create', 'store']]);
-        $this->middleware('permission:Planeacion Editar Planeaciones', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:Planeacion Borrar Planeaciones', ['only' => ['destroy']]);
+        $this->middleware('permission:Planeacion Ver Planeacion|Planeacion Crear Planeacion|Planeacion Editar Planeacion|Planeacion Borrar Planeacion', ['only' => ['index']]);
+        $this->middleware('permission:Planeacion Crear Planeacion', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Planeacion Editar Planeacion', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Planeacion Borrar Planeacion', ['only' => ['destroy']]);
     }
 
     protected function edit(Request $request, $id_temario)

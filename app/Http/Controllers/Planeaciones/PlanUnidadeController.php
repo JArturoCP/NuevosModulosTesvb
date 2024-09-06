@@ -32,45 +32,58 @@ class PlanUnidadeController extends Controller
 
     public function store(Request $request)
     {
+        // Validar los datos aquí si es necesario
         $planUnidade = PlanUnidade::create($request->all());
-        //$temario = PlanTemario::findOrFail($planUnidade->id_temario);
-        return redirect()->back();
-        //$temarioC = new PlanTemarioController();
-        //return $temarioC->show($temario->id_materia);
-        //return redirect()->route('plan-unidades.index')->with('success', 'Plan Unidades created successfully.');
+
+        // Guardar el ID de la unidad en la sesión para mantenerla abierta
+        session()->flash('unidad_abierta', $planUnidade->id);
+
+        // Redirigir de vuelta a la vista principal, manteniendo la unidad abierta
+        return redirect()->back()->with('success', 'Unidad creada correctamente.');
     }
 
     public function edit($id_unidad)
     {
         $planUnidade = PlanUnidade::find($id_unidad);
-        return redirect()->back()->with(['editUnidad' => true, "dataUnidad" => $planUnidade]);
-    }
 
+        // Almacenar el estado de apertura del modal en la sesión
+        session()->flash('abrir_modal_editar', true);
+        session()->flash('dataUnidad', $planUnidade);
+
+        return redirect()->back();
+    }
 
     public function update(Request $request, PlanUnidade $planUnidade)
     {
+        // Validar los datos aquí si es necesario
         $planUnidade->update($request->all());
-        $temario = PlanTemario::findOrFail($planUnidade->id_temario);
-        $temarioC = new PlanTemarioController();
-        return redirect()->back();
-        //return $temarioC->show($temario->id_materia);
-    }
 
+        // Mantener la unidad abierta después de la actualización
+        session()->flash('unidad_abierta', $planUnidade->id);
+
+        return redirect()->back()->with('success', 'Unidad actualizada correctamente.');
+    }
 
     public function destroy($id)
     {
-        $planUnidade = PlanUnidade::find($id)->delete();
-        return redirect()->back();
+        $planUnidade = PlanUnidade::find($id);
+
+        if ($planUnidade) {
+            $planUnidade->delete();
+        }
+
+        return redirect()->back()->with('success', 'Unidad eliminada correctamente.');
     }
 
     public function show($id_materia)
     {
         $datos_mat1 = PlanTemario::datos_m($id_materia);
         $subtemas1 = PlanTemario::temas2($id_materia);
-        return redirect()->back()->with(['showUnidad' => true, "datos_subtemas1" => $subtemas1, "datos_materia1" => $datos_mat1]);
+
+        session()->flash('showUnidad', true);
+        session()->flash('datos_subtemas1', $subtemas1);
+        session()->flash('datos_materia1', $datos_mat1);
+
+        return redirect()->back();
     }
-
-
-
-
 }
