@@ -59,7 +59,8 @@ class HomeController extends Controller
             }
         }*/
 
-        return view('home', compact('hayConvocatoriaAbierta', 'fechaInicioConvocatoriaAbierta', 'fechaFinConvocatoriaAbierta','convocatoriaDownload'));
+        //return view('home', compact('hayConvocatoriaAbierta', 'fechaInicioConvocatoriaAbierta', 'fechaFinConvocatoriaAbierta','convocatoriaDownload'));
+        return view('home', compact('hayConvocatoriaAbierta', 'fechaInicioConvocatoriaAbierta', 'fechaFinConvocatoriaAbierta'));
     }
 
     public function seleccionar(Request $request)
