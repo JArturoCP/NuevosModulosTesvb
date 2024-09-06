@@ -116,18 +116,22 @@ class InvConvocatoriaController extends Controller
      * @param  \App\Models\InvConvocatoria  $InvConvocatoria
      * @return \Illuminate\Http\Response
      */
+
     public function destroy(InvConvocatoria $investigacion_g_convocatorium)
     {
-        if ($investigacion_g_convocatorium->protocolos->count() == 0)
-        {
+        // Verificar si tiene protocolos relacionados
+        if ($investigacion_g_convocatorium->protocolos->count() == 0) {
+            // SoftDeletes elimina el registro marcándolo como eliminado
             $investigacion_g_convocatorium->delete();
-            Toastr::success('Registro eliminado correctamente', 'Éxito');
-        }
-        else {
-            Toastr::warning('El registro no puede ser eliminado, ya que se encuentran protocolos relacionados.');
+
+            Toastr::success('Registro eliminado correctamente', 'Exito');
+        } else {
+            // Si tiene relaciones no permite eliminar
+            Toastr::warning('El registro no puede ser eliminado, ya que se encuentran protocolos registros relacionados.');
         }
 
         return redirect()->route('investigacion-g-convocatoria.index');
     }
+
 
 }

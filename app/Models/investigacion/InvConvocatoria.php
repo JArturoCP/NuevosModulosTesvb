@@ -12,6 +12,7 @@ class InvConvocatoria extends Model
     use SoftDeletes;
     protected $table="inv_convocatorias";
     protected $primaryKey="id_convocatoria";
+    protected $dates = ['deleted_at'];  // Asegúrate de tener esta línea
     protected $fillable=['fecha_inicio','fecha_fin','observaciones','id_estado'];
 
     static $rules = [
@@ -21,8 +22,9 @@ class InvConvocatoria extends Model
         'id_estado' => 'required',
     ];
 
-    public function protocolos(){
-        return $this->hasMany(InvProtocolo::class, 'id_convocatoria');
+    public function protocolos()
+    {
+        return $this->hasMany(InvProtocolo::class, 'id_convocatoria', 'id_convocatoria');
     }
     public function estadoconv()
     {
