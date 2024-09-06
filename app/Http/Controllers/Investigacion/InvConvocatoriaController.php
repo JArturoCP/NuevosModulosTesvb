@@ -25,6 +25,7 @@ class InvConvocatoriaController extends Controller
 
     public function index()
     {
+
         $convocatorias = InvConvocatoria::with('estadoconv')->withoutTrashed()->get();
         $allestados=InvEstadoconv::all();
 
