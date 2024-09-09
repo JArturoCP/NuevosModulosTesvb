@@ -17,7 +17,7 @@ class SeederTPermisos extends Seeder
 
         $planeacionesCrear = [
             'Planeacion Crear Plan Producto','Planeacion Crear Ejes','Planeacion Crear Factores','Planeacion Crear Estrategias',
-            'Planeacion Crear Reticulas','Planeacion Crear Fechas','Planeacion Crear Planeaciones','Planeacion Crear Rol',
+            'Planeacion Crear Reticulas','Planeacion Crear Fechas','Planeacion Crear Planeacion','Planeacion Crear Rol',
             'Planeacion Crear Usuario','Planeacion Crear Control Administrativo'
 
         ];
@@ -43,7 +43,7 @@ class SeederTPermisos extends Seeder
             'Investigacion Ver Evaluacion Protocolo','Investigacion Ver Informe', 'Investigacion Ver Asignacion Informe','Investigacion Ver Seguimiento Informe','Investigacion Ver Resultado Evaluacion Informe',
             'Investigacion Ver Periodo Envio Informe','Investigacion Ver Preguntas Informe','Investigacion Ver Productos Esperados','Investigacion Ver Aspecto',
             'Investigacion Ver Valor','Investigacion Ver Resultado','Investigacion Ver Linea','Investigacion Ver Convocatoria','Investigacion Ver Comite',
-            'Investigacion Ver Proyecto Convenio', 'Investigacion Ver Periodo Envio','Investigacion Ver Producto Protocolo',
+            'Investigacion Ver Proyecto Convenio', 'Investigacion Ver Periodo Envio','Investigacion Ver Producto Protocolo','Investigacion Ver Resumen',
 
         ];
 
@@ -52,7 +52,7 @@ class SeederTPermisos extends Seeder
             'Investigacion Crear Protocolo','Investigacion Crear Asignacion Protocolo','Investigacion Crear Horas Propuestas','Investigacion Crear Evaluacion Protocolo',
             'Investigacion Crear Comite','Investigacion Crear Informe','Investigacion Crear Seguimiento Informe', 'Investigacion Crear Periodo Envio',
             'Investigacion Crear Preguntas Informe','Investigacion Crear Productos Esperados','Investigacion Crear Resultado Evaluacion Informe',
-            'Investigacion Crear Producto Protocolo'
+            'Investigacion Crear Producto Protocolo','Investigacion Crear Resumen'
 
         ];
 
@@ -61,7 +61,7 @@ class SeederTPermisos extends Seeder
             'Investigacion Editar Protocolo','Investigacion Editar Asignacion Protocolo','Investigacion Editar Horas Propuestas','Investigacion Editar Evaluacion Protocolo',
             'Investigacion Editar Comite','Investigacion Editar Informe','Investigacion Editar Seguimiento Informe','Investigacion Editar Periodo Envio',
             'Investigacion Editar Preguntas Informe','Investigacion Editar Productos Esperados','Investigacion Editar Resultado Evaluacion Informe',
-            'Investigacion Editar Producto Protocolo'
+            'Investigacion Editar Producto Protocolo','Investigacion Editar Resumen'
 
         ];
 
@@ -70,7 +70,7 @@ class SeederTPermisos extends Seeder
             'Investigacion Borrar Protocolo','Investigacion Borrar Asignacion Protocolo','Investigacion Borrar Horas Propuestas','Investigacion Borrar Evaluacion Protocolo',
             'Investigacion Borrar Comite','Investigacion Borrar Informe','Investigacion Borrar Seguimiento Informe', 'Investigacion Borrar Periodo Envio',
             'Investigacion Borrar Preguntas Informe','Investigacion Borrar Productos Esperados','Investigacion Borrar Resultado Evaluacion Informe',
-            'Investigacion Borrar Producto Protocolo'
+            'Investigacion Borrar Producto Protocolo','Investigacion Borrar Resumen'
         ];
 
 

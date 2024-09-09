@@ -48,7 +48,6 @@ class Planeacion extends Model
 
     protected function fechas_no_laborales($id_docente, $id_periodo, $id_periodo_carrera,$grupo,$id_materia)
     {
-       // dd($id_periodo_carrera);
 
 
         $grupo = substr($grupo,2,1);

@@ -175,11 +175,12 @@
                     </div>
                 @endcan
 
-                {{-- @can('Investigacion Ver Protprod')
+                 @can('Investigacion Ver Resumen')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="{{route('resumen-protocolos.index')}}">Resumen de protocolos</a>
                     </div>
-                @endcan --}}
+                @endcan
+
             </div>
         </li>
     @endcan

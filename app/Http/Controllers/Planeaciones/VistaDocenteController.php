@@ -179,27 +179,7 @@ class VistaDocenteController extends Controller
 
 
 
-<<<<<<< HEAD
-        // $sessions = PlanSecuenciaDidactica::with([
-           // 'encabezado.temario.unidades',
-            //'estrategias',
-        // 'productos'
-        //])->get()->groupBy(function ($secuencia) {
-        //  return optional($secuencia->encabezado->temario->unidades->first())->nombre;
-        //})->map(function ($items, $unidad) {
-        //  return $items->map(function ($secuencia) {
-        //      $estrategia = $secuencia->estrategias->first();
-        //      $producto = $secuencia->productos->first();
-        //      return [
-        //          'sesion' => $secuencia->numero_sesion,
-        //          'fecha_sesion' => $secuencia->fecha_sesion,
-        //          'estrategia' => optional($estrategia)->estrategias,
-        //          'producto' => optional($producto)->descripcion,
-        //          'id_secuencia' => $secuencia->id_secuencia,
-        //      ];
-        //  });
-        //});
-=======
+
         /*$sessions = PlanSecuenciaDidactica::with([
             'encabezado.temario.unidades',
             'estrategias',
@@ -219,7 +199,7 @@ class VistaDocenteController extends Controller
                 ];
             });
         });*/
->>>>>>> 47971511d9b2e5aca315b9289b44ee526214a696
+
 
 
         $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)

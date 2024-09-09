@@ -96,7 +96,7 @@
                     <th scope="row">Fecha de Inicio de la primera sesión de clases</th>
                     <td> {{$fechas_no_laborales[0]}} </td>
                     <th scope="row">Fecha de Término de la última sesión de clases</th>
-                    <td>{{$fechas_no_laborales[34]}}</td>
+                    <td>{{$fechas_no_laborales[count($fechas_no_laborales) - 1]}}</td>
 
                 @endif
             </tr>
