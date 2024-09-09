@@ -70,7 +70,9 @@ class SeederTPermisos extends Seeder
             'Investigacion Borrar Protocolo','Investigacion Borrar Asignacion Protocolo','Investigacion Borrar Horas Propuestas','Investigacion Borrar Evaluacion Protocolo',
             'Investigacion Borrar Comite','Investigacion Borrar Informe','Investigacion Borrar Seguimiento Informe', 'Investigacion Borrar Periodo Envio',
             'Investigacion Borrar Preguntas Informe','Investigacion Borrar Productos Esperados','Investigacion Borrar Resultado Evaluacion Informe',
-            'Investigacion Borrar Producto Protocolo','Investigacion Borrar Resumen'
+            'Investigacion Borrar Producto Protocolo','Investigacion Borrar
+
+             Resumen'
         ];
 
 
