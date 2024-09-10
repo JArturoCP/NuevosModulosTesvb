@@ -41,24 +41,26 @@
                                         <td>{{ $planEstrategia->estrategias }}</td>
                                         <td>
                                             <form action="{{ route('plan-estrategia.destroy', $planEstrategia->id_estrategia) }}"
-                                                  method="POST" style="display:inline">
+                                                  method="POST" style="display: inline-block;">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button data-toggle="tooltip" data-placement="left"
                                                         title="Eliminar estrategia"
                                                         type="button"
-                                                        class="btn btn-danger btn-sm" style="margin-left: 10px"
+                                                        class="btn btn-danger btn-sm"
                                                         onclick="confirmDeletion('{{ route('plan-estrategia.destroy', $planEstrategia->id_estrategia) }}')">
                                                     <i class="fas fa-trash-alt"></i>
                                                 </button>
                                             </form>
+
                                             <button type="button" data-toggle="modal"
                                                     data-target="#editModal{{ $planEstrategia->id_estrategia }}"
-                                                    class="btn btn-secondary btn-sm">
+                                                    class="btn btn-secondary btn-sm" style="display: inline-block;">
                                                 <i data-toggle="tooltip" data-placement="top" title="Editar Estrategia"
                                                    class="far fa-edit"></i>
                                             </button>
                                         </td>
+
                                     </tr>
                                     @include('planeaciones.plan-estrategia.edit', ['planEstrategia' => $planEstrategia])
                                 @endforeach

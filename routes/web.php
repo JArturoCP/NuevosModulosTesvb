@@ -45,6 +45,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::resource('fecha_calificacion',Planeaciones\PlanPaseCalController::class);
     Route::resource('plan-temarios', Planeaciones\PlanTemarioController::class);
     Route::resource('plan-unidades', Planeaciones\PlanUnidadeController::class);
+    Route::post('/set-unidad-abierta/{id_unidad}', [PlanTemarioController::class, 'setUnidadAbierta']);
     //Route::resource('plan-subtemas', PlanSubtemaController::class);
     //Route::post('/guardar-descripcion', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'guardarDescripcionDiscapacidad'])->name('guardar.descripcion');
     //Route::get('/crear-descripcion', [VistaDocenteController::class, 'mostrarFormulario'])->name('crear.descripcion');

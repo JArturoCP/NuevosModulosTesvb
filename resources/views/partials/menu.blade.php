@@ -45,7 +45,7 @@
                         <a class="collapse-item" href="{{url('plan-estrategia')}}">Estrategias</a>
                     </div>
                 @endcan
-                @can('Planeacion Ver Reticula')
+                @can('Planeacion Ver Reticulas')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" style="text-align: center" href="{{url('reticulas')}}">Reticulas</a>
                     </div>
@@ -97,7 +97,7 @@
                     </div>
                 @endcan
 
-                @can('Investigacion Ver Asignacion Informe ')
+                @can('Investigacion Ver Asignacion Informe')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.index') }}">Informes</a>
                     </div>
@@ -175,11 +175,12 @@
                     </div>
                 @endcan
 
-                {{-- @can('Investigacion Ver Protprod')
+                 @can('Investigacion Ver Resumen')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="{{route('resumen-protocolos.index')}}">Resumen de protocolos</a>
                     </div>
-                @endcan --}}
+                @endcan
+
             </div>
         </li>
     @endcan

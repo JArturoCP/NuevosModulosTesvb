@@ -26,67 +26,44 @@ class PlanTemarioController extends Controller
     }*/
     public function index()
     {
-
         $planTemarios = PlanTemario::getAll();
         $gnral_materias = GnralMaterias::all();
-        // $datos_materia = PlanTemario::datos_m('$id_materia');
         return view('planeaciones.plan-temarios.index', compact('planTemarios', 'gnral_materias'))
             ->with('i', (request()->input('page', 1) - 1) * $planTemarios->perPage());
-    //dd($planTemarios);
     }
 
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return Response
-     */
     public function create()
     {
         $planTemario = new PlanTemario;
         return view('plan-temarios.create', compact('planTemario'));
     }
 
-    public function crearUnidad($id_materia){
+    public function crearUnidad($id_materia)
+    {
         $datos_mat = PlanTemario::datos_m($id_materia);
         $planUnidades = PlanUnidade::porMat($id_materia);
-        $unidades = new PlanUnidade();
-        return redirect()->back()->with(['crear_unidad' => true,"datos_materia" => $datos_mat, "unidades" => $planUnidades]);
+
+        // Guardar en la sesión para abrir el modal de creación de unidad
+        return redirect()->back()->with([
+            'crear_unidad' => true,
+            "datos_materia" => $datos_mat,
+            "unidades" => $planUnidades
+        ]);
     }
+
     public function createSubtema($id_materia)
     {
-
+        // Implementar la lógica necesaria para crear subtemas.
     }
 
-
-
-
-    /**
-     * Store a newly created resource in storage.
-     *
-     * @param Request $request
-     * @return Response
-     */
     public function store(Request $request)
     {
         request()->validate(PlanTemario::$rules);
         $planTemario = PlanTemario::create($request->all());
         return redirect()->route('plan-temarios.index')
-            ->with('success', 'Temario Creado Correctamente');
+            ->with('success', 'Temario creado correctamente');
     }
 
-    /**
-     * Display the specified resource.
-     *
-     * @param int $id
-     * @return Response
-     */
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param int $id
-     * @return Response
-     */
     public function edit($id)
     {
         $planTemario = PlanTemario::find($id);
@@ -94,108 +71,100 @@ class PlanTemarioController extends Controller
             ->with('edit', $planTemario);
     }
 
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param Request $request
-     * @param \App\Models\Planeaciones\PlanTemario $planTemario
-     * @return Response
-     */
     public function update(Request $request, PlanTemario $planTemario)
     {
         request()->validate(PlanTemario::$rules);
         $planTemario->update($request->all());
-        //return redirect()->back();
-        //return $this->show($planTemario->id_materia);
-        return redirect()->back()->with('success', 'Temario Actualizado Correctamente');
+        return redirect()->back()->with('success', 'Temario actualizado correctamente');
     }
 
-    /**
-     * @param int $id
-     * @return RedirectResponse
-     * @throws Exception
-     */
     public function destroy($id)
     {
         $planTemario = PlanTemario::find($id)->delete();
         return redirect()->route('plan-temarios.index')
-            ->with('success', 'Temario Eliminado Correctamente');
+            ->with('success', 'Temario eliminado correctamente');
     }
 
-    public function show($id_materia)
+    public function show($id_materia, Request $request)
     {
         $datos_mat = PlanTemario::datos_m($id_materia);
         $unidades = PlanTemario::temas($id_materia);
-        $planUnidades = PlanUnidade::porMat($id_materia); // este metodo no retorna nada, la descripcion del mismo dice, aun no sabemos que hace XD
+        $planUnidades = PlanUnidade::porMat($id_materia);
 
-       // dd($datos_mat);
+        // Obtener el ID de la unidad que debe mantenerse abierta
+        $unidad_abierta = $request->session()->get('unidad_abierta', null);
 
-        //return redirect()->route('plan-temarios.  mario')->with(["datos_materia" => $datos_mat, "unidades" => $planUnidades]);
-        return view("planeaciones.plan-temarios.show_temario", compact("datos_mat","planUnidades", "unidades"))->with(['showReferencias'=> true]);
-        //return redirect()->back()->with(['showTemarios' => true, 'showSubtemas' => true, 'createUnidad' => true,
-          //  'indexSubtemas' => true, "datos_materia" => $datos_mat, "unidades" => $planUnidades]);
-            //'indexSubtemas' => true, "datos_subtemas" => $subtemas, "datos_materia" => $datos_mat, "unidades" => $planUnidades]);
+        return view("planeaciones.plan-temarios.show_temario", compact("datos_mat", "planUnidades", "unidades", "unidad_abierta"))
+            ->with(['showTemarios' => true]);
     }
-    public function cargaNumSesiones($id_materia){
+
+    public function setUnidadAbierta($id_unidad, Request $request)
+    {
+        // Guardar el ID de la unidad abierta en la sesión
+        $request->session()->put('unidad_abierta', $id_unidad);
+        return response()->json(['success' => true]);
+    }
+
+    public function cargaNumSesiones($id_materia)
+    {
         $datos_mat = PlanTemario::datos_m($id_materia);
         $planTemario = new PlanTemario();
         return redirect()->back()->with(['showTemarios' => true, "datos_materia" => $datos_mat]);
     }
 
-    public function cargaCompetencia($id_materia){
-
-        $datos_mat = PlanTemario::datos_m($id_materia);
-
-        $planTemario = new PlanTemario();
-        return redirect()->back()->with(['showTemarios' => true, "datos_materia"=> $datos_mat]);
-    }
-
-    public function cargaReferencia($id_materia){
+    public function cargaCompetencia($id_materia)
+    {
         $datos_mat = PlanTemario::datos_m($id_materia);
         $planTemario = new PlanTemario();
-        return redirect()->back()->with(['showReferencias'=> true, "datos_materia"=> $datos_mat]);
+        return redirect()->back()->with(['showTemarios' => true, "datos_materia" => $datos_mat]);
     }
 
-    public function cargaPDF($id_materia){
+    public function cargaReferencia($id_materia)
+    {
         $datos_mat = PlanTemario::datos_m($id_materia);
         $planTemario = new PlanTemario();
-        return redirect()->back()->with(['cargaPDF'=>true, "datos_materia" => $datos_mat]);
-
+        return redirect()->back()->with(['showReferencias' => true, "datos_materia" => $datos_mat]);
     }
 
-    public function verPDF($id_materia){
+    public function cargaPDF($id_materia)
+    {
         $datos_mat = PlanTemario::datos_m($id_materia);
         $planTemario = new PlanTemario();
-        return redirect()->back()->with(['verPDF'=>true, "datos_materia" => $datos_mat]);
-
+        return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat]);
     }
-    public function editaPDF($id_materia){
+
+    public function verPDF($id_materia)
+    {
         $datos_mat = PlanTemario::datos_m($id_materia);
         $planTemario = new PlanTemario();
-        return redirect()->back()->with(['cargaPDF'=>true, "datos_materia" => $datos_mat]);
-
+        return redirect()->back()->with(['verPDF' => true, "datos_materia" => $datos_mat]);
     }
 
-    public function guardarPDF(Request $request){
-        if($request->file('enlace') != null)
-        {
+    public function editaPDF($id_materia)
+    {
+        $datos_mat = PlanTemario::datos_m($id_materia);
+        $planTemario = new PlanTemario();
+        return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat]);
+    }
+
+    public function guardarPDF(Request $request)
+    {
+        if ($request->file('enlace') != null) {
             $temario = PlanTemario::find($request->id_temario);
             if ($temario->enlace == null) {
                 $pathPDF = $request->file('enlace')->store('files', 'public');
-                PlanTemario::where('id_temario',$request->id_temario)
-                ->update(['enlace' => $pathPDF]);
-                return redirect()->back()->with('success', 'Archivo PDF cargado Correctamente');
-            }else
-            {
+                PlanTemario::where('id_temario', $request->id_temario)
+                    ->update(['enlace' => $pathPDF]);
+                return redirect()->back()->with('success', 'Archivo PDF cargado correctamente');
+            } else {
                 $url = 'public/' . $temario->enlace;
                 Storage::delete($url);
                 $pathPDF = $request->file('enlace')->store('files', 'public');
-                PlanTemario::where('id_temario',$request->id_temario)
-                ->update(['enlace' => $pathPDF]);
-                return redirect()->back()->with('success', 'Archivo PDF cargado Correctamente');
+                PlanTemario::where('id_temario', $request->id_temario)
+                    ->update(['enlace' => $pathPDF]);
+                return redirect()->back()->with('success', 'Archivo PDF cargado correctamente');
             }
-
-        }else{
+        } else {
             return redirect()->back()->with('error', 'Error al cargar el archivo PDF');
         }
     }

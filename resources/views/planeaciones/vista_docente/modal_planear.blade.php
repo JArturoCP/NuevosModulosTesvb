@@ -5,7 +5,6 @@
             border: 1px solid black;
         }
     </style>
-
     @php
         $num_ses = 0;
         $num_pp = 0;
@@ -13,7 +12,6 @@
         $hrs_practica = 0;
         $fechas_para_planear = $fechas_para_planear? $fechas_para_planear:array();
     @endphp
-
     <span class="badge badge-pill badge-primary" style="float: right;margin-top: -35px; background: #43a1d2;">
     <label>{{$vista_docente[0]->nombre}}</label>
     {{$vista_docente[0]->periodo}}
@@ -24,7 +22,7 @@
         </header>
         @if ($errors->any())
             <div class="alert alert-danger alert-dismissible">
-                <h4 class="alert-heading">Error al tratar de dar de alta una sesion!</h4>
+                <h4 class="alert-heading">¡Error al tratar de dar de alta una sesion!</h4>
                 <p> Verifique que al menos un elemento de cada categoria sea seleccionado.</p>
             </div>
         @endif
@@ -572,7 +570,6 @@
                                 <span class="text">Imprimir Planeación</span>
                             </a>
                         </div>
-                        {{-- expr --}}
                     @endif
                 </div>
             </div>
@@ -605,9 +602,6 @@
                 });
             }
         </script>
-
-
-
     @include('planeaciones.vista_docente.modal_discapacidad')
     @include('planeaciones.vista_docente.modal_editar_discapacidad')
     @include('planeaciones.vista_docente.modal_fechas_disp')

@@ -73,31 +73,5 @@
     </div>
     @include("planeaciones.plan-subtemas.create")
     @include("plan-subtemas.edit")
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    <script>
-        function confirmDeletion(url) {
-            Swal.fire({
-                title: '¿Estás seguro?',
-                text: "No podrás revertir esto!",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Sí, eliminarlo!',
-                cancelButtonText: 'Cancelar'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    var form = document.createElement('form');
-                    form.action = url;
-                    form.method = 'POST';
-                    form.innerHTML = `
-                    @csrf
-                    @method('DELETE')
-                    `;
-                    document.body.appendChild(form);
-                    form.submit();
-                }
-            });
-        }
-    </script>
+
 @endsection

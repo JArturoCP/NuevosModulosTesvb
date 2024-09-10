@@ -22,9 +22,9 @@ class InvResumenController extends Controller
     function __construct()
     {
         $this->middleware('permission:Investigacion Ver Resumen|Investigacion Crear Resumen|Investigacion Editar Resumen|Investigacion Borrar Resumen', ['only' => ['index']]);
-        /*$this->middleware('permission:Investigacion Crear Resumen', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Crear Resumen', ['only' => ['create', 'store']]);
         $this->middleware('permission:Investigacion Editar Resumen', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:Investigacion Borrar Resumen', ['only' => ['destroy']]);*/
+        $this->middleware('permission:Investigacion Borrar Resumen', ['only' => ['destroy']]);
     }
 
     public function index(Request $request)

@@ -3,8 +3,10 @@
 <head>
 	@php
         $num_ses = 0;
-        $num_sesiones = count($fechas_no_laborales)-1;
         $num_pp = 0;
+        $hrs_teo = 0;
+        $hrs_practica = 0;
+        $fechas_no_laborales = $fechas_no_laborales? $fechas_no_laborales:array();
 
 	@endphp
 	<meta charset="utf-8">
@@ -96,8 +98,7 @@
                     <th scope="row">Fecha de Inicio de la primera sesión de clases</th>
                     <td> {{$fechas_no_laborales[0]}} </td>
                     <th scope="row">Fecha de Término de la última sesión de clases</th>
-                    <td>{{$fechas_no_laborales[34]}}</td>
-
+                    <td>{{$fechas_no_laborales[count($fechas_no_laborales) - 1]}}</td>
                 @endif
             </tr>
             <tr>

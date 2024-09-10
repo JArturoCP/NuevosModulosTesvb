@@ -35,10 +35,10 @@ class InvResultadoInformeController extends Controller
 
     function __construct()
     {
-        $this->middleware('permission:Investigacion Ver Informe |Investigacion Crear Informe|Investigacion Editar Informe|Investigacion Borrar Informe', ['only' => ['index', 'show']]);
-        /*$this->middleware('permission:Investigacion Crear Informe', ['only' => ['create', 'store']]);
-        $this->middleware('permission:Investigacion Editar Informe', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:Investigacion Borrar Informe', ['only' => ['destroy']]);*/
+        $this->middleware('permission:Investigacion Ver Resultado Evaluacion Informe |Investigacion Crear Resultado Evaluacion Informe|Investigacion Editar Resultado Evaluacion Informe|Investigacion Borrar Resultado Evaluacion Informe', ['only' => ['index', 'show']]);
+        $this->middleware('permission:Investigacion Crear Resultado Evaluacion Informe', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Investigacion Editar Resultado Evaluacion Informe', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Investigacion Borrar Resultado Evaluacion Informe', ['only' => ['destroy']]);
     }
 
 

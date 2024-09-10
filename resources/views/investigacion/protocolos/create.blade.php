@@ -62,15 +62,14 @@
                             @endif
                             --}}
                         </div>
-                        <div class="col-6 mt-2">
-                            <label for="date"> Fecha Término<small class="text-danger">*</small> </label>
-                            <select class="form-control" name="f_fin" aria-label="Default select example" value="{{old('f_fin') ?? ''}}">
-                                <option value="" selected disabled>Selecciona una Fecha de Término</option>
-
-                                @foreach($datesEnd as $date)
-                                    <option value="{{$date}}"{{old('f_fin') == $date? "selected":""}}>{{$date}}</option>
-                                @endforeach
-                            </select>
+                            <div class="col-6 mt-2">
+                                <label for="date">Fecha Término<small class="text-danger">*</small></label>
+                                <select class="form-control" name="f_fin">
+                                    <option value="" selected disabled>Selecciona una Fecha de Término</option>
+                                    @foreach($datesEnd->slice(0, 4) as $date)  <!-- slice para limitar a las primeras 4 fechas -->
+                                    <option value="{{ $date }}" {{ old('f_fin') == $date ? 'selected' : '' }}>{{ $date }}</option>
+                                    @endforeach
+                                </select>
                             @if(old("mode")=='create')
                                 @error('f_fin') <span class="text-danger">El campo fecha término es obligatorio</span> @enderror
                             @endif

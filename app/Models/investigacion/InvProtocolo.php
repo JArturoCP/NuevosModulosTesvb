@@ -156,6 +156,8 @@ class InvProtocolo extends Model
         return $actividades;
     }
 
+
+
     /**
      * Registro de actividades clasificadas por mes completo
      */
