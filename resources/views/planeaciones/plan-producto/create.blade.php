@@ -16,8 +16,16 @@
                                     <div class="box-body">
                                         <div class="form-group">
                                             {{ Form::label('Producto esperado') }}
-                                            <textarea rows="8" type="texto" name="descripcion" class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}" placeholder="Producto esperado" onclick="setCursorToStart(this)" data-first-click="true">
-                                            </textarea>
+                                            <textarea
+                                                rows="4"
+                                                type="text"
+                                                name="descripcion"
+                                                class="form-control{{$errors->has('descripcion') ? ' is-invalid' : ''}}"
+                                                placeholder="Producto esperado"
+                                                onclick="setCursorToStart(this)"
+                                                data-first-click="true"
+                                                style="height: 50%"
+                                            ></textarea>
 
                                             <script>
                                                 function setCursorToStart(element) {
@@ -29,11 +37,11 @@
                                                 }
                                             </script>
 
-
                                             {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</p>') !!}
                                         </div>
                                     </div>
                                 </div>
+
                             </div>
                         </div>
                     </section>

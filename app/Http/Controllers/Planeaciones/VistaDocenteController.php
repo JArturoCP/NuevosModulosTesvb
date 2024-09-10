@@ -7,7 +7,7 @@ use App\Models\plandiscapacidad_descripciones;
 use App\Models\Planeaciones\DiscapacidadDescripcion;
 use App\Models\Planeaciones\Plan_ejes;
 use App\Models\Planeaciones\Plan_factores;
-use App\Models\Planeaciones\Plan_sistema_evaluacion;
+use App\Models\Planeaciones\plan_sistema_evaluacion;
 use App\Models\Planeaciones\Planeacion;
 use App\Models\Planeaciones\PlanEncabezado;
 use App\Models\Planeaciones\PlanProyectoPractica;
@@ -238,7 +238,7 @@ class VistaDocenteController extends Controller
         //dd($result);
 
 
-        $registros = Plan_sistema_evaluacion::where('id_encabezado', $id_temario)->get();
+        $registros = plan_sistema_evaluacion::where('id_encabezado', $id_temario)->get();
 
 
 
@@ -331,7 +331,7 @@ class VistaDocenteController extends Controller
         $id_unidad = $request->input('id_unidad');
         $id_encabezado = $request->input('id_encabezado');
 
-        Plan_sistema_evaluacion::where('id_unidad', $id_unidad)
+        plan_sistema_evaluacion::where('id_unidad', $id_unidad)
             ->where('id_encabezado', $id_encabezado)
             ->delete();
 

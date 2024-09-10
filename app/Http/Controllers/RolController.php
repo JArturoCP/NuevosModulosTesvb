@@ -20,10 +20,10 @@ class RolController extends Controller
      */
     public function index(Request $request)
     {
-        //Con paginación
-        $roles = Role::all();
-        return view('roles.TableRoles',compact('roles'));
-        //al usar esta paginacion, recordar poner en el el index.blade.php este codigo  {!! $roles->links() !!}
+        // Usar paginación
+        $roles = Role::paginate(10);
+        return view('roles.TableRoles', compact('roles'))
+            ->with('i', ($request->input('page', 1) - 1) * $roles->perPage());
     }
 
     /**

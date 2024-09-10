@@ -33,7 +33,7 @@
         </div>
     </div>
 
-    <style>
+   <style>
         .pagination {
             display: flex;
             justify-content: center;

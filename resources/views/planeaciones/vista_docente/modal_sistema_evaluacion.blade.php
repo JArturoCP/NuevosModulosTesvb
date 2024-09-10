@@ -76,58 +76,20 @@ session()->forget("show_modal");
     </div>
 </div>
 
-<script>
-    function calcularSumaPonderaciones() {
-        var inputsPonderacion = document.getElementsByClassName('ponderacion-input');
-        var suma = 0;
-        for (var i = 0; i < inputsPonderacion.length; i++) {
-            var valor = parseFloat(inputsPonderacion[i].value);
-            if (!isNaN(valor)) {
-                suma += valor;
-            }
-        }
-        document.getElementById('suma-ponderaciones').innerHTML = suma;
-    }
-</script>
-
-<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
-
-<script type="text/javascript">
-    function validar() {
-        var p1 = document.getElementById('p1').value;
-        var p2 = document.getElementById('p2').value;
-        var p3 = document.getElementById('p3').value;
-        var p4 = document.getElementById('p4').value;
-        var total = parseInt(p1) + parseInt(p2) + parseInt(p3) + parseInt(p4);
-
-        if (total === 100) {
-            document.getElementById('guardar').disabled = true;
-            return true;
-        } else {
-            swal({
-                title: "Error",
-                text: "La suma de la sección de ponderación debe ser igual a 100. Verifique su información.",
-                icon: "error",
-                button: "Aceptar"
-            });
-            return false;
-        }
-    }
-</script>
-
-<?php $__env->startPush("scripts"); ?>
 <script type="text/javascript">
     $(document).ready(function() {
         $(".btn_factor").click(function() {
             var id = $(this).data("id");
 
-            if (!$(this).is(":checked"))
-                $("#ponderacion" + id).prop("hidden", true)
-            else
-                $("#ponderacion" + id).prop("hidden", false)
+            if (!$(this).is(":checked")) {
+                $("#ponderacion" + id).prop("hidden", true).val(0); // Oculta y resetea el input si se desmarca
+            } else {
+                $("#ponderacion" + id).prop("hidden", false);
+            }
             sumPonderacion();
         });
-        $(".ponderacion-input").keyup(function() {
+
+        $(".ponderacion-input").on("keyup change", function() {
             sumPonderacion();
         });
 
@@ -138,28 +100,121 @@ session()->forget("show_modal");
 
     function sumPonderacion() {
         var totalFactores = 0;
+        var sumaSaber = 0;
+        var sumaHacer = 0;
         var banAll = true;
-        $("#btnSubmit").prop("disabled", true)
+
+        $("#btnSubmit").prop("disabled", true); // Botón deshabilitado inicialmente
 
         $(".btn_factor").each(function() {
             if ($(this).is(":checked")) {
                 var id = $(this).data("id");
+                var valor = parseFloat($("#ponderacion" + id).val());
 
-                if (parseInt($("#ponderacion" + id).val()) > 0)
-                    totalFactores += parseInt($("#ponderacion" + id).val());
-                else
+                if (!isNaN(valor) && valor > 0) {
+                    totalFactores += valor;
+
+                    // Detectar a qué eje pertenece la ponderación según su descripción
+                    var descripcionEje = $(this).closest('tr').find('td:first').text();
+                    if (descripcionEje.includes('Saber')) {
+                        sumaSaber += valor;
+                    } else if (descripcionEje.includes('Hacer')) {
+                        sumaHacer += valor;
+                    }
+                } else {
                     banAll = false;
+                }
             }
         });
 
-        $("#messageTotal").text("Total: " + totalFactores)
+        $("#messageTotal").text("Total: " + totalFactores);
 
-        if (totalFactores == 100 && banAll) {
+        // Validaciones específicas para Saber y Hacer
+        if (sumaSaber > 30) {
+            swal({
+                title: "Error",
+                text: "La suma de las ponderaciones del eje 'Saber' no debe exceder 30.",
+                icon: "error",
+                button: "Aceptar"
+            });
+            return false;
+        }
+
+        if (sumaHacer > 60) {
+            swal({
+                title: "Error",
+                text: "La suma de las ponderaciones del eje 'Hacer' no debe exceder 60.",
+                icon: "error",
+                button: "Aceptar"
+            });
+            return false;
+        }
+
+        // Si el total de ponderaciones es 100, habilitar el botón de envío
+        if (totalFactores === 100 && banAll) {
             $("#btnSubmit").prop("disabled", false);
-            $(".btn_factor").not(':checked').prop("disabled", true);
+            $(".btn_factor").not(':checked').prop("disabled", true); // Deshabilitar checkboxes no seleccionados
         } else {
-            $(".btn_factor").prop("disabled", false);
+            $(".btn_factor").prop("disabled", false); // Permitir seleccionar/deseleccionar
         }
     }
+
+    // Validación en el envío del formulario
+    function validar() {
+        var totalFactores = 0;
+        var sumaSaber = 0;
+        var sumaHacer = 0;
+
+        $(".btn_factor").each(function() {
+            if ($(this).is(":checked")) {
+                var id = $(this).data("id");
+                var valor = parseFloat($("#ponderacion" + id).val());
+
+                if (!isNaN(valor) && valor > 0) {
+                    totalFactores += valor;
+
+                    // Clasificación según eje
+                    var descripcionEje = $(this).closest('tr').find('td:first').text();
+                    if (descripcionEje.includes('Saber')) {
+                        sumaSaber += valor;
+                    } else if (descripcionEje.includes('Hacer')) {
+                        sumaHacer += valor;
+                    }
+                }
+            }
+        });
+
+        if (sumaSaber > 30) {
+            swal({
+                title: "Error",
+                text: "La suma de las ponderaciones del eje 'Saber' no debe exceder 30.",
+                icon: "error",
+                button: "Aceptar"
+            });
+            return false;
+        }
+
+        if (sumaHacer > 60) {
+            swal({
+                title: "Error",
+                text: "La suma de las ponderaciones del eje 'Hacer' no debe exceder 60.",
+                icon: "error",
+                button: "Aceptar"
+            });
+            return false;
+        }
+
+        if (totalFactores !== 100) {
+            swal({
+                title: "Error",
+                text: "La suma de las ponderaciones debe ser igual a 100.",
+                icon: "error",
+                button: "Aceptar"
+            });
+            return false;
+        }
+
+        return true; // Si pasa todas las validaciones, se envía el formulario
+    }
 </script>
-<?php $__env->stopPush(); ?>
+

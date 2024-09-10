@@ -30,7 +30,8 @@ class PlanProductoController extends Controller
 
     public function index()
     {
-        $planProductos = PlanProducto::paginate();
+        $planProductos = PlanProducto::paginate(10);
+
         return view('planeaciones.plan-producto.index', compact('planProductos'))
             ->with('i', (request()->input('page', 1) - 1) * $planProductos->perPage());
     }

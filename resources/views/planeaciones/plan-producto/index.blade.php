@@ -61,11 +61,45 @@
                     </div>
                 </div>
             </div>
-            {!! $planProductos->links() !!}
+            {{ $planProductos->links('pagination::bootstrap-4') }}
         </div>
     </div>
 
     @include('planeaciones.plan-producto.create')
+    <style>
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            padding-left: 0;
+            list-style: none;
+            border-radius: 0.25rem;
+        }
+
+        .pagination li {
+            margin: 0 5px;
+        }
+
+        .pagination li a, .pagination li span {
+            color: #007bff;
+            text-decoration: none;
+            padding: 10px 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 0.25rem;
+        }
+
+        .pagination li a:hover, .pagination li span:hover {
+            background-color: #f8f9fa;
+            border-color: #e9ecef;
+        }
+
+        .pagination li.active span {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+    </style>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script>
         function confirmDeletion(url) {

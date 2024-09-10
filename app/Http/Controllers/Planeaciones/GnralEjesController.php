@@ -25,6 +25,7 @@ class GnralEjesController extends Controller
     public function index()
     {
         $ejes = Plan_ejes::all();
+
         return view('planeaciones.ejes.index',compact('ejes'));
     }
 

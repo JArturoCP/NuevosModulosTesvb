@@ -26,18 +26,13 @@ class FactoresController extends Controller
 
     public function index()
     {
-        //Con paginación
-        //return "prueba";
-        $factores = plan_factores::all();
+        // Con paginación, mostramos 7 registros por página
+        $factores = plan_factores::paginate(7); // Cambia el 10 al número de registros que deseas mostrar por página
         $ejes = plan_ejes::all();
-        //$ejes = gnral_ejes::join("gnral_ejes","gnral_ejes.descripcion","gnral_factores.id_eje")
-            //->where('gnral_ejes.id')
-            //->select('gnral_factores.*')
-            //->get();
 
-        return view('planeaciones.Vista_administrador.TableFactores',compact('factores','ejes'));
-
+        return view('planeaciones.Vista_administrador.TableFactores', compact('factores', 'ejes'));
     }
+
 
     /**
      * Show the form for creating a new resource.
