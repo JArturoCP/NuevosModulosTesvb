@@ -25,10 +25,10 @@ class InvSeguimientoController extends Controller
 
     function __construct()
     {
-        $this->middleware('permission:Ver-Seguimiento-Informe|Crear-Seguimiento-Informe|Editar-Seguimiento-Informe|Borrar-Seguimiento-Informe',['only' => ['index','show']]);
-        /*$this->middleware('permission:Crear-Seguimiento-Informe', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Seguimiento-Informe', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Seguimiento-Informe', ['only' => ['destroy']]);*/
+        $this->middleware('permission:Investigacion Ver Seguimiento Informe|Investigacion Crear Seguimiento Informe|Investigacion Editar Seguimiento Informe|Investigacion Borrar Seguimiento Informe',['only' => ['index','show']]);
+        $this->middleware('permission:Investigacion Crear Seguimiento Informe', ['only' => ['create','store']]);
+        $this->middleware('permission:Investigacion Editar Seguimiento Informe', ['only' => ['edit','update']]);
+        $this->middleware('permission:Investigacion Borrar Seguimiento Informe', ['only' => ['destroy']]);
     }
 
     public function index()
