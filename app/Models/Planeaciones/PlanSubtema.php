@@ -33,4 +33,8 @@ class PlanSubtema extends Model
         return $this::join("plan_unidades", "plan_unidades.id_unidad", "plan_subtemas.id_unidad")->paginate();
     }
 
+    public function unidad()
+    {
+        return $this->belongsTo(PlanUnidade::class, 'id_unidad');
+    }
 }

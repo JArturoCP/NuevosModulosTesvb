@@ -16,13 +16,7 @@ class PlanControlAdminController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    function __construct()
-    {
-        $this->middleware('permission:Ver-Plan_Control_Administrativo|Crear-Plan_Control_Administrativo|Editar-Plan_Control_Administrativo|Borrar-Plan_Control_Administrativo',['only' => ['index']]);
-        $this->middleware('permission:Crear-Plan_Control_Administrativo', ['only' => ['create','store']]);
-        $this->middleware('permission:Editar-Plan_Control_Administrativo', ['only' => ['edit','update']]);
-        $this->middleware('permission:Borrar-Plan_Control_Administrativo', ['only' => ['destroy']]);
-    }
+
     public function index()
     {
         //
