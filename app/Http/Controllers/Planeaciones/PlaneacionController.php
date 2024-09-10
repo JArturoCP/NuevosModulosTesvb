@@ -25,19 +25,11 @@ class PlaneacionController extends Controller
 {
     /*function __construct()
     {
-<<<<<<< HEAD
-=======
-
->>>>>>> 75041ae8056d66b7db2f494349a67d10684c4b1f
         $this->middleware('permission:Planeacion Ver Planeacion|Planeacion Crear Planeacion|Planeacion Editar Planeacion|Planeacion Borrar Planeacion', ['only' => ['index']]);
         $this->middleware('permission:Planeacion Crear Planeacion', ['only' => ['create', 'store']]);
         $this->middleware('permission:Planeacion Editar Planeacion', ['only' => ['edit', 'update']]);
         $this->middleware('permission:Planeacion Borrar Planeacion', ['only' => ['destroy']]);
-<<<<<<< HEAD
     }*/
-=======
-    }
->>>>>>> 75041ae8056d66b7db2f494349a67d10684c4b1f
 
     protected function edit(Request $request, $id_temario)
     {
@@ -78,9 +70,9 @@ class PlaneacionController extends Controller
         return redirect()->back()->with(['fecha_eva'=>true, 'id_unidad'=> $id_unidad, 'grupo'=>$grupo, 'fechas_disp'=>$fechas_no_laborales, 'fechas_no_disp'=>$fechas_sesion, 'unidad'=> $unidad, "fecha_evaluacion_no_disp"=> $fecha_evaluacion_no_disp]);
     }
 
-    protected function EditfechaEva(Request $request, $id_unidad, $grupo,$temario){
+    protected function EditfechaEva(Request $request, $id_unidad, $grupo){
         $unidad = PlanUnidade::findOrFail($id_unidad);
-        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
+        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));
         $fechas_sesion = Planeacion::fechas_sesion($unidad->id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $fecha_evaluacion_no_disp = Planeacion::fechas_eva($unidad->id_temario, $grupo);
         foreach ($fecha_evaluacion_no_disp as $key => $fecha ) {
@@ -147,16 +139,12 @@ class PlaneacionController extends Controller
 
 
         return redirect()->back()->with(compact('temas_doc' , "subtema", "estrategias", "productos" ,"fechas_no_laborales"
-                                                ,"fechas_sesion", 'sub_sesion' ,'estra_sesion', 'prod_sesion','fecha_eva_no'));
+            ,"fechas_sesion", 'sub_sesion' ,'estra_sesion', 'prod_sesion','fecha_eva_no'));
     }
 
 
     protected function store(Request $request)
     {
-<<<<<<< HEAD
-=======
-        //dd($request->all());
->>>>>>> 75041ae8056d66b7db2f494349a67d10684c4b1f
         // Validar los datos del formulario
         $v = $request->validate([
             'fecha' => 'required',
@@ -230,8 +218,7 @@ class PlaneacionController extends Controller
         $unidades = PlanTemario::temas($temario->id_unidad);
         $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo')); // datos de docente Nombre, Carrera, Periodo, Id_Periodo
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'),session('id_carrera'), session('id_docente'), $grupo);
-        $temario = PlanTemario::findOrFail($id_temario);
-        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
+        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));// fechas es de planeacion
         $planEncabezado = PlanEncabezado::where(['id_personal'=> session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         $sesion = Planeacion::actividades_sesion2($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
@@ -291,8 +278,8 @@ class PlaneacionController extends Controller
             ]);
             $planEncabezado = PlanEncabezado::where(['id_personal'=> session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         }
-    $pdf = PDF::loadView('planeaciones.planeacion.genera_pdf', compact("datos_materia_docente", "fechas_no_laborales",
- "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "fecha_eva", "contenido", "pp","unidades"));
+        $pdf = PDF::loadView('planeacion.genera_pdf', compact("datos_materia_docente", "fechas_no_laborales",
+            "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "fecha_eva", "contenido", "pp","unidades"));
 
         $pdf->set_paper('a4', 'landscape');
         return $pdf->stream('prueba'); //genera la vista del pdf

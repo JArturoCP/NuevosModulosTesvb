@@ -48,6 +48,8 @@ class Planeacion extends Model
 
     protected function fechas_no_laborales($id_docente, $id_periodo, $id_periodo_carrera, $grupo, $id_materia)
     {
+        $grupo = substr($grupo, 2, 1);
+
         // Obtener fechas del periodo
         $Fecha_periodo = GnralPeriodo::select('fecha_inicio', 'fecha_termino')
             ->where('id_periodo', session('id_periodo'))
