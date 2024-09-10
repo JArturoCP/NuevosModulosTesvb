@@ -11,6 +11,7 @@ use App\Models\Planeaciones\PlanEstraSesion;
 use App\Models\Planeaciones\PlanEstrategia;
 use App\Models\Planeaciones\PlanProdSesion;
 use App\Models\Planeaciones\PlanProducto;
+use App\Models\Planeaciones\PlanSecuenciaDidactica;
 use App\Models\Planeaciones\PlanSubSesion;
 use App\Models\Planeaciones\PlanTemario;
 use App\Models\Planeaciones\PlanUnidade;
@@ -22,14 +23,21 @@ use PDF;
 
 class PlaneacionController extends Controller
 {
-    function __construct()
+    /*function __construct()
     {
+<<<<<<< HEAD
+=======
 
+>>>>>>> 75041ae8056d66b7db2f494349a67d10684c4b1f
         $this->middleware('permission:Planeacion Ver Planeacion|Planeacion Crear Planeacion|Planeacion Editar Planeacion|Planeacion Borrar Planeacion', ['only' => ['index']]);
         $this->middleware('permission:Planeacion Crear Planeacion', ['only' => ['create', 'store']]);
         $this->middleware('permission:Planeacion Editar Planeacion', ['only' => ['edit', 'update']]);
         $this->middleware('permission:Planeacion Borrar Planeacion', ['only' => ['destroy']]);
+<<<<<<< HEAD
+    }*/
+=======
     }
+>>>>>>> 75041ae8056d66b7db2f494349a67d10684c4b1f
 
     protected function edit(Request $request, $id_temario)
     {
@@ -145,7 +153,10 @@ class PlaneacionController extends Controller
 
     protected function store(Request $request)
     {
+<<<<<<< HEAD
+=======
         //dd($request->all());
+>>>>>>> 75041ae8056d66b7db2f494349a67d10684c4b1f
         // Validar los datos del formulario
         $v = $request->validate([
             'fecha' => 'required',
@@ -206,6 +217,8 @@ class PlaneacionController extends Controller
                 'id_productos' => $producto
             ]);
         }
+
+
 
         return redirect()->back();
     }

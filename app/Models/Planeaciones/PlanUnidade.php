@@ -39,4 +39,24 @@ class PlanUnidade extends Model
         return $this->hasOne(PlanProducto::class, 'id_producto', 'id_unidad'); // Ajustar según tu esquema
     }
 
+    public function temarioU()
+    {
+        return $this->belongsTo(PlanTemario::class, 'id_temario');
+    }
+
+    public function subtemas()
+    {
+        return $this->hasMany(PlanSubtema::class, 'id_unidad');
+    }
+
+    public function sesiones()
+    {
+        return $this->hasMany(PlanSecuenciaDidactica::class, 'id_unidad');
+    }
+    public function controlAdmin()
+    {
+        return $this->hasOne(PlanControlAdmin::class, 'id_unidad', 'id_unidad');
+    }
+
+
 }

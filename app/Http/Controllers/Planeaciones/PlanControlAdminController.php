@@ -16,13 +16,6 @@ class PlanControlAdminController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    function __construct()
-    {
-        $this->middleware('permission:Planeacion Ver Control Administrativo|Planeacion Crear Control Administrativo|Planeacion Editar Control Administrativo|Planeacion Borrar Control Administrativo',['only' => ['index']]);
-        $this->middleware('permission:Planeacion Crear Control Administrativo', ['only' => ['create','store']]);
-        $this->middleware('permission:Planeacion Editar Control Administrativo', ['only' => ['edit','update']]);
-        $this->middleware('permission:Planeacion Borrar Control Administrativo', ['only' => ['destroy']]);
-    }
     public function index()
     {
         //

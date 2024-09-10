@@ -110,4 +110,9 @@ class PlanTemario extends Model
     {
         return $this->hasMany(PlanSecuenciaDidactica::class, 'id_temario', 'id_temario');
     }
+
+    public function encabezado()
+    {
+        return $this->belongsTo(PlanEncabezado::class, 'id_temario');
+    }
 }
