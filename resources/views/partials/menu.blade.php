@@ -45,7 +45,7 @@
                         <a class="collapse-item" href="{{url('plan-estrategia')}}">Estrategias</a>
                     </div>
                 @endcan
-                @can('Planeacion Ver Reticulas')
+                @can('Planeacion Ver Reticula')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" style="text-align: center" href="{{url('reticulas')}}">Reticulas</a>
                     </div>

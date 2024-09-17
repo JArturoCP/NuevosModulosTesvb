@@ -142,7 +142,7 @@
 
 	</table>
 
-	@foreach($unidades as $key=>$subtema)
+	{{--@foreach($unidades as $key=>$subtema)
 
 		<table class="page-break">
 			<tr>
@@ -213,7 +213,7 @@
 				@endforeach
 			@endforeach
 		</table>
-	@endforeach
+	@endforeach--}}
 
 	@foreach($contenido as $cont)
 	<table class="page-break">

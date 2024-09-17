@@ -218,7 +218,7 @@ class PlaneacionController extends Controller
         $unidades = PlanTemario::temas($temario->id_unidad);
         $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo')); // datos de docente Nombre, Carrera, Periodo, Id_Periodo
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'),session('id_carrera'), session('id_docente'), $grupo);
-        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));// fechas es de planeacion
+        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),session('grupo'),session('id_materia'));// fechas es de planeacion
         $planEncabezado = PlanEncabezado::where(['id_personal'=> session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         $sesion = Planeacion::actividades_sesion2($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
@@ -278,7 +278,7 @@ class PlaneacionController extends Controller
             ]);
             $planEncabezado = PlanEncabezado::where(['id_personal'=> session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         }
-        $pdf = PDF::loadView('planeacion.genera_pdf', compact("datos_materia_docente", "fechas_no_laborales",
+        $pdf = PDF::loadView('Planeaciones.planeacion.genera_pdf', compact("datos_materia_docente", "fechas_no_laborales",
             "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "fecha_eva", "contenido", "pp","unidades"));
 
         $pdf->set_paper('a4', 'landscape');

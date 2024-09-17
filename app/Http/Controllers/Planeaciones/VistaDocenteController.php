@@ -113,7 +113,6 @@ class VistaDocenteController extends Controller
 
             $unidad->sesiones = $sesiones;
             $unidad->fecha_evaluacion = $unidad->controlAdmin->fecha_evaluacion ?? null;
-
             return $unidad;
         });
 
@@ -123,7 +122,6 @@ class VistaDocenteController extends Controller
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'),  session('id_docente'), $grupo);
         $fechas_para_planear = Planeacion::fechas_no_laborales( session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),$grupo,$temario->id_materia);
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
-
         $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
         $factores = Plan_factores::select("id_factor","desc_factor")->get()->pluck("desc_factor","id_factor");

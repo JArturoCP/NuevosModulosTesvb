@@ -71,15 +71,12 @@ class Planeacion extends Model
         $final_vacaciones = $Fecha_vacaciones->f_final ?? '00-00-0000';
         $periodo_vacaciones = CarbonPeriod::create($inicio_vacaciones, $final_vacaciones);
 
-        // Convertir fechas de periodo a formato Carbon
         $startDate = Carbon::createFromFormat('Y-m-d', $fechaInicioDB)->format('d-m-Y');
         $endDate = Carbon::createFromFormat('Y-m-d', $f_final)->format('d-m-Y');
 
-        // Días no laborables
         $noLaborables = PlanDiasNoLaborale::where("id_periodo", $id_periodo)
             ->pluck("fecha");
 
-        // Días de clase según horario y materia
         $diasClase = GnralMaterias::join("gnral_materias_perfiles", "gnral_materias_perfiles.id_materia", "gnral_materias.id_materia")
             ->join("gnral_horas_profesores", "gnral_materias_perfiles.id_materia_perfil", "gnral_horas_profesores.id_materia_perfil")
             ->join("hrs_rhps", "hrs_rhps.id_hrs_profesor", "gnral_horas_profesores.id_hrs_profesor")
@@ -94,7 +91,6 @@ class Planeacion extends Model
             ->pluck("hrs_semanas.dia")
             ->unique();
 
-        // Mapear manualmente los días de la semana
         $diasClaseNumericos = $diasClase->map(function($dia) {
             switch (strtolower($dia)) {
                 case 'lunes':
@@ -102,28 +98,23 @@ class Planeacion extends Model
                 case 'martes':
                     return 2;
                 case 'miércoles':
-                case 'miercoles': // Manejo de acento
+                case 'miercoles':
                     return 3;
                 case 'jueves':
                     return 4;
                 case 'viernes':
                     return 5;
                 case 'sábado':
-                case 'sabado': // Manejo de acento
+                case 'sabado':
                     return 6;
                 case 'domingo':
                     return 7;
                 default:
                     return null;
             }
-        })->filter();  // Filtrar valores null si hubiera algún nombre no válido
-
-        // Crear colección de fechas laborables
+        })->filter();
         $diasLaborables = collect([]);
-
-        // Iterar sobre el rango de fechas del periodo
         CarbonPeriod::create($startDate, $endDate)->forEach(function (Carbon $date) use ($diasLaborables, $diasClaseNumericos, $noLaborables, $periodo_vacaciones) {
-            // Verificar condiciones: no es fin de semana, es día de clase, no es no-laborable, ni en vacaciones
             if (
                 $diasClaseNumericos->contains($date->dayOfWeekIso) &&
                 !$noLaborables->contains($date->toDateString()) &&
