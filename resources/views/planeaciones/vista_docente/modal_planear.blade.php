@@ -249,7 +249,6 @@
                                                             @foreach($sesiones as $index => $sesion)
                                                                 <tr>
                                                                     @if($index == 0)
-                                                                        <!-- Columna de # sesión y Fecha sesión solo se muestran una vez por fecha -->
                                                                         <td rowspan="{{ count($sesiones) }}" style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
                                                                             {{ $loop->parent->iteration }}
                                                                         </td>
@@ -257,27 +256,19 @@
                                                                             {{ $fecha }}
                                                                         </td>
                                                                     @endif
-
-                                                                    <!-- Columna de Tema (subtema_descripcion), cambia por cada sesión -->
                                                                     <td style="word-wrap: break-word; border: 1px solid #ddd;">
                                                                         {{ $sesion->subtema_descripcion }}
                                                                     </td>
-
-                                                                    <!-- Columna de Estrategia, se muestra la misma por cada sesión del grupo -->
                                                                     @if($index == 0)
                                                                         <td rowspan="{{ count($sesiones) }}" style="word-wrap: break-word; border: 1px solid #ddd;">
                                                                             {{ $sesiones->first()->estrategias }}
                                                                         </td>
                                                                     @endif
-
-                                                                    <!-- Columna de Producto, se muestra el mismo por cada sesión del grupo -->
                                                                     @if($index == 0)
                                                                         <td rowspan="{{ count($sesiones) }}" style="word-wrap: break-word; border: 1px solid #ddd;">
                                                                             {{ $sesiones->first()->producto_descripcion }}
                                                                         </td>
                                                                     @endif
-
-                                                                    <!-- Columna de Acciones, solo un botón de eliminar por sesión -->
                                                                     @if($index == 0)
                                                                         <td rowspan="{{ count($sesiones) }}" style="border: 1px solid #ddd;">
                                                                             <form action="{{ route('plan-sec-did.destroy', $sesion->id_secuencia) }}" method="POST">
@@ -306,9 +297,6 @@
                                                                 </tr>
                                                             @endif
                                                         @endforeach
-
-
-
                                                         @if($unidad->sesiones->isEmpty())
                                                             <tr>
                                                                 <td colspan="6">No hay sesiones registradas para esta unidad.</td>
@@ -580,15 +568,14 @@
                             dangerMode: true,
                         }).then((willDelete) => {
                             if (willDelete) {
-                                // Muestra un toast antes de enviar el formulario
                                 swal({
                                     title: "Eliminando...",
                                     text: "Por favor, espera mientras se eliminan los registros.",
                                     icon: "info",
                                     buttons: false,
-                                    timer: 2000, // Puedes ajustar el tiempo
+                                    timer: 2000,
                                 }).then(() => {
-                                    document.getElementById('eliminarSistemaEvaluacionForm').submit(); // Envía el formulario
+                                    document.getElementById('eliminarSistemaEvaluacionForm').submit();
                                 });
                             } else {
                                 swal("Acción cancelada", "Los registros no han sido eliminados", "info");
@@ -596,9 +583,6 @@
                         });
                     }
                 </script>
-
-
-
     @include('planeaciones.vista_docente.modal_discapacidad')
     @include('planeaciones.vista_docente.modal_editar_discapacidad')
     @include('planeaciones.vista_docente.modal_fechas_disp')

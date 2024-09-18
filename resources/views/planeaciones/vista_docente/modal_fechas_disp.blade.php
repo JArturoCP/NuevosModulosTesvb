@@ -20,8 +20,7 @@
     foreach($fechas_evaluacion as $fechas){
         foreach($fechas as $f){
             array_push($fechas_no_disp, $f->fecha_evaluacion);
-            array_push($fechas_no_disp, $f->fecha_revision);
-            array_push($fechas_no_disp, $f->fecha_entrega);
+
         }
     }
     $array = array_diff($fechas_semestre, $fechas_no_disp);
