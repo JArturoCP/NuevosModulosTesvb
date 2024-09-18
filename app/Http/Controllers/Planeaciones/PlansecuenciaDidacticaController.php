@@ -43,34 +43,27 @@ class PlansecuenciaDidacticaController extends Controller
 
     public function store(Request $request)
     {
-        //dd($request->all());
         $id_unidad = $request->input('id_unidad');
-        $id_encabezado= $request->id_encabezado;
-        $ponderacion=$request->ponderacion;
-        $factores = $request->factores;
+        $id_encabezado = $request->input('id_encabezado');
+        $ponderaciones = $request->input('ponderacion', []);
+        $factores = $request->input('factores', []);
 
-//dd($id_encabezado);
-        foreach ($factores as $factor)
-        {
-            $valor=$ponderacion[$factor];
-            plan_sistema_evaluacion::firstOrCreate([
-                'id_factor'=>$factor,
-                'ponderacion'=>$valor,
-                'id_unidad'=>$id_unidad,
-                'id_encabezado'=>$id_encabezado,
+        plan_sistema_evaluacion::where('id_unidad', $id_unidad)
+            ->where('id_encabezado', $id_encabezado)
+            ->delete();
+
+        foreach ($factores as $factor) {
+            $valor = $ponderaciones[$factor] ?? 0;
+            plan_sistema_evaluacion::create([
+                'id_factor' => $factor,
+                'ponderacion' => $valor,
+                'id_unidad' => $id_unidad,
+                'id_encabezado' => $id_encabezado,
             ]);
-
-
         }
-        //Select s.id_factor, s.ponderacion from plan_sistema_evaluacion s,
-        //gnral_factores f where s.id_factor = f.id_factor;
-        //$sistema_eva= plan_sistema_evaluacion::getFactoresPonderacion($id_unidad,$grupo,$id_encabezado);
-        //dd($sistema_eva);
-
-
-        return redirect()->back();
-
+        return redirect()->back()->with('success', 'Datos actualizados correctamente.');
     }
+
 
 
 
@@ -98,10 +91,22 @@ class PlansecuenciaDidacticaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id_unidad, $grupo, $id_encabezado)
     {
-        //
+        $ejes = Ejes::with('factores')->get();
+        $sistema_eva = plan_sistema_evaluacion::where('id_unidad', $id_unidad)
+            ->where('id_encabezado', $id_encabezado)
+            ->get();
+
+        $ponderaciones = [];
+        foreach ($sistema_eva as $item) {
+            $ponderaciones[$item->id_factor] = $item->ponderacion;
+        }
+        return view('planeaciones.vista_docente.modal_sistema_evaluacion', compact('ejes', 'ponderaciones', 'id_unidad', 'grupo', 'id_encabezado'));
     }
+
+
+
 
     /**
      * Update the specified resource in storage.
@@ -110,10 +115,30 @@ class PlansecuenciaDidacticaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, $id_encabezado)
     {
-        //
+        $id_unidad = $request->input('id_unidad');
+        $factores = $request->input('factores', []);
+        $ponderaciones = $request->input('ponderacion', []);
+
+        plan_sistema_evaluacion::where('id_unidad', $id_unidad)
+            ->where('id_encabezado', $id_encabezado)
+            ->delete();
+
+        // Insertar los nuevos factores y ponderaciones
+        foreach ($factores as $factor) {
+            $valor = $ponderaciones[$factor];
+            plan_sistema_evaluacion::create([
+                'id_factor' => $factor,
+                'ponderacion' => $valor,
+                'id_unidad' => $id_unidad,
+                'id_encabezado' => $id_encabezado,
+            ]);
+        }
+
+        return redirect()->back()->with('success', 'Datos actualizados correctamente.');
     }
+
 
     /**
      * Remove the specified resource from storage.

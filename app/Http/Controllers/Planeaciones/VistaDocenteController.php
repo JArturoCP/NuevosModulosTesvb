@@ -225,16 +225,12 @@ class VistaDocenteController extends Controller
             ->selectRaw("COUNT(CASE WHEN v.estado_validacion = 2 THEN 1 END) AS validaciones_rechazadas")
             ->first();
 
-<<<<<<< HEAD
 
 
         //dd($result);
 
 
         $registros = plan_sistema_evaluacion::where('id_encabezado', $id_temario)->get();
-=======
-        $registros = Plan_sistema_evaluacion::where('id_encabezado', $id_temario)->get();
->>>>>>> c48d9158d0f4a1502e61997358f6469954b3188d
 
         return view('planeaciones.vista_docente.modal_planear', compact(
             'datos_materia_docente', 'vista_docente', 'datos_mat',
@@ -321,14 +317,22 @@ class VistaDocenteController extends Controller
     {
         $id_unidad = $request->input('id_unidad');
         $id_encabezado = $request->input('id_encabezado');
-<<<<<<< HEAD
 
-        plan_sistema_evaluacion::where('id_unidad', $id_unidad)
-=======
+        // Verificar si existe el registro antes de intentar eliminarlo
+        $registros = Plan_sistema_evaluacion::where('id_unidad', $id_unidad)
+            ->where('id_encabezado', $id_encabezado)
+            ->get();
+
+        if ($registros->isEmpty()) {
+            return redirect()->back()->with('error', 'No se encontraron registros para eliminar.');
+        }
+
+        // Eliminar los registros encontrados
         Plan_sistema_evaluacion::where('id_unidad', $id_unidad)
->>>>>>> c48d9158d0f4a1502e61997358f6469954b3188d
             ->where('id_encabezado', $id_encabezado)
             ->delete();
+
         return redirect()->back()->with('success', 'Registros eliminados con éxito.');
     }
+
 }

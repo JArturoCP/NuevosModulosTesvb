@@ -65,7 +65,7 @@ Route::group(['middleware' => ['web','auth']], function () {
 
 
     Route::get('/mostrar-descripcion/{id_temario}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'mostrarDescripcionDiscapacidad'])->name('mostrar.descripcion');
-    Route::resource('plan-sec-did', Planeaciones\PlanSecuenciaDidacticaController::class);
+    Route::resource('plan-sec-did', App\Http\Controllers\Planeaciones\PlansecuenciaDidacticaController::class);
     Route::resource('ejes', Planeaciones\GnralEjesController::class);
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/plan-estrategia/create', [Planeaciones\PlanEstrategiaController::class, 'create'])->name('plan-estrategias.create');
@@ -95,7 +95,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::get("crear_unidad/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'crearUnidad'])->name('creaunidad');
     Route::get('planeacion/download-pdf/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'downloadPdf'])->name('downloadPdf');
     Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');
-    Route::get('sistemaEvaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'sistemaEva'])->name('createSisEva');
+    Route::get('sistemaEvaluacion/{id_unidad}/{grupo}/{editMode?}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'sistemaEva'])->name('createSisEva');
     Route::get('analisisContexto/{id_unidad}/{grupo}',[\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'createAnalisis']);
     Route::get('fecha_evaluacion/{id_unidad}/{grupo}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'fechaEva'])->name('CreateFechaEva');
     Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');

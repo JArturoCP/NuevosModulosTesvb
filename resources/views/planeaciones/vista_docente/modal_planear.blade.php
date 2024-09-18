@@ -338,25 +338,16 @@
                                                                 <th colspan="2" style="text-align: end; margin-right: 20px">
                                                                     UNIDAD {{$unidad->numero}}</th>
                                                                 <td>
-                                                                    <form id="eliminarSistemaEvaluacionForm"
-                                                                          action="{{ route('eliminarSistemaEvaluacion') }}"
-                                                                          method="POST">
+                                                                    <form id="eliminarSistemaEvaluacionForm" action="{{ route('eliminarSistemaEvaluacion') }}" method="POST">
                                                                         @csrf
                                                                         @method('DELETE')
-                                                                        <input type="hidden" name="id_unidad"
-                                                                               value="{{ $unidad->id_unidad }}">
-                                                                        <input type="hidden" name="id_encabezado"
-                                                                               value="{{ $planEncabezado[0]->id_encabezado }}">
-                                                                        <button data-toggle="tooltip" data-placement="left"
-                                                                                title="Eliminar sistema" type="button"
-                                                                                class="btn btn-danger btn-sm"
-                                                                                style="margin-left: 10px"
-                                                                                onclick="confirmarEliminacion(event)">
+                                                                        <input type="hidden" name="id_unidad" value="{{ $unidad->id_unidad }}">
+                                                                        <input type="hidden" name="id_encabezado" value="{{ $planEncabezado[0]->id_encabezado }}">
+                                                                        <button type="button" class="btn btn-danger btn-sm" onclick="confirmarEliminacion(event)">
                                                                             <i class="fas fa-trash-alt"></i>
                                                                         </button>
-                                                                        <a data-toggle="tooltip" data-placement="bottom"
-                                                                           title="Editar evaluación" type="button"
-                                                                           href="{{ route('createSisEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo]) }}"
+                                                                        <a data-toggle="tooltip" data-placement="bottom" title="Editar evaluación" type="button"
+                                                                           href="{{ route('createSisEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, true]) }}"
                                                                            class="btn btn-sm btn-success">
                                                                             <i class="far fa-edit"></i>
                                                                         </a>
@@ -580,7 +571,7 @@
                 @endif
                 <script>
                     function confirmarEliminacion(event) {
-                        event.preventDefault(); // Previene el envío del formulario
+                        event.preventDefault();
                         swal({
                             title: "¿Estás seguro de que quieres eliminar estos registros?",
                             text: "Esta acción no se puede deshacer.",
