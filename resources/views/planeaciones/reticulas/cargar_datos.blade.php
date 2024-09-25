@@ -116,7 +116,7 @@
                                                         <td>
                                                             <a type="button" data-toggle="tooltip"
                                                                title="Editar Subtema"
-                                                               href="{{ route('plan-subtemas.edit', $tema->id_subtema) }}"
+                                                               href="{{ route('plan-subtemas.edit',$tema->id_subtema) }}"
                                                                class="btn">
                                                                 <i class="far fa-edit"></i>
                                                             </a>

@@ -110,7 +110,7 @@ class PlanSubtemaController extends Controller
     public function update(Request $request, PlanSubtema $planSubtema)
     {
         $planSubtema->update($request->all());
-        return redirect()->back()->with('success','Subtema Actualizado Correctamente');
+        return redirect()->back();
         // $planUnidad = PlanUnidade::findOrFail($planSubtema->id_unidad);
         //$plantemario = PlanTemario::findOrFail($planUnidad->id_temario);
         //$temario = new PlanTemarioController();
