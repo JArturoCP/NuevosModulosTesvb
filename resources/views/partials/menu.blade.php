@@ -91,7 +91,7 @@
                     </div>
                 @endcan
 
-                @can('Investigacion Ver Evaluacion')
+                @can('Investigacion Ver Evaluacion Protocolo')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación de <br>Protocolos</a>
                     </div>

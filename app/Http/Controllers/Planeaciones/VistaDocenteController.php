@@ -111,6 +111,14 @@ class VistaDocenteController extends Controller
                 ->where('plan_subtemas.id_unidad', $unidad->id_unidad)
                 ->get();
 
+            // Sumar horas teóricas y prácticas por unidad
+            $total_teoria = $sesiones->sum('horas_teoria');
+            $total_practica = $sesiones->sum('horas_practica');
+
+            // Agregar las horas al objeto unidad
+            $unidad->total_teoria = $total_teoria;
+            $unidad->total_practica = $total_practica;
+
             $unidad->sesiones = $sesiones;
             $unidad->fecha_evaluacion = $unidad->controlAdmin->fecha_evaluacion ?? null;
             return $unidad;
@@ -311,26 +319,6 @@ class VistaDocenteController extends Controller
     }
 
 
-    public function eliminarSistemaEvaluacion(Request $request)
-    {
-        $id_unidad = $request->input('id_unidad');
-        $id_encabezado = $request->input('id_encabezado');
 
-        // Verificar si existe el registro antes de intentar eliminarlo
-        $registros = Plan_sistema_evaluacion::where('id_unidad', $id_unidad)
-            ->where('id_encabezado', $id_encabezado)
-            ->get();
-
-        if ($registros->isEmpty()) {
-            return redirect()->back()->with('error', 'No se encontraron registros para eliminar.');
-        }
-
-        // Eliminar los registros encontrados
-        Plan_sistema_evaluacion::where('id_unidad', $id_unidad)
-            ->where('id_encabezado', $id_encabezado)
-            ->delete();
-
-        return redirect()->back()->with('success', 'Registros eliminados con éxito.');
-    }
 
 }

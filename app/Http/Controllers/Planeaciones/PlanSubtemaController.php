@@ -110,7 +110,7 @@ class PlanSubtemaController extends Controller
     public function update(Request $request, PlanSubtema $planSubtema)
     {
         $planSubtema->update($request->all());
-        return redirect()->back();
+        return redirect()->back()->with('success','Subtema Actualizado Correctamente');
         // $planUnidad = PlanUnidade::findOrFail($planSubtema->id_unidad);
         //$plantemario = PlanTemario::findOrFail($planUnidad->id_temario);
         //$temario = new PlanTemarioController();
@@ -126,7 +126,7 @@ class PlanSubtemaController extends Controller
     public function destroy($id)
     {
         $planSubtema = PlanSubtema::find($id)->delete();
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Subtema Eliminado Correctamente');
     }
 
     public function createSubtema($id_unidad){
