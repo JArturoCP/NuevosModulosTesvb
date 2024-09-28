@@ -3,11 +3,15 @@
 namespace App\Http\Controllers\Planeaciones;
 
 use App\Http\Controllers\Controller;
+use App\Models\Planeaciones\Plan_ejes;
 use App\Models\Planeaciones\plan_sistema_evaluacion;
+use App\Models\Planeaciones\PlanEncabezado;
 use App\Models\Planeaciones\PlanEstraSesion;
 use App\Models\Planeaciones\PlanProdSesion;
 use App\Models\Planeaciones\PlanSecuenciaDidactica;
 use App\Models\Planeaciones\PlanSubSesion;
+use App\Models\Planeaciones\PlanUnidade;
+
 use DB;
 use Illuminate\Http\Request;
 
@@ -29,10 +33,21 @@ class PlansecuenciaDidacticaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create($id_unidad, $grupo)
     {
-        //
+        // Mostrar el modal para crear un nuevo sistema de evaluación
+        session()->put('show_modal', true);
+        session()->put('id_unidad', $id_unidad);
+        session()->put('grupo', $grupo);
+
+        // Obtener la unidad relacionada
+        $unidad = PlanUnidade::findOrFail($id_unidad);
+
+
+        // Retornar la vista para crear el sistema de evaluación (sin datos cargados)
+        return redirect()->back();
     }
+
 
     /**
      * Store a newly created resource in storage.
@@ -43,33 +58,35 @@ class PlansecuenciaDidacticaController extends Controller
 
     public function store(Request $request)
     {
+        // Obtener datos del request
         $id_unidad = $request->input('id_unidad');
         $id_encabezado = $request->input('id_encabezado');
-        $ponderaciones = $request->input('ponderacion', []);
+        $ponderacion = $request->input('ponderacion');
         $factores = $request->input('factores', []);
 
+        // Eliminar todos los registros anteriores para el encabezado
         plan_sistema_evaluacion::where('id_unidad', $id_unidad)
             ->where('id_encabezado', $id_encabezado)
             ->delete();
 
+        // Iterar sobre los factores seleccionados y crear nuevos registros
         foreach ($factores as $factor) {
-            $valor = $ponderaciones[$factor] ?? 0;
+            $valor = $ponderacion[$factor] ?? 0; // Obtener la ponderación o usar 0 si no está definida
+
             plan_sistema_evaluacion::create([
                 'id_factor' => $factor,
-                'ponderacion' => $valor,
                 'id_unidad' => $id_unidad,
                 'id_encabezado' => $id_encabezado,
+                'ponderacion' => $valor,
             ]);
         }
-        return redirect()->back()->with('success', 'Datos actualizados correctamente.');
+
+        // Limpiar los criterios guardados de la sesión después de guardar
+        session()->forget('criterios_guardados');
+
+        // Redirigir o devolver una respuesta exitosa
+        return redirect()->back()->with('success', 'Criterios guardados correctamente.');
     }
-
-
-
-
-
-
-
 
 
 
@@ -93,18 +110,18 @@ class PlansecuenciaDidacticaController extends Controller
      */
     public function edit($id_unidad, $grupo, $id_encabezado)
     {
-        $ejes = Ejes::with('factores')->get();
-        $sistema_eva = plan_sistema_evaluacion::where('id_unidad', $id_unidad)
+        session()->put('show_modal', true);
+
+        $planEncabezado = PlanEncabezado::findOrFail($id_encabezado);
+        $ejes = Plan_ejes::all();
+
+        // Obtener criterios guardados para el encabezado
+        $criterios_guardados = plan_sistema_evaluacion::where('id_unidad', $id_unidad)
             ->where('id_encabezado', $id_encabezado)
             ->get();
 
-        $ponderaciones = [];
-        foreach ($sistema_eva as $item) {
-            $ponderaciones[$item->id_factor] = $item->ponderacion;
-        }
-        return view('planeaciones.vista_docente.modal_sistema_evaluacion', compact('ejes', 'ponderaciones', 'id_unidad', 'grupo', 'id_encabezado'));
+        return redirect()->back()->with(compact('planEncabezado', 'id_unidad', 'grupo', 'criterios_guardados', 'ejes'));
     }
-
 
 
 
@@ -115,29 +132,45 @@ class PlansecuenciaDidacticaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id_encabezado)
+    public function update(Request $request)
     {
-        $id_unidad = $request->input('id_unidad');
-        $factores = $request->input('factores', []);
-        $ponderaciones = $request->input('ponderacion', []);
+        // Validar los datos si es necesario
+        $request->validate([
+            'id_unidad' => 'required|integer',
+            'id_encabezado' => 'required|integer',
+            'factores' => 'required|array',
+            'ponderaciones' => 'required|array',
+        ]);
 
+        // Obtener los datos del request
+        $id_unidad = $request->input('id_unidad');
+        $id_encabezado = $request->input('id_encabezado');
+        $factores = $request->input('factores', []);
+        $ponderaciones = $request->input('ponderaciones', []);
+
+        // Eliminar los criterios previos para esa unidad y encabezado
         plan_sistema_evaluacion::where('id_unidad', $id_unidad)
             ->where('id_encabezado', $id_encabezado)
             ->delete();
 
-        // Insertar los nuevos factores y ponderaciones
+        // Guardar los nuevos criterios junto con las ponderaciones
         foreach ($factores as $factor) {
-            $valor = $ponderaciones[$factor];
+            $ponderacion = $ponderaciones[$factor] ?? 0; // Obtener la ponderación para el factor actual
             plan_sistema_evaluacion::create([
                 'id_factor' => $factor,
-                'ponderacion' => $valor,
                 'id_unidad' => $id_unidad,
                 'id_encabezado' => $id_encabezado,
+                'ponderacion' => $ponderacion,
             ]);
         }
 
-        return redirect()->back()->with('success', 'Datos actualizados correctamente.');
+        return redirect()->back()->with('success', 'Criterios actualizados correctamente.');
     }
+
+
+
+
+
 
 
     /**
@@ -146,15 +179,46 @@ class PlansecuenciaDidacticaController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Request $request)
     {
-        $secuencia = PlanSecuenciaDidactica::find($id)->delete();
+        $id_unidad = $request->input('id_unidad');
+        $id_encabezado = $request->input('id_encabezado');
+
+        // Verificar si existe el registro antes de intentar eliminarlo
+        $registros = Plan_sistema_evaluacion::where('id_unidad', $id_unidad)
+            ->where('id_encabezado', $id_encabezado)
+            ->get();
+
+        if ($registros->isEmpty()) {
+            return redirect()->back()->with('error', 'No se encontraron registros para eliminar.');
+        }
+
+        Plan_sistema_evaluacion::where('id_unidad', $id_unidad)
+            ->where('id_encabezado', $id_encabezado)
+            ->delete();
+
+        return redirect()->back()->with('success', 'Registros eliminados con éxito.');
+
+    }
+
+    public function destroySesion($id)
+    {
+        // Eliminar la secuencia didáctica
+        $secuencia = PlanSecuenciaDidactica::find($id);
+
+        if (!$secuencia) {
+            return redirect()->back()->with('error', 'No se encontró la secuencia para eliminar.');
+        }
+
+        $secuencia->delete();
+
+        // Eliminar las relaciones asociadas
         $prodSes = PlanProdSesion::where('id_secuencia', $id)->delete();
         $estraSes = PlanEstraSesion::where('id_secuencia', $id)->delete();
         $subSes = PlanSubSesion::where('id_secuencia', $id)->delete();
-        //return compact(['prodSes', 'estraSes', 'subSes']);
-        $sistema_eva = plan_sistema_evaluacion::where('id_sistema_evaluacion', $id)->delete();
 
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Sesión eliminada correctamente.');
     }
+
+
 }

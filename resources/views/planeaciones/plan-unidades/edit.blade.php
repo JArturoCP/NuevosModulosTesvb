@@ -1,5 +1,8 @@
 @if(session("editUnidad"))
-    @php $planUnidade=session()->get("dataUnidad") @endphp
+    @php
+        $planUnidade=session()->get("dataUnidad");
+        $show_modal = session()->get("show_modal", false);
+    @endphp
     <div class="modal fade" id="open_modal_edit_unidad" role="dialog">
         <div class="modal-dialog">
             <!-- Modal content-->
@@ -63,8 +66,8 @@
     @push("scripts")
 
         <script type="text/javascript">
-            $(document).ready(function (){
-                $("#open_modal_edit_unidad").modal()
+            $(document).ready(function () {
+                $("#open_modal_edit_unidad").modal('show');
             })
         </script>
     @endpush

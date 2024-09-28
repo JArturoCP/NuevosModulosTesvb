@@ -44,10 +44,10 @@ class InvComiteController extends Controller
         $this->middleware('permission:Investigacion Borrar Comite', ['only' => ['destroy']]);
 
         // Middleware para permisos relacionados con la Evaluación
-        $this->middleware('permission:Investigacion Ver Evaluacion Protocolo|Investigacion Crear Evaluacion Protocolo|Investigacion Editar Evaluacion Protocolo|Investigacion Borrar Evaluacion Protocolo', ['only' => ['evaluacionProtocolo']]);
+        /*$this->middleware('permission:Investigacion Ver Evaluacion Protocolo|Investigacion Crear Evaluacion Protocolo|Investigacion Editar Evaluacion Protocolo|Investigacion Borrar Evaluacion Protocolo', ['only' => ['evaluacionProtocolo']]);
         $this->middleware('permission:Investigacion Crear Evaluacion Protocolo', ['only' => ['evaluacionProtocolo']]);
         $this->middleware('permission:Investigacion Editar Evaluacion Protocolo', ['only' => ['evaluacionProtocolo']]);
-        $this->middleware('permission:Investigacion Borrar Evaluacion Protocolo', ['only' => ['evaluacionProtocolo']]);
+        $this->middleware('permission:Investigacion Borrar Evaluacion Protocolo', ['only' => ['evaluacionProtocolo']]);*/
     }
 
     public function index()

@@ -18,7 +18,14 @@
     <label>{{$vista_docente[0]->nombre}}</label>
     {{$vista_docente[0]->periodo}}
 </span>
+
     <div class="w3-card-4 " style="max-width: 100rem;">
+        <nav aria-label="breadcrumb" style="margin-top: 20px;">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/vista_docentes">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Planear</li>
+            </ol>
+        </nav>
         <header class="w3-container" style="background-color: #1a386a">
             <h1 style="color:white;font-size: 1.75rem;">PLANEACION DE {{$datos_materia_docente[0]->materia}}</h1>
         </header>
@@ -85,6 +92,49 @@
                                 <td>{{ $result->estudiantes_mujeres }}</td>
                             </tr>
                             <tr>
+                                <th scope="row">
+                                    <div>
+                                        <span>Índices de aprovechamiento de asignaturas por grupo, del periodo anterior o puntaje del examen de ingreso: Índice de Aprovechamiento</span>
+                                        <div class="btn-group btn-group-sm mt-2" role="group">
+                                            @if(!$indice)
+                                                <button type="button" class="btn btn-success" data-toggle="modal" data-target="#modal_indices">
+                                                    <i class="fas fa-plus-circle" data-toggle="tooltip" title="Agregar Índice"></i>
+                                                </button>
+                                            @else
+                                                <button type="button" class="btn btn-success" data-toggle="modal" data-target="#modalEditarIndice">
+                                                    <i class="far fa-edit" data-toggle="tooltip" title="Editar Índice"></i>
+                                                </button>
+                                                <form action="{{ route('eliminar.indice', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="POST"
+                                                      onsubmit="confirm" style="display:inline-block;">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn" data-toggle="tooltip" title="Eliminar Índice"
+                                                            onclick="confirmDeletion(event)">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+
+                                            @endif
+                                        </div>
+                                    </div>
+                                </th>
+                                    <td colspan="8">
+                                        @if($indice)
+                                            <ul>
+                                                @php
+                                                    // Separar las líneas de texto del índice y mostrarlas
+                                                    $lines = explode("\n", $indice->desc_indice);
+                                                @endphp
+                                                @foreach($lines as $line)
+                                                    <li>{!! nl2br(e($line)) !!}</li>
+                                                @endforeach
+                                            </ul>
+                                        @else
+                                            Sin registros
+                                        @endif
+                                    </td>
+                            </tr>
+                            <tr>
                                 <th scope="row">Numero de Estudiantes en curso de repetición</th>
                                 <td colspan="4">{{ $result->estudiantes_repeticion }}</td>
                                 <th scope="row">Numero de estudiantes en curso especial</th>
@@ -98,15 +148,21 @@
                                         <span>Tipo de Discapacidad</span>
                                         <div class="btn-group btn-group-sm mt-2" role="group">
                                             @if(!$descripcion)
-                                                <button type="button" class="btn btn-success" title="Escribir"
-                                                        data-toggle="modal" data-target="#myModalD">
-                                                    <i class="fas fa-pencil-alt"></i>
+                                                <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#myModalD">
+                                                    <i class="fas fa-plus-circle" data-toggle="tooltip" title="Añadir Discapacidad"></i>
                                                 </button>
                                             @else
-                                                <button type="button" class="btn btn-success" title="Editar"
-                                                        data-toggle="modal" data-target="#modalEditarDescripcion">
-                                                    <i class="fas fa-pencil-alt"></i>
+                                                <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modalEditarDescripcion">
+                                                    <i class="far fa-edit" data-toggle="tooltip" title="Editar Discapacidad"></i>
                                                 </button>
+                                                <form action="{{ route('eliminar.descripcion', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="POST" style="display:inline;">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn" data-toggle="tooltip" title="Eliminar Discapacidad"
+                                                            onclick="confirmDeletion(event)">
+                                                        <i class="far fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
                                             @endif
                                         </div>
                                     </div>
@@ -127,19 +183,28 @@
                                 </td>
 
                             </tr>
+
                             <tr>
-                                <th colspan="2">Resultados y análisis de la evaluación diagnóstica:</th>
+                                <th scope="row">Resultados y análisis de la evaluación diagnóstica:</th>
                                 <td colspan="8">
                                     @if ($descripciondiagnostico)
                                         {{$descripciondiagnostico->descripcion}}
                                         <button type="button" class="btn btn-sm btn-success" title="Editar"
                                                 data-toggle="modal" data-target="#modalEditarDiagnostico">
-                                            <i class="far fa-edit"></i>
+                                            <i class="fas fa-edit"></i>
                                         </button>
+                                        <form action="{{ route('eliminar.diagnostico', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="POST"
+                                              onclick="confirmDeletion(event)" style="display:inline-block;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn" title="Eliminar">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </form>
                                     @else
-                                        <button type="button" class="btn btn-success" title="Guardar" data-toggle="modal"
+                                        <button type="button" class="btn btn-sm btn-success" title="Guardar" data-toggle="modal"
                                                 data-target="#modalGuardarDiagnostico">
-                                            <i class="fas fa-plus"></i> Registrar Descripción
+                                            <i class="fas fa-plus-circle" data-toggle="tooltip" title="Registrar Descripcion"></i>
                                         </button>
                                     @endif
                                 </td>
@@ -170,21 +235,12 @@
                                                         <table class="table">
                                                             <thead>
                                                             <tr>
-                                                                @if (isset($totales[$unidad->numero]))
-                                                                    <th>
-                                                                        hrs Practicas: {{$totales[$unidad->numero]['total_p']}}
-                                                                    </th>
-                                                                    <th>
-                                                                        hrs Teoricas: {{$totales[$unidad->numero]['total_t']}}
-                                                                    </th>
-                                                                @else
-                                                                    <th>
-                                                                        hrs Practicas: 0
-                                                                    </th>
-                                                                    <th>
-                                                                        hrs Teoricas: 0
-                                                                    </th>
-                                                                @endif
+                                                                <th>
+                                                                    Hrs Prácticas: {{$unidad->total_practica ?? 0}}
+                                                                </th>
+                                                                <th>
+                                                                    Hrs Teóricas: {{$unidad->total_teoria ?? 0}}
+                                                                </th>
                                                             </tr>
                                                             <tr>
                                                                 <th style="text-align: right;">
@@ -192,9 +248,9 @@
                                                                        title="Agregar sesión"
                                                                        href="{{ route('editPlaneacion', [$datos_materia_docente[0]->id_temario, $unidad->id_unidad, $datos_materia_docente[0]->grupo]) }}"
                                                                        class="btn btn-info btn-icon-split">
-                                        <span class="icon text-white-50">
-                                            <i class="fas fa-plus-circle"></i>
-                                        </span>
+                                                                        <span class="icon text-white-50">
+                                                                              <i class="fas fa-plus-circle"></i>
+                                                                        </span>
                                                                         <span class="text">Agregar sesión</span>
                                                                     </a>
                                                                 </th>
@@ -204,9 +260,9 @@
                                                                             <a type="button" data-toggle="tooltip"
                                                                                href="{{ route('CreateFechaEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo]) }}"
                                                                                class="btn btn-info btn-icon-split">
-                                                <span class="icon text-white-50">
-                                                    <i class="fas fa-plus-circle"></i>
-                                                </span>
+                                                                                <span class="icon text-white-50">
+                                                                                    <i class="fas fa-plus-circle"></i>
+                                                                                </span>
                                                                                 <span class="text">Agregar evaluación</span>
                                                                             </a>
                                                                         </div>
@@ -216,9 +272,9 @@
                                                                                 <a type="button" data-toggle="tooltip"
                                                                                    href="{{ route('ControlAdmin.edit', $f->id_control_admin) }}"
                                                                                    class="btn btn-info btn-icon-split">
-                                                    <span class="icon text-white-50">
-                                                        <i class="fas fa-plus-circle"></i>
-                                                    </span>
+                                                                                    <span class="icon text-white-50">
+                                                                                       <i class="fas fa-plus-circle"></i>
+                                                                                    </span>
                                                                                     <span class="text">Editar evaluación</span>
                                                                                 </a>
                                                                             </div>
@@ -271,13 +327,14 @@
                                                                     @endif
                                                                     @if($index == 0)
                                                                         <td rowspan="{{ count($sesiones) }}" style="border: 1px solid #ddd;">
-                                                                            <form action="{{ route('plan-sec-did.destroy', $sesion->id_secuencia) }}" method="POST">
+                                                                            <form action="{{ route('eliminar-sesion', $sesion->id_secuencia) }}" method="POST">
                                                                                 @csrf
                                                                                 @method('DELETE')
-                                                                                <button type="submit" data-toggle="tooltip" title="Eliminar Sesión" class="btn" onclick="return confirm('¿Desea eliminarlo?')">
+                                                                                <button type="submit" data-toggle="tooltip" title="Eliminar Sesión" class="btn" onclick="confirmDeletion(event)">
                                                                                     <i class="fas fa-trash"></i>
                                                                                 </button>
                                                                             </form>
+
                                                                         </td>
                                                                     @endif
                                                                 </tr>
@@ -326,16 +383,22 @@
                                                                 <th colspan="2" style="text-align: end; margin-right: 20px">
                                                                     UNIDAD {{$unidad->numero}}</th>
                                                                 <td>
-                                                                    <form id="eliminarSistemaEvaluacionForm" action="{{ route('eliminarSistemaEvaluacion') }}" method="POST">
+                                                                    <form id="eliminarSistemaEvaluacionForm"
+                                                                          action="{{ route('eliminarSistemaEvaluacion') }}"
+                                                                          method="POST" style="display: inline;">
                                                                         @csrf
                                                                         @method('DELETE')
                                                                         <input type="hidden" name="id_unidad" value="{{ $unidad->id_unidad }}">
                                                                         <input type="hidden" name="id_encabezado" value="{{ $planEncabezado[0]->id_encabezado }}">
-                                                                        <button type="button" class="btn btn-danger btn-sm" onclick="confirmarEliminacion(event)">
+                                                                        <button data-toggle="tooltip" data-placement="left"
+                                                                                title="Eliminar sistema" type="button"
+                                                                                class="btn btn-danger btn-sm"
+                                                                                style="margin-left: 10px"
+                                                                                onclick="confirmDeletion(event)">
                                                                             <i class="fas fa-trash-alt"></i>
                                                                         </button>
-                                                                        <a data-toggle="tooltip" data-placement="bottom" title="Editar evaluación" type="button"
-                                                                           href="{{ route('createSisEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, true]) }}"
+                                                                        <a data-toggle="tooltip" data-target="modalcriteriosedit" data-placement="bottom" title="Editar evaluación"
+                                                                           href="{{ route('plan-sec-did.edit', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, $planEncabezado[0]->id_encabezado]) }}"
                                                                            class="btn btn-sm btn-success">
                                                                             <i class="far fa-edit"></i>
                                                                         </a>
@@ -395,19 +458,19 @@
                                                     @endif
                                                 </div>
                                                 <div style="text-align: center; padding: 10px;">
-                                                    @if($total==0)
+                                                    @if($total == 0)
                                                         <div style="display: inline-block; margin-right: 10px;">
-                                                            <a type="button" data-toggle="tooltip"
+                                                            <a type="button" data-toggle="tooltip" data-target="criterios"
                                                                href="{{ route('createSisEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo]) }}"
                                                                class="btn btn-info btn-icon-split">
-                                                            <span class="icon text-white-50">
-                                                                <i class="fas fa-plus-circle"></i>
-                                                            </span>
+                                                                <span class="icon text-white-50">
+                                                                    <i class="fas fa-plus-circle"></i>
+                                                                </span>
                                                                 <span class="text">Agregar criterios de evaluación</span>
                                                             </a>
                                                         </div>
                                                     @endif
-                                                    @if(!(isset($pp[$unidad->id_unidad]) && count($pp) > 0))
+                                                @if(!(isset($pp[$unidad->id_unidad]) && count($pp) > 0))
                                                         <div style="display: inline-block;">
                                                             <a type="button" data-toggle="tooltip"
                                                                href="{{ route('ProyectoPractica.create').'/?unidad='.$unidad->id_unidad . '&grupo='.$datos_materia_docente[0]->grupo }}"
@@ -469,7 +532,8 @@
                                                                     @method('delete')
                                                                     <button data-toggle="tooltip" data-placement="left"
                                                                             title="Eliminar proyecto/practica" type="submit"
-                                                                            class="btn btn-danger btn-sm">
+                                                                            class="btn btn-danger btn-sm"
+                                                                            onclick="confirmDeletion(event)">
                                                                         <i class="fas fa-trash-alt"></i>
                                                                     </button>
                                                                 </form>
@@ -557,40 +621,43 @@
                     </div>
                 </div>
                 @endif
+                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
                 <script>
-                    function confirmarEliminacion(event) {
-                        event.preventDefault();
-                        swal({
-                            title: "¿Estás seguro de que quieres eliminar estos registros?",
-                            text: "Esta acción no se puede deshacer.",
-                            icon: "warning",
-                            buttons: ["Cancelar", "Eliminar"],
-                            dangerMode: true,
-                        }).then((willDelete) => {
-                            if (willDelete) {
-                                swal({
-                                    title: "Eliminando...",
-                                    text: "Por favor, espera mientras se eliminan los registros.",
-                                    icon: "info",
-                                    buttons: false,
-                                    timer: 2000,
-                                }).then(() => {
-                                    document.getElementById('eliminarSistemaEvaluacionForm').submit();
-                                });
-                            } else {
-                                swal("Acción cancelada", "Los registros no han sido eliminados", "info");
+                    function confirmDeletion(event) {
+                        event.preventDefault(); // Evita que el botón realice su acción predeterminada
+                        const form = event.target.closest('form'); // Obtiene el formulario más cercano
+                        const url = form.action; // Obtiene la URL del formulario
+
+                        Swal.fire({
+                            title: '¿Estás seguro?',
+                            text: "No podrás revertir esto!",
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'Sí, eliminarlo!',
+                            cancelButtonText: 'Cancelar'
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                // Enviar el formulario existente
+                                form.submit();
                             }
                         });
                     }
                 </script>
+
     @include('planeaciones.vista_docente.modal_discapacidad')
     @include('planeaciones.vista_docente.modal_editar_discapacidad')
     @include('planeaciones.vista_docente.modal_fechas_disp')
     @include('planeaciones.vista_docente.modal_sistema_evaluacion')
+    @include('planeaciones.vista_docente.modal_edit_sistemaeva')
     @include('planeaciones.vista_docente.modal_fechas_eva')
     @include('planeaciones.vista_docente.modal_proyecto_practica')
     @include('planeaciones.vista_docente.modal_edit_fechas_eva')
     @include('planeaciones.vista_docente.modal_guardar_diagnostico')
     @include('planeaciones.vista_docente.modal_editar_diagnostico')
     @include('planeaciones.vista_docente.editproyectopractica')
+    @include('planeaciones.vista_docente.modal_indices')
+    @include('planeaciones.vista_docente.modal_editar_indices')
+
 @endsection

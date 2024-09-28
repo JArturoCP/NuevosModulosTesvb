@@ -1,14 +1,11 @@
 @extends('layouts.template')
-
 @section('template_title')
     Temario
 @endsection
-
 @php
     $id = session()->get("id");
     $unidad_abierta = session()->get('unidad_abierta');
 @endphp
-
 @section('content')
     <section class="content container-fluid">
         <header class="w3-container" style="background-color: #1a386a">
@@ -16,7 +13,6 @@
                 <h1 style="color:white;font-size: 1.75rem;">Temario</h1>
             </div>
         </header>
-        <!-- Mensajes de éxito y error -->
         @if ($message = Session::get('success'))
             <div class="alert alert-success">
                 <p>{{ $message }}</p>
@@ -27,7 +23,6 @@
                 <p>{{ $message }}</p>
             </div>
         @endif
-
         <table class="table table-bordered">
             <tr>
                 <th scope="col">Programa</th>
@@ -116,7 +111,6 @@
             </tr>
             </tbody>
         </table>
-
         <div class="accordion" id="accordionExample">
             @foreach($unidades as $key => $subtema)
                 <div class="accordion-item">
@@ -128,18 +122,18 @@
                                 Unidad {{$subtema[0]->numero}}: "{{$subtema[0]->nombre}}"
                             </button>
                             <a style="float:right;" data-toggle="tooltip" title="Modificar Unidad" type="button"
-                               href="{{ route('plan-unidades.edit', $subtema[0]->id_unidad) }}" class="btn edit-unidad-btn">
+                               href="{{ route('plan-unidades.edit', $subtema[0]->id_unidad) }}"
+                               class="btn">
                                 <i class="far fa-edit"></i>
                             </a>
-
                             <form style="float:right;" action="{{ route('plan-unidades.destroy', $subtema[0]->id_unidad) }}"
                                   method="POST">
                                 @csrf
                                 @method('DELETE')
-                                <button style="float: right;" type="submit" data-toggle="tooltip"
+                                <button style="float: right;" type="button" data-toggle="tooltip"
                                         title="Eliminar Unidad"
                                         class="btn"
-                                        onclick="return confirm('¿Desea eliminar la unidad?')">
+                                        onclick="confirmDeletion(event)">
                                     <i class="fas fa-trash"></i>
                                 </button>
                             </form>
@@ -186,7 +180,7 @@
                                                     <button style="float: right;" type="submit" data-toggle="tooltip"
                                                             title="Eliminar Subtema"
                                                             class="btn"
-                                                            onclick="return confirm('¿Desea eliminar {{$tema->descripcion}}?')">
+                                                            onclick="confirmDeletion(event)">
                                                         <i class="fas fa-trash"></i>
                                                     </button>
                                                 </form>
@@ -202,8 +196,30 @@
             @endforeach
         </div>
     </section>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        function confirmDeletion(event) {
+            event.preventDefault(); // Evita que el botón realice su acción predeterminada
+            const form = event.target.closest('form'); // Obtiene el formulario más cercano
+            const url = form.action; // Obtiene la URL del formulario
 
-    <!-- Inclusión de modales -->
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "No podrás revertir esto!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Sí, eliminarlo!',
+                cancelButtonText: 'Cancelar'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    // Enviar el formulario existente
+                    form.submit();
+                }
+            });
+        }
+    </script>
     @include('planeaciones.editar_datos.modificar_referencias')
     @include('planeaciones.editar_datos.modificar_competencia')
     @include("planeaciones.crear_datos.carga_pdf")
@@ -213,11 +229,10 @@
     @include("planeaciones.plan-unidades.edit")
     @include("planeaciones.crear_datos.ver-pdf")
     @include("planeaciones.crear_datos.crear_subtema")
-
     @section('scripts')
         <script type="text/javascript">
-
-            document.addEventListener('DOMContentLoaded', function () {
+            document.addEventListener('DOMContentLoaded', function ()
+            {
                 @if(session()->has('crear_unidad'))
                 $('#modal_create_unidad').modal('show');
                 @endif
@@ -260,30 +275,5 @@
                     });
                 });
             });
-            $(document).ready(function(){
-                // Capturar el clic del botón
-                $('.edit-unidad-btn').on('click', function(event) {
-                    event.preventDefault();
-                    var url = $(this).attr('href');
-
-                    // Realizar la solicitud AJAX
-                    $.ajax({
-                        url: url,
-                        type: 'GET',
-                        success: function(response) {
-                            // Rellenar los campos del modal con los datos recibidos
-                            $('#open_modal_edit_unidad input[name="numero"]').val(response.data.numero);
-                            $('#open_modal_edit_unidad input[name="nombre"]').val(response.data.nombre);
-                            $('#open_modal_edit_unidad input[name="competencia"]').val(response.data.competencia);
-                            $('#open_modal_edit_unidad').modal('show');
-                        },
-                        error: function() {
-                            alert('Error al cargar los datos de la unidad.');
-                        }
-                    });
-                });
-            });
-        </script>
-
     @endsection
 @endsection

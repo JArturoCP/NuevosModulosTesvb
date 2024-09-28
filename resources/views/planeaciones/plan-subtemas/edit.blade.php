@@ -36,9 +36,9 @@
                     <div class="modal-footer">
                         <button type="submit" class="btn btn-primary">Guardar</button>
                         <button type="button" class="btn btn-secondary" data-dismiss="modal"
-                        data-toggle="collapse"
-                        data-target="#collapse{{$planSubtema->id_unidad}}" aria-expanded="true"
-                        aria-controls="collapseOne"
+                                data-toggle="collapse"
+                                data-target="#collapse{{$planSubtema->id_unidad}}" aria-expanded="true"
+                                aria-controls="collapseOne"
                         >Cerrar</button>
                     </div>
                 </div>
@@ -49,7 +49,7 @@
         <script type="text/javascript">
             $(document).ready(function (){
 
-                    $("#open_modal_edit").modal('show');
+                $("#open_modal_edit").modal('show');
 
             });
         </script>

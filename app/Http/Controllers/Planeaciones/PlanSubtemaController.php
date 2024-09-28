@@ -126,7 +126,7 @@ class PlanSubtemaController extends Controller
     public function destroy($id)
     {
         $planSubtema = PlanSubtema::find($id)->delete();
-        return redirect()->back();
+        return redirect()->back()->with('success', 'Subtema Eliminado Correctamente');
     }
 
     public function createSubtema($id_unidad){
