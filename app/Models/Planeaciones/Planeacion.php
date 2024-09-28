@@ -50,14 +50,12 @@ class Planeacion extends Model
     {
         $grupo = substr($grupo, 2, 1);
 
-        // Obtener fechas del periodo
         $Fecha_periodo = GnralPeriodo::select('fecha_inicio', 'fecha_termino')
             ->where('id_periodo', session('id_periodo'))
             ->first();
         $fechaInicioDB = $Fecha_periodo->fecha_inicio;
         $fechaTerminoDB = $Fecha_periodo->fecha_termino;
 
-        // Obtener fechas de pase de calificaciones
         $fechas_calificaciones = Plan_Pase_Cal::select('f_inicio', 'f_final')
             ->where('id_periodo', session('id_periodo'))
             ->first();
@@ -329,9 +327,13 @@ class Planeacion extends Model
                 "plan_sistema_evaluacion.id_encabezado",
                 "plan_sistema_evaluacion.ponderacion")
             ->where("plan_unidades.id_temario", $id_temario)
-            ->get()->groupBy('id_unidad');
+            ->get();
+
         return $tabla;
+
     }
+
+
 
     protected function fecha_eva($id_temario, $grupo){
         $tabla = PlanControlAdmin::join("plan_unidades", "plan_unidades.id_unidad", "plan_control_admins.id_unidad")
@@ -360,4 +362,122 @@ class Planeacion extends Model
             ->get()->groupBy('id_unidad');
         return $tabla;
     }
+
+    protected function sesiones_planeadas($id_temario,$grupo)
+    {
+        $planEncabezado = PlanEncabezado::firstOrCreate([
+            'id_carrera' => session('id_carrera'),
+            'id_periodo' => session('id_periodo'),
+            'id_temario' => $id_temario,
+            'grupo' => $grupo,
+            'id_personal' =>  session('id_docente')
+        ]);
+        $temario = PlanTemario::findOrFail($id_temario);
+        $periodo = session('id_periodo');
+        $unidades = PlanUnidade::where('id_temario', $id_temario)
+            ->get();
+        $id_materia = $temario->id_materia;
+        $plan_encabezado = $planEncabezado->id_encabezado;
+
+        $unidades->map(function ($unidad) use ($id_temario, $grupo, $plan_encabezado) {
+            $unidad->load('controlAdmin');
+            $sesiones = PlanSecuenciaDidactica::select(
+                'plan_secuencia_didacticas.fecha_sesion',
+                'plan_subtemas.descripcion as subtema_descripcion',
+                'plan_estrategias.estrategias',
+                'plan_productos.descripcion as producto_descripcion',
+                'plan_secuencia_didacticas.horas_teoria',
+                'plan_secuencia_didacticas.horas_practica',
+                'plan_secuencia_didacticas.id_secuencia'
+            )
+                ->join('plan_encabezado', 'plan_secuencia_didacticas.id_encabezado', '=', 'plan_encabezado.id_encabezado')
+                ->join('plan_temarios', 'plan_encabezado.id_temario', '=', 'plan_temarios.id_temario')
+                ->join('plan_sub_sesion', 'plan_sub_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+                ->join('plan_subtemas', 'plan_sub_sesion.id_subtema', '=', 'plan_subtemas.id_subtema')
+                ->join('plan_estra_sesion', 'plan_estra_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+                ->join('plan_estrategias', 'plan_estra_sesion.id_estrategia', '=', 'plan_estrategias.id_estrategia')
+                ->join('plan_prod_sesion', 'plan_prod_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+                ->join('plan_productos', 'plan_prod_sesion.id_productos', '=', 'plan_productos.id_producto')
+                ->join('gnral_materias', 'plan_temarios.id_materia', '=', 'gnral_materias.id_materia')
+                ->join('plan_unidades', 'plan_unidades.id_unidad', '=', 'plan_subtemas.id_unidad')
+                ->where('plan_encabezado.id_encabezado', $plan_encabezado)
+                ->where('plan_subtemas.id_unidad', $unidad->id_unidad)
+                ->get();
+
+            $unidad->sesiones = $sesiones;
+            $unidad->fecha_evaluacion = $unidad->controlAdmin->fecha_evaluacion ?? null;
+            return $unidad;
+        });
+    }
+
+    public static function obtenerEstadisticas($periodo, $temario, $grupo)
+    {
+
+        return DB::table('eva_carga_academica AS e')
+            ->join('gnral_alumnos AS a', 'e.id_alumno', '=', 'a.id_alumno')
+            ->leftJoin('eva_validacion_de_cargas AS v', function($join) {
+                $join->on('e.id_alumno', '=', 'v.id_alumno')
+                    ->on('e.id_periodo', '=', 'v.id_periodo');
+            })
+            ->where('e.id_periodo', $periodo)
+            ->where('e.id_status_materia', 1)
+            ->where('e.id_materia', $temario->id_materia)
+            ->where('e.grupo', $grupo)
+            ->whereNotExists(function($query) {
+                $query->select(DB::raw(1))
+                    ->from('eva_validacion_de_cargas AS v')
+                    ->whereColumn('v.id_alumno', 'e.id_alumno')
+                    ->whereColumn('v.id_periodo', 'e.id_periodo')
+                    ->where('v.estado_validacion', 8); // Excluir Duales
+            })
+            ->selectRaw('COUNT(*) AS total_alumnos')
+            ->selectRaw("COUNT(CASE WHEN a.genero = 'M' THEN 1 END) AS estudiantes_hombres")
+            ->selectRaw("COUNT(CASE WHEN a.genero = 'F' THEN 1 END) AS estudiantes_mujeres")
+            ->selectRaw("COUNT(CASE WHEN e.id_tipo_curso = 2 THEN 1 END) AS estudiantes_repeticion")
+            ->selectRaw("COUNT(CASE WHEN e.id_tipo_curso = 3 THEN 1 END) AS estudiantes_especial")
+            ->selectRaw("COUNT(CASE WHEN a.discapacidad = 2 THEN 1 END) AS estudiantes_discapacidad")
+            ->selectRaw("COUNT(CASE WHEN v.estado_validacion = 1 THEN 1 END) AS validaciones_aprobadas")
+            ->selectRaw("COUNT(CASE WHEN v.estado_validacion = 2 THEN 1 END) AS validaciones_rechazadas")
+            ->first();
+    }
+
+
+    public static function getUnidadesWithSesiones($id_temario, $grupo, $plan_encabezado)
+    {
+        $unidades = PlanUnidade::where('id_temario', $id_temario)->get();
+
+        $unidades->map(function ($unidad) use ($plan_encabezado) {
+            $unidad->load('controlAdmin');
+            $sesiones = PlanSecuenciaDidactica::select(
+                'plan_secuencia_didacticas.fecha_sesion',
+                'plan_subtemas.descripcion as subtema_descripcion',
+                'plan_estrategias.estrategias',
+                'plan_productos.descripcion as producto_descripcion',
+                'plan_secuencia_didacticas.horas_teoria',
+                'plan_secuencia_didacticas.horas_practica',
+                'plan_secuencia_didacticas.id_secuencia'
+            )
+                ->join('plan_encabezado', 'plan_secuencia_didacticas.id_encabezado', '=', 'plan_encabezado.id_encabezado')
+                ->join('plan_temarios', 'plan_encabezado.id_temario', '=', 'plan_temarios.id_temario')
+                ->join('plan_sub_sesion', 'plan_sub_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+                ->join('plan_subtemas', 'plan_sub_sesion.id_subtema', '=', 'plan_subtemas.id_subtema')
+                ->join('plan_estra_sesion', 'plan_estra_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+                ->join('plan_estrategias', 'plan_estra_sesion.id_estrategia', '=', 'plan_estrategias.id_estrategia')
+                ->join('plan_prod_sesion', 'plan_prod_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+                ->join('plan_productos', 'plan_prod_sesion.id_productos', '=', 'plan_productos.id_producto')
+                ->join('gnral_materias', 'plan_temarios.id_materia', '=', 'gnral_materias.id_materia')
+                ->join('plan_unidades', 'plan_unidades.id_unidad', '=', 'plan_subtemas.id_unidad')
+                ->where('plan_encabezado.id_encabezado', $plan_encabezado)
+                ->where('plan_subtemas.id_unidad', $unidad->id_unidad)
+                ->get();
+
+            $unidad->sesiones = $sesiones;
+            $unidad->fecha_evaluacion = $unidad->controlAdmin->fecha_evaluacion ?? null;
+            return $unidad;
+        });
+
+        return $unidades;
+    }
+
+
 }

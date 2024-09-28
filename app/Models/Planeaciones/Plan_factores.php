@@ -19,4 +19,14 @@ class plan_factores extends Model
         return $this->hasOne(Plan_ejes::class,'id','id_eje');
     }
 
+    public function eje()
+    {
+        return $this->belongsTo(PlanEjes::class, 'id_eje');
+    }
+
+    public function sistemaEvaluacion()
+    {
+        return $this->hasMany(PlanSistemaEvaluacion::class, 'id_factor');
+    }
+
 }

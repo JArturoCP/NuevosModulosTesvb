@@ -52,6 +52,7 @@ class PlanTemario extends Model
 
     protected function temas($id_materia)
     {
+
         return PlanTemario::join("gnral_materias", "plan_temarios.id_materia", "gnral_materias.id_materia")
             ->join("plan_unidades", "plan_temarios.id_temario", "plan_unidades.id_temario")
             ->where("gnral_materias.id_materia", $id_materia)

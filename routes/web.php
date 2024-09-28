@@ -65,13 +65,15 @@ Route::group(['middleware' => ['web','auth']], function () {
 
 
     Route::get('/mostrar-descripcion/{id_temario}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'mostrarDescripcionDiscapacidad'])->name('mostrar.descripcion');
-    Route::resource('plan-sec-did', App\Http\Controllers\Planeaciones\PlansecuenciaDidacticaController::class);
+    Route::resource('plan-sec-did', Planeaciones\PlansecuenciaDidacticaController::class);
     Route::resource('ejes', Planeaciones\GnralEjesController::class);
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/plan-estrategia/create', [Planeaciones\PlanEstrategiaController::class, 'create'])->name('plan-estrategias.create');
     Route::post('/plan-estrategias', 'Planeaciones\PlanEstrategiaController@store')->name('plan-estrategias.store');
     Route::get('/plan-estrategias/{id}/edit', 'Planeaciones\PlanEstrategiaController@edit')->name('plan-estrategia.edit');
     Route::patch('/plan-estrategias/{id}', 'Planeaciones\PlanEstrategiaController@update')->name('plan-estrategias.update');
+
+    Route::get('plan-unidades/{id}/edit', [\App\Models\Planeaciones\PlanUnidade::class, 'edit'])->name('plan-unidades.edit');
 
 
     Route::get("get_materias/{id_reticula}", [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'getMaterias']);

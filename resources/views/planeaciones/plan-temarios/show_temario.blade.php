@@ -128,10 +128,10 @@
                                 Unidad {{$subtema[0]->numero}}: "{{$subtema[0]->nombre}}"
                             </button>
                             <a style="float:right;" data-toggle="tooltip" title="Modificar Unidad" type="button"
-                               href="{{ route('plan-unidades.edit', $subtema[0]->id_unidad) }}"
-                               class="btn">
+                               href="{{ route('plan-unidades.edit', $subtema[0]->id_unidad) }}" class="btn edit-unidad-btn">
                                 <i class="far fa-edit"></i>
                             </a>
+
                             <form style="float:right;" action="{{ route('plan-unidades.destroy', $subtema[0]->id_unidad) }}"
                                   method="POST">
                                 @csrf
@@ -257,6 +257,29 @@
                         const newUrl = new URL(window.location.href);
                         newUrl.searchParams.set('openAccordionId', targetId);
                         window.history.replaceState({}, '', newUrl);
+                    });
+                });
+            });
+            $(document).ready(function(){
+                // Capturar el clic del botón
+                $('.edit-unidad-btn').on('click', function(event) {
+                    event.preventDefault();
+                    var url = $(this).attr('href');
+
+                    // Realizar la solicitud AJAX
+                    $.ajax({
+                        url: url,
+                        type: 'GET',
+                        success: function(response) {
+                            // Rellenar los campos del modal con los datos recibidos
+                            $('#open_modal_edit_unidad input[name="numero"]').val(response.data.numero);
+                            $('#open_modal_edit_unidad input[name="nombre"]').val(response.data.nombre);
+                            $('#open_modal_edit_unidad input[name="competencia"]').val(response.data.competencia);
+                            $('#open_modal_edit_unidad').modal('show');
+                        },
+                        error: function() {
+                            alert('Error al cargar los datos de la unidad.');
+                        }
                     });
                 });
             });

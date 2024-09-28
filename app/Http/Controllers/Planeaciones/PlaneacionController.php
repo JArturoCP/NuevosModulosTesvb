@@ -5,12 +5,17 @@ namespace App\Http\Controllers\Planeaciones;
 use App\Http\Controllers\Controller;
 use App\Models\actividades_sesion;
 use App\Models\GnralMaterias;
+use App\Models\Planeaciones\DiscapacidadDescripcion;
+use App\Models\Planeaciones\Plan_ejes;
+use App\Models\Planeaciones\plan_sistema_evaluacion;
+use App\Models\Planeaciones\PlanControlAdmin;
 use App\Models\Planeaciones\Planeacion;
 use App\Models\Planeaciones\PlanEncabezado;
 use App\Models\Planeaciones\PlanEstraSesion;
 use App\Models\Planeaciones\PlanEstrategia;
 use App\Models\Planeaciones\PlanProdSesion;
 use App\Models\Planeaciones\PlanProducto;
+use App\Models\Planeaciones\PlanResDiagnostico;
 use App\Models\Planeaciones\PlanSecuenciaDidactica;
 use App\Models\Planeaciones\PlanSubSesion;
 use App\Models\Planeaciones\PlanTemario;
@@ -19,7 +24,7 @@ use Carbon\Carbon;
 use DB;
 use Illuminate\Http\Request;
 use PDF;
-
+use Codedge\Fpdf\Fpdf\Fpdf;
 
 class PlaneacionController extends Controller
 {
@@ -37,6 +42,7 @@ class PlaneacionController extends Controller
         $temas = PlanTemario::temasPlaneacion($temario->id_materia);
         return redirect()->back()->with(['temas_doc' => true, "subtema" => $temas]);
     }
+
     protected function sistemaEva(Request $request, $id_unidad, $grupo, $editMode = false)
     {
         session()->put('show_modal', true);
@@ -52,15 +58,16 @@ class PlaneacionController extends Controller
     }
 
 
-    protected function fechaEva(Request $request,$id_unidad, $grupo){
+    protected function fechaEva(Request $request, $id_unidad, $grupo)
+    {
 
         $unidad = PlanUnidade::findOrFail($id_unidad);
         $temario = PlanTemario::findOrFail($unidad->id_temario);
         //dd($temario);
-        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),$grupo,$temario->id_materia);
+        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
         $fechas_sesion = Planeacion::fechas_sesion($unidad->id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $fecha_evaluacion_no_disp = Planeacion::fechas_eva($unidad->id_temario, $grupo);
-        foreach ($fecha_evaluacion_no_disp as $key => $fecha ) {
+        foreach ($fecha_evaluacion_no_disp as $key => $fecha) {
             foreach ($fecha as $key => $f) {
                 $fecha_eval = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
                 $fecha_rev = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
@@ -70,21 +77,22 @@ class PlaneacionController extends Controller
                 $f['fecha_entrega'] = $fechaa_ent;
             }
         }
-        foreach ($fechas_sesion as $key => $fecha ) {
+        foreach ($fechas_sesion as $key => $fecha) {
             foreach ($fecha as $key => $f) {
                 $fechaa = Carbon::createFromFormat('Y-m-d', $f->fecha_sesion)->format('d-m-Y');
                 $f['fecha_sesion'] = $fechaa;
             }
         }
-        return redirect()->back()->with(['fecha_eva'=>true, 'id_unidad'=> $id_unidad, 'grupo'=>$grupo, 'fechas_disp'=>$fechas_no_laborales, 'fechas_no_disp'=>$fechas_sesion, 'unidad'=> $unidad, "fecha_evaluacion_no_disp"=> $fecha_evaluacion_no_disp]);
+        return redirect()->back()->with(['fecha_eva' => true, 'id_unidad' => $id_unidad, 'grupo' => $grupo, 'fechas_disp' => $fechas_no_laborales, 'fechas_no_disp' => $fechas_sesion, 'unidad' => $unidad, "fecha_evaluacion_no_disp" => $fecha_evaluacion_no_disp]);
     }
 
-    protected function EditfechaEva(Request $request, $id_unidad, $grupo){
+    protected function EditfechaEva(Request $request, $id_unidad, $grupo)
+    {
         $unidad = PlanUnidade::findOrFail($id_unidad);
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'));
         $fechas_sesion = Planeacion::fechas_sesion($unidad->id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $fecha_evaluacion_no_disp = Planeacion::fechas_eva($unidad->id_temario, $grupo);
-        foreach ($fecha_evaluacion_no_disp as $key => $fecha ) {
+        foreach ($fecha_evaluacion_no_disp as $key => $fecha) {
             foreach ($fecha as $key => $f) {
                 $fecha_eval = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
                 $fecha_rev = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
@@ -95,27 +103,29 @@ class PlaneacionController extends Controller
                 $f['fecha_entrega'] = $fechaa_ent;
             }
         }
-        foreach ($fechas_sesion as $key => $fecha ) {
+        foreach ($fechas_sesion as $key => $fecha) {
             foreach ($fecha as $key => $f) {
                 $fechaa = Carbon::createFromFormat('Y-m-d', $f->fecha_sesion)->format('d-m-Y');
                 $f['fecha_sesion'] = $fechaa;
             }
         }
-        return redirect()->back()->with(['edit_fecha_eva'=>true, 'id_unidad'=> $id_unidad, 'grupo'=>$grupo, 'fechas_disp'=>$fechas_no_laborales, 'fechas_no_disp'=>$fechas_sesion, 'unidad'=> $unidad, "fecha_evaluacion_no_disp"=> $fecha_evaluacion_no_disp]);
+        return redirect()->back()->with(['edit_fecha_eva' => true, 'id_unidad' => $id_unidad, 'grupo' => $grupo, 'fechas_disp' => $fechas_no_laborales, 'fechas_no_disp' => $fechas_sesion, 'unidad' => $unidad, "fecha_evaluacion_no_disp" => $fecha_evaluacion_no_disp]);
     }
-    protected function editPlanea (Request $request,$id_temario, $id_unidad, $grupo){
+
+    protected function editPlanea(Request $request, $id_temario, $id_unidad, $grupo)
+    {
 
         $temario = PlanTemario::findOrFail($id_temario);
         $temas = PlanTemario::temasPlaneacion($temario->id_materia, $id_unidad);
         $estrategias = PlanEstrategia::all();
         $productos = PlanProducto::all();
-        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),$grupo,$temario->id_materia);
+        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $sub_sesion = Planeacion::subtemas_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
         $estra_sesion = Planeacion::estrategias_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
         $prod_sesion = Planeacion::productos_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
-        foreach ($fecha_eva as $key => $fecha ) {
+        foreach ($fecha_eva as $key => $fecha) {
             foreach ($fecha as $key => $f) {
                 $fecha_eval = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
                 $fecha_rev = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
@@ -129,7 +139,7 @@ class PlaneacionController extends Controller
         foreach ($temas[0]['unidades'] as $key => $value) {
             $value['select'] = false;
         }
-        foreach ($fechas_sesion as $key => $fecha ) {
+        foreach ($fechas_sesion as $key => $fecha) {
             foreach ($fecha as $key => $f) {
                 $fechaa = Carbon::createFromFormat('Y-m-d', $f->fecha_sesion)->format('d-m-Y');
                 $f['fecha_sesion'] = $fechaa;
@@ -142,13 +152,13 @@ class PlaneacionController extends Controller
                 }
             }
         }
-        $temas_doc=true;
-        $subtema=$temas;
-        $fecha_eva_no=$fecha_eva;
+        $temas_doc = true;
+        $subtema = $temas;
+        $fecha_eva_no = $fecha_eva;
 
 
-        return redirect()->back()->with(compact('temas_doc' , "subtema", "estrategias", "productos" ,"fechas_no_laborales"
-            ,"fechas_sesion", 'sub_sesion' ,'estra_sesion', 'prod_sesion','fecha_eva_no'));
+        return redirect()->back()->with(compact('temas_doc', "subtema", "estrategias", "productos", "fechas_no_laborales"
+            , "fechas_sesion", 'sub_sesion', 'estra_sesion', 'prod_sesion', 'fecha_eva_no'));
     }
 
 
@@ -216,7 +226,6 @@ class PlaneacionController extends Controller
         }
 
 
-
         return redirect()->back();
     }
 
@@ -225,81 +234,412 @@ class PlaneacionController extends Controller
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia);
         $unidades = PlanTemario::temas($temario->id_unidad);
-        $temario = PlanTemario::findOrFail($id_temario);
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
-        $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo'));
-        $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'),session('id_carrera'), session('id_docente'), $grupo);
-<<<<<<< HEAD
-=======
-        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),session('grupo'),session('id_materia'));// fechas es de planeacion
->>>>>>> 149aacd9c0c7bf2e97e1ae8cfa97c559654574e5
-        $planEncabezado = PlanEncabezado::where(['id_personal'=> session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
-        $sesion = Planeacion::actividades_sesion2($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
+        $vista_docente = GnralMaterias::vista_docentes(session('id_docente'), session('id_periodo'));
+        $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'), session('id_docente'), $grupo);
+        $planEncabezado = PlanEncabezado::firstOrCreate(
+            ['id_personal' => session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo' => $grupo],
+            ['id_carrera' => session('id_carrera')]
+        );
+        $sesion = Planeacion::actividades_sesion2($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
-        $productos_sesion = Planeacion::productos_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
-        $subtemas_sesion = Planeacion::subtemas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
-        $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
+        $productos_sesion = Planeacion::productos_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
+        $subtemas_sesion = Planeacion::subtemas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
+        $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
         $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
         $pp = Planeacion::proyectoPractica($id_temario, $grupo);
-        foreach ($fecha_eva as $key => $fecha ) {
-            foreach ($fecha as $key => $f) {
-                $fecha_eval = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
-                $fecha_rev = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
-                $fechaa_ent = Carbon::createFromFormat('Y-m-d', $f->fecha_entrega)->format('d-m-Y');
-                $f['fecha_evaluacion'] = $fecha_eval;
-                $f['fecha_revision'] = $fecha_rev;
-                $f['fecha_entrega'] = $fechaa_ent;
-            }
+        $plan_encabezado = $planEncabezado->id_encabezado;
+        $unidades = Planeacion::getUnidadesWithSesiones($id_temario, $grupo, $plan_encabezado);
+        $descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)
+            ->where('grupo', $grupo = substr($grupo, 2, 1))
+            ->first();
+        $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+        $periodo = session('id_periodo');
+        $result = Planeacion::obtenerEstadisticas($periodo, $temario, $grupo);
+        $Nmateria = $datos_materia_docente[0]->materia;
+        $fecha_actual = date('d/m/Y');
+        $primeraF = $fechas_no_laborales->first();
+        $ultimaF = $fechas_no_laborales->last();
+        $ejes = Plan_ejes::all();
+        function getCellHeight($pdf, $width, $text)
+        {
+            $lineHeight = 10; // Altura de la línea
+            $textWidth = $pdf->GetStringWidth($text);
+            $lineCount = ceil($textWidth / $width); // Número de líneas necesarias
+            return $lineHeight * $lineCount; // Altura total
         }
-        foreach ($sesion as $key => $ses) {
-            foreach ($ses as $key => $s) {
-                $fecha = Carbon::createFromFormat('Y-m-d', $s->fecha_sesion)->format('d-m-Y');
-                $s['fecha_sesion'] = $fecha;
-            }
-        }
-        foreach ($fechas_sesion as $key => $fecha ) {
-            foreach ($fecha as $key => $f) {
-                $fecha = Carbon::createFromFormat('Y-m-d', $f->fecha_sesion)->format('d-m-Y');
-                $f['fecha_sesion'] = $fecha;
-            }
-        }
-        foreach ($productos_sesion as $key => $producto) {
-            foreach ($producto as $key => $p) {
-                $fecha = Carbon::createFromFormat('Y-m-d', $p->fecha_sesion)->format('d-m-Y');
-                $p['fecha_sesion'] = $fecha;
-            }
-        }
-        foreach ($subtemas_sesion as $key => $sub) {
-            foreach ($sub as $key => $s) {
-                $fecha = Carbon::createFromFormat('Y-m-d', $s->fecha_sesion)->format('d-m-Y');
-                $s['fecha_sesion'] = $fecha;
-            }
-        }
-        foreach ($estrategias_sesion as $key => $est) {
-            foreach ($est as $key => $e) {
-                $fecha = Carbon::createFromFormat('Y-m-d', $e->fecha_sesion)->format('d-m-Y');
-                $e['fecha_sesion'] = $fecha;
-            }
-        }
-        if (count($planEncabezado)==0) {
-            $encabezado = PlanEncabezado::create([
-                'id_carrera' => session('id_carrera'),
-                'id_periodo' => session('id_periodo'),
-                'id_temario' => $id_temario,
-                'grupo' => $grupo,
-                'id_personal' => session('id_docente')
-            ]);
-            $planEncabezado = PlanEncabezado::where(['id_personal'=> session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
-        }
-<<<<<<< HEAD
-        $pdf = PDF::loadView('planeaciones.planeacion.genera_pdf', compact("datos_materia_docente", "fechas_no_laborales",
-=======
-        $pdf = PDF::loadView('Planeaciones.planeacion.genera_pdf', compact("datos_materia_docente", "fechas_no_laborales",
->>>>>>> 149aacd9c0c7bf2e97e1ae8cfa97c559654574e5
-            "vista_docente", "datos_mat", "planEncabezado", "sesion", "fechas_no_laborales", "fechas_sesion", "productos_sesion", "subtemas_sesion", "estrategias_sesion", "fecha_eva", "contenido", "pp","unidades"));
 
-        $pdf->set_paper('a4', 'landscape');
-        return $pdf->stream('prueba'); //genera la vista del pdf
+        $pdf = new FPDF('L', 'mm', 'A4');
+        $pdf->AddPage();
+        $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
+        $pdf->SetFont('Arial', 'B', 8);
+        $pdf->SetXY($pdf->GetX() + 5, $pdf->GetY() + 25);
+        $pdf->Cell(0, 10, utf8_decode('TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO'), 0, 1, 'C');
+        $pdf->Ln(2);
+        $pdf->SetFillColor(211, 211, 211);
+        $pdf->SetFont('Arial', 'B', 12);
+        $pdf->Cell(0, 10, utf8_decode('PLANEACIÓN DIDÁCTICA'), 1, 1, 'C', true);
+        $pdf->SetFont('Arial', '', 10);
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->Cell(50, 10, utf8_decode('Programa de estudio:'), 1, 0, 'L', true);
+        $pdf->SetFont('Arial', '', 10);
+        $pdf->Cell(227, 10, utf8_decode($vista_docente->carrera), 1);
+        $pdf->Ln();
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->Cell(50, 10, utf8_decode('Periodo:'), 1, 0, 'L', true);
+        $pdf->SetFont('Arial', '', 10);
+        $pdf->Cell(90, 10, utf8_decode($vista_docente->periodo), 1);
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->Cell(20, 10, 'Grupo:', 1, 0, 'L', true);
+        $pdf->SetFont('Arial', '', 10);
+        $pdf->Cell(117, 10, $grupo, 1);
+        $pdf->Ln();
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->Cell(50, 10, 'Asignatura:', 1, 0, 'L', true);
+        $pdf->SetFont('Arial', '', 10);
+        $pdf->Cell(227, 10, utf8_decode($Nmateria), 1);
+        $pdf->Ln();
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->Cell(50, 10, 'Nombre del docente:', 1, 0, 'L', true);
+        $pdf->SetFont('Arial', '', 10);
+        $pdf->Cell(227, 10, utf8_decode($vista_docente->nombre), 1);
+        $pdf->Ln();
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->Cell(277, 10, utf8_decode('Competencia específica de la asignatura:'), 1, 0, 'C', true);
+        $pdf->Ln();
+        $pdf->SetFont('Arial', '', 10);
+        $competencia = preg_replace('/[^\x00-\x7F]/', '', $datos_mat[0]->competencia_d);
+        $pdf->MultiCell(277, 10, utf8_decode($competencia), 1, 'C');
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->SetFillColor(211, 211, 211);
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->SetFillColor(211, 211, 211);
+        $pdf->MultiCell(60, 8, utf8_decode("Número de sesiones\nde la asignatura:"), 1, 'L', true);
+        $pdf->SetXY($pdf->GetX() + 60, $pdf->GetY() - 16);
+        $pdf->SetFont('Arial', '', 10);
+        $pdf->Cell(20, 16, count($fechas_no_laborales), 1, 0, 'C');
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->SetXY($pdf->GetX(), $pdf->GetY() - 0);
+        $pdf->MultiCell(50, 8, utf8_decode("Fecha de inicio de la\nprimera sesión de clases:"), 1, 'L', true);
+        $pdf->SetXY($pdf->GetX() + 130, $pdf->GetY() - 16);
+        $pdf->SetFont('Arial', '', 10);
+        $pdf->Cell(30, 16, $primeraF, 1, 1, 'C');
+        $pdf->SetXY($pdf->GetX(), $pdf->GetY() - 0);
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->SetXY($pdf->GetX() + 160, $pdf->GetY() - 16);
+        $pdf->MultiCell(70, 8, utf8_decode("Fecha de término de\nla última sesión de clases:"), 1, 0, 'L', true);
+        $pdf->SetFont('Arial', '', 10);
+        $pdf->SetXY($pdf->GetX() + 230, $pdf->GetY() - 16);
+        $pdf->Cell(47, 16, $ultimaF, 1, 1, 'C');
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->MultiCell(50, 8, utf8_decode("Fecha de entrega\nde planeación\ndidáctica:"), 1, 0, 'L', true);
+        $pdf->SetXY($pdf->GetX() + 50, $pdf->GetY() - 24);
+        $pdf->Cell(60, 17, $fecha_actual, 1, 0, 'C');
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->Cell(50, 17, 'Firma del docente:', 1, 0, 'L', true);
+        $pdf->Cell(117, 17, '', 1);
+        $pdf->Ln();
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->MultiCell(50, 5, utf8_decode("Firma de\nautorización de\nplaneación\ndidáctica por la\nJefatura:"), 1, 0, 'L', true);
+        $pdf->SetXY($pdf->GetX() + 50, $pdf->GetY() - 25);
+        $pdf->Cell(60, 25, '', 1);
+        $pdf->Ln();
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->SetXY($pdf->GetX() + 110, $pdf->GetY() - 25);
+        $pdf->Cell(50, 25, utf8_decode('Sello de la Jefatura:'), 1, 0, 'L', true);
+        $pdf->Cell(117, 25, '', 1);
+        $pdf->SetY(179);
+        $pdf->SetFont('Arial', '', 8);
+        $pdf->AddPage();
+        $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
+        $pdf->SetFont('Arial', 'B', 8);
+        $pdf->SetXY($pdf->GetX() + 5, $pdf->GetY() + 25);
+        $pdf->Cell(0, 10, utf8_decode('TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO'), 0, 1, 'C');
+        $pdf->Ln(2);
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->Cell(0, 10, utf8_decode('ANÁLISIS DEL CONTEXTO'), 1, 1, 'C', true);
+        $pdf->Cell(50, 7, 'Numero de estudiantes:', 1, 0, 'L', true);
+        $pdf->Cell(65, 7, $result->total_alumnos, 1);
+        $pdf->Cell(47.5, 7, 'Hombres:', 1, 0, 'L', true);
+        $pdf->Cell(50, 7, $result->estudiantes_hombres, 1);
+        $pdf->Cell(38, 7, utf8_decode('Mujeres:'), 1, 1, 'L', true);
+        $pdf->SetXY($pdf->GetX() + 250.5, $pdf->GetY() - 7);
+        $pdf->Cell(26.5, 7, $result->estudiantes_mujeres, 1);
+        $pdf->Ln();
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->Cell(115, 15, utf8_decode('Índices de aprovechamiento de asignaturas por grupo:'), 1, 0, 'L', true);
+        $pdf->Cell(162, 15, 'Taller de Investigacion II: 91%', 1, 1, 'L');
+        $pdf->Cell(115, 10, utf8_decode('Número de estudiantes en curso de repetición:'), 1, 0, 'L', true);
+        $pdf->Cell(35, 10, $result->estudiantes_repeticion, 1, 1, 'L');
+        $pdf->SetXY($pdf->GetX() + 150, $pdf->GetY() - 10);
+        $pdf->Cell(90, 10, utf8_decode('Número de estudiantes en curso especial:'), 1, 0, 'L', true);
+        $pdf->Cell(37, 10, $result->estudiantes_especial, 1, 1, 'L');
+        $descripcion_dis = utf8_decode($descripcion->descripcion);
+        $ancho = 77;
+        $altura_linea = 10;
+        $lineas = explode("\n", wordwrap($descripcion_dis, $ancho, "\n", true));
+        $num_lineas = count($lineas);
+        $altura_total = $num_lineas * $altura_linea;
+        $pdf->Cell(115, $altura_total, utf8_decode('Número de estudiantes con discapacidad:'), 1, 0, 'L', true);
+        $pdf->Cell(35, $altura_total, $result->estudiantes_discapacidad, 1, 1, 'L');
+        $pdf->SetXY($pdf->GetX() + 150, $pdf->GetY() - $altura_total);
+        $pdf->Cell(50, $altura_total, utf8_decode('Tipo de discapacidad:'), 1, 0, 'L', true);
+        $descripcion_dis = utf8_decode($descripcion->descripcion);
+        $pdf->MultiCell($ancho, $altura_linea, $descripcion_dis, 1, 'L');
+        $pdf->SetXY($pdf->GetX(), $pdf->GetY());
+        $descripcion_diagnostico = utf8_decode($descripciondiagnostico->descripcion);
+        $anchoTitulo = 115;
+        $anchoDescripcion = 162;
+        $altura_lineaD = 6;
+        $nb = $pdf->GetStringWidth($descripcion_diagnostico) / $anchoDescripcion;
+        $altura_totalD = ceil($nb) * $altura_lineaD;
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->SetFillColor(211, 211, 211);
+        $pdf->Cell($anchoTitulo, $altura_totalD, utf8_decode('Resultados y análisis de la evaluación diagnóstica:'), 1, 0, 'L', true);
+        $pdf->SetFont('Arial', '', 10);
+        $pdf->SetFillColor(255, 255, 255);
+        $pdf->MultiCell($anchoDescripcion, $altura_lineaD, $descripcion_diagnostico, 1, 'L', false);
+        $pdf->AddPage();
+        $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
+        $pdf->SetFont('Arial', 'B', 8);
+        $pdf->SetXY($pdf->GetX() + 5, $pdf->GetY() + 25);
+        $pdf->Cell(0, 10, utf8_decode('TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO'), 0, 1, 'C');
+        $pdf->Ln(2);
+        $pdf->SetFillColor(211, 211, 211);
+        $pdf->SetFont('Arial', 'B', 12);
+        $pdf->Cell(0, 10, utf8_decode('SECUENCIA DE CONTROL ADMINISTRATIVO'), 1, 1, 'C', true);
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->Cell(90, 30, 'Tema (Unidades):', 1, 0, 'C', true);
+        $pdf->Cell(0, 10, utf8_decode('Fechas (día/mes/año):'), 1, 1, 'C', true);
+        $pdf->SetXY($pdf->GetX() - 207, $pdf->GetY());
+        $pdf->Cell(40, 20, utf8_decode('Evaluación:'), 1, 0, 'C', true);
+        $pdf->MultiCell(70, 10, utf8_decode("Realimentación de la\nevaluación a los estudiantes:"), 1, 'C', true);
+        $pdf->SetXY($pdf->GetX() + 200, $pdf->GetY() - 20);
+        $pdf->MultiCell(77, 10, utf8_decode("Registro de calificaciones al\nSistema de Gestión Institucional:"), 1, 'C', true);
+        foreach ($fecha_eva as $adminis) {
+            foreach ($adminis as $evaluaciones) {
+                $anchoNombre = 90;
+                $altura_lineaN = 10;
+                $nombre = utf8_decode($evaluaciones->nombre);
+                $nbN = $pdf->GetStringWidth($nombre) / $anchoNombre;
+                $lineasN = ceil($nbN);
+                $altura_totalN = $lineasN * $altura_lineaN;
+                $pdf->MultiCell($anchoNombre, $altura_lineaN, $nombre, 1, 'C');
+                $pdf->SetXY($pdf->GetX() - 207, $pdf->GetY() - $altura_totalN);
+                $anchoCelda1 = 40;
+                $anchoCelda2 = 70;
+                $anchoCelda3 = 77;
+                $pdf->Cell($anchoCelda1, $altura_totalN, utf8_decode($evaluaciones->fecha_evaluacion), 1, 0, 'C');
+                $pdf->Cell($anchoCelda2, $altura_totalN, utf8_decode($evaluaciones->fecha_revision), 1, 0, 'C');
+                $pdf->Cell($anchoCelda3, $altura_totalN, utf8_decode($evaluaciones->fecha_entrega), 1, 0, 'C');
+                $pdf->Ln();
+            }
+        }
+        foreach ($unidades as $unidade) {
+            $totalHorasTeoria = $unidade->sesiones->sum('horas_teoria');
+            $totalHorasPractica = $unidade->sesiones->sum('horas_practica');
+            $pdf->AddPage();
+            $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
+            $pdf->SetFont('Arial', 'B', 8);
+            $pdf->SetXY($pdf->GetX() + 5, $pdf->GetY() + 25);
+            $pdf->Cell(0, 10, utf8_decode('TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO'), 0, 1, 'C');
+            $pdf->Ln(2);
+            $pdf->SetFillColor(211, 211, 211);
+            $pdf->SetFont('Arial', 'B', 12);
+            $pdf->Cell(0, 10, utf8_decode('SECUENCIA DIDÁCTICA'), 1, 1, 'C', true);
+            $pdf->SetFont('Arial', 'B', 10);
+            $pdf->MultiCell(20, 10, "Unidades", 1, 'C', true);
+            $pdf->SetXY($pdf->GetX() - 277, $pdf->GetY() - 10);
+            $pdf->MultiCell(30, 10, $unidade->numero, 1, 'C');
+            $pdf->SetXY($pdf->GetX() - 247, $pdf->GetY() - 10);
+            $pdf->MultiCell(30, 10, 'Tema:', 1, 'C', true);
+            $pdf->SetXY($pdf->GetX() - 217, $pdf->GetY() - 10);
+            $pdf->MultiCell(197, 10, utf8_decode($unidade->nombre), 1, 'C');
+            $pdf->SetXY($pdf->GetX(), $pdf->GetY());
+            $pdf->Cell(50, 10, 'Numero de sesiones', 1, 0, 'C', true);
+            $pdf->Cell(30, 10, count($unidade->sesiones), 1, 0, 'C');
+            $pdf->Cell(60, 10, utf8_decode('Total horas teoría'), 1, 0, 'C', true);
+            $pdf->Cell(38.5, 10, $totalHorasTeoria, 1, 0, 'C');
+            $pdf->Cell(60, 10, utf8_decode('Total horas práctica'), 1, 0, 'C', true);
+            $pdf->Cell(38.5, 10, $totalHorasPractica, 1, 1, 'C');
+            $pdf->SetXY($pdf->GetX(), $pdf->GetY());
+            $comptenciaS = utf8_decode($unidade->competencia);
+            $anchoC = 197;
+            $altura_linea = 6;
+            $lineas = explode("\n", wordwrap($comptenciaS, 80, "\n", true));
+            $num_lineasC = count($lineas);
+            $altura_totalC = $num_lineasC * $altura_linea;
+            $pdf->MultiCell(80, $altura_totalC / 2, utf8_decode("Competencia específica de la\nunidad:"), 1, 'C', true);
+            $pdf->SetXY($pdf->GetX() + 80, $pdf->GetY() - $altura_totalC);
+            $pdf->MultiCell($anchoC, $altura_linea, $comptenciaS, 1, 'L');
+            $productos = [];
+            foreach ($unidade->sesiones as $sesion) {
+                $productos[] = utf8_decode($sesion->producto_descripcion);
+            }
+            $productosTexto = "- " . implode("\n- ", $productos);
+            $anchoT = 80;
+            $anchoP = 197;
+            $altura_lineaP = 5;
+            $titulo = utf8_decode("Producto y/o aprendizaje esperado\nde la unidad:");
+            $pdf->SetFont('Arial', 'B', 10);
+            $lineas_titulo = explode("\n", wordwrap($titulo, 80, "\n", true));
+            $num_lineasT = count($lineas_titulo);
+            $altura_totalT = $num_lineasT * $altura_lineaP;
+            $pdf->SetFont('Arial', '', 10);
+            $lineas_productos = explode("\n", wordwrap($productosTexto, 80, "\n", true));
+            $num_lineasP = count($lineas_productos);
+            $altura_totalP = $num_lineasP * $altura_lineaP;
+            $altura_maxima = max($altura_totalT, $altura_totalP);
+            $posX = $pdf->GetX();
+            $posY = $pdf->GetY();
+            $pdf->SetFont('Arial', 'B', 10);
+            $pdf->MultiCell($anchoT, $altura_maxima / $num_lineasT, $titulo, 1, 'C', true);
+            $pdf->SetXY($posX + $anchoT, $posY);
+            $pdf->SetFont('Arial', '', 10);
+            $pdf->MultiCell($anchoP, $altura_maxima / $num_lineasP, $productosTexto, 1, 'L');
+            $pdf->MultiCell(20, 5, utf8_decode("No.\nde\nsesión:"), 1, 'C', true);
+            $pdf->SetXY($pdf->GetX() - 277, $pdf->GetY() - 15);
+            $pdf->Cell(30, 15, utf8_decode("Fecha:"), 1, 0, 'C', true);
+            $pdf->SetXY($pdf->GetX() - 297, $pdf->GetY());
+            $pdf->Cell(80, 15, utf8_decode("Subtema y/o práctica:"), 1, 0, 'C', true);
+            $pdf->SetXY($pdf->GetX() - 297, $pdf->GetY());
+            $pdf->Cell(147, 15, utf8_decode("Estrategia(s) de instrucción:"), 1, 0, 'C', true);
+            $pdf->Ln();
+            $contador = 1;
+            foreach ($unidade->sesiones as $sesion) {
+                $subtema_altura = getCellHeight($pdf, 80, utf8_decode($sesion->subtema_descripcion));
+                $estrategias_altura = getCellHeight($pdf, 147, utf8_decode($sesion->estrategias));
+                $altura_fila = max($subtema_altura, $estrategias_altura, 5);
+                $pdf->Cell(20, $altura_fila, $contador, 1, 0, 'C');
+                $pdf->Cell(30, $altura_fila, utf8_decode($sesion->fecha_sesion), 1, 0, 'C');
+                $pdf->MultiCell(80, 10, utf8_decode($sesion->subtema_descripcion), 1, 'C');
+                $pdf->SetXY($pdf->GetX() + 130, $pdf->GetY() - $altura_fila);
+                $pdf->MultiCell(147, $altura_fila, utf8_decode($sesion->estrategias), 1, 'C');
+
+                $contador++;
+            }
+
+            $texto = "Examen\nEvaluación de actividades\nEntrega de Evidencias";
+            $lineas = explode("\n", $texto);
+            $num_lineas = count($lineas);
+            $altura_celda = $num_lineas * 10;
+            $pdf->Cell(20, $altura_celda, $contador, 1, 0, 'C');
+            $pdf->MultiCell(30, $altura_celda, utf8_decode($unidade->fecha_evaluacion), 1, 'C');
+            $pdf->SetXY($pdf->GetX() - 247, $pdf->GetY() - $altura_celda);
+            $pdf->SetFont('Arial', 'B', 10);
+            $pdf->MultiCell(227, $altura_celda / $num_lineas, utf8_decode($texto), 1, 'C');
+            $contador++;
+        }
+
+        $pdf->AddPage();
+        $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
+        $pdf->SetFont('Arial', 'B', 8);
+        $pdf->SetXY($pdf->GetX() + 5, $pdf->GetY() + 25);
+        $pdf->Cell(0, 10, utf8_decode('TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO'), 0, 1, 'C');
+        $pdf->Ln(2);
+        $pdf->SetFillColor(211, 211, 211);
+        $pdf->SetFont('Arial', 'B', 12);
+        $pdf->Cell(0, 10, utf8_decode('CRITERIOS DE EVALUACIÓN'), 1, 1, 'C', true);
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->Cell(35, 10, utf8_decode(''), 1, 0, 'C', true);
+        $pdf->Cell(242, 10, utf8_decode('Ejes'), 1, 0, 'C', true);
+        $pdf->Ln();
+
+        $anchoCeldaUnidad = 35;      // Ancho de la celda de la unidad
+        $anchoCeldaEje = 60.5;       // Ancho de las celdas de los ejes
+        $alturaLineaEje = 10;        // Altura de las celdas de los ejes
+        $id_encabezado = $planEncabezado->id_encabezado;
+        $unidadesA = [];
+        $unidadID = [];
+        $factoresA = [];
+        $anchoCelda = 35;            // Ancho base de las celdas
+        $alturaLinea = 4;            // Altura de las celdas
+
+        $pdf->Cell($anchoCeldaUnidad, 10, utf8_decode('Unidad:'), 1, 0, 'C', true);
+        foreach ($ejes as $eje) {
+            $pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($eje->descripcion), 1, 0, 'C', true);
+        }
+        $pdf->Ln();
+
+// Obtener datos de unidades y factores
+        foreach ($unidades as $unidad) {
+            $unidadesA[] = $unidad->numero . '. ' . $unidad->nombre;
+            $unidadID[] = $unidad->id_unidad;
+        }
+
+        foreach ($unidadID as $id_unidad) {
+            $factoresA[$id_unidad] = plan_sistema_evaluacion::getFactoresPonderacionByEncabezadoYUnidad($id_encabezado, $id_unidad);
+        }
+
+// Iterar sobre cada unidad
+        foreach ($unidadesA as $index => $unidad) {
+            $factores = $factoresA[$unidadID[$index]];
+            $factoresPorEjes = [];
+
+            foreach ($factores as $factor) {
+                $factoresPorEjes[$factor->id_eje][] = $factor;
+            }
+
+            // Imprimir el nombre de la unidad en la tabla
+            $pdf->SetFont('Arial', 'B', 10); // Cambiar a negrita para el nombre
+            $pdf->MultiCell(35, 10, utf8_decode($unidad), 1, 0, 'C', true);
+
+            // Imprimir los encabezados de los ejes
+            foreach ($ejes as $eje) {
+                $pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($eje->descripcion), 1, 0, 'C', true);
+            }
+            $pdf->Ln(); // Salto de línea después del encabezado de la unidad y ejes
+
+            // Imprimir los factores debajo de cada eje
+            $maxFactores = 0;
+            foreach ($ejes as $eje) {
+                if (isset($factoresPorEjes[$eje->id])) {
+                    $maxFactores = max($maxFactores, count($factoresPorEjes[$eje->id]));
+                }
+            }
+
+            // Imprimir los factores debajo de cada eje
+            for ($i = 0; $i < $maxFactores; $i++) {
+                foreach ($ejes as $eje) {
+                    // Comprobar si hay un factor en la posición actual para este eje
+                    if (isset($factoresPorEjes[$eje->id]) && isset($factoresPorEjes[$eje->id][$i])) {
+                        $factor = $factoresPorEjes[$eje->id][$i];
+                        // Imprimir el factor
+                        $pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($factor->desc_factor . ' (' . $factor->ponderacion . '%)'), 1, 0, 'C');
+                    } else {
+                        // Si no hay factor, imprimir celda vacía
+                        $pdf->Cell($anchoCeldaEje, $alturaLineaEje, '', 1, 0, 'C');
+                    }
+                }
+                // Salto de línea después de imprimir los factores
+                $pdf->Ln();
+            }
+
+            // Salto de línea después de cada unidad para separar visualmente
+            $pdf->Ln();
+        }
+
+
+
+        //$pdf->Output('planeacion_didactica.pdf', 'D'); // Forzar la descarga del PDF
+        ob_end_clean();
+        header('Content-Type: application/pdf');
+        header('Content-Disposition: inline; filename="planeacion_didactica.pdf"');
+        header('Cache-Control: private, max-age=0, must-revalidate');
+        header('Pragma: public');
+        $pdf->Output('I', 'planeacion_didactica.pdf');
+        exit();
+
     }
+    private function addFooter($pdf)
+    {
+        $pdf->SetY(-5);
+        $pdf->SetFont('Arial', 'I', 8);
+        $pdf->Cell(0, 10, 'F54/PSGOE/13 V. 1 31/10/2024', 0, 0, 'R');
+    }
+
+
 }
