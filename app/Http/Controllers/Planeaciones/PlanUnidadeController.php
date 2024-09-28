@@ -47,24 +47,19 @@ class PlanUnidadeController extends Controller
 
     public function edit($id_unidad)
     {
+        session()->put('show_modal', true);
         $planUnidade = PlanUnidade::find($id_unidad);
-
-        // Almacenar el estado de apertura del modal en la sesión
-        session()->flash('abrir_modal_editar', true);
-        session()->flash('dataUnidad', $planUnidade);
-
-        return redirect()->back();
+        return redirect()->back()->with(['editUnidad' => true, "dataUnidad" => $planUnidade]);
     }
+
 
     public function update(Request $request, PlanUnidade $planUnidade)
     {
-        // Validar los datos aquí si es necesario
         $planUnidade->update($request->all());
-
-        // Mantener la unidad abierta después de la actualización
-        session()->flash('unidad_abierta', $planUnidade->id);
-
-        return redirect()->back()->with('success', 'Unidad actualizada correctamente.');
+        $temario = PlanTemario::findOrFail($planUnidade->id_temario);
+        $temarioC = new PlanTemarioController();
+        return redirect()->back()->with('success','Unidad Actualizada Correctamente');
+        //return $temarioC->show($temario->id_materia);
     }
 
     public function destroy($id)

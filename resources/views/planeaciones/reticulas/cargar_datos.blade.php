@@ -75,20 +75,19 @@
                         </tr>
                         </tbody>
                     </table>
-                    <div class="accordion" id="accordionExample">
-                        @foreach($datos_mat->temas($datos_mat->id_materia) as $subtema)
+                    <div class="accordion" id="accordionExample"  class="nav-link collapsed">
+                        @foreach($datos_mat->temas($datos_mat->id_materia) as  $subtema)
                             <div class="accordion-item">
-                                <div class="card-header" id="heading{{ $subtema[0]->id_unidad }}">
+                                <div class="card-header" id="headingOne">
                                     <h5 class="mb-0">
                                         <button class="btn" type="button" data-toggle="collapse"
-                                                data-target="#collapse{{ $subtema[0]->id_unidad }}"
-                                                aria-expanded="{{ $unidad_abierta == $subtema[0]->id_unidad ? 'true' : 'false' }}"
-                                                aria-controls="collapse{{ $subtema[0]->id_unidad }}">
-                                            Unidad "{{ $subtema[0]->nombre }}"
+                                                data-target="#collapse{{$subtema[0]->id_unidad}}" aria-expanded="true"
+                                                aria-controls="collapseOne">
+                                            Unidad "{{$subtema[0]->nombre}}"
                                         </button>
-                                        <a data-toggle="tooltip" title="Modificar Unidad" type="button"
-                                           href="{{ route('plan-unidades.edit', $subtema[0]->id_unidad) }}"
-                                           class="btn" style="float: right">
+                                        <a data-toggle="tooltip" title="Modificar Unidad"
+                                           href="{{ route('plan-unidades.edit',$subtema[0]->id_unidad) }}"
+                                           class="btn btn-primary open_modal_edit_unidad" style="float: right">
                                             <i class="far fa-edit"></i>
                                         </a>
                                     </h5>
@@ -125,7 +124,7 @@
                                                             <form action="{{ route('plan-subtemas.destroy', $tema->id_subtema) }}" method="POST">
                                                                 @csrf
                                                                 @method('DELETE')
-                                                                <button type="submit" data-toggle="tooltip" title="Eliminar Subtema" class="btn" onclick="return confirm('Desea eliminarlo?')">
+                                                                <button type="submit" data-toggle="tooltip" title="Eliminar Subtema" class="btn" onclick="confirmDeletion(event)">
                                                                     <i class="fas fa-trash"></i>
                                                                 </button>
                                                             </form>
@@ -149,6 +148,7 @@
         </div>
     </div>
 @endif
+
 
 @include('planeaciones.editar_datos.modificar_referencias')
 @include('planeaciones.editar_datos.modificar_competencia')

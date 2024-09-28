@@ -20,6 +20,12 @@
 </span>
 
     <div class="w3-card-4 " style="max-width: 100rem;">
+        <nav aria-label="breadcrumb" style="margin-top: 20px;">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/vista_docentes">Inicio</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Planear</li>
+            </ol>
+        </nav>
         <header class="w3-container" style="background-color: #1a386a">
             <h1 style="color:white;font-size: 1.75rem;">PLANEACION DE {{$datos_materia_docente[0]->materia}}</h1>
         </header>
@@ -86,6 +92,49 @@
                                 <td>{{ $result->estudiantes_mujeres }}</td>
                             </tr>
                             <tr>
+                                <th scope="row">
+                                    <div>
+                                        <span>Índices de aprovechamiento de asignaturas por grupo, del periodo anterior o puntaje del examen de ingreso: Índice de Aprovechamiento</span>
+                                        <div class="btn-group btn-group-sm mt-2" role="group">
+                                            @if(!$indice)
+                                                <button type="button" class="btn btn-success" data-toggle="modal" data-target="#modal_indices">
+                                                    <i class="fas fa-plus-circle" data-toggle="tooltip" title="Agregar Índice"></i>
+                                                </button>
+                                            @else
+                                                <button type="button" class="btn btn-success" data-toggle="modal" data-target="#modalEditarIndice">
+                                                    <i class="far fa-edit" data-toggle="tooltip" title="Editar Índice"></i>
+                                                </button>
+                                                <form action="{{ route('eliminar.indice', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="POST"
+                                                      onsubmit="confirm" style="display:inline-block;">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn" data-toggle="tooltip" title="Eliminar Índice"
+                                                            onclick="confirmDeletion(event)">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+
+                                            @endif
+                                        </div>
+                                    </div>
+                                </th>
+                                    <td colspan="8">
+                                        @if($indice)
+                                            <ul>
+                                                @php
+                                                    // Separar las líneas de texto del índice y mostrarlas
+                                                    $lines = explode("\n", $indice->desc_indice);
+                                                @endphp
+                                                @foreach($lines as $line)
+                                                    <li>{!! nl2br(e($line)) !!}</li>
+                                                @endforeach
+                                            </ul>
+                                        @else
+                                            Sin registros
+                                        @endif
+                                    </td>
+                            </tr>
+                            <tr>
                                 <th scope="row">Numero de Estudiantes en curso de repetición</th>
                                 <td colspan="4">{{ $result->estudiantes_repeticion }}</td>
                                 <th scope="row">Numero de estudiantes en curso especial</th>
@@ -99,15 +148,21 @@
                                         <span>Tipo de Discapacidad</span>
                                         <div class="btn-group btn-group-sm mt-2" role="group">
                                             @if(!$descripcion)
-                                                <button type="button" class="btn btn-success" title="Escribir"
-                                                        data-toggle="modal" data-target="#myModalD">
-                                                    <i class="fas fa-pencil-alt"></i>
+                                                <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#myModalD">
+                                                    <i class="fas fa-plus-circle" data-toggle="tooltip" title="Añadir Discapacidad"></i>
                                                 </button>
                                             @else
-                                                <button type="button" class="btn btn-success" title="Editar"
-                                                        data-toggle="modal" data-target="#modalEditarDescripcion">
-                                                    <i class="fas fa-pencil-alt"></i>
+                                                <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modalEditarDescripcion">
+                                                    <i class="far fa-edit" data-toggle="tooltip" title="Editar Discapacidad"></i>
                                                 </button>
+                                                <form action="{{ route('eliminar.descripcion', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="POST" style="display:inline;">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn" data-toggle="tooltip" title="Eliminar Discapacidad"
+                                                            onclick="confirmDeletion(event)">
+                                                        <i class="far fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
                                             @endif
                                         </div>
                                     </div>
@@ -128,19 +183,28 @@
                                 </td>
 
                             </tr>
+
                             <tr>
-                                <th colspan="2">Resultados y análisis de la evaluación diagnóstica:</th>
+                                <th scope="row">Resultados y análisis de la evaluación diagnóstica:</th>
                                 <td colspan="8">
                                     @if ($descripciondiagnostico)
                                         {{$descripciondiagnostico->descripcion}}
                                         <button type="button" class="btn btn-sm btn-success" title="Editar"
                                                 data-toggle="modal" data-target="#modalEditarDiagnostico">
-                                            <i class="far fa-edit"></i>
+                                            <i class="fas fa-edit"></i>
                                         </button>
+                                        <form action="{{ route('eliminar.diagnostico', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="POST"
+                                              onclick="confirmDeletion(event)" style="display:inline-block;">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn" title="Eliminar">
+                                                <i class="fas fa-trash-alt"></i>
+                                            </button>
+                                        </form>
                                     @else
-                                        <button type="button" class="btn btn-success" title="Guardar" data-toggle="modal"
+                                        <button type="button" class="btn btn-sm btn-success" title="Guardar" data-toggle="modal"
                                                 data-target="#modalGuardarDiagnostico">
-                                            <i class="fas fa-plus"></i> Registrar Descripción
+                                            <i class="fas fa-plus-circle" data-toggle="tooltip" title="Registrar Descripcion"></i>
                                         </button>
                                     @endif
                                 </td>
@@ -593,5 +657,7 @@
     @include('planeaciones.vista_docente.modal_guardar_diagnostico')
     @include('planeaciones.vista_docente.modal_editar_diagnostico')
     @include('planeaciones.vista_docente.editproyectopractica')
+    @include('planeaciones.vista_docente.modal_indices')
+    @include('planeaciones.vista_docente.modal_editar_indices')
 
 @endsection
