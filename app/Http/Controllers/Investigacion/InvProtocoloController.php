@@ -49,7 +49,7 @@ class InvProtocoloController extends Controller
         $this->middleware('permission:Borrar-Investigacion-Protocolo', ['only' => ['destroy']]);
         //$this->middleware('permission:Ver-Informe', ['only' => ['index']]);
         */
-                $this->middleware('permission:Investigacion Ver Protocolo|Investigacion Crear Protocolo|Investigacion Editar Protocolo|Investigacion Borrar Protocolo|Investigacion Ver Informe', ['only' => ['index']]);
+        $this->middleware('permission:Investigacion Ver Protocolo|Investigacion Crear Protocolo|Investigacion Editar Protocolo|Investigacion Borrar Protocolo|Investigacion Ver Informe', ['only' => ['index']]);
 
         $this->middleware('permission:Investigacion Crear Protocolo', ['only' => ['create', 'store']]);
 

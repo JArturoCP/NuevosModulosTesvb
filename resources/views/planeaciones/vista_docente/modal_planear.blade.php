@@ -122,7 +122,6 @@
                                         @if($indice)
                                             <ul>
                                                 @php
-                                                    // Separar las líneas de texto del índice y mostrarlas
                                                     $lines = explode("\n", $indice->desc_indice);
                                                 @endphp
                                                 @foreach($lines as $line)
@@ -202,7 +201,7 @@
                                             </button>
                                         </form>
                                     @else
-                                        <button type="button" class="btn btn-sm btn-success" title="Guardar" data-toggle="modal"
+                                        <button type="button" class="btn btn-sm btn-success" title="Registrar Descripcion" data-toggle="modal"
                                                 data-target="#modalGuardarDiagnostico">
                                             <i class="fas fa-plus-circle" data-toggle="tooltip" title="Registrar Descripcion"></i>
                                         </button>

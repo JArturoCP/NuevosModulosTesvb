@@ -17,6 +17,7 @@ use App\Models\Planeaciones\PlanSecuenciaDidactica;
 use App\Models\Planeaciones\PlanSubtema;
 use App\Models\Planeaciones\PlanTemario;
 use App\Models\Planeaciones\PlanUnidade;
+use App\Models\Planeaciones\PlanIndices;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -155,6 +156,10 @@ class VistaDocenteController extends Controller
             ->where('grupo', $grupo)
             ->first();
 
+        $indice = PlanIndices::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
         $result = Planeacion::obtenerEstadisticas($periodo, $temario, $grupo);
 
         $registros = plan_sistema_evaluacion::where('id_encabezado', $id_temario)->get();
@@ -164,7 +169,7 @@ class VistaDocenteController extends Controller
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario','grupo','descripcion'
-            ,'descripciondiagnostico','registros','unidades'
+            ,'descripciondiagnostico','registros','unidades','indice'
         ));
 
     }
@@ -261,5 +266,113 @@ class VistaDocenteController extends Controller
 
         return redirect()->back()->with('success', 'Registros eliminados con éxito.');
     }
+
+    public function eliminarDescripcion($id_temario, $grupo)
+    {
+        $descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        if ($descripcion) {
+            $descripcion->delete();
+        }
+
+        return redirect()->back()->with('success', 'Descripción eliminada con éxito.');
+    }
+
+
+    public function eliminarDescripcionDiagnostico($id_temario, $grupo)
+    {
+        // Buscar la descripción diagnóstica basada en id_temario y grupo
+        $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        // Verificar si la descripción existe
+        if ($descripciondiagnostico) {
+            // Eliminar la descripción
+            $descripciondiagnostico->delete();
+
+            // Redirigir con un mensaje de éxito
+            return redirect()->back()->with('success', 'Descripción diagnóstica eliminada correctamente.');
+        }
+
+        // Si no se encuentra la descripción, redirigir con un mensaje de error
+        return redirect()->back()->with('error', 'Descripción diagnóstica no encontrada.');
+    }
+
+
+
+
+    public function guardarIndice($id_temario, $grupo)
+    {
+        request()->validate([
+            'desc_indice' => 'required|string'
+        ]);
+
+        $indice = new PlanIndices();
+        $indice->id_temario = $id_temario;
+        $indice->grupo = $grupo;
+        $indice->desc_indice = request('desc_indice');
+        $indice->save();
+
+        return redirect()->back()->with('success', 'Índice de aprovechamiento guardado con éxito.');
+    }
+    public function editarIndice($id_temario, $grupo)
+    {
+        // Consultar el índice basado en temario y grupo
+        $indice = PlanIndices::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        // Retornar la vista para editar el índice
+        return view('vista_docente.modal_editar_indice', compact('indice', 'id_temario', 'grupo'));
+    }
+    public function actualizarIndiceAprovechamiento(Request $request, $id_temario, $grupo)
+    {
+        // Validar el campo desc_indice
+        $request->validate([
+            'desc_indice' => 'required|string|max:1000',
+        ]);
+
+        // Buscar el índice usando id_temario y grupo
+        $indice = PlanIndices::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        // Verificar si el índice existe
+        if ($indice) {
+            // Actualizar la descripción del índice
+            $indice->desc_indice = $request->input('desc_indice');
+            $indice->save();
+
+            // Redirigir con un mensaje de éxito
+            return redirect()->back()->with('success', 'Índice de aprovechamiento actualizado con éxito.');
+        }
+
+        // Si no se encuentra el índice, redirigir con un mensaje de error
+        return redirect()->back()->with('error', 'Índice no encontrado.');
+    }
+
+    public function eliminarIndice($id_temario, $grupo)
+    {
+        // Buscar el índice usando id_temario y grupo
+        $indice = PlanIndices::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        // Verificar si el índice existe
+        if ($indice) {
+            // Eliminar el índice
+            $indice->delete();
+
+            // Redirigir con un mensaje de éxito
+            return redirect()->back()->with('success', 'Índice de aprovechamiento eliminado correctamente.');
+        }
+
+        // Si no se encuentra el índice, redirigir con un mensaje de error
+        return redirect()->back()->with('error', 'Índice no encontrado.');
+    }
+
 
 }
