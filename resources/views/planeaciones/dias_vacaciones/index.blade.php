@@ -3,6 +3,7 @@
 @section('template_title')
     Fechas Disponibles
 @endsection
+
 @section('content')
     <div class="w3-container">
         <div class="w3-card-4" style="width:100%;">
@@ -13,33 +14,37 @@
                 <div class="card-body">
                     <div class="container-fluid py-5">
                         <ul class="nav nav-tabs" id="myTab" role="tablist">
-                            <li class="nav-item {{session("editVacaciones")||session("successVacaciones")?'active':''}}"
-                                role="presentation">
-                                <a class="nav-link " id="dias-vacaciones-tab" data-toggle="tab"
+                            <!-- Pestaña de vacaciones -->
+                            <li class="nav-item">
+                                <a class="nav-link {{ session('editVacaciones') || session('successVacaciones') ? 'active show' : '' }}"
+                                   id="dias-vacaciones-tab" data-toggle="tab"
                                    href="#dias-vacaciones-pane" role="tab" aria-controls="dias-vacaciones-pane"
                                    aria-selected="true">Fechas de periodo vacacional</a>
                             </li>
-                            <li class="nav-item {{session("editCalificacion")||session("successCalificacion")?'active':''}}"
-                                role="presentation">
-                                <a class="nav-link " id="calificacion-tab" data-toggle="tab" href="#calificacion-pane"
-                                   role="tab" aria-controls="calificacion-pane" aria-selected="false">Fechas de pase
-                                    calificación</a>
+                            <!-- Pestaña de calificaciones -->
+                            <li class="nav-item">
+                                <a class="nav-link {{ session('editCalificacion') || session('successCalificacion') ? 'active show' : '' }}"
+                                   id="calificacion-tab" data-toggle="tab"
+                                   href="#calificacion-pane" role="tab"
+                                   aria-controls="calificacion-pane" aria-selected="false">Fechas de pase calificación</a>
                             </li>
-                            <li class="nav-item {{ session("editLaborales") || session("successLaborales") ? 'active' : '' }}"
-                                role="presentation">
-                                <a class="nav-link" id="laborales-tab" data-toggle="tab" href="#laborales-pane"
-                                   role="tab" aria-controls="laborales-pane"
-                                   aria-selected="false">Fechas días no laborales</a>
+                            <!-- Pestaña de días no laborales -->
+                            <li class="nav-item">
+                                <a class="nav-link {{ session('editLaborales') || session('successLaborales') ? 'active show' : '' }}"
+                                   id="laborales-tab" data-toggle="tab"
+                                   href="#laborales-pane" role="tab"
+                                   aria-controls="laborales-pane" aria-selected="false">Fechas días no laborales</a>
                             </li>
                         </ul>
+
                         <div class="tab-content">
-                            <div class="tab-pane fade {{session("editVacaciones")||session("success")?'show active':''}}"
-                                 id="dias-vacaciones-pane" role="tabpanel"
-                                 aria-labelledby="dias-vacaciones-tab">
+                            <!-- Panel de fechas de vacaciones -->
+                            <div class="tab-pane fade {{ session('editVacaciones') || session('success') ? 'show active' : '' }}"
+                                 id="dias-vacaciones-pane" role="tabpanel" aria-labelledby="dias-vacaciones-tab">
                                 <div class="container px-4 py-5" id="hanging-icons">
                                     @if($message = Session::get('success'))
                                         <div class="alert alert-success">
-                                            <p>{{$message}}</p>
+                                            <p>{{ $message }}</p>
                                         </div>
                                     @endif
                                     <div class="my-3 p-3 bg-body rounded shadow-sm" style="background-color: white">
@@ -52,8 +57,7 @@
                                                 <th>Periodo</th>
                                                 <th>Acciones</th>
                                                 <th>
-                                                    <button type="button"
-                                                            data-toggle="modal"
+                                                    <button type="button" data-toggle="modal"
                                                             data-target="#open_modal_vacaciones"
                                                             class="btn btn-success btn-rounded btn-icon">
                                                         <i class="fas fa-plus-circle"></i>
@@ -64,10 +68,10 @@
                                             <tbody>
                                             @foreach ($planDiasVacaciones as $vacaciones)
                                                 <tr>
-                                                    <th>{{$loop->index+1}}</th>
+                                                    <th>{{ $loop->index + 1 }}</th>
                                                     <td>{{ $vacaciones->f_inicio }}</td>
                                                     <td>{{ $vacaciones->f_final }}</td>
-                                                    <td>{{ $vacaciones->periodo->periodo}}</td>
+                                                    <td>{{ $vacaciones->periodo->periodo }}</td>
                                                     <td>
                                                         <form id="delete-form-{{ $vacaciones->id_vacaciones }}"
                                                               action="{{ route('dias_vacaciones.destroy', $vacaciones->id_vacaciones) }}"
@@ -82,31 +86,27 @@
                                                             <i class="fas fa-trash-alt"></i>
                                                         </button>
 
-                                                        <a type="button"
-                                                           href="#open_modal_editVacaciones{{ $vacaciones->id_vacaciones }}"
-                                                           class="btn btn-success btn-sm"
-                                                           data-toggle="modal"
-                                                           data-id="{{ $vacaciones->id_vacaciones }}">
-                                                            <i class="far fa-edit"></i>
-                                                        </a>
-
-                                                        @include("planeaciones.dias_vacaciones.edit")
+                                                            <a href="#open_modal_editVacaciones{{ $vacaciones->id_vacaciones }}"
+                                                               class="btn btn-success btn-sm" data-toggle="modal">
+                                                                <i class="far fa-edit"></i>
+                                                            </a>
+                                                        @include("planeaciones.dias_vacaciones.edit", ['id' => $vacaciones->id_vacaciones])
                                                     </td>
                                                 </tr>
-
                                             @endforeach
                                             </tbody>
                                         </table>
                                     </div>
                                 </div>
                             </div>
-                            <div class="tab-pane fade {{session("editCalificacion")||session("successCalificacion")?'show active':''}}"
-                                 id="calificacion-pane" role="tabpanel"
-                                 aria-labelledby="calificacion-tab">
+
+                            <!-- Panel de fechas de calificación -->
+                            <div class="tab-pane fade {{ session('editCalificacion') || session('successCalificacion') ? 'show active' : '' }}"
+                                 id="calificacion-pane" role="tabpanel" aria-labelledby="calificacion-tab">
                                 <div class="container px-4 py-5" id="hanging-icons">
                                     @if($message = Session::get('successCalificacion'))
                                         <div class="alert alert-success">
-                                            <p>{{$message}}</p>
+                                            <p>{{ $message }}</p>
                                         </div>
                                     @endif
                                     <div class="my-3 p-3 bg-body rounded shadow-sm" style="background-color: white">
@@ -119,24 +119,21 @@
                                                 <th>Periodo</th>
                                                 <th>Acciones</th>
                                                 <th>
-                                                    <button type="button"
-                                                            data-toggle="modal"
+                                                    <button type="button" data-toggle="modal"
                                                             data-target="#open_modal_calificacion"
                                                             class="btn btn-success btn-rounded btn-icon">
                                                         <i class="fas fa-plus-circle"></i>
                                                     </button>
-
                                                 </th>
                                             </tr>
                                             </thead>
                                             <tbody>
                                             @foreach ($paseCal as $calificaciones)
                                                 <tr>
-                                                    <th>{{$loop->index+1}}</th>
-
-                                                    <td>{{ $calificaciones->f_inicio}}</td>
+                                                    <th>{{ $loop->index + 1 }}</th>
+                                                    <td>{{ $calificaciones->f_inicio }}</td>
                                                     <td>{{ $calificaciones->f_final }}</td>
-                                                    <td>{{ $calificaciones->periodo->periodo}}</td>
+                                                    <td>{{ $calificaciones->periodo->periodo }}</td>
                                                     <td>
                                                         <form id="delete-form-{{ $calificaciones->id_pase }}"
                                                               action="{{ route('fecha_calificacion.destroy', $calificaciones->id_pase) }}"
@@ -151,17 +148,12 @@
                                                             <i class="fas fa-trash-alt"></i>
                                                         </button>
 
-                                                        <a type="button"
-                                                           href="#open_modal_editCalificaciones{{ $calificaciones->id_pase }}"
-                                                           class="btn btn-success btn-sm"
-                                                           data-toggle="modal"
-                                                           data-id="{{ $calificaciones->id_pase }}">
-                                                            <i class="far fa-edit"></i>
-                                                        </a>
-
-                                                        @include("planeaciones.pase_cal.edit")
+                                                            <a href="#open_modal_editCalificaciones{{ $calificaciones->id_pase }}"
+                                                               class="btn btn-success btn-sm" data-toggle="modal">
+                                                                <i class="far fa-edit"></i>
+                                                            </a>
+                                                        @include("planeaciones.pase_cal.edit", ['id' => $calificaciones->id_pase])
                                                     </td>
-
                                                 </tr>
                                             @endforeach
                                             </tbody>
@@ -170,12 +162,13 @@
                                 </div>
                             </div>
 
-                            <div class="tab-pane fade {{ session("editLaborales") || session("successLaborales")?'show active':'' }}"
+                            <!-- Panel de fechas no laborales -->
+                            <div class="tab-pane fade {{ session('editLaborales') || session('successLaborales') ? 'show active' : '' }}"
                                  id="laborales-pane" role="tabpanel" aria-labelledby="laborales-tab">
                                 <div class="container px-4 py-5" id="hanging-icons">
-                                    @if($message = Session::get('success'))
+                                    @if($message = Session::get('successLaborales'))
                                         <div class="alert alert-success">
-                                            <p>{{$message}}</p>
+                                            <p>{{ $message }}</p>
                                         </div>
                                     @endif
                                     <div class="my-3 p-3 bg-body rounded shadow-sm" style="background-color: white">
@@ -187,26 +180,20 @@
                                                 <th>Periodo</th>
                                                 <th>Acciones</th>
                                                 <th>
-                                                    <button type="button"
-                                                            data-toggle="modal"
+                                                    <button type="button" data-toggle="modal"
                                                             data-target="#open_modal_laborale"
                                                             class="btn btn-success btn-rounded btn-icon">
                                                         <i class="fas fa-plus-circle"></i>
                                                     </button>
-                                                    @if ($message = Session::get('success'))
-                                                        <div class="alert alert-success">
-                                                            <p>{{ $message }}</p>
-                                                        </div>
-                                                    @endif
                                                 </th>
                                             </tr>
                                             </thead>
                                             <tbody>
                                             @foreach ($planDiasNoLaborales as $planDiasNoLaborale)
                                                 <tr>
-                                                    <th>{{$loop->index+1}}</th>
+                                                    <th>{{ $loop->index + 1 }}</th>
                                                     <td>{{ $planDiasNoLaborale->fecha }}</td>
-                                                    <td>{{ $planDiasNoLaborale->periodo->periodo}}</td>
+                                                    <td>{{ $planDiasNoLaborale->periodo->periodo }}</td>
                                                     <td>
                                                         <form id="delete-form-{{ $planDiasNoLaborale->id_fecha }}"
                                                               action="{{ route('plan-dias-no-laborale.destroy', $planDiasNoLaborale->id_fecha) }}"
@@ -214,24 +201,17 @@
                                                             @csrf
                                                             @method('DELETE')
                                                         </form>
-
                                                         <button type="button" class="btn btn-danger btn-sm"
                                                                 onclick="confirmDeletion({{ $planDiasNoLaborale->id_fecha }})"
                                                                 style="margin-right: 10px;">
                                                             <i class="fas fa-trash-alt"></i>
                                                         </button>
-
-                                                        <a type="button"
-                                                           href="#open_modal_editDiasnoLaborales{{ $planDiasNoLaborale->id_fecha }}"
-                                                           class="btn btn-success btn-sm"
-                                                           data-toggle="modal"
-                                                           data-id="{{ $planDiasNoLaborale->id_fecha }}">
-                                                            <i class="far fa-edit"></i>
-                                                        </a>
-
-                                                        @include("planeaciones.plan-dias-no-laborale.edit")
+                                                            <a href="#open_modal_editDiasnoLaborales{{ $planDiasNoLaborale->id_fecha }}"
+                                                               class="btn btn-success btn-sm" data-toggle="modal">
+                                                                <i class="far fa-edit"></i>
+                                                            </a>
+                                                        @include("planeaciones.plan-dias-no-laborale.edit", ['id' => $planDiasNoLaborale->id_fecha])
                                                     </td>
-
                                                 </tr>
                                             @endforeach
                                             </tbody>
@@ -245,10 +225,11 @@
             </div>
         </div>
     </div>
+
     @include("planeaciones.dias_vacaciones.create")
     @include("planeaciones.pase_cal.create")
     @include("planeaciones.plan-dias-no-laborale.create")
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <script>
         function confirmDeletion(id) {
             const form = document.getElementById(`delete-form-${id}`);
@@ -269,7 +250,7 @@
                 cancelButtonText: 'Cancelar'
             }).then((result) => {
                 if (result.isConfirmed) {
-                    form.submit();
+                    setTimeout(() => form.submit(), 100); // Añadir un pequeño retraso
                 }
             });
         }
