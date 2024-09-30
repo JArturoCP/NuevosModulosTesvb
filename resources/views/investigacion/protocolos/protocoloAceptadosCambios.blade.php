@@ -25,7 +25,7 @@
                         <button class="btn btn-warning" data-toggle="modal" data-target="#modalresumenAceC{{ $loop->index }}" title="Ver resumen">Ver resumen</button>
                     </td>
                     <td>
-                        @php $statusEdit=$protocolo->estado==1||$protocolo->estado==7?true:false @endphp
+                        @php $statusEdit=$protocolo->estado==1||$protocolo->estado==8?true:false @endphp
 
                         <div class="justify-content-start row">
                             <!--Botones-->
