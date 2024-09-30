@@ -30,6 +30,19 @@ class GnralMaterias extends Model
 
     }
 
+    public static function vista_docentes($id_docente, $id_periodo)
+    {
+        return GnralHorarios::join("gnral_personales", "gnral_horarios.id_personal", "gnral_personales.id_personal")
+            ->join("gnral_periodo_carreras", "gnral_horarios.id_periodo_carrera", "gnral_periodo_carreras.id_periodo_carrera")
+            ->join("gnral_carreras", "gnral_periodo_carreras.id_carrera", "gnral_carreras.id_carrera")
+            ->join("gnral_periodos", "gnral_periodo_carreras.id_periodo", "gnral_periodos.id_periodo")
+            ->where("gnral_horarios.id_personal", $id_docente)
+            ->where("gnral_periodos.id_periodo", $id_periodo)
+            ->select("gnral_personales.nombre", "gnral_carreras.nombre as carrera", "gnral_periodos.periodo", "gnral_carreras.id_carrera")
+            ->first(); // Cambia get() por first()
+    }
+
+
     public static function materias_carrera($id_docente, $id_periodo)
     {
         return GnralHorarios::join("gnral_personales", "gnral_horarios.id_personal", "gnral_personales.id_personal")

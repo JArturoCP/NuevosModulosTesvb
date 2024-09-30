@@ -58,5 +58,10 @@ class PlanUnidade extends Model
         return $this->hasOne(PlanControlAdmin::class, 'id_unidad', 'id_unidad');
     }
 
+    public function eje()
+    {
+        return $this->belongsTo(Plan_ejes::class, 'id');
+    }
+
 
 }

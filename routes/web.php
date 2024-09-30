@@ -77,6 +77,8 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::get('/plan-estrategias/{id}/edit', 'Planeaciones\PlanEstrategiaController@edit')->name('plan-estrategia.edit');
     Route::patch('/plan-estrategias/{id}', 'Planeaciones\PlanEstrategiaController@update')->name('plan-estrategias.update');
 
+    Route::get('plan-unidades/{id}/edit', [\App\Models\Planeaciones\PlanUnidade::class, 'edit'])->name('plan-unidades.edit');
+
 
     Route::get("get_materias/{id_reticula}", [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'getMaterias']);
     Route::get("getDatos_materia", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'getDatos']);
