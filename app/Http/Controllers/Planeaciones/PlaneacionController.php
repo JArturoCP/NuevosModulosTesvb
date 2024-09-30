@@ -547,53 +547,40 @@ class PlaneacionController extends Controller
         $pdf->Cell(35, 10, utf8_decode(''), 1, 0, 'C', true);
         $pdf->Cell(242, 10, utf8_decode('Ejes'), 1, 0, 'C', true);
         $pdf->Ln();
-
-        $anchoCeldaUnidad = 35;      // Ancho de la celda de la unidad
-        $anchoCeldaEje = 60.5;       // Ancho de las celdas de los ejes
-        $alturaLineaEje = 10;        // Altura de las celdas de los ejes
+        $anchoCeldaUnidad = 35;
+        $anchoCeldaEje = 60.5;
+        $alturaLineaEje = 10;
         $id_encabezado = $planEncabezado->id_encabezado;
         $unidadesA = [];
         $unidadID = [];
         $factoresA = [];
-        $anchoCelda = 35;            // Ancho base de las celdas
-        $alturaLinea = 4;            // Altura de las celdas
+        $anchoCelda = 35;
+        $alturaLinea = 4;
 
         $pdf->Cell($anchoCeldaUnidad, 10, utf8_decode('Unidad:'), 1, 0, 'C', true);
         foreach ($ejes as $eje) {
             $pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($eje->descripcion), 1, 0, 'C', true);
         }
         $pdf->Ln();
-
-// Obtener datos de unidades y factores
         foreach ($unidades as $unidad) {
             $unidadesA[] = $unidad->numero . '. ' . $unidad->nombre;
             $unidadID[] = $unidad->id_unidad;
         }
-
         foreach ($unidadID as $id_unidad) {
             $factoresA[$id_unidad] = plan_sistema_evaluacion::getFactoresPonderacionByEncabezadoYUnidad($id_encabezado, $id_unidad);
         }
-
-// Iterar sobre cada unidad
         foreach ($unidadesA as $index => $unidad) {
             $factores = $factoresA[$unidadID[$index]];
             $factoresPorEjes = [];
-
             foreach ($factores as $factor) {
                 $factoresPorEjes[$factor->id_eje][] = $factor;
             }
-
-            // Imprimir el nombre de la unidad en la tabla
             $pdf->SetFont('Arial', 'B', 10); // Cambiar a negrita para el nombre
             $pdf->MultiCell(35, 10, utf8_decode($unidad), 1, 0, 'C', true);
-
-            // Imprimir los encabezados de los ejes
             foreach ($ejes as $eje) {
                 $pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($eje->descripcion), 1, 0, 'C', true);
             }
-            $pdf->Ln(); // Salto de línea después del encabezado de la unidad y ejes
-
-            // Imprimir los factores debajo de cada eje
+            $pdf->Ln();
             $maxFactores = 0;
             foreach ($ejes as $eje) {
                 if (isset($factoresPorEjes[$eje->id])) {
@@ -601,24 +588,17 @@ class PlaneacionController extends Controller
                 }
             }
 
-            // Imprimir los factores debajo de cada eje
             for ($i = 0; $i < $maxFactores; $i++) {
                 foreach ($ejes as $eje) {
-                    // Comprobar si hay un factor en la posición actual para este eje
                     if (isset($factoresPorEjes[$eje->id]) && isset($factoresPorEjes[$eje->id][$i])) {
                         $factor = $factoresPorEjes[$eje->id][$i];
-                        // Imprimir el factor
                         $pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($factor->desc_factor . ' (' . $factor->ponderacion . '%)'), 1, 0, 'C');
                     } else {
-                        // Si no hay factor, imprimir celda vacía
                         $pdf->Cell($anchoCeldaEje, $alturaLineaEje, '', 1, 0, 'C');
                     }
                 }
-                // Salto de línea después de imprimir los factores
                 $pdf->Ln();
             }
-
-            // Salto de línea después de cada unidad para separar visualmente
             $pdf->Ln();
         }
 
