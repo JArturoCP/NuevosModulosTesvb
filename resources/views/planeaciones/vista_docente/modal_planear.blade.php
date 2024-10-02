@@ -235,14 +235,14 @@
                                                             <thead>
                                                             <tr>
                                                                 <th>
-                                                                    Hrs Prácticas: {{$unidad->total_practica ?? 0}}
+                                                                    Hrs Prácticas: {{ $total_t ?? 0 }}
                                                                 </th>
                                                                 <th>
-                                                                    Hrs Teóricas: {{$unidad->total_teoria ?? 0}}
+                                                                    Hrs Teóricas: {{ $total_p ?? 0 }}
                                                                 </th>
                                                             </tr>
-                                                            <tr>
-                                                                <th style="text-align: right;">
+
+                                                            <th style="text-align: right;">
                                                                     <a type="button" data-toggle="tooltip"
                                                                        title="Agregar sesión"
                                                                        href="{{ route('editPlaneacion', [$datos_materia_docente[0]->id_temario, $unidad->id_unidad, $datos_materia_docente[0]->grupo]) }}"

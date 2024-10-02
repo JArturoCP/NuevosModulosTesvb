@@ -169,7 +169,7 @@ class VistaDocenteController extends Controller
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario','grupo','descripcion'
-            ,'descripciondiagnostico','registros','unidades','indice'
+            ,'descripciondiagnostico','registros','unidades','indice','total_p','total_t'
         ));
 
     }
