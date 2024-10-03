@@ -7,6 +7,7 @@ use App\Models\plandiscapacidad_descripciones;
 use App\Models\Planeaciones\DiscapacidadDescripcion;
 use App\Models\Planeaciones\Plan_ejes;
 use App\Models\Planeaciones\Plan_factores;
+use App\Models\Planeaciones\Plan_Pase_Cal;
 use App\Models\Planeaciones\plan_sistema_evaluacion;
 use App\Models\Planeaciones\Planeacion;
 use App\Models\Planeaciones\PlanEncabezado;
@@ -119,12 +120,13 @@ class VistaDocenteController extends Controller
                 $f['fecha_entrega'] = $fechaa_ent;
             }
         }
-        /*foreach ($fechas_sesion as $key => $fecha ) {
+        foreach ($fechas_sesion as $key => $fecha ) {
             foreach ($fecha as $key => $f) {
                 $fechaa = Carbon::createFromFormat('Y-m-d', $f->fecha_sesion)->format('d-m-Y');
                 $f['fecha_sesion'] = $fechaa;
             }
         }
+        /*
         foreach ($productos_sesion as $key => $producto) {
             foreach ($producto as $key => $p) {
                 $fecha = Carbon::createFromFormat('Y-m-d', $p->fecha_sesion)->format('d-m-Y');
@@ -373,6 +375,7 @@ class VistaDocenteController extends Controller
         // Si no se encuentra el índice, redirigir con un mensaje de error
         return redirect()->back()->with('error', 'Índice no encontrado.');
     }
+
 
 
 
