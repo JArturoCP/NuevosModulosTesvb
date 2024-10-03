@@ -54,12 +54,15 @@
                                                             </a>
                                                         </td>
                                                         <td>
-                                                            <a class="btn"
-                                                               href="{{url('plan-temarios',$mat->id_materia)}}"
-                                                               data-toggle="tooltip"
-                                                               title="Gestionar Planeaciòn de {{ $mat->nombre }} ">
-                                                                <i class="fas fa-eye">Aprobar Planeaciones</i>
-                                                            </a>
+                                                                <div style="padding: 20px; text-align: center;">
+                                                                    <a type="button" target="_blank" data-toggle="tooltip"
+                                                                       title="Ver Planeacion para Revisión"
+                                                                       href="{{route('downloadPdf',[$datos_materia_docente[0]->id_temario, $datos_materia_docente[0]->grupo])}}"
+                                                                       class="btn btn-info btn-icon-split">
+                                                                        <span class="text">Ver Planeación</span>
+                                                                    </a>
+                                                                </div>
+
                                                         </td>
                                                     </tr>
                                                 @endforeach
