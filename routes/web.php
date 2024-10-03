@@ -83,7 +83,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::get("getDatos_materia", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'getDatos']);
     Route::get("datos_materia", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'materias_datos()']);
     Route::get("get_datos_unidades", [\App\Http\Controllers\Planeaciones\PlanUnidadeController::class, 'get_datos_unidades']);
-    Route::get("get_carreras/{id_carreras}", [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'Listarcarrera']);
+    Route::get('get_carreras/{id_carrera}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'Listarcarrera'])->name('get_carreras');
     Route::resource('plan-estrategia', Planeaciones\PlanEstrategiaController::class);
     Route::resource('planeacion', \App\Http\Controllers\Planeaciones\PlaneacionController::class);
     Route::post('/planeacion', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'store'])->name('planeacion.store');

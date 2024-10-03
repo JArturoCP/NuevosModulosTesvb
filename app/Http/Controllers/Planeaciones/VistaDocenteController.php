@@ -54,7 +54,7 @@ class VistaDocenteController extends Controller
         //return compact("vista_docente", "materias_docente", "materias", "materiasGrup");
         //return $materias_docente;
         // dd($materias_docente);
-        return view("planeaciones.vista_docente.planear", compact("vista_docente", "materias", "materias_docente"));
+        return view("planeaciones.vista_docente.planear", compact("vista_docente", "materias", "materias_docente","id_carrera"));
     }
 
 
@@ -93,20 +93,20 @@ class VistaDocenteController extends Controller
         $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
 
-        foreach($sesion as $ss){
-            $total_p = 0;
-            $total_t = 0;
-            foreach($ss as $s){
-                if($s->horas_practica) {
+        $total_p = 0;
+        $total_t = 0;
+
+        foreach($sesion as $ss) {
+            foreach($ss as $s) {
+                if(isset($s->horas_practica)) {
                     $total_p += $s->horas_practica;
                 }
-                if($s->horas_teoria) {
+                if(isset($s->horas_teoria)) {
                     $total_t += $s->horas_teoria;
                 }
             }
-            $ss['total_t'] = $total_t;
-            $ss['total_p'] = $total_p;
         }
+
 
         foreach ($fecha_eva as $key => $fecha )
         {
@@ -169,7 +169,7 @@ class VistaDocenteController extends Controller
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario','grupo','descripcion'
-            ,'descripciondiagnostico','registros','unidades','indice'
+            ,'descripciondiagnostico','registros','unidades','indice', 'total_t','total_p'
         ));
 
     }
