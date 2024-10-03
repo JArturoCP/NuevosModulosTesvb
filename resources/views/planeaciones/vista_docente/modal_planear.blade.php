@@ -17,8 +17,7 @@
     <span class="badge badge-pill badge-primary" style="float: right;margin-top: -35px; background: #43a1d2;">
     <label>{{$vista_docente[0]->nombre}}</label>
     {{$vista_docente[0]->periodo}}
-</span>
-
+    </span>
     <div class="w3-card-4 " style="max-width: 100rem;">
         <nav aria-label="breadcrumb" style="margin-top: 20px;">
             <ol class="breadcrumb">
@@ -41,7 +40,6 @@
                 <p>Al menos debe de registrar una fecha</p>
             </div>
         @endif
-
         @if($fechas_para_planear && count($fechas_para_planear) > 0)
             <div class="w3-container">
                 <div class="card-body">
@@ -180,9 +178,7 @@
                                         Sin registros
                                     @endif
                                 </td>
-
                             </tr>
-
                             <tr>
                                 <th scope="row">Resultados y análisis de la evaluación diagnóstica:</th>
                                 <td colspan="8">
@@ -235,10 +231,10 @@
                                                             <thead>
                                                             <tr>
                                                                 <th>
-                                                                    Hrs Prácticas: {{ $total_t ?? 0 }}
+                                                                    Hrs Prácticas: {{ $total_p ?? 0 }}
                                                                 </th>
                                                                 <th>
-                                                                    Hrs Teóricas: {{ $total_p ?? 0 }}
+                                                                    Hrs Teóricas: {{ $total_t ?? 0 }}
                                                                 </th>
                                                             </tr>
 

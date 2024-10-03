@@ -54,7 +54,7 @@ class VistaDocenteController extends Controller
         //return compact("vista_docente", "materias_docente", "materias", "materiasGrup");
         //return $materias_docente;
         // dd($materias_docente);
-        return view("planeaciones.vista_docente.planear", compact("vista_docente", "materias", "materias_docente"));
+        return view("planeaciones.vista_docente.planear", compact("vista_docente", "materias", "materias_docente","id_carrera"));
     }
 
 
@@ -169,7 +169,7 @@ class VistaDocenteController extends Controller
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario','grupo','descripcion'
-            ,'descripciondiagnostico','registros','unidades','indice','total_p','total_t'
+            ,'descripciondiagnostico','registros','unidades','indice'
         ));
 
     }
