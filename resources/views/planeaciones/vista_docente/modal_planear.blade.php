@@ -17,7 +17,8 @@
     <span class="badge badge-pill badge-primary" style="float: right;margin-top: -35px; background: #43a1d2;">
     <label>{{$vista_docente[0]->nombre}}</label>
     {{$vista_docente[0]->periodo}}
-    </span>
+</span>
+
     <div class="w3-card-4 " style="max-width: 100rem;">
         <nav aria-label="breadcrumb" style="margin-top: 20px;">
             <ol class="breadcrumb">
@@ -40,6 +41,7 @@
                 <p>Al menos debe de registrar una fecha</p>
             </div>
         @endif
+
         @if($fechas_para_planear && count($fechas_para_planear) > 0)
             <div class="w3-container">
                 <div class="card-body">
@@ -178,7 +180,9 @@
                                         Sin registros
                                     @endif
                                 </td>
+
                             </tr>
+
                             <tr>
                                 <th scope="row">Resultados y análisis de la evaluación diagnóstica:</th>
                                 <td colspan="8">
@@ -231,14 +235,14 @@
                                                             <thead>
                                                             <tr>
                                                                 <th>
-                                                                    Hrs Prácticas: {{ $total_p ?? 0 }}
+                                                                    Hrs Prácticas: {{$unidad->total_practica ?? 0}}
                                                                 </th>
                                                                 <th>
-                                                                    Hrs Teóricas: {{ $total_t ?? 0 }}
+                                                                    Hrs Teóricas: {{$unidad->total_teoria ?? 0}}
                                                                 </th>
                                                             </tr>
-
-                                                            <th style="text-align: right;">
+                                                            <tr>
+                                                                <th style="text-align: right;">
                                                                     <a type="button" data-toggle="tooltip"
                                                                        title="Agregar sesión"
                                                                        href="{{ route('editPlaneacion', [$datos_materia_docente[0]->id_temario, $unidad->id_unidad, $datos_materia_docente[0]->grupo]) }}"
@@ -336,16 +340,23 @@
                                                             @endforeach
                                                             @if($loop->last)
                                                                 <tr>
-                                                                    <td style="background-color: #f0f0f0; border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                    </td>
+                                                                    <td style="background-color: #f0f0f0; border: 1px solid #ddd; padding: 8px; text-align: center;"></td>
                                                                     <td style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
-                                                                        <span id="fecha-evaluacion">{{ $unidades->first()->fecha_evaluacion }}</span>
+                                                                        {{ $unidades->first()->fecha_evaluacion ?? 'No hay evaluación' }}
                                                                     </td>
                                                                     <td colspan="3" style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
                                                                         Evaluación
                                                                     </td>
                                                                     <td style="background-color: #f0f0f0; border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                        <button onclick="eliminarFecha()" style="padding: 5px 10px; background-color: red; color: white; border: none; cursor: pointer;">Eliminar Fecha</button>
+                                                                        @if($unidades->first()->controlAdmin)
+                                                                            <form action="{{ route('ControlAdmin.destroy', $unidades->first()->controlAdmin->id_control_admin) }}" method="POST">
+                                                                                @csrf
+                                                                                @method('DELETE')
+                                                                                <button type="submit" data-toggle="tooltip" title="Eliminar Evaluación" class="btn" onclick="return confirm('¿desea eliminarlo?')">
+                                                                                    <i class="fas fa-trash"></i>
+                                                                                </button>
+                                                                            </form>
+                                                                        @endif
                                                                     </td>
                                                                 </tr>
 
@@ -641,14 +652,7 @@
                             }
                         });
                     }
-
-
-
                 </script>
-
-
-
-
 
     @include('planeaciones.vista_docente.modal_discapacidad')
     @include('planeaciones.vista_docente.modal_editar_discapacidad')
