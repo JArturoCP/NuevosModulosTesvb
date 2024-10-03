@@ -13,6 +13,7 @@ use App\Models\Planeaciones\Planeacion;
 use App\Models\Planeaciones\PlanEncabezado;
 use App\Models\Planeaciones\PlanEstraSesion;
 use App\Models\Planeaciones\PlanEstrategia;
+use App\Models\Planeaciones\PlanIndices;
 use App\Models\Planeaciones\PlanProdSesion;
 use App\Models\Planeaciones\PlanProducto;
 use App\Models\Planeaciones\PlanResDiagnostico;
@@ -231,6 +232,10 @@ class PlaneacionController extends Controller
 
     public function downloadPdf(Request $request, $id_temario, $grupo)
     {
+        $grupoSRT = substr($grupo, 2, 1);
+        $indice = PlanIndices::where('id_temario', $id_temario)
+            ->where('grupo', $grupoSRT)
+            ->first();
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia);
         $unidades = PlanTemario::temas($temario->id_unidad);
@@ -264,6 +269,16 @@ class PlaneacionController extends Controller
         $primeraF = $fechas_no_laborales->first();
         $ultimaF = $fechas_no_laborales->last();
         $ejes = Plan_ejes::all();
+        $carreras = DB::table('gnral_carreras as c')
+            ->join('gnral_jefes_periodos as jp', 'jp.id_carrera', '=', 'c.id_carrera')
+            ->join('gnral_periodos as p', 'jp.id_periodo', '=', 'p.id_periodo')
+            ->join('plan_temarios as t', 't.id_temario', '=', DB::raw($temario->id_temario))
+            ->join('gnral_personales as pr', 'pr.id_personal', '=', 'jp.id_personal')
+            ->select('c.nombre', 'jp.id_personal', 'pr.id_personal', 'pr.nombre')
+            ->where('p.id_periodo', '=', $periodo)
+            ->where('c.id_carrera', '=', session('id_carrera'))
+            ->groupBy('c.nombre', 'jp.id_personal', 'pr.id_personal', 'pr.nombre')
+            ->get();
         function getCellHeight($pdf, $width, $text)
         {
             $lineHeight = 10; // Altura de la línea
@@ -370,8 +385,18 @@ class PlaneacionController extends Controller
         $pdf->Cell(26.5, 7, $result->estudiantes_mujeres, 1);
         $pdf->Ln();
         $pdf->SetFont('Arial', 'B', 10);
-        $pdf->Cell(115, 15, utf8_decode('Índices de aprovechamiento de asignaturas por grupo:'), 1, 0, 'L', true);
-        $pdf->Cell(162, 15, 'Taller de Investigacion II: 91%', 1, 1, 'L');
+        $cellWidth = 162;
+        $lineHeight = 15;
+        $text = utf8_decode($indice->desc_indice) ?? 'no hay registro';
+        $textWidth = $pdf->GetStringWidth($text);
+        if ($textWidth > $cellWidth) {
+            $numberOfLines = ceil($textWidth / $cellWidth);
+        } else {
+            $numberOfLines = 1;
+        }
+        $dynamicHeight = $lineHeight * $numberOfLines;
+        $pdf->Cell(115, $dynamicHeight, utf8_decode('Índices de aprovechamiento de asignaturas por grupo:'), 1, 0, 'L', true);
+        $pdf->Cell($cellWidth, $dynamicHeight, $text, 1, 1, 'L');
         $pdf->Cell(115, 10, utf8_decode('Número de estudiantes en curso de repetición:'), 1, 0, 'L', true);
         $pdf->Cell(35, 10, $result->estudiantes_repeticion, 1, 1, 'L');
         $pdf->SetXY($pdf->GetX() + 150, $pdf->GetY() - 10);
@@ -521,23 +546,26 @@ class PlaneacionController extends Controller
 
                 $contador++;
             }
+            if (!empty($unidade->fecha_evaluacion)) {
+                $texto = "Examen\nEvaluación de actividades\nEntrega de Evidencias";
+                $lineas = explode("\n", $texto);
+                $num_lineas = count($lineas);
+                $altura_celda = $num_lineas * 10;
 
-            $texto = "Examen\nEvaluación de actividades\nEntrega de Evidencias";
-            $lineas = explode("\n", $texto);
-            $num_lineas = count($lineas);
-            $altura_celda = $num_lineas * 10;
-            $pdf->Cell(20, $altura_celda, $contador, 1, 0, 'C');
-            $pdf->MultiCell(30, $altura_celda, utf8_decode($unidade->fecha_evaluacion), 1, 'C');
-            $pdf->SetXY($pdf->GetX() - 247, $pdf->GetY() - $altura_celda);
-            $pdf->SetFont('Arial', 'B', 10);
-            $pdf->MultiCell(227, $altura_celda / $num_lineas, utf8_decode($texto), 1, 'C');
-            $contador++;
+                $pdf->Cell(20, $altura_celda, $contador, 1, 0, 'C');
+                $pdf->MultiCell(30, $altura_celda, utf8_decode($unidade->fecha_evaluacion), 1, 'C');
+                $pdf->SetXY($pdf->GetX() - 247, $pdf->GetY() - $altura_celda);
+                $pdf->SetFont('Arial', 'B', 10);
+                $pdf->MultiCell(227, $altura_celda / $num_lineas, utf8_decode($texto), 1, 'C');
+                $contador++;
+            }
+
         }
 
         $pdf->AddPage();
-        $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
+        $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 15);
         $pdf->SetFont('Arial', 'B', 8);
-        $pdf->SetXY($pdf->GetX() + 5, $pdf->GetY() + 25);
+        $pdf->SetXY($pdf->GetX() + 5, $pdf->GetY() + 10);
         $pdf->Cell(0, 10, utf8_decode('TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO'), 0, 1, 'C');
         $pdf->Ln(2);
         $pdf->SetFillColor(211, 211, 211);
@@ -556,11 +584,10 @@ class PlaneacionController extends Controller
         $factoresA = [];
         $anchoCelda = 35;
         $alturaLinea = 4;
-
         $pdf->Cell($anchoCeldaUnidad, 10, utf8_decode('Unidad:'), 1, 0, 'C', true);
-        foreach ($ejes as $eje) {
-            $pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($eje->descripcion), 1, 0, 'C', true);
-        }
+        /*foreach ($ejes as $eje) {
+            //$pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($eje->descripcion), 1, 0, 'C', true);
+        }*/
         $pdf->Ln();
         foreach ($unidades as $unidad) {
             $unidadesA[] = $unidad->numero . '. ' . $unidad->nombre;
@@ -575,8 +602,9 @@ class PlaneacionController extends Controller
             foreach ($factores as $factor) {
                 $factoresPorEjes[$factor->id_eje][] = $factor;
             }
-            $pdf->SetFont('Arial', 'B', 10); // Cambiar a negrita para el nombre
+            $pdf->SetFont('Arial', 'B', 10);
             $pdf->MultiCell(35, 10, utf8_decode($unidad), 1, 0, 'C', true);
+            $pdf->SetXY($pdf->GetX() + 35, $pdf->GetY() -30);
             foreach ($ejes as $eje) {
                 $pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($eje->descripcion), 1, 0, 'C', true);
             }
@@ -587,8 +615,9 @@ class PlaneacionController extends Controller
                     $maxFactores = max($maxFactores, count($factoresPorEjes[$eje->id]));
                 }
             }
-
             for ($i = 0; $i < $maxFactores; $i++) {
+                $pdf->SetXY($pdf->GetX() + 35, $pdf->GetY());
+
                 foreach ($ejes as $eje) {
                     if (isset($factoresPorEjes[$eje->id]) && isset($factoresPorEjes[$eje->id][$i])) {
                         $factor = $factoresPorEjes[$eje->id][$i];
@@ -597,13 +626,83 @@ class PlaneacionController extends Controller
                         $pdf->Cell($anchoCeldaEje, $alturaLineaEje, '', 1, 0, 'C');
                     }
                 }
-                $pdf->Ln();
+                $pdf->Cell(0, $alturaLineaEje, '', 0, 1, 'C', true);
+            }
+            if ($i < $maxFactores) {
+                $pdf->Cell(0, $alturaLineaEje, '', 1, 1, 'C', true);
+            }
+        }
+        $pdf->SetFont('Arial', 'B', 12);
+        $pdf->MultiCell(0,5,utf8_decode("Nota: En caso de encontrar cualquiera de las actividades plagiadas o falsificadas el estudiante perderá el derecho de\nevaluación de todos los ejes."), 1,  'C');
+        $pdf->MultiCell(30,8,utf8_decode("Adaptación\ncurricular:"), 1,  'C',true);
+        $pdf->SetXY($pdf->GetX()+30 , $pdf->GetY()-16);
+        $pdf->Cell(247,16,utf8_decode(''), 1,  'C');
+        $pdf->SetXY($pdf->GetX()-30 , $pdf->GetY());
+        $pdf->Cell(30,20,utf8_decode('Elaboró:'),1,0,'C',true);
+        $pdf->SetXY($pdf->GetX() , $pdf->GetY());
+        $pdf->Cell(108.5,20,utf8_decode($vista_docente->nombre),1,0,'C',);
+        $pdf->SetXY($pdf->GetX() , $pdf->GetY());
+        foreach ($carreras as $carrera) {
+            $pdf->Cell(30,20,utf8_decode('Autorizó:'),1,0,'C',true);
+            $pdf->SetXY($pdf->GetX() , $pdf->GetY());
+            $pdf->Cell(108.5,20,utf8_decode($carrera->nombre),1,0,'C',);
+        }
+        $pdf->AddPage();
+        $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->SetXY($pdf->GetX() + 5, $pdf->GetY() + 25);
+        $pdf->Cell(0, 10, utf8_decode('TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO'), 0, 1, 'C');
+        $pdf->Ln(2);
+        $pdf->SetFont('Arial', 'B', 8);
+        $pdf->Cell(0,10,utf8_decode('PLANEACIÓN DE PROYECTOS Y/O PRÁCTICAS'),1,0,'C',true);
+        $texto_proyecto = utf8_decode("No. de proyecto\n/práctica:");
+        $ancho_columna_proyecto = 50;
+        $altura_linea = 5;
+        $lineas_proyecto = explode("\n", $texto_proyecto);
+        $num_lineas_proyecto = count($lineas_proyecto);
+        $altura_total_proyecto = $num_lineas_proyecto * $altura_linea;
+        $pdf->SetXY($pdf->GetX() - 277, $pdf->GetY() + 10);
+        $pdf->MultiCell($ancho_columna_proyecto, $altura_linea, $texto_proyecto, 1, 'C');
+        $pdf->SetXY($pdf->GetX() - 247, $pdf->GetY() - $altura_total_proyecto);
+        $pdf->Cell(50, $altura_total_proyecto, utf8_decode('Unidad:'), 1, 0, 'C');
+        $pdf->SetXY($pdf->GetX() - 297, $pdf->GetY() );
+        $pdf->Cell(100, $altura_total_proyecto, utf8_decode('Nombre del proyecto /práctica:'), 1, 0, 'C');
+        $pdf->SetXY($pdf->GetX() - 297, $pdf->GetY());
+        $pdf->Cell(77, $altura_total_proyecto, utf8_decode('Competencia:'), 1, 0, 'C');
+        $pdf->SetXY($pdf->GetX() - 277, $pdf->GetY() + 10);
+        $contadorP = 1;
+        foreach ($pp as $proyectosPorUnidad) {
+            foreach ($proyectosPorUnidad as $proyecto) {
+                $descripcionWidth = 100;
+                $competenciaWidth = 77;
+                $lineHeight = 10;
+                $descripcionLines = ceil($pdf->GetStringWidth(utf8_decode($proyecto->Descripcion_p)) / $descripcionWidth);
+                $competenciaLines = ceil($pdf->GetStringWidth(utf8_decode($proyecto->competenciaU)) / $competenciaWidth);
+                $heightDescripcion = $descripcionLines * $lineHeight;
+                $heightCompetencia = $competenciaLines * $lineHeight;
+                $maxHeight = max($heightDescripcion, $heightCompetencia, 10);
+                $pdf->Cell(50, $maxHeight, $contadorP, 1, 0, 'C');
+                $pdf->Cell(50, $maxHeight, $proyecto->numero, 1, 0, 'C');
+                $xPos = $pdf->GetX();
+                $pdf->MultiCell($descripcionWidth, $lineHeight, utf8_decode($proyecto->Descripcion_p), 1, 'C');
+                $pdf->SetXY($xPos + 100, $pdf->GetY() - $heightDescripcion); // Ajustar posición para la siguiente celda
+                $pdf->MultiCell($competenciaWidth, $lineHeight, utf8_decode($proyecto->competenciaU), 1, 'C');
+                $contadorP++;
             }
             $pdf->Ln();
         }
+        $pdf->AddPage();
+        $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
+        $pdf->SetFont('Arial', 'B', 10);
+        $pdf->SetXY($pdf->GetX() + 5, $pdf->GetY() + 25);
+        $pdf->Cell(0, 10, utf8_decode('TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO'), 0, 1, 'C');
+        $pdf->Ln(2);
+        $pdf->SetFont('Arial', 'B', 8);
+        $pdf->Cell(0,10,utf8_decode('Fuentes de información adicionales:'),1,1,'C',true);
+        foreach ($datos_mat as $fuentes) {
+            $pdf->MultiCell(0, 10, utf8_decode($fuentes->fuentes_i), 1, 'C');
 
-
-
+        }
         //$pdf->Output('planeacion_didactica.pdf', 'D'); // Forzar la descarga del PDF
         ob_end_clean();
         header('Content-Type: application/pdf');

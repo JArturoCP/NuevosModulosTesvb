@@ -343,14 +343,16 @@
                                                                     <td style="background-color: #f0f0f0; border: 1px solid #ddd; padding: 8px; text-align: center;">
                                                                     </td>
                                                                     <td style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
-                                                                        {{ $unidades->first()->fecha_evaluacion }}
+                                                                        <span id="fecha-evaluacion">{{ $unidades->first()->fecha_evaluacion }}</span>
                                                                     </td>
                                                                     <td colspan="3" style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
                                                                         Evaluación
                                                                     </td>
                                                                     <td style="background-color: #f0f0f0; border: 1px solid #ddd; padding: 8px; text-align: center;">
+                                                                        <button onclick="eliminarFecha()" style="padding: 5px 10px; background-color: red; color: white; border: none; cursor: pointer;">Eliminar Fecha</button>
                                                                     </td>
                                                                 </tr>
+
                                                             @endif
                                                         @endforeach
                                                         @if($unidad->sesiones->isEmpty())
@@ -643,7 +645,14 @@
                             }
                         });
                     }
+
+
+
                 </script>
+
+
+
+
 
     @include('planeaciones.vista_docente.modal_discapacidad')
     @include('planeaciones.vista_docente.modal_editar_discapacidad')

@@ -62,11 +62,10 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::post('/guardar-indice/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'guardarIndice'])->name('guardar.indice');
     Route::get('/editar-indice/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'editarIndice'])->name('editar.indice');
     Route::delete('/indice/eliminar/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'eliminarIndice'])->name('eliminar.indice');
+
     Route::post('/seleccionar-periodo', [HomeController::class, 'seleccionar'])->name('periodo.seleccionar');
 
-
-
-
+    Route::delete('/unidades/{id}/eliminar', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'destroy'])->name('ruta.de.eliminar');
 
     Route::get('/mostrar-descripcion/{id_temario}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'mostrarDescripcionDiscapacidad'])->name('mostrar.descripcion');
     Route::resource('plan-sec-did', Planeaciones\PlansecuenciaDidacticaController::class);
