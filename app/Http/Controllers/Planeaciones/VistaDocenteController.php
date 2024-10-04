@@ -94,8 +94,8 @@ class VistaDocenteController extends Controller
         $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
 
-        $total_p = 0;
-        $total_t = 0;
+        $total_p = 0; // Inicializamos con 0
+        $total_t = 0; // Inicializamos con 0
 
         foreach($sesion as $ss) {
             foreach($ss as $s) {
@@ -107,6 +107,7 @@ class VistaDocenteController extends Controller
                 }
             }
         }
+
 
 
         foreach ($fecha_eva as $key => $fecha )

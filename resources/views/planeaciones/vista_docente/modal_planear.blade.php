@@ -1,7 +1,8 @@
 @extends('layouts.template')
 @section('content')
     <style type="text/css">
-        .borde {
+        .borde
+        {
             border: 1px solid black;
         }
     </style>
@@ -78,8 +79,8 @@
                     <div>
                         <table class="table table-bordered">
                             <tr>
-                                <th colspan="9" class="borde" style="text-align: center;background-color: #D9D9D9">Analisis
-                                    de Contexto.
+                                <th colspan="9" class="borde" style="text-align: center;background-color: #D9D9D9">
+                                    Analisis de Contexto.
                                 </th>
                             </tr>
                             <tbody>
@@ -235,11 +236,12 @@
                                                             <thead>
                                                             <tr>
                                                                 <th>
-                                                                    Hrs Prácticas: {{$unidad->total_practica ?? 0}}
+                                                                    Hrs Teóricas: {{ $total_t ?? 0 }}
                                                                 </th>
                                                                 <th>
-                                                                    Hrs Teóricas: {{$unidad->total_teoria ?? 0}}
+                                                                    Hrs Prácticas: {{ $total_p ?? 0 }}
                                                                 </th>
+
                                                             </tr>
                                                             <tr>
                                                                 <th style="text-align: right;">
