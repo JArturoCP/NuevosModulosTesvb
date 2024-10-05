@@ -352,7 +352,7 @@
                                                                             <form action="{{ route('ControlAdmin.destroy', $unidades->first()->controlAdmin->id_control_admin) }}" method="POST">
                                                                                 @csrf
                                                                                 @method('DELETE')
-                                                                                <button type="submit" data-toggle="tooltip" title="Eliminar Evaluación" class="btn" onclick="return confirm('¿desea eliminarlo?')">
+                                                                                <button type="submit" data-toggle="tooltip" title="Eliminar Evaluación" class="btn" onclick="confirmDeletion(event)">
                                                                                     <i class="fas fa-trash"></i>
                                                                                 </button>
                                                                             </form>

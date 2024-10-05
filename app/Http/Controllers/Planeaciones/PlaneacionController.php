@@ -281,13 +281,14 @@ class PlaneacionController extends Controller
             ->get();
         function getCellHeight($pdf, $width, $text)
         {
-            $lineHeight = 10; // Altura de la línea
+            $lineHeight = 10;
             $textWidth = $pdf->GetStringWidth($text);
-            $lineCount = ceil($textWidth / $width); // Número de líneas necesarias
-            return $lineHeight * $lineCount; // Altura total
+            $lineCount = ceil($textWidth / $width);
+            return $lineHeight * $lineCount;
         }
-
-        $pdf = new FPDF('L', 'mm', 'A4');
+        $ancho = 297 ;
+        $alto = 250 ;
+        $pdf = new FPDF('L', 'mm', array($ancho, $alto));
         $pdf->AddPage();
         $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
         $pdf->SetFont('Arial', 'B', 8);
