@@ -78,6 +78,31 @@ class VistaDocenteController extends Controller
         $id_materia = $temario->id_materia;
         $plan_encabezado = $planEncabezado->id_encabezado;
         $unidades = Planeacion::getUnidadesWithSesiones($id_temario, $grupo, $plan_encabezado);
+
+        $horas_por_unidad = [];
+
+        foreach($unidades as $unidad) {
+            $total_teoria = 0;
+            $total_practica = 0;
+
+            foreach($unidad->sesiones as $sesion)
+            {
+                if(isset($sesion->horas_teoria))
+                {
+                    $total_teoria += $sesion->horas_teoria;
+                }
+                if(isset($sesion->horas_practica))
+                {
+                    $total_practica += $sesion->horas_practica;
+                }
+            }
+
+            $horas_por_unidad[$unidad->id_unidad] = [
+                'nombre_unidad' => $unidad->nombre,
+                'total_teoria' => $total_teoria,
+                'total_practica' => $total_practica
+            ];
+        }
         //arriba ok
 
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'),  session('id_docente'), $grupo);
@@ -94,19 +119,8 @@ class VistaDocenteController extends Controller
         $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
 
-        $total_p = 0;
-        $total_t = 0;
 
-        foreach($sesion as $ss) {
-            foreach($ss as $s) {
-                if(isset($s->horas_practica)) {
-                    $total_p += $s->horas_practica;
-                }
-                if(isset($s->horas_teoria)) {
-                    $total_t += $s->horas_teoria;
-                }
-            }
-        }
+
 
 
         foreach ($fecha_eva as $key => $fecha )
@@ -171,7 +185,7 @@ class VistaDocenteController extends Controller
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario','grupo','descripcion'
-            ,'descripciondiagnostico','registros','unidades','indice', 'total_t','total_p'
+            ,'descripciondiagnostico','registros','unidades','indice', 'horas_por_unidad'
         ));
 
     }

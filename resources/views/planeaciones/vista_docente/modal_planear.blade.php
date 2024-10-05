@@ -1,7 +1,8 @@
 @extends('layouts.template')
 @section('content')
     <style type="text/css">
-        .borde {
+        .borde
+        {
             border: 1px solid black;
         }
     </style>
@@ -17,7 +18,7 @@
     <span class="badge badge-pill badge-primary" style="float: right;margin-top: -35px; background: #43a1d2;">
     <label>{{$vista_docente[0]->nombre}}</label>
     {{$vista_docente[0]->periodo}}
-</span>
+    </span>
 
     <div class="w3-card-4 " style="max-width: 100rem;">
         <nav aria-label="breadcrumb" style="margin-top: 20px;">
@@ -54,7 +55,7 @@
                         </tr>
                         <tbody>
                         <tr>
-                            <th scope="row">Competencia</th>
+                            <th scope="row" colspan="2">Competencia</th>
                             <td colspan="5">{{$datos_materia_docente[0]->competencia_d}}</td>
                         </tr>
                         <tr>
@@ -78,8 +79,8 @@
                     <div>
                         <table class="table table-bordered">
                             <tr>
-                                <th colspan="9" class="borde" style="text-align: center;background-color: #D9D9D9">Analisis
-                                    de Contexto.
+                                <th colspan="9" class="borde" style="text-align: center;background-color: #D9D9D9">
+                                    Analisis de Contexto.
                                 </th>
                             </tr>
                             <tbody>
@@ -97,7 +98,7 @@
                                         <span>Índices de aprovechamiento de asignaturas por grupo, del periodo anterior o puntaje del examen de ingreso: Índice de Aprovechamiento</span>
                                         <div class="btn-group btn-group-sm mt-2" role="group">
                                             @if(!$indice)
-                                                <button type="button" class="btn btn-success" data-toggle="modal" data-target="#modal_indices">
+                                                <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modal_indices">
                                                     <i class="fas fa-plus-circle" data-toggle="tooltip" title="Agregar Índice"></i>
                                                 </button>
                                             @else
@@ -184,30 +185,50 @@
                             </tr>
 
                             <tr>
-                                <th scope="row">Resultados y análisis de la evaluación diagnóstica:</th>
+                                <th scope="row">
+                                    <div>
+                                        <span>Resultados y análisis de la evaluación diagnóstica:</span>
+                                        <div class="btn-group btn-group-sm mt-2" role="group">
+                                            @if ($descripciondiagnostico)
+                                                <button type="button" class="btn btn-sm btn-success" title="Editar"
+                                                        data-toggle="modal" data-target="#modalEditarDiagnostico">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <form action="{{ route('eliminar.diagnostico', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}"
+                                                      method="POST" onclick="confirmDeletion(event)" style="display:inline-block;">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-sm " title="Eliminar">
+                                                        <i class="fas fa-trash-alt"></i>
+                                                    </button>
+                                                </form>
+                                            @else
+                                                <button type="button" class="btn btn-sm btn-success" title="Registrar Descripción"
+                                                        data-toggle="modal" data-target="#modalGuardarDiagnostico">
+                                                    <i class="fas fa-plus-circle" data-toggle="tooltip" title="Registrar Descripción"></i>
+                                                </button>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </th>
                                 <td colspan="8">
                                     @if ($descripciondiagnostico)
-                                        {{$descripciondiagnostico->descripcion}}
-                                        <button type="button" class="btn btn-sm btn-success" title="Editar"
-                                                data-toggle="modal" data-target="#modalEditarDiagnostico">
-                                            <i class="fas fa-edit"></i>
-                                        </button>
-                                        <form action="{{ route('eliminar.diagnostico', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="POST"
-                                              onclick="confirmDeletion(event)" style="display:inline-block;">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="btn" title="Eliminar">
-                                                <i class="fas fa-trash-alt"></i>
-                                            </button>
-                                        </form>
+                                        <div>
+                                            <ul>
+                                                @php
+                                                    $lines = explode("\n", $descripciondiagnostico->descripcion);
+                                                @endphp
+                                                @foreach ($lines as $line)
+                                                    <li>{!! nl2br(e($line)) !!}</li>
+                                                @endforeach
+                                            </ul>
+                                        </div>
                                     @else
-                                        <button type="button" class="btn btn-sm btn-success" title="Registrar Descripcion" data-toggle="modal"
-                                                data-target="#modalGuardarDiagnostico">
-                                            <i class="fas fa-plus-circle" data-toggle="tooltip" title="Registrar Descripcion"></i>
-                                        </button>
+                                        <span>Sin registros</span>
                                     @endif
                                 </td>
                             </tr>
+
                             </tbody>
                         </table>
                         <div>
@@ -235,11 +256,12 @@
                                                             <thead>
                                                             <tr>
                                                                 <th>
-                                                                    Hrs Prácticas: {{$unidad->total_practica ?? 0}}
+                                                                    Hrs Teóricas: {{ $horas_por_unidad[$unidad->id_unidad]['total_teoria'] ?? 0}}
                                                                 </th>
                                                                 <th>
-                                                                    Hrs Teóricas: {{$unidad->total_teoria ?? 0}}
+                                                                    Hrs Prácticas: {{ $horas_por_unidad[$unidad->id_unidad]['total_practica'] ?? 0}}
                                                                 </th>
+
                                                             </tr>
                                                             <tr>
                                                                 <th style="text-align: right;">
