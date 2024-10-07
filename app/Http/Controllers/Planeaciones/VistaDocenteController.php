@@ -7,6 +7,7 @@ use App\Models\plandiscapacidad_descripciones;
 use App\Models\Planeaciones\DiscapacidadDescripcion;
 use App\Models\Planeaciones\Plan_ejes;
 use App\Models\Planeaciones\Plan_factores;
+use App\Models\Planeaciones\Plan_Pase_Cal;
 use App\Models\Planeaciones\plan_sistema_evaluacion;
 use App\Models\Planeaciones\Planeacion;
 use App\Models\Planeaciones\PlanEncabezado;
@@ -54,7 +55,7 @@ class VistaDocenteController extends Controller
         //return compact("vista_docente", "materias_docente", "materias", "materiasGrup");
         //return $materias_docente;
         // dd($materias_docente);
-        return view("planeaciones.vista_docente.planear", compact("vista_docente", "materias", "materias_docente"));
+        return view("planeaciones.vista_docente.planear", compact("vista_docente", "materias", "materias_docente","id_carrera"));
     }
 
 
@@ -77,6 +78,31 @@ class VistaDocenteController extends Controller
         $id_materia = $temario->id_materia;
         $plan_encabezado = $planEncabezado->id_encabezado;
         $unidades = Planeacion::getUnidadesWithSesiones($id_temario, $grupo, $plan_encabezado);
+
+        $horas_por_unidad = [];
+
+        foreach($unidades as $unidad) {
+            $total_teoria = 0;
+            $total_practica = 0;
+
+            foreach($unidad->sesiones as $sesion)
+            {
+                if(isset($sesion->horas_teoria))
+                {
+                    $total_teoria += $sesion->horas_teoria;
+                }
+                if(isset($sesion->horas_practica))
+                {
+                    $total_practica += $sesion->horas_practica;
+                }
+            }
+
+            $horas_por_unidad[$unidad->id_unidad] = [
+                'nombre_unidad' => $unidad->nombre,
+                'total_teoria' => $total_teoria,
+                'total_practica' => $total_practica
+            ];
+        }
         //arriba ok
 
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'),  session('id_docente'), $grupo);
@@ -93,20 +119,9 @@ class VistaDocenteController extends Controller
         $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
 
-        foreach($sesion as $ss){
-            $total_p = 0;
-            $total_t = 0;
-            foreach($ss as $s){
-                if($s->horas_practica) {
-                    $total_p += $s->horas_practica;
-                }
-                if($s->horas_teoria) {
-                    $total_t += $s->horas_teoria;
-                }
-            }
-            $ss['total_t'] = $total_t;
-            $ss['total_p'] = $total_p;
-        }
+
+
+
 
         foreach ($fecha_eva as $key => $fecha )
         {
@@ -119,12 +134,13 @@ class VistaDocenteController extends Controller
                 $f['fecha_entrega'] = $fechaa_ent;
             }
         }
-        /*foreach ($fechas_sesion as $key => $fecha ) {
+        foreach ($fechas_sesion as $key => $fecha ) {
             foreach ($fecha as $key => $f) {
                 $fechaa = Carbon::createFromFormat('Y-m-d', $f->fecha_sesion)->format('d-m-Y');
                 $f['fecha_sesion'] = $fechaa;
             }
         }
+        /*
         foreach ($productos_sesion as $key => $producto) {
             foreach ($producto as $key => $p) {
                 $fecha = Carbon::createFromFormat('Y-m-d', $p->fecha_sesion)->format('d-m-Y');
@@ -169,7 +185,7 @@ class VistaDocenteController extends Controller
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario','grupo','descripcion'
-            ,'descripciondiagnostico','registros','unidades','indice'
+            ,'descripciondiagnostico','registros','unidades','indice', 'horas_por_unidad'
         ));
 
     }
@@ -373,6 +389,9 @@ class VistaDocenteController extends Controller
         // Si no se encuentra el índice, redirigir con un mensaje de error
         return redirect()->back()->with('error', 'Índice no encontrado.');
     }
+
+
+
 
 
 }

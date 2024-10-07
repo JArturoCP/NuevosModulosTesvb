@@ -63,11 +63,6 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::get('/editar-indice/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'editarIndice'])->name('editar.indice');
     Route::delete('/indice/eliminar/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'eliminarIndice'])->name('eliminar.indice');
     Route::post('/seleccionar-periodo', [HomeController::class, 'seleccionar'])->name('periodo.seleccionar');
-
-
-
-
-
     Route::get('/mostrar-descripcion/{id_temario}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'mostrarDescripcionDiscapacidad'])->name('mostrar.descripcion');
     Route::resource('plan-sec-did', Planeaciones\PlansecuenciaDidacticaController::class);
     Route::resource('ejes', Planeaciones\GnralEjesController::class);
@@ -76,15 +71,12 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::post('/plan-estrategias', 'Planeaciones\PlanEstrategiaController@store')->name('plan-estrategias.store');
     Route::get('/plan-estrategias/{id}/edit', 'Planeaciones\PlanEstrategiaController@edit')->name('plan-estrategia.edit');
     Route::patch('/plan-estrategias/{id}', 'Planeaciones\PlanEstrategiaController@update')->name('plan-estrategias.update');
-
     Route::get('plan-unidades/{id}/edit', [\App\Models\Planeaciones\PlanUnidade::class, 'edit'])->name('plan-unidades.edit');
-
-
     Route::get("get_materias/{id_reticula}", [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'getMaterias']);
     Route::get("getDatos_materia", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'getDatos']);
     Route::get("datos_materia", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'materias_datos()']);
     Route::get("get_datos_unidades", [\App\Http\Controllers\Planeaciones\PlanUnidadeController::class, 'get_datos_unidades']);
-    Route::get("get_carreras/{id_carreras}", [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'Listarcarrera']);
+    Route::get('get_carreras/{id_carrera}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'Listarcarrera'])->name('get_carreras');
     Route::resource('plan-estrategia', Planeaciones\PlanEstrategiaController::class);
     Route::resource('planeacion', \App\Http\Controllers\Planeaciones\PlaneacionController::class);
     Route::post('/planeacion', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'store'])->name('planeacion.store');
@@ -114,13 +106,8 @@ Route::group(['middleware' => ['web','auth']], function () {
     //Route::get('plan_proyecto_practicas/{id}/edit', [Planeaciones\ProyectoPracticaController::class, 'edit'])->name('plan_proyecto_practicas.edit');
     Route::get('/plan_proyecto_practicas/{id}/edit', [Planeaciones\ProyectoPracticaController::class, 'edit'])->name('plan_proyecto_practicas.edit');
     Route::get('get_temario/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'datos_matDoc'])->name('get_temario');
-
-
     Route::resource('plan_proyecto_practicas', Planeaciones\ProyectoPracticaController::class);
-
-
-
-
+    Route::delete('/evaluacion/{id}', [VistaDocenteController::class, 'destroyFecha'])->name('evaluacion.destroy');
 
     //RUTAS PROTOCOLOS INVESTIGACION
 
