@@ -98,6 +98,7 @@ class InvActividadController extends Controller
         {
             $actividades=InvActividad::whereYear("f_inicial",$i)
                 ->where("id_protocolo",$investigacion_g_protocolo->id_protocolo)
+                ->where("f_final","<=",$investigacion_g_protocolo->f_fin)
                 ->orderBy('f_inicial')
                 ->select("f_inicial",'descripcion','monto_solicitado','colaboracion')
                 ->selectRaw("month(f_inicial) as mes")
@@ -109,6 +110,7 @@ class InvActividadController extends Controller
                 ->orderBy('fecha')->select('descripcion_pe','estado','inv_protprod.monto_solicitado')->selectRaw("month(fecha) as mes")->get();
             $datos->push(["year"=>$i,"actividades"=>$actividades,"productos"=>$productos]);
         }
+        //dd($actividades);
 
         $count_act = 0;
         foreach ($actividades_por_mes as $mes)
@@ -395,10 +397,10 @@ class InvActividadController extends Controller
 
     public function actividades(InvProtocolo $investigacion_g_protocolo){
 
-
+        //dd($investigacion_g_protocolo->actividadesPorMeses);
         $actividades_por_mes = $investigacion_g_protocolo->actividadesPorMeses;
 
-        
+
 
         $actividades_list = $investigacion_g_protocolo->actividades()->get();
         $actividades_lista = $investigacion_g_protocolo->actividades()->get();
