@@ -41,7 +41,7 @@
 
 {{--REvisar codigo de abajo hecho por chuy--}}
                                     @if($statusEdit && $producto->pivot->fecha > $protocolo->f_inicio && $producto->pivot->fecha < $protocolo->f_fin)
-                                        @if($protocolo->estado==1 || $protocolo->estado==7)
+                                        @if($protocolo->estado==1 || $protocolo->estado==8)
                                             <form action="{{route('investigacion-g-protprod.destroy', $producto->pivot->id_protprod)}}" method="POST" class="eliminar-investigador">
                                                 @csrf
                                                 @method('DELETE')
