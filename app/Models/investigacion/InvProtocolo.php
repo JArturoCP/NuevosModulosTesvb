@@ -97,6 +97,7 @@ class InvProtocolo extends Model
         $actividades = [];
 
         // Verificación del estado para determinar la fecha final
+        //dd($this->f_fin);
         if ($this->estado == 14 || $this->estado == 15) {
             $fechaFinProtocolo = $this->fecha_ampliacion;
         } else {
@@ -151,7 +152,14 @@ class InvProtocolo extends Model
 
             $actividades[$mesEnEspanol]['f_inicio'] = $firstDay;
             $actividades[$mesEnEspanol]['f_fin'] = $lastDay;
+
+            if(!($actividades[$mesEnEspanol]['f_inicio'] <= $fechaFin)){
+                unset($actividades[$mesEnEspanol]);
+
+            }
         }
+
+
 
         return $actividades;
     }
