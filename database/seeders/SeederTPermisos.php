@@ -11,27 +11,27 @@ class SeederTPermisos extends Seeder
         // Planeaciones - Ver, Crear, Editar, Borrar
         $planeacionesVer = [
             'Planeacion Ver Catalogo Planeaciones','Planeacion Ver Cambio Periodo','Planeacion Ver Plan Producto','Planeacion Ver Ejes',
-            'Planeacion Ver Factores','Planeacion Ver Estrategias','Planeacion Ver Reticulas','Planeacion Ver Fechas','Planeacion Ver Planeacion',
+            'Planeacion Ver Factores','Planeacion Ver Estrategias','Planeacion Ver Reticula','Planeacion Ver Fechas','Planeacion Ver Planeacion',
             'Planeacion Ver Rol','Planeacion Ver Usuario','Planeacion Ver Control Administrativo'
         ];
 
         $planeacionesCrear = [
             'Planeacion Crear Plan Producto','Planeacion Crear Ejes','Planeacion Crear Factores','Planeacion Crear Estrategias',
-            'Planeacion Crear Reticulas','Planeacion Crear Fechas','Planeacion Crear Planeacion','Planeacion Crear Rol',
+            'Planeacion Crear Reticula','Planeacion Crear Fechas','Planeacion Crear Planeacion','Planeacion Crear Rol',
             'Planeacion Crear Usuario','Planeacion Crear Control Administrativo'
 
         ];
 
         $planeacionesEditar = [
             'Planeacion Editar Plan Producto','Planeacion Editar Ejes','Planeacion Editar Factores','Planeacion Editar Estrategias',
-            'Planeacion Editar Reticulas','Planeacion Editar Fechas','Planeacion Editar Planeacion', 'Planeacion Editar Rol',
+            'Planeacion Editar Reticula','Planeacion Editar Fechas','Planeacion Editar Planeacion', 'Planeacion Editar Rol',
             'Planeacion Editar Usuario','Planeacion Editar Control Administrativo'
 
         ];
 
         $planeacionesBorrar = [
             'Planeacion Borrar Plan Producto','Planeacion Borrar Ejes','Planeacion Borrar Factores','Planeacion Borrar Estrategias',
-            'Planeacion Borrar Reticulas','Planeacion Borrar Fechas','Planeacion Borrar Planeacion','Planeacion Borrar Rol',
+            'Planeacion Borrar Reticula','Planeacion Borrar Fechas','Planeacion Borrar Planeacion','Planeacion Borrar Rol',
             'Planeacion Borrar Usuario','Planeacion Borrar Control Administrativo'
 
         ];
