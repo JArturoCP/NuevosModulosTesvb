@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Planeaciones;
-
 use App\Http\Controllers\Controller;
 use App\Models\GnralReticula;
 use App\Models\Planeaciones\PlanEncabezado;
@@ -17,7 +15,9 @@ class ReticulaController extends Controller
         $this->middleware('permission:Planeacion Borrar Reticulas', ['only' => ['destroy']]);
     }
 
-    public function create(){
+    public function create()
+    {
+
     }
 
     public function index(Request $request)
@@ -39,5 +39,6 @@ class ReticulaController extends Controller
     }
     public function show()
     {
+
     }
 }

@@ -53,17 +53,6 @@
                                                                 <i class="fas fa-external-link-alt">Plan de Estudios</i>
                                                             </a>
                                                         </td>
-                                                        <td>
-                                                                <div style="padding: 20px; text-align: center;">
-                                                                    <a type="button" target="_blank" data-toggle="tooltip"
-                                                                       title="Ver Planeacion para Revisión"
-                                                                       href="{{route('downloadPdf',[$datos_materia_docente[0]->id_temario, $datos_materia_docente[0]->grupo])}}"
-                                                                       class="btn btn-info btn-icon-split">
-                                                                        <span class="text">Ver Planeación</span>
-                                                                    </a>
-                                                                </div>
-
-                                                        </td>
                                                     </tr>
                                                 @endforeach
                                                 </tbody>

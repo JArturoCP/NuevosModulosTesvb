@@ -44,20 +44,6 @@ class PlaneacionController extends Controller
         return redirect()->back()->with(['temas_doc' => true, "subtema" => $temas]);
     }
 
-    protected function sistemaEva(Request $request, $id_unidad, $grupo, $editMode = false)
-    {
-        session()->put('show_modal', true);
-        $unidad = PlanUnidade::findOrFail($id_unidad);
-
-        return redirect()->back()->with([
-            'sistema' => true,
-            'id_unidad' => $id_unidad,
-            'grupo' => $grupo,
-            'unidad' => $unidad,
-            'editMode' => $editMode
-        ]);
-    }
-
 
     protected function fechaEva(Request $request, $id_unidad, $grupo)
     {
