@@ -10,8 +10,6 @@
     @php
         $num_ses = 0;
         $num_pp = 0;
-        $hrs_teo = 0;
-        $hrs_practica = 0;
         $fechas_para_planear = $fechas_para_planear? $fechas_para_planear:array();
     @endphp
 

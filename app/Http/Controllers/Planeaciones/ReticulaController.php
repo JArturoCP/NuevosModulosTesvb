@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers\Planeaciones;
-
 use App\Http\Controllers\Controller;
 use App\Models\GnralReticula;
 use App\Models\Planeaciones\PlanEncabezado;
@@ -11,13 +9,15 @@ class ReticulaController extends Controller
 {
     function __construct()
     {
-        $this->middleware('permission:Planeacion Ver Reticulas|Planeacion Crear Reticulas|Planeacion Editar Reticulas|Planeacion Borrar Reticulas', ['only' => ['index']]);
-        $this->middleware('permission:Planeacion Crear Reticulas', ['only' => ['create', 'store']]);
-        $this->middleware('permission:Planeacion Editar Reticulas', ['only' => ['edit', 'update']]);
-        $this->middleware('permission:Planeacion Borrar Reticulas', ['only' => ['destroy']]);
+        $this->middleware('permission:Planeacion Ver Reticula|Planeacion Crear Reticula|Planeacion Editar Reticula|Planeacion Borrar Reticula', ['only' => ['index']]);
+        $this->middleware('permission:Planeacion Crear Reticula', ['only' => ['create', 'store']]);
+        $this->middleware('permission:Planeacion Editar Reticula', ['only' => ['edit', 'update']]);
+        $this->middleware('permission:Planeacion Borrar Reticula', ['only' => ['destroy']]);
     }
 
-    public function create(){
+    public function create()
+    {
+
     }
 
     public function index(Request $request)
@@ -39,5 +39,6 @@ class ReticulaController extends Controller
     }
     public function show()
     {
+
     }
 }
