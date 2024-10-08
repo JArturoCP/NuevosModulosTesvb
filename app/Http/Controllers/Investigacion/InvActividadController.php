@@ -132,27 +132,21 @@ class InvActividadController extends Controller
         $pdf->Cell(0, 5,utf8_decode("Nombre del Proyecto: ".$investigacion_g_protocolo->titulo), 0, 11);
         //$pdf->Cell(0, 5, utf8_decode("Docente: ".$investigacion_g_protocolo->investigadorResponsable->user->name), 0, 11);
         $primerNombre = $sNombres->first();
-        $pdf->Cell(0, 5, utf8_decode("Docente: " . $primerNombre->nombre), 0, 11);
+        $pdf->Cell(0, 5, utf8_decode("Nombre del docente: " . $primerNombre->nombre), 0, 11);
         $pdf->Cell(0, 5,"Fecha de inicio: ". $investigacion_g_protocolo->f_inicio->format('d-m-Y'),0,11);
         $pdf->Cell(0, 5,utf8_decode("Fecha de término: "). $investigacion_g_protocolo->f_fin->format('d-m-Y'), 0, 11);
 
 
-        $pdf->Cell(0, 5,$count_act==0 ? 'Sin actividades':($count_act==(count($actividades_por_mes))?'Actividades':'Nota: hay meses sin actividades planeadas'), 0, 11);
+        //$pdf->Cell(0, 5,$count_act==0 ? 'Sin actividades':($count_act==(count($actividades_por_mes))?'Actividades':'Nota: hay meses sin actividades planeadas'), 0, 11);
 
         //Cronograma
 
          $pdf->SetFont('Arial', 'B', 7.5);
         foreach ($datos as $dat) {
-
-
-
-
             $pdf->Cell(0, 5, utf8_decode("AÑO: ".$dat['year']), 0, 11, 'C');
 
             $pdf->Ln(5);
             $pdf->Cell(0, 5,utf8_decode("Sección I. Programa de actividades, calendarización y presupuesto solicitado"), 1, 0,'C',0);
-
-
 
             $pdf->Ln(5);
             $pdf->cell(8,5,"N.P.",1,0,0);
