@@ -388,7 +388,7 @@ class PlaneacionController extends Controller
         $pdf->SetFont('Arial', 'B', 10);
         $cellWidth = 162;
         $lineHeight = 15;
-        $text = utf8_decode($indice->desc_indice) ?? 'no hay registro';
+        $text = utf8_decode($indice->desc_indice);
         $textWidth = $pdf->GetStringWidth($text);
         if ($textWidth > $cellWidth) {
             $numberOfLines = ceil($textWidth / $cellWidth);
@@ -586,9 +586,6 @@ class PlaneacionController extends Controller
         $anchoCelda = 35;
         $alturaLinea = 4;
         $pdf->Cell($anchoCeldaUnidad, 10, utf8_decode('Unidad:'), 1, 0, 'C', true);
-        /*foreach ($ejes as $eje) {
-            //$pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($eje->descripcion), 1, 0, 'C', true);
-        }*/
         $pdf->Ln();
         foreach ($unidades as $unidad) {
             $unidadesA[] = $unidad->numero . '. ' . $unidad->nombre;
@@ -615,6 +612,7 @@ class PlaneacionController extends Controller
                 if (isset($factoresPorEjes[$eje->id])) {
                     $maxFactores = max($maxFactores, count($factoresPorEjes[$eje->id]));
                 }
+
             }
             for ($i = 0; $i < $maxFactores; $i++) {
                 $pdf->SetXY($pdf->GetX() + 35, $pdf->GetY());
@@ -676,22 +674,32 @@ class PlaneacionController extends Controller
             foreach ($proyectosPorUnidad as $proyecto) {
                 $descripcionWidth = 100;
                 $competenciaWidth = 77;
-                $lineHeight = 10;
-                $descripcionLines = ceil($pdf->GetStringWidth(utf8_decode($proyecto->Descripcion_p)) / $descripcionWidth);
+                $lineHeight = 5;
                 $competenciaLines = ceil($pdf->GetStringWidth(utf8_decode($proyecto->competenciaU)) / $competenciaWidth);
-                $heightDescripcion = $descripcionLines * $lineHeight;
+                $descripcionLines = ceil($pdf->GetStringWidth(utf8_decode($proyecto->Descripcion_p)) / $descripcionWidth);
                 $heightCompetencia = $competenciaLines * $lineHeight;
-                $maxHeight = max($heightDescripcion, $heightCompetencia, 10);
-                $pdf->Cell(50, $maxHeight, $contadorP, 1, 0, 'C');
-                $pdf->Cell(50, $maxHeight, $proyecto->numero, 1, 0, 'C');
+                $maxHeight = max($heightCompetencia, 10);
+                $maxHeightContador = $maxHeight+5;
+                $maxHeightNumero = $maxHeight+5;
+                $maxHeightDescripcionP = ($maxHeight / $descripcionLines)+5;
+
+
+                $pdf->Cell(50, $maxHeightContador, $contadorP, 1, 0, 'C');
+
+                $pdf->Cell(50, $maxHeightNumero, $proyecto->numero, 1, 0, 'C');
+
                 $xPos = $pdf->GetX();
-                $pdf->MultiCell($descripcionWidth, $lineHeight, utf8_decode($proyecto->Descripcion_p), 1, 'C');
-                $pdf->SetXY($xPos + 100, $pdf->GetY() - $heightDescripcion); // Ajustar posición para la siguiente celda
-                $pdf->MultiCell($competenciaWidth, $lineHeight, utf8_decode($proyecto->competenciaU), 1, 'C');
+                $pdf->MultiCell($descripcionWidth, $maxHeightDescripcionP, utf8_decode($proyecto->Descripcion_p), 1, 'C');
+                $pdf->SetXY($xPos + $descripcionWidth, $pdf->GetY() - ($maxHeight)-5);
+                $pdf->SetFont('Arial', 'B', 8);
+                $pdf->MultiCell($competenciaWidth, $maxHeight / $competenciaLines, utf8_decode($proyecto->competenciaU), 1, 'C');
                 $contadorP++;
             }
-            $pdf->Ln();
         }
+
+
+
+
         $pdf->AddPage();
         $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
         $pdf->SetFont('Arial', 'B', 10);
