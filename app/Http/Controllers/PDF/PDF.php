@@ -23,7 +23,7 @@ class PDF extends Fpdf
         $this->SetY(-15);
         $this->SetFont('Arial', 'B', 8);
         // Número de página
-        $this->Cell(320,10,'FO-TESVB-114 V.0 04/11/2021 ',0,0,'C');
+        //$this->Cell(320,10,'FO-TESVB-114 V.0 04/11/2021 ',0,0,'C');
     }
 }
 /*class PDF116 extends Fpdf
