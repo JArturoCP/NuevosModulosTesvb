@@ -37,7 +37,7 @@
                                                 <tr>
                                                     <th scope="col">Materia</th>
                                                     <th scope="col">Grupo</th>
-                                                    <th scope="col">Acciones</th>
+                                                    <th scope="col" style="text-align: center">Acciones</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
@@ -51,6 +51,10 @@
                                                                data-toggle="tooltip"
                                                                title="Gestionar Planeaciòn de {{ $mat->nombre }} ">
                                                                 <i class="fas fa-external-link-alt">Plan de Estudios</i>
+                                                            </a>
+                                                            <a class="btn" href="{{ url('aprobar-planeacion', $mat->id_materia) }}"
+                                                               data-toggle="tooltip" title="Aprobar Planeación de {{ $mat->nombre }}">
+                                                                <i class="fas fa-eye"> Aprobar Planeación</i>
                                                             </a>
                                                         </td>
                                                     </tr>

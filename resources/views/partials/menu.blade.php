@@ -50,6 +50,9 @@
                         <a class="collapse-item" style="text-align: center" href="{{url('reticulas')}}">Reticulas</a>
                     </div>
                 @endcan
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" style="text-align: center" href="{{url('reticulas')}}">Aprobar Planeaciones</a>
+                    </div>
                 @can('Planeacion Ver Fechas')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" style="text-align: center" href="{{url('dias_vacaciones')}}">Fechas</a>
