@@ -77,8 +77,6 @@ class InvActividadController extends Controller
             ->where('inv_protocolos.id_investigador', $id_investigador)
             ->get();
 
-
-
         //return $investigacion_g_protocolo;
         $actividades = InvActividad::all();
         $actividades_por_mes = $investigacion_g_protocolo->actividadesPorMeses;
@@ -117,10 +115,9 @@ class InvActividadController extends Controller
             if($mes['numero_actividades']>0)
                 $count_act++;
 
-
         //dd($montos_solicitados);
         //Titulo
-        $pdf = new PDF('P','mm','A4');
+        $pdf = new PDF('L','mm','A4');
         $pdf->AddPage();
         $pdf->SetFont('Arial', 'B', 7.5);
 
@@ -136,12 +133,10 @@ class InvActividadController extends Controller
         $pdf->Cell(0, 5,"Fecha de inicio: ". $investigacion_g_protocolo->f_inicio->format('d-m-Y'),0,11);
         $pdf->Cell(0, 5,utf8_decode("Fecha de término: "). $investigacion_g_protocolo->f_fin->format('d-m-Y'), 0, 11);
 
-
         //$pdf->Cell(0, 5,$count_act==0 ? 'Sin actividades':($count_act==(count($actividades_por_mes))?'Actividades':'Nota: hay meses sin actividades planeadas'), 0, 11);
-
         //Cronograma
+        $pdf->SetFont('Arial', 'B', 7.5);
 
-         $pdf->SetFont('Arial', 'B', 7.5);
         foreach ($datos as $dat) {
             $pdf->Cell(0, 5, utf8_decode("AÑO: ".$dat['year']), 0, 11, 'C');
 
@@ -150,8 +145,7 @@ class InvActividadController extends Controller
 
             $pdf->Ln(5);
             $pdf->cell(8,5,"N.P.",1,0,0);
-            $pdf->cell(40,5,utf8_decode("Actividades"),1,0,0);
-
+            $pdf->cell(127,5,utf8_decode("Actividades"),1,0,0);
 
             //meses
             $pdf->Cell(9, 5, 'Ene', 1, 0, 0);
@@ -171,34 +165,29 @@ class InvActividadController extends Controller
             $index=1;
             foreach ($dat['actividades'] as $actividad)
             {
-
-
                 $index%2==1?$pdf->SetFillColor(253,242,208):$pdf->SetFillColor(255,255,255);
 
                 $pdf->Ln(5);
 
                 $pdf->setX($pdf->getX()+8);
                 $setY=$pdf->getY();
-                $pdf->multiCell(40,5,utf8_decode($actividad->descripcion),1,0,$index%2==1);
+                $pdf->multiCell(127,5,utf8_decode($actividad->descripcion),1,0,$index%2==1);
                 $setY=$pdf->getY()-$setY;
-
-
 
                 $pdf->setXY(10,$pdf->getY()-$setY);
                 $pdf->cell(8,$setY,$index,1,0,0,$index%2==1);       // Index enumerado
-                $pdf->setX(58);
+                $pdf->setX(145);
 
-                for($i=1;$i<=12;$i++)
-                {
+                for($i=1;$i<=12;$i++) {
                     $i==$actividad->mes&&$actividad->colaboracion==1?$pdf->setFillColor(135,180,61):($i==2||$i==5||$i==8||$i==11?$pdf->setFillColor(251,231,163):($index%2==1?$pdf->setFillColor(253,242,208):$pdf->setFillColor(255,255,255)));
-
                     $pdf->Cell(9, $setY, ($i==$actividad->mes?'X':''), 1, 0, 'C',true);
                 }
+
                 $pdf->Cell(34, $setY, $actividad->monto_solicitado, 1, 0, 'C',$index%2==1);
                 $pdf->setY($pdf->getY()+$setY-5);
                 $index++;
 
-                if($pdf->getY()>=235)
+                if($pdf->getY()>=160)      //235
                     $pdf->AddPage();
             }
 
@@ -208,7 +197,7 @@ class InvActividadController extends Controller
             $pdf->Ln(5);
 
             $pdf->cell(8,5,"N.P.",1,0,0);
-            $pdf->cell(40,5,utf8_decode("Productos de la investigación"),1,0,0);
+            $pdf->cell(127,5,utf8_decode("Productos de la investigación"),1,0,0);
 
             //meses
             $pdf->Cell(9, 5, 'Ene', 1, 0, 0);
@@ -234,26 +223,28 @@ class InvActividadController extends Controller
                     $pdf->Ln(5);
                     $pdf->setX($pdf->getX() + 8);
                     $setY = $pdf->getY();
-                    $pdf->multiCell(40, 5, utf8_decode($producto->descripcion_pe), 1, 'L',true);
+                    $pdf->multiCell(127, 5, utf8_decode($producto->descripcion_pe), 1, 'L',true);
                     $setY = $pdf->getY() - $setY;
 
+                    /*if($pdf->getY() > $setY)
+                        $setY = $pdf->getY() - $setY;
+                    else
+                        $setY = $pdf->getY() - $setY;*/
 
                     $pdf->setXY(10, $pdf->getY() - $setY);
                     $pdf->cell(8, $setY, $index, 1, 0, 0,true);
-                    $pdf->setX(58);
+                    $pdf->setX(145);
 
                     for ($i = 1; $i <= 12; $i++) {
                         $pdf->Cell(9, $setY, ($i == $producto->mes ? 'X' : ''), 1, 0, 'C',true);
                     }
 
-
-                    $pdf->Cell(34, $setY,($producto->monto_solicitado),1, 0,'C', true);
-
+                    $pdf->Cell(34, $setY,$producto->monto_solicitado,1, 0,'C', true);
 
                     $pdf->setY($pdf->getY() + $setY - 5);
                     $index++;
 
-                    if($pdf->getY()>=235)
+                    if($pdf->getY()>=160)
                         $pdf->AddPage();
                 }
             }
