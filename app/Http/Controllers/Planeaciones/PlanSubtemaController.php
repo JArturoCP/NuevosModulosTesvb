@@ -57,7 +57,7 @@ class PlanSubtemaController extends Controller
             'descripcion' => [
                 'required',
                 'string',
-                'max:255',
+                'max:600',
                 \Illuminate\Validation\Rule::unique('plan_subtemas')
                     ->where(function ($query) use ($request) {
                         return $query->where('id_unidad', $request->id_unidad);
