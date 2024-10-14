@@ -76,8 +76,8 @@ class   PlanSecuenciaDidactica extends Model
         return $this->hasMany(PlanEstraSesion::class, 'id_secuencia');
     }
 
-
-
-
-
+    public function unidadE()
+    {
+        return $this->belongsTo(PlanUnidade::class, 'id_unidad', 'id_unidad'); // Asegúrate de que estos nombres de columna sean correctos
+    }
 }

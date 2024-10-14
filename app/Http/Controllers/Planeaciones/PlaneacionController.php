@@ -491,7 +491,8 @@ class PlaneacionController extends Controller
             foreach ($unidade->sesiones as $sesion) {
                 $productos[] = utf8_decode($sesion->producto_descripcion);
             }
-            $productosTexto = "- " . implode("\n- ", $productos);
+            $productos_unicos = array_unique($productos);
+            $productosTexto = "- " . implode("\n- ", $productos_unicos);
             $anchoT = 80;
             $anchoP = 197;
             $altura_lineaP = 5;
@@ -521,17 +522,35 @@ class PlaneacionController extends Controller
             $pdf->Cell(147, 15, utf8_decode("Estrategia(s) de instrucción:"), 1, 0, 'C', true);
             $pdf->Ln();
             $contador = 1;
+            $fechas_subtemas = [];
             foreach ($unidade->sesiones as $sesion) {
-                $subtema_altura = getCellHeight($pdf, 80, utf8_decode($sesion->subtema_descripcion));
-                $estrategias_altura = getCellHeight($pdf, 147, utf8_decode($sesion->estrategias));
-                $altura_fila = max($subtema_altura, $estrategias_altura, 5);
-                $pdf->Cell(20, $altura_fila, $contador, 1, 0, 'C');
-                $pdf->Cell(30, $altura_fila, utf8_decode($sesion->fecha_sesion), 1, 0, 'C');
-                $pdf->MultiCell(80, 10, utf8_decode($sesion->subtema_descripcion), 1, 'C');
+                $fecha = $sesion->fecha_sesion;
+                if (!isset($fechas_subtemas[$fecha])) {
+                    $fechas_subtemas[$fecha] = [
+                        'subtemas' => [],
+                        'estrategias' => [],
+                        'contador' => $contador
+                    ];
+                    $contador++;
+                }
+                if (!in_array($sesion->subtema_descripcion, $fechas_subtemas[$fecha]['subtemas'])) {
+                    $fechas_subtemas[$fecha]['subtemas'][] = $sesion->subtema_descripcion;
+                }
+                if (!in_array($sesion->estrategias, $fechas_subtemas[$fecha]['estrategias'])) {
+                    $fechas_subtemas[$fecha]['estrategias'][] = $sesion->estrategias;
+                }
+            }
+            foreach ($fechas_subtemas as $fecha => $data) {
+                $subtemas_concat = implode("\n", $data['subtemas']);
+                $estrategias_concat = implode("\n", $data['estrategias']);
+                $subtema_altura = getCellHeight($pdf, 65, utf8_decode($subtemas_concat));
+                $altura_fila = max($subtema_altura, 5);
+                $pdf->Cell(20, $altura_fila, $data['contador'], 1, 0, 'C');
+                $pdf->Cell(30, $altura_fila, utf8_decode($fecha), 1, 0, 'C');
+                $pdf->SetFont('Arial', 'B', 10);
+                $pdf->MultiCell(80, 10, utf8_decode($subtemas_concat), 1, 'L');
                 $pdf->SetXY($pdf->GetX() + 130, $pdf->GetY() - $altura_fila);
-                $pdf->MultiCell(147, $altura_fila, utf8_decode($sesion->estrategias), 1, 'C');
-
-                $contador++;
+                $pdf->MultiCell(147, $altura_fila, utf8_decode($estrategias_concat), 1, 'C');
             }
             if (!empty($unidade->fecha_evaluacion)) {
                 $texto = "Examen\nEvaluación de actividades\nEntrega de Evidencias";
@@ -598,11 +617,9 @@ class PlaneacionController extends Controller
                 if (isset($factoresPorEjes[$eje->id])) {
                     $maxFactores = max($maxFactores, count($factoresPorEjes[$eje->id]));
                 }
-
             }
             for ($i = 0; $i < $maxFactores; $i++) {
                 $pdf->SetXY($pdf->GetX() + 35, $pdf->GetY());
-
                 foreach ($ejes as $eje) {
                     if (isset($factoresPorEjes[$eje->id]) && isset($factoresPorEjes[$eje->id][$i])) {
                         $factor = $factoresPorEjes[$eje->id][$i];
@@ -655,34 +672,66 @@ class PlaneacionController extends Controller
         $pdf->SetXY($pdf->GetX() - 297, $pdf->GetY());
         $pdf->Cell(77, $altura_total_proyecto, utf8_decode('Competencia:'), 1, 0, 'C');
         $pdf->SetXY($pdf->GetX() - 277, $pdf->GetY() + 10);
+
         $contadorP = 1;
         foreach ($pp as $proyectosPorUnidad) {
             foreach ($proyectosPorUnidad as $proyecto) {
-                $descripcionWidth = 100;
-                $competenciaWidth = 77;
-                $lineHeight = 5;
-                $competenciaLines = ceil($pdf->GetStringWidth(utf8_decode($proyecto->competenciaU)) / $competenciaWidth);
-                $descripcionLines = ceil($pdf->GetStringWidth(utf8_decode($proyecto->Descripcion_p)) / $descripcionWidth);
-                $heightCompetencia = $competenciaLines * $lineHeight;
-                $maxHeight = max($heightCompetencia, 10);
-                $maxHeightContador = $maxHeight+5;
-                $maxHeightNumero = $maxHeight+5;
-                $maxHeightDescripcionP = ($maxHeight / $descripcionLines)+5;
+                $pdf->SetFont('Arial', '', 8);
+                $numero = utf8_decode($proyecto->numero);
+                $descripcion = utf8_decode(str_replace("\r\n", ' ', $proyecto->Descripcion_p));
+                $competencia = utf8_decode(str_replace("\r\n", '', $proyecto->competenciaU));
 
+                $widthNumero = 50;
+                $widthDescripcion = 100;
+                $widthCompetencia = 77;
 
-                $pdf->Cell(50, $maxHeightContador, $contadorP, 1, 0, 'C');
+                // Obtener posición actual
+                $x = $pdf->GetX();
+                $y = $pdf->GetY();
 
-                $pdf->Cell(50, $maxHeightNumero, $proyecto->numero, 1, 0, 'C');
+                // Modo silencioso: calcular altura de cada celda
+                $startX = $x + $widthNumero * 2;
+                $startY = $y;
 
-                $xPos = $pdf->GetX();
-                $pdf->MultiCell($descripcionWidth, $maxHeightDescripcionP, utf8_decode($proyecto->Descripcion_p), 1, 'C');
-                $pdf->SetXY($xPos + $descripcionWidth, $pdf->GetY() - ($maxHeight)-5);
-                $pdf->SetFont('Arial', 'B', 8);
-                $pdf->MultiCell($competenciaWidth, $maxHeight / $competenciaLines, utf8_decode($proyecto->competenciaU), 1, 'C');
+                // Obtener la altura que ocupa la celda "Descripción"
+                $pdf->SetXY($startX, $startY);
+                $pdf->MultiCell($widthDescripcion, 5, $descripcion, 0, 'L');
+                $heightDescripcion = $pdf->GetY() - $startY;
+
+                // Obtener la altura que ocupa la celda "Competencia"
+                $pdf->SetXY($startX + $widthDescripcion , $startY);
+                //$pdf->MultiCell($widthCompetencia, 5, $competencia, 0, 'C');
+                $heightCompetencia = $pdf->GetY() - $startY;
+
+                // Determinar la altura máxima de la fila
+                $cellHeight = max($heightDescripcion, $heightCompetencia);
+
+                // Volver a la posición original
+                $pdf->SetXY($x, $y);
+
+                // Dibujar las celdas con la misma altura
+                $pdf->Cell($widthNumero, $cellHeight, $contadorP, 1, 0, 'C'); // Columna Contador
+                $pdf->Cell($widthNumero, $cellHeight, $numero, 1, 0, 'C');    // Columna Número
+
+                // Dibujar la celda de descripción con la altura máxima
+                $pdf->SetXY($startX, $y);
+                $pdf->MultiCell($widthDescripcion, 5, $descripcion, 1, 'L');
+
+                // Dibujar la celda de competencia con la altura máxima
+                $pdf->SetXY($startX + $widthDescripcion , $y);
+                $pdf->MultiCell($widthCompetencia, 5, $competencia, 0, 'C');
+
+                // Ajustar altura de la celda de competencia si es menor
+                if ($heightCompetencia < $cellHeight) {
+                    $pdf->SetXY($startX + $widthDescripcion + 0, $y + $heightCompetencia);
+                    $pdf->Cell($widthCompetencia, $cellHeight - $heightCompetencia, '', 1, 0, 'C');
+                }
+
+                // Avanzar a la siguiente fila
+                $pdf->SetXY($x, $y + $cellHeight);
                 $contadorP++;
             }
         }
-
 
 
 
@@ -699,13 +748,21 @@ class PlaneacionController extends Controller
 
         }
         //$pdf->Output('planeacion_didactica.pdf', 'D'); // Forzar la descarga del PDF
+
+        //$pdf->Output('planeacion_didactica.pdf', 'D'); // Forzar la descarga del PDF
         ob_end_clean();
         header('Content-Type: application/pdf');
-        header('Content-Disposition: inline; filename="planeacion_didactica.pdf"');
+        $nombre_materia = $datos_mat->first()->nombre;  // Adjust this if you're retrieving a specific item
+        $nombre_materiaOK = utf8_decode(str_replace(' ', '_', $nombre_materia));
+
+        header('Content-Disposition: inline; filename="planeacion_didactica_' . $nombre_materiaOK . '.pdf"');
         header('Cache-Control: private, max-age=0, must-revalidate');
         header('Pragma: public');
-        $pdf->Output('I', 'planeacion_didactica.pdf');
+
+// Including the subject name in the filename when outputting the PDF
+        $pdf->Output('I', 'planeacion_didactica_' . $nombre_materiaOK . '.pdf');
         exit();
+
 
     }
     private function addFooter($pdf)
