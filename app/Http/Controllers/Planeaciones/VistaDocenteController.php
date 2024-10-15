@@ -19,9 +19,12 @@ use App\Models\Planeaciones\PlanSubtema;
 use App\Models\Planeaciones\PlanTemario;
 use App\Models\Planeaciones\PlanUnidade;
 use App\Models\Planeaciones\PlanIndices;
+use App\Models\Planeaciones\Archivo;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 
 
 class VistaDocenteController extends Controller
@@ -34,8 +37,8 @@ class VistaDocenteController extends Controller
         $grupo = session('grupo');
         $id_periodo = session('id_periodo');
         $id_materia = session('id_materia');
-        return view('planeaciones.vista_docente.index', compact('vista_docente', 'materias_carrera'));
-
+        $archivo = Archivo::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
+        return view('planeaciones.vista_docente.index', compact('vista_docente', 'materias_carrera','archivo'));
     }
 
     protected function Listarcarrera(Request $request, $id_carrera)
@@ -64,7 +67,8 @@ class VistaDocenteController extends Controller
         $periodo = session('id_periodo');
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia);
-        $subtemas =PlanTemario::temas($temario->id_materia);
+        $subtemas = PlanTemario::temas($temario->id_materia);
+        $archivo = Archivo::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
         $planEncabezado = PlanEncabezado::firstOrCreate([
             'id_carrera' => session('id_carrera'),
             'id_periodo' => session('id_periodo'),
@@ -72,6 +76,7 @@ class VistaDocenteController extends Controller
             'grupo' => $grupo,
             'id_personal' =>  session('id_docente')
         ]);
+
         $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo'));
         $unidades = PlanUnidade::where('id_temario', $id_temario)
             ->get();
@@ -179,13 +184,14 @@ class VistaDocenteController extends Controller
         $result = Planeacion::obtenerEstadisticas($periodo, $temario, $grupo);
 
         $registros = plan_sistema_evaluacion::where('id_encabezado', $id_temario)->get();
+        //dd($archivo);
 
         return view('planeaciones.vista_docente.modal_planear', compact(
             'datos_materia_docente', 'vista_docente', 'datos_mat',
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario','grupo','descripcion'
-            ,'descripciondiagnostico','registros','unidades','indice', 'horas_por_unidad'
+            ,'descripciondiagnostico','registros','unidades','indice', 'horas_por_unidad','archivo'
         ));
 
     }
@@ -317,9 +323,6 @@ class VistaDocenteController extends Controller
         return redirect()->back()->with('error', 'Descripción diagnóstica no encontrada.');
     }
 
-
-
-
     public function guardarIndice($id_temario, $grupo)
     {
         request()->validate([
@@ -390,8 +393,74 @@ class VistaDocenteController extends Controller
         return redirect()->back()->with('error', 'Índice no encontrado.');
     }
 
+    public function cargarPdf(Request $request, $id_temario, $grupo)
+    {
+        $request->validate([
+            'pdf_file' => 'required|file|mimes:pdf|max:2048',
+        ]);
 
+        $archivo = new Archivo();
+        $archivo->id_temario = $id_temario;
+        $archivo->grupo = $grupo;
+        $archivo->archivo = $request->file('pdf_file')->store('pdfs', 'public');
 
+        if ($archivo->save()) {
+            return redirect()->back()->with('success', 'PDF cargado con éxito.');
+        } else {
+            return redirect()->back()->with('error', 'Error al cargar el PDF.');
+        }
+    }
 
+    public function verPdf($id_temario, $grupo)
+    {
+        $archivo = Archivo::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        if ($archivo) {
+            return response()->file(storage_path('app/public/' . $archivo->archivo));
+        } else {
+            return redirect()->back()->with('error', 'No se encontró el PDF.');
+        }
+    }
+
+    public function editarPdf(Request $request, $id_temario, $grupo)
+    {
+        $request->validate([
+            'pdf_file' => 'required|file|mimes:pdf|max:2048',
+        ]);
+
+        $archivo = Archivo::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        if ($archivo) {
+            $archivo->archivo = $request->file('pdf_file')->store('pdfs', 'public');
+            if ($archivo->save()) {
+                return redirect()->back()->with('success', 'PDF editado con éxito.');
+            } else {
+                return redirect()->back()->with('error', 'Error al editar el PDF.');
+            }
+        } else {
+            return redirect()->back()->with('error', 'No se encontró el PDF.');
+        }
+    }
+
+    public function borrarPdf($id_temario, $grupo)
+    {
+        $archivo = Archivo::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        if ($archivo) {
+            if ($archivo->delete()) {
+                return redirect()->back()->with('success', 'PDF eliminado con éxito.');
+            } else {
+                return redirect()->back()->with('error', 'Error al eliminar el PDF.');
+            }
+        } else {
+            return redirect()->back()->with('error', 'No se encontró el PDF.');
+        }
+    }
 
 }

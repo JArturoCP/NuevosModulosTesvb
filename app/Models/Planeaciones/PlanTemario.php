@@ -23,7 +23,7 @@ class PlanTemario extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_temario', 'id_materia', 'competencia_d', 'enlace', 'fuentes_i'];
+    protected $fillable = ['id_temario', 'id_materia', 'grupo', 'competencia_d', 'enlace', 'fuentes_i'];
     protected $primaryKey = 'id_temario';
     public $incrementing = false;
 
@@ -43,9 +43,11 @@ class PlanTemario extends Model
         $datos_materia = PlanTemario::join("gnral_materias", "gnral_materias.id_materia", "plan_temarios.id_materia")
             ->join("gnral_semestres", "gnral_materias.id_semestre", "gnral_semestres.id_semestre")
             ->where("gnral_materias.id_materia", $id_materia)
-            ->select("plan_temarios.id_temario", "gnral_materias.nombre", "gnral_materias.unidades", "gnral_semestres.descripcion", "plan_temarios.competencia_d", "plan_temarios.enlace","plan_temarios.fuentes_i", "gnral_materias.id_materia")->get();
+            ->select("plan_temarios.id_temario", "gnral_materias.nombre", "gnral_materias.unidades", "gnral_semestres.descripcion", "plan_temarios.competencia_d", "plan_temarios.enlace","plan_temarios.fuentes_i", "gnral_materias.id_materia")
+            ->get();
         return $datos_materia;
     }
+
 
 
 
@@ -116,4 +118,13 @@ class PlanTemario extends Model
     {
         return $this->belongsTo(PlanEncabezado::class, 'id_temario');
     }
+
+    public function obtenerPdfPorGrupoYMateria($grupo, $id_materia)
+    {
+        return PlanTemario::where('grupo', $grupo)
+            ->where('id_materia', $id_materia)
+            ->select('enlace')
+            ->first();
+    }
+
 }

@@ -147,27 +147,39 @@ class PlanTemarioController extends Controller
         return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat]);
     }
 
-    public function guardarPDF(Request $request)
+    public function guardarPDF(Request $request, $id_materia)
     {
-        if ($request->file('enlace') != null) {
-            $temario = PlanTemario::find($request->id_temario);
-            if ($temario->enlace == null) {
-                $pathPDF = $request->file('enlace')->store('files', 'public');
-                PlanTemario::where('id_temario', $request->id_temario)
-                    ->update(['enlace' => $pathPDF]);
-                return redirect()->back()->with('success', 'Archivo PDF cargado correctamente');
-            } else {
-                $url = 'public/' . $temario->enlace;
-                Storage::delete($url);
-                $pathPDF = $request->file('enlace')->store('files', 'public');
-                PlanTemario::where('id_temario', $request->id_temario)
-                    ->update(['enlace' => $pathPDF]);
-                return redirect()->back()->with('success', 'Archivo PDF cargado correctamente');
-            }
+        // Validación del archivo
+        $request->validate([
+            'enlace' => 'required|mimes:pdf|max:2048', // Máximo 2MB
+        ]);
+
+        // Buscar el temario por ID de materia
+        $temario = PlanTemario::where('id_materia', $id_materia)->first();
+
+        if (!$temario) {
+            // Si no existe, se crea uno nuevo
+            $temario = new PlanTemario();
+            $temario->id_materia = $id_materia;
+        }
+
+        // Si el temario no tiene enlace, se guarda el nuevo archivo
+        if ($temario->enlace == null) {
+            $pathPDF = $request->file('enlace')->store('files', 'public');
+            $temario->enlace = $pathPDF;
+            $temario->save(); // Guardar el nuevo registro
+            return redirect()->back()->with('success', 'Archivo PDF cargado correctamente');
         } else {
-            return redirect()->back()->with('error', 'Error al cargar el archivo PDF');
+            // Si ya hay un enlace, eliminar el antiguo y guardar el nuevo
+            $url = 'public/' . $temario->enlace;
+            Storage::delete($url);
+            $pathPDF = $request->file('enlace')->store('files', 'public');
+            $temario->enlace = $pathPDF;
+            $temario->save(); // Actualizar el registro existente
+            return redirect()->back()->with('success', 'Archivo PDF actualizado correctamente');
         }
     }
+
 
 
 }

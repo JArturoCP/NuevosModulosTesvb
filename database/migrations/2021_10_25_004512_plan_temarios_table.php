@@ -22,6 +22,7 @@ class PlanTemariosTable extends Migration
             $table->integer('id_materia');
             $table->text('competencia_d');
             $table->text('enlace');
+
             $table->text('fuentes_i');
             $table->timestamps();
             $table->softDeletes();
