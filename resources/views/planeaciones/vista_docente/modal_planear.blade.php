@@ -388,8 +388,8 @@
                                                             <th># sesión</th>
                                                             <th>Fecha sesión</th>
                                                             <th>Tema</th>
-                                                            <th>Estrategia</th>
                                                             <th>Producto</th>
+                                                            <th>Estrategia</th>
                                                             <th>Acciones</th>
                                                         </tr>
                                                         </thead>
@@ -415,12 +415,15 @@
                                                                     </td>
                                                                     @if($index == 0)
                                                                         <td rowspan="{{ count($sesiones) }}" style="word-wrap: break-word; border: 1px solid #ddd;">
-                                                                            {{ $sesiones->first()->estrategias }}
+                                                                            <!-- Modificar para listar los productos seleccionados -->
+                                                                            @foreach ($sesiones->unique('producto_descripcion') as $producto)
+                                                                                {{ $producto->producto_descripcion }}<br>
+                                                                            @endforeach
                                                                         </td>
                                                                     @endif
                                                                     @if($index == 0)
                                                                         <td rowspan="{{ count($sesiones) }}" style="word-wrap: break-word; border: 1px solid #ddd;">
-                                                                            {{ $sesiones->first()->producto_descripcion }}
+                                                                            {{ $sesiones->first()->estrategias }}
                                                                         </td>
                                                                     @endif
                                                                     @if($index == 0)
@@ -432,23 +435,25 @@
                                                                                     <i class="fas fa-trash"></i>
                                                                                 </button>
                                                                             </form>
-
                                                                         </td>
                                                                     @endif
                                                                 </tr>
                                                             @endforeach
+
+
+
                                                             @if($loop->last)
                                                                 <tr>
                                                                     <td style="background-color: #f0f0f0; border: 1px solid #ddd; padding: 8px; text-align: center;"></td>
                                                                     <td style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
-                                                                        {{ $unidades->first()->fecha_evaluacion ?? 'No hay evaluación' }}
+                                                                        {{ $unidad->fecha_evaluacion ?? 'No hay evaluación' }}
                                                                     </td>
                                                                     <td colspan="3" style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
                                                                         Evaluación
                                                                     </td>
                                                                     <td style="background-color: #f0f0f0; border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                        @if($unidades->first()->controlAdmin)
-                                                                            <form action="{{ route('ControlAdmin.destroy', $unidades->first()->controlAdmin->id_control_admin) }}" method="POST">
+                                                                        @if($unidad->controlAdmin)
+                                                                            <form action="{{ route('ControlAdmin.destroy', $unidad->controlAdmin->id_control_admin) }}" method="POST">
                                                                                 @csrf
                                                                                 @method('DELETE')
                                                                                 <button type="submit" data-toggle="tooltip" title="Eliminar Evaluación" class="btn" onclick="confirmDeletion(event)">
@@ -458,9 +463,10 @@
                                                                         @endif
                                                                     </td>
                                                                 </tr>
-
                                                             @endif
+
                                                         @endforeach
+
                                                         @if($unidad->sesiones->isEmpty())
                                                             <tr>
                                                                 <td colspan="6">No hay sesiones registradas para esta unidad.</td>
