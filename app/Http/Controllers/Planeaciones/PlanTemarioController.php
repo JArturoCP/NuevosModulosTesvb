@@ -149,43 +149,25 @@ class PlanTemarioController extends Controller
 
     public function guardarPDF(Request $request)
     {
-        // Validar que el archivo PDF no exceda 10 MB (10,240 KB)
-        $request->validate([
-            'enlace' => 'required|mimes:pdf|max:10240', // 10240 KB = 10 MB
-        ]);
-
-        // Si el archivo es válido
         if ($request->file('enlace') != null) {
-            // Buscar el temario correspondiente
             $temario = PlanTemario::find($request->id_temario);
-
-            // Verificar si ya hay un enlace existente
             if ($temario->enlace == null) {
-                // Subir el nuevo archivo
                 $pathPDF = $request->file('enlace')->store('files', 'public');
                 PlanTemario::where('id_temario', $request->id_temario)
                     ->update(['enlace' => $pathPDF]);
-
                 return redirect()->back()->with('success', 'Archivo PDF cargado correctamente');
             } else {
-                // Si ya existe un archivo, eliminar el antiguo
                 $url = 'public/' . $temario->enlace;
-                if (Storage::exists($url)) {
-                    Storage::delete($url);
-                }
-
-                // Subir el nuevo archivo
+                Storage::delete($url);
                 $pathPDF = $request->file('enlace')->store('files', 'public');
                 PlanTemario::where('id_temario', $request->id_temario)
                     ->update(['enlace' => $pathPDF]);
-
-                return redirect()->back()->with('success', 'Archivo PDF actualizado correctamente');
+                return redirect()->back()->with('success', 'Archivo PDF cargado correctamente');
             }
         } else {
             return redirect()->back()->with('error', 'Error al cargar el archivo PDF');
         }
     }
-
 
 
 }
