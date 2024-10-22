@@ -149,9 +149,6 @@ class PlanTemarioController extends Controller
 
     public function guardarPDF(Request $request)
     {
-        $request->validate([
-            'enlace' => 'required|mimes:pdf|max:10240', // Tamaño máximo de 10MB
-        ]);
         if ($request->file('enlace') != null) {
             $temario = PlanTemario::find($request->id_temario);
             if ($temario->enlace == null) {
