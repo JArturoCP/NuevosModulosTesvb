@@ -58,16 +58,22 @@
                 <td colspan="1">
                     <div style="padding-bottom: 10px;">
                         @if($datos_mat[0]->enlace == null)
-                            <a type="button" data-toggle="tooltip" title="Agregar Temario"
-                               href="{{ route('cargaPDF', $datos_mat[0]->id_materia) }}"
-                               class="btn btn-info btn-icon-split">
-                                <span class="icon text-white-50">
-                                    <i class="far fa-edit"></i>
-                                </span>
-                                <span class="text">Cargar Temario</span>
-                            </a>
+                            <form action="{{ route('cargaPDF', $datos_mat[0]->id_materia) }}" method="POST" enctype="multipart/form-data">
+                                @csrf
+                                <div class="form-group">
+                                    <label for="enlace">Cargar Temario (PDF):</label>
+                                    <input type="file" name="enlace" id="enlace" class="form-control" required>
+                                </div>
+                                <button type="submit" class="btn btn-info btn-icon-split">
+                <span class="icon text-white-50">
+                    <i class="far fa-edit"></i>
+                </span>
+                                    <span class="text">Cargar Temario</span>
+                                </button>
+                            </form>
                         @endif
                     </div>
+
                     <div>
                         @if($datos_mat[0]->enlace != null)
                             <a type="button" data-toggle="tooltip" title="Ver Temario"
