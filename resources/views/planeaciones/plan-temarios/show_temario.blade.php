@@ -84,14 +84,18 @@
                                 </span>
                                 <span class="text">Ver Temario</span>
                             </a>
-                            <a type="button" data-toggle="tooltip" title="Cambiar Temario"
-                               href="{{ route('editaPDF', $datos_mat[0]->id_materia) }}"
-                               class="btn btn-info btn-icon-split">
-                                <span class="icon text-white-50">
-                                    <i class="far fa-edit"></i>
-                                </span>
-                                <span class="text">Cambiar Temario</span>
-                            </a>
+                            <div style="padding-bottom: 10px;">
+                                <form action="{{ route('editaPDF', $datos_mat[0]->id_materia) }}" method="GET">
+                                    @csrf
+                                    <button type="submit" class="btn btn-info btn-icon-split" data-toggle="tooltip" title="Cambiar Temario">
+                                        <span class="icon text-white-50">
+                                            <i class="far fa-edit"></i>
+                                        </span>
+                                        <span class="text">Cambiar Temario</span>
+                                    </button>
+                                </form>
+                            </div>
+
                         @endif
                     </div>
                 </td>
