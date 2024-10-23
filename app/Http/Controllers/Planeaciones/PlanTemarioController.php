@@ -149,8 +149,12 @@ class PlanTemarioController extends Controller
 
     public function guardarPDF(Request $request)
     {
+       // dd($request->all());
+
         if ($request->file('enlace') != null) {
+
             $temario = PlanTemario::find($request->id_temario);
+            //dd($request->file('enlace'));
             if ($temario->enlace == null) {
                 $pathPDF = $request->file('enlace')->store('files', 'public');
                 PlanTemario::where('id_temario', $request->id_temario)
