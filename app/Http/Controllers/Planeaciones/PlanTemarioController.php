@@ -140,101 +140,31 @@ class PlanTemarioController extends Controller
         return redirect()->back()->with(['verPDF' => true, "datos_materia" => $datos_mat]);
     }
 
-    public function editaPDF($id_materia, Request $request)
+    public function editaPDF($id_materia)
     {
         $datos_mat = PlanTemario::datos_m($id_materia);
         $planTemario = new PlanTemario();
-
-        if ($request->hasFile('enlace') && $request->file('enlace')->isValid()) {
-            $file = $request->file('enlace');
-            $originalPath = $file->getPathname();  // Ruta original del archivo
-
-            // Verificar que el archivo existe y es legible
-            if (!file_exists($originalPath)) {
-                return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat, 'error' => 'El archivo no existe o no es legible']);
-            }
-
-            if ($file->getSize() > 2097152) { // Si el archivo es mayor a 2MB
-                $compressedPath = $this->compressPDF($originalPath);
-
-                if ($compressedPath && file_exists($compressedPath)) {
-                    // Guardar el archivo comprimido
-                    $pathPDF = Storage::putFileAs('files', new File($compressedPath), $file->getClientOriginalName(), 'public');
-                    PlanTemario::where('id_materia', $id_materia)->update(['enlace' => $pathPDF]);
-
-                    return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat, 'success' => 'Archivo PDF comprimido y cargado correctamente']);
-                } else {
-                    return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat, 'error' => 'Error al comprimir el archivo PDF']);
-                }
-            } else {
-                // Si el archivo es menor o igual a 2MB, cargar directamente
-                $pathPDF = $file->store('files', 'public');
-                PlanTemario::where('id_materia', $id_materia)->update(['enlace' => $pathPDF]);
-
-                return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat, 'success' => 'Archivo PDF cargado correctamente']);
-            }
-        } else {
-            return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat, 'error' => 'No se seleccionó un archivo válido o no se pudo cargar']);
-        }
+        return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat]);
     }
-
-
 
     public function guardarPDF(Request $request)
     {
-        if ($request->file('enlace') != null) {
-            $file = $request->file('enlace');
+        if ($request->hasFile('enlace') && $request->file('enlace')->isValid()) {
 
-            if ($file->getSize() > 2097152) {
-                $compressedPath = $this->compressPDF($file->getPathname());
 
-                if ($compressedPath) {
-                    $temario = PlanTemario::find($request->id_temario);
-                    if ($temario->enlace == null) {
-                        $pathPDF = Storage::putFileAs('files', new File($compressedPath), $file->getClientOriginalName(), 'public');
-                        PlanTemario::where('id_temario', $request->id_temario)->update(['enlace' => $pathPDF]);
-                    } else {
-                        $url = 'public/' . $temario->enlace;
-                        Storage::delete($url);
-                        $pathPDF = Storage::putFileAs('files', new File($compressedPath), $file->getClientOriginalName(), 'public');
-                        PlanTemario::where('id_temario', $request->id_temario)->update(['enlace' => $pathPDF]);
-                    }
-
-                    return redirect()->back()->with('success', 'Archivo PDF cargado y comprimido correctamente');
-                } else {
-                    return redirect()->back()->with('error', 'Error al comprimir el archivo PDF');
-                }
-            } else {
-                $temario = PlanTemario::find($request->id_temario);
-                if ($temario->enlace == null) {
-                    $pathPDF = $file->store('files', 'public');
-                    PlanTemario::where('id_temario', $request->id_temario)->update(['enlace' => $pathPDF]);
-                } else {
-                    $url = 'public/' . $temario->enlace;
-                    Storage::delete($url);
-                    $pathPDF = $file->store('files', 'public');
-                    PlanTemario::where('id_temario', $request->id_temario)->update(['enlace' => $pathPDF]);
-                }
-
-                return redirect()->back()->with('success', 'Archivo PDF cargado correctamente');
+            $temario = PlanTemario::find($request->id_temario);
+            if (!$temario) {
+                return redirect()->back()->with('error', 'Temario no encontrado');
             }
+            $pathPDF = $request->file('enlace')->store('files', 'public');
+            PlanTemario::where('id_temario', $request->id_temario)->update(['enlace' => $pathPDF]);
+
+            return redirect()->back()->with('success', 'Archivo PDF cargado correctamente');
         } else {
-            return redirect()->back()->with('error', 'Error al cargar el archivo PDF');
+            return redirect()->back()->with('error', 'No se ha subido ningún archivo válido.');
         }
     }
 
-    public function compressPDF($path)
-    {
-        $compressedPath = storage_path('app/public/files/compressed_' . time() . '.pdf');
-        $command = "gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/ebook -dNOPAUSE -dQUIET -dBATCH -sOutputFile=$compressedPath $path";
-        exec($command, $output, $return_var);
-
-        if ($return_var === 0) {
-            return $compressedPath;
-        } else {
-            return false;
-        }
-    }
 
 
 }
