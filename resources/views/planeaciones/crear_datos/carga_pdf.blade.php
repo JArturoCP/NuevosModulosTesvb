@@ -13,7 +13,6 @@
                         <section class="content container-fluid">
                             <div class="col-md-12">
                                 @includeif('partials.errors')
-                                @method('POST')
                                 @csrf
                                 <div class="box box-info padding-1">
                                     <div class="box-body">
@@ -23,12 +22,12 @@
                                                placeholder="id_temario"
                                                value="{{$datos_mat[0]->id_temario}}" readonly>
 
-                                            <input rows="15" accept="application/pdf" multiple type="file"
+                                            <input accept=".pdf" type="file"
                                                name="enlace"
                                                class="form-control{{$errors->has('enlace') ? ' is-invalid' : ''}}"
                                                placeholder="enlace"
                                                value="{{$datos_mat[0]->enlace}}">{{$datos_mat[0]->enlace}}
-                                            </input>
+
                                             {!! $errors->first('enlace', '<div class="invalid-feedback">:message</p>') !!}
                                         </div>
                                     </div>
