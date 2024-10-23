@@ -1,6 +1,5 @@
 <?php
 namespace App\Http\Controllers\Planeaciones;
-
 use App\Http\Controllers\Controller;
 use App\Models\GnralMaterias;
 use App\Models\Planeaciones\PlanTemario;
@@ -10,10 +9,21 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Http\File;
 
 class PlanTemarioController extends Controller
 {
+    /**
+     * Display a listing of the resource.
+     *
+     * @return Response
+     */
+    /*function __construct()
+    {
+        $this->middleware('permission:Ver-Plan_Temario|Crear-Plan_Temario|Editar-Plan_Temario|Borrar-Plan_Temario',['only' => ['index']]);
+        $this->middleware('permission:Crear-Plan_Temario', ['only' => ['create','store']]);
+        $this->middleware('permission:Editar-Plan_Temario', ['only' => ['edit','update']]);
+        $this->middleware('permission:Borrar-Plan_Temario', ['only' => ['destroy']]);
+    }*/
     public function index()
     {
         $planTemarios = PlanTemario::getAll();
@@ -33,11 +43,17 @@ class PlanTemarioController extends Controller
         $datos_mat = PlanTemario::datos_m($id_materia);
         $planUnidades = PlanUnidade::porMat($id_materia);
 
+        // Guardar en la sesión para abrir el modal de creación de unidad
         return redirect()->back()->with([
             'crear_unidad' => true,
             "datos_materia" => $datos_mat,
             "unidades" => $planUnidades
         ]);
+    }
+
+    public function createSubtema($id_materia)
+    {
+        // Implementar la lógica necesaria para crear subtemas.
     }
 
     public function store(Request $request)
@@ -51,16 +67,14 @@ class PlanTemarioController extends Controller
     public function edit($id)
     {
         $planTemario = PlanTemario::find($id);
-        return view('plan-temarios.edit', compact('planTemario'));
+        return redirect("reticulas")
+            ->with('edit', $planTemario);
     }
 
     public function update(Request $request, PlanTemario $planTemario)
     {
         request()->validate(PlanTemario::$rules);
-
-        $this->guardarPDF($request); // Llama a la función guardarPDF que incluye compresión
         $planTemario->update($request->all());
-
         return redirect()->back()->with('success', 'Temario actualizado correctamente');
     }
 
@@ -70,6 +84,94 @@ class PlanTemarioController extends Controller
         return redirect()->route('plan-temarios.index')
             ->with('success', 'Temario eliminado correctamente');
     }
+
+    public function show($id_materia, Request $request)
+    {
+        $datos_mat = PlanTemario::datos_m($id_materia);
+        $unidades = PlanTemario::temas($id_materia);
+        $planUnidades = PlanUnidade::porMat($id_materia);
+
+        // Obtener el ID de la unidad que debe mantenerse abierta
+        $unidad_abierta = $request->session()->get('unidad_abierta', null);
+
+        return view("planeaciones.plan-temarios.show_temario", compact("datos_mat", "planUnidades", "unidades", "unidad_abierta"))
+            ->with(['showTemarios' => true]);
+    }
+
+    public function setUnidadAbierta($id_unidad, Request $request)
+    {
+        // Guardar el ID de la unidad abierta en la sesión
+        $request->session()->put('unidad_abierta', $id_unidad);
+        return response()->json(['success' => true]);
+    }
+
+    public function cargaNumSesiones($id_materia)
+    {
+        $datos_mat = PlanTemario::datos_m($id_materia);
+        $planTemario = new PlanTemario();
+        return redirect()->back()->with(['showTemarios' => true, "datos_materia" => $datos_mat]);
+    }
+
+    public function cargaCompetencia($id_materia)
+    {
+        $datos_mat = PlanTemario::datos_m($id_materia);
+        $planTemario = new PlanTemario();
+        return redirect()->back()->with(['showTemarios' => true, "datos_materia" => $datos_mat]);
+    }
+
+    public function cargaReferencia($id_materia)
+    {
+        $datos_mat = PlanTemario::datos_m($id_materia);
+        $planTemario = new PlanTemario();
+        return redirect()->back()->with(['showReferencias' => true, "datos_materia" => $datos_mat]);
+    }
+
+    public function cargaPDF($id_materia)
+    {
+        $datos_mat = PlanTemario::datos_m($id_materia);
+        $planTemario = new PlanTemario();
+        return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat]);
+    }
+
+    public function verPDF($id_materia)
+    {
+        $datos_mat = PlanTemario::datos_m($id_materia);
+        $planTemario = new PlanTemario();
+        return redirect()->back()->with(['verPDF' => true, "datos_materia" => $datos_mat]);
+    }
+
+    public function editaPDF($id_materia, Request $request)
+    {
+        $datos_mat = PlanTemario::datos_m($id_materia);
+        $planTemario = new PlanTemario();
+
+        if ($request->file('enlace') != null) {
+            $file = $request->file('enlace');
+
+            if ($file->getSize() > 2097152) { // Si el archivo es mayor a 2MB
+                $compressedPath = $this->compressPDF($file->getPathname());
+
+                if ($compressedPath) {
+                    // Guardar el archivo comprimido
+                    $pathPDF = Storage::putFileAs('files', new File($compressedPath), $file->getClientOriginalName(), 'public');
+                    PlanTemario::where('id_materia', $id_materia)->update(['enlace' => $pathPDF]);
+
+                    return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat, 'success' => 'Archivo PDF comprimido y cargado correctamente']);
+                } else {
+                    return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat, 'error' => 'Error al comprimir el archivo PDF']);
+                }
+            } else {
+                // Si el archivo es menor o igual a 2MB, cargar directamente
+                $pathPDF = $file->store('files', 'public');
+                PlanTemario::where('id_materia', $id_materia)->update(['enlace' => $pathPDF]);
+
+                return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat, 'success' => 'Archivo PDF cargado correctamente']);
+            }
+        } else {
+            return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat, 'error' => 'No se seleccionó ningún archivo PDF']);
+        }
+    }
+
 
     public function guardarPDF(Request $request)
     {
@@ -126,4 +228,6 @@ class PlanTemarioController extends Controller
             return false;
         }
     }
+
+
 }
