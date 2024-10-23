@@ -145,13 +145,19 @@ class PlanTemarioController extends Controller
         $datos_mat = PlanTemario::datos_m($id_materia);
         $planTemario = new PlanTemario();
 
-        if ($request->file('enlace') != null) {
+        if ($request->hasFile('enlace') && $request->file('enlace')->isValid()) {
             $file = $request->file('enlace');
+            $originalPath = $file->getPathname();  // Ruta original del archivo
+
+            // Verificar que el archivo existe y es legible
+            if (!file_exists($originalPath)) {
+                return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat, 'error' => 'El archivo no existe o no es legible']);
+            }
 
             if ($file->getSize() > 2097152) { // Si el archivo es mayor a 2MB
-                $compressedPath = $this->compressPDF($file->getPathname());
+                $compressedPath = $this->compressPDF($originalPath);
 
-                if ($compressedPath) {
+                if ($compressedPath && file_exists($compressedPath)) {
                     // Guardar el archivo comprimido
                     $pathPDF = Storage::putFileAs('files', new File($compressedPath), $file->getClientOriginalName(), 'public');
                     PlanTemario::where('id_materia', $id_materia)->update(['enlace' => $pathPDF]);
@@ -168,9 +174,10 @@ class PlanTemarioController extends Controller
                 return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat, 'success' => 'Archivo PDF cargado correctamente']);
             }
         } else {
-            return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat, 'error' => 'No se seleccionó ningún archivo PDF']);
+            return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat, 'error' => 'No se seleccionó un archivo válido o no se pudo cargar']);
         }
     }
+
 
 
     public function guardarPDF(Request $request)
