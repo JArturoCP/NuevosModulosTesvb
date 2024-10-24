@@ -157,27 +157,19 @@ class PlaneacionController extends Controller
             'subtemaSelected' => 'required',
             'estrategiaSelected' => 'required',
             'productoSelected' => 'required',
-            'tipoDeHora' => 'required|array' // Asegurarse de que es un array para múltiples opciones
+            'tipoDeHora' => 'required|array'
         ]);
-
-        // Convertir la fecha al formato correcto
         $request['fecha'] = Carbon::createFromFormat('d-m-Y', $request->fecha)->format('Y-m-d');
-
-        // Inicializar variables para horas teóricas y prácticas
         $hora_teo = 0;
         $hora_prac = 0;
-
-        // Iterar sobre los tipos de hora seleccionados
         foreach ($request->tipoDeHora as $tipo) {
             if ($tipo == 1) {
-                $hora_teo = 1; // Si selecciona teoría
+                $hora_teo = 1;
             }
             if ($tipo == 2) {
-                $hora_prac = 1; // Si selecciona práctica
+                $hora_prac = 1;
             }
         }
-
-        // Insertar un solo registro con horas teóricas y prácticas
         $idPlnSecDidact = DB::table('plan_secuencia_didacticas')->insertGetId([
             'id_encabezado' => $request->id_encabezado,
             'horas_teoria' => $hora_teo,
@@ -188,7 +180,6 @@ class PlaneacionController extends Controller
             'updated_at' => now(),
         ]);
 
-        // Guardar subtemas asociados a la secuencia didáctica
         foreach ($request->subtemaSelected as $subtema) {
             PlanSubSesion::create([
                 'id_secuencia' => $idPlnSecDidact,
@@ -196,7 +187,6 @@ class PlaneacionController extends Controller
             ]);
         }
 
-        // Guardar estrategias asociadas a la secuencia didáctica
         foreach ($request->estrategiaSelected as $estrategia) {
             PlanEstraSesion::create([
                 'id_secuencia' => $idPlnSecDidact,
@@ -204,7 +194,7 @@ class PlaneacionController extends Controller
             ]);
         }
 
-        // Guardar productos asociados a la secuencia didáctica
+
         foreach ($request->productoSelected as $producto) {
             PlanProdSesion::create([
                 'id_secuencia' => $idPlnSecDidact,
@@ -685,49 +675,33 @@ class PlaneacionController extends Controller
                 $widthDescripcion = 100;
                 $widthCompetencia = 77;
 
-                // Obtener posición actual
+
                 $x = $pdf->GetX();
                 $y = $pdf->GetY();
 
-                // Modo silencioso: calcular altura de cada celda
                 $startX = $x + $widthNumero * 2;
                 $startY = $y;
 
-                // Obtener la altura que ocupa la celda "Descripción"
+
                 $pdf->SetXY($startX, $startY);
                 $pdf->MultiCell($widthDescripcion, 5, $descripcion, 0, 'L');
                 $heightDescripcion = $pdf->GetY() - $startY;
 
-                // Obtener la altura que ocupa la celda "Competencia"
                 $pdf->SetXY($startX + $widthDescripcion , $startY);
                 //$pdf->MultiCell($widthCompetencia, 5, $competencia, 0, 'C');
                 $heightCompetencia = $pdf->GetY() - $startY;
-
-                // Determinar la altura máxima de la fila
                 $cellHeight = max($heightDescripcion, $heightCompetencia);
-
-                // Volver a la posición original
                 $pdf->SetXY($x, $y);
-
-                // Dibujar las celdas con la misma altura
                 $pdf->Cell($widthNumero, $cellHeight, $contadorP, 1, 0, 'C'); // Columna Contador
                 $pdf->Cell($widthNumero, $cellHeight, $numero, 1, 0, 'C');    // Columna Número
-
-                // Dibujar la celda de descripción con la altura máxima
                 $pdf->SetXY($startX, $y);
                 $pdf->MultiCell($widthDescripcion, 5, $descripcion, 1, 'L');
-
-                // Dibujar la celda de competencia con la altura máxima
                 $pdf->SetXY($startX + $widthDescripcion , $y);
                 $pdf->MultiCell($widthCompetencia, 5, $competencia, 0, 'C');
-
-                // Ajustar altura de la celda de competencia si es menor
                 if ($heightCompetencia < $cellHeight) {
                     $pdf->SetXY($startX + $widthDescripcion + 0, $y + $heightCompetencia);
                     $pdf->Cell($widthCompetencia, $cellHeight - $heightCompetencia, '', 1, 0, 'C');
                 }
-
-                // Avanzar a la siguiente fila
                 $pdf->SetXY($x, $y + $cellHeight);
                 $contadorP++;
             }
@@ -744,7 +718,8 @@ class PlaneacionController extends Controller
         $pdf->SetFont('Arial', 'B', 8);
         $pdf->Cell(0,10,utf8_decode('Fuentes de información adicionales:'),1,1,'C',true);
         foreach ($datos_mat as $fuentes) {
-            $pdf->MultiCell(0, 10, utf8_decode($fuentes->fuentes_i), 1, 'C');
+            $pdf->SetFont('Arial', 'B', 8);
+            $pdf->MultiCell(0, 4, utf8_decode($fuentes->fuentes_i), 1, 'L');
 
         }
         //$pdf->Output('planeacion_didactica.pdf', 'D'); // Forzar la descarga del PDF
