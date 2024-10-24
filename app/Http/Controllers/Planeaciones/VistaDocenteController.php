@@ -68,6 +68,7 @@ class VistaDocenteController extends Controller
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia);
         $subtemas = PlanTemario::temas($temario->id_materia);
+        $productos_sesion = Planeacion::productos_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $archivo = Archivo::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
         $planEncabezado = PlanEncabezado::firstOrCreate([
             'id_carrera' => session('id_carrera'),
@@ -191,7 +192,7 @@ class VistaDocenteController extends Controller
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario','grupo','descripcion'
-            ,'descripciondiagnostico','registros','unidades','indice', 'horas_por_unidad','archivo'
+            ,'descripciondiagnostico','registros','unidades','indice', 'horas_por_unidad','archivo','productos_sesion'
         ));
 
     }
@@ -395,6 +396,7 @@ class VistaDocenteController extends Controller
 
     public function cargarPdf(Request $request, $id_temario, $grupo)
     {
+
         $request->validate([
             'pdf_file' => 'required|file|mimes:pdf|max:2048',
         ]);

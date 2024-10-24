@@ -74,240 +74,245 @@
                         </tr>
                         </tbody>
                     </table>
-                    <div>
-                        <table class="table table-bordered">
-                            <tr>
-                                <th colspan="9" class="borde" style="text-align: center;background-color: #D9D9D9">
-                                    Analisis de Contexto.
-                                </th>
-                            </tr>
-                            <tbody>
-                            <tr>
-                                <th scope="row">Numero Estudiantes</th>
-                                <td colspan="4">{{ $result->total_alumnos }}</td>
-                                <th scope="row">Hombres</th>
-                                <td>{{ $result->estudiantes_hombres }}</td>
-                                <th scope="row">Mujeres</th>
-                                <td>{{ $result->estudiantes_mujeres }}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">
-                                    <div>
-                                        <span>Índices de aprovechamiento de asignaturas por grupo, del periodo anterior o puntaje del examen de ingreso: Índice de Aprovechamiento</span>
-                                        <div class="btn-group btn-group-sm mt-2" role="group">
-                                            @if(!$indice)
-                                                <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modal_indices">
-                                                    <i class="fas fa-plus-circle" data-toggle="tooltip" title="Agregar Índice"></i>
-                                                </button>
-                                            @else
-                                                <button type="button" class="btn btn-success" data-toggle="modal" data-target="#modalEditarIndice">
-                                                    <i class="far fa-edit" data-toggle="tooltip" title="Editar Índice"></i>
-                                                </button>
-                                                <form action="{{ route('eliminar.indice', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="POST"
-                                                      onsubmit="confirm" style="display:inline-block;">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn" data-toggle="tooltip" title="Eliminar Índice"
-                                                            onclick="confirmDeletion(event)">
-                                                        <i class="fas fa-trash-alt"></i>
-                                                    </button>
-                                                </form>
-
-                                            @endif
-                                        </div>
-                                    </div>
-                                </th>
-                                    <td colspan="8">
-                                        @if($indice)
-                                            <ul>
-                                                @php
-                                                    $lines = explode("\n", $indice->desc_indice);
-                                                @endphp
-                                                @foreach($lines as $line)
-                                                    <li>{!! nl2br(e($line)) !!}</li>
-                                                @endforeach
-                                            </ul>
+                    <table class="table table-bordered">
+                        <tr>
+                            <th colspan="9" class="borde" style="text-align: center;background-color: #D9D9D9">
+                                Analisis de Contexto.
+                            </th>
+                        </tr>
+                        <tbody>
+                        <tr>
+                            <th scope="row">Numero Estudiantes</th>
+                            <td colspan="4">{{ $result->total_alumnos }}</td>
+                            <th scope="row">Hombres</th>
+                            <td>{{ $result->estudiantes_hombres }}</td>
+                            <th scope="row">Mujeres</th>
+                            <td>{{ $result->estudiantes_mujeres }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">
+                                <div>
+                                    <span>Índices de aprovechamiento de asignaturas por grupo, del periodo anterior o puntaje del examen de ingreso: Índice de Aprovechamiento</span>
+                                    <div class="btn-group btn-group-sm mt-2" role="group">
+                                        @if(!$indice)
+                                            <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modal_indices">
+                                                <i class="fas fa-plus-circle" data-toggle="tooltip" title="Agregar Índice"></i>
+                                            </button>
                                         @else
-                                            Sin registros
+                                            <button type="button" class="btn btn-success" data-toggle="modal" data-target="#modalEditarIndice">
+                                                <i class="far fa-edit" data-toggle="tooltip" title="Editar Índice"></i>
+                                            </button>
+                                            <form action="{{ route('eliminar.indice', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="POST"
+                                                  onsubmit="confirm" style="display:inline-block; margin-left: 2px">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-sm btn-danger" data-toggle="tooltip" title="Eliminar Índice"
+                                                        onclick="confirmDeletion(event)">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
+                                            </form>
+
                                         @endif
-                                    </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Numero de Estudiantes en curso de repetición</th>
-                                <td colspan="4">{{ $result->estudiantes_repeticion }}</td>
-                                <th scope="row">Numero de estudiantes en curso especial</th>
-                                <td colspan="4">{{ $result->estudiantes_especial }}</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Numero Estudiantes con Discapacidad</th>
-                                <td colspan="4">{{ $result->estudiantes_discapacidad }}</td>
-                                <th scope="row">
-                                    <div>
-                                        <span>Tipo de Discapacidad</span>
-                                        <div class="btn-group btn-group-sm mt-2" role="group">
-                                            @if(!$descripcion)
-                                                <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#myModalD">
-                                                    <i class="fas fa-plus-circle" data-toggle="tooltip" title="Añadir Discapacidad"></i>
-                                                </button>
-                                            @else
-                                                <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modalEditarDescripcion">
-                                                    <i class="far fa-edit" data-toggle="tooltip" title="Editar Discapacidad"></i>
-                                                </button>
-                                                <form action="{{ route('eliminar.descripcion', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="POST" style="display:inline;">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn" data-toggle="tooltip" title="Eliminar Discapacidad"
-                                                            onclick="confirmDeletion(event)">
-                                                        <i class="far fa-trash-alt"></i>
-                                                    </button>
-                                                </form>
-                                            @endif
-                                        </div>
                                     </div>
-                                </th>
-                                <td colspan="4">
-                                    @if($descripcion)
+                                </div>
+                            </th>
+                            <td colspan="8">
+                                @if($indice)
+                                    <ul>
+                                        @php
+                                            $lines = explode("\n", $indice->desc_indice);
+                                        @endphp
+                                        @foreach($lines as $line)
+                                            <li>{!! nl2br(e($line)) !!}</li>
+                                        @endforeach
+                                    </ul>
+                                @else
+                                    Sin registros
+                                @endif
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Numero de Estudiantes en curso de repetición</th>
+                            <td colspan="4">{{ $result->estudiantes_repeticion }}</td>
+                            <th scope="row">Numero de estudiantes en curso especial</th>
+                            <td colspan="4">{{ $result->estudiantes_especial }}</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Numero Estudiantes con Discapacidad</th>
+                            <td colspan="4">{{ $result->estudiantes_discapacidad }}</td>
+                            <th scope="row">
+                                <div>
+                                    <span>Tipo de Discapacidad</span>
+                                    <div class="btn-group btn-group-sm mt-2" role="group">
+                                        @if(!$descripcion)
+                                            <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#myModalD">
+                                                <i class="fas fa-plus-circle" data-toggle="tooltip" title="Añadir Discapacidad"></i>
+                                            </button>
+                                        @else
+                                            <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modalEditarDescripcion">
+                                                <i class="far fa-edit" data-toggle="tooltip" title="Editar Discapacidad"></i>
+                                            </button>
+                                            <form action="{{ route('eliminar.descripcion', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="POST" style="display:inline; margin-left: 2px">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-sm btn-danger" data-toggle="tooltip" title="Eliminar Discapacidad"
+                                                        onclick="confirmDeletion(event)">
+                                                    <i class="far fa-trash-alt"></i>
+                                                </button>
+                                            </form>
+                                        @endif
+                                    </div>
+                                </div>
+                            </th>
+                            <td colspan="4">
+                                @if($descripcion)
+                                    <ul>
+                                        @php
+                                            $lines = explode("\n", $descripcion->descripcion);
+                                        @endphp
+                                        @foreach($lines as $line)
+                                            <li>{!! nl2br(e($line)) !!}</li>
+                                        @endforeach
+                                    </ul>
+                                @else
+                                    Sin registros
+                                @endif
+                            </td>
+
+                        </tr>
+
+                        <tr>
+                            <th scope="row">
+                                <div>
+                                    <span>Resultados y análisis de la evaluación diagnóstica:</span>
+                                    <div class="btn-group btn-group-sm mt-2" role="group">
+                                        @if ($descripciondiagnostico)
+                                            <button type="button" class="btn btn-sm btn-success" title="Editar"
+                                                    data-toggle="modal" data-target="#modalEditarDiagnostico">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <form action="{{ route('eliminar.diagnostico', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}"
+                                                  method="POST" onclick="confirmDeletion(event)" style="display:inline-block; margin-left:2px">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-sm btn-danger" title="Eliminar">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </button>
+                                            </form>
+                                        @else
+                                            <button type="button" class="btn btn-sm btn-success" title="Registrar Descripción"
+                                                    data-toggle="modal" data-target="#modalGuardarDiagnostico">
+                                                <i class="fas fa-plus-circle" data-toggle="tooltip" title="Registrar Descripción"></i>
+                                            </button>
+                                        @endif
+                                    </div>
+                                </div>
+                            </th>
+                            <td colspan="8">
+                                @if ($descripciondiagnostico)
+                                    <div>
                                         <ul>
                                             @php
-                                                $lines = explode("\n", $descripcion->descripcion);
+                                                $lines = explode("\n", $descripciondiagnostico->descripcion);
                                             @endphp
-                                            @foreach($lines as $line)
+                                            @foreach ($lines as $line)
                                                 <li>{!! nl2br(e($line)) !!}</li>
                                             @endforeach
                                         </ul>
-                                    @else
-                                        Sin registros
-                                    @endif
-                                </td>
-
-                            </tr>
-
-                            <tr>
-                                <th scope="row">
-                                    <div>
-                                        <span>Resultados y análisis de la evaluación diagnóstica:</span>
-                                        <div class="btn-group btn-group-sm mt-2" role="group">
-                                            @if ($descripciondiagnostico)
-                                                <button type="button" class="btn btn-sm btn-success" title="Editar"
-                                                        data-toggle="modal" data-target="#modalEditarDiagnostico">
-                                                    <i class="fas fa-edit"></i>
-                                                </button>
-                                                <form action="{{ route('eliminar.diagnostico', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}"
-                                                      method="POST" onclick="confirmDeletion(event)" style="display:inline-block;">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-sm " title="Eliminar">
-                                                        <i class="fas fa-trash-alt"></i>
-                                                    </button>
-                                                </form>
-                                            @else
-                                                <button type="button" class="btn btn-sm btn-success" title="Registrar Descripción"
-                                                        data-toggle="modal" data-target="#modalGuardarDiagnostico">
-                                                    <i class="fas fa-plus-circle" data-toggle="tooltip" title="Registrar Descripción"></i>
-                                                </button>
-                                            @endif
-                                        </div>
                                     </div>
-                                </th>
-                                <td colspan="8">
-                                    @if ($descripciondiagnostico)
-                                        <div>
-                                            <ul>
-                                                @php
-                                                    $lines = explode("\n", $descripciondiagnostico->descripcion);
-                                                @endphp
-                                                @foreach ($lines as $line)
-                                                    <li>{!! nl2br(e($line)) !!}</li>
-                                                @endforeach
-                                            </ul>
-                                        </div>
-                                    @else
-                                        <span>Sin registros</span>
-                                    @endif
-                                </td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Archivo PDF</th>
-                                <td colspan="8">
-                                    <!-- Cargar PDF -->
-                                    @if(!$archivo = \App\Models\Planeaciones\Archivo::where('id_temario', $id_temario)->where('grupo', $grupo)->first())
-                                        <!-- Botón para abrir el modal de Cargar PDF -->
-                                        <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalCargarPDF">
-                                            Cargar PDF
+                                @else
+                                    <span>Sin registros</span>
+                                @endif
+                            </td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Archivo PDF</th>
+                            <td colspan="8">
+                                <!-- Cargar PDF -->
+                                @if(!$archivo = \App\Models\Planeaciones\Archivo::where('id_temario', $id_temario)->where('grupo', $grupo)->first())
+                                    <!-- Botón para abrir el modal de Cargar PDF -->
+                                    <button type="button" class="btn  btn-primary" data-toggle="modal" data-target="#modalCargarPDF">
+                                        Cargar PDF
+                                    </button>
+                                @endif
+
+                                <!-- Ver PDF -->
+                                @if($archivo)
+                                    <a href="{{ route('ver.pdf', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}">
+                                        <button type="button" class="btn btn-sm btn-info">
+                                            <i class="fas fa-eye" data-toggle="tooltip" title="Ver PDF"></i>
                                         </button>
-                                    @endif
+                                    </a>
 
-                                    <!-- Ver PDF -->
-                                    @if($archivo)
-                                        <a href="{{ route('ver.pdf', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" class="btn btn-info">Ver PDF</a>
+                                    <!-- Mostrar botón para Editar PDF -->
+                                    <button type="button" class="btn btn-sm btn-warning" data-toggle="modal" data-target="#modalEditarPDF">
+                                        <i class="fas fa-edit" data-toggle="tooltip" title="Cambiar PDF"></i>
+                                    </button>
 
-                                        <!-- Mostrar botón para Editar PDF -->
-                                        <button type="button" class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#modalEditarPDF">
-                                            Editar PDF
+                                    <!-- Borrar PDF -->
+                                    <form action="{{ route('borrar.pdf', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="post" onclick="confirmDeletion(event)" style="display:inline;">
+                                        @csrf
+                                        <button type="submit" class="btn btn-sm btn-danger">
+                                            <i class="fas fa-trash" data-toggle="tooltip" title="Borrar PDF"></i>
                                         </button>
+                                    </form>
+                                @else
+                                    <p>No hay archivo PDF cargado.</p>
+                                @endif
+                            </td>
+                        </tr>
 
-                                        <!-- Borrar PDF -->
-                                        <form action="{{ route('borrar.pdf', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="post" onsubmit="return confirm('¿Estás seguro de que quieres borrar el PDF?')" style="display:inline;">
+                        <!-- Modal para Cargar PDF -->
+                        <div class="modal fade" id="modalCargarPDF" tabindex="-1" aria-labelledby="modalCargarPDFLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="modalCargarPDFLabel">Cargar Nuevo PDF</h5>
+                                        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Cerrar">x</button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form action="{{ route('cargar.pdf', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="post" enctype="multipart/form-data">
                                             @csrf
-                                            <button type="submit" class="btn btn-danger">Borrar PDF</button>
+                                            <div class="mb-3">
+                                                <label for="pdfFile" class="form-label">Seleccionar archivo PDF</label>
+                                                <input type="file" class="form-control" id="pdfFile" name="pdf_file" required>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                                                <button type="submit" class="btn btn-primary">Cargar PDF</button>
+                                            </div>
                                         </form>
-                                    @else
-                                        <p>No hay archivo PDF cargado.</p>
-                                    @endif
-                                </td>
-                            </tr>
-                            <!-- Modal para Cargar PDF -->
-                            <div class="modal fade" id="modalCargarPDF" tabindex="-1" aria-labelledby="modalCargarPDFLabel" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="modalCargarPDFLabel">Cargar Nuevo PDF</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <form action="{{ route('cargar.pdf', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="post" enctype="multipart/form-data">
-                                                @csrf
-                                                <div class="mb-3">
-                                                    <label for="pdfFile" class="form-label">Seleccionar archivo PDF</label>
-                                                    <input type="file" class="form-control" id="pdfFile" name="pdf_file" required>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                                                    <button type="submit" class="btn btn-primary">Cargar PDF</button>
-                                                </div>
-                                            </form>
-                                        </div>
                                     </div>
                                 </div>
                             </div>
+                        </div>
 
-                            <!-- Modal para Editar PDF -->
-                            <div class="modal fade" id="modalEditarPDF" tabindex="-1" aria-labelledby="modalEditarPDFLabel" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-header">
-                                            <h5 class="modal-title" id="modalEditarPDFLabel">Editar PDF Existente</h5>
-                                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
-                                        </div>
-                                        <div class="modal-body">
-                                            <form action="{{ route('editar.pdf', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="post" enctype="multipart/form-data">
-                                                @csrf
-                                                <div class="mb-3">
-                                                    <label for="editarPdfFile" class="form-label">Seleccionar nuevo archivo PDF</label>
-                                                    <input type="file" class="form-control" id="editarPdfFile" name="pdf_file" required>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                                                    <button type="submit" class="btn btn-warning">Guardar Cambios</button>
-                                                </div>
-                                            </form>
-                                        </div>
+                        <!-- Modal para Editar PDF -->
+                        <div class="modal fade" id="modalEditarPDF" tabindex="-1" aria-labelledby="modalEditarPDFLabel" aria-hidden="true">
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="modalEditarPDFLabel">Editar PDF Existente</h5>
+                                        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Cerrar">x</button>
+                                    </div>
+                                    <div class="modal-body">
+                                        <form action="{{ route('editar.pdf', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="post" enctype="multipart/form-data">
+                                            @csrf
+                                            <div class="mb-3">
+                                                <label for="editarPdfFile" class="form-label">Seleccionar nuevo archivo PDF</label>
+                                                <input type="file" class="form-control" id="editarPdfFile" name="pdf_file" required>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
+                                                <button type="submit" class="btn btn-warning">Guardar Cambios</button>
+                                            </div>
+                                        </form>
                                     </div>
                                 </div>
                             </div>
-
-                            </tbody>
-                        </table>
+                        </div>
+                        </tbody>
+                    </table>
                         <div>
                             <div class="accordion" id="accordionExample" class="nav-link collapsed">
                                 @foreach($unidades as $unidad)
@@ -573,15 +578,17 @@
                                                 <div style="text-align: center; padding: 10px;">
                                                     @if($total == 0)
                                                         <div style="display: inline-block; margin-right: 10px;">
-                                                            <a type="button" data-toggle="tooltip" data-target="criterios" href="{{ route('createSisEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo]) }}" class="btn btn-info btn-icon-split">
+                                                            <a type="button" data-toggle="tooltip" data-target="criterios"
+                                                               href="{{ route('createSisEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo]) }}"
+                                                               class="btn btn-info btn-icon-split">
                                                                 <span class="icon text-white-50">
                                                                     <i class="fas fa-plus-circle"></i>
-                                                                 </span>
+                                                                </span>
                                                                 <span class="text">Agregar criterios de evaluación</span>
                                                             </a>
                                                         </div>
                                                     @endif
-                                                @if(!(isset($pp[$unidad->id_unidad]) && count($pp) > 0))
+                                                    @if(!(isset($pp[$unidad->id_unidad]) && count($pp) > 0))
                                                         <div style="display: inline-block;">
                                                             <a type="button" data-toggle="tooltip"
                                                                href="{{ route('ProyectoPractica.create').'/?unidad='.$unidad->id_unidad . '&grupo='.$datos_materia_docente[0]->grupo }}"
@@ -732,56 +739,32 @@
                     </div>
                 </div>
                 @endif
-                <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+        <script>
+            // Función para confirmar la eliminación con SweetAlert2
+            function confirmDeletion(event) {
+                event.preventDefault(); // Evita que el botón realice su acción predeterminada
+                const form = event.target.closest('form'); // Obtiene el formulario más cercano
+                const url = form.action; // Obtiene la URL del formulario
 
-                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
-
-                <script>
-                    function confirmDeletion(event)
-                    {
-                        event.preventDefault(); // Evita que el botón realice su acción predeterminada
-                        const form = event.target.closest('form'); // Obtiene el formulario más cercano
-                        const url = form.action; // Obtiene la URL del formulario
-
-                        Swal.fire({
-                            title: '¿Estás seguro?',
-                            text: "No podrás revertir esto!",
-                            icon: 'warning',
-                            showCancelButton: true,
-                            confirmButtonColor: '#3085d6',
-                            cancelButtonColor: '#d33',
-                            confirmButtonText: 'Sí, eliminarlo!',
-                            cancelButtonText: 'Cancelar'
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                // Enviar el formulario existente
-                                form.submit();
-                            }
-                        });
+                Swal.fire({
+                    title: '¿Estás seguro?',
+                    text: "No podrás revertir esto!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Sí, eliminarlo!',
+                    cancelButtonText: 'Cancelar'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Enviar el formulario existente
+                        form.submit();
                     }
-                    var modalCargar = document.getElementById('modalCargarPDF');
-                    var modalEditar = document.getElementById('modalEditarPDF');
+                });
+            }
 
-                    modalCargar.addEventListener('show.bs.modal', function (event) {
-                        console.log('El modal de Cargar PDF se ha abierto');
-                    });
+        </script>
 
-                    modalEditar.addEventListener('show.bs.modal', function (event) {
-                        console.log('El modal de Editar PDF se ha abierto');
-                    });
-
-                    // Si necesitas abrir los modales programáticamente desde JavaScript
-                    function abrirModalCargar() {
-                        var modal = new bootstrap.Modal(document.getElementById('modalCargarPDF'));
-                        modal.show();
-                    }
-
-                    function abrirModalEditar() {
-                        var modal = new bootstrap.Modal(document.getElementById('modalEditarPDF'));
-                        modal.show();
-                    }
-
-                </script>
 
     @include('planeaciones.vista_docente.modal_discapacidad')
     @include('planeaciones.vista_docente.modal_editar_discapacidad')
@@ -796,5 +779,6 @@
     @include('planeaciones.vista_docente.editproyectopractica')
     @include('planeaciones.vista_docente.modal_indices')
     @include('planeaciones.vista_docente.modal_editar_indices')
+
 
 @endsection

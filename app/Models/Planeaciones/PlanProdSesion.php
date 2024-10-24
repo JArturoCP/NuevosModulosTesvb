@@ -16,7 +16,7 @@ class PlanProdSesion extends Model
 
     public function producto()
     {
-        return $this->belongsTo(PlanProducto::class, 'id_productos');
+        return $this->belongsTo(plan_factores::class, 'id_productos');
     }
 
     public function secuenciaDidactica()

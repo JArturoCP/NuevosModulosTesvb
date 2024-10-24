@@ -49,9 +49,6 @@ Route::group(['middleware' => ['web','auth']], function () {
     //Route::resource('plan-subtemas', PlanSubtemaController::class);
     //Route::post('/guardar-descripcion', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'guardarDescripcionDiscapacidad'])->name('guardar.descripcion');
     //Route::get('/crear-descripcion', [VistaDocenteController::class, 'mostrarFormulario'])->name('crear.descripcion');
-    //  Route::resource('plan-producto', App\Http\Controllers\Planeaciones\PlanProductoController::class);
-    Route::resource('plan-subtemas', Planeaciones\PlanSubtemaController::class);
-    Route::resource('plan-estrategias', Planeaciones\PlanEstrategiaController::class);
     Route::post('/guardar-descripcion/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'guardarDescripcionDiscapacidad'])->name('guardar.descripcion');
     Route::get('editar-descripcion/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'editarDescripcionDiscapacidad'])->name('editar.descripcion');
     Route::put('actualizar-descripcion/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'actualizarDescripcionDiscapacidad'])->name('actualizar.descripcion');
@@ -90,8 +87,8 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::get("Carga_PDF/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'cargaPDF'])->name('cargaPDF');
     Route::POST("guardar_PDF", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'guardarPDF'])->name('guardarPDF');
     Route::get("verPDF/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'verPDF'])->name('verPDF');
-    Route::get("editaPDF/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'editaPDF'])->name('editaPDF');
     Route::get("crear_subtema/{id_unidad}", [\App\Http\Controllers\Planeaciones\PlanSubtemaController::class, 'createSubtema'])->name('createSubtema');
+    Route::get("editaPDF/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'editaPDF'])->name('editaPDF');
     Route::resource('ControlAdmin', Planeaciones\PlanControlAdminController::class);
     Route::get("crear_unidad/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'crearUnidad'])->name('creaunidad');
     Route::get('planeacion/download-pdf/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'downloadPdf'])->name('downloadPdf');
@@ -106,23 +103,21 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::put('/plan-estrategias/{planEstrategia}', 'Planeaciones\PlanEstrategiaController@update')->name('plan-estrategias.update');
     Route::delete('/eliminar-sistema-evaluacion', [\App\Http\Controllers\Planeaciones\PlansecuenciaDidacticaController::class, 'destroy'])->name('eliminarSistemaEvaluacion');
     Route::delete('/eliminar-sesion/{id}', [\App\Http\Controllers\Planeaciones\PlansecuenciaDidacticaController::class, 'destroySesion'])->name('eliminar-sesion');
+    //Route::get('plan_proyecto_practicas/{id}/edit', [Planeaciones\ProyectoPracticaController::class, 'edit'])->name('plan_proyecto_practicas.edit');
     Route::get('/plan_proyecto_practicas/{id}/edit', [Planeaciones\ProyectoPracticaController::class, 'edit'])->name('plan_proyecto_practicas.edit');
     Route::get('get_temario/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'datos_matDoc'])->name('get_temario');
     Route::resource('plan_proyecto_practicas', Planeaciones\ProyectoPracticaController::class);
     Route::delete('/evaluacion/{id}', [VistaDocenteController::class, 'destroyFecha'])->name('evaluacion.destroy');
-    // Ruta para subir el PDF VISTA DOCENTES
-    Route::get("cargarPDFDocentes/{id_materia}/{grupo}", [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'cargarPDFDocentes'])->name('cargarPDFDocentes');
-    Route::get("verPDFDocentes/{id_materia}/{grupo}", [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'verPDFDocentes'])->name('verPDFDocentes');
-    Route::get("editaPDFDocentes/{id_materia}/{grupo}", [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'editaPDFDocentes'])->name('editaPDFDocentes');
-    Route::post("guardarPDFDocentes/{id_materia}/{grupo}", [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'guardarPDFDocentes'])->name('guardarPDFDocentes');
     Route::post('/cargar-pdf/{id_temario}/{grupo}', 'Planeaciones\VistaDocenteController@cargarPdf')->name('cargar.pdf');
     Route::get('/ver-pdf/{id_temario}/{grupo}', 'Planeaciones\VistaDocenteController@verPdf')->name('ver.pdf');
     Route::post('/editar-pdf/{id_temario}/{grupo}', 'Planeaciones\VistaDocenteController@editarPdf')->name('editar.pdf');
     Route::post('/borrar-pdf/{id_temario}/{grupo}', 'Planeaciones\VistaDocenteController@borrarPdf')->name('borrar.pdf');
+//  Route::resource('plan-producto', App\Http\Controllers\Planeaciones\PlanProductoController::class);
+    Route::resource('plan-subtemas', Planeaciones\PlanSubtemaController::class);
+    Route::resource('plan-estrategias', Planeaciones\PlanEstrategiaController::class);
+
 
     //RUTAS PROTOCOLOS INVESTIGACION
-
-
 // Route::resource('informes',App\Http\Controllers\InformeController::class);
 
 //investigacion View
@@ -150,16 +145,26 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::post('investigacion-g-protocolo/investigador-estudiante-destroy/{id_inv_estu}', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'investigadorestudianteDestroy'])->name('investigacion-g-protocolo.investigador-estudiante-destroy');
     Route::post('investigacion-g-convocatoria.protocoloReactivado/{investigacion_g_protocolo}', [App\Http\Controllers\Investigacion\InvComiteController::class, 'protocoloReactivado'])->name('investigacion-g-convocatoria.protocoloReactivado');
     Route::resource('investigacion-g-convocatoria', InvConvocatoriaController::class);
+
     //URL
     Route::put('/investigacion-g-protocolo/{id}/solicitar_ampliacion', [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'solicitarAmpliacion'])->name('investigacion-g-protocolo.solicitar_ampliacion');
     Route::put('/resumen-protocolos/{id}/evaluar_protocolo', [App\Http\Controllers\Investigacion\InvResumenController::class, 'evaluarProtocolo'])->name('resumen-protocolos.evaluar_protocolo');
     //Route::post('investigacion-jd-informe',App\Http\Controllers\Investigacion\InvInformeController::class)
+
+
+
+//Investigacion Controller
+
+
+
+
     Route::resource('investigacion-jd-valor', Investigacion\InvValorController::class);
     Route::resource('investigacion-jd-aspecto', Investigacion\InvAspectoController::class);
     Route::resource('investigacion-jd-linea', Investigacion\InvLineaController::class);
     Route::resource('investigacion-jd-resultado', Investigacion\InvResultadoController::class);
     Route::resource('investigacion-g-protocolo', Investigacion\InvProtocoloController::class);
     Route::resource('investigacion-g-convocatoria', Investigacion\InvConvocatoriaController::class);
+
     Route::resource('investigacion-g-actividad', Investigacion\InvActividadController::class);
     Route::resource('investigacion-jd-productose', Investigacion\InvProductoseController::class);
     Route::resource('investigacion-jd-rol', Investigacion\InvRolController::class);
@@ -168,13 +173,18 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::resource('investigacion-jd-informe', Investigacion\InvInformeController::class);
     Route::resource('investigacion-jd-comite', Investigacion\InvComiteController::class);
     Route::resource('investigacion-jd-convenios', Investigacion\InvProyectoConvenioController::class);
+
     Route::resource('investigacion-jd-horasPro',Investigacion\InvHorasPropuestasController::class);
+
     Route::resource('investigacion-jd-asignacionprot', Investigacion\InvAsignacionProtocoloController::class);
     Route::resource('investigacion-g-documento', Investigacion\InvDocumentoController::class);
     Route::resource('investigacion-g-investigador-e', Investigacion\InvInvestigadorexternoController::class);
+
     Route::resource('resumen-protocolos',Investigacion\InvResumenController::class);
+
     Route::resource('instituciones-jd-instituciones', Investigacion\InvInstituciones::class);
     Route::patch("send-protocolo-evaluacion/{protocolo}", [App\Http\Controllers\Investigacion\InvProtocoloController::class, 'sendProtocolo'])->name("sendProtocoloEvaluacion");
+
     //Route::get('investigacion/seguimientos', [\App\Http\Controllers\SeguimientoController::class, 'index']);
     //Route::get('investigacion/seguimientos', 'Investigacion\InvSeguimientoController@index')->name('investigacion.seguimientos.index');
     Route::resource('seguimiento-protocolo',Investigacion\InvSeguimientoController::class);
@@ -196,9 +206,13 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::delete('/asignacion-evaluaciones/{id}', 'Investigacion\InvAsignarInformeController@destroy')->name('investigacion.asignacion-evaluaciones.destroy');
     Route::get('investigacion/asignacion-evaluaciones/evaluacion', 'Investigacion\InvEvaluarInformeController@index')->name('investigacion.asignacion-evaluaciones.evaluacion');
     //Route::resource('investigacion.asignacion-evaluaciones', AsignarInformeController::class);
+
     Route::post('/investigacion/asignacion-evaluaciones', 'Investigacion\InvAsignarInformeController@store')
         ->name('investigacion.asignacion-evaluaciones.store');
+
+
     Route::resource('preguntas-informe', Investigacion\InvPregInformeController::class);
+
     Route::resource('investigacion-resultados-informe', Investigacion\InvResultadoInformeController::class);
     //Route::get('investigacion/seguimientos/resultado', 'Investigacion\InvResultadoInformeController@index')->name('investigacion.seguimientos.resultado');
     Route::get('/investigacion/seguimientos/resultado', 'InvResultadoInformeController@index')->name('investigacion.seguimientos.resultado');

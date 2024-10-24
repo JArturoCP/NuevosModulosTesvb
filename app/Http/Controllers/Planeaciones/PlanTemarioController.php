@@ -147,36 +147,21 @@ class PlanTemarioController extends Controller
         return redirect()->back()->with(['cargaPDF' => true, "datos_materia" => $datos_mat]);
     }
 
-    public function guardarPDF(Request $request, $id_materia)
+    public function guardarPDF(Request $request)
     {
-        // Validación del archivo
-        $request->validate([
-            'enlace' => 'required|mimes:pdf|max:2048', // Máximo 2MB
-        ]);
+        if ($request->hasFile('enlace') && $request->file('enlace')->isValid()) {
 
-        // Buscar el temario por ID de materia
-        $temario = PlanTemario::where('id_materia', $id_materia)->first();
 
-        if (!$temario) {
-            // Si no existe, se crea uno nuevo
-            $temario = new PlanTemario();
-            $temario->id_materia = $id_materia;
-        }
-
-        // Si el temario no tiene enlace, se guarda el nuevo archivo
-        if ($temario->enlace == null) {
+            $temario = PlanTemario::find($request->id_temario);
+            if (!$temario) {
+                return redirect()->back()->with('error', 'Temario no encontrado');
+            }
             $pathPDF = $request->file('enlace')->store('files', 'public');
-            $temario->enlace = $pathPDF;
-            $temario->save(); // Guardar el nuevo registro
+            PlanTemario::where('id_temario', $request->id_temario)->update(['enlace' => $pathPDF]);
+
             return redirect()->back()->with('success', 'Archivo PDF cargado correctamente');
         } else {
-            // Si ya hay un enlace, eliminar el antiguo y guardar el nuevo
-            $url = 'public/' . $temario->enlace;
-            Storage::delete($url);
-            $pathPDF = $request->file('enlace')->store('files', 'public');
-            $temario->enlace = $pathPDF;
-            $temario->save(); // Actualizar el registro existente
-            return redirect()->back()->with('success', 'Archivo PDF actualizado correctamente');
+            return redirect()->back()->with('error', 'No se ha subido ningún archivo válido.');
         }
     }
 

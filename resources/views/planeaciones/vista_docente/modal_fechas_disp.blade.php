@@ -38,15 +38,18 @@
                     <div class="modal-body">
                         <div>
                             <div>
-                            <div>
-                            <div>
-                                <select name="fecha" id="select">
-                                    @foreach($array as $a)
-                                        <option value="{{$a}}">{{$a}}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div>
+
+                                <div>
+
+                                    <div>
+                                        <select name="fecha" id="select" data-toggle="tooltip" data-placement="top" title="Seleccione una fecha del calendario">
+                                            @foreach($array as $a)
+                                                <option value="{{$a}}">{{$a}}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <div>
                                 <input type="number" name="numeroSesion" value="{{$numero_ses}}" hidden >
                             </div>
                             <div class="accordion" id="accordionExample1" class="nav-link collapsed">
@@ -169,9 +172,9 @@
                                                       <tbody>
                                                             @foreach($productos as $producto)
                                                               <tr>
-                                                                  <td width="90%">{{$producto->descripcion}}</td>
+                                                                  <td width="90%">{{$producto->desc_factor}}</td>
                                                                   <td class="form-group" style="text-align: center;" required>
-                                                                      <input  type="checkbox"  name="productoSelected[]"  value="{{$producto->id_producto}}" >
+                                                                      <input  type="checkbox"  name="productoSelected[]"  value="{{$producto->id_factor}}" >
                                                                   </td>
                                                               </tr>
                                                             @endforeach
@@ -207,6 +210,10 @@
             $(document).ready(function (){
                 $("#unidad_subtema").modal()
             })
+            $(document).ready(function(){
+                // Inicializa los tooltips
+                $('[data-toggle="tooltip"]').tooltip();
+            });
         </script>
     @endpush
 @endif
