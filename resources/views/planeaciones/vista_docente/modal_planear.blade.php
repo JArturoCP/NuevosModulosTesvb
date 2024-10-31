@@ -231,7 +231,7 @@
                                 <!-- Cargar PDF -->
                                 @if(!$archivo = \App\Models\Planeaciones\Archivo::where('id_temario', $id_temario)->where('grupo', $grupo)->first())
                                     <!-- Botón para abrir el modal de Cargar PDF -->
-                                    <button type="button" class="btn  btn-primary" data-toggle="modal" data-target="#modalCargarPDF">
+                                    <button type="button" class="btn  btn-info" data-toggle="modal" data-target="#modalCargarPDF">
                                         Cargar PDF
                                     </button>
                                 @endif
@@ -399,41 +399,51 @@
                                                         </tr>
                                                         </thead>
                                                         <tbody>
-                                                        @php $num_ses = 0; @endphp
                                                         @php
+                                                            // Agrupar las sesiones por fecha
                                                             $sesionesAgrupadas = $unidad->sesiones->groupBy('fecha_sesion');
                                                         @endphp
 
                                                         @foreach($sesionesAgrupadas as $fecha => $sesiones)
-                                                            @foreach($sesiones as $index => $sesion)
+                                                            @php
+                                                                // Agrupar por subtemas dentro de las sesiones agrupadas por fecha
+                                                                $subtemasAgrupados = $sesiones->groupBy('subtema_descripcion');
+                                                                $totalSubtemas = $subtemasAgrupados->count();
+                                                            @endphp
+
+                                                            @foreach($subtemasAgrupados as $subtema => $sesionesPorSubtema)
                                                                 <tr>
-                                                                    @if($index == 0)
-                                                                        <td rowspan="{{ count($sesiones) }}" style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
+                                                                    @if ($loop->first)
+                                                                        <!-- Primera fila para # sesión y Fecha de sesión -->
+                                                                        <td rowspan="{{ $totalSubtemas }}" style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
                                                                             {{ $loop->parent->iteration }}
                                                                         </td>
-                                                                        <td rowspan="{{ count($sesiones) }}" style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
+                                                                        <td rowspan="{{ $totalSubtemas }}" style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
                                                                             {{ $fecha }}
                                                                         </td>
                                                                     @endif
+
+                                                                    <!-- Columna de Tema -->
                                                                     <td style="word-wrap: break-word; border: 1px solid #ddd;">
-                                                                        {{ $sesion->subtema_descripcion }}
+                                                                        {{ $subtema }}
                                                                     </td>
-                                                                    @if($index == 0)
-                                                                        <td rowspan="{{ count($sesiones) }}" style="word-wrap: break-word; border: 1px solid #ddd;">
-                                                                            <!-- Modificar para listar los productos seleccionados -->
-                                                                            @foreach ($sesiones->unique('producto_descripcion') as $producto)
-                                                                                {{ $producto->producto_descripcion }}<br>
-                                                                            @endforeach
-                                                                        </td>
-                                                                    @endif
-                                                                    @if($index == 0)
-                                                                        <td rowspan="{{ count($sesiones) }}" style="word-wrap: break-word; border: 1px solid #ddd;">
+
+                                                                    <!-- Columna de Producto -->
+                                                                    <td style="word-wrap: break-word; border: 1px solid #ddd;">
+                                                                        @foreach ($sesionesPorSubtema->unique('producto_descripcion') as $producto)
+                                                                            {{ $producto->producto_descripcion }}<br>
+                                                                        @endforeach
+                                                                    </td>
+
+                                                                    @if($loop->first)
+                                                                        <!-- Columna de Estrategia con rowspan -->
+                                                                        <td rowspan="{{ $totalSubtemas }}" style="word-wrap: break-word; border: 1px solid #ddd;">
                                                                             {{ $sesiones->first()->estrategias }}
                                                                         </td>
-                                                                    @endif
-                                                                    @if($index == 0)
-                                                                        <td rowspan="{{ count($sesiones) }}" style="border: 1px solid #ddd;">
-                                                                            <form action="{{ route('eliminar-sesion', $sesion->id_secuencia) }}" method="POST">
+
+                                                                        <!-- Columna de Acciones con rowspan -->
+                                                                        <td rowspan="{{ $totalSubtemas }}" style="border: 1px solid #ddd;">
+                                                                            <form action="{{ route('eliminar-sesion', $sesiones->first()->id_secuencia) }}" method="POST">
                                                                                 @csrf
                                                                                 @method('DELETE')
                                                                                 <button type="submit" data-toggle="tooltip" title="Eliminar Sesión" class="btn" onclick="confirmDeletion(event)">
@@ -445,9 +455,8 @@
                                                                 </tr>
                                                             @endforeach
 
-
-
                                                             @if($loop->last)
+                                                                <!-- Fila para la evaluación al final -->
                                                                 <tr>
                                                                     <td style="background-color: #f0f0f0; border: 1px solid #ddd; padding: 8px; text-align: center;"></td>
                                                                     <td style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
@@ -469,7 +478,6 @@
                                                                     </td>
                                                                 </tr>
                                                             @endif
-
                                                         @endforeach
 
                                                         @if($unidad->sesiones->isEmpty())
@@ -479,6 +487,7 @@
                                                         @endif
                                                         </tbody>
                                                     </table>
+
                                                     @php $total = 0; @endphp
                                                     @foreach($ejes as $eje)
                                                         @php
@@ -579,16 +588,17 @@
                                                     @if($total == 0)
                                                         <div style="display: inline-block; margin-right: 10px;">
                                                             <a type="button" data-toggle="tooltip" data-target="criterios"
-                                                               href="{{ route('createSisEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo]) }}"
+                                                               href="{{ route('createSisEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, $id_temario]) }}"
                                                                class="btn btn-info btn-icon-split">
                                                                 <span class="icon text-white-50">
-                                                                    <i class="fas fa-plus-circle"></i>
+                                                                     <i class="fas fa-plus-circle"></i>
                                                                 </span>
                                                                 <span class="text">Agregar criterios de evaluación</span>
                                                             </a>
                                                         </div>
                                                     @endif
-                                                    @if(!(isset($pp[$unidad->id_unidad]) && count($pp) > 0))
+
+                                                @if(!(isset($pp[$unidad->id_unidad]) && count($pp) > 0))
                                                         <div style="display: inline-block;">
                                                             <a type="button" data-toggle="tooltip"
                                                                href="{{ route('ProyectoPractica.create').'/?unidad='.$unidad->id_unidad . '&grupo='.$datos_materia_docente[0]->grupo }}"

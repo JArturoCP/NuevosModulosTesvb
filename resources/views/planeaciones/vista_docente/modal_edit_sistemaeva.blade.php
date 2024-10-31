@@ -58,7 +58,7 @@ session()->forget("show_modal");
                                 <td>{{ $eje->descripcion }}</td>
                                 <td>
                                     <div class="row g-1">
-                                        @foreach($eje->getFactores() as $key => $factor)
+                                        @foreach($eje->getFactores($id_unidad, $id_temario, $grupo) as $key => $factor)
                                             <div class="col-2">
                                                 <label>
                                                     <input type="checkbox" name="factores[]" value="{{ $key }}" data-id="{{ $key }}" class="factor-checkbox btn_factor"
@@ -67,10 +67,35 @@ session()->forget("show_modal");
                                                 </label>
                                             </div>
                                             <div class="col-2">
-                                                <input type="number" id="ponderacion{{ $key }}" name="ponderacion[{{ $key }}]" class="form-control ponderacion-input" value="0">
+                                                <input type="number" id="ponderacion{{ $key }}" name="ponderacion[{{ $key }}]" class="form-control ponderacion-input"
+                                                       value="{{ $criterios_guardados->where('id_factor', $key)->first()->ponderacion ?? 0 }}">
                                             </div>
-                                        @endforeach
-                                    </div>
+                                    @endforeach
+                                        {{--@php
+                                            $factores = $eje->getFactores($id_temario, $grupo, $id_unidad);
+                                        @endphp
+
+                                        @if($factores->isEmpty())
+                                            <div class="alert alert-warning" role="alert">
+                                                Selecciona productos para poder llenar el sistema de evaluación.
+                                            </div>
+                                        @else
+                                            @foreach($factores as $factor)
+                                                <div class="col-2">
+                                                    <label>
+                                                        <input type="checkbox" name="factores[]" value="{{ $factor->id_factor }}" data-id="{{ $factor->id_factor }}" class="factor-checkbox btn_factor"
+                                                            {{ $criterios_guardados->contains('id_factor', $factor->id_factor) ? 'checked' : '' }}>
+                                                        {{ $factor->desc_factor }}
+                                                    </label>
+                                                </div>
+                                                <div class="col-2">
+                                                    <input type="number" id="ponderacion{{ $factor->id_factor }}" name="ponderacion[{{ $factor->id_factor }}]" class="form-control ponderacion-input"
+                                                           value="{{ $criterios_guardados->where('id_factor', $factor->id_factor)->first()->ponderacion ?? 0 }}">
+                                                </div>
+                                            @endforeach
+                                        @endif--}}
+
+
                                 </td>
                             </tr>
                         @endforeach

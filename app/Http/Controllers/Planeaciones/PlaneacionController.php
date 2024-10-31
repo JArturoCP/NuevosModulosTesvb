@@ -151,17 +151,19 @@ class PlaneacionController extends Controller
 
     protected function store(Request $request)
     {
-        // Validar los datos del formulario
         $v = $request->validate([
             'fecha' => 'required',
             'subtemaSelected' => 'required',
             'estrategiaSelected' => 'required',
             'productoSelected' => 'required',
-            'tipoDeHora' => 'required|array'
+            'tipoDeHora' => 'required|array',
+            'id_unidad' => 'required|exists:plan_unidades,id_unidad' // Asegúrate de validar el id_unidad
         ]);
+
         $request['fecha'] = Carbon::createFromFormat('d-m-Y', $request->fecha)->format('Y-m-d');
         $hora_teo = 0;
         $hora_prac = 0;
+
         foreach ($request->tipoDeHora as $tipo) {
             if ($tipo == 1) {
                 $hora_teo = 1;
@@ -170,16 +172,20 @@ class PlaneacionController extends Controller
                 $hora_prac = 1;
             }
         }
+
+        // Agregar el id_unidad al insertar en plan_secuencia_didacticas
         $idPlnSecDidact = DB::table('plan_secuencia_didacticas')->insertGetId([
             'id_encabezado' => $request->id_encabezado,
             'horas_teoria' => $hora_teo,
             'horas_practica' => $hora_prac,
             'fecha_sesion' => $request->fecha,
             'numero_sesion' => $request->numeroSesion,
+            'id_unidad' => $request->id_unidad, // Asegúrate de incluir el id_unidad
             'created_at' => now(),
             'updated_at' => now(),
         ]);
 
+        // Guardar subtemas
         foreach ($request->subtemaSelected as $subtema) {
             PlanSubSesion::create([
                 'id_secuencia' => $idPlnSecDidact,
@@ -187,6 +193,7 @@ class PlaneacionController extends Controller
             ]);
         }
 
+        // Guardar estrategias
         foreach ($request->estrategiaSelected as $estrategia) {
             PlanEstraSesion::create([
                 'id_secuencia' => $idPlnSecDidact,
@@ -194,17 +201,18 @@ class PlaneacionController extends Controller
             ]);
         }
 
-
+        // Guardar productos
         foreach ($request->productoSelected as $producto) {
             PlanProdSesion::create([
                 'id_secuencia' => $idPlnSecDidact,
-                'id_productos' => $producto
+                'id_productos' => $producto,
+                'id_unidad' => $request->id_unidad // Asegúrate de incluir el id_unidad aquí
             ]);
         }
 
-
         return redirect()->back();
     }
+
 
     public function downloadPdf(Request $request, $id_temario, $grupo)
     {

@@ -127,4 +127,9 @@ class PlanTemario extends Model
             ->first();
     }
 
+    public function productosSesion()
+    {
+        return $this->hasMany(PlanProdSesion::class, 'id_temario', 'id_temario');
+    }
+
 }

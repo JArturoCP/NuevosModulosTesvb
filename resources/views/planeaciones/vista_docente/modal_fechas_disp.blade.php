@@ -54,49 +54,42 @@
                             </div>
                             <div class="accordion" id="accordionExample1" class="nav-link collapsed">
                                 @foreach($temas as $tema)
-                                    <input type="text" name="id_unidad" placeholder="id_unidad" value="{{$tema[0]->id_unidad}}" hidden>
-                                    <input type="text" name="id_encabezado" placeholder="id_encabezado" value=" {{$planEncabezado[0]->id_encabezado}}" hidden >
+                                    <input type="hidden" name="id_unidad" value="{{$tema[0]->id_unidad}}"> <!-- Campo oculto para id_unidad -->
+                                    <input type="hidden" name="id_encabezado" value="{{$planEncabezado[0]->id_encabezado}}">
+                                    <input type="hidden" name="id_temario" value="{{$datos_materia_docente[0]->id_temario}}"> <!-- Campo oculto para id_temario -->
+                                    <input type="text" name="grupo" value="{{$planEncabezado[0]->grupo}}" hidden> <!-- Campo oculto para grupo -->
+
                                     <div class="accordion-item">
                                         <div class="card-header" id="headingOne1">
                                             <h5>
-                                                <button style="width: 100%; text-align: left;"class="btn" type="button" data-toggle="collapse" data-target="#collapseUnidad" aria-expanded="true" aria-controls="collapseOne">
-                                                Temas de la unidad: {{$tema[0]->nombre}}
+                                                <button style="width: 100%; text-align: left;" class="btn" type="button" data-toggle="collapse" data-target="#collapseUnidad" aria-expanded="true" aria-controls="collapseOne">
+                                                    Temas de la unidad: {{$tema[0]->nombre}}
                                                 </button>
                                             </h5>
                                         </div>
-                                        <div  id="collapseUnidad" class="accordion-collapse collapse" aria-labelledby="headingOne1"
-                                            data-parent="#accordionExample1">
-                                             <div class="accordion-body">
-                                                 <div class="card shadow mb-4">
+                                        <div id="collapseUnidad" class="accordion-collapse collapse" aria-labelledby="headingOne1" data-parent="#accordionExample1">
+                                            <div class="accordion-body">
+                                                <div class="card shadow mb-4">
                                                     <table class="table">
                                                         <thead>
-                                                            <tr>
-                                                                <th width="90 %">Tema</th>
-                                                                <th>Seleccionar</th>
-                                                            </tr>
+                                                        <tr>
+                                                            <th width="90%">Tema</th>
+                                                            <th>Seleccionar</th>
+                                                        </tr>
                                                         </thead>
                                                         <tbody>
-                                                            @foreach($tema['unidades'] as $key => $subte)
-                                                                @if($subte->select)
-                                                                    <tr>
-                                                                        <td width="90%" style="background-color: #eeeeee ">{{$subte->descripcion}}</td>
-                                                                        <td class="form-group" style="text-align: center;">
-                                                                            <input  type="checkbox" id="subtema" name="subtemaSelected[]" value="{{$subte->id_subtema}}" >
-                                                                        </td>
-                                                                    </tr>
-                                                                @else
-                                                                    <tr>
-                                                                        <td width="90%" >{{$subte->descripcion}}</td>
-                                                                        <td class="form-group" style="text-align: center;">
-                                                                            <input  type="checkbox" id="subtema" name="subtemaSelected[]" value="{{$subte->id_subtema}}" >
-                                                                        </td>
-                                                                    </tr>
-                                                                @endif
-                                                            @endforeach
+                                                        @foreach($tema['unidades'] as $key => $subte)
+                                                            <tr>
+                                                                <td width="90%" style="{{ $subte->select ? 'background-color: #eeeeee' : '' }}">{{$subte->descripcion}}</td>
+                                                                <td class="form-group" style="text-align: center;">
+                                                                    <input type="checkbox" id="subtema" name="subtemaSelected[]" value="{{$subte->id_subtema}}">
+                                                                </td>
+                                                            </tr>
+                                                        @endforeach
                                                         </tbody>
                                                     </table>
-                                                 </div>
-                                             </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 @endforeach
@@ -174,7 +167,7 @@
                                                               <tr>
                                                                   <td width="90%">{{$producto->desc_factor}}</td>
                                                                   <td class="form-group" style="text-align: center;" required>
-                                                                      <input  type="checkbox"  name="productoSelected[]"  value="{{$producto->id_factor}}" >
+                                                                      <input  type="checkbox"  name="productoSelected[]"  value="{{$producto->id_factor}}">
                                                                   </td>
                                                               </tr>
                                                             @endforeach

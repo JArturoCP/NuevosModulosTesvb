@@ -285,6 +285,20 @@ class Planeacion extends Model
             ->distinct()->get();
         return $ses;
     }
+    protected function productosPorUnidad($id_unidad, $id_encabezado)
+    {
+        $productos = PlanSecuenciaDidactica::join('plan_prod_sesion', 'plan_prod_sesion.id_secuencia', 'plan_secuencia_didacticas.id_secuencia')
+            ->join('plan_subtemas', 'plan_subtemas.id_subtema', 'plan_prod_sesion.id_subtema')
+            ->join('plan_unidades', 'plan_unidades.id_unidad', 'plan_subtemas.id_unidad')
+            ->where('plan_unidades.id_unidad', $id_unidad)
+            ->where('plan_secuencia_didacticas.id_encabezado', $id_encabezado)
+            ->select('plan_prod_sesion.id_producto', 'plan_prod_sesion.descripcion as producto')
+            ->distinct()
+            ->get();
+
+        return $productos;
+    }
+
     protected function estrategias_sesion_ID($id_temario, $id_periodo, $id_carrera, $grupo, $id_unidad){
         $ses = Planeaciones\PlanSecuenciaDidactica::join("plan_prod_sesion", "plan_prod_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
             ->join("plan_estra_sesion", "plan_estra_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
@@ -404,7 +418,7 @@ class Planeacion extends Model
                 ->where('plan_subtemas.id_unidad', $unidad->id_unidad)
                 ->get();
 
-            $unidad->sesiones = $sesiones;
+            //$unidad->sesiones = $sesiones;
             $unidad->fecha_evaluacion = $unidad->controlAdmin->fecha_evaluacion ?? null;
             return $unidad;
         });

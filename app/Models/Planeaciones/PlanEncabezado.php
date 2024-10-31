@@ -86,4 +86,9 @@ class PlanEncabezado extends Model
     {
         return $this->hasMany(Archivo::class, 'id_temario');
     }
+
+    public function productosSesion()
+    {
+        return $this->hasMany(PlanProdSesion::class, 'grupo', 'grupo');
+    }
 }
