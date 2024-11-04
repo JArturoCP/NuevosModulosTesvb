@@ -3,6 +3,7 @@
 namespace App\Models\Planeaciones;
 
 use App\Models\GnralMaterias;
+use App\Models\Planeaciones\Archivo;
 use DB;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -43,6 +44,9 @@ class PlanEncabezado extends Model
         return $materias;
     }
 
+
+
+
     protected function materias_sem($id_reticula)
     {
 
@@ -77,5 +81,14 @@ class PlanEncabezado extends Model
     public function secuencias()
     {
         return $this->hasMany(PlanSecuenciaDidactica::class, 'id_plan_encabezado');
+    }
+    public function archivos()
+    {
+        return $this->hasMany(Archivo::class, 'id_temario');
+    }
+
+    public function productosSesion()
+    {
+        return $this->hasMany(PlanProdSesion::class, 'grupo', 'grupo');
     }
 }

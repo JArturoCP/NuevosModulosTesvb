@@ -36,7 +36,7 @@ class PlanUnidade extends Model
 
     public function producto()
     {
-        return $this->hasOne(PlanProducto::class, 'id_producto', 'id_unidad'); // Ajustar según tu esquema
+        return $this->hasOne(plan_factores::class, 'id_factor', 'id_unidad');
     }
 
     public function temarioU()

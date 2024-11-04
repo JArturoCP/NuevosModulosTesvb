@@ -19,9 +19,12 @@ use App\Models\Planeaciones\PlanSubtema;
 use App\Models\Planeaciones\PlanTemario;
 use App\Models\Planeaciones\PlanUnidade;
 use App\Models\Planeaciones\PlanIndices;
+use App\Models\Planeaciones\Archivo;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Log;
 
 
 class VistaDocenteController extends Controller
@@ -34,8 +37,8 @@ class VistaDocenteController extends Controller
         $grupo = session('grupo');
         $id_periodo = session('id_periodo');
         $id_materia = session('id_materia');
-        return view('planeaciones.vista_docente.index', compact('vista_docente', 'materias_carrera'));
-
+        $archivo = Archivo::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
+        return view('planeaciones.vista_docente.index', compact('vista_docente', 'materias_carrera','archivo'));
     }
 
     protected function Listarcarrera(Request $request, $id_carrera)
@@ -64,35 +67,37 @@ class VistaDocenteController extends Controller
         $periodo = session('id_periodo');
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia);
-        $subtemas =PlanTemario::temas($temario->id_materia);
+        $subtemas = PlanTemario::temas($temario->id_materia);
+
+        $archivo = Archivo::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
+
+        // Obtener encabezado del plan
         $planEncabezado = PlanEncabezado::firstOrCreate([
             'id_carrera' => session('id_carrera'),
             'id_periodo' => session('id_periodo'),
             'id_temario' => $id_temario,
             'grupo' => $grupo,
-            'id_personal' =>  session('id_docente')
+            'id_personal' => session('id_docente')
         ]);
+
+        // Obtener vista docente
         $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo'));
-        $unidades = PlanUnidade::where('id_temario', $id_temario)
-            ->get();
+
+        $unidades = PlanUnidade::where('id_temario', $id_temario)->get();
         $id_materia = $temario->id_materia;
         $plan_encabezado = $planEncabezado->id_encabezado;
         $unidades = Planeacion::getUnidadesWithSesiones($id_temario, $grupo, $plan_encabezado);
 
         $horas_por_unidad = [];
-
-        foreach($unidades as $unidad) {
+        foreach ($unidades as $unidad) {
             $total_teoria = 0;
             $total_practica = 0;
 
-            foreach($unidad->sesiones as $sesion)
-            {
-                if(isset($sesion->horas_teoria))
-                {
+            foreach ($unidad->sesiones as $sesion) {
+                if (isset($sesion->horas_teoria)) {
                     $total_teoria += $sesion->horas_teoria;
                 }
-                if(isset($sesion->horas_practica))
-                {
+                if (isset($sesion->horas_practica)) {
                     $total_practica += $sesion->horas_practica;
                 }
             }
@@ -103,91 +108,55 @@ class VistaDocenteController extends Controller
                 'total_practica' => $total_practica
             ];
         }
-        //arriba ok
 
-        $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'),  session('id_docente'), $grupo);
-        $fechas_para_planear = Planeacion::fechas_no_laborales( session('id_docente'), session('id_periodo'), session('id_periodo_carrera'),$grupo,$temario->id_materia);
+        $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'), session('id_docente'), $grupo);
+        $fechas_para_planear = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
-        $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
+        $planEncabezado = PlanEncabezado::where(['id_personal'=> session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
         $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
+
         $factores = Plan_factores::select("id_factor","desc_factor")->get()->pluck("desc_factor","id_factor");
         $ejes = plan_ejes::all();
+
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
         $pp = Planeacion::proyectoPractica($id_temario, $grupo);
-        $productos_sesion = Planeacion::productos_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
-        $subtemas_sesion = Planeacion::subtemas_sesion($id_temario, $periodo,  session('id_carrera'), $grupo );
-        $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo );
-        $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
 
+        $productos_sesion = Planeacion::productos_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
+        $subtemas_sesion = Planeacion::subtemas_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
+        $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
+        $fechas_sesion = Planeacion::fechas_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
 
-
-
-
-        foreach ($fecha_eva as $key => $fecha )
-        {
+        // Formato de fechas de evaluación
+        foreach ($fecha_eva as $key => $fecha) {
             foreach ($fecha as $key => $f) {
-                $fecha_eval = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
-                $fecha_rev = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
-                $fechaa_ent = Carbon::createFromFormat('Y-m-d', $f->fecha_entrega)->format('d-m-Y');
-                $f['fecha_evaluacion'] = $fecha_eval;
-                $f['fecha_revision'] = $fecha_rev;
-                $f['fecha_entrega'] = $fechaa_ent;
+                $f['fecha_evaluacion'] = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
+                $f['fecha_revision'] = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
+                $f['fecha_entrega'] = Carbon::createFromFormat('Y-m-d', $f->fecha_entrega)->format('d-m-Y');
             }
         }
-        foreach ($fechas_sesion as $key => $fecha ) {
+
+        foreach ($fechas_sesion as $key => $fecha) {
             foreach ($fecha as $key => $f) {
-                $fechaa = Carbon::createFromFormat('Y-m-d', $f->fecha_sesion)->format('d-m-Y');
-                $f['fecha_sesion'] = $fechaa;
+                $f['fecha_sesion'] = Carbon::createFromFormat('Y-m-d', $f->fecha_sesion)->format('d-m-Y');
             }
         }
-        /*
-        foreach ($productos_sesion as $key => $producto) {
-            foreach ($producto as $key => $p) {
-                $fecha = Carbon::createFromFormat('Y-m-d', $p->fecha_sesion)->format('d-m-Y');
-                $p['fecha_sesion'] = $fecha;
-            }
-        }
-        foreach ($subtemas_sesion as $key => $sub) {
-            foreach ($sub as $key => $s) {
-                $fecha = Carbon::createFromFormat('Y-m-d', $s->fecha_sesion)->format('d-m-Y');
-                $s['fecha_sesion'] = $fecha;
-            }
-        }
-        foreach ($estrategias_sesion as $key => $est) {
-            foreach ($est as $key => $e) {
-                $fecha = Carbon::createFromFormat('Y-m-d', $e->fecha_sesion)->format('d-m-Y');
-                $e['fecha_sesion'] = $fecha;
-            }
-        }*/
 
-
-        $grupo = substr($grupo,2,1);
-
-        $descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)
-            ->where('grupo', $grupo)
-            ->first();
-
-
-        $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)
-            ->where('grupo', $grupo)
-            ->first();
-
-        $indice = PlanIndices::where('id_temario', $id_temario)
-            ->where('grupo', $grupo)
-            ->first();
+        $grupo = substr($grupo, 2, 1);
+        $descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
+        $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
+        $indice = PlanIndices::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
 
         $result = Planeacion::obtenerEstadisticas($periodo, $temario, $grupo);
-
         $registros = plan_sistema_evaluacion::where('id_encabezado', $id_temario)->get();
+        //dd($productos_sesion);
 
         return view('planeaciones.vista_docente.modal_planear', compact(
             'datos_materia_docente', 'vista_docente', 'datos_mat',
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
-            'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario','grupo','descripcion'
-            ,'descripciondiagnostico','registros','unidades','indice', 'horas_por_unidad'
+            'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario', 'grupo', 'descripcion',
+            'descripciondiagnostico', 'registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo'
         ));
-
     }
 
 
@@ -261,7 +230,7 @@ class VistaDocenteController extends Controller
     }
 
 
-    public function eliminarSistemaEvaluacion(Request $request)
+    /*public function eliminarSistemaEvaluacion(Request $request)
     {
         $id_unidad = $request->input('id_unidad');
         $id_encabezado = $request->input('id_encabezado');
@@ -281,7 +250,7 @@ class VistaDocenteController extends Controller
             ->delete();
 
         return redirect()->back()->with('success', 'Registros eliminados con éxito.');
-    }
+    }*/
 
     public function eliminarDescripcion($id_temario, $grupo)
     {
@@ -316,9 +285,6 @@ class VistaDocenteController extends Controller
         // Si no se encuentra la descripción, redirigir con un mensaje de error
         return redirect()->back()->with('error', 'Descripción diagnóstica no encontrada.');
     }
-
-
-
 
     public function guardarIndice($id_temario, $grupo)
     {
@@ -390,8 +356,75 @@ class VistaDocenteController extends Controller
         return redirect()->back()->with('error', 'Índice no encontrado.');
     }
 
+    public function cargarPdf(Request $request, $id_temario, $grupo)
+    {
 
+        $request->validate([
+            'pdf_file' => 'required|file|mimes:pdf|max:2048',
+        ]);
 
+        $archivo = new Archivo();
+        $archivo->id_temario = $id_temario;
+        $archivo->grupo = $grupo;
+        $archivo->archivo = $request->file('pdf_file')->store('pdfs', 'public');
 
+        if ($archivo->save()) {
+            return redirect()->back()->with('success', 'PDF cargado con éxito.');
+        } else {
+            return redirect()->back()->with('error', 'Error al cargar el PDF.');
+        }
+    }
+
+    public function verPdf($id_temario, $grupo)
+    {
+        $archivo = Archivo::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        if ($archivo) {
+            return response()->file(storage_path('app/public/' . $archivo->archivo));
+        } else {
+            return redirect()->back()->with('error', 'No se encontró el PDF.');
+        }
+    }
+
+    public function editarPdf(Request $request, $id_temario, $grupo)
+    {
+        $request->validate([
+            'pdf_file' => 'required|file|mimes:pdf|max:2048',
+        ]);
+
+        $archivo = Archivo::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        if ($archivo) {
+            $archivo->archivo = $request->file('pdf_file')->store('pdfs', 'public');
+            if ($archivo->save()) {
+                return redirect()->back()->with('success', 'PDF editado con éxito.');
+            } else {
+                return redirect()->back()->with('error', 'Error al editar el PDF.');
+            }
+        } else {
+            return redirect()->back()->with('error', 'No se encontró el PDF.');
+        }
+    }
+
+    public function borrarPdf($id_temario, $grupo)
+    {
+        $archivo = Archivo::where('id_temario', $id_temario)
+            ->where('grupo', $grupo)
+            ->first();
+
+        if ($archivo) {
+            if ($archivo->delete()) {
+                return redirect()->back()->with('success', 'PDF eliminado con éxito.');
+            } else {
+                return redirect()->back()->with('error', 'Error al eliminar el PDF.');
+            }
+        } else {
+            return redirect()->back()->with('error', 'No se encontró el PDF.');
+        }
+    }
 
 }

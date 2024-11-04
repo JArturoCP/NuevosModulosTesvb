@@ -11,6 +11,8 @@ use App\Models\Planeaciones\PlanProdSesion;
 use App\Models\Planeaciones\PlanSecuenciaDidactica;
 use App\Models\Planeaciones\PlanSubSesion;
 use App\Models\Planeaciones\PlanUnidade;
+use App\Models\Planeaciones\Planeacion;
+use App\Models\Planeaciones\PlanTemario;
 
 use DB;
 use Illuminate\Http\Request;
@@ -33,26 +35,33 @@ class PlansecuenciaDidacticaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create($id_unidad, $grupo)
+    public function create($id_unidad, $grupo, $id_temario)
     {
-        // Mostrar el modal para crear un nuevo sistema de evaluación
         session()->put('show_modal', true);
         session()->put('id_unidad', $id_unidad);
         session()->put('grupo', $grupo);
+        session()->put('id_temario', $id_temario);
 
-        // Obtener la unidad relacionada
         $unidad = PlanUnidade::findOrFail($id_unidad);
 
+        $factoresSeleccionados = PlanProdSesion::where('id_secuencia', $id_unidad)
+            ->pluck('id_productos');
 
-        // Retornar la vista para crear el sistema de evaluación (sin datos cargados)
-        return redirect()->back();
+
+        $ejes = Plan_ejes::with(['factores' => function ($query) use ($factoresSeleccionados) {
+            $query->whereIn('id_factor', $factoresSeleccionados);
+        }])->get();
+
+
+        return redirect()->back()->with(compact('unidad', 'ejes'));
     }
+
 
 
     /**
      * Store a newly created resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
+     * @param \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
 
@@ -89,12 +98,10 @@ class PlansecuenciaDidacticaController extends Controller
     }
 
 
-
-
     /**
      * Display the specified resource.
      *
-     * @param  int  $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function show($id)
@@ -105,7 +112,7 @@ class PlansecuenciaDidacticaController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int  $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function edit($id_unidad, $grupo, $id_encabezado)
@@ -124,12 +131,11 @@ class PlansecuenciaDidacticaController extends Controller
     }
 
 
-
     /**
      * Update the specified resource in storage.
      *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  int  $id
+     * @param \Illuminate\Http\Request $request
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request)
@@ -168,15 +174,10 @@ class PlansecuenciaDidacticaController extends Controller
     }
 
 
-
-
-
-
-
     /**
      * Remove the specified resource from storage.
      *
-     * @param  int  $id
+     * @param int $id
      * @return \Illuminate\Http\Response
      */
     public function destroy(Request $request)
@@ -219,6 +220,4 @@ class PlansecuenciaDidacticaController extends Controller
 
         return redirect()->back()->with('success', 'Sesión eliminada correctamente.');
     }
-
-
 }

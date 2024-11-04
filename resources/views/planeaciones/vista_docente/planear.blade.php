@@ -46,7 +46,7 @@
             <nav aria-label="breadcrumb" style="margin-top: 20px;">
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="/vista_docentes">Inicio</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Página Actual</li>
+                    <li class="breadcrumb-item active" aria-current="page">Asignaturas del Programas De Estudios</li>
                 </ol>
             </nav>
             <div class="card-body">

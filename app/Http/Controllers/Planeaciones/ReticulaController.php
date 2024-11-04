@@ -41,4 +41,5 @@ class ReticulaController extends Controller
     {
 
     }
+
 }

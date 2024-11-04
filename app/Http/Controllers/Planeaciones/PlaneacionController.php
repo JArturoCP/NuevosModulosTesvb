@@ -7,6 +7,7 @@ use App\Models\actividades_sesion;
 use App\Models\GnralMaterias;
 use App\Models\Planeaciones\DiscapacidadDescripcion;
 use App\Models\Planeaciones\Plan_ejes;
+use App\Models\Planeaciones\plan_factores;
 use App\Models\Planeaciones\plan_sistema_evaluacion;
 use App\Models\Planeaciones\PlanControlAdmin;
 use App\Models\Planeaciones\Planeacion;
@@ -15,7 +16,6 @@ use App\Models\Planeaciones\PlanEstraSesion;
 use App\Models\Planeaciones\PlanEstrategia;
 use App\Models\Planeaciones\PlanIndices;
 use App\Models\Planeaciones\PlanProdSesion;
-use App\Models\Planeaciones\PlanProducto;
 use App\Models\Planeaciones\PlanResDiagnostico;
 use App\Models\Planeaciones\PlanSecuenciaDidactica;
 use App\Models\Planeaciones\PlanSubSesion;
@@ -108,7 +108,7 @@ PlaneacionController extends Controller
         $temario = PlanTemario::findOrFail($id_temario);
         $temas = PlanTemario::temasPlaneacion($temario->id_materia, $id_unidad);
         $estrategias = PlanEstrategia::all();
-        $productos = PlanProducto::all();
+        $productos = plan_factores::all();
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $sub_sesion = Planeacion::subtemas_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
@@ -154,17 +154,19 @@ PlaneacionController extends Controller
 
     protected function store(Request $request)
     {
-        // Validar los datos del formulario
         $v = $request->validate([
             'fecha' => 'required',
             'subtemaSelected' => 'required',
             'estrategiaSelected' => 'required',
             'productoSelected' => 'required',
-            'tipoDeHora' => 'required|array'
+            'tipoDeHora' => 'required|array',
+            'id_unidad' => 'required|exists:plan_unidades,id_unidad' // Asegúrate de validar el id_unidad
         ]);
+
         $request['fecha'] = Carbon::createFromFormat('d-m-Y', $request->fecha)->format('Y-m-d');
         $hora_teo = 0;
         $hora_prac = 0;
+
         foreach ($request->tipoDeHora as $tipo) {
             if ($tipo == 1) {
                 $hora_teo = 1;
@@ -173,16 +175,20 @@ PlaneacionController extends Controller
                 $hora_prac = 1;
             }
         }
+
+        // Agregar el id_unidad al insertar en plan_secuencia_didacticas
         $idPlnSecDidact = DB::table('plan_secuencia_didacticas')->insertGetId([
             'id_encabezado' => $request->id_encabezado,
             'horas_teoria' => $hora_teo,
             'horas_practica' => $hora_prac,
             'fecha_sesion' => $request->fecha,
             'numero_sesion' => $request->numeroSesion,
+            'id_unidad' => $request->id_unidad, // Asegúrate de incluir el id_unidad
             'created_at' => now(),
             'updated_at' => now(),
         ]);
 
+        // Guardar subtemas
         foreach ($request->subtemaSelected as $subtema) {
             PlanSubSesion::create([
                 'id_secuencia' => $idPlnSecDidact,
@@ -190,6 +196,7 @@ PlaneacionController extends Controller
             ]);
         }
 
+        // Guardar estrategias
         foreach ($request->estrategiaSelected as $estrategia) {
             PlanEstraSesion::create([
                 'id_secuencia' => $idPlnSecDidact,
@@ -197,17 +204,18 @@ PlaneacionController extends Controller
             ]);
         }
 
-
+        // Guardar productos
         foreach ($request->productoSelected as $producto) {
             PlanProdSesion::create([
                 'id_secuencia' => $idPlnSecDidact,
-                'id_productos' => $producto
+                'id_productos' => $producto,
+                'id_unidad' => $request->id_unidad // Asegúrate de incluir el id_unidad aquí
             ]);
         }
 
-
         return redirect()->back();
     }
+
 
     public function downloadPdf(Request $request, $id_temario, $grupo)
     {
@@ -535,7 +543,9 @@ PlaneacionController extends Controller
             }
             foreach ($fechas_subtemas as $fecha => $data) {
                 $subtemas_concat = implode("\n", $data['subtemas']);
-                $estrategias_concat = implode("\n", $data['estrategias']);
+                $estrategiasRN = implode("\n", $data['estrategias']);
+                $estrategias_concat  = utf8_decode(str_replace("\r\n", ' ', $estrategiasRN));
+
                 $subtema_altura = getCellHeight($pdf, 65, utf8_decode($subtemas_concat));
                 $altura_fila = max($subtema_altura, 5);
                 $pdf->Cell(20, $altura_fila, $data['contador'], 1, 0, 'C');
