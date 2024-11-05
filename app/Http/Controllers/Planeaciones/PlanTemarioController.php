@@ -91,7 +91,6 @@ class PlanTemarioController extends Controller
         $unidades = PlanTemario::temas($id_materia);
         $planUnidades = PlanUnidade::porMat($id_materia);
 
-        // Obtener el ID de la unidad que debe mantenerse abierta
         $unidad_abierta = $request->session()->get('unidad_abierta', null);
 
         return view("planeaciones.plan-temarios.show_temario", compact("datos_mat", "planUnidades", "unidades", "unidad_abierta"))

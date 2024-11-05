@@ -54,7 +54,7 @@
                             </div>
                             <div class="accordion" id="accordionExample1" class="nav-link collapsed">
                                 @foreach($temas as $tema)
-                                    <input type="hidden" name="id_unidad" value="{{$tema[0]->id_unidad}}"> <!-- Campo oculto para id_unidad -->
+                                    <!--<input type="hidden" name="id_unidad" value="{{$tema[0]->id_unidad}}"> Campo oculto para id_unidad -->
                                     <input type="hidden" name="id_encabezado" value="{{$planEncabezado[0]->id_encabezado}}">
                                     <input type="hidden" name="id_temario" value="{{$datos_materia_docente[0]->id_temario}}"> <!-- Campo oculto para id_temario -->
                                     <input type="text" name="grupo" value="{{$planEncabezado[0]->grupo}}" hidden> <!-- Campo oculto para grupo -->
@@ -109,14 +109,14 @@
                                         data-parent="#accordionExample2">
                                          <div class="accordion-body">
                                              <div class="card shadow mb-4">
-                                                <div style="padding-bottom: 10px; text-align: right;">
-                                                    <a type="button" data-toggle="tooltip" title="Agregar estrategia" href="{{route('plan-estrategias.create', [$datos_materia_docente[0]->id_temario,$tema[0]->id_unidad])}}"class="btn btn-info btn-icon-split">
-                                                        <span class="icon text-white-50">
-                                                            <i class="fas fa-plus-circle"></i>
-                                                        </span>
-                                                        <span class="text">Agregar  </span>
+                                                 {{--<div style="padding-bottom: 10px; text-align: right;">
+                                                     <a type="button" data-toggle="tooltip" title="Agregar estrategia" href="{{route('plan-estrategias.create', [$datos_materia_docente[0]->id_temario,$tema[0]->id_unidad])}}"class="btn btn-info btn-icon-split">
+                                                         <span class="icon text-white-50">
+                                                             <i class="fas fa-plus-circle"></i>
+                                                         </span>
+                                                         <span class="text">Agregar  </span>
                                                      </a>
-                                                </div>
+                                                </div>--}}
                                                   <table class="table">
                                                       <thead>
                                                           <tr>
