@@ -160,6 +160,8 @@ PlaneacionController extends Controller
             'estrategiaSelected' => 'required',
             'productoSelected' => 'required',
             'tipoDeHora' => 'required|array',
+            'id_unidad' => 'required' // Asegurarse de que id_unidad esté presente
+
         ]);
 
         $request['fecha'] = Carbon::createFromFormat('d-m-Y', $request->fecha)->format('Y-m-d');
@@ -182,6 +184,7 @@ PlaneacionController extends Controller
             'horas_practica' => $hora_prac,
             'fecha_sesion' => $request->fecha,
             'numero_sesion' => $request->numeroSesion,
+            'id_unidad' => $request->id_unidad, // Guardar el id_unidad aquí también
             'created_at' => now(),
             'updated_at' => now(),
         ]);
