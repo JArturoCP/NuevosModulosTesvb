@@ -27,7 +27,10 @@ use Illuminate\Http\Request;
 use PDF;
 use Codedge\Fpdf\Fpdf\Fpdf;
 
-class PlaneacionController extends Controller
+class
+
+
+PlaneacionController extends Controller
 {
     /*function __construct()
     {
