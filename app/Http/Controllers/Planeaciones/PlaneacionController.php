@@ -7,7 +7,7 @@ use App\Models\actividades_sesion;
 use App\Models\GnralMaterias;
 use App\Models\Planeaciones\DiscapacidadDescripcion;
 use App\Models\Planeaciones\Plan_ejes;
-use App\Models\Planeaciones\plan_factores;
+use App\Models\Planeaciones\Plan_factores;
 use App\Models\Planeaciones\plan_sistema_evaluacion;
 use App\Models\Planeaciones\PlanControlAdmin;
 use App\Models\Planeaciones\Planeacion;
