@@ -108,7 +108,7 @@ PlaneacionController extends Controller
         $temario = PlanTemario::findOrFail($id_temario);
         $temas = PlanTemario::temasPlaneacion($temario->id_materia, $id_unidad);
         $estrategias = PlanEstrategia::all();
-        $productos = plan_factores::all();
+        $productos = Plan_factores::all();
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $sub_sesion = Planeacion::subtemas_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
