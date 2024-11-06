@@ -58,6 +58,7 @@ class VistaDocenteController extends Controller
         //return compact("vista_docente", "materias_docente", "materias", "materiasGrup");
         //return $materias_docente;
         // dd($materias_docente);
+
         return view("planeaciones.vista_docente.planear", compact("vista_docente", "materias", "materias_docente","id_carrera"));
     }
 

@@ -21,7 +21,7 @@
     <div class="w3-card-4 " style="max-width: 100rem;">
         <nav aria-label="breadcrumb" style="margin-top: 20px;">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="/vista_docentes">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="/vista_docentes">Programas de Estudio</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Planear</li>
             </ol>
         </nav>

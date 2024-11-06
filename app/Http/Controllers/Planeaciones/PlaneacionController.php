@@ -108,7 +108,9 @@ PlaneacionController extends Controller
         $temario = PlanTemario::findOrFail($id_temario);
         $temas = PlanTemario::temasPlaneacion($temario->id_materia, $id_unidad);
         $estrategias = PlanEstrategia::all();
-        $productos = Plan_factores::all();
+        $productos = Plan_factores::with('eje')
+            ->orderBy('id_eje', 'asc') // Ordenar por el campo id_eje o por la descripción del eje
+            ->get();
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $sub_sesion = Planeacion::subtemas_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
@@ -177,14 +179,14 @@ PlaneacionController extends Controller
             }
         }
 
-        // Agregar el id_unidad al insertar en plan_secuencia_didacticas
+
         $idPlnSecDidact = DB::table('plan_secuencia_didacticas')->insertGetId([
             'id_encabezado' => $request->id_encabezado,
             'horas_teoria' => $hora_teo,
             'horas_practica' => $hora_prac,
             'fecha_sesion' => $request->fecha,
             'numero_sesion' => $request->numeroSesion,
-            'id_unidad' => $request->id_unidad, // Guardar el id_unidad aquí también
+            'id_unidad' => $request->id_unidad,
             'created_at' => now(),
             'updated_at' => now(),
         ]);

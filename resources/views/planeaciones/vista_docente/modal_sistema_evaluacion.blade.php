@@ -52,7 +52,7 @@ session()->forget("show_modal");
                                     <div class="row g-1">
                                         @if($eje->getFactores($id_unidad, $id_temario, $grupo)-> isEmpty())
                                             <div class="alert alert-warning" role="alert">
-                                                Selecciona factores para este eje.
+                                                No Hay Factores Seleccionados Para Este Eje.
                                             </div>
                                         @else
                                         @foreach($eje->getFactores($id_unidad, $id_temario, $grupo) as $key => $factor)
