@@ -127,10 +127,11 @@
                             <thead>
                             <tr>
                                 <th class="text-center align-middle" style="max-width: 4%; min-width: 4%;">#</th>
-                                <th class="text-center align-middle" style="max-width: 40%; min-width: 40%;">Metas</th>
+                                <th class="text-center align-middle" style="max-width: 30%; min-width: 30%;">Metas</th>
                                 <th class="text-center align-middle" style="max-width: 5%; min-width: 5%;">Cantidad programada</th>
                                 <th class="text-center align-middle" style="max-width: 5%; min-width: 5%;">Cantidad lograda</th>
                                 <th class="text-center align-middle" style="max-width: 10%; min-width: 10%;">Observación</th>
+                                <th class="text-center align-middle" style="max-width: 5%; min-width: 5%;">Mes</th>
                                 <th class="text-center align-middle" style="max-width: 12%; min-width: 12%;">Documento de comprobación</th>
                             </tr>
                             </thead>
@@ -152,6 +153,7 @@
                                             </i>
                                         </a>
                                     </td>
+                                    <td class="text-center">{{$meta->mes_texto}}</td>
                                     <td class="text-center">
                                         <input class="form-control form-control-sm input_file_meta" accept="application/pdf" name="doc_metas[{{$meta->id_protprod}}]" type="file" data-index_meta="{{$loop->index}}" value="{{old('doc_metas.'.$meta->id_protprod)}}">
 
@@ -217,7 +219,8 @@
                                 <th class="text-center align-middle" style="max-width: 5%; min-width: 5%;">Cantidad programada</th>
                                 <th class="text-center align-middle" style="max-width: 5%; min-width: 5%;">Cantidad lograda</th>
                                 <th class="text-center align-middle" style="max-width: 15%; min-width: 15%;">Comprobatorio</th>
-                                <th class="text-center align-middle" style="max-width: 19%; min-width: 19%;">Observación</th>
+                                <th class="text-center align-middle" style="max-width: 9%; min-width: 9%;">Observación</th>
+                                <th class="text-center align-middle" style="max-width: 9%; min-width: 9%;">Mes</th>
                                 <th class="text-center align-middle" style="max-width: 12%; min-width: 12%;">Documento de comprobación</th>
                             </tr>
                             </thead>
@@ -240,6 +243,7 @@
                                             </i>
                                         </a>
                                     </td>
+                                    <td class="text-center">{{$actividad->mes_texto}}</td>
                                     <td class="text-center">
                                         <input type="file" class="form-control form-control-sm input_file_act" accept="application/pdf" name="doc_act[{{$actividad->id_actividad}}]" data-index_act="{{$loop->index}}" id="doc_act" value="{{old('doc_act.'.$actividad->id_actividad)}}">
 
