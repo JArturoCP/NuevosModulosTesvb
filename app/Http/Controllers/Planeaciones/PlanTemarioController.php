@@ -91,7 +91,6 @@ class PlanTemarioController extends Controller
         $unidades = PlanTemario::temas($id_materia);
         $planUnidades = PlanUnidade::porMat($id_materia);
 
-        // Obtener el ID de la unidad que debe mantenerse abierta
         $unidad_abierta = $request->session()->get('unidad_abierta', null);
 
         return view("planeaciones.plan-temarios.show_temario", compact("datos_mat", "planUnidades", "unidades", "unidad_abierta"))
@@ -149,25 +148,22 @@ class PlanTemarioController extends Controller
 
     public function guardarPDF(Request $request)
     {
-        if ($request->file('enlace') != null) {
+        if ($request->hasFile('enlace') && $request->file('enlace')->isValid()) {
+
+
             $temario = PlanTemario::find($request->id_temario);
-            if ($temario->enlace == null) {
-                $pathPDF = $request->file('enlace')->store('files', 'public');
-                PlanTemario::where('id_temario', $request->id_temario)
-                    ->update(['enlace' => $pathPDF]);
-                return redirect()->back()->with('success', 'Archivo PDF cargado correctamente');
-            } else {
-                $url = 'public/' . $temario->enlace;
-                Storage::delete($url);
-                $pathPDF = $request->file('enlace')->store('files', 'public');
-                PlanTemario::where('id_temario', $request->id_temario)
-                    ->update(['enlace' => $pathPDF]);
-                return redirect()->back()->with('success', 'Archivo PDF cargado correctamente');
+            if (!$temario) {
+                return redirect()->back()->with('error', 'Temario no encontrado');
             }
+            $pathPDF = $request->file('enlace')->store('files', 'public');
+            PlanTemario::where('id_temario', $request->id_temario)->update(['enlace' => $pathPDF]);
+
+            return redirect()->back()->with('success', 'Archivo PDF cargado correctamente');
         } else {
-            return redirect()->back()->with('error', 'Error al cargar el archivo PDF');
+            return redirect()->back()->with('error', 'No se ha subido ningún archivo válido.');
         }
     }
+
 
 
 }

@@ -24,7 +24,7 @@
             </a>
 
             <div id="collapseProductos" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
-                @can('Planeacion Ver Plan Producto')
+                @can('Planeacion Ver Plan Productos')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="{{url('plan-productos')}}">Productos Esperados</a>
                     </div>
@@ -50,6 +50,11 @@
                         <a class="collapse-item" style="text-align: center" href="{{url('reticulas')}}">Reticulas</a>
                     </div>
                 @endcan
+                    {{--@can('Planeacion Ver Reticula')
+                        <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" style="text-align: center" href="{{url('reticulas')}}">Aprobar Planeaciones</a>
+                    </div>
+                    @endcan--}}
                 @can('Planeacion Ver Fechas')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" style="text-align: center" href="{{url('dias_vacaciones')}}">Fechas</a>

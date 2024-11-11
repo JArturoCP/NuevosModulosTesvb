@@ -38,62 +38,58 @@
                     <div class="modal-body">
                         <div>
                             <div>
-                            <div>
-                            <div>
-                                <select name="fecha" id="select">
-                                    @foreach($array as $a)
-                                        <option value="{{$a}}">{{$a}}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div>
+
+                                <div>
+
+                                    <div>
+                                        <select name="fecha" id="select" data-toggle="tooltip" data-placement="top" title="Seleccione una fecha del calendario">
+                                            @foreach($array as $a)
+                                                <option value="{{$a}}">{{$a}}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <div>
                                 <input type="number" name="numeroSesion" value="{{$numero_ses}}" hidden >
                             </div>
                             <div class="accordion" id="accordionExample1" class="nav-link collapsed">
                                 @foreach($temas as $tema)
-                                    <input type="text" name="id_unidad" placeholder="id_unidad" value="{{$tema[0]->id_unidad}}" hidden>
-                                    <input type="text" name="id_encabezado" placeholder="id_encabezado" value=" {{$planEncabezado[0]->id_encabezado}}" hidden >
+                                    <input type="hidden" name="id_unidad" value="{{$tema[0]->id_unidad}}">
+                                    <input type="hidden" name="id_encabezado" value="{{$planEncabezado[0]->id_encabezado}}">
+                                    <input type="hidden" name="id_temario" value="{{$datos_materia_docente[0]->id_temario}}"> <!-- Campo oculto para id_temario -->
+                                    <input type="text" name="grupo" value="{{$planEncabezado[0]->grupo}}" hidden> <!-- Campo oculto para grupo -->
+
                                     <div class="accordion-item">
                                         <div class="card-header" id="headingOne1">
                                             <h5>
-                                                <button style="width: 100%; text-align: left;"class="btn" type="button" data-toggle="collapse" data-target="#collapseUnidad" aria-expanded="true" aria-controls="collapseOne">
-                                                Temas de la unidad: {{$tema[0]->nombre}}
+                                                <button style="width: 100%; text-align: left;" class="btn" type="button" data-toggle="collapse" data-target="#collapseUnidad" aria-expanded="true" aria-controls="collapseOne">
+                                                    Temas de la unidad: {{$tema[0]->nombre}}
                                                 </button>
                                             </h5>
                                         </div>
-                                        <div  id="collapseUnidad" class="accordion-collapse collapse" aria-labelledby="headingOne1"
-                                            data-parent="#accordionExample1">
-                                             <div class="accordion-body">
-                                                 <div class="card shadow mb-4">
+                                        <div id="collapseUnidad" class="accordion-collapse collapse" aria-labelledby="headingOne1" data-parent="#accordionExample1">
+                                            <div class="accordion-body">
+                                                <div class="card shadow mb-4">
                                                     <table class="table">
                                                         <thead>
-                                                            <tr>
-                                                                <th width="90 %">Tema</th>
-                                                                <th>Seleccionar</th>
-                                                            </tr>
+                                                        <tr>
+                                                            <th width="90%">Tema</th>
+                                                            <th>Seleccionar</th>
+                                                        </tr>
                                                         </thead>
                                                         <tbody>
-                                                            @foreach($tema['unidades'] as $key => $subte)
-                                                                @if($subte->select)
-                                                                    <tr>
-                                                                        <td width="90%" style="background-color: #eeeeee ">{{$subte->descripcion}}</td>
-                                                                        <td class="form-group" style="text-align: center;">
-                                                                            <input  type="checkbox" id="subtema" name="subtemaSelected[]" value="{{$subte->id_subtema}}" >
-                                                                        </td>
-                                                                    </tr>
-                                                                @else
-                                                                    <tr>
-                                                                        <td width="90%" >{{$subte->descripcion}}</td>
-                                                                        <td class="form-group" style="text-align: center;">
-                                                                            <input  type="checkbox" id="subtema" name="subtemaSelected[]" value="{{$subte->id_subtema}}" >
-                                                                        </td>
-                                                                    </tr>
-                                                                @endif
-                                                            @endforeach
+                                                        @foreach($tema['unidades'] as $key => $subte)
+                                                            <tr>
+                                                                <td width="90%" style="{{ $subte->select ? 'background-color: #eeeeee' : '' }}">{{$subte->descripcion}}</td>
+                                                                <td class="form-group" style="text-align: center;">
+                                                                    <input type="checkbox" id="subtema" name="subtemaSelected[]" value="{{$subte->id_subtema}}">
+                                                                </td>
+                                                            </tr>
+                                                        @endforeach
                                                         </tbody>
                                                     </table>
-                                                 </div>
-                                             </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                 @endforeach
@@ -113,14 +109,14 @@
                                         data-parent="#accordionExample2">
                                          <div class="accordion-body">
                                              <div class="card shadow mb-4">
-                                                <div style="padding-bottom: 10px; text-align: right;">
-                                                    <a type="button" data-toggle="tooltip" title="Agregar estrategia" href="{{route('plan-estrategias.create', [$datos_materia_docente[0]->id_temario,$tema[0]->id_unidad])}}"class="btn btn-info btn-icon-split">
-                                                        <span class="icon text-white-50">
-                                                            <i class="fas fa-plus-circle"></i>
-                                                        </span>
-                                                        <span class="text">Agregar  </span>
+                                                 {{--<div style="padding-bottom: 10px; text-align: right;">
+                                                     <a type="button" data-toggle="tooltip" title="Agregar estrategia" href="{{route('plan-estrategias.create', [$datos_materia_docente[0]->id_temario,$tema[0]->id_unidad])}}"class="btn btn-info btn-icon-split">
+                                                         <span class="icon text-white-50">
+                                                             <i class="fas fa-plus-circle"></i>
+                                                         </span>
+                                                         <span class="text">Agregar  </span>
                                                      </a>
-                                                </div>
+                                                </div>--}}
                                                   <table class="table">
                                                       <thead>
                                                           <tr>
@@ -166,16 +162,29 @@
                                                               <th>Seleccionar</th>
                                                           </tr>
                                                       </thead>
-                                                      <tbody>
-                                                            @foreach($productos as $producto)
+                                                      <tbody id="factorTable">
+                                                      <input type="text" id="factorSearch" placeholder="Buscar productos..." onkeyup="searchFactor()" style="margin-bottom: 15px; padding: 5px; width: 100%;">
+                                                      @php
+                                                          $currentEje = null;
+                                                      @endphp
+
+                                                      @foreach($productos as $producto)
+                                                          @if($producto->eje && $producto->eje->descripcion !== $currentEje)
+                                                              @php
+                                                                  $currentEje = $producto->eje->descripcion;
+                                                              @endphp
                                                               <tr>
-                                                                  <td width="90%">{{$producto->descripcion}}</td>
-                                                                  <td class="form-group" style="text-align: center;" required>
-                                                                      <input  type="checkbox"  name="productoSelected[]"  value="{{$producto->id_producto}}" >
-                                                                  </td>
+                                                                  <td colspan="2" style="text-align: center"><strong>{{ $producto->eje->descripcion }}</strong></td>
                                                               </tr>
-                                                            @endforeach
-                                                      </tbody>
+                                                          @endif
+                                                          <tr>
+                                                              <td width="90%" class="factor">{{ $producto->desc_factor }}</td>
+                                                              <td class="form-group" style="text-align: center;" required>
+                                                                  <input type="checkbox" name="productoSelected[]" value="{{ $producto->id_factor }}">
+                                                              </td>
+                                                          </tr>
+                                                          @endforeach
+                                                          </tbody>
                                                   </table>
                                              </div>
                                          </div>
@@ -207,6 +216,32 @@
             $(document).ready(function (){
                 $("#unidad_subtema").modal()
             })
+            $(document).ready(function(){
+                // Inicializa los tooltips
+                $('[data-toggle="tooltip"]').tooltip();
+            });
+                function searchFactor() {
+                // Obtener el valor de búsqueda
+                let input = document.getElementById('factorSearch').value.toLowerCase();
+
+                // Obtener todas las filas de la tabla
+                let rows = document.querySelectorAll('#factorTable tr');
+
+                // Recorrer las filas y mostrar/ocultar según la búsqueda
+                rows.forEach(row => {
+                // Verificar si la fila tiene un factor o un encabezado de eje
+                let factor = row.querySelector('.factor');
+                if (factor) {
+                // Verificar si el texto del factor contiene el valor buscado
+                let text = factor.textContent.toLowerCase();
+                if (text.includes(input)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+            }
+            });
+            }
         </script>
     @endpush
 @endif
