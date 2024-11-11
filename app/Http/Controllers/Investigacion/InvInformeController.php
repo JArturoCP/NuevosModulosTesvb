@@ -15,6 +15,7 @@ use App\Models\investigacion\InvSeguimientoAct;
 use App\Models\investigacion\InvSeguimientoMeta;
 use App\Models\User;
 use Carbon\Carbon;
+use DateTime;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Brian2694\Toastr\Facades\Toastr;
@@ -225,34 +226,66 @@ class InvInformeController extends Controller
      */
     public function show($id)
     {
-        /*select descripcion_pe from inv_productose
-        inner join inv_protprod on inv_productose.id_productose = inv_protprod.id_productoe
-        inner join inv_protocolos on inv_protprod.id_protocolo = inv_protocolos.id_protocolo
-        where inv_protocolos.id_protocolo = 36
-        AND inv_protprod.fecha >= DATE_SUB(curdate(), INTERVAL 3 MONTH)
-        AND inv_protprod.fecha <= curdate();*/
+        //Arreglo para mostrar el texto de los meses
+        $meses = [
+            'January' => 'Enero',
+            'February' => 'Febrero',
+            'March' => 'Marzo',
+            'April' => 'Abril',
+            'May' => 'Mayo',
+            'June' => 'Junio',
+            'July' => 'Julio',
+            'August' => 'Agosto',
+            'September' => 'Septiembre',
+            'October' => 'Octubre',
+            'November' => 'Noviembre',
+            'December' => 'Diciembre'
+        ];
 
         $metas_all=InvProductose::join("inv_protprod","inv_productose.id_productose","=","inv_protprod.id_productoe")
             ->join("inv_protocolos","inv_protprod.id_protocolo","=","inv_protocolos.id_protocolo")
             ->where("inv_protocolos.id_protocolo",$id)
             ->whereRaw("inv_protprod.fecha >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
             ->whereRaw("inv_protprod.fecha <= curdate()")
-            ->select("inv_protprod.id_protprod","inv_productose.descripcion_pe")
+            ->select("inv_protprod.id_protprod","inv_productose.descripcion_pe","inv_protprod.fecha")
             ->get();
 
-        //dd($id);
+        //dd($metas_all);
 
-        //dd($id);
-        /* select id_actividad, descripcion, etiqueta from
-        inv_actividades
-        AND inv_actividades.f_final >= DATE_SUB(curdate(), INTERVAL 3 MONTH)
-        AND inv_actividades.f_final <= curdate()
-        where inv_protocolos.id_protocolo = 36; */
+        foreach ($metas_all as $meta){
+            // Convertimos la fecha inicial a un objeto DateTime
+            $fecha = new DateTime($meta->fecha);
+
+            // Obtenemos el nombre del mes en español
+            $mes = $fecha->format('F');
+            // Reemplazamos el valor de `f_inicial` con el nombre del mes en español
+            $meta->mes_texto = $meses[$mes];
+        }
+        // Ordenamos la colección por el valor original `f_inicial` para mantener el orden cronológico
+        $actividades_all = $metas_all->sortBy('fecha')->values();
+
 
         $actividades_all=InvActividad::where("id_protocolo", $id)
             ->whereRaw("f_final >= DATE_SUB(curdate(), INTERVAL 3 MONTH)")
             ->whereRaw("f_final <= curdate()")
             ->get();
+
+        //AGREGAR Y ORDENAR EL MES A LA ACTIVIDAD
+        foreach ($actividades_all as $actividad) {
+            // Convertimos la fecha inicial a un objeto DateTime
+            $fecha = new DateTime($actividad->f_inicial);
+
+            // Obtenemos el nombre del mes en español
+            $mes = $fecha->format('F');
+            // Reemplazamos el valor de `f_inicial` con el nombre del mes en español
+            $actividad->mes_texto = $meses[$mes];
+        }
+        // Ordenamos la colección por el valor original `f_inicial` para mantener el orden cronológico
+        $actividades_all = $actividades_all->sortBy('f_inicial')->values();
+
+
+
+
 
         $protocolo=InvProtocolo::find($id);
         /*dd($protocolos_all);*/
