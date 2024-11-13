@@ -41,8 +41,8 @@ class FactoresController extends Controller
      */
     public function create()
     {
-        $factores = new plan_factores();
-        $ejes = plan_ejes::select("id","descripcion")->get()->pluck("descripcion","id");
+        $factores = new Plan_factores();
+        $ejes = Plan_ejes::select("id","descripcion")->get()->pluck("descripcion","id");
         return view('planeaciones.Vista_administrador.CreateFactores', compact('factores','ejes'));
 
     }
@@ -59,7 +59,7 @@ class FactoresController extends Controller
             'desc_factor' => 'required',
             'ejes' => 'required',
         ]);
-        $factores = plan_factores::create([
+        $factores = Plan_factores::create([
             'desc_factor' => $request->input('desc_factor'),
             'id_eje' => $request->input('ejes'),
         ]);
@@ -92,8 +92,8 @@ class FactoresController extends Controller
      */
     public function edit($id)
     {
-        $factores = plan_factores::find($id);
-        $ejes = plan_ejes::pluck('descripcion', 'id')->all();
+        $factores = Plan_factores::find($id);
+        $ejes = Plan_ejes::pluck('descripcion', 'id')->all();
         return view('planeaciones.Vista_administrador.EditFactores', compact('factores', 'ejes'));
     }
 

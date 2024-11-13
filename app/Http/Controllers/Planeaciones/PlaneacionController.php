@@ -7,7 +7,7 @@ use App\Models\actividades_sesion;
 use App\Models\GnralMaterias;
 use App\Models\Planeaciones\DiscapacidadDescripcion;
 use App\Models\Planeaciones\Plan_ejes;
-use App\Models\Planeaciones\plan_factores;
+use App\Models\Planeaciones\Plan_factores;
 use App\Models\Planeaciones\plan_sistema_evaluacion;
 use App\Models\Planeaciones\PlanControlAdmin;
 use App\Models\Planeaciones\Planeacion;
@@ -108,7 +108,9 @@ PlaneacionController extends Controller
         $temario = PlanTemario::findOrFail($id_temario);
         $temas = PlanTemario::temasPlaneacion($temario->id_materia, $id_unidad);
         $estrategias = PlanEstrategia::all();
-        $productos = plan_factores::all();
+        $productos = Plan_factores::with('eje')
+            ->orderBy('id_eje', 'asc') // Ordenar por el campo id_eje o por la descripción del eje
+            ->get();
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $sub_sesion = Planeacion::subtemas_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
@@ -160,7 +162,8 @@ PlaneacionController extends Controller
             'estrategiaSelected' => 'required',
             'productoSelected' => 'required',
             'tipoDeHora' => 'required|array',
-            'id_unidad' => 'required|exists:plan_unidades,id_unidad' // Asegúrate de validar el id_unidad
+            'id_unidad' => 'required' // Asegurarse de que id_unidad esté presente
+
         ]);
 
         $request['fecha'] = Carbon::createFromFormat('d-m-Y', $request->fecha)->format('Y-m-d');
@@ -176,14 +179,14 @@ PlaneacionController extends Controller
             }
         }
 
-        // Agregar el id_unidad al insertar en plan_secuencia_didacticas
+
         $idPlnSecDidact = DB::table('plan_secuencia_didacticas')->insertGetId([
             'id_encabezado' => $request->id_encabezado,
             'horas_teoria' => $hora_teo,
             'horas_practica' => $hora_prac,
             'fecha_sesion' => $request->fecha,
             'numero_sesion' => $request->numeroSesion,
-            'id_unidad' => $request->id_unidad, // Asegúrate de incluir el id_unidad
+            'id_unidad' => $request->id_unidad,
             'created_at' => now(),
             'updated_at' => now(),
         ]);

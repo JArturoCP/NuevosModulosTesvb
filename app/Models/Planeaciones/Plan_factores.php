@@ -17,7 +17,7 @@ class Plan_factores extends Model
     // Relación con PlanEjes
     public function eje()
     {
-        return $this->belongsTo(PlanEjes::class, 'id_eje');
+        return $this->belongsTo(Plan_ejes::class, 'id_eje');
     }
 
     // Relación con PlanProdSesion

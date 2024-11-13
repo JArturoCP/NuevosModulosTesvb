@@ -54,7 +54,7 @@
                             </div>
                             <div class="accordion" id="accordionExample1" class="nav-link collapsed">
                                 @foreach($temas as $tema)
-                                    <input type="hidden" name="id_unidad" value="{{$tema[0]->id_unidad}}"> <!-- Campo oculto para id_unidad -->
+                                    <input type="hidden" name="id_unidad" value="{{$tema[0]->id_unidad}}">
                                     <input type="hidden" name="id_encabezado" value="{{$planEncabezado[0]->id_encabezado}}">
                                     <input type="hidden" name="id_temario" value="{{$datos_materia_docente[0]->id_temario}}"> <!-- Campo oculto para id_temario -->
                                     <input type="text" name="grupo" value="{{$planEncabezado[0]->grupo}}" hidden> <!-- Campo oculto para grupo -->
@@ -109,14 +109,14 @@
                                         data-parent="#accordionExample2">
                                          <div class="accordion-body">
                                              <div class="card shadow mb-4">
-                                                <div style="padding-bottom: 10px; text-align: right;">
-                                                    <a type="button" data-toggle="tooltip" title="Agregar estrategia" href="{{route('plan-estrategias.create', [$datos_materia_docente[0]->id_temario,$tema[0]->id_unidad])}}"class="btn btn-info btn-icon-split">
-                                                        <span class="icon text-white-50">
-                                                            <i class="fas fa-plus-circle"></i>
-                                                        </span>
-                                                        <span class="text">Agregar  </span>
+                                                 {{--<div style="padding-bottom: 10px; text-align: right;">
+                                                     <a type="button" data-toggle="tooltip" title="Agregar estrategia" href="{{route('plan-estrategias.create', [$datos_materia_docente[0]->id_temario,$tema[0]->id_unidad])}}"class="btn btn-info btn-icon-split">
+                                                         <span class="icon text-white-50">
+                                                             <i class="fas fa-plus-circle"></i>
+                                                         </span>
+                                                         <span class="text">Agregar  </span>
                                                      </a>
-                                                </div>
+                                                </div>--}}
                                                   <table class="table">
                                                       <thead>
                                                           <tr>
@@ -162,16 +162,29 @@
                                                               <th>Seleccionar</th>
                                                           </tr>
                                                       </thead>
-                                                      <tbody>
-                                                            @foreach($productos as $producto)
+                                                      <tbody id="factorTable">
+                                                      <input type="text" id="factorSearch" placeholder="Buscar productos..." onkeyup="searchFactor()" style="margin-bottom: 15px; padding: 5px; width: 100%;">
+                                                      @php
+                                                          $currentEje = null;
+                                                      @endphp
+
+                                                      @foreach($productos as $producto)
+                                                          @if($producto->eje && $producto->eje->descripcion !== $currentEje)
+                                                              @php
+                                                                  $currentEje = $producto->eje->descripcion;
+                                                              @endphp
                                                               <tr>
-                                                                  <td width="90%">{{$producto->desc_factor}}</td>
-                                                                  <td class="form-group" style="text-align: center;" required>
-                                                                      <input  type="checkbox"  name="productoSelected[]"  value="{{$producto->id_factor}}">
-                                                                  </td>
+                                                                  <td colspan="2" style="text-align: center"><strong>{{ $producto->eje->descripcion }}</strong></td>
                                                               </tr>
-                                                            @endforeach
-                                                      </tbody>
+                                                          @endif
+                                                          <tr>
+                                                              <td width="90%" class="factor">{{ $producto->desc_factor }}</td>
+                                                              <td class="form-group" style="text-align: center;" required>
+                                                                  <input type="checkbox" name="productoSelected[]" value="{{ $producto->id_factor }}">
+                                                              </td>
+                                                          </tr>
+                                                          @endforeach
+                                                          </tbody>
                                                   </table>
                                              </div>
                                          </div>
@@ -207,6 +220,28 @@
                 // Inicializa los tooltips
                 $('[data-toggle="tooltip"]').tooltip();
             });
+                function searchFactor() {
+                // Obtener el valor de búsqueda
+                let input = document.getElementById('factorSearch').value.toLowerCase();
+
+                // Obtener todas las filas de la tabla
+                let rows = document.querySelectorAll('#factorTable tr');
+
+                // Recorrer las filas y mostrar/ocultar según la búsqueda
+                rows.forEach(row => {
+                // Verificar si la fila tiene un factor o un encabezado de eje
+                let factor = row.querySelector('.factor');
+                if (factor) {
+                // Verificar si el texto del factor contiene el valor buscado
+                let text = factor.textContent.toLowerCase();
+                if (text.includes(input)) {
+                row.style.display = '';
+            } else {
+                row.style.display = 'none';
+            }
+            }
+            });
+            }
         </script>
     @endpush
 @endif

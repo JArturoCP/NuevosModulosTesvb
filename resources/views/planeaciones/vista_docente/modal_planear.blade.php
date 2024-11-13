@@ -21,7 +21,7 @@
     <div class="w3-card-4 " style="max-width: 100rem;">
         <nav aria-label="breadcrumb" style="margin-top: 20px;">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="/vista_docentes">Inicio</a></li>
+                <li class="breadcrumb-item"><a href="/vista_docentes">Programas de Estudio</a></li>
                 <li class="breadcrumb-item active" aria-current="page">Planear</li>
             </ol>
         </nav>
@@ -226,11 +226,10 @@
                             </td>
                         </tr>
                         <tr>
-                            <th scope="row">Archivo PDF</th>
+                            <th scope="row">Archivo PDF (Opcional).</th>
                             <td colspan="8">
                                 <!-- Cargar PDF -->
                                 @if(!$archivo = \App\Models\Planeaciones\Archivo::where('id_temario', $id_temario)->where('grupo', $grupo)->first())
-                                    <!-- Botón para abrir el modal de Cargar PDF -->
                                     <button type="button" class="btn  btn-info" data-toggle="modal" data-target="#modalCargarPDF">
                                         Cargar PDF
                                     </button>
@@ -278,8 +277,8 @@
                                                 <input type="file" class="form-control" id="pdfFile" name="pdf_file" required>
                                             </div>
                                             <div class="modal-footer">
-                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                                                 <button type="submit" class="btn btn-primary">Cargar PDF</button>
+                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                                             </div>
                                         </form>
                                     </div>
@@ -303,8 +302,8 @@
                                                 <input type="file" class="form-control" id="editarPdfFile" name="pdf_file" required>
                                             </div>
                                             <div class="modal-footer">
-                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                                                 <button type="submit" class="btn btn-warning">Guardar Cambios</button>
+                                                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancelar</button>
                                             </div>
                                         </form>
                                     </div>
@@ -400,8 +399,11 @@
                                                         </thead>
                                                         <tbody>
                                                         @php
+                                                            // Ordenar las sesiones por fecha_sesion antes de agruparlas
+                                                            $sesionesOrdenadas = $unidad->sesiones->sortBy('fecha_sesion');
+
                                                             // Agrupar las sesiones por fecha
-                                                            $sesionesAgrupadas = $unidad->sesiones->groupBy('fecha_sesion');
+                                                            $sesionesAgrupadas = $sesionesOrdenadas->groupBy('fecha_sesion');
                                                         @endphp
 
                                                         @foreach($sesionesAgrupadas as $fecha => $sesiones)
@@ -409,6 +411,9 @@
                                                                 // Agrupar por subtemas dentro de las sesiones agrupadas por fecha
                                                                 $subtemasAgrupados = $sesiones->groupBy('subtema_descripcion');
                                                                 $totalSubtemas = $subtemasAgrupados->count();
+
+                                                                // Combinar productos únicos por fecha
+                                                                $productosUnicos = $sesiones->pluck('producto_descripcion')->unique()->implode('<br>');
                                                             @endphp
 
                                                             @foreach($subtemasAgrupados as $subtema => $sesionesPorSubtema)
@@ -428,14 +433,14 @@
                                                                         {{ $subtema }}
                                                                     </td>
 
-                                                                    <!-- Columna de Producto -->
-                                                                    <td style="word-wrap: break-word; border: 1px solid #ddd;">
-                                                                        @foreach ($sesionesPorSubtema->unique('producto_descripcion') as $producto)
-                                                                            {{ $producto->producto_descripcion }}<br>
-                                                                        @endforeach
-                                                                    </td>
+                                                                    @if ($loop->first)
+                                                                        <!-- Columna de Producto (se muestra en la primera fila del grupo) -->
+                                                                        <td rowspan="{{ $totalSubtemas }}" style="word-wrap: break-word; border: 1px solid #ddd;">
+                                                                            {!! $productosUnicos !!}
+                                                                        </td>
+                                                                    @endif
 
-                                                                    @if($loop->first)
+                                                                    @if ($loop->first)
                                                                         <!-- Columna de Estrategia con rowspan -->
                                                                         <td rowspan="{{ $totalSubtemas }}" style="word-wrap: break-word; border: 1px solid #ddd;">
                                                                             {{ $sesiones->first()->estrategias }}
@@ -487,6 +492,7 @@
                                                         @endif
                                                         </tbody>
                                                     </table>
+
 
                                                     @php $total = 0; @endphp
                                                     @foreach($ejes as $eje)
@@ -750,7 +756,6 @@
                 </div>
                 @endif
         <script>
-            // Función para confirmar la eliminación con SweetAlert2
             function confirmDeletion(event) {
                 event.preventDefault(); // Evita que el botón realice su acción predeterminada
                 const form = event.target.closest('form'); // Obtiene el formulario más cercano
@@ -767,7 +772,6 @@
                     cancelButtonText: 'Cancelar'
                 }).then((result) => {
                     if (result.isConfirmed) {
-                        // Enviar el formulario existente
                         form.submit();
                     }
                 });
