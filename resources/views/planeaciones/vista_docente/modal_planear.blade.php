@@ -503,6 +503,7 @@
                                                             }
                                                         @endphp
                                                     @endforeach
+
                                                     @if ($total > 0)
                                                         <table class="borde">
                                                             <tr class="borde">
