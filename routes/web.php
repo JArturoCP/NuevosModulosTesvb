@@ -60,7 +60,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::delete('/eliminar-descripcion/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'eliminarDescripcion'])->name('eliminar.descripcion');
     Route::delete('/diagnostico/eliminar/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'eliminarDescripcionDiagnostico'])->name('eliminar.diagnostico');
     Route::post('/guardar-indice/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'guardarIndice'])->name('guardar.indice');
-    Route::get('/editar-indice/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'editarIndice'])->name('editar.indice');
+    Route::put('/editar-indice/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'actualizarIndiceAprovechamiento'])->name('editar.indice');
     Route::delete('/indice/eliminar/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'eliminarIndice'])->name('eliminar.indice');
     Route::post('/seleccionar-periodo', [HomeController::class, 'seleccionar'])->name('periodo.seleccionar');
     Route::get('/mostrar-descripcion/{id_temario}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'mostrarDescripcionDiscapacidad'])->name('mostrar.descripcion');

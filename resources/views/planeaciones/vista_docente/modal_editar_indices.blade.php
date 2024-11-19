@@ -2,6 +2,7 @@
     <div class="modal-dialog">
         <form method="POST" action="{{ route('editar.indice', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" role="form" enctype="multipart/form-data">
             @csrf
+            @method('PUT')
             <div class="modal-content">
                 <div class="modal-header">
                     <h4 class="modal-title">Editar Índices de Aprovechamiento</h4>
