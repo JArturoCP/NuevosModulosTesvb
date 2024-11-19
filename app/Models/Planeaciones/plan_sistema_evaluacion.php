@@ -16,15 +16,15 @@ class plan_sistema_evaluacion extends Model
     public static function getFactoresPonderacion($id_unidad, $eje, $encabezado)
     {
         return self::join('plan_factores', 'plan_sistema_evaluacion.id_factor', '=', 'plan_factores.id_factor')
-            ->join('plan_prod_sesion', 'plan_sistema_evaluacion.id_factor', '=', 'plan_prod_sesion.id_productos') // Cambié la condición de unión
+            ->join('plan_prod_sesion', 'plan_sistema_evaluacion.id_factor', '=', 'plan_prod_sesion.id_productos') // Asegúrate de que esta unión sea la correcta
             ->where('plan_sistema_evaluacion.id_unidad', $id_unidad)
             ->where('plan_sistema_evaluacion.id_encabezado', $encabezado)
             ->where('plan_factores.id_eje', $eje)
             ->whereNotNull('plan_prod_sesion.id_productos')
             ->select('plan_sistema_evaluacion.id_factor', 'plan_sistema_evaluacion.ponderacion', 'plan_factores.desc_factor')
+            ->distinct() // Esto evita duplicados
             ->get();
     }
-
     public function prodSesion()
     {
         return $this->hasMany(PlanProdSesion::class, 'id_productos', 'id_factor');
