@@ -197,7 +197,7 @@ class InvSeguimientoController extends Controller
 
             $urls_protprod[$informes_todo->id_asigna_informes] = $docUrls;
         }
-        //dd($urls_protprod);
+        //dd($urls);
 
 
         return view('investigacion.seguimientos.seguimiento', compact('asignacion', 'preguntas', 'informes_todo', 'actividades','listas' ,'descripcionPE', 'urls', 'urls_protprod'));
