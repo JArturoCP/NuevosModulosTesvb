@@ -112,7 +112,7 @@
                                 @foreach($urls_protprod[$informes_todo->id_asigna_informes] as $url)
                                     <tr>
                                         <td>{{ $contador++ }}</td>
-                                        <td><a href="{{ $url }}" target="_blank"><b>Documento PDF</b></a></td>
+                                        <td><a href="{{ asset($url) }}" target="_blank"><b>Documento PDF</b></a></td>
                                     </tr>
                                 @endforeach
                                 </tbody>
