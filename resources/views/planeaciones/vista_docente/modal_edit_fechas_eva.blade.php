@@ -98,19 +98,18 @@
         var select1 = document.getElementById("fechaEva");
         var select2 = document.getElementById("fechaRev");
         var select3 = document.getElementById("fechaEnt");
-
         var index = select1.selectedIndex;
         if (index < select1.options.length - 1) {
             select2.value = select1.options[index + 1].value;
         } else {
             select2.value = "";
         }
-        var index = select2.selectedIndex;
-        if (index < select2.options.length - 1) {
-            select3.value = select2.options[index + 1].value;
+        if (index < select1.options.length - 3) {
+            select3.value = select1.options[index + 3].value;
         } else {
             select3.value = "";
         }
+
     }
 
     function fechasIgual() {
