@@ -112,7 +112,7 @@
                                 @foreach($urls_protprod[$informes_todo->id_asigna_informes] as $url)
                                     <tr>
                                         <td>{{ $contador++ }}</td>
-                                        <td><a href="{{ $url }}" target="_blank"><b>Documento PDF</b></a></td>
+                                        <td><a href="{{ asset($url) }}" target="_blank"><b>Documento PDF</b></a></td>
                                     </tr>
                                 @endforeach
                                 </tbody>
@@ -158,6 +158,7 @@
                     @endif
 
                     @if(isset($urls[$informes_todo->id_asigna_informes]) && count($urls[$informes_todo->id_asigna_informes]) > 0)
+
                         <div class="table-responsive">
                             <table class="table table-bordered mt-3">
                                 <thead>
@@ -172,9 +173,10 @@
                                     $contador = 1;
                                 @endphp
                                 @foreach($urls[$informes_todo->id_asigna_informes] as $key => $url)
+
                                     <tr>
                                         <td>{{ $contador++ }}</td>
-                                        <td><a href="{{ $url }}" target="_blank"><b>Documento PDF</b></a></td>
+                                        <td><a href="{{ asset($url) }}" target="_blank"><b>Documento PDF</b></a></td>
                                         @if(isset($listas[$key]))
                                             <td>{{ $listas[$key]->etiqueta }}</td>
                                         @else
