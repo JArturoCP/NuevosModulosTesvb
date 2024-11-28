@@ -1,10 +1,8 @@
 @extends('layouts.template')
 
 @section('content')
-
     <link href="http://cdn.bootcss.com/toastr.js/latest/css/toastr.min.css" rel="stylesheet">
     <style>
-
         .form-check-input[type="radio"]
         {
             transform: scale(1.5);
@@ -34,18 +32,13 @@
         {
             width: 2px; /* Puedes ajustar el valor según tus necesidades */
         }
-
-
     </style>
 
     <div class="container">
         <div class="row">
-
             <div class="col-md-10 offset-md-1">
                 <h3 style="text-align: center; line-height: 1.5; font-weight: bold;">SEGUIMIENTO Y EVALUACIÓN DE PROYECTOS DE INVESTIGACIÓN DEL
                     TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO</h3>
-
-
 
                 <div class="col mr-2">
                     <h4 class="title mt-3 text-primary">{{$informes_todo->titulo}}</h4>
@@ -56,7 +49,6 @@
                     <div class="text-md text-primary mb-1">Fecha Término:
                         <span class="text-md mb-0 mr-3  text-secondary">{{ \Carbon\Carbon::parse($informes_todo->f_fin)->format('Y-m-d') }}</span>
                     </div>
-
                     <div class="text-md  text-primary mb-1">Clave Registro:
                         <span class="text-md mb-0 mr-3  text-secondary">{{$informes_todo->clave_registro}}</span>
                     </div>
@@ -70,33 +62,25 @@
                                 <thead>
                                 <tr>
                                     <th class="bg-secondary text-white">#</th>
-                                    <th  class="bg-secondary text-white">Descripción de Metas</th>
-                                    <th  class="bg-secondary text-white">Cantidad programada</th>
-                                    <th  class="bg-secondary text-white">Cantidad lograda</th>
-                                    <th  class="bg-secondary text-white">Justificación</th>
+                                    <th class="bg-secondary text-white">Descripción de Metas</th>
+                                    <th class="bg-secondary text-white">Cantidad programada</th>
+                                    <th class="bg-secondary text-white">Cantidad lograda</th>
+                                    <th class="bg-secondary text-white">Justificación</th>
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @php
-                                    $contador = 1;
-                                @endphp
-                                @foreach($descripcionPE as $meta)
-                                    <tr>
-                                        <td>{{ $contador++ }}</td>
-                                        <td>{{ $meta->descripcion_pe }}</td>
-                                        <td>1</td>
-                                        <td>{{ $meta->cantidad_lograda }}</td>
-                                        <td>{{ $meta->justificacion }}</td>
-                                    </tr>
-                                @endforeach
+                                    @foreach($descripcionPE as $meta)
+                                        <tr>
+                                            <td>{{$loop->iteration}}</td>
+                                            <td>{{$meta->descripcion_pe}}</td>
+                                            <td>1</td>
+                                            <td>{{$meta->cantidad_lograda}}</td>
+                                            <td>{{$meta->justificacion}}</td>
+                                        </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
-                    @else
-                        <p>No hay metas registradas para este informe.</p>
-                    @endif
-
-                    @if(isset($urls_protprod[$informes_todo->id_asigna_informes]) && count($urls_protprod[$informes_todo->id_asigna_informes]) > 0)
                         <div class="table-responsive">
                             <table class="table table-bordered mt-3">
                                 <thead>
@@ -106,23 +90,18 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @php
-                                    $contador = 1;
-                                @endphp
-                                @foreach($urls_protprod[$informes_todo->id_asigna_informes] as $url)
-                                    <tr>
-                                        <td>{{ $contador++ }}</td>
-                                        <td><a href="{{ asset($url) }}" target="_blank"><b>Documento PDF</b></a></td>
-                                    </tr>
-                                @endforeach
+                                    @foreach($descripcionPE as $meta)
+                                        <tr>
+                                            <td>{{$loop->iteration}}</td>
+                                            <td><a href="{{ asset('/storage/'.$meta->documento) }}" target="_blank"><b>Documento PDF</b></a></td>
+                                        </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
                     @else
-                        <p class="text-md text-primary mb-1">No hay documentos disponibles para este informe.</p>
+                        <p>No hay metas registradas para este informe.</p>
                     @endif
-
-
 
                     <div class="text-md  text-primary mt-4">Actividades:</div>
                     @if(isset($actividades) && count($actividades) > 0)
@@ -138,97 +117,67 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-                                @php
-                                    $contador = 1;
-                                @endphp
-                                @foreach($actividades as $actividad)
+                                    @foreach($actividades as $actividad)
+                                        <tr>
+                                            <td>{{$loop->iteration}}</td>
+                                            <td>{{ $actividad->descripcion }}</td>
+                                            <td>1</td>
+                                            <td>{{ $actividad->cantidad_lograda }}</td>
+                                            <td>{{ $actividad->justificacion }}</td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-bordered mt-3">
+                                <thead>
                                     <tr>
-                                        <td>{{$contador++}}</td>
-                                        <td>{{ $actividad->actividad_descripcion }}</td>
-                                        <td>1</td>
-                                        <td>{{ $actividad->cantidad_lograda }}</td>
-                                        <td>{{ $actividad->justificacion }}</td>
+                                        <th class="bg-secondary text-white">#</th>
+                                        <th class="bg-secondary text-white">Evidencia de Actividades:</th>
+                                        <th class="bg-secondary text-white">Lista de Actividades:</th>
                                     </tr>
-                                @endforeach
+                                </thead>
+                                <tbody>
+                                    @foreach($actividades as $actividad)
+                                        <tr>
+                                            <td>{{$loop->iteration}}</td>
+                                            <td><a href="{{asset('/storage/'.$actividad->documento)}}" target="_blank"><b>Documento PDF</b></a></td>
+                                            <td>{{$actividad->etiqueta}}</td>
+                                        </tr>
+                                    @endforeach
                                 </tbody>
                             </table>
                         </div>
                     @else
                         <p>No hay actividades registradas para este informe.</p>
                     @endif
-
-                    @if(isset($urls[$informes_todo->id_asigna_informes]) && count($urls[$informes_todo->id_asigna_informes]) > 0)
-
-                        <div class="table-responsive">
-                            <table class="table table-bordered mt-3">
-                                <thead>
-                                <tr>
-                                    <th class="bg-secondary text-white">#</th>
-                                    <th class="bg-secondary text-white">Evidencia de Actividades:</th>
-                                    <th class="bg-secondary text-white">Lista de Actividades:</th>
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @php
-                                    $contador = 1;
-                                @endphp
-                                @foreach($urls[$informes_todo->id_asigna_informes] as $key => $url)
-
-                                    <tr>
-                                        <td>{{ $contador++ }}</td>
-                                        <td><a href="{{ asset($url) }}" target="_blank"><b>Documento PDF</b></a></td>
-                                        @if(isset($listas[$key]))
-                                            <td>{{ $listas[$key]->etiqueta }}</td>
-                                        @else
-                                            <td></td>
-                                        @endif
-                                    </tr>
-                                @endforeach
-                                @for($i = count($urls[$informes_todo->id_asigna_informes]); $i < count($listas); $i++)
-                                    <tr>
-                                        <td>{{ $contador++ }}</td>
-                                        <td></td>
-                                        <td>{{ $listas[$i]->etiqueta }}</td>
-                                    </tr>
-                                @endfor
-                                </tbody>
-                            </table>
-                        </div>
-                    @else
-                        <p class="text-md text-primary mb-1">No hay documentos disponibles para este informe.</p>
-                    @endif
-
-
                 </div>
-
-
                 <div class="card-body">
                     @if($errors->has('valores')||$errors->has('valores.*')||$errors->has('evidencia_cronograma')||$errors->has('evidencia_cronograma.*'))
                         <div class="alert alert-danger">
                             <ul>
                                 @foreach($errors->get('valores') as $error)
-                                    <li>El arreglo no se esta enviando completo</li>
+                                    <li>El arreglo no se está enviando completo</li>
                                 @endforeach
                             </ul>
                             <ul>
                                 @foreach($errors->get('valores.*') as $error)
-                                    <li>No se contestado el campo de comentatios</li>
+                                    <li>No se ha respondido el campo de comentarios</li>
                                 @endforeach
                             </ul>
                             <ul>
                                 @foreach($errors->get('evidencia_cronograma') as $error)
-                                    <li>No se selecciono Sí/No en el formulario</li>
+                                    <li>No se seleccionó Sí/No en el formulario</li>
                                 @endforeach
                             </ul>
                             <ul>
                                 @foreach($errors->get('evidencia_cronograma.*') as $error)
-                                    <li>No se a contestado el campo de Sí/No</li>
+                                    <li>No se ha respondido el campo de Sí/No</li>
                                 @endforeach
                             </ul>
-
                         </div>
                     @endif
-
 
                     <div class="alert alert-info" role="alert">
                         Aviso: Todos los campos del formulario deben ser contestados
@@ -250,7 +199,7 @@
                                 <tbody>
                                 @php $numero = 1; @endphp <!-- Inicializar contador -->
                                 @foreach ($preguntas as $pregunta)
-                                    <tr >
+                                    <tr>
                                         <td>{{ $numero }}</td>
                                         <td>{{ $pregunta->descripcion }}</td>
                                         <td>
@@ -294,8 +243,6 @@
                                 @enderror
                             </div>
                         @endif
-
-
 
                         <div class="form-group">
                             <label for="comentarios_generales"><b>Observaciones y comentarios de la evaluación</b></label>
@@ -356,6 +303,4 @@
             }
         });
     </script>
-
-
 @endsection
