@@ -547,7 +547,8 @@ PlaneacionController extends Controller
             foreach ($fechas_subtemas as $fecha => $data) {
                 $subtemas_concat = implode("\n", $data['subtemas']);
                 $estrategiasRN = implode("\n", $data['estrategias']);
-                $estrategias_concat  = utf8_decode(str_replace("\r\n", ' ', $estrategiasRN));
+                //$estrategias_concat  = utf8_decode(str_replace("\r\n", ' ', $estrategiasRN));
+                $estrategias_concat = str_replace("\r\n", ' ', $estrategiasRN);
 
                 $subtema_altura = getCellHeight($pdf, 65, utf8_decode($subtemas_concat));
                 $altura_fila = max($subtema_altura, 5);

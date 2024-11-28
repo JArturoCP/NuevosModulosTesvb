@@ -44,6 +44,8 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::resource('factores',Planeaciones\FactoresController::class);
     Route::resource('fecha_calificacion',Planeaciones\PlanPaseCalController::class);
     Route::resource('plan-temarios', Planeaciones\PlanTemarioController::class);
+    Route::get('plan-temarios/admin/{id_materia}', [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'showAdmin'])
+        ->name('plan-temarios.admin');
     Route::resource('plan-unidades', Planeaciones\PlanUnidadeController::class);
     Route::post('/set-unidad-abierta/{id_unidad}', [PlanTemarioController::class, 'setUnidadAbierta']);
     //Route::resource('plan-subtemas', PlanSubtemaController::class);
@@ -190,6 +192,12 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::resource('seguimiento-protocolo',Investigacion\InvSeguimientoController::class);
 
     Route::resource('periodos-informes',Investigacion\InvPeriodoEnvioInfController::class);
+    Route::get('/reticulasrevision', [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'indexAdmin'])->name('reticulas.indexAdmin');
+    Route::get('/carreras/{id}/reticulas', [CarreraController::class, 'mostrarReticulas'])->name('carreras.reticulas');
+    Route::get('/reticulas-revision', [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'getreticulas'])->name('reticulas.revision');
+    Route::get('/carreras/{id}/reticulas', [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'getReticulasByCarrera'])->name('reticulas.byCarrera');
+    Route::get('/reticula/{id_reticula}/materias', [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'getMateriasPorReticula'])->name('materias.revision');
+    Route::get('/reticulas/detalle/{id_reticula}', [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'getMateriasPorReticula'])->name('reticulas.detalle');
 
     //RUTAS PARA LOS PDF DE INFORMES Y RESULTADO DE EVALUACIÓN DE PROTOCOLOS
     //Route::resource('investigacion-generarpdf',Investigacion\InvGenerarPDFController::class);
