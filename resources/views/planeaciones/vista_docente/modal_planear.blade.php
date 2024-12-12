@@ -753,7 +753,7 @@
                                 </div>
                             @endif
 
-                            @if (!($num_ses === count($fechas_para_planear)) )
+                            {{--@if (!($num_ses === count($fechas_para_planear)) )
                                 <div style="padding: 20px; text-align: center;">
                                     <a type="button" target="_blank" data-toggle="tooltip"
                                        title="Imprimir planeación a revisión"
@@ -762,8 +762,8 @@
                                         <span class="text">Imprimir Planeación</span>
                                     </a>
                                 </div>
-                                {{-- expr --}}
-                            @endif
+                                {{-- expr 
+                            @endif--}}
                         </div>
                     </div>
                 </div>
