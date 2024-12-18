@@ -71,6 +71,12 @@
                         <a class="collapse-item" style="text-align: center" href="{{url('vista_docentes')}}">Planear</a>
                     </div>
                 @endcan
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" style="text-align: center" href="{{ route('reticulas.indexAdmin') }}">Retículas admin</a>
+                </div>
+
+
+
             </div>
         </li>
     @endcan
@@ -233,3 +239,4 @@
     @include('partials.modal_periodo')
 
 </ul>
+

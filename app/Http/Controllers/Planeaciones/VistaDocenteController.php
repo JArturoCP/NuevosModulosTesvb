@@ -89,7 +89,7 @@ class VistaDocenteController extends Controller
         $id_materia = $temario->id_materia;
         $plan_encabezado = $planEncabezado->id_encabezado;
         $unidades = Planeacion::getUnidadesWithSesiones($id_temario, $grupo, $plan_encabezado);
-
+//dd($unidades)
         $horas_por_unidad = [];
         foreach ($unidades as $unidad) {
             $total_teoria = 0;
