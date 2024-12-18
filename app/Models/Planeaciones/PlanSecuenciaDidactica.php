@@ -45,6 +45,12 @@ class   PlanSecuenciaDidactica extends Model
         return $this->hasMany(PlanSubSesion::class, 'id_secuencia');
     }
 
+    public function eventos()
+    {
+        return $this->hasMany(PlanEventosSesion::class, 'id_secuencia');
+    }
+
+
     public function temario()
     {
         return $this->hasOneThrough(

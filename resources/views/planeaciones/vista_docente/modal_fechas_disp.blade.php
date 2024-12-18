@@ -3,9 +3,11 @@
     $temas = session()->get("subtema");
     $estrategias = session()->get("estrategias");
     $productos = session()->get("productos");
+    $eventos = session()->get("eventos");
     $fechas_no_laborales = session()->get("fechas_no_laborales");
     $fechas_sesion = session()->get("fechas_sesion");
     $sub_sesion = session()->get("sub_sesion");
+    $eventos_sesion = session()->get("eventos_sesion");
     $fechas_evaluacion = session()->get("fecha_eva_no");
     $fechas_semestre = array();
     $fechas_no_disp = array();
@@ -38,9 +40,7 @@
                     <div class="modal-body">
                         <div>
                             <div>
-
                                 <div>
-
                                     <div>
                                         <select name="fecha" id="select" data-toggle="tooltip" data-placement="top" title="Seleccione una fecha del calendario">
                                             @foreach($array as $a)
@@ -56,8 +56,8 @@
                                 @foreach($temas as $tema)
                                     <input type="hidden" name="id_unidad" value="{{$tema[0]->id_unidad}}">
                                     <input type="hidden" name="id_encabezado" value="{{$planEncabezado[0]->id_encabezado}}">
-                                    <input type="hidden" name="id_temario" value="{{$datos_materia_docente[0]->id_temario}}"> <!-- Campo oculto para id_temario -->
-                                    <input type="text" name="grupo" value="{{$planEncabezado[0]->grupo}}" hidden> <!-- Campo oculto para grupo -->
+                                    <input type="hidden" name="id_temario" value="{{$datos_materia_docente[0]->id_temario}}">
+                                    <input type="text" name="grupo" value="{{$planEncabezado[0]->grupo}}" hidden>
 
                                     <div class="accordion-item">
                                         <div class="card-header" id="headingOne1">
@@ -83,6 +83,26 @@
                                                                 <td width="90%" style="{{ $subte->select ? 'background-color: #eeeeee' : '' }}">{{$subte->descripcion}}</td>
                                                                 <td class="form-group" style="text-align: center;">
                                                                     <input type="checkbox" id="subtema" name="subtemaSelected[]" value="{{$subte->id_subtema}}">
+                                                                </td>
+                                                            </tr>
+                                                        @endforeach
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="card shadow mb-4">
+                                                    <table class="table">
+                                                        <thead>
+                                                        <tr>
+                                                            <th width="90%">Eventos</th>
+                                                            <th>Seleccionar</th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        @foreach($eventos as $evento)
+                                                            <tr>
+                                                                <td width="90%" style="{{$evento->select ? 'background-color: #eeeeee' : ''}}">{{$evento->descripcion}}</td>
+                                                                <td class="form-group" style="text-align: center">
+                                                                    <input type="checkbox" id="evento" name="eventoSelected[]" value="{{$evento->id_evento}}">
                                                                 </td>
                                                             </tr>
                                                         @endforeach

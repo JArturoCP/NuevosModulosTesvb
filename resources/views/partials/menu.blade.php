@@ -17,8 +17,11 @@
     </div>
     @can('Planeacion Ver Catalogo Planeaciones')
         <li class="nav-item">
-            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos"
-               aria-expanded="true" aria-controls="collapseProductos">
+            <a class="nav-link collapsed {{ request()->is('ejes', 'plan-eventos-sesion', 'factores', 'plan-estrategia', 'reticulas', 'dias_vacaciones', 'vista_docentes') ? '' : '' }}"
+               href="#" data-toggle="collapse"
+               data-target="#collapseProductos"
+               aria-expanded="{{ request()->is('ejes', 'plan-eventos-sesion', 'factores', 'plan-estrategia', 'reticulas', 'dias_vacaciones', 'vista_docentes') ? 'true' : 'false' }}"
+               aria-controls="collapseProductos">
                 <i class="fas fa-layer-group"></i>
                 <span>Planeaciones</span>
             </a>
@@ -32,6 +35,11 @@
                             <a class="collapse-item" style="text-align: center" href="{{url('ejes')}}">Ejes</a>
                         </div>
                     @endcan
+                @can('Planeacion Ver Ejes Evaluacion')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" style="text-align: center" href="{{url('plan-eventos-sesion')}}">Eventos</a>
+                    </div>
+                 @endcan
 
                 @can('Planeacion Ver Factores')
                     <div class="bg-white py-2 collapse-inner rounded" style="text-align: center">

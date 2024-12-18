@@ -115,6 +115,8 @@ Route::group(['middleware' => ['web','auth']], function () {
 //  Route::resource('plan-producto', App\Http\Controllers\Planeaciones\PlanProductoController::class);
     Route::resource('plan-subtemas', Planeaciones\PlanSubtemaController::class);
     Route::resource('plan-estrategias', Planeaciones\PlanEstrategiaController::class);
+    Route::resource('plan-eventos-sesion', Planeaciones\PlanEventosController::class);
+
 
 
     //RUTAS PROTOCOLOS INVESTIGACION
