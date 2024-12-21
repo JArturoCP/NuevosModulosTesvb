@@ -399,80 +399,64 @@
                                                         </thead>
                                                         <tbody>
                                                         @php
-<<<<<<< HEAD
-                                                            // Ordenar y agrupar las sesiones por fecha
-=======
->>>>>>> 4f77bbc5a0c7d9dcba1a31eb1d4c887c0cbd9639
+                                                            // Ordenar sesiones por fecha
                                                             $sesionesOrdenadas = $unidad->sesiones->sortBy('fecha_sesion');
+
+                                                            // Agrupar sesiones por fecha
                                                             $sesionesAgrupadas = $sesionesOrdenadas->groupBy('fecha_sesion');
                                                         @endphp
 
                                                         @foreach($sesionesAgrupadas as $fecha => $sesiones)
                                                             @php
-<<<<<<< HEAD
-                                                                $temasAgrupados = $sesiones->map(function($sesion) {
-                                                                    $sesion->tema = $sesion->subtema_descripcion ?: ($sesion->evento_descripcion ?: 'Sin Tema');
-                                                                    return $sesion;
-                                                                })->groupBy('tema');
-=======
-                                                                $subtemasAgrupados = $sesiones->groupBy('subtema_descripcion');
+                                                                // Agrupar subtemas y eventos
+                                                                $subtemasAgrupados = $sesiones->groupBy(function($sesion) {
+                                                                    return $sesion->subtema_descripcion ?? $sesion->evento_descripcion;
+                                                                });
                                                                 $totalSubtemas = $subtemasAgrupados->count();
 
->>>>>>> 4f77bbc5a0c7d9dcba1a31eb1d4c887c0cbd9639
-                                                                $productosUnicos = $sesiones->pluck('producto_descripcion')->unique()->implode('<br>');
+                                                                // Productos y estrategias únicos
+                                                                $productosUnicos = $sesiones->pluck('producto_descripcion')->unique()->filter();
+                                                                $estrategiasUnicas = $sesiones->pluck('estrategias')->unique()->filter();
                                                             @endphp
 
-                                                            @foreach($temasAgrupados as $tema => $sesionesPorTema)
+                                                            {{-- Iterar por subtemas o eventos agrupados --}}
+                                                            @foreach($subtemasAgrupados as $subtema => $sesionesPorSubtema)
                                                                 <tr>
+                                                                    {{-- Primera columna: Número de sesión y fecha (solo en la primera fila del grupo) --}}
                                                                     @if ($loop->first)
-<<<<<<< HEAD
-                                                                        <td rowspan="{{ $temasAgrupados->count() }}" style="text-align: center;">
-=======
-
                                                                         <td rowspan="{{ $totalSubtemas }}" style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
->>>>>>> 4f77bbc5a0c7d9dcba1a31eb1d4c887c0cbd9639
                                                                             {{ $loop->parent->iteration }}
                                                                         </td>
-                                                                        <td rowspan="{{ $temasAgrupados->count() }}" style="text-align: center;">
+                                                                        <td rowspan="{{ $totalSubtemas }}" style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
                                                                             {{ $fecha }}
                                                                         </td>
                                                                     @endif
 
-<<<<<<< HEAD
-                                                                    <td>{{ $tema }}</td>
-
-                                                                    @if ($loop->first)
-                                                                        <td rowspan="{{ $temasAgrupados->count() }}">
-                                                                            {!! $productosUnicos !!}
-                                                                        </td>
-                                                                        <td rowspan="{{ $temasAgrupados->count() }}">
-                                                                            {{ $sesiones->first()->estrategias }}
-                                                                        </td>
-                                                                        <td rowspan="{{ $temasAgrupados->count() }}">
-=======
                                                                     <td style="word-wrap: break-word; border: 1px solid #ddd;">
                                                                         {{ $subtema }}
                                                                     </td>
 
+                                                                    {{-- Tercera columna: Producto (solo en la primera fila del grupo) --}}
                                                                     @if ($loop->first)
                                                                         <td rowspan="{{ $totalSubtemas }}" style="word-wrap: break-word; border: 1px solid #ddd;">
-                                                                            {!! $productosUnicos !!}
+                                                                            {!! $productosUnicos->implode('<br>') ?? 'Sin Productos' !!}
                                                                         </td>
                                                                     @endif
 
+                                                                    {{-- Cuarta columna: Estrategia (solo en la primera fila del grupo) --}}
                                                                     @if ($loop->first)
-
                                                                         <td rowspan="{{ $totalSubtemas }}" style="word-wrap: break-word; border: 1px solid #ddd;">
-                                                                            {{ $sesiones->first()->estrategias }}
+                                                                            {!! $estrategiasUnicas->implode('<br>') ?? 'Sin Estrategia' !!}
                                                                         </td>
+                                                                    @endif
 
-
+                                                                    {{-- Quinta columna: Acciones (solo en la primera fila del grupo) --}}
+                                                                    @if ($loop->first)
                                                                         <td rowspan="{{ $totalSubtemas }}" style="border: 1px solid #ddd;">
->>>>>>> 4f77bbc5a0c7d9dcba1a31eb1d4c887c0cbd9639
                                                                             <form action="{{ route('eliminar-sesion', $sesiones->first()->id_secuencia) }}" method="POST">
                                                                                 @csrf
                                                                                 @method('DELETE')
-                                                                                <button type="submit" class="btn" onclick="confirmDeletion(event)">
+                                                                                <button type="submit" data-toggle="tooltip" title="Eliminar Sesión" class="btn" onclick="confirmDeletion(event)">
                                                                                     <i class="fas fa-trash"></i>
                                                                                 </button>
                                                                             </form>
@@ -481,50 +465,22 @@
                                                                 </tr>
                                                             @endforeach
 
+                                                            {{-- Evaluación y Realimentación --}}
                                                             @if($loop->last)
-<<<<<<< HEAD
-                                                                <!-- Fila para la evaluación -->
-=======
->>>>>>> 4f77bbc5a0c7d9dcba1a31eb1d4c887c0cbd9639
                                                                 <tr>
-                                                                    <td></td>
-                                                                    <td style="text-align: center;">{{ $unidad->fecha_evaluacion ?? 'No hay evaluación' }}</td>
-                                                                    <td colspan="3" style="text-align: center;">Evaluación</td>
-                                                                    <td>
-                                                                        @if($unidad->controlAdmin)
-                                                                            <form action="{{ route('ControlAdmin.destroy', $unidad->controlAdmin->id_control_admin) }}" method="POST">
-                                                                                @csrf
-                                                                                @method('DELETE')
-                                                                                <button type="submit" class="btn" onclick="confirmDeletion(event)">
-                                                                                    <i class="fas fa-trash"></i>
-                                                                                </button>
-                                                                            </form>
-                                                                        @endif
+                                                                    <td colspan="6" style="text-align: center; background-color: #f0f0f0; border: 1px solid #ddd;">
+                                                                        Evaluación: {{ $unidad->fecha_evaluacion ?? 'No hay evaluación' }}
                                                                     </td>
                                                                 </tr>
                                                                 <tr>
-                                                                    <td style="background-color: #f0f0f0; border: 1px solid #ddd; padding: 8px; text-align: center;"></td>
-                                                                    <td style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
-                                                                        {{ $unidad->fecha_revision ?? 'No hay evaluación' }}
-                                                                    </td>
-                                                                    <td colspan="3" style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
-                                                                        Realimentación de la evaluación a los estudiantes
-                                                                    </td>
-                                                                    <td style="background-color: #f0f0f0; border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                        @if($unidad->controlAdmin)
-                                                                            <form action="{{ route('ControlAdmin.destroy', $unidad->controlAdmin->id_control_admin) }}" method="POST">
-                                                                                @csrf
-                                                                                @method('DELETE')
-                                                                                <button type="submit" data-toggle="tooltip" title="Eliminar Evaluación" class="btn" onclick="confirmDeletion(event)">
-                                                                                    <i class="fas fa-trash"></i>
-                                                                                </button>
-                                                                            </form>
-                                                                        @endif
+                                                                    <td colspan="6" style="text-align: center; background-color: #f0f0f0; border: 1px solid #ddd;">
+                                                                        Realimentación: {{ $unidad->fecha_revision ?? 'No hay evaluación' }}
                                                                     </td>
                                                                 </tr>
                                                             @endif
                                                         @endforeach
 
+                                                        {{-- Mensaje si no hay sesiones --}}
                                                         @if($unidad->sesiones->isEmpty())
                                                             <tr>
                                                                 <td colspan="6">No hay sesiones registradas para esta unidad.</td>
@@ -532,6 +488,7 @@
                                                         @endif
                                                         </tbody>
                                                     </table>
+
 
                                                     @php $total = 0; @endphp
                                                     @foreach($ejes as $eje)
@@ -789,7 +746,7 @@
                                         <span class="text">Imprimir Planeación</span>
                                     </a>
                                 </div>
-                                {{-- expr 
+                                {{-- expr
                             @endif--}}
                         </div>
                     </div>

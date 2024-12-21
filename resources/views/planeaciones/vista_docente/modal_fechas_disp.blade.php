@@ -11,22 +11,28 @@
     $fechas_evaluacion = session()->get("fecha_eva_no");
     $fechas_semestre = array();
     $fechas_no_disp = array();
-    foreach ($fechas_no_laborales as $key => $value) {
-        array_push($fechas_semestre, $value);
-    }
-    foreach ($fechas_sesion as $key => $fechas_de_ses) {
-        foreach($fechas_de_ses as $value){
-            array_push($fechas_no_disp, $value->fecha_sesion);
+    // Agregar las fechas no laborales
+        foreach ($fechas_no_laborales as $key => $value) {
+            array_push($fechas_semestre, $value);
         }
-    }
-    foreach($fechas_evaluacion as $fechas){
-        foreach($fechas as $f){
-            array_push($fechas_no_disp, $f->fecha_evaluacion);
 
+        // Agregar las fechas de sesión ya utilizadas
+        foreach ($fechas_sesion as $key => $fechas_de_ses) {
+            foreach($fechas_de_ses as $value){
+                array_push($fechas_no_disp, $value->fecha_sesion);
+            }
         }
-    }
-    $array = array_diff($fechas_semestre, $fechas_no_disp);
-    $numero_ses = count($fechas_no_disp) + 1;
+
+        // Agregar las fechas de evaluación, revisión y entrega
+        foreach($fechas_evaluacion as $fechas){
+            foreach($fechas as $f){
+                array_push($fechas_no_disp, $f->fecha_evaluacion);
+                array_push($fechas_no_disp, $f->fecha_revision);
+            }
+        }
+
+        $array = array_diff($fechas_semestre, $fechas_no_disp);
+        $numero_ses = count($fechas_no_disp) + 1;
     @endphp
     <div class="modal fade bd-example-modal-lg" id="unidad_subtema" tabindex="-1" role="dialog"
          aria-labelledby="myLargeModalLabel" aria-hidden="true">
