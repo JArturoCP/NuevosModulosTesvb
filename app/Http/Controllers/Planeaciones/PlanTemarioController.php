@@ -163,11 +163,12 @@ class PlanTemarioController extends Controller
         }
     }
 
-    
+
 
     public function showAdmin($id_materia, Request $request)
     {
         $datos_mat = PlanTemario::datos_m($id_materia);
+
         $unidades = PlanTemario::temas($id_materia);
         $planUnidades = PlanUnidade::porMat($id_materia);
 
@@ -176,10 +177,4 @@ class PlanTemarioController extends Controller
         return view("planeaciones.Vista_administrador.adminshowtemario", compact("datos_mat", "planUnidades", "unidades", "unidad_abierta"))
             ->with(['showTemarios' => true]);
     }
-
-
-
-
-
-
 }

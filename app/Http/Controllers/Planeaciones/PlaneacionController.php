@@ -22,15 +22,14 @@ use App\Models\Planeaciones\PlanSubSesion;
 use App\Models\Planeaciones\PlanTemario;
 use App\Models\Planeaciones\PlanUnidade;
 use Carbon\Carbon;
-use DB;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use PDF;
 use Codedge\Fpdf\Fpdf\Fpdf;
+use Illuminate\Support\Facades\Storage;  // Asegúrate de importar Storage
 
-class
 
-
-PlaneacionController extends Controller
+class PlaneacionController extends Controller
 {
     /*function __construct()
     {
@@ -50,7 +49,6 @@ PlaneacionController extends Controller
 
     protected function fechaEva(Request $request, $id_unidad, $grupo)
     {
-
         $unidad = PlanUnidade::findOrFail($id_unidad);
         $temario = PlanTemario::findOrFail($unidad->id_temario);
         //dd($temario);
@@ -222,6 +220,7 @@ PlaneacionController extends Controller
 
     public function downloadPdf(Request $request, $id_temario, $grupo)
     {
+        $Gcompleto = $grupo;
         $grupoSRT = substr($grupo, 2, 1);
         $indice = PlanIndices::where('id_temario', $id_temario)
             ->where('grupo', $grupoSRT)
@@ -276,8 +275,9 @@ PlaneacionController extends Controller
             $lineCount = ceil($textWidth / $width);
             return $lineHeight * $lineCount;
         }
-        $ancho = 297 ;
-        $alto = 250 ;
+
+        $ancho = 297;
+        $alto = 250;
         $pdf = new FPDF('L', 'mm', array($ancho, $alto));
         $pdf->AddPage();
         $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
@@ -614,7 +614,7 @@ PlaneacionController extends Controller
             }
             $pdf->SetFont('Arial', 'B', 10);
             $pdf->MultiCell(35, 10, utf8_decode($unidad), 1, 0, 'C', true);
-            $pdf->SetXY($pdf->GetX() + 35, $pdf->GetY() -30);
+            $pdf->SetXY($pdf->GetX() + 35, $pdf->GetY() - 30);
             foreach ($ejes as $eje) {
                 $pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($eje->descripcion), 1, 0, 'C', true);
             }
@@ -642,19 +642,19 @@ PlaneacionController extends Controller
             }
         }
         $pdf->SetFont('Arial', 'B', 12);
-        $pdf->MultiCell(0,5,utf8_decode("Nota: En caso de encontrar cualquiera de las actividades plagiadas o falsificadas el estudiante perderá el derecho de\nevaluación de todos los ejes."), 1,  'C');
-        $pdf->MultiCell(30,8,utf8_decode("Adaptación\ncurricular:"), 1,  'C',true);
-        $pdf->SetXY($pdf->GetX()+30 , $pdf->GetY()-16);
-        $pdf->Cell(247,16,utf8_decode(''), 1,  'C');
-        $pdf->SetXY($pdf->GetX()-30 , $pdf->GetY());
-        $pdf->Cell(30,20,utf8_decode('Elaboró:'),1,0,'C',true);
-        $pdf->SetXY($pdf->GetX() , $pdf->GetY());
-        $pdf->Cell(108.5,20,utf8_decode($vista_docente->nombre),1,0,'C',);
-        $pdf->SetXY($pdf->GetX() , $pdf->GetY());
+        $pdf->MultiCell(0, 5, utf8_decode("Nota: En caso de encontrar cualquiera de las actividades plagiadas o falsificadas el estudiante perderá el derecho de\nevaluación de todos los ejes."), 1, 'C');
+        $pdf->MultiCell(30, 8, utf8_decode("Adaptación\ncurricular:"), 1, 'C', true);
+        $pdf->SetXY($pdf->GetX() + 30, $pdf->GetY() - 16);
+        $pdf->Cell(247, 16, utf8_decode(''), 1, 'C');
+        $pdf->SetXY($pdf->GetX() - 30, $pdf->GetY());
+        $pdf->Cell(30, 20, utf8_decode('Elaboró:'), 1, 0, 'C', true);
+        $pdf->SetXY($pdf->GetX(), $pdf->GetY());
+        $pdf->Cell(108.5, 20, utf8_decode($vista_docente->nombre), 1, 0, 'C',);
+        $pdf->SetXY($pdf->GetX(), $pdf->GetY());
         foreach ($carreras as $carrera) {
-            $pdf->Cell(30,20,utf8_decode('Autorizó:'),1,0,'C',true);
-            $pdf->SetXY($pdf->GetX() , $pdf->GetY());
-            $pdf->Cell(108.5,20,utf8_decode($carrera->nombre),1,0,'C',);
+            $pdf->Cell(30, 20, utf8_decode('Autorizó:'), 1, 0, 'C', true);
+            $pdf->SetXY($pdf->GetX(), $pdf->GetY());
+            $pdf->Cell(108.5, 20, utf8_decode($carrera->nombre), 1, 0, 'C',);
         }
         $pdf->AddPage();
         $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
@@ -663,7 +663,7 @@ PlaneacionController extends Controller
         $pdf->Cell(0, 10, utf8_decode('TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO'), 0, 1, 'C');
         $pdf->Ln(2);
         $pdf->SetFont('Arial', 'B', 8);
-        $pdf->Cell(0,10,utf8_decode('PLANEACIÓN DE PROYECTOS Y/O PRÁCTICAS'),1,0,'C',true);
+        $pdf->Cell(0, 10, utf8_decode('PLANEACIÓN DE PROYECTOS Y/O PRÁCTICAS'), 1, 0, 'C', true);
         $texto_proyecto = utf8_decode("No. de proyecto\n/práctica:");
         $ancho_columna_proyecto = 50;
         $altura_linea = 5;
@@ -674,7 +674,7 @@ PlaneacionController extends Controller
         $pdf->MultiCell($ancho_columna_proyecto, $altura_linea, $texto_proyecto, 1, 'C');
         $pdf->SetXY($pdf->GetX() - 247, $pdf->GetY() - $altura_total_proyecto);
         $pdf->Cell(50, $altura_total_proyecto, utf8_decode('Unidad:'), 1, 0, 'C');
-        $pdf->SetXY($pdf->GetX() - 297, $pdf->GetY() );
+        $pdf->SetXY($pdf->GetX() - 297, $pdf->GetY());
         $pdf->Cell(100, $altura_total_proyecto, utf8_decode('Nombre del proyecto /práctica:'), 1, 0, 'C');
         $pdf->SetXY($pdf->GetX() - 297, $pdf->GetY());
         $pdf->Cell(77, $altura_total_proyecto, utf8_decode('Competencia:'), 1, 0, 'C');
@@ -704,7 +704,7 @@ PlaneacionController extends Controller
                 $pdf->MultiCell($widthDescripcion, 5, $descripcion, 0, 'L');
                 $heightDescripcion = $pdf->GetY() - $startY;
 
-                $pdf->SetXY($startX + $widthDescripcion , $startY);
+                $pdf->SetXY($startX + $widthDescripcion, $startY);
                 //$pdf->MultiCell($widthCompetencia, 5, $competencia, 0, 'C');
                 $heightCompetencia = $pdf->GetY() - $startY;
                 $cellHeight = max($heightDescripcion, $heightCompetencia);
@@ -713,7 +713,7 @@ PlaneacionController extends Controller
                 $pdf->Cell($widthNumero, $cellHeight, $numero, 1, 0, 'C');    // Columna Número
                 $pdf->SetXY($startX, $y);
                 $pdf->MultiCell($widthDescripcion, 5, $descripcion, 1, 'L');
-                $pdf->SetXY($startX + $widthDescripcion , $y);
+                $pdf->SetXY($startX + $widthDescripcion, $y);
                 $pdf->MultiCell($widthCompetencia, 5, $competencia, 0, 'C');
                 if ($heightCompetencia < $cellHeight) {
                     $pdf->SetXY($startX + $widthDescripcion + 0, $y + $heightCompetencia);
@@ -725,7 +725,6 @@ PlaneacionController extends Controller
         }
 
 
-
         $pdf->AddPage();
         $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
         $pdf->SetFont('Arial', 'B', 10);
@@ -733,7 +732,7 @@ PlaneacionController extends Controller
         $pdf->Cell(0, 10, utf8_decode('TECNOLÓGICO DE ESTUDIOS SUPERIORES DE VALLE DE BRAVO'), 0, 1, 'C');
         $pdf->Ln(2);
         $pdf->SetFont('Arial', 'B', 8);
-        $pdf->Cell(0,10,utf8_decode('Fuentes de información adicionales:'),1,1,'C',true);
+        $pdf->Cell(0, 10, utf8_decode('Fuentes de información adicionales:'), 1, 1, 'C', true);
         foreach ($datos_mat as $fuentes) {
             $pdf->SetFont('Arial', 'B', 8);
             $pdf->MultiCell(0, 4, utf8_decode($fuentes->fuentes_i), 1, 'L');
@@ -741,28 +740,41 @@ PlaneacionController extends Controller
         }
         //$pdf->Output('planeacion_didactica.pdf', 'D'); // Forzar la descarga del PDF
 
-        //$pdf->Output('planeacion_didactica.pdf', 'D'); // Forzar la descarga del PDF
-        ob_end_clean();
-        header('Content-Type: application/pdf');
-        $nombre_materia = $datos_mat->first()->nombre;  // Adjust this if you're retrieving a specific item
+        $nombre_materia = $datos_mat->first()->nombre;
         $nombre_materiaOK = utf8_decode(str_replace(' ', '_', $nombre_materia));
+        $fileName = preg_replace('/[^\x20-\x7E]/', '', 'planeacion_didactica_' . $nombre_materiaOK . '.pdf');
+        $filePath = storage_path('app/pdfs/' . $fileName);
+        $pdf->Output('F', $filePath);
+        $nombre_materiaID = $datos_mat->first()->id_materia;
+        $grupoID = $Gcompleto;
 
-        header('Content-Disposition: inline; filename="planeacion_didactica_' . $nombre_materiaOK . '.pdf"');
-        header('Cache-Control: private, max-age=0, must-revalidate');
-        header('Pragma: public');
-
-// Including the subject name in the filename when outputting the PDF
-        $pdf->Output('I', 'planeacion_didactica_' . $nombre_materiaOK . '.pdf');
-        exit();
-
-
+        try {
+            DB::table('pdfs')->updateOrInsert(
+                [
+                    'id_materia' => $nombre_materiaID,
+                    'id_grupo' => $grupoID,
+                ],
+                [
+                    'file_name' => $fileName,
+                    'file_path' => 'pdfs/' . $fileName,
+                    'id_estado' => 1, // Estado "Enviado"
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]
+            );
+        } catch (\Illuminate\Database\QueryException $e) {
+            dd($e->getMessage());
+        }
+        return back()->with('success', 'PDF registrado correctamente');
     }
-    private function addFooter($pdf)
+        private function addFooter($pdf)
     {
         $pdf->SetY(-5);
         $pdf->SetFont('Arial', 'I', 8);
         $pdf->Cell(0, 10, 'F54/PSGOE/13 V. 1 31/10/2024', 0, 0, 'R');
     }
+
+
 
 
 }

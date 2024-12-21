@@ -754,21 +754,108 @@
                             @endif
 
                             @if (!($num_ses === count($fechas_para_planear)) )
-                                <div style="padding: 20px; text-align: center;">
-                                    <a type="button" target="_blank" data-toggle="tooltip"
-                                       title="Imprimir planeación a revisión"
-                                       href="{{route('downloadPdf',[$datos_materia_docente[0]->id_temario, $datos_materia_docente[0]->grupo])}}"
-                                       class="btn btn-info btn-icon-split">
-                                        <span class="text">Imprimir Planeación</span>
-                                    </a>
+                                <div style="padding: 20px; text-align: center; display: flex; justify-content: center; gap: 20px;">
+                                    @if($estado_pdf == 0 || $estado_pdf == 3)
+                                        <form action="{{ route('enviarpdf', ['id_materia' => $datos_materia_docente[0]->id_temario, 'grupoID' => $datos_materia_docente[0]->grupo]) }}" method="POST" style="display: inline;">
+                                            @csrf
+                                            <button type="submit" class="btn btn-info btn-icon-split" data-toggle="tooltip" title="Imprimir planeación a revisión" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
+                                                <i class="fas fa-paper-plane"></i>
+                                                <span class="text">Enviar Planeación</span>
+                                            </button>
+                                        </form>
+                                    @endif
+
+                                    @if($estado_pdf == 2)
+                                        <a type="button" data-toggle="tooltip" title="Gestionar Planeación de {{ $nombre_materia }}" href="{{ url('ver_pdf', [$id_materia, $grupoE]) }}" class="btn btn-warning btn-icon-split" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
+                                            <i class="fas fa-print"></i>
+                                            <span class="text">Imprimir Planeación</span>
+                                        </a>
+                                    @endif
+
+                                    @if($estado_pdf == 3)
+                                        <a type="button" data-toggle="tooltip" title="Ver Comentarios de {{ $nombre_materia }}" href="javascript:void(0);" data-target="#modalComentarios{{ $id_materia }}-{{ $grupoE }}" onclick="loadComentarios({{ $id_materia }}, {{ $grupoE }})" class="btn btn-info btn-icon-split" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
+                                            <i class="fas fa-comments"></i>
+                                            <span class="text">Ver Comentarios</span>
+                                        </a>
+                                    @endif
                                 </div>
-                                {{-- expr --}}
+
+
+
                             @endif
                         </div>
                     </div>
                 </div>
                 @endif
+        @if (session('success'))
+            <script>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Éxito',
+                    text: '{{ session('success') }}',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            </script>
+        @endif
+
+
+        <!-- Modal para Ver Comentarios -->
+        <div class="modal fade" id="modalComentarios{{ $id_materia }}-{{ $grupoE }}" tabindex="-1" aria-labelledby="modalComentariosLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalComentariosLabel">Comentarios para {{ $nombre_materia }} - Grupo {{ $grupoE }}</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Los comentarios se cargarán aquí -->
+                        <div id="comentariosContent{{ $id_materia }}-{{ $grupoE }}">
+                            <!-- Comentarios se cargarán dinámicamente aquí -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    @if (session('error'))
+            <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: '{{ session('error') }}',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            </script>
+        @endif
+
         <script>
+
+            function loadComentarios(id_materia, grupo) {
+                // Realizar una solicitud AJAX para obtener los comentarios
+                $.ajax({
+                    url: '/ver_comentarios/' + id_materia + '/' + grupo, // Ruta para obtener los comentarios
+                    method: 'GET',
+                    success: function(response) {
+                        // Si la solicitud es exitosa, cargar los comentarios en el modal
+                        $('#comentariosContent' + id_materia + '-' + grupo).html(response.comentarios);
+                        $('#modalComentarios' + id_materia + '-' + grupo).modal('show'); // Mostrar el modal
+                    },
+                    error: function() {
+                        alert('Hubo un error al cargar los comentarios.');
+                    }
+                });
+            }
+
+
             function confirmDeletion(event) {
                 event.preventDefault(); // Evita que el botón realice su acción predeterminada
                 const form = event.target.closest('form'); // Obtiene el formulario más cercano

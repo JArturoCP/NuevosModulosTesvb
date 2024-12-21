@@ -46,6 +46,9 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::resource('plan-temarios', Planeaciones\PlanTemarioController::class);
     Route::get('plan-temarios/admin/{id_materia}', [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'showAdmin'])
         ->name('plan-temarios.admin');
+    Route::get('/materiasxreticula/{id_materia}', [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'validarArchivoPdf'])->name('materiasxreticula');
+    Route::get('/carreras-materias/{id_periodo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'materias_carreraadmin'])
+        ->name('carreras.materias');
     Route::resource('plan-unidades', Planeaciones\PlanUnidadeController::class);
     Route::post('/set-unidad-abierta/{id_unidad}', [PlanTemarioController::class, 'setUnidadAbierta']);
     //Route::resource('plan-subtemas', PlanSubtemaController::class);
@@ -75,10 +78,23 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::patch('/plan-estrategias/{id}', 'Planeaciones\PlanEstrategiaController@update')->name('plan-estrategias.update');
     Route::get('plan-unidades/{id}/edit', [\App\Models\Planeaciones\PlanUnidade::class, 'edit'])->name('plan-unidades.edit');
     Route::get("get_materias/{id_reticula}", [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'getMaterias']);
+
+    Route::get("getMateriasG/{id_reticula}", [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'getMateriasG']);
+
+    Route::get('ver_comentarios/{id_materia}/{grupo}', [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'verComentarios']);
+
+
+    Route::post('actualizar_estado/{id_materia}/{grupo}/{estado}', [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'actualizarEstadoEnv'])->name('actualizar_estado');
+
     Route::get("getDatos_materia", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'getDatos']);
     Route::get("datos_materia", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'materias_datos()']);
     Route::get("get_datos_unidades", [\App\Http\Controllers\Planeaciones\PlanUnidadeController::class, 'get_datos_unidades']);
     Route::get('get_carreras/{id_carrera}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'Listarcarrera'])->name('get_carreras');
+
+    Route::get('/admin/lista-carreras/{id_carrera}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'Lista_materiasadmin'])
+        ->name('admin.lista_carreras');
+
+
     Route::resource('plan-estrategia', Planeaciones\PlanEstrategiaController::class);
     Route::resource('planeacion', \App\Http\Controllers\Planeaciones\PlaneacionController::class);
     Route::post('/planeacion', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'store'])->name('planeacion.store');
@@ -108,6 +124,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     //Route::get('plan_proyecto_practicas/{id}/edit', [Planeaciones\ProyectoPracticaController::class, 'edit'])->name('plan_proyecto_practicas.edit');
     Route::get('/plan_proyecto_practicas/{id}/edit', [Planeaciones\ProyectoPracticaController::class, 'edit'])->name('plan_proyecto_practicas.edit');
     Route::get('get_temario/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'datos_matDoc'])->name('get_temario');
+    Route::get('verpdfadmin/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'datos_matadmin']);
     Route::resource('plan_proyecto_practicas', Planeaciones\ProyectoPracticaController::class);
     Route::delete('/evaluacion/{id}', [VistaDocenteController::class, 'destroyFecha'])->name('evaluacion.destroy');
     Route::post('/cargar-pdf/{id_temario}/{grupo}', 'Planeaciones\VistaDocenteController@cargarPdf')->name('cargar.pdf');
@@ -117,6 +134,26 @@ Route::group(['middleware' => ['web','auth']], function () {
 //  Route::resource('plan-producto', App\Http\Controllers\Planeaciones\PlanProductoController::class);
     Route::resource('plan-subtemas', Planeaciones\PlanSubtemaController::class);
     Route::resource('plan-estrategias', Planeaciones\PlanEstrategiaController::class);
+    Route::post('download_pdf/{id_materia}/{grupoID}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'downloadPdf'])->name('downloadPdf');
+
+    Route::post('/register-pdf', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'registerPdf'])->name('registerPdf');
+    Route::post('download_pdf/{id_materia}/{grupoID}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'downloadPdf'])->name('enviarpdf');
+    Route::get('reticulas/materiasxreticula/{id_carrera}', [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'indexaprobar'])->name('reticulas.materiasxreticula');
+
+
+    Route::get('ver_pdf/{id_materia}/{grupo}', function ($id_materia, $grupo) {
+        $pdf = \App\Models\Pdf::where('id_materia', $id_materia)
+            ->where('id_grupo', $grupo)
+            ->first();
+
+        if ($pdf) {
+            return response()->file(storage_path('app/' . $pdf->file_path));
+        } else {
+            return redirect()->back()->with('error', 'PDF no encontrado para esta materia y grupo');
+        }
+    });
+
+
 
 
     //RUTAS PROTOCOLOS INVESTIGACION

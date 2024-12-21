@@ -490,6 +490,7 @@ class Planeacion extends Model
             $unidad->sesiones = $sesiones;
             $unidad->fecha_evaluacion = $unidad->controlAdmin->fecha_evaluacion ?? null;
             $unidad->fecha_revision = $unidad->controlAdmin->fecha_revision ?? null;
+            //dd($unidad);
             return $unidad;
 
         });

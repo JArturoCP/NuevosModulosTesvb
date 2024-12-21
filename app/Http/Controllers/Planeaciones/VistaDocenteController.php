@@ -3,6 +3,7 @@ namespace App\Http\Controllers\Planeaciones;
 use App\Http\Controllers\Controller;
 use App\Models\GnralMaterias;
 use App\Models\GnralPeriodoCarreras;
+use App\Models\Pdf;
 use App\Models\plandiscapacidad_descripciones;
 use App\Models\Planeaciones\DiscapacidadDescripcion;
 use App\Models\Planeaciones\Plan_ejes;
@@ -38,6 +39,7 @@ class VistaDocenteController extends Controller
         $id_periodo = session('id_periodo');
         $id_materia = session('id_materia');
         $archivo = Archivo::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
+
         return view('planeaciones.vista_docente.index', compact('vista_docente', 'materias_carrera','archivo'));
     }
 
@@ -58,7 +60,6 @@ class VistaDocenteController extends Controller
         //return compact("vista_docente", "materias_docente", "materias", "materiasGrup");
         //return $materias_docente;
         // dd($materias_docente);
-
         return view("planeaciones.vista_docente.planear", compact("vista_docente", "materias", "materias_docente","id_carrera"));
     }
 
@@ -68,11 +69,16 @@ class VistaDocenteController extends Controller
         $periodo = session('id_periodo');
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia);
+
+        $primerElemento = $datos_mat->first();
+
+        $id_materia = $primerElemento ? $primerElemento->id_materia : null;
+        $nombre_materia = $primerElemento ? $primerElemento->nombre : null;
+
         $subtemas = PlanTemario::temas($temario->id_materia);
 
         $archivo = Archivo::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
 
-        // Obtener encabezado del plan
         $planEncabezado = PlanEncabezado::firstOrCreate([
             'id_carrera' => session('id_carrera'),
             'id_periodo' => session('id_periodo'),
@@ -80,6 +86,14 @@ class VistaDocenteController extends Controller
             'grupo' => $grupo,
             'id_personal' => session('id_docente')
         ]);
+
+        $grupoE = $planEncabezado->grupo;
+
+        $pdf = Pdf::where('id_materia', $id_materia)
+            ->where('id_grupo', $grupoE)
+            ->first();
+
+        $estado_pdf = $pdf ? $pdf->id_estado : null;
 
         // Obtener vista docente
         $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo'));
@@ -152,11 +166,11 @@ class VistaDocenteController extends Controller
         //dd($productos_sesion);
 
         return view('planeaciones.vista_docente.modal_planear', compact(
-            'datos_materia_docente', 'vista_docente', 'datos_mat',
+            'datos_materia_docente','grupoE','nombre_materia','id_materia','id_materia', 'vista_docente', 'datos_mat',
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario', 'grupo', 'descripcion',
-            'descripciondiagnostico', 'registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo'
+            'descripciondiagnostico','estado_pdf', 'registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo'
         ));
     }
 
@@ -313,47 +327,33 @@ class VistaDocenteController extends Controller
     }
     public function actualizarIndiceAprovechamiento(Request $request, $id_temario, $grupo)
     {
-        // Validar el campo desc_indice
         $request->validate([
             'desc_indice' => 'required|string|max:1000',
         ]);
 
-        // Buscar el índice usando id_temario y grupo
         $indice = PlanIndices::where('id_temario', $id_temario)
             ->where('grupo', $grupo)
             ->first();
 
-        // Verificar si el índice existe
         if ($indice) {
-            // Actualizar la descripción del índice
             $indice->desc_indice = $request->input('desc_indice');
             $indice->save();
 
-            // Redirigir con un mensaje de éxito
             return redirect()->back()->with('success', 'Índice de aprovechamiento actualizado con éxito.');
         }
 
-        // Si no se encuentra el índice, redirigir con un mensaje de error
         return redirect()->back()->with('error', 'Índice no encontrado.');
     }
 
     public function eliminarIndice($id_temario, $grupo)
     {
-        // Buscar el índice usando id_temario y grupo
         $indice = PlanIndices::where('id_temario', $id_temario)
             ->where('grupo', $grupo)
             ->first();
-
-        // Verificar si el índice existe
         if ($indice) {
-            // Eliminar el índice
             $indice->delete();
-
-            // Redirigir con un mensaje de éxito
             return redirect()->back()->with('success', 'Índice de aprovechamiento eliminado correctamente.');
         }
-
-        // Si no se encuentra el índice, redirigir con un mensaje de error
         return redirect()->back()->with('error', 'Índice no encontrado.');
     }
 
@@ -427,5 +427,27 @@ class VistaDocenteController extends Controller
             return redirect()->back()->with('error', 'No se encontró el PDF.');
         }
     }
+
+    public function materias_carreraadmin($id_periodo)
+    {
+        $carrerasMaterias = GnralMaterias::materias_carreraadmin(session('id_periodo'));
+        return view('planeaciones.Vista_administrador.carreras_materias', compact('carrerasMaterias'));
+
+    }
+
+    public function Lista_materiasadmin($id_carrera)
+    {
+        $materias_docenteA = GnralMaterias::materias_admin(session('id_periodo'), $id_carrera);
+        $nombre_carrera = DB::table('gnral_carreras')
+            ->where('id_carrera', $id_carrera)
+            ->value('nombre');
+
+        return view('planeaciones.Vista_administrador.listacarrerasadmin', compact('materias_docenteA', 'nombre_carrera'));
+    }
+
+
+
+
+
 
 }

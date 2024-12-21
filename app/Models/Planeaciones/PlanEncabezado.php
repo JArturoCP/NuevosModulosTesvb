@@ -18,7 +18,6 @@ class PlanEncabezado extends Model
         'id_periodo' => 'required',
         'id_temario' => 'required',
         'grupo' => 'required',
-        'id_personal' => 'required',
         'f_inicioPlan' => 'required',
         'f_finPlan' => 'required',
         'descripcion_discapacidad'=>'required'
@@ -49,7 +48,6 @@ class PlanEncabezado extends Model
 
     protected function materias_sem($id_reticula)
     {
-
         $datos = GnralMaterias::join("gnral_reticulas", "gnral_materias.id_reticula", "gnral_reticulas.id_reticula")
             ->join("gnral_semestres", "gnral_materias.id_semestre", "gnral_semestres.id_semestre")
             ->where("gnral_reticulas.id_reticula", $id_reticula)
@@ -57,8 +55,41 @@ class PlanEncabezado extends Model
                 "gnral_materias.nombre")
             ->orderBy("gnral_semestres.id_semestre", "asc")
             ->get();
+        //plan_encabezado
+        //plan_temarios
         return $datos;
     }
+
+
+    protected function materias_reticula($id_reticula)
+    {
+        $datos = GnralMaterias::join("gnral_reticulas", "gnral_materias.id_reticula", "gnral_reticulas.id_reticula")
+            ->join("gnral_semestres", "gnral_materias.id_semestre", "gnral_semestres.id_semestre")
+            ->join("plan_temarios", "gnral_materias.id_materia", "plan_temarios.id_materia")
+            ->join("plan_encabezado", "plan_temarios.id_temario", "plan_encabezado.id_temario")
+            ->where("gnral_reticulas.id_reticula", $id_reticula)
+            ->select(
+                "gnral_semestres.id_semestre",
+                "gnral_semestres.descripcion as semestre",
+                "gnral_materias.id_materia",
+                "gnral_materias.nombre as materia",
+                "plan_encabezado.grupo"
+            )
+            ->distinct() // Esto asegura que no haya duplicados
+            ->orderBy("gnral_semestres.id_semestre", "asc")
+            ->get();
+
+        // Agrupar por 'grupo'
+        $datosAgrupados = $datos->groupBy('grupo');
+
+        // Ordenar las claves del grupo de manera numérica
+        $datosAgrupados = $datosAgrupados->sortKeys();
+
+        return $datosAgrupados;
+    }
+
+
+
 
     protected function materias_docente($id_reticula)
     {
@@ -91,4 +122,11 @@ class PlanEncabezado extends Model
     {
         return $this->hasMany(PlanProdSesion::class, 'grupo', 'grupo');
     }
+
+    // En el modelo PlanEncabezado
+    public function materiasReticula()
+    {
+        return $this->hasMany(GnralMaterias::class, 'id_reticula', 'id_temario'); // Ajusta los campos de relación
+    }
+
 }

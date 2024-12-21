@@ -66,6 +66,21 @@
                 <div class="bg-white py-2 collapse-inner rounded">
                     <a class="collapse-item" style="text-align: center" href="{{ route('reticulas.indexAdmin') }}">Retículas admin</a>
                 </div>
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item text-center" href="{{ route('carreras.materias', ['id_periodo' => session('id_periodo', 0)]) }}">Carreras y Materias</a>
+                </div>
+                @if(session('id_carrera'))
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item text-center" href="{{ route('reticulas.materiasxreticula', ['id_carrera' => session('id_carrera')]) }}">
+                            Ver Materias por Retícula
+                        </a>
+                    </div>
+                @endif
+
+
+
+
+
 
 
 
