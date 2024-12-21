@@ -8,7 +8,7 @@ class PlanProdSesion extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['id_secuencia', 'id_productos', 'id_unidad']; // Agregar id_unidad aquí
+    protected $fillable = ['id_secuencia', 'id_productos', 'id_unidad'];
     protected $primaryKey = 'id_prod_sesion';
     protected $table = 'plan_prod_sesion';
 
@@ -29,6 +29,6 @@ class PlanProdSesion extends Model
 
     public function unidad()
     {
-        return $this->belongsTo(PlanUnidade::class, 'id_unidad'); // Asegúrate de que el nombre del modelo sea correcto
+        return $this->belongsTo(PlanUnidade::class, 'id_unidad');
     }
 }

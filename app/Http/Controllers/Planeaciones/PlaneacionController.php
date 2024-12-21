@@ -14,11 +14,14 @@ use App\Models\Planeaciones\Planeacion;
 use App\Models\Planeaciones\PlanEncabezado;
 use App\Models\Planeaciones\PlanEstraSesion;
 use App\Models\Planeaciones\PlanEstrategia;
+use App\Models\Planeaciones\PlanEventos;
+use App\Models\Planeaciones\PlanEventosSesion;
 use App\Models\Planeaciones\PlanIndices;
 use App\Models\Planeaciones\PlanProdSesion;
 use App\Models\Planeaciones\PlanResDiagnostico;
 use App\Models\Planeaciones\PlanSecuenciaDidactica;
 use App\Models\Planeaciones\PlanSubSesion;
+use App\Models\Planeaciones\PlanSubtema;
 use App\Models\Planeaciones\PlanTemario;
 use App\Models\Planeaciones\PlanUnidade;
 use Carbon\Carbon;
@@ -46,32 +49,37 @@ class PlaneacionController extends Controller
         return redirect()->back()->with(['temas_doc' => true, "subtema" => $temas]);
     }
 
-
     protected function fechaEva(Request $request, $id_unidad, $grupo)
     {
         $unidad = PlanUnidade::findOrFail($id_unidad);
         $temario = PlanTemario::findOrFail($unidad->id_temario);
-        //dd($temario);
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
         $fechas_sesion = Planeacion::fechas_sesion($unidad->id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $fecha_evaluacion_no_disp = Planeacion::fechas_eva($unidad->id_temario, $grupo);
+
         foreach ($fecha_evaluacion_no_disp as $key => $fecha) {
             foreach ($fecha as $key => $f) {
-                $fecha_eval = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
-                $fecha_rev = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
-                $fechaa_ent = Carbon::createFromFormat('Y-m-d', $f->fecha_entrega)->format('d-m-Y');
-                $f['fecha_evaluacion'] = $fecha_eval;
-                $f['fecha_revision'] = $fecha_rev;
-                $f['fecha_entrega'] = $fechaa_ent;
+                $f['fecha_evaluacion'] = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
+                $f['fecha_revision'] = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
+                $f['fecha_entrega'] = Carbon::createFromFormat('Y-m-d', $f->fecha_entrega)->format('d-m-Y');
             }
         }
+
         foreach ($fechas_sesion as $key => $fecha) {
             foreach ($fecha as $key => $f) {
-                $fechaa = Carbon::createFromFormat('Y-m-d', $f->fecha_sesion)->format('d-m-Y');
-                $f['fecha_sesion'] = $fechaa;
+                $f['fecha_sesion'] = Carbon::createFromFormat('Y-m-d', $f->fecha_sesion)->format('d-m-Y');
             }
         }
-        return redirect()->back()->with(['fecha_eva' => true, 'id_unidad' => $id_unidad, 'grupo' => $grupo, 'fechas_disp' => $fechas_no_laborales, 'fechas_no_disp' => $fechas_sesion, 'unidad' => $unidad, "fecha_evaluacion_no_disp" => $fecha_evaluacion_no_disp]);
+
+        return redirect()->back()->with([
+            'fecha_eva' => true,
+            'id_unidad' => $id_unidad,
+            'grupo' => $grupo,
+            'fechas_disp' => $fechas_no_laborales,
+            'fechas_no_disp' => $fechas_sesion,
+            'unidad' => $unidad,
+            "fecha_evaluacion_no_disp" => $fecha_evaluacion_no_disp,
+        ]);
     }
 
     protected function EditfechaEva(Request $request, $id_unidad, $grupo)
@@ -107,11 +115,13 @@ class PlaneacionController extends Controller
         $temas = PlanTemario::temasPlaneacion($temario->id_materia, $id_unidad);
         $estrategias = PlanEstrategia::all();
         $productos = Plan_factores::with('eje')
-            ->orderBy('id_eje', 'asc') // Ordenar por el campo id_eje o por la descripción del eje
+            ->orderBy('id_eje', 'asc')
             ->get();
+        $eventos = PlanEventos::all();
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $sub_sesion = Planeacion::subtemas_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
+        $even_sesion = Planeacion::eventos_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
         $estra_sesion = Planeacion::estrategias_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
         $prod_sesion = Planeacion::productos_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
@@ -142,13 +152,18 @@ class PlaneacionController extends Controller
                 }
             }
         }
+
+
+
         $temas_doc = true;
         $subtema = $temas;
         $fecha_eva_no = $fecha_eva;
 
+        //dd($even_sesion);
 
-        return redirect()->back()->with(compact('temas_doc', "subtema", "estrategias", "productos", "fechas_no_laborales"
-            , "fechas_sesion", 'sub_sesion', 'estra_sesion', 'prod_sesion', 'fecha_eva_no'));
+
+        return redirect()->back()->with(compact('temas_doc', "subtema", "estrategias", "productos", "fechas_no_laborales", "eventos",
+            "fechas_sesion", 'sub_sesion', 'even_sesion', 'estra_sesion', 'prod_sesion', 'fecha_eva_no'));
     }
 
 
@@ -156,12 +171,12 @@ class PlaneacionController extends Controller
     {
         $v = $request->validate([
             'fecha' => 'required',
-            'subtemaSelected' => 'required',
-            'estrategiaSelected' => 'required',
-            'productoSelected' => 'required',
             'tipoDeHora' => 'required|array',
-            'id_unidad' => 'required' // Asegurarse de que id_unidad esté presente
-
+            'id_unidad' => 'nullable',
+            'subtemaSelected' => 'nullable|array',
+            'estrategiaSelected' => 'nullable|array',
+            'productoSelected' => 'nullable|array',
+            'eventoSelected' => 'nullable|array',
         ]);
 
         $request['fecha'] = Carbon::createFromFormat('d-m-Y', $request->fecha)->format('Y-m-d');
@@ -169,15 +184,11 @@ class PlaneacionController extends Controller
         $hora_prac = 0;
 
         foreach ($request->tipoDeHora as $tipo) {
-            if ($tipo == 1) {
-                $hora_teo = 1;
-            }
-            if ($tipo == 2) {
-                $hora_prac = 1;
-            }
+            if ($tipo == 1) $hora_teo = 1;
+            if ($tipo == 2) $hora_prac = 1;
         }
 
-
+        // Crear secuencia didáctica
         $idPlnSecDidact = DB::table('plan_secuencia_didacticas')->insertGetId([
             'id_encabezado' => $request->id_encabezado,
             'horas_teoria' => $hora_teo,
@@ -190,33 +201,47 @@ class PlaneacionController extends Controller
         ]);
 
         // Guardar subtemas
-        foreach ($request->subtemaSelected as $subtema) {
-            PlanSubSesion::create([
-                'id_secuencia' => $idPlnSecDidact,
-                'id_subtema' => $subtema
-            ]);
+        if ($request->subtemaSelected) {
+            foreach ($request->subtemaSelected as $subtema) {
+                PlanSubSesion::create([
+                    'id_secuencia' => $idPlnSecDidact,
+                    'id_subtema' => $subtema
+                ]);
+            }
         }
 
-        // Guardar estrategias
-        foreach ($request->estrategiaSelected as $estrategia) {
-            PlanEstraSesion::create([
-                'id_secuencia' => $idPlnSecDidact,
-                'id_estrategia' => $estrategia
-            ]);
+        if ($request->eventoSelected) {
+            foreach ($request->eventoSelected as $evento) {
+                PlanEventosSesion::create([
+                    'id_secuencia' => $idPlnSecDidact,
+                    'id_evento' => $evento
+                ]);
+            }
         }
 
-        // Guardar productos
-        foreach ($request->productoSelected as $producto) {
-            PlanProdSesion::create([
-                'id_secuencia' => $idPlnSecDidact,
-                'id_productos' => $producto,
-                'id_unidad' => $request->id_unidad // Asegúrate de incluir el id_unidad aquí
-            ]);
+        // Guardar estrategias seleccionadas si existen
+        if ($request->estrategiaSelected) {
+            foreach ($request->estrategiaSelected as $estrategia) {
+                PlanEstraSesion::create([
+                    'id_secuencia' => $idPlnSecDidact,
+                    'id_estrategia' => $estrategia
+                ]);
+            }
+        }
+
+        // Guardar productos seleccionados si existen
+        if ($request->productoSelected) {
+            foreach ($request->productoSelected as $producto) {
+                PlanProdSesion::create([
+                    'id_secuencia' => $idPlnSecDidact,
+                    'id_productos' => $producto,
+                    'id_unidad' => $request->id_unidad
+                ]);
+            }
         }
 
         return redirect()->back();
     }
-
 
     public function downloadPdf(Request $request, $id_temario, $grupo)
     {

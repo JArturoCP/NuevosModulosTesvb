@@ -17,6 +17,7 @@ use App\Models\Planeaciones\PlanProyectoPractica;
 use App\Models\Planeaciones\PlanResDiagnostico;
 use App\Models\Planeaciones\PlanSecuenciaDidactica;
 use App\Models\Planeaciones\PlanSubtema;
+use App\Models\Planeaciones\PlanEventos;
 use App\Models\Planeaciones\PlanTemario;
 use App\Models\Planeaciones\PlanUnidade;
 use App\Models\Planeaciones\PlanIndices;
@@ -138,6 +139,7 @@ class VistaDocenteController extends Controller
 
         $productos_sesion = Planeacion::productos_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
         $subtemas_sesion = Planeacion::subtemas_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
+        $eventos_sesion = Planeacion::eventos_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
         $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
 
@@ -168,7 +170,7 @@ class VistaDocenteController extends Controller
         return view('planeaciones.vista_docente.modal_planear', compact(
             'datos_materia_docente','grupoE','nombre_materia','id_materia','id_materia', 'vista_docente', 'datos_mat',
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
-            'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
+            'productos_sesion', 'subtemas_sesion', 'eventos_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario', 'grupo', 'descripcion',
             'descripciondiagnostico','estado_pdf', 'registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo'
         ));

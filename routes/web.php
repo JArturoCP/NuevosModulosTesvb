@@ -134,6 +134,7 @@ Route::group(['middleware' => ['web','auth']], function () {
 //  Route::resource('plan-producto', App\Http\Controllers\Planeaciones\PlanProductoController::class);
     Route::resource('plan-subtemas', Planeaciones\PlanSubtemaController::class);
     Route::resource('plan-estrategias', Planeaciones\PlanEstrategiaController::class);
+
     Route::post('download_pdf/{id_materia}/{grupoID}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'downloadPdf'])->name('downloadPdf');
 
     Route::post('/register-pdf', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'registerPdf'])->name('registerPdf');
@@ -152,6 +153,8 @@ Route::group(['middleware' => ['web','auth']], function () {
             return redirect()->back()->with('error', 'PDF no encontrado para esta materia y grupo');
         }
     });
+
+    Route::resource('plan-eventos-sesion', Planeaciones\PlanEventosController::class);
 
 
 
