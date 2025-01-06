@@ -546,10 +546,10 @@ class Planeacion extends Model
                 ->join('plan_temarios', 'plan_encabezado.id_temario', '=', 'plan_temarios.id_temario')
                 ->join('plan_sub_sesion', 'plan_sub_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
                 ->join('plan_subtemas', 'plan_sub_sesion.id_subtema', '=', 'plan_subtemas.id_subtema')
-                ->join('plan_estra_sesion', 'plan_estra_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
-                ->join('plan_estrategias', 'plan_estra_sesion.id_estrategia', '=', 'plan_estrategias.id_estrategia')
-                ->join('plan_prod_sesion', 'plan_prod_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
-                ->join('plan_factores', 'plan_prod_sesion.id_productos', '=', 'plan_factores.id_factor')
+                ->leftJoin('plan_estra_sesion', 'plan_estra_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+                ->leftJoin('plan_estrategias', 'plan_estra_sesion.id_estrategia', '=', 'plan_estrategias.id_estrategia')
+                ->leftJoin('plan_prod_sesion', 'plan_prod_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+                ->leftJoin('plan_factores', 'plan_prod_sesion.id_productos', '=', 'plan_factores.id_factor')
                 ->where('plan_encabezado.id_encabezado', $plan_encabezado)
                 ->where('plan_subtemas.id_unidad', $unidad->id_unidad)
                 ->get();
@@ -569,26 +569,26 @@ class Planeacion extends Model
                 ->join('plan_temarios', 'plan_encabezado.id_temario', '=', 'plan_temarios.id_temario')
                 ->join('plan_eventos_sesion', 'plan_eventos_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
                 ->join('plan_eventos', 'plan_eventos_sesion.id_evento', '=', 'plan_eventos.id_evento')
-                ->join('plan_estra_sesion', 'plan_estra_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
-                ->join('plan_estrategias', 'plan_estra_sesion.id_estrategia', '=', 'plan_estrategias.id_estrategia')
-                ->join('plan_prod_sesion', 'plan_prod_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
-                ->join('plan_factores', 'plan_prod_sesion.id_productos', '=', 'plan_factores.id_factor')
+                ->leftJoin('plan_estra_sesion', 'plan_estra_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+                ->leftJoin('plan_estrategias', 'plan_estra_sesion.id_estrategia', '=', 'plan_estrategias.id_estrategia')
+                ->leftJoin('plan_prod_sesion', 'plan_prod_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+                ->leftJoin('plan_factores', 'plan_prod_sesion.id_productos', '=', 'plan_factores.id_factor')
                 ->where('plan_encabezado.id_encabezado', $plan_encabezado)
                 ->get();
-            //dd($sesionesEventos);
 
+            // Combinar las sesiones
             $sesiones = $sesionesSubtemas->concat($sesionesEventos);
 
             // Asignar las sesiones a la unidad
             $unidad->sesiones = $sesiones;
             $unidad->fecha_evaluacion = $unidad->controlAdmin->fecha_evaluacion ?? null;
             $unidad->fecha_revision = $unidad->controlAdmin->fecha_revision ?? null;
-            //dd($unidad);
-            return $unidad;
+
             return $unidad;
         });
 
         return $unidades;
     }
+
 
 }
