@@ -439,14 +439,14 @@
                                                                     {{-- Tercera columna: Producto (solo en la primera fila del grupo) --}}
                                                                     @if ($loop->first)
                                                                         <td rowspan="{{ $totalSubtemas }}" style="word-wrap: break-word; border: 1px solid #ddd;">
-                                                                            {!! $productosUnicos->implode('<br>') ?? 'Sin Productos' !!}
+                                                                            {!! $productosUnicos->isNotEmpty() ? $productosUnicos->implode('<br>') : 'Sin Productos' !!}
                                                                         </td>
                                                                     @endif
 
-                                                                    {{-- Cuarta columna: Estrategia (solo en la primera fila del grupo) --}}
+                                                                    {{-- Columna de Estrategia --}}
                                                                     @if ($loop->first)
                                                                         <td rowspan="{{ $totalSubtemas }}" style="word-wrap: break-word; border: 1px solid #ddd;">
-                                                                            {!! $estrategiasUnicas->implode('<br>') ?? 'Sin Estrategia' !!}
+                                                                            {!! $estrategiasUnicas->isNotEmpty() ? $estrategiasUnicas->implode('<br>') : 'Sin Estrategia' !!}
                                                                         </td>
                                                                     @endif
 
