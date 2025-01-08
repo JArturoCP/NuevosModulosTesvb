@@ -50,43 +50,45 @@
                                                         <td style="text-align: center;">
                                                             <!-- Contenedor de botones -->
                                                             <div class="btn-group" role="group" aria-label="Botones de acción" style="display: flex; justify-content: center; gap: 15px;">
-                                                                <!-- Botón de ver PDF -->
 
-                                                                <a class="btn btn-primary btn-sm" type="button" data-toggle="tooltip" title="Gestionar Planeación de {{ $mat->materia }}"
-                                                                   href="{{ url('ver_pdf', [$mat->id_materia, $mat->grupo]) }}" style="border-radius: 8px; padding: 8px 16px;">
-                                                                    <i class="fas fa-external-link-alt"></i> Ver PDF
-                                                                </a>
+                                                                <!-- Botón de Ver PDF (Visible si el estado es 1) -->
+                                                                @if($mat->id_estado == 1)
+                                                                    <a class="btn btn-primary btn-sm" type="button" data-toggle="tooltip" title="Gestionar Planeación de {{ $mat->materia }}"
+                                                                       href="{{ url('ver_pdf', [$mat->id_materia, $mat->grupo]) }}" style="border-radius: 8px; padding: 8px 16px;">
+                                                                        <i class="fas fa-external-link-alt"></i> Ver PDF
+                                                                    </a>
+                                                                @endif
 
+                                                                <!-- Botón de Aceptar (Visible si el estado es 1) -->
+                                                                @if($mat->id_estado == 1)
+                                                                    <form action="{{ url('actualizar_estado', [$mat->id_materia, $mat->grupo, 2]) }}" method="POST" style="display: inline;">
+                                                                        @csrf
+                                                                        <button type="submit" class="btn btn-success btn-sm" data-toggle="tooltip"
+                                                                                title="Aceptar Planeación de {{ $mat->materia }}" style="border-radius: 8px; padding: 8px 16px;">
+                                                                            <i class="fas fa-check"></i> Aceptar
+                                                                        </button>
+                                                                    </form>
+                                                                @endif
 
-                                                                <!-- Botón de Aceptar -->
-                                                                <form action="{{ url('actualizar_estado', [$mat->id_materia, $mat->grupo, 2]) }}" method="POST" style="display: inline;">
-                                                                    @csrf
-                                                                    <button type="submit" class="btn btn-success btn-sm" data-toggle="tooltip"
-                                                                            title="Aceptar Planeación de {{ $mat->materia }}" style="border-radius: 8px; padding: 8px 16px;">
-                                                                        <i class="fas fa-check"></i> Aceptar
-                                                                    </button>
-                                                                </form>
+                                                                <!-- Botón de Correcciones (Visible si el estado es 1) -->
+                                                                @if($mat->id_estado == 1)
+                                                                    <a class="btn btn-warning btn-sm" type="button" data-toggle="modal" title="Correcciones en Planeación de {{ $mat->materia }}"
+                                                                       href="javascript:void(0);" data-target="#modalCorrecciones{{ $mat->id_materia }}-{{ $mat->grupo }}" style="border-radius: 8px; padding: 8px 16px;">
+                                                                        <i class="fas fa-pencil-alt"></i> Correcciones
+                                                                    </a>
+                                                                @endif
 
-
-
-                                                                <!-- Botón de Correcciones -->
-                                                                <a class="btn btn-warning btn-sm" type="button" data-toggle="modal" title="Correcciones en Planeación de {{ $mat->materia }}"
-                                                                   href="javascript:void(0);" data-target="#modalCorrecciones{{ $mat->id_materia }}-{{ $mat->grupo }}" style="border-radius: 8px; padding: 8px 16px;">
-                                                                    <i class="fas fa-pencil-alt"></i> Correcciones
-                                                                </a>
-
-
-                                                                <!-- Botón de Ver Comentarios -->
-                                                                <a class="btn btn-info btn-sm" type="button" data-toggle="modal" title="Ver Comentarios de {{ $mat->materia }}"
-                                                                   href="javascript:void(0);" data-target="#modalComentarios{{ $mat->id_materia }}-{{ $mat->grupo }}"
-                                                                   onclick="loadComentarios({{ $mat->id_materia }}, {{ $mat->grupo }})" style="border-radius: 8px; padding: 8px 16px;">
-                                                                    <i class="fas fa-comments"></i> Ver Comentarios
-                                                                </a>
+                                                                <!-- Botón de Ver Comentarios (Visible si el estado es 3) -->
+                                                                @if($mat->id_estado == 3)
+                                                                    <a class="btn btn-info btn-sm" type="button" data-toggle="modal" title="Ver Comentarios de {{ $mat->materia }}"
+                                                                       href="javascript:void(0);" data-target="#modalComentarios{{ $mat->id_materia }}-{{ $mat->grupo }}"
+                                                                       onclick="loadComentarios({{ $mat->id_materia }}, {{ $mat->grupo }})" style="border-radius: 8px; padding: 8px 16px;">
+                                                                        <i class="fas fa-comments"></i> Ver Comentarios
+                                                                    </a>
+                                                                @endif
 
                                                             </div>
                                                         </td>
-
-
                                                     </tr>
                                                 @endforeach
                                                 </tbody>

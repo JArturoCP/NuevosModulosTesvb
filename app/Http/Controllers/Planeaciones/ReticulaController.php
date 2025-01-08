@@ -46,24 +46,20 @@ class ReticulaController extends Controller
 
     protected function getMateriasG(Request $request, $id_reticula)
     {
+        // Obtener las materias agrupadas
         $materias = PlanEncabezado::materias_reticula($id_reticula);
 
-        foreach ($materias as $materia) {
-            foreach ($materia as $mat) {
-                $id_materia = $mat->id_materia;
-                $grupo = $mat->id_grupo;
-                $pdf = Pdf::where('id_materia', $id_materia)
-                    ->where('id_grupo', $grupo)
-                    ->first();
-            }
-            $estado_pdf = $pdf ? $pdf->id_estado : null;
-        }
+// Filtrar las materias donde 'id_estado' sea igual a 1
+        $materiasConEstado = $materias->map(function ($grupo) {
+            return $grupo->filter(function ($materia) {
+                return $materia->id_estado === 1;
+            });
+        })->filter(function ($grupo) {
+            return $grupo->isNotEmpty();
+        });
 
 
-
-        //$materias = $materias->groupBy('descripcion');
-
-        return view("planeaciones.reticulas.materiasgrupo", compact("materias","estado_pdf"));
+        return view("planeaciones.reticulas.materiasgrupo", compact("materias", "materiasConEstado"));
     }
 
 

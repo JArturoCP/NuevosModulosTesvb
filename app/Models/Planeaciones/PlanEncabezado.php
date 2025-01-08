@@ -67,25 +67,30 @@ class PlanEncabezado extends Model
             ->join("gnral_semestres", "gnral_materias.id_semestre", "gnral_semestres.id_semestre")
             ->join("plan_temarios", "gnral_materias.id_materia", "plan_temarios.id_materia")
             ->join("plan_encabezado", "plan_temarios.id_temario", "plan_encabezado.id_temario")
+            ->leftJoin("pdfs", "gnral_materias.id_materia", "pdfs.id_materia") // Relación con la tabla 'pdfs'
+            ->leftJoin("plan_estados", "pdfs.id_estado", "plan_estados.id_estado") // Relación con la tabla 'plan_estados'
             ->where("gnral_reticulas.id_reticula", $id_reticula)
             ->select(
                 "gnral_semestres.id_semestre",
                 "gnral_semestres.descripcion as semestre",
                 "gnral_materias.id_materia",
                 "gnral_materias.nombre as materia",
-                "plan_encabezado.grupo"
+                "plan_encabezado.grupo",
+                "pdfs.id_estado", // Incluimos el id_estado
+                "plan_estados.nombre_estado" // Incluimos el nombre del estado
             )
             ->distinct() // Esto asegura que no haya duplicados
             ->orderBy("gnral_semestres.id_semestre", "asc")
             ->get();
 
-        // Agrupar por 'grupo'
+// Agrupar por 'grupo'
         $datosAgrupados = $datos->groupBy('grupo');
 
-        // Ordenar las claves del grupo de manera numérica
+// Ordenar las claves del grupo de manera numérica
         $datosAgrupados = $datosAgrupados->sortKeys();
 
         return $datosAgrupados;
+
     }
 
 
