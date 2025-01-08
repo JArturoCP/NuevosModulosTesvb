@@ -77,7 +77,8 @@ class PlanEncabezado extends Model
                 "gnral_materias.nombre as materia",
                 "plan_encabezado.grupo",
                 "pdfs.id_estado", // Incluimos el id_estado
-                "plan_estados.nombre_estado" // Incluimos el nombre del estado
+                "plan_estados.nombre_estado",// Incluimos el nombre del estado
+                "pdfs.comentario"
             )
             ->distinct() // Esto asegura que no haya duplicados
             ->orderBy("gnral_semestres.id_semestre", "asc")
