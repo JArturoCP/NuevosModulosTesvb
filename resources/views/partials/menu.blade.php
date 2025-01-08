@@ -82,6 +82,7 @@
                     <a class="collapse-item text-center" href="{{ route('carreras.materias', ['id_periodo' => session('id_periodo', 0)]) }}">Revisión de planeaciones</a>
                 </div>
                 @endcan
+                @can('Planeacion Ver reticulasjefe')
                 @if(session('id_carrera'))
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item text-center" href="{{ route('reticulas.materiasxreticula', ['id_carrera' => session('id_carrera')]) }}">
@@ -89,6 +90,7 @@
                         </a>
                     </div>
                 @endif
+                    @endcan
 
 
 
