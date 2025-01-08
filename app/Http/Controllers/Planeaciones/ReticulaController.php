@@ -48,10 +48,22 @@ class ReticulaController extends Controller
     {
         $materias = PlanEncabezado::materias_reticula($id_reticula);
 
+        foreach ($materias as $materia) {
+            foreach ($materia as $mat) {
+                $id_materia = $mat->id_materia;
+                $grupo = $mat->id_grupo;
+                $pdf = Pdf::where('id_materia', $id_materia)
+                    ->where('id_grupo', $grupo)
+                    ->first();
+            }
+            $estado_pdf = $pdf ? $pdf->id_estado : null;
+        }
+
+
 
         //$materias = $materias->groupBy('descripcion');
 
-        return view("planeaciones.reticulas.materiasgrupo", compact("materias"));
+        return view("planeaciones.reticulas.materiasgrupo", compact("materias","estado_pdf"));
     }
 
 
