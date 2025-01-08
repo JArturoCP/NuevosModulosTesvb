@@ -574,6 +574,7 @@ class Planeacion extends Model
                 ->leftJoin('plan_prod_sesion', 'plan_prod_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
                 ->leftJoin('plan_factores', 'plan_prod_sesion.id_productos', '=', 'plan_factores.id_factor')
                 ->where('plan_encabezado.id_encabezado', $plan_encabezado)
+                ->where('plan_eventos_sesion.id_unidad', $unidad->id_unidad)
                 ->get();
 
             // Combinar las sesiones

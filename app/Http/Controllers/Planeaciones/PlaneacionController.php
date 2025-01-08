@@ -214,7 +214,8 @@ class PlaneacionController extends Controller
             foreach ($request->eventoSelected as $evento) {
                 PlanEventosSesion::create([
                     'id_secuencia' => $idPlnSecDidact,
-                    'id_evento' => $evento
+                    'id_evento' => $evento,
+                    'id_unidad' => $request->id_unidad
                 ]);
             }
         }
