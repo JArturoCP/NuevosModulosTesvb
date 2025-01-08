@@ -78,7 +78,6 @@
                                                                     <i class="fas fa-pencil-alt"></i> Correcciones
                                                                 </a>
                                                                 @endif
-@dd($estado_pdf)
                                                                 @if($estado_pdf == 3)
                                                                 <!-- Botón de Ver Comentarios -->
                                                                 <a class="btn btn-info btn-sm" type="button" data-toggle="modal" title="Ver Comentarios de {{ $mat->materia }}"
