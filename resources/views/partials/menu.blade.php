@@ -71,12 +71,18 @@
                         <a class="collapse-item" style="text-align: center" href="{{url('vista_docentes')}}">Planear</a>
                     </div>
                 @endcan
+
+                @can('Planeacion Ver ReticulasAdmin')
                 <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" style="text-align: center" href="{{ route('reticulas.indexAdmin') }}">Retículas admin</a>
+                    <a class="collapse-item" style="text-align: center" href="{{ route('reticulas.indexAdmin') }}">Revisión Retículas</a>
                 </div>
+                @endcan
+                @can('Planeacion Ver PlaneacionesAdmin')
                 <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item text-center" href="{{ route('carreras.materias', ['id_periodo' => session('id_periodo', 0)]) }}">Carreras y Materias</a>
+                    <a class="collapse-item text-center" href="{{ route('carreras.materias', ['id_periodo' => session('id_periodo', 0)]) }}">Revisión de planeaciones</a>
                 </div>
+                @endcan
+                @can('Planeacion Ver reticulasjefe')
                 @if(session('id_carrera'))
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item text-center" href="{{ route('reticulas.materiasxreticula', ['id_carrera' => session('id_carrera')]) }}">
@@ -84,6 +90,7 @@
                         </a>
                     </div>
                 @endif
+                    @endcan
 
 
 
