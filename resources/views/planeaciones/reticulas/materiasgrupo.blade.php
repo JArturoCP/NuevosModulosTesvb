@@ -53,11 +53,16 @@
 
                                                                 <!-- Botón de Ver PDF (Visible si el estado es 1) -->
                                                                 @if($mat->id_estado == 1)
-                                                                    <a class="btn btn-primary btn-sm" type="button" data-toggle="tooltip" title="Gestionar Planeación de {{ $mat->materia }}"
+                                                                    @php
+                                                                        $colorButton = !empty($mat->comentario) ? 'btn-danger' : 'btn-primary'; // Cambiar color a rojo si tiene comentario
+                                                                    @endphp
+
+                                                                    <a class="btn {{ $colorButton }} btn-sm" type="button" data-toggle="tooltip" title="Gestionar Planeación de {{ $mat->materia }}"
                                                                        href="{{ url('ver_pdf', [$mat->id_materia, $mat->grupo]) }}" style="border-radius: 8px; padding: 8px 16px;">
                                                                         <i class="fas fa-external-link-alt"></i> Ver PDF
                                                                     </a>
                                                                 @endif
+
 
                                                                 <!-- Botón de Aceptar (Visible si el estado es 1) -->
                                                                 @if($mat->id_estado == 1)

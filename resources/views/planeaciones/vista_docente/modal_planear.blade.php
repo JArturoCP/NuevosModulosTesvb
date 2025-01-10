@@ -748,6 +748,8 @@
                                         </form>
                                     @endif
 
+
+
                                     @if($estado_pdf == 2)
                                         <a type="button" data-toggle="tooltip" title="Gestionar Planeación de {{ $nombre_materia }}" href="{{ url('ver_pdf', [$id_materia, $grupoE]) }}" class="btn btn-warning btn-icon-split" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
                                             <i class="fas fa-print"></i>

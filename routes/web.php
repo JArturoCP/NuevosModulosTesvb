@@ -139,6 +139,8 @@ Route::group(['middleware' => ['web','auth']], function () {
 
     Route::post('/register-pdf', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'registerPdf'])->name('registerPdf');
     Route::post('download_pdf/{id_materia}/{grupoID}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'downloadPdf'])->name('enviarpdf');
+    Route::post('/reenviar-pdf/{id_materia}/{grupoID}/{id_estado}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'reenviarPdf'])->name('reenviarpdf');
+    Route::post('/reenviar-pdf/{id_materia}/{grupoID}/{id_estado}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'reenviarPdf'])->name('reenviarpdf');
     Route::get('reticulas/materiasxreticula/{id_carrera}', [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'indexaprobar'])->name('reticulas.materiasxreticula');
 
 
