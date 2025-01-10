@@ -265,6 +265,7 @@ class PlaneacionController extends Controller
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $productos_sesion = Planeacion::productos_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $subtemas_sesion = Planeacion::subtemas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
+        $eventos_sesion = Planeacion:: eventos_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
         $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
@@ -547,44 +548,50 @@ class PlaneacionController extends Controller
             $pdf->SetXY($pdf->GetX() - 277, $pdf->GetY() - 15);
             $pdf->Cell(30, 15, utf8_decode("Fecha:"), 1, 0, 'C', true);
             $pdf->SetXY($pdf->GetX() - 297, $pdf->GetY());
-            $pdf->Cell(80, 15, utf8_decode("Subtema y/o práctica:"), 1, 0, 'C', true);
+            $pdf->Cell(80, 15, utf8_decode("Subtema/Evento y/o práctica:"), 1, 0, 'C', true);
             $pdf->SetXY($pdf->GetX() - 297, $pdf->GetY());
             $pdf->Cell(147, 15, utf8_decode("Estrategia(s) de instrucción:"), 1, 0, 'C', true);
             $pdf->Ln();
             $contador = 1;
-            $fechas_subtemas = [];
+            $fechas_subtemas_eventos = [];
+
             foreach ($unidade->sesiones as $sesion) {
                 $fecha = $sesion->fecha_sesion;
-                if (!isset($fechas_subtemas[$fecha])) {
-                    $fechas_subtemas[$fecha] = [
-                        'subtemas' => [],
+                if (!isset($fechas_subtemas_eventos[$fecha])) {
+                    $fechas_subtemas_eventos[$fecha] = [
+                        'subtemas_eventos' => [],
                         'estrategias' => [],
                         'contador' => $contador
                     ];
                     $contador++;
                 }
-                if (!in_array($sesion->subtema_descripcion, $fechas_subtemas[$fecha]['subtemas'])) {
-                    $fechas_subtemas[$fecha]['subtemas'][] = $sesion->subtema_descripcion;
+                // Combinar subtema y evento en la misma estructura
+                $descripcion = $sesion->subtema_descripcion ?? $sesion->evento_descripcion ?? 'Sin descripción';
+                if (!in_array($descripcion, $fechas_subtemas_eventos[$fecha]['subtemas_eventos'])) {
+                    $fechas_subtemas_eventos[$fecha]['subtemas_eventos'][] = $descripcion;
                 }
-                if (!in_array($sesion->estrategias, $fechas_subtemas[$fecha]['estrategias'])) {
-                    $fechas_subtemas[$fecha]['estrategias'][] = $sesion->estrategias;
+                if (!in_array($sesion->estrategias, $fechas_subtemas_eventos[$fecha]['estrategias'])) {
+                    $fechas_subtemas_eventos[$fecha]['estrategias'][] = $sesion->estrategias;
                 }
             }
-            foreach ($fechas_subtemas as $fecha => $data) {
-                $subtemas_concat = implode("\n", $data['subtemas']);
+
+            foreach ($fechas_subtemas_eventos as $fecha => $data) {
+                $subtemas_eventos_concat = implode("\n", $data['subtemas_eventos']);
                 $estrategiasRN = implode("\n", $data['estrategias']);
-                //$estrategias_concat  = utf8_decode(str_replace("\r\n", ' ', $estrategiasRN));
                 $estrategias_concat = str_replace("\r\n", ' ', $estrategiasRN);
 
-                $subtema_altura = getCellHeight($pdf, 65, utf8_decode($subtemas_concat));
-                $altura_fila = max($subtema_altura, 5);
+                // Ajustar la altura de las celdas según el contenido
+                $subtema_evento_altura = getCellHeight($pdf, 65, utf8_decode($subtemas_eventos_concat));
+                $altura_fila = max($subtema_evento_altura, 5);
+
                 $pdf->Cell(20, $altura_fila, $data['contador'], 1, 0, 'C');
                 $pdf->Cell(30, $altura_fila, utf8_decode($fecha), 1, 0, 'C');
                 $pdf->SetFont('Arial', 'B', 10);
-                $pdf->MultiCell(80, 10, utf8_decode($subtemas_concat), 1, 'L');
+                $pdf->MultiCell(80, 10, utf8_decode($subtemas_eventos_concat), 1, 'L');
                 $pdf->SetXY($pdf->GetX() + 130, $pdf->GetY() - $altura_fila);
                 $pdf->MultiCell(147, $altura_fila, utf8_decode($estrategias_concat), 1, 'C');
             }
+
             if (!empty($unidade->fecha_evaluacion)) {
                 $texto = "Examen\nEvaluación de actividades\nEntrega de Evidencias";
                 $lineas = explode("\n", $texto);
@@ -598,6 +605,7 @@ class PlaneacionController extends Controller
                 $pdf->MultiCell(227, $altura_celda / $num_lineas, utf8_decode($texto), 1, 'C');
                 $contador++;
             }
+
 
         }
 
