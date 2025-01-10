@@ -74,7 +74,7 @@
 
                 @can('Planeacion Ver ReticulasAdmin')
                 <div class="bg-white py-2 collapse-inner rounded">
-                    <a class="collapse-item" style="text-align: center" href="{{ route('reticulas.indexAdmin') }}">Revisión Retículas</a>
+                    <a class="collapse-item" style="text-align: center" href="{{ route('reticulas.indexAdmin') }}">Revisión Temarios</a>
                 </div>
                 @endcan
                 @can('Planeacion Ver PlaneacionesAdmin')
@@ -86,7 +86,7 @@
                 @if(session('id_carrera'))
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item text-center" href="{{ route('reticulas.materiasxreticula', ['id_carrera' => session('id_carrera')]) }}">
-                            Ver Materias por Retícula
+                            Ver Planeaciones
                         </a>
                     </div>
                 @endif
