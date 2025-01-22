@@ -107,7 +107,6 @@ class LoginController extends Controller
         if ($periodo) {
             return $periodo->id_periodo;
         } else {
-            // Aquí puedes agregar un mensaje con toast para indicar que no hay un periodo activo
             session()->flash('toast', 'No hay un periodo activo actualmente.');
             return null;
         }

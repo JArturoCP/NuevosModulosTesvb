@@ -335,15 +335,18 @@
                                                     <div>
                                                         <table class="table">
                                                             <thead>
-                                                            <tr>
-                                                                <th>
-                                                                    Hrs Teóricas: {{ $horas_por_unidad[$unidad->id_unidad]['total_teoria'] ?? 0}}
-                                                                </th>
-                                                                <th>
-                                                                    Hrs Prácticas: {{ $horas_por_unidad[$unidad->id_unidad]['total_practica'] ?? 0}}
-                                                                </th>
-
-                                                            </tr>
+                                                            @foreach($horasPorUnidad as $un)
+                                                                @if($un['id_unidad'] == $unidad->id_unidad)
+                                                                    <tr>
+                                                                        <th>
+                                                                            Hrs Teóricas: {{ $un['total_teoria'] ?? 0 }}
+                                                                        </th>
+                                                                        <th>
+                                                                            Hrs Prácticas: {{ $un['total_practica'] ?? 0 }}
+                                                                        </th>
+                                                                    </tr>
+                                                                @endif
+                                                            @endforeach
                                                             <tr>
                                                                 <th style="text-align: right;">
                                                                     <a type="button" data-toggle="tooltip"

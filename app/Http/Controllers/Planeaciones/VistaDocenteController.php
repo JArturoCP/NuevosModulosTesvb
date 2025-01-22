@@ -125,6 +125,33 @@ class VistaDocenteController extends Controller
             ];
         }
 
+
+        $horasPorUnidad = PlanSecuenciaDidactica::query()
+            ->join('plan_encabezado as pe', 'plan_secuencia_didacticas.id_encabezado', '=', 'pe.id_encabezado')
+            ->join('plan_temarios as pt', 'pe.id_temario', '=', 'pt.id_temario')
+            ->join('gnral_materias as gm', 'pt.id_materia', '=', 'gm.id_materia')
+            ->leftJoin('plan_unidades as pu', 'plan_secuencia_didacticas.id_unidad', '=', 'pu.id_unidad')
+            ->selectRaw('
+        pu.id_unidad,
+        gm.nombre AS materia,
+        pu.nombre AS unidad,
+        SUM(plan_secuencia_didacticas.horas_teoria) AS total_teoria,
+        SUM(plan_secuencia_didacticas.horas_practica) AS total_practica
+    ')
+            ->groupBy('gm.id_materia', 'pu.id_unidad', 'gm.nombre', 'pu.nombre')
+            ->orderBy('gm.nombre')
+            ->orderBy('pu.numero')
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'id_unidad' => $item->id_unidad,
+                    'materia' => $item->materia,
+                    'unidad' => $item->unidad,
+                    'total_teoria' => $item->total_teoria,
+                    'total_practica' => $item->total_practica,
+                ];
+            });
+
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'), session('id_docente'), $grupo);
         $fechas_para_planear = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
@@ -172,7 +199,7 @@ class VistaDocenteController extends Controller
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'eventos_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario', 'grupo', 'descripcion',
-            'descripciondiagnostico','estado_pdf', 'registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo'
+            'descripciondiagnostico','estado_pdf', 'horasPorUnidad','registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo'
         ));
     }
 

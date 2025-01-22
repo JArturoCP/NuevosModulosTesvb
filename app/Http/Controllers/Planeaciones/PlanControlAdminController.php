@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Planeaciones;
 
 use App\Http\Controllers\Controller;
+use App\Models\CalPeriodosCalifica;
 use App\Models\Planeaciones\PlanControlAdmin;
 use App\Models\Planeaciones\Planeacion;
 use App\Models\Planeaciones\PlanUnidade;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class PlanControlAdminController extends Controller
 {
@@ -50,6 +52,48 @@ class PlanControlAdminController extends Controller
             'fecha_revision' => $fecha_rev,
             'fecha_entrega' =>$fecha_entrega,
         ]);
+
+        $unidadId = $request->id_unidad; // Aquí el id_unidad que deseas consultar
+
+
+        // Realizamos la consulta
+        $resultados = PlanUnidade::join('plan_temarios as t', 'plan_unidades.id_temario', '=', 't.id_temario')
+            ->join('gnral_materias as m', 't.id_materia', '=', 'm.id_materia')
+            ->join('plan_encabezado as e', 't.id_temario', '=', 'e.id_temario')
+            ->join('cal_unidades as cu', 'plan_unidades.numero', '=', 'cu.id_unidad') // Relación con cal_unidades
+            ->where('plan_unidades.id_unidad', $request->id_unidad)
+            ->select('plan_unidades.nombre', 'm.id_materia', 't.id_materia', 'e.id_periodo', 'e.grupo', 'cu.id_unidad as cal_unidad_id')
+            ->groupBy('plan_unidades.nombre', 'm.id_materia', 't.id_materia', 'e.id_periodo', 'e.grupo', 'cu.id_unidad')
+            ->get();
+
+        foreach ($resultados as $resultado) {
+            $ultimoDigitoGrupo = substr($resultado->grupo, -1);
+
+            // Verificar si el registro ya existe
+            $calPeriodosCalifica = CalPeriodosCalifica::where('id_unidad', $resultado->cal_unidad_id)
+                ->where('id_periodos', $resultado->id_periodo)
+                ->where('id_materia', $resultado->id_materia)
+                ->where('id_grupo', $ultimoDigitoGrupo)
+                ->first();
+
+            if ($calPeriodosCalifica) {
+                $calPeriodosCalifica->update([
+                    'fecha' => $fecha_entrega,
+                ]);
+            } else {
+
+                CalPeriodosCalifica::create([
+                    'fecha' => $fecha_entrega,
+                    'id_unidad' => $resultado->cal_unidad_id,
+                    'id_periodos' => $resultado->id_periodo,
+                    'id_materia' => $resultado->id_materia,
+                    'id_grupo' => $ultimoDigitoGrupo,
+                    'evaluada' => 0,
+                    'acciones_preventivas' => null,
+                ]);
+            }
+        }
+
         return redirect()->back();
     }
 
@@ -121,16 +165,62 @@ class PlanControlAdminController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, PlanControlAdmin $ControlAdmin)//data building
+    public function update(Request $request, PlanControlAdmin $ControlAdmin)
     {
-        //dd($ControlAdmin);
-        $request['fecha_evaluacion'] = Carbon::createFromFormat('d-m-Y', $request->fecha_eva)->format('Y-m-d');
-        $request['fecha_revision'] = Carbon::createFromFormat('d-m-Y', $request->fecha_rev)->format('Y-m-d');
-        $request['fecha_entrega'] = Carbon::createFromFormat('d-m-Y', $request->fecha_entrega)->format('Y-m-d');
-        //dd($request->all());
-        $ControlAdmin->update($request->all());
+        // Formateamos las fechas de entrada
+        $fecha_eva = Carbon::createFromFormat('d-m-Y', $request->fecha_eva)->format('Y-m-d');
+        $fecha_rev = Carbon::createFromFormat('d-m-Y', $request->fecha_rev)->format('Y-m-d');
+        $fecha_entrega = Carbon::createFromFormat('d-m-Y', $request->fecha_entrega)->format('Y-m-d');
+
+        // Actualizamos la fecha en la tabla plan_control_admins
+        $ControlAdmin->update([
+            'fecha_evaluacion' => $fecha_eva,
+            'fecha_revision' => $fecha_rev,
+            'fecha_entrega' => $fecha_entrega, // Actualizamos la fecha de entrega
+        ]);
+
+        // Realizamos la consulta para obtener los resultados
+        $resultados = PlanUnidade::join('plan_temarios as t', 'plan_unidades.id_temario', '=', 't.id_temario')
+            ->join('gnral_materias as m', 't.id_materia', '=', 'm.id_materia')
+            ->join('plan_encabezado as e', 't.id_temario', '=', 'e.id_temario')
+            ->join('cal_unidades as cu', 'plan_unidades.numero', '=', 'cu.id_unidad')
+            ->where('plan_unidades.id_unidad', $ControlAdmin->id_unidad)
+            ->select('plan_unidades.nombre', 'm.id_materia', 't.id_materia', 'e.id_periodo', 'e.grupo', 'cu.id_unidad as cal_unidad_id')
+            ->groupBy('plan_unidades.nombre', 'm.id_materia', 't.id_materia', 'e.id_periodo', 'e.grupo', 'cu.id_unidad')
+            ->get();
+
+        foreach ($resultados as $resultado) {
+            $ultimoDigitoGrupo = substr($resultado->grupo, -1);
+
+            // Buscar si ya existe un registro en cal_periodos_califica
+            $calPeriodosCalifica = CalPeriodosCalifica::where('id_unidad', $resultado->cal_unidad_id)
+                ->where('id_periodos', $resultado->id_periodo)
+                ->where('id_materia', $resultado->id_materia)
+                ->where('id_grupo', $ultimoDigitoGrupo)
+                ->first();
+
+            if ($calPeriodosCalifica) {
+                // Si el registro existe, solo actualizamos la fecha
+                $calPeriodosCalifica->update([
+                    'fecha' => $fecha_entrega, // Actualizamos la fecha
+                ]);
+            } else {
+                // Si no existe, creamos un nuevo registro
+                CalPeriodosCalifica::create([
+                    'fecha' => $fecha_entrega,
+                    'id_unidad' => $resultado->cal_unidad_id,
+                    'id_periodos' => $resultado->id_periodo,
+                    'id_materia' => $resultado->id_materia,
+                    'id_grupo' => $ultimoDigitoGrupo,
+                    'evaluada' => 0,
+                    'acciones_preventivas' => null,
+                ]);
+            }
+        }
+
         return redirect()->back();
     }
+
 
     /**
      * Remove the specified resource from storage.
