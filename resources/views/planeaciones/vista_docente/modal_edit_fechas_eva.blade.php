@@ -10,6 +10,7 @@
         $fechas_semestre = array();
         $fechas_no_disp = array();
         $array = array();
+        $unidad_anterior = session()->get("unidad_anterior");
 
         foreach ($fechas_dispo as  $value) {
             array_push($fechas_semestre, $value);
@@ -53,6 +54,9 @@
                                 <td>Fecha de Evaluación</td>
                                 <td>Fecha de Revisión de la Evaluación</td>
                                 <td>Fecha de Entrega a Servicios Escolares</td>
+                                @if($unidad->numero > 1)
+                                    <th>Acciones</th>
+                                @endif
                             </tr>
                             <tr>
                                 <td>{{ $unidad->numero }}.- {{ $unidad->nombre }}</td>
@@ -80,6 +84,11 @@
                                         @endforeach
                                     </select>
                                 </td>
+                                @if($unidad->numero > 1)
+                                    <td>
+                                        <button id="btnfechasanteriores" type="button" class="btn btn-secondary" onclick="llenarFechasAnteriores()">Usar Fechas de Unidad Pasada</button>
+                                    </td>
+                                @endif
                             </tr>
                         </table>
                     </div>
@@ -125,10 +134,57 @@
             select2.value = select1.options[index].value;
             select3.value = select1.options[index].value;
         }
-
-
-
     }
+
+    @if(isset($unidad_anterior))
+    function llenarFechasAnteriores() {
+        const fechasUnidadPasada = @json($unidad_anterior);
+
+        const nuevaOpcion = document.createElement("option");
+        const nuevaOpcion2 = document.createElement("option");
+        const nuevaOpcion3 = document.createElement("option");
+
+        //fecha_eva
+        nuevaOpcion.value = fechasUnidadPasada.fecha_evaluacion; // Establecer el valor
+        nuevaOpcion.textContent = fechasUnidadPasada.fecha_evaluacion; // Establecer el texto visible
+        const select = document.getElementById('fechaEva');
+        select.appendChild(nuevaOpcion);
+        select.value = nuevaOpcion.value;
+        select.disabled = true;
+
+        //fecha_rev
+        nuevaOpcion2.value = fechasUnidadPasada.fecha_revision; // Establecer el valor
+        nuevaOpcion2.textContent = fechasUnidadPasada.fecha_revision; // Establecer el texto visible
+        const select2 = document.getElementById('fechaRev');
+        select2.appendChild(nuevaOpcion2);
+        select2.value = nuevaOpcion2.value;
+
+        //fecha_entrega
+        nuevaOpcion3.value = fechasUnidadPasada.fecha_entrega; // Establecer el valor
+        nuevaOpcion3.textContent = fechasUnidadPasada.fecha_entrega; // Establecer el texto visible
+        const select3 = document.getElementById('fechaEnt');
+        select3.appendChild(nuevaOpcion3);
+        select3.value = nuevaOpcion3.value;
+
+        const boton = document.getElementById('btnfechasanteriores');
+        boton.innerHTML = 'Cancelar';
+        boton.setAttribute('onclick', 'cancelarFechas()');
+    }
+
+    function cancelarFechas() {
+        const select = document.getElementById('fechaEva');
+        const select2 = document.getElementById('fechaRev');
+        const select3 = document.getElementById('fechaEnt');
+        select.removeChild(select.lastChild);
+        select2.removeChild(select2.lastChild);
+        select3.removeChild(select3.lastChild);
+        select.disabled = false;
+        const boton = document.getElementById('btnfechasanteriores');
+        boton.innerHTML = 'Usar Fechas de Unidad Pasada';
+        boton.setAttribute('onclick', 'llenarFechasAnteriores()');
+    }
+
+    @endif
 
     function fechasIgual() {
         var f1 = document.getElementById('fechaEva').selectedIndex;
