@@ -84,7 +84,7 @@
                                 </td>
                                 @if($unidad->numero )
                                     <td>
-                                        <button id="btnfechasanteriores" type="button" class="btn btn-secondary" onclick="llenarFechasAnteriores()">Usar Fechas de Unidad Pasada</button>
+                                        <button id="btnfechasanteriores" type="button" class="btn btn-secondary" onclick="llenarFechasAnteriores()">Usar Fechas de Unidad Siguiente</button>
                                     </td>
                                 @endif
                             </tr>
@@ -184,10 +184,6 @@
         const f1 = document.getElementById('fechaEva').value;
         const f2 = document.getElementById('fechaRev').value;
         const f3 = document.getElementById('fechaEnt').value;
-
-        if (f1 === f2 || f2 === f3 || f1 === f3) {
-            alert('Se usaron las mismas fechas de la siguiente unidad');
-        }
     }
 
     document.addEventListener('DOMContentLoaded', function () {

@@ -433,6 +433,7 @@ class Planeacion extends Model
                 "plan_unidades.numero",
                 "plan_unidades.nombre",
                 "plan_control_admins.id_unidad",
+                "plan_control_admins.grupo",
                 "plan_control_admins.fecha_evaluacion",
                 "plan_control_admins.fecha_revision",
                 "plan_control_admins.fecha_entrega")

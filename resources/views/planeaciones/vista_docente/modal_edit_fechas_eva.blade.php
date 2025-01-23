@@ -183,7 +183,7 @@
         var f2 = document.getElementById('fechaRev').selectedIndex;
         var f3 = document.getElementById('fechaEnt').selectedIndex;
         if (f1 === f2 || f2 === f3 || f1 === f3) {
-            alert('Se usaron las mismas fechas de la siguiente unidad');
+
         } else {
             if (this.form.checkValidity()) {
                 document.getElementById('form').submit();

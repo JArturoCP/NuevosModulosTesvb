@@ -57,7 +57,6 @@ class PlanControlAdminController extends Controller
         ]);
 
         $unidadId = $request->id_unidad;
-
         $resultados = PlanUnidade::join('plan_temarios as t', 'plan_unidades.id_temario', '=', 't.id_temario')
             ->join('gnral_materias as m', 't.id_materia', '=', 'm.id_materia')
             ->join('plan_encabezado as e', 't.id_temario', '=', 'e.id_temario')
