@@ -144,7 +144,7 @@
         const select = document.getElementById('fechaEva');
         select.appendChild(nuevaOpcion);
         select.value = nuevaOpcion.value;
-        select.disabled = true;
+        select.parentElement.style.pointerEvents = 'none';
 
         //fecha_rev
         nuevaOpcion2.value = fechasUnidadPasada.fecha_revision; // Establecer el valor
@@ -172,7 +172,7 @@
         select.removeChild(select.lastChild);
         select2.removeChild(select2.lastChild);
         select3.removeChild(select3.lastChild);
-        select.disabled = false;
+        select.parentElement.style = '';
         const boton = document.getElementById('btnfechasanteriores');
         boton.innerHTML = 'Usar Fechas de Unidad Pasada';
         boton.setAttribute('onclick', 'llenarFechasAnteriores()');
@@ -186,7 +186,7 @@
         const f3 = document.getElementById('fechaEnt').value;
 
         if (f1 === f2 || f2 === f3 || f1 === f3) {
-            alert('Seleccione fechas diferentes para cada opción');
+            alert('Se usaron las mismas fechas de la siguiente unidad');
         }
     }
 

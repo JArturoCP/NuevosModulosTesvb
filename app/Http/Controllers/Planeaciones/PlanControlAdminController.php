@@ -41,8 +41,6 @@ class PlanControlAdminController extends Controller
      */
     public function store(Request $request)
     {
-        //dd($request->fecha_eva, $request->fecha_rev, $request->fecha_entrega);
-
         $fecha_eva = Carbon::createFromFormat('d-m-Y', $request->fecha_eva)->format('Y-m-d');
         //dd($fecha_eva);
         $fecha_rev = Carbon::createFromFormat('d-m-Y', $request->fecha_rev)->format('Y-m-d');
@@ -171,10 +169,11 @@ class PlanControlAdminController extends Controller
 
             if ($unidad_anterior) {
                 $fechas_unidad_anterior = [
-                    'fecha_evaluacion' => isset($unidad_anterior->fecha_evaluacion) ? \Carbon\Carbon::parse($unidad_anterior->fecha_evaluacion)->format('d-m-Y') : [],
-                    'fecha_revision' => isset($unidad_anterior->fecha_revision) ? \Carbon\Carbon::parse($unidad_anterior->fecha_revision)->format('d-m-Y') : [],
-                    'fecha_entrega' => isset($unidad_anterior->fecha_entrega) ? \Carbon\Carbon::parse($unidad_anterior->fecha_entrega)->format('d-m-Y') : [],
+                    'fecha_evaluacion' => $unidad_anterior->fecha_evaluacion ? \Carbon\Carbon::parse($unidad_anterior->fecha_evaluacion)->format('d-m-Y') : null,
+                    'fecha_revision' => $unidad_anterior->fecha_revision ? \Carbon\Carbon::parse($unidad_anterior->fecha_revision)->format('d-m-Y') : null,
+                    'fecha_entrega' => $unidad_anterior->fecha_entrega ? \Carbon\Carbon::parse($unidad_anterior->fecha_entrega)->format('d-m-Y') : null,
                 ];
+
             }
         //}
 
