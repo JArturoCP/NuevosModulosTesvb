@@ -104,15 +104,30 @@
 
 <script type="text/javascript">
     function setNextDate() {
-        const select1 = document.getElementById("fechaEva");
-        const select2 = document.getElementById("fechaRev");
-        const select3 = document.getElementById("fechaEnt");
 
-        const index = select1.selectedIndex;
-        if (index > 0) {
-            select2.value = select1.options[index + 1]?.value || select1.options[index].value;
-            select3.value = select1.options[index + 3]?.value || select1.options[index].value;
+        var select1 = document.getElementById("fechaEva"); // Select fechaEva
+        var select2 = document.getElementById("fechaRev"); // Select fechaRev
+        var select3 = document.getElementById("fechaEnt"); // Select fechaEnt
+
+        var index = select1.selectedIndex; // Índice seleccionado en fechaEva
+        var optionsLength = select1.options.length; // Número de opciones en la lista (n)
+
+        // Caso 1: Si el índice seleccionado es menor a n-3
+        if (index < optionsLength - 3) {
+            select2.value = select1.options[index + 1].value; // Índice +1
+            select3.value = select1.options[index + 3].value; // Índice +3
         }
+        // Caso 2: Si el índice seleccionado es exactamente n-3
+        else if (index === optionsLength - 3) {
+            select2.value = select1.options[index + 1].value; // Índice +1
+            select3.value = select1.options[optionsLength - 1].value; // Último índice
+        }
+        // Caso 3: Si el índice seleccionado es n-2 o n-1
+        else if (index >= optionsLength - 2) {
+            select2.value = select1.options[optionsLength - 1].value; // Último índice
+            select3.value = select1.options[optionsLength - 1].value; // Último índice
+        }
+
     }
 
     @if(isset($unidad_anterior))
