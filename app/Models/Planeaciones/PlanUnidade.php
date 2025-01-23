@@ -63,5 +63,15 @@ class PlanUnidade extends Model
         return $this->belongsTo(Plan_ejes::class, 'id');
     }
 
+    public function sesiones_con_subtemas()
+    {
+        return $this->hasMany(PlanSubtema::class, 'id_unidad', 'id_unidad');
+    }
+
+    public function sesiones_con_eventos()
+    {
+        return $this->hasMany(PlanEventos::class, 'id_unidad', 'id_unidad');
+    }
+
 
 }

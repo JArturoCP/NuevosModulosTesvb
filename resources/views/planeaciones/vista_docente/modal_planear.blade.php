@@ -335,15 +335,18 @@
                                                     <div>
                                                         <table class="table">
                                                             <thead>
-                                                            <tr>
-                                                                <th>
-                                                                    Hrs Teóricas: {{ $horas_por_unidad[$unidad->id_unidad]['total_teoria'] ?? 0}}
-                                                                </th>
-                                                                <th>
-                                                                    Hrs Prácticas: {{ $horas_por_unidad[$unidad->id_unidad]['total_practica'] ?? 0}}
-                                                                </th>
-
-                                                            </tr>
+                                                            @foreach($horasPorUnidad as $un)
+                                                                @if($un['id_unidad'] == $unidad->id_unidad)
+                                                                    <tr>
+                                                                        <th>
+                                                                            Hrs Teóricas: {{ $un['total_teoria'] ?? 0 }}
+                                                                        </th>
+                                                                        <th>
+                                                                            Hrs Prácticas: {{ $un['total_practica'] ?? 0 }}
+                                                                        </th>
+                                                                    </tr>
+                                                                @endif
+                                                            @endforeach
                                                             <tr>
                                                                 <th style="text-align: right;">
                                                                     <a type="button" data-toggle="tooltip"
@@ -399,27 +402,31 @@
                                                         </thead>
                                                         <tbody>
                                                         @php
-                                                            // Ordenar las sesiones por fecha_sesion antes de agruparlas
+                                                            // Ordenar sesiones por fecha
                                                             $sesionesOrdenadas = $unidad->sesiones->sortBy('fecha_sesion');
 
-                                                            // Agrupar las sesiones por fecha
+                                                            // Agrupar sesiones por fecha
                                                             $sesionesAgrupadas = $sesionesOrdenadas->groupBy('fecha_sesion');
                                                         @endphp
 
                                                         @foreach($sesionesAgrupadas as $fecha => $sesiones)
                                                             @php
-                                                                // Agrupar por subtemas dentro de las sesiones agrupadas por fecha
-                                                                $subtemasAgrupados = $sesiones->groupBy('subtema_descripcion');
+                                                                // Agrupar subtemas y eventos
+                                                                $subtemasAgrupados = $sesiones->groupBy(function($sesion) {
+                                                                    return $sesion->subtema_descripcion ?? $sesion->evento_descripcion;
+                                                                });
                                                                 $totalSubtemas = $subtemasAgrupados->count();
 
-                                                                // Combinar productos únicos por fecha
-                                                                $productosUnicos = $sesiones->pluck('producto_descripcion')->unique()->implode('<br>');
+                                                                // Productos y estrategias únicos
+                                                                $productosUnicos = $sesiones->pluck('producto_descripcion')->unique()->filter();
+                                                                $estrategiasUnicas = $sesiones->pluck('estrategias')->unique()->filter();
                                                             @endphp
 
+                                                            {{-- Iterar por subtemas o eventos agrupados --}}
                                                             @foreach($subtemasAgrupados as $subtema => $sesionesPorSubtema)
                                                                 <tr>
+                                                                    {{-- Primera columna: Número de sesión y fecha (solo en la primera fila del grupo) --}}
                                                                     @if ($loop->first)
-                                                                        <!-- Primera fila para # sesión y Fecha de sesión -->
                                                                         <td rowspan="{{ $totalSubtemas }}" style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
                                                                             {{ $loop->parent->iteration }}
                                                                         </td>
@@ -428,25 +435,26 @@
                                                                         </td>
                                                                     @endif
 
-                                                                    <!-- Columna de Tema -->
                                                                     <td style="word-wrap: break-word; border: 1px solid #ddd;">
                                                                         {{ $subtema }}
                                                                     </td>
 
+                                                                    {{-- Tercera columna: Producto (solo en la primera fila del grupo) --}}
                                                                     @if ($loop->first)
-                                                                        <!-- Columna de Producto (se muestra en la primera fila del grupo) -->
                                                                         <td rowspan="{{ $totalSubtemas }}" style="word-wrap: break-word; border: 1px solid #ddd;">
-                                                                            {!! $productosUnicos !!}
+                                                                            {!! $productosUnicos->isNotEmpty() ? $productosUnicos->implode('<br>') : 'Sin Productos' !!}
                                                                         </td>
                                                                     @endif
 
+                                                                    {{-- Columna de Estrategia --}}
                                                                     @if ($loop->first)
-                                                                        <!-- Columna de Estrategia con rowspan -->
                                                                         <td rowspan="{{ $totalSubtemas }}" style="word-wrap: break-word; border: 1px solid #ddd;">
-                                                                            {{ $sesiones->first()->estrategias }}
+                                                                            {!! $estrategiasUnicas->isNotEmpty() ? $estrategiasUnicas->implode('<br>') : 'Sin Estrategia' !!}
                                                                         </td>
+                                                                    @endif
 
-                                                                        <!-- Columna de Acciones con rowspan -->
+                                                                    {{-- Quinta columna: Acciones (solo en la primera fila del grupo) --}}
+                                                                    @if ($loop->first)
                                                                         <td rowspan="{{ $totalSubtemas }}" style="border: 1px solid #ddd;">
                                                                             <form action="{{ route('eliminar-sesion', $sesiones->first()->id_secuencia) }}" method="POST">
                                                                                 @csrf
@@ -460,31 +468,22 @@
                                                                 </tr>
                                                             @endforeach
 
+                                                            {{-- Evaluación y Realimentación --}}
                                                             @if($loop->last)
-                                                                <!-- Fila para la evaluación al final -->
                                                                 <tr>
-                                                                    <td style="background-color: #f0f0f0; border: 1px solid #ddd; padding: 8px; text-align: center;"></td>
-                                                                    <td style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
-                                                                        {{ $unidad->fecha_evaluacion ?? 'No hay evaluación' }}
+                                                                    <td colspan="6" style="text-align: center; background-color: #f0f0f0; border: 1px solid #ddd;">
+                                                                        Evaluación: {{ $unidad->fecha_evaluacion ?? 'No hay evaluación' }}
                                                                     </td>
-                                                                    <td colspan="3" style="word-wrap: break-word; border: 1px solid #ddd; text-align: center;">
-                                                                        Evaluación
-                                                                    </td>
-                                                                    <td style="background-color: #f0f0f0; border: 1px solid #ddd; padding: 8px; text-align: center;">
-                                                                        @if($unidad->controlAdmin)
-                                                                            <form action="{{ route('ControlAdmin.destroy', $unidad->controlAdmin->id_control_admin) }}" method="POST">
-                                                                                @csrf
-                                                                                @method('DELETE')
-                                                                                <button type="submit" data-toggle="tooltip" title="Eliminar Evaluación" class="btn" onclick="confirmDeletion(event)">
-                                                                                    <i class="fas fa-trash"></i>
-                                                                                </button>
-                                                                            </form>
-                                                                        @endif
+                                                                </tr>
+                                                                <tr>
+                                                                    <td colspan="6" style="text-align: center; background-color: #f0f0f0; border: 1px solid #ddd;">
+                                                                        Realimentación: {{ $unidad->fecha_revision ?? 'No hay evaluación' }}
                                                                     </td>
                                                                 </tr>
                                                             @endif
                                                         @endforeach
 
+                                                        {{-- Mensaje si no hay sesiones --}}
                                                         @if($unidad->sesiones->isEmpty())
                                                             <tr>
                                                                 <td colspan="6">No hay sesiones registradas para esta unidad.</td>
@@ -740,23 +739,108 @@
                                     </table>
                                 </div>
                             @endif
-
                             @if (!($num_ses === count($fechas_para_planear)) )
-                                <div style="padding: 20px; text-align: center;">
-                                    <a type="button" target="_blank" data-toggle="tooltip"
-                                       title="Imprimir planeación a revisión"
-                                       href="{{route('downloadPdf',[$datos_materia_docente[0]->id_temario, $datos_materia_docente[0]->grupo])}}"
-                                       class="btn btn-info btn-icon-split">
-                                        <span class="text">Imprimir Planeación</span>
-                                    </a>
+                                <div style="padding: 20px; text-align: center; display: flex; justify-content: center; gap: 20px;">
+                                    @if($estado_pdf == 0 || $estado_pdf == 3)
+                                        <form action="{{ route('enviarpdf', ['id_materia' => $datos_materia_docente[0]->id_temario, 'grupoID' => $datos_materia_docente[0]->grupo]) }}" method="POST" style="display: inline;">
+                                            @csrf
+                                            <button type="submit" class="btn btn-info btn-icon-split" data-toggle="tooltip" title="Imprimir planeación a revisión" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
+                                                <i class="fas fa-paper-plane"></i>
+                                                <span class="text">Enviar Planeación</span>
+                                            </button>
+                                        </form>
+                                    @endif
+
+
+
+                                    @if($estado_pdf == 2)
+                                        <a type="button" data-toggle="tooltip" title="Gestionar Planeación de {{ $nombre_materia }}" href="{{ url('ver_pdf', [$id_materia, $grupoE]) }}" class="btn btn-warning btn-icon-split" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
+                                            <i class="fas fa-print"></i>
+                                            <span class="text">Imprimir Planeación</span>
+                                        </a>
+                                    @endif
+
+                                    @if($estado_pdf == 3)
+                                        <a type="button" data-toggle="tooltip" title="Ver Comentarios de {{ $nombre_materia }}" href="javascript:void(0);" data-target="#modalComentarios{{ $id_materia }}-{{ $grupoE }}" onclick="loadComentarios({{ $id_materia }}, {{ $grupoE }})" class="btn btn-info btn-icon-split" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
+                                            <i class="fas fa-comments"></i>
+                                            <span class="text">Ver Comentarios</span>
+                                        </a>
+                                    @endif
                                 </div>
-                                {{-- expr --}}
                             @endif
                         </div>
                     </div>
                 </div>
                 @endif
+        @if (session('success'))
+            <script>
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Éxito',
+                    text: '{{ session('success') }}',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            </script>
+        @endif
+
+
+        <!-- Modal para Ver Comentarios -->
+        <div class="modal fade" id="modalComentarios{{ $id_materia }}-{{ $grupoE }}" tabindex="-1" aria-labelledby="modalComentariosLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalComentariosLabel">Comentarios para {{ $nombre_materia }} - Grupo {{ $grupoE }}</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Los comentarios se cargarán aquí -->
+                        <div id="comentariosContent{{ $id_materia }}-{{ $grupoE }}">
+                            <!-- Comentarios se cargarán dinámicamente aquí -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    @if (session('error'))
+            <script>
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: '{{ session('error') }}',
+                    toast: true,
+                    position: 'top-end',
+                    showConfirmButton: false,
+                    timer: 3000
+                });
+            </script>
+        @endif
+
         <script>
+
+            function loadComentarios(id_materia, grupo) {
+                // Realizar una solicitud AJAX para obtener los comentarios
+                $.ajax({
+                    url: '/ver_comentarios/' + id_materia + '/' + grupo, // Ruta para obtener los comentarios
+                    method: 'GET',
+                    success: function(response) {
+                        // Si la solicitud es exitosa, cargar los comentarios en el modal
+                        $('#comentariosContent' + id_materia + '-' + grupo).html(response.comentarios);
+                        $('#modalComentarios' + id_materia + '-' + grupo).modal('show'); // Mostrar el modal
+                    },
+                    error: function() {
+                        alert('Hubo un error al cargar los comentarios.');
+                    }
+                });
+            }
+
+
             function confirmDeletion(event) {
                 event.preventDefault(); // Evita que el botón realice su acción predeterminada
                 const form = event.target.closest('form'); // Obtiene el formulario más cercano

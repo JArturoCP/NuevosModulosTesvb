@@ -17,8 +17,11 @@
     </div>
     @can('Planeacion Ver Catalogo Planeaciones')
         <li class="nav-item">
-            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos"
-               aria-expanded="true" aria-controls="collapseProductos">
+            <a class="nav-link collapsed {{ request()->is('ejes', 'plan-eventos-sesion', 'factores', 'plan-estrategia', 'reticulas', 'dias_vacaciones', 'vista_docentes') ? '' : '' }}"
+               href="#" data-toggle="collapse"
+               data-target="#collapseProductos"
+               aria-expanded="{{ request()->is('ejes', 'plan-eventos-sesion', 'factores', 'plan-estrategia', 'reticulas', 'dias_vacaciones', 'vista_docentes') ? 'true' : 'false' }}"
+               aria-controls="collapseProductos">
                 <i class="fas fa-layer-group"></i>
                 <span>Planeaciones</span>
             </a>
@@ -32,6 +35,11 @@
                             <a class="collapse-item" style="text-align: center" href="{{url('ejes')}}">Ejes</a>
                         </div>
                     @endcan
+                @can('Planeacion Ver Ejes Evaluacion')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" style="text-align: center" href="{{url('plan-eventos-sesion')}}">Eventos</a>
+                    </div>
+                 @endcan
 
                 @can('Planeacion Ver Factores')
                     <div class="bg-white py-2 collapse-inner rounded" style="text-align: center">
@@ -63,6 +71,26 @@
                         <a class="collapse-item" style="text-align: center" href="{{url('vista_docentes')}}">Planear</a>
                     </div>
                 @endcan
+
+                @can('Planeacion Ver ReticulasAdmin')
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item" style="text-align: center" href="{{ route('reticulas.indexAdmin') }}">Revisión Temarios</a>
+                </div>
+                @endcan
+                @can('Planeacion Ver PlaneacionesAdmin')
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <a class="collapse-item text-center" href="{{ route('carreras.materias', ['id_periodo' => session('id_periodo', 0)]) }}">Revisión de planeaciones</a>
+                </div>
+                @endcan
+
+                @if(session('id_carrera'))
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item text-center" href="{{ route('reticulas.materiasxreticula', ['id_carrera' => session('id_carrera')]) }}">
+                            Ver Planeaciones
+                        </a>
+                    </div>
+                @endif
+
             </div>
         </li>
     @endcan
@@ -225,3 +253,4 @@
     @include('partials.modal_periodo')
 
 </ul>
+

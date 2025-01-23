@@ -3,6 +3,7 @@ namespace App\Http\Controllers\Planeaciones;
 use App\Http\Controllers\Controller;
 use App\Models\GnralMaterias;
 use App\Models\GnralPeriodoCarreras;
+use App\Models\Pdf;
 use App\Models\plandiscapacidad_descripciones;
 use App\Models\Planeaciones\DiscapacidadDescripcion;
 use App\Models\Planeaciones\Plan_ejes;
@@ -16,6 +17,7 @@ use App\Models\Planeaciones\PlanProyectoPractica;
 use App\Models\Planeaciones\PlanResDiagnostico;
 use App\Models\Planeaciones\PlanSecuenciaDidactica;
 use App\Models\Planeaciones\PlanSubtema;
+use App\Models\Planeaciones\PlanEventos;
 use App\Models\Planeaciones\PlanTemario;
 use App\Models\Planeaciones\PlanUnidade;
 use App\Models\Planeaciones\PlanIndices;
@@ -38,6 +40,7 @@ class VistaDocenteController extends Controller
         $id_periodo = session('id_periodo');
         $id_materia = session('id_materia');
         $archivo = Archivo::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
+
         return view('planeaciones.vista_docente.index', compact('vista_docente', 'materias_carrera','archivo'));
     }
 
@@ -58,7 +61,6 @@ class VistaDocenteController extends Controller
         //return compact("vista_docente", "materias_docente", "materias", "materiasGrup");
         //return $materias_docente;
         // dd($materias_docente);
-
         return view("planeaciones.vista_docente.planear", compact("vista_docente", "materias", "materias_docente","id_carrera"));
     }
 
@@ -68,11 +70,16 @@ class VistaDocenteController extends Controller
         $periodo = session('id_periodo');
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia);
+
+        $primerElemento = $datos_mat->first();
+
+        $id_materia = $primerElemento ? $primerElemento->id_materia : null;
+        $nombre_materia = $primerElemento ? $primerElemento->nombre : null;
+
         $subtemas = PlanTemario::temas($temario->id_materia);
 
         $archivo = Archivo::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
 
-        // Obtener encabezado del plan
         $planEncabezado = PlanEncabezado::firstOrCreate([
             'id_carrera' => session('id_carrera'),
             'id_periodo' => session('id_periodo'),
@@ -81,6 +88,14 @@ class VistaDocenteController extends Controller
             'id_personal' => session('id_docente')
         ]);
 
+        $grupoE = $planEncabezado->grupo;
+
+        $pdf = Pdf::where('id_materia', $id_materia)
+            ->where('id_grupo', $grupoE)
+            ->first();
+
+        $estado_pdf = $pdf ? $pdf->id_estado : null;
+
         // Obtener vista docente
         $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo'));
 
@@ -88,7 +103,7 @@ class VistaDocenteController extends Controller
         $id_materia = $temario->id_materia;
         $plan_encabezado = $planEncabezado->id_encabezado;
         $unidades = Planeacion::getUnidadesWithSesiones($id_temario, $grupo, $plan_encabezado);
-
+//dd($unidades)
         $horas_por_unidad = [];
         foreach ($unidades as $unidad) {
             $total_teoria = 0;
@@ -110,6 +125,33 @@ class VistaDocenteController extends Controller
             ];
         }
 
+
+        $horasPorUnidad = PlanSecuenciaDidactica::query()
+            ->join('plan_encabezado as pe', 'plan_secuencia_didacticas.id_encabezado', '=', 'pe.id_encabezado')
+            ->join('plan_temarios as pt', 'pe.id_temario', '=', 'pt.id_temario')
+            ->join('gnral_materias as gm', 'pt.id_materia', '=', 'gm.id_materia')
+            ->leftJoin('plan_unidades as pu', 'plan_secuencia_didacticas.id_unidad', '=', 'pu.id_unidad')
+            ->selectRaw('
+        pu.id_unidad,
+        gm.nombre AS materia,
+        pu.nombre AS unidad,
+        SUM(plan_secuencia_didacticas.horas_teoria) AS total_teoria,
+        SUM(plan_secuencia_didacticas.horas_practica) AS total_practica
+    ')
+            ->groupBy('gm.id_materia', 'pu.id_unidad', 'gm.nombre', 'pu.nombre')
+            ->orderBy('gm.nombre')
+            ->orderBy('pu.numero')
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'id_unidad' => $item->id_unidad,
+                    'materia' => $item->materia,
+                    'unidad' => $item->unidad,
+                    'total_teoria' => $item->total_teoria,
+                    'total_practica' => $item->total_practica,
+                ];
+            });
+
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'), session('id_docente'), $grupo);
         $fechas_para_planear = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
@@ -124,6 +166,7 @@ class VistaDocenteController extends Controller
 
         $productos_sesion = Planeacion::productos_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
         $subtemas_sesion = Planeacion::subtemas_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
+        $eventos_sesion = Planeacion::eventos_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
         $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
 
@@ -152,11 +195,11 @@ class VistaDocenteController extends Controller
         //dd($productos_sesion);
 
         return view('planeaciones.vista_docente.modal_planear', compact(
-            'datos_materia_docente', 'vista_docente', 'datos_mat',
+            'datos_materia_docente','grupoE','nombre_materia','id_materia','id_materia', 'vista_docente', 'datos_mat',
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
-            'productos_sesion', 'subtemas_sesion', 'estrategias_sesion', 'contenido',
+            'productos_sesion', 'subtemas_sesion', 'eventos_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario', 'grupo', 'descripcion',
-            'descripciondiagnostico', 'registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo'
+            'descripciondiagnostico','estado_pdf', 'horasPorUnidad','registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo'
         ));
     }
 
@@ -313,47 +356,33 @@ class VistaDocenteController extends Controller
     }
     public function actualizarIndiceAprovechamiento(Request $request, $id_temario, $grupo)
     {
-        // Validar el campo desc_indice
         $request->validate([
             'desc_indice' => 'required|string|max:1000',
         ]);
 
-        // Buscar el índice usando id_temario y grupo
         $indice = PlanIndices::where('id_temario', $id_temario)
             ->where('grupo', $grupo)
             ->first();
 
-        // Verificar si el índice existe
         if ($indice) {
-            // Actualizar la descripción del índice
             $indice->desc_indice = $request->input('desc_indice');
             $indice->save();
 
-            // Redirigir con un mensaje de éxito
             return redirect()->back()->with('success', 'Índice de aprovechamiento actualizado con éxito.');
         }
 
-        // Si no se encuentra el índice, redirigir con un mensaje de error
         return redirect()->back()->with('error', 'Índice no encontrado.');
     }
 
     public function eliminarIndice($id_temario, $grupo)
     {
-        // Buscar el índice usando id_temario y grupo
         $indice = PlanIndices::where('id_temario', $id_temario)
             ->where('grupo', $grupo)
             ->first();
-
-        // Verificar si el índice existe
         if ($indice) {
-            // Eliminar el índice
             $indice->delete();
-
-            // Redirigir con un mensaje de éxito
             return redirect()->back()->with('success', 'Índice de aprovechamiento eliminado correctamente.');
         }
-
-        // Si no se encuentra el índice, redirigir con un mensaje de error
         return redirect()->back()->with('error', 'Índice no encontrado.');
     }
 
@@ -427,5 +456,27 @@ class VistaDocenteController extends Controller
             return redirect()->back()->with('error', 'No se encontró el PDF.');
         }
     }
+
+    public function materias_carreraadmin($id_periodo)
+    {
+        $carrerasMaterias = GnralMaterias::materias_carreraadmin(session('id_periodo'));
+        return view('planeaciones.Vista_administrador.carreras_materias', compact('carrerasMaterias'));
+
+    }
+
+    public function Lista_materiasadmin($id_carrera)
+    {
+        $materias_docenteA = GnralMaterias::materias_admin(session('id_periodo'), $id_carrera);
+        $nombre_carrera = DB::table('gnral_carreras')
+            ->where('id_carrera', $id_carrera)
+            ->value('nombre');
+
+        return view('planeaciones.Vista_administrador.listacarrerasadmin', compact('materias_docenteA', 'nombre_carrera'));
+    }
+
+
+
+
+
 
 }

@@ -3,28 +3,38 @@
     $temas = session()->get("subtema");
     $estrategias = session()->get("estrategias");
     $productos = session()->get("productos");
+    $eventos = session()->get("eventos");
     $fechas_no_laborales = session()->get("fechas_no_laborales");
     $fechas_sesion = session()->get("fechas_sesion");
     $sub_sesion = session()->get("sub_sesion");
+    $eventos_sesion = session()->get("eventos_sesion");
     $fechas_evaluacion = session()->get("fecha_eva_no");
     $fechas_semestre = array();
     $fechas_no_disp = array();
-    foreach ($fechas_no_laborales as $key => $value) {
-        array_push($fechas_semestre, $value);
-    }
-    foreach ($fechas_sesion as $key => $fechas_de_ses) {
-        foreach($fechas_de_ses as $value){
-            array_push($fechas_no_disp, $value->fecha_sesion);
-        }
-    }
-    foreach($fechas_evaluacion as $fechas){
-        foreach($fechas as $f){
-            array_push($fechas_no_disp, $f->fecha_evaluacion);
 
+    //dd($fechas_sesion);
+    // Agregar las fechas no laborales
+        foreach ($fechas_no_laborales as $key => $value) {
+            array_push($fechas_semestre, $value);
         }
-    }
-    $array = array_diff($fechas_semestre, $fechas_no_disp);
-    $numero_ses = count($fechas_no_disp) + 1;
+
+        // Agregar las fechas de sesión ya utilizadas
+        foreach ($fechas_sesion as $key => $fechas_de_ses) {
+            foreach($fechas_de_ses as $value){
+                array_push($fechas_no_disp, $value->fecha_sesion);
+            }
+        }
+
+        // Agregar las fechas de evaluación, revisión y entrega
+        foreach($fechas_evaluacion as $fechas){
+            foreach($fechas as $f){
+                array_push($fechas_no_disp, $f->fecha_evaluacion);
+                array_push($fechas_no_disp, $f->fecha_revision);
+            }
+        }
+
+        $array = array_diff($fechas_semestre, $fechas_no_disp);
+        $numero_ses = count($fechas_no_disp) + 1;
     @endphp
     <div class="modal fade bd-example-modal-lg" id="unidad_subtema" tabindex="-1" role="dialog"
          aria-labelledby="myLargeModalLabel" aria-hidden="true">
@@ -38,9 +48,7 @@
                     <div class="modal-body">
                         <div>
                             <div>
-
                                 <div>
-
                                     <div>
                                         <select name="fecha" id="select" data-toggle="tooltip" data-placement="top" title="Seleccione una fecha del calendario">
                                             @foreach($array as $a)
@@ -56,8 +64,8 @@
                                 @foreach($temas as $tema)
                                     <input type="hidden" name="id_unidad" value="{{$tema[0]->id_unidad}}">
                                     <input type="hidden" name="id_encabezado" value="{{$planEncabezado[0]->id_encabezado}}">
-                                    <input type="hidden" name="id_temario" value="{{$datos_materia_docente[0]->id_temario}}"> <!-- Campo oculto para id_temario -->
-                                    <input type="text" name="grupo" value="{{$planEncabezado[0]->grupo}}" hidden> <!-- Campo oculto para grupo -->
+                                    <input type="hidden" name="id_temario" value="{{$datos_materia_docente[0]->id_temario}}">
+                                    <input type="text" name="grupo" value="{{$planEncabezado[0]->grupo}}" hidden>
 
                                     <div class="accordion-item">
                                         <div class="card-header" id="headingOne1">
@@ -79,10 +87,34 @@
                                                         </thead>
                                                         <tbody>
                                                         @foreach($tema['unidades'] as $key => $subte)
+
                                                             <tr>
-                                                                <td width="90%" style="{{ $subte->select ? 'background-color: #eeeeee' : '' }}">{{$subte->descripcion}}</td>
+                                                                <td width="90%" style="{{ $subte->select ? 'background-color: #eeeeee' : '' }}"> <label for="subtema{{$subte->id_subtema}}" class="overflow-auto">{{$subte->descripcion}}</label></td>
+
                                                                 <td class="form-group" style="text-align: center;">
-                                                                    <input type="checkbox" id="subtema" name="subtemaSelected[]" value="{{$subte->id_subtema}}">
+                                                                    <input type="checkbox" id="subtema{{$subte->id_subtema}}" name="subtemaSelected[]" value="{{$subte->id_subtema}}">
+                                                                </td>
+                                                            </tr>
+
+                                                        @endforeach
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="card shadow mb-4">
+                                                    <table class="table">
+                                                        <thead>
+                                                        <tr>
+                                                            <th width="90%">Eventos</th>
+                                                            <th>Seleccionar</th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                        @foreach($eventos as $evento)
+                                                            <tr>
+                                                                <td width="90%" style="{{$evento->select ? 'background-color: #eeeeee' : ''}}">
+                                                                    <label for="evento{{$evento->id_evento}}">{{$evento->descripcion}}</label></td>
+                                                                <td class="form-group" style="text-align: center">
+                                                                    <input type="checkbox" id="evento{{$evento->id_evento}}" name="eventoSelected[]" value="{{$evento->id_evento}}">
                                                                 </td>
                                                             </tr>
                                                         @endforeach
@@ -127,9 +159,9 @@
                                                       <tbody>
                                                           @foreach($estrategias as $estrategia)
                                                               <tr>
-                                                                  <td width="90%">{{$estrategia->estrategias}}</td>
+                                                                  <td width="90%"><label for="estrategia{{$estrategia->id_estrategia}}">{{$estrategia->estrategias}}</label></td>
                                                                   <td class="form-group" style="text-align: center;"  >
-                                                                      <input  type="checkbox" id="estrategia" name="estrategiaSelected[]" value="{{$estrategia->id_estrategia}}" >
+                                                                      <input  type="checkbox" id="estrategia{{$estrategia->id_estrategia}}" name="estrategiaSelected[]" value="{{$estrategia->id_estrategia}}" >
                                                                   </td>
                                                               </tr>
                                                           @endforeach
@@ -144,9 +176,9 @@
                         <div>
                             <div class="accordion" id="accordionExample3" class="nav-link collapsed">
                                 <div class="accordion-item">
-                                    <div class="card-header" id="headingOne3">
+                                    <div class="card-header" id="headingOne3" data-toggle="collapse" data-target="#collapseProductos1" aria-expanded="true" aria-controls="collapseOne">
                                         <h5>
-                                            <button class="btn" type="button" data-toggle="collapse" data-target="#collapseProductos1" aria-expanded="true" aria-controls="collapseOne">
+                                            <button class="btn" type="button" >
                                                 Productos
                                             </button>
                                         </h5>
@@ -178,9 +210,9 @@
                                                               </tr>
                                                           @endif
                                                           <tr>
-                                                              <td width="90%" class="factor">{{ $producto->desc_factor }}</td>
+                                                              <td width="90%" class="factor"><label for="producto{{ $producto->id_factor }}">{{ $producto->desc_factor }}</label></td>
                                                               <td class="form-group" style="text-align: center;" required>
-                                                                  <input type="checkbox" name="productoSelected[]" value="{{ $producto->id_factor }}">
+                                                                  <input id="producto{{ $producto->id_factor }}" type="checkbox" name="productoSelected[]" value="{{ $producto->id_factor }}">
                                                               </td>
                                                           </tr>
                                                           @endforeach
@@ -194,8 +226,9 @@
                         </div>
                                 <div class="form-group">
                                     <p>Seleccione el tipo de sesion:</p>
-                                    <input type="checkbox" name="tipoDeHora[]" value="1"> Teórica
-                                    <input type="checkbox" name="tipoDeHora[]" value="2"> Práctica
+
+                                    <input id="hora_teorica" type="checkbox" name="tipoDeHora[]" value="1"> <label for="hora_teorica"> Teórica</label>
+                                    <input id="hora_practica" type="checkbox" name="tipoDeHora[]" value="2"> <label for="hora_practica"> Práctica</label>
                                 </div>
                                 <div class="form-group">
                             <input type="text" name="id_temario"  value="{{$datos_materia_docente[0]->id_temario}}" hidden>

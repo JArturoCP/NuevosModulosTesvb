@@ -52,10 +52,6 @@
                                                                title="Gestionar Planeaciòn de {{ $mat->nombre }} ">
                                                                 <i class="fas fa-external-link-alt">Plan de Estudios</i>
                                                             </a>
-                                                            {{--<a class="btn" href="{{ url('aprobar-planeacion', $mat->id_materia) }}"
-                                                               data-toggle="tooltip" title="Aprobar Planeación de {{ $mat->nombre }}">
-                                                                <i class="fas fa-eye"> Aprobar Planeación</i>
-                                                            </a>--}}
                                                         </td>
                                                     </tr>
                                                 @endforeach

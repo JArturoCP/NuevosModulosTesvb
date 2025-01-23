@@ -13,8 +13,10 @@ class GnralCarreras extends Model
     protected $primaryKey = 'id_carrera';
     protected $fillable = ['nombre', 'siglas', 'color', 'codigo_carrera'];
 
-    protected function getCarreras()
+    public function reticulas()
     {
-
+        return $this->hasMany(GnralReticula::class, 'id_carrera', 'id_carrera');
     }
+
+
 }
