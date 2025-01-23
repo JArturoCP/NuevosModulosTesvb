@@ -93,6 +93,7 @@
                             <th scope="row">
                                 <div>
                                     <span>Índices de aprovechamiento de asignaturas por grupo, del periodo anterior o puntaje del examen de ingreso: Índice de Aprovechamiento</span>
+                                    @if($estado_pdf == 1 || $estado_pdf == 2)
                                     <div class="btn-group btn-group-sm mt-2" role="group">
                                         @if(!$indice)
                                             <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modal_indices">
@@ -111,10 +112,10 @@
                                                     <i class="fas fa-trash-alt"></i>
                                                 </button>
                                             </form>
-
-                                        @endif
+                                            @endif
                                     </div>
                                 </div>
+                                @endif
                             </th>
                             <td colspan="8">
                                 @if($indice)
@@ -402,27 +403,24 @@
                                                         </thead>
                                                         <tbody>
                                                         @php
-                                                            // Ordenar sesiones por fecha
                                                             $sesionesOrdenadas = $unidad->sesiones->sortBy('fecha_sesion');
 
-                                                            // Agrupar sesiones por fecha
                                                             $sesionesAgrupadas = $sesionesOrdenadas->groupBy('fecha_sesion');
                                                         @endphp
 
                                                         @foreach($sesionesAgrupadas as $fecha => $sesiones)
                                                             @php
-                                                                // Agrupar subtemas y eventos
+
                                                                 $subtemasAgrupados = $sesiones->groupBy(function($sesion) {
                                                                     return $sesion->subtema_descripcion ?? $sesion->evento_descripcion;
                                                                 });
                                                                 $totalSubtemas = $subtemasAgrupados->count();
 
-                                                                // Productos y estrategias únicos
                                                                 $productosUnicos = $sesiones->pluck('producto_descripcion')->unique()->filter();
                                                                 $estrategiasUnicas = $sesiones->pluck('estrategias')->unique()->filter();
                                                             @endphp
 
-                                                            {{-- Iterar por subtemas o eventos agrupados --}}
+
                                                             @foreach($subtemasAgrupados as $subtema => $sesionesPorSubtema)
                                                                 <tr>
                                                                     {{-- Primera columna: Número de sesión y fecha (solo en la primera fila del grupo) --}}

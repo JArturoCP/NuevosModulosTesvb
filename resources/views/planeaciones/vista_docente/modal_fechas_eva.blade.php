@@ -50,7 +50,7 @@
                                 <th>Fecha de evaluación</th>
                                 <th>Fecha de Revisión de la evaluación</th>
                                 <th>Fecha de Entrega Servicios Escolares</th>
-                                @if($unidad->numero > 1)
+                                @if($unidad->numero)
                                     <th>Acciones</th>
                                 @endif
                             </tr>
@@ -82,7 +82,7 @@
                                         @endforeach
                                     </select>
                                 </td>
-                                @if($unidad->numero > 1)
+                                @if($unidad->numero )
                                     <td>
                                         <button id="btnfechasanteriores" type="button" class="btn btn-secondary" onclick="llenarFechasAnteriores()">Usar Fechas de Unidad Pasada</button>
                                     </td>
