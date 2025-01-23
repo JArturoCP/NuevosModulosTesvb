@@ -110,6 +110,7 @@
                                     $contador = 1;
                                 @endphp
                                 @foreach($urls_protprod[$informes_todo->id_asigna_informes] as $url)
+
                                     <tr>
                                         <td>{{ $contador++ }}</td>
                                         <td><a href="{{ asset($url) }}" target="_blank"><b>Documento PDF</b></a></td>
@@ -173,7 +174,7 @@
                                     $contador = 1;
                                 @endphp
                                 @foreach($urls[$informes_todo->id_asigna_informes] as $key => $url)
-
+                                    @dd(asset($url))
                                     <tr>
                                         <td>{{ $contador++ }}</td>
                                         <td><a href="{{ asset($url) }}" target="_blank"><b>Documento PDF</b></a></td>
