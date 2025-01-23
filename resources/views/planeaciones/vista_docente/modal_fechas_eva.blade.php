@@ -24,12 +24,15 @@
             foreach ($fechas as $f) {
                 array_push($fechas_no_disp, $f->fecha_evaluacion);
                 array_push($fechas_no_disp, $f->fecha_revision);
-                array_push($fechas_no_disp, $f->fecha_entrega);
+                //array_push($fechas_no_disp, $f->fecha_entrega);
             }
         }
+        //dd($fechas_no_disp);
 
         $array = array_diff($fechas_semestre, $fechas_evaluacion);
+        //
         $fechas_evaluacion = array_diff($fechas_semestre, $fechas_evaluacion);
+        $fechas_evaluacion = array_diff($fechas_semestre, $fechas_no_disp);
     @endphp
 
     <div class="modal fade bd-example-modal-lg" id="FechaEva" tabindex="-1" role="dialog" aria-labelledby="myLargeModalLabel" aria-hidden="true">
@@ -90,7 +93,13 @@
 @endif
 
 <script type="text/javascript">
+
     function setNextDate() {
+        var select1 = document.getElementById("fechaEva");
+        var select2 = document.getElementById("fechaRev");
+        var select3 = document.getElementById("fechaEnt");
+
+        var index = select1.selectedIndex;
         var select1 = document.getElementById("fechaEva");
         var select2 = document.getElementById("fechaRev");
         var select3 = document.getElementById("fechaEnt");
@@ -99,12 +108,22 @@
         if (index < select1.options.length - 1) {
             select2.value = select1.options[index + 1].value;
         } else {
-            select2.value = "";
+            select2.value = select1.options[index].value;
         }
+
         if (index < select1.options.length - 3) {
             select3.value = select1.options[index + 3].value;
         } else {
-            select3.value = "";
+            if (index < select1.options.length - 1) {
+                select2.value = select1.options[index + 1].value;
+            }else {
+                select3.value = select1.options[index].value;
+            }
+        }
+        if(index == select1.options.length){
+
+            select2.value = select1.options[index].value;
+            select3.value = select1.options[index].value;
         }
 
     }

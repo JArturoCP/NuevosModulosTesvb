@@ -57,6 +57,9 @@ class PlaneacionController extends Controller
         $fechas_sesion = Planeacion::fechas_sesion($unidad->id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $fecha_evaluacion_no_disp = Planeacion::fechas_eva($unidad->id_temario, $grupo);
 
+
+      //  dd($fecha_evaluacion_no_disp);
+
         foreach ($fecha_evaluacion_no_disp as $key => $fecha) {
             foreach ($fecha as $key => $f) {
                 $f['fecha_evaluacion'] = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
@@ -64,6 +67,7 @@ class PlaneacionController extends Controller
                 $f['fecha_entrega'] = Carbon::createFromFormat('Y-m-d', $f->fecha_entrega)->format('d-m-Y');
             }
         }
+
 
         foreach ($fechas_sesion as $key => $fecha) {
             foreach ($fecha as $key => $f) {
