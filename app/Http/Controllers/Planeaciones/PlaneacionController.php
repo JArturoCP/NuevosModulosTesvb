@@ -53,25 +53,59 @@ class PlaneacionController extends Controller
     {
         $unidad = PlanUnidade::findOrFail($id_unidad);
         $temario = PlanTemario::findOrFail($unidad->id_temario);
-        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
-        $fechas_sesion = Planeacion::fechas_sesion($unidad->id_temario, session('id_periodo'), session('id_carrera'), $grupo);
+
+        $fechas_no_laborales = Planeacion::fechas_no_laborales(
+            session('id_docente'),
+            session('id_periodo'),
+            session('id_periodo_carrera'),
+            $grupo,
+            $temario->id_materia
+        );
+        $fechas_sesion = Planeacion::fechas_sesion(
+            $unidad->id_temario,
+            session('id_periodo'),
+            session('id_carrera'),
+            $grupo
+        );
         $fecha_evaluacion_no_disp = Planeacion::fechas_eva($unidad->id_temario, $grupo);
 
-
-      //  dd($fecha_evaluacion_no_disp);
-
-        foreach ($fecha_evaluacion_no_disp as $key => $fecha) {
-            foreach ($fecha as $key => $f) {
+        foreach ($fecha_evaluacion_no_disp as &$fechas) {
+            foreach ($fechas as &$f) {
                 $f['fecha_evaluacion'] = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
                 $f['fecha_revision'] = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
                 $f['fecha_entrega'] = Carbon::createFromFormat('Y-m-d', $f->fecha_entrega)->format('d-m-Y');
             }
         }
 
-
-        foreach ($fechas_sesion as $key => $fecha) {
-            foreach ($fecha as $key => $f) {
+        foreach ($fechas_sesion as &$fechas) {
+            foreach ($fechas as &$f) {
                 $f['fecha_sesion'] = Carbon::createFromFormat('Y-m-d', $f->fecha_sesion)->format('d-m-Y');
+            }
+        }
+
+
+        $unidad_actual = $unidad->id_unidad;
+        $fechas_unidad_anterior = [];
+
+        if ($unidad_actual && $unidad_actual > 1) {
+            $unidad_anterior = PlanUnidade::join('plan_control_admins', 'plan_unidades.id_unidad', '=', 'plan_control_admins.id_unidad')
+                ->where('plan_unidades.id_unidad', $unidad_actual - 1)
+                ->select(
+                    'plan_unidades.nombre',
+                    'plan_unidades.id_unidad',
+                    'plan_control_admins.id_unidad as admin_id_unidad',
+                    'plan_control_admins.fecha_evaluacion',
+                    'plan_control_admins.fecha_revision',
+                    'plan_control_admins.fecha_entrega'
+                )
+                ->first();
+
+            if ($unidad_anterior) {
+                $fechas_unidad_anterior = [
+                    'fecha_evaluacion' => isset($unidad_anterior->fecha_evaluacion) ? \Carbon\Carbon::parse($unidad_anterior->fecha_evaluacion)->format('d-m-Y') : [],
+                    'fecha_revision' => isset($unidad_anterior->fecha_revision) ? \Carbon\Carbon::parse($unidad_anterior->fecha_revision)->format('d-m-Y') : [],
+                    'fecha_entrega' => isset($unidad_anterior->fecha_entrega) ? \Carbon\Carbon::parse($unidad_anterior->fecha_entrega)->format('d-m-Y') : [],
+                ];
             }
         }
 
@@ -79,12 +113,28 @@ class PlaneacionController extends Controller
             'fecha_eva' => true,
             'id_unidad' => $id_unidad,
             'grupo' => $grupo,
+            'unidad_anterior' => $fechas_unidad_anterior,
             'fechas_disp' => $fechas_no_laborales,
             'fechas_no_disp' => $fechas_sesion,
             'unidad' => $unidad,
-            "fecha_evaluacion_no_disp" => $fecha_evaluacion_no_disp,
+            'fecha_evaluacion_no_disp' => $fecha_evaluacion_no_disp,
         ]);
+
     }
+
+    /*public function mostrarVista()
+    {
+
+        return view('planeaciones.vista_docente.modal_fechas_eva', [
+            'unidad_actual' => $unidad_actual,
+            'fechas_unidad_anterior' => $fechas_unidad_anterior,
+            'fechas_no_laborales' => session('fechas_disp', []),
+            'fechas_no_disp' => session('fechas_no_disp', []),
+            'fecha_evaluacion_no_disp' => session('fecha_evaluacion_no_disp', []),
+        ]);
+    }*/
+
+
 
     protected function EditfechaEva(Request $request, $id_unidad, $grupo)
     {
