@@ -249,6 +249,7 @@ class PlanControlAdminController extends Controller
      */
     public function destroy(Request $request, $id)
     {
+
         $controlAdmin = PlanControlAdmin::find($id)->delete();
         return redirect()->back();
     }

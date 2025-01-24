@@ -373,16 +373,38 @@
                                                                         </div>
                                                                     @else
                                                                         @foreach($fecha_eva[$unidad->id_unidad] as $f)
-                                                                            <div style="text-align: center;">
-                                                                                <a type="button" data-toggle="tooltip"
-                                                                                   href="{{ route('ControlAdmin.edit', $f->id_control_admin) }}"
-                                                                                   class="btn btn-info btn-icon-split">
+                                                                            <table>
+                                                                                <tr>
+                                                                                    
+                                                                                    <td>
+                                                                                        <div style="text-align: center;">
+                                                                                            <a type="button" data-toggle="tooltip"
+                                                                                               href="{{ route('ControlAdmin.edit', $f->id_control_admin) }}"
+                                                                                               class="btn btn-info btn-icon-split">
                                                                                     <span class="icon text-white-50">
                                                                                        <i class="fas fa-plus-circle"></i>
                                                                                     </span>
-                                                                                    <span class="text">Editar evaluación</span>
-                                                                                </a>
-                                                                            </div>
+                                                                                                <span class="text">Editar evaluación</span>
+                                                                                            </a>
+                                                                                        </div>
+                                                                                    </td>
+                                                                                    <td>
+                                                                                        <div style="text-align: center;">
+                                                                                            <form action="{{route('ControlAdmin.destroy', $f->id_control_admin) }}" method="post">
+                                                                                                @csrf
+                                                                                                @method("DELETE")
+                                                                                                <button  data-toggle="tooltip"
+                                                                                                         class="btn btn-danger btn-icon-split">
+                                                                                    <span class="icon text-white-50">
+                                                                                       <i class="fas fa-trash"></i>
+                                                                                    </span>
+                                                                                                    <span class="text">Eliminar evaluación</span>
+                                                                                                </button>
+                                                                                            </form>
+                                                                                        </div>
+                                                                                    </td>
+                                                                                </tr>
+                                                                            </table>
                                                                         @endforeach
                                                                     @endif
                                                                 </th>
