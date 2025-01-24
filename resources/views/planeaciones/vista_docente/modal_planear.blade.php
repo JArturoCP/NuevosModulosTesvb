@@ -93,7 +93,6 @@
                             <th scope="row">
                                 <div>
                                     <span>Índices de aprovechamiento de asignaturas por grupo, del periodo anterior o puntaje del examen de ingreso: Índice de Aprovechamiento</span>
-                                    @if($estado_pdf == 1 || $estado_pdf == 2)
                                     <div class="btn-group btn-group-sm mt-2" role="group">
                                         @if(!$indice)
                                             <button type="button" class="btn btn-sm btn-success" data-toggle="modal" data-target="#modal_indices">
@@ -115,7 +114,6 @@
                                             @endif
                                     </div>
                                 </div>
-                                @endif
                             </th>
                             <td colspan="8">
                                 @if($indice)
