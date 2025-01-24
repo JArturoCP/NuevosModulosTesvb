@@ -50,7 +50,7 @@
                                 <th>Fecha de evaluación</th>
                                 <th>Fecha de Revisión de la evaluación</th>
                                 <th>Fecha de Entrega Servicios Escolares</th>
-                                @if($unidad->numero > 1)
+                                @if($unidad->numero)
                                     <th>Acciones</th>
                                 @endif
                             </tr>
@@ -82,9 +82,9 @@
                                         @endforeach
                                     </select>
                                 </td>
-                                @if($unidad->numero > 1)
+                                @if($unidad->numero )
                                     <td>
-                                        <button id="btnfechasanteriores" type="button" class="btn btn-secondary" onclick="llenarFechasAnteriores()">Usar Fechas de Unidad Pasada</button>
+                                        <button id="btnfechasanteriores" type="button" class="btn btn-secondary" onclick="llenarFechasAnteriores()">Usar Fechas de Unidad Siguiente</button>
                                     </td>
                                 @endif
                             </tr>
@@ -144,7 +144,7 @@
         const select = document.getElementById('fechaEva');
         select.appendChild(nuevaOpcion);
         select.value = nuevaOpcion.value;
-        select.disabled = true;
+        select.parentElement.style.pointerEvents = 'none';
 
         //fecha_rev
         nuevaOpcion2.value = fechasUnidadPasada.fecha_revision; // Establecer el valor
@@ -172,7 +172,7 @@
         select.removeChild(select.lastChild);
         select2.removeChild(select2.lastChild);
         select3.removeChild(select3.lastChild);
-        select.disabled = false;
+        select.parentElement.style = '';
         const boton = document.getElementById('btnfechasanteriores');
         boton.innerHTML = 'Usar Fechas de Unidad Pasada';
         boton.setAttribute('onclick', 'llenarFechasAnteriores()');
@@ -184,10 +184,6 @@
         const f1 = document.getElementById('fechaEva').value;
         const f2 = document.getElementById('fechaRev').value;
         const f3 = document.getElementById('fechaEnt').value;
-
-        if (f1 === f2 || f2 === f3 || f1 === f3) {
-            alert('Seleccione fechas diferentes para cada opción');
-        }
     }
 
     document.addEventListener('DOMContentLoaded', function () {

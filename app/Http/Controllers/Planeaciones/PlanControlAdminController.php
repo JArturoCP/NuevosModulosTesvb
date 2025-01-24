@@ -42,8 +42,11 @@ class PlanControlAdminController extends Controller
     public function store(Request $request)
     {
         $fecha_eva = Carbon::createFromFormat('d-m-Y', $request->fecha_eva)->format('Y-m-d');
+        //dd($fecha_eva);
         $fecha_rev = Carbon::createFromFormat('d-m-Y', $request->fecha_rev)->format('Y-m-d');
+        //dd($fecha_rev);
         $fecha_entrega = Carbon::createFromFormat('d-m-Y', $request->fecha_entrega)->format('Y-m-d');
+        //dd($fecha_entrega);
 
         $plan_control_admin = PlanControlAdmin::create([
             'id_unidad' => $request->id_unidad,
@@ -54,7 +57,6 @@ class PlanControlAdminController extends Controller
         ]);
 
         $unidadId = $request->id_unidad;
-
         $resultados = PlanUnidade::join('plan_temarios as t', 'plan_unidades.id_temario', '=', 't.id_temario')
             ->join('gnral_materias as m', 't.id_materia', '=', 'm.id_materia')
             ->join('plan_encabezado as e', 't.id_temario', '=', 'e.id_temario')
@@ -151,9 +153,9 @@ class PlanControlAdminController extends Controller
         $unidad_actual = $unidad->id_unidad;
         $fechas_unidad_anterior = [];
 
-        if ($unidad_actual && $unidad_actual > 1) {
+        //if ($unidad_actual && $unidad_actual > 1) {
             $unidad_anterior = PlanUnidade::join('plan_control_admins', 'plan_unidades.id_unidad', '=', 'plan_control_admins.id_unidad')
-                ->where('plan_unidades.id_unidad', $unidad_actual - 1)
+                ->where('plan_unidades.id_unidad', $unidad_actual + 1)
                 ->select(
                     'plan_unidades.nombre',
                     'plan_unidades.id_unidad',
@@ -166,12 +168,14 @@ class PlanControlAdminController extends Controller
 
             if ($unidad_anterior) {
                 $fechas_unidad_anterior = [
-                    'fecha_evaluacion' => isset($unidad_anterior->fecha_evaluacion) ? \Carbon\Carbon::parse($unidad_anterior->fecha_evaluacion)->format('d-m-Y') : [],
-                    'fecha_revision' => isset($unidad_anterior->fecha_revision) ? \Carbon\Carbon::parse($unidad_anterior->fecha_revision)->format('d-m-Y') : [],
-                    'fecha_entrega' => isset($unidad_anterior->fecha_entrega) ? \Carbon\Carbon::parse($unidad_anterior->fecha_entrega)->format('d-m-Y') : [],
+                    'fecha_evaluacion' => $unidad_anterior->fecha_evaluacion ? \Carbon\Carbon::parse($unidad_anterior->fecha_evaluacion)->format('d-m-Y') : null,
+                    'fecha_revision' => $unidad_anterior->fecha_revision ? \Carbon\Carbon::parse($unidad_anterior->fecha_revision)->format('d-m-Y') : null,
+                    'fecha_entrega' => $unidad_anterior->fecha_entrega ? \Carbon\Carbon::parse($unidad_anterior->fecha_entrega)->format('d-m-Y') : null,
                 ];
+
             }
-        }
+        //}
+
 
         return redirect()->back()->with([
             'edit_fecha_eva'=>true,

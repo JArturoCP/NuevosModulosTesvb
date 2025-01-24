@@ -87,9 +87,9 @@ class PlaneacionController extends Controller
         $unidad_actual = $unidad->id_unidad;
         $fechas_unidad_anterior = [];
 
-        if ($unidad_actual && $unidad_actual > 1) {
+        //if ($unidad_actual && $unidad_actual > 1) {
             $unidad_anterior = PlanUnidade::join('plan_control_admins', 'plan_unidades.id_unidad', '=', 'plan_control_admins.id_unidad')
-                ->where('plan_unidades.id_unidad', $unidad_actual - 1)
+                ->where('plan_unidades.id_unidad', $unidad_actual + 1)
                 ->select(
                     'plan_unidades.nombre',
                     'plan_unidades.id_unidad',
@@ -107,7 +107,7 @@ class PlaneacionController extends Controller
                     'fecha_entrega' => isset($unidad_anterior->fecha_entrega) ? \Carbon\Carbon::parse($unidad_anterior->fecha_entrega)->format('d-m-Y') : [],
                 ];
             }
-        }
+        //}
 
         return redirect()->back()->with([
             'fecha_eva' => true,

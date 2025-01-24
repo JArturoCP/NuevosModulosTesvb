@@ -111,8 +111,7 @@
                                                     <i class="fas fa-trash-alt"></i>
                                                 </button>
                                             </form>
-
-                                        @endif
+                                            @endif
                                     </div>
                                 </div>
                             </th>
@@ -424,27 +423,24 @@
                                                         </thead>
                                                         <tbody>
                                                         @php
-                                                            // Ordenar sesiones por fecha
                                                             $sesionesOrdenadas = $unidad->sesiones->sortBy('fecha_sesion');
 
-                                                            // Agrupar sesiones por fecha
                                                             $sesionesAgrupadas = $sesionesOrdenadas->groupBy('fecha_sesion');
                                                         @endphp
 
                                                         @foreach($sesionesAgrupadas as $fecha => $sesiones)
                                                             @php
-                                                                // Agrupar subtemas y eventos
+
                                                                 $subtemasAgrupados = $sesiones->groupBy(function($sesion) {
                                                                     return $sesion->subtema_descripcion ?? $sesion->evento_descripcion;
                                                                 });
                                                                 $totalSubtemas = $subtemasAgrupados->count();
 
-                                                                // Productos y estrategias únicos
                                                                 $productosUnicos = $sesiones->pluck('producto_descripcion')->unique()->filter();
                                                                 $estrategiasUnicas = $sesiones->pluck('estrategias')->unique()->filter();
                                                             @endphp
 
-                                                            {{-- Iterar por subtemas o eventos agrupados --}}
+
                                                             @foreach($subtemasAgrupados as $subtema => $sesionesPorSubtema)
                                                                 <tr>
                                                                     {{-- Primera columna: Número de sesión y fecha (solo en la primera fila del grupo) --}}
