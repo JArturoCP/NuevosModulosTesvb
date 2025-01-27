@@ -374,7 +374,7 @@
                                                                         @foreach($fecha_eva[$unidad->id_unidad] as $f)
                                                                             <table>
                                                                                 <tr>
-                                                                                    
+
                                                                                     <td>
                                                                                         <div style="text-align: center;">
                                                                                             <a type="button" data-toggle="tooltip"

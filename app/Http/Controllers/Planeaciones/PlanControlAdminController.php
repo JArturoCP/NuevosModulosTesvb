@@ -41,6 +41,7 @@ class PlanControlAdminController extends Controller
      */
     public function store(Request $request)
     {
+
         $fecha_eva = Carbon::createFromFormat('d-m-Y', $request->fecha_eva)->format('Y-m-d');
         //dd($fecha_eva);
         $fecha_rev = Carbon::createFromFormat('d-m-Y', $request->fecha_rev)->format('Y-m-d');
