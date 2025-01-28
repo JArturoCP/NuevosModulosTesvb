@@ -41,23 +41,24 @@ class PlanControlAdminController extends Controller
      */
     public function store(Request $request)
     {
-
+        // Formatear las fechas
         $fecha_eva = Carbon::createFromFormat('d-m-Y', $request->fecha_eva)->format('Y-m-d');
-        //dd($fecha_eva);
         $fecha_rev = Carbon::createFromFormat('d-m-Y', $request->fecha_rev)->format('Y-m-d');
-        //dd($fecha_rev);
         $fecha_entrega = Carbon::createFromFormat('d-m-Y', $request->fecha_entrega)->format('Y-m-d');
-        //dd($fecha_entrega);
 
+        // Crear el registro en plan_control_admin
         $plan_control_admin = PlanControlAdmin::create([
             'id_unidad' => $request->id_unidad,
-            'grupo' => $request->grupo,
+            'grupo' => $request->grupo,  // Guardar el grupo
             'fecha_evaluacion' => $fecha_eva,
             'fecha_revision' => $fecha_rev,
-            'fecha_entrega' =>$fecha_entrega,
+            'fecha_entrega' => $fecha_entrega,
         ]);
 
         $unidadId = $request->id_unidad;
+        $grupo = $request->grupo;  // Guardar el grupo
+
+        // Obtener los resultados
         $resultados = PlanUnidade::join('plan_temarios as t', 'plan_unidades.id_temario', '=', 't.id_temario')
             ->join('gnral_materias as m', 't.id_materia', '=', 'm.id_materia')
             ->join('plan_encabezado as e', 't.id_temario', '=', 'e.id_temario')
@@ -67,19 +68,25 @@ class PlanControlAdminController extends Controller
             ->groupBy('plan_unidades.nombre', 'm.id_materia', 't.id_materia', 'e.id_periodo', 'e.grupo', 'cu.id_unidad')
             ->get();
 
+        // Iterar sobre los resultados
         foreach ($resultados as $resultado) {
             $ultimoDigitoGrupo = substr($resultado->grupo, -1);
+
+            // Buscar si ya existe un registro en CalPeriodosCalifica
             $calPeriodosCalifica = CalPeriodosCalifica::where('id_unidad', $resultado->cal_unidad_id)
                 ->where('id_periodos', $resultado->id_periodo)
                 ->where('id_materia', $resultado->id_materia)
                 ->where('id_grupo', $ultimoDigitoGrupo)
                 ->first();
 
+            // Si existe, actualizar el registro
             if ($calPeriodosCalifica) {
                 $calPeriodosCalifica->update([
                     'fecha' => $fecha_entrega,
+                    'id_grupo' => $grupo,  // Actualizar el grupo
                 ]);
             } else {
+                // Si no existe, crear un nuevo registro
                 CalPeriodosCalifica::create([
                     'fecha' => $fecha_entrega,
                     'id_unidad' => $resultado->cal_unidad_id,
@@ -91,8 +98,11 @@ class PlanControlAdminController extends Controller
                 ]);
             }
         }
+
+        // Redirigir al usuario después de guardar los datos
         return redirect()->back();
     }
+
 
     /**
      * Display the specified resource.

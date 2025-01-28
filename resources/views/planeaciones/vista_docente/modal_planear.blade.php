@@ -486,7 +486,6 @@
                                                                 </tr>
                                                             @endforeach
 
-                                                            {{-- Evaluación y Realimentación --}}
                                                             @if($loop->last)
                                                                 <tr>
                                                                     <td colspan="6" style="text-align: center; background-color: #f0f0f0; border: 1px solid #ddd;">

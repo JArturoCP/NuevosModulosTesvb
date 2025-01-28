@@ -99,7 +99,7 @@ class PlaneacionController extends Controller
                     'plan_control_admins.fecha_entrega'
                 )
                 ->first();
-            dd($unidad_anterior);
+
             if ($unidad_anterior) {
                 $fechas_unidad_anterior = [
                     'fecha_evaluacion' => isset($unidad_anterior->fecha_evaluacion) ? \Carbon\Carbon::parse($unidad_anterior->fecha_evaluacion)->format('d-m-Y') : [],

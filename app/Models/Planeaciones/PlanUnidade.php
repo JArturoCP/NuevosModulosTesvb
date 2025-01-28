@@ -73,5 +73,10 @@ class PlanUnidade extends Model
         return $this->hasMany(PlanEventos::class, 'id_unidad', 'id_unidad');
     }
 
+    public function encabezado()
+    {
+        return $this->hasOne(PlanEncabezado::class, 'id_temario', 'id_temario');
+    }
+
 
 }
