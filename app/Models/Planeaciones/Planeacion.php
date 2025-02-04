@@ -529,10 +529,11 @@ class Planeacion extends Model
     {
         $unidades = PlanUnidade::where('id_temario', $id_temario)->get();
 
-        $unidades->map(function ($unidad) use ($plan_encabezado) {
-            $unidad->load('controlAdmin');
+        $unidades->map(function ($unidad) use ($plan_encabezado, $grupo) {
+            $unidad->load(['controlAdmin' => function($query) use ($grupo) {
+                $query->where('grupo', $grupo);
+            }]);
 
-            // Consulta para sesiones con subtemas
             $sesionesSubtemas = PlanSecuenciaDidactica::select(
                 'plan_secuencia_didacticas.fecha_sesion',
                 'plan_subtemas.descripcion as subtema_descripcion',

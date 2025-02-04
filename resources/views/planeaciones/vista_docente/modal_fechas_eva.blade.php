@@ -54,6 +54,7 @@
                                     <th>Acciones</th>
                                 @endif
                             </tr>
+                            <input type="hidden" name="grupo" value="{{ $grupo }}">
                             </thead>
                             <tbody>
                             <tr>
