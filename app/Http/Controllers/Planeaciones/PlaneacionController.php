@@ -1472,7 +1472,7 @@ class PlaneacionController extends Controller
         {
             $lineHeight = 10;
             $textWidth = $pdf->GetStringWidth($text);
-            $lineCount = ceil($textWidth / $width);
+            $lineCount = ceil($textWidth / ($width-5));
             return $lineHeight * $lineCount;
         }
 
@@ -1487,6 +1487,8 @@ class PlaneacionController extends Controller
                 $descripcion = utf8_decode(str_replace("\r\n", ' ', $proyecto->Descripcion_p));
                 $competencia = utf8_decode(str_replace("\r\n", ' ', $proyecto->competenciaU));
 
+
+
                 $widthNumero       = 50;
                 $widthDescripcion  = 100;
                 $widthCompetencia  = 77;
@@ -1497,6 +1499,12 @@ class PlaneacionController extends Controller
                 $alturaDescripcion = getCellHeightcompetencia($pdf, $widthDescripcion, $descripcion);
                 $alturaCompetencia = getCellHeightcompetencia($pdf, $widthCompetencia, $competencia);
                 $cellHeight = (max($alturaDescripcion, $alturaCompetencia, 7) / 10) * 7;
+
+                if($numero == 3)
+                {
+                    //dd($alturaDescripcion,$alturaCompetencia);
+                }
+
                 //dd($cellHeight);
 
                 $pdf->Cell($widthNumero, $cellHeight, $contadorP, 1, 0, 'C');
