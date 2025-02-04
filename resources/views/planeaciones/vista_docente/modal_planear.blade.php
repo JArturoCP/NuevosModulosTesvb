@@ -747,7 +747,13 @@
                                         </form>
                                     @endif
 
-
+{{--boton --}}
+                                    <form action="{{ route('generatePdf', ['id_materia' => $datos_materia_docente[0]->id_temario, 'grupoID' => $datos_materia_docente[0]->grupo]) }}" method="POST" target="_blank" style="display: inline;">
+                                        @csrf
+                                        <button type="submit" class="btn btn-secondary" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
+                                        Generar PDF
+                                        </button>
+                                    </form>
 
                                     @if($estado_pdf == 2)
                                         <a type="button" data-toggle="tooltip" title="Gestionar Planeación de {{ $nombre_materia }}" href="{{ url('ver_pdf', [$id_materia, $grupoE]) }}" class="btn btn-warning btn-icon-split" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
