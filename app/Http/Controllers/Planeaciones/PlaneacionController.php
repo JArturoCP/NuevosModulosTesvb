@@ -857,6 +857,8 @@ class PlaneacionController extends Controller
         $nombre_materia = $datos_mat->first()->nombre;
         $nombre_materiaOK = utf8_decode(str_replace(' ', '_', $nombre_materia));
         $fileName = preg_replace('/[^\x20-\x7E]/', '', 'planeacion_didactica_' . $nombre_materiaOK . '.pdf');
+        $encabezado = PlanEncabezado::where('id_encabezado', $request->id_encabezado)->first();
+        //dd($encabezado);
 
         DB::table('pdfs')->updateOrInsert(
             [
@@ -869,6 +871,7 @@ class PlaneacionController extends Controller
                 'id_estado' => 1, // Estado "Enviado"
                 'created_at' => now(),
                 'updated_at' => now(),
+                'id_plan_encabezado' => (int)$encabezado->id_encabezado
             ]
         );
 
@@ -877,6 +880,17 @@ class PlaneacionController extends Controller
 
     public function generatePdf(Request $request, $id_temario, $grupo)
     {
+        //dd($request->all());
+
+        $encabezado = PlanEncabezado::where('id_encabezado', $request->id_encabezado = $request->id_encabezado ?? $grupo)->first();
+        $grupo = $encabezado->grupo;
+        $id_temario = $encabezado->id_temario;
+        //dd($encabezado, $grupo, $id_temario);
+        //id_periodo y id_carrera son los mismos para el jefe y para los docentes
+
+        if (!is_int($idPeriodoCarrera = session('id_periodo_carrera')))
+            $idPeriodoCarrera = $idPeriodoCarrera[0]->id_periodo_carrera;
+
         $Gcompleto = $grupo;
         $grupoSRT = substr($grupo, 2, 1);
         $indice = PlanIndices::where('id_temario', $id_temario)
@@ -885,11 +899,12 @@ class PlaneacionController extends Controller
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia);
         $unidades = PlanTemario::temas($temario->id_unidad);
-        $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
-        $vista_docente = GnralMaterias::vista_docentes(session('id_docente'), session('id_periodo'));
-        $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'), session('id_docente'), $grupo);
+        $fechas_no_laborales = Planeacion::fechas_no_laborales($encabezado->id_personal, session('id_periodo'), $idPeriodoCarrera, $grupo, $temario->id_materia);
+        //dd(session('id_carrera')); //AQUI
+        $vista_docente = GnralMaterias::vista_docentes($encabezado->id_personal, session('id_periodo'));
+        $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'), $encabezado->id_personal, $grupo);
         $planEncabezado = PlanEncabezado::firstOrCreate(
-            ['id_personal' => session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo' => $grupo],
+            ['id_personal' => $encabezado->id_personal, 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo' => $grupo],
             ['id_carrera' => session('id_carrera')]
         );
         $sesion = Planeacion::actividades_sesion2($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
@@ -926,11 +941,17 @@ class PlaneacionController extends Controller
             ->where('c.id_carrera', '=', session('id_carrera'))
             ->groupBy('c.nombre', 'jp.id_personal', 'pr.id_personal', 'pr.nombre')
             ->get();
+
         function getCellHeight($pdf, $width, $text)
         {
             $lineHeight = 10;
+            $modifiedText = preg_replace('/\S/', 'm', $text);
+            $modifiedTextWidth = $pdf->GetStringWidth($modifiedText);
             $textWidth = $pdf->GetStringWidth($text);
-            $lineCount = ceil($textWidth / $width);
+
+            $altura = ($modifiedTextWidth + $textWidth)/2.3;
+
+            $lineCount = ceil($altura / $width);
             return $lineHeight * $lineCount;
         }
 
@@ -1130,6 +1151,7 @@ class PlaneacionController extends Controller
                 $anchoNombre = 90;
                 $altura_lineaN = 10;
                 $nombre = utf8_decode($evaluaciones->nombre);
+                $nombre = str_replace("\r\n", ' ', $nombre);
                 $nbN = $pdf->GetStringWidth($nombre) / $anchoNombre;
                 $lineasN = ceil($nbN);
                 $altura_totalN = $lineasN * $altura_lineaN;
@@ -1173,6 +1195,7 @@ class PlaneacionController extends Controller
             $pdf->Cell(38.5, 10, $totalHorasPractica, 1, 1, 'C');
             $pdf->SetXY($pdf->GetX(), $pdf->GetY());
             $comptenciaS = utf8_decode($unidade->competencia);
+            $comptenciaS = str_replace("\r\n", ' ', $comptenciaS);
             $anchoC = 197;
             $altura_linea = 6;
             $lineas = explode("\n", wordwrap($comptenciaS, 80, "\n", true));
@@ -1576,8 +1599,9 @@ class PlaneacionController extends Controller
         $pdf->Cell(0, 10, utf8_decode('Fuentes de información adicionales:'), 1, 1, 'C', true);
         foreach ($datos_mat as $fuentes) {
             $pdf->SetFont('Arial', 'B', 8);
-            $pdf->MultiCell(0, 7, utf8_decode($fuentes->fuentes_i), 1, 'L');
-
+            $fuentes->fuentes_i = utf8_decode($fuentes->fuentes_i);
+            $fuentes->fuentes_i = str_replace("\r\n", ' ', $fuentes->fuentes_i);
+            $pdf->MultiCell(0, 7,$fuentes->fuentes_i, 1, 'L');
         }
 
         $pdf->Output();

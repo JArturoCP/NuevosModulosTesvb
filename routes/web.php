@@ -99,7 +99,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::resource('planeacion', \App\Http\Controllers\Planeaciones\PlaneacionController::class);
     Route::post('/planeacion', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'store'])->name('planeacion.store');
     Route::resource('ProyectoPractica', Planeaciones\ProyectoPracticaController::class);
-    Route::get("get_temario/{id_temario}/{grupo}", [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'datos_matDoc']);
+    Route::get("get_temario/{id_temario}/{grupo}/{id_encabezado}", [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'datos_matDoc']);
     Route::get("crea_competencia/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'cargaCompetencia'])->name('cargaCompetencia');
     Route::get("crea_referencia/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'cargaReferencia'])->name('cargaReferencia');
     Route::get("Carga_PDF/{id_materia}", [\App\Http\Controllers\Planeaciones\PlanTemarioController::class, 'cargaPDF'])->name('cargaPDF');

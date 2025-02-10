@@ -761,6 +761,7 @@
                                     @if($estado_pdf == 0 || $estado_pdf == 3)
                                         <form action="{{ route('enviarpdf', ['id_materia' => $datos_materia_docente[0]->id_temario, 'grupoID' => $datos_materia_docente[0]->grupo]) }}" method="POST" style="display: inline;">
                                             @csrf
+                                            <input type="hidden" name="id_encabezado" value="{{$datos_materia_docente[0]->id_encabezado}}">
                                             <button type="submit" class="btn btn-info btn-icon-split" data-toggle="tooltip" title="Imprimir planeación a revisión" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
                                                 <i class="fas fa-paper-plane"></i>
                                                 <span class="text">Enviar Planeación</span>
@@ -769,8 +770,9 @@
                                     @endif
 
 {{--boton --}}
-                                    <form action="{{ route('generatePdf', ['id_materia' => $datos_materia_docente[0]->id_temario, 'grupoID' => $datos_materia_docente[0]->grupo]) }}" method="POST" target="_blank" style="display: inline;">
+                                    <form action="{{ route('generatePdf', ['id_materia' => $datos_materia_docente[0]->id_temario, 'grupoID' => $datos_materia_docente[0]->id_encabezado]) }}" method="POST" target="_blank" style="display: inline;">
                                         @csrf
+                                        <input type="hidden" name="id_encabezado" value="{{$datos_materia_docente[0]->id_encabezado}}">
                                         <button type="submit" class="btn btn-secondary" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
                                         Generar PDF
                                         </button>

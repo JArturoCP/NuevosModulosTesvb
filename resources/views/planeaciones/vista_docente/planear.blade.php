@@ -66,7 +66,7 @@
                             <td>
                                 <a type="button" data-toggle="tooltip"
                                    title="Gestionar Planeación de {{$materias->materia}}"
-                                   href="{{url('get_temario', [$materias->id_temario, $materias->grupo])}}">
+                                   href="{{url('get_temario', [$materias->id_temario, $materias->grupo, $materias->id_encabezado])}}">
                                     <i class="fas fa-external-link-alt"></i>
                                 </a>
                             </td>

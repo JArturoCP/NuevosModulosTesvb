@@ -11,7 +11,7 @@ class Pdf extends Model
 
 
     //protected $fillable = ['id_materia', 'file_name', 'file_path'];
-    protected $fillable = ['id_materia', 'file_name', 'file_path', 'id_estado', 'comentario', 'id_grupo'];
+    protected $fillable = ['id_materia', 'file_name', 'file_path', 'id_estado', 'comentario', 'id_grupo','id_plan_encabezado'];
     public function materia()
     {
         return $this->belongsTo(Materia::class, 'id_materia');
