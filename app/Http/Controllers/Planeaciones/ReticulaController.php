@@ -47,9 +47,10 @@ class ReticulaController extends Controller
     protected function getMateriasG(Request $request, $id_reticula)
     {
         // Obtener las materias agrupadas
-        $materias = PlanEncabezado::materias_reticula($id_reticula);
+        $materias = PlanEncabezado::materias_reticula2($id_reticula);
+        //dd($materias);
 
-// Filtrar las materias donde 'id_estado' sea igual a 1
+        // Filtrar las materias donde 'id_estado' sea igual a 1
         $materiasConEstado = $materias->map(function ($grupo) {
             return $grupo->filter(function ($materia) {
                 return $materia->id_estado === 1;
@@ -57,7 +58,7 @@ class ReticulaController extends Controller
         })->filter(function ($grupo) {
             return $grupo->isNotEmpty();
         });
-
+        //dd($materiasConEstado);
 
         return view("planeaciones.reticulas.materiasgrupo", compact("materias", "materiasConEstado"));
     }
@@ -65,6 +66,8 @@ class ReticulaController extends Controller
 
     public function actualizarEstadoEnv($id_materia, $grupo, $estado, Request $request)
     {
+        //dd($id_materia, $grupo, $estado, $request->all());
+
         $pdf = Pdf::where('id_materia', $id_materia)
             ->where('id_grupo', $grupo)
             ->first();

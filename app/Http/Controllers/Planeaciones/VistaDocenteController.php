@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers\Planeaciones;
 use App\Http\Controllers\Controller;
+use App\Models\GnralCarreras;
 use App\Models\GnralMaterias;
 use App\Models\GnralPeriodoCarreras;
 use App\Models\Pdf;
@@ -56,17 +57,36 @@ class VistaDocenteController extends Controller
         $vista_docente = GnralMaterias::vista_docente( session('id_docente'), session('id_periodo'));
         $materias_docente = GnralMaterias::materias_docente( session('id_docente'), session('id_periodo'), $id_carrera);
         $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo')])->get();
+        //id_periodo pertenece a la sesion del jefe
         $materias = PlanEncabezado::materias_docente($id_carrera);
         $materiasGrup = $materias->groupBy('descripcion');
         //return compact("vista_docente", "materias_docente", "materias", "materiasGrup");
         //return $materias_docente;
-        // dd($materias_docente);
+        //dd($materias_docente);
+
+        $materias_docente->map(function($materia){
+            $id_carrera = GnralCarreras::join('gnral_reticulas', 'gnral_carreras.id_carrera', '=', 'gnral_reticulas.id_carrera')
+                ->join('gnral_materias','gnral_reticulas.id_reticula', '=', 'gnral_materias.id_reticula')
+                ->where('gnral_materias.id_materia', $materia->id_materia)
+                ->select('gnral_carreras.id_carrera')
+                ->first();
+            $id_encabezado = PlanEncabezado::where('id_carrera', $id_carrera->id_carrera)
+                ->where('id_periodo',$materia->id_periodo)
+                ->where('id_temario',$materia->id_temario)
+                ->where('grupo', (int)$materia->grupo)
+                ->where('id_personal', $materia->id_personal)
+                ->first();
+            $materia['id_encabezado'] = $id_encabezado->id_encabezado;
+            return $materia;
+        });
+
         return view("planeaciones.vista_docente.planear", compact("vista_docente", "materias", "materias_docente","id_carrera"));
     }
 
 
-    public function datos_matDoc(Request $request, $id_temario, $grupo)
+    public function datos_matDoc($id_temario, $grupo, $id_encabezado)
     {
+        //dd($id_encabezado);
         $periodo = session('id_periodo');
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia);
@@ -103,7 +123,9 @@ class VistaDocenteController extends Controller
         $id_materia = $temario->id_materia;
         $plan_encabezado = $planEncabezado->id_encabezado;
         $unidades = Planeacion::getUnidadesWithSesiones($id_temario, $grupo, $plan_encabezado);
-//dd($unidades)
+
+
+
         $horas_por_unidad = [];
         foreach ($unidades as $unidad) {
             $total_teoria = 0;
@@ -194,6 +216,7 @@ class VistaDocenteController extends Controller
         $registros = plan_sistema_evaluacion::where('id_encabezado', $id_temario)->get();
         //dd($productos_sesion);
 
+        $datos_materia_docente[0]["id_encabezado"] = (int)$id_encabezado;
         return view('planeaciones.vista_docente.modal_planear', compact(
             'datos_materia_docente','grupoE','nombre_materia','id_materia','id_materia', 'vista_docente', 'datos_mat',
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',

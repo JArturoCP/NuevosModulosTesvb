@@ -3,6 +3,7 @@
 namespace App\Models\Planeaciones;
 
 use App\Models\GnralMaterias;
+use App\Models\GnralReticula;
 use App\Models\Planeaciones\Archivo;
 use DB;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -70,11 +71,14 @@ class PlanEncabezado extends Model
             ->leftJoin("pdfs", "gnral_materias.id_materia", "pdfs.id_materia") // Relación con la tabla 'pdfs'
             ->leftJoin("plan_estados", "pdfs.id_estado", "plan_estados.id_estado") // Relación con la tabla 'plan_estados'
             ->where("gnral_reticulas.id_reticula", $id_reticula)
+            ->where("plan_encabezado.id_periodo", session("id_periodo"))
+            ->where("plan_encabezado.id_carrera", session("id_carrera"))
             ->select(
                 "gnral_semestres.id_semestre",
                 "gnral_semestres.descripcion as semestre",
                 "gnral_materias.id_materia",
                 "gnral_materias.nombre as materia",
+                "plan_encabezado.id_encabezado as id_encabezado",  //Cuando agrego este select, se hace un desastre
                 "plan_encabezado.grupo",
                 "pdfs.id_estado", // Incluimos el id_estado
                 "plan_estados.nombre_estado",// Incluimos el nombre del estado
@@ -83,6 +87,46 @@ class PlanEncabezado extends Model
             ->distinct() // Esto asegura que no haya duplicados
             ->orderBy("gnral_semestres.id_semestre", "asc")
             ->get();
+
+// Agrupar por 'grupo'
+        $datosAgrupados = $datos->groupBy('grupo');
+
+// Ordenar las claves del grupo de manera numérica
+        $datosAgrupados = $datosAgrupados->sortKeys();
+
+        return $datosAgrupados;
+
+    }
+
+    protected function materias_reticula2($id_reticula)
+    {
+        $datos = GnralMaterias::join("gnral_reticulas", "gnral_materias.id_reticula", "gnral_reticulas.id_reticula")
+            ->join("gnral_semestres", "gnral_materias.id_semestre", "gnral_semestres.id_semestre")
+            ->join("plan_temarios", "gnral_materias.id_materia", "plan_temarios.id_materia")
+            ->join("plan_encabezado", "plan_temarios.id_temario", "plan_encabezado.id_temario")
+            ->leftJoin("pdfs", "pdfs.id_plan_encabezado", "plan_encabezado.id_encabezado")
+            //->leftJoin("pdfs", "gnral_materias.id_materia", "pdfs.id_materia") // Relación con la tabla 'pdfs'
+            ->leftJoin("plan_estados", "pdfs.id_estado", "plan_estados.id_estado") // Relación con la tabla 'plan_estados'
+            //->where("plan_encabezado.grupo", "pdfs.id_grupo")
+            ->where("gnral_reticulas.id_reticula", $id_reticula)
+            ->where("plan_encabezado.id_periodo", session("id_periodo"))
+            ->where("plan_encabezado.id_carrera", session("id_carrera"))
+            ->select(
+                "gnral_semestres.id_semestre",
+                "gnral_semestres.descripcion as semestre",
+                "gnral_materias.id_materia",
+                "gnral_materias.nombre as materia",
+                "plan_encabezado.id_encabezado as id_encabezado",
+                "plan_encabezado.grupo",
+                "pdfs.id_estado", // Incluimos el id_estado
+                "plan_estados.nombre_estado",// Incluimos el nombre del estado
+                "pdfs.comentario"
+            )
+            ->distinct() // Esto asegura que no haya duplicados
+            ->orderBy("gnral_semestres.id_semestre", "asc")
+            ->get();
+
+        //dd($datos);
 
 // Agrupar por 'grupo'
         $datosAgrupados = $datos->groupBy('grupo');
