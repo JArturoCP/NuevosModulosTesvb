@@ -51,6 +51,7 @@ class PlaneacionController extends Controller
 
     protected function fechaEva(Request $request, $id_unidad, $grupo)
     {
+
         $unidad = PlanUnidade::findOrFail($id_unidad);
         $temario = PlanTemario::findOrFail($unidad->id_temario);
 
@@ -89,7 +90,7 @@ class PlaneacionController extends Controller
 
         //if ($unidad_actual && $unidad_actual > 1) {
             $unidad_anterior = PlanUnidade::join('plan_control_admins', 'plan_unidades.id_unidad', '=', 'plan_control_admins.id_unidad')
-                ->where('plan_unidades.id_unidad', $unidad_actual + 1)
+                ->where('plan_unidades.id_unidad', $unidad_actual )
                 ->select(
                     'plan_unidades.nombre',
                     'plan_unidades.id_unidad',
@@ -97,8 +98,9 @@ class PlaneacionController extends Controller
                     'plan_control_admins.fecha_evaluacion',
                     'plan_control_admins.fecha_revision',
                     'plan_control_admins.fecha_entrega'
-                )
-                ->first();
+                //)->get();
+            //dd($unidad_anterior
+                )->first();
 
             if ($unidad_anterior) {
                 $fechas_unidad_anterior = [

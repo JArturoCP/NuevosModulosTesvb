@@ -346,7 +346,7 @@
                                 <td>{{ ucwords($informee->periodo_fin->formatLocalized('%A %d %B %Y')) }}</td>
                                 <td>
                                     @if ($informee->asignacionInforme)
-                                        {{ $informee->asignacionInforme->comite->investigador->user->gnralPersonal->nombre }}
+                                        {{ $informee->asignacionInforme->comite->investigador->user->gnralPersonal->nombre?? '' }}
                                     @else
                                         Sin datos registrados
                                     @endif
