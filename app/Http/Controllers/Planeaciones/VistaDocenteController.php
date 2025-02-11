@@ -76,7 +76,7 @@ class VistaDocenteController extends Controller
                 ->where('grupo', (int)$materia->grupo)
                 ->where('id_personal', $materia->id_personal)
                 ->first();
-            $materia['id_encabezado'] = $id_encabezado->id_encabezado;
+            $materia['id_encabezado'] = $id_encabezado ? $id_encabezado->id_encabezado :0;
             return $materia;
         });
 
