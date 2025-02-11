@@ -46,6 +46,10 @@
             <li class="nav-item">
                 <a class="nav-link {{Session::has("tipo_protocolo")?(Session::get("tipo_protocolo")==14?"active":""):""}}" data-toggle="pill" href="#tabExtensionVigencia">Extensión de Vigencia</a>
             </li>
+
+            <li class="nav-item">
+                <a class="nav-link {{Session::has("tipo_protocolo")?(Session::get("tipo_protocolo")==15?"active":""):""}}" data-toggle="pill" href="#tabFinalizado">Finalizado</a>
+            </li>
         {{--Seguimiento de proyecto
         <li class="nav-item">
             <a class="nav-link" data-toggle="pill" href="#tabSeguimientoProyecto">Seguimiento proyectos</a>
@@ -125,6 +129,13 @@
             <div class="tab-pane container {{Session::has("tipo_protocolo")?(Session::get("tipo_protocolo")==14?"active":"fade"):"fade"}}" id="tabExtensionVigencia">
                 <div class="row content-wrapper">
                     @include("investigacion.protocolos.protocolosExtensionVigencia")
+                </div>
+            </div>
+
+            {{--Finalizado--}}
+            <div class="tab-pane container {{Session::has("tipo_protocolo")?(Session::get("tipo_protocolo")==15?"active":"fade"):"fade"}}" id="tabFinalizado">
+                <div class="row content-wrapper">
+                    @include("investigacion.protocolos.protocolosFinalizados")
                 </div>
             </div>
     </div>
