@@ -52,32 +52,20 @@
                                                             <div class="btn-group" role="group" aria-label="Botones de acción" style="display: flex; justify-content: center; gap: 15px;">
 
                                                                 <!-- Botón de Ver PDF (Visible si el estado es 1) -->
-                                                                @if($mat->id_estado == 1)
+                                                                @if($mat->id_estado == 1 || $mat->id_estado == 2 || $mat->id_estado == 3 || $mat->id_estado == 4)
                                                                     @php
                                                                         $colorButton = !empty($mat->comentario) ? 'btn-danger' : 'btn-primary'; // Cambiar color a rojo si tiene comentario
                                                                     @endphp
 
-                                                                    <!--
-                                                                    <a class="btn {{ $colorButton }} btn-sm" type="button" data-toggle="tooltip" title="Gestionar Planeación de {{ $mat->materia }}"
-                                                                       href="{{ url('ver_pdf', [$mat->id_materia, $mat->grupo]) }}" style="border-radius: 8px; padding: 8px 16px;">
-                                                                        <i class="fas fa-external-link-alt"></i> Ver PDF
-                                                                    </a>
-                                                                @endi
-                                                                -->
-                                                                <form action="{{ route('generatePdf', ['id_materia' => $mat->id_materia, 'grupoID' => $mat->id_encabezado]) }}" method="POST" target="_blank" style="display: inline;">
-                                                                    @csrf
-                                                                    <input type="hidden" name="id_encabezado" value="{{$mat->id_encabezado}}">
-                                                                    <button class="btn {{ $colorButton }} btn-sm" type="submit" data-toggle="tooltip" title="Gestionar Planeación de {{ $mat->materia }}"
-                                                                            style="border-radius: 8px; padding: 8px 16px;">
-                                                                        <i class="fas fa-external-link-alt"></i> Ver PDF
-                                                                    </button>
-                                                                </form>
-
+                                                                    <form action="{{ route('generatePdf', ['id_materia' => $mat->id_materia, 'grupoID' => $mat->id_encabezado]) }}" method="POST" target="_blank" style="display: inline;">
+                                                                        @csrf
+                                                                        <input type="hidden" name="id_encabezado" value="{{$mat->id_encabezado}}">
+                                                                        <button class="btn {{ $colorButton }} btn-sm" type="submit" data-toggle="tooltip" title="Gestionar Planeación de {{ $mat->materia }}"
+                                                                                style="border-radius: 8px; padding: 8px 16px;">
+                                                                            <i class="fas fa-external-link-alt"></i> Ver PDF
+                                                                        </button>
+                                                                    </form>
                                                                 @endif
-                                                                @if($mat->materia == 'DESARROLLO DE APLICACIONES MOILES (OPTATIVA)')
-                                                                    @dd($mat->id_materia, $mat->grupo);
-                                                                @endif
-
 
                                                                 <!-- Botón de Aceptar (Visible si el estado es 1) -->
                                                                 @if($mat->id_estado == 1)

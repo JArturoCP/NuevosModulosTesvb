@@ -170,13 +170,14 @@ class InvProtocoloController extends Controller
 
         $usuarios_alumnos = User::join('gnral_alumnos', 'users.id', '=', 'gnral_alumnos.id_usuario')
             ->where('tipo_usuario', 1)
-            ->whereDate('users.created_at', '>=', $now->copy()->subYears(5))
+            ->whereDate('users.created_at', '>=', $now->copy()->subYears(7))
             ->whereDate('users.created_at', '<', $now)
             ->whereNotNull("gnral_alumnos.nombre")
             ->whereNotNull("gnral_alumnos.apaterno")
             ->whereNotNull("gnral_alumnos.amaterno")
             ->selectRaw("users.id as value, CONCAT(gnral_alumnos.nombre, ' ', gnral_alumnos.apaterno, ' ', gnral_alumnos.amaterno) as label")
             ->get();
+        //dd($usuarios_alumnos);
 
     //dd($usuarios_alumnos->toJson());
 
@@ -207,7 +208,7 @@ class InvProtocoloController extends Controller
         $dateNow = Carbon::now();
         $dateEnd = Carbon::now()->addYears(3)->addMonth(3);
         $period = CarbonPeriod::create($dateNow , $dateEnd);
-
+        //dd($period);
         foreach ($period as $date)
         {
             $first = $date->copy()->endOfMonth();
