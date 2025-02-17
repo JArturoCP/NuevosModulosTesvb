@@ -879,7 +879,29 @@ class PlaneacionController extends Controller
 
         return back()->with('success', 'PDF registrado correctamente');
     }
+    public function getCellHeight($pdf, $width, $text)
+    {
+        $lineHeight = 10;
+        $modifiedText = preg_replace('/\S/', 'm', $text);
+        $modifiedTextWidth = $pdf->GetStringWidth($modifiedText);
+        $textWidth = $pdf->GetStringWidth($text);
 
+        $altura = ($modifiedTextWidth + $textWidth)/2.3;
+
+        $lineCount = ceil($altura / $width);
+        return $lineHeight * $lineCount;
+    }
+    public function getCellHeightSistemaEva($pdf, $width, $text)
+    {
+        $lineHeight = 10;
+        $pdf->addPage();
+        $yInicial = $pdf->GetY();
+        //dd("ok".$width."-".$lineHeight."-".$text);
+        //dd($yInicial);
+        $pdf->MultiCell($width,$lineHeight, $text,1,  'L');
+        $yFinal = $pdf->GetY();
+        return $yFinal - $yInicial;
+    }
     public function generatePdf(Request $request, $id_temario, $grupo)
     {
         //dd($request->all());
@@ -943,22 +965,12 @@ class PlaneacionController extends Controller
             ->where('c.id_carrera', '=', session('id_carrera'))
             ->groupBy('c.nombre', 'jp.id_personal', 'pr.id_personal', 'pr.nombre')
             ->get();
-
-        function getCellHeight($pdf, $width, $text)
-        {
-            $lineHeight = 10;
-            $modifiedText = preg_replace('/\S/', 'm', $text);
-            $modifiedTextWidth = $pdf->GetStringWidth($modifiedText);
-            $textWidth = $pdf->GetStringWidth($text);
-
-            $altura = ($modifiedTextWidth + $textWidth)/2.3;
-
-            $lineCount = ceil($altura / $width);
-            return $lineHeight * $lineCount;
-        }
-
         $ancho = 297;
         $alto = 250;
+        $pdfTMP = new FPDF('L', 'mm', array($ancho, $alto));
+        $pdfTMP->AddPage();
+        $pdfTMP->SetFont('Arial', 'B', 10);
+
         $pdf = new FPDF('L', 'mm', array($ancho, $alto));
         $pdf->AddPage();
         $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
@@ -1155,9 +1167,9 @@ class PlaneacionController extends Controller
                 $nombre = utf8_decode($evaluaciones->nombre);
                 $nombre = str_replace("\r\n", ' ', $nombre);
                 $nbN = $pdf->GetStringWidth($nombre) / $anchoNombre;
-                $lineasN = ceil($nbN);
-                $altura_totalN = $lineasN * $altura_lineaN;
-                $pdf->MultiCell($anchoNombre, $altura_lineaN, $nombre, 1, 'C');
+                $lineasN = $this->getCellHeight($pdf, $anchoNombre, $nombre);
+                $pdf->MultiCell($anchoNombre, $altura_lineaN, $nombre , 1, 'C');
+                $altura_totalN =  $lineasN;
                 $pdf->SetXY($pdf->GetX() - 207, $pdf->GetY() - $altura_totalN);
                 $anchoCelda1 = 40;
                 $anchoCelda2 = 70;
@@ -1262,52 +1274,28 @@ class PlaneacionController extends Controller
                     $fechas_subtemas_eventos[$fecha]['estrategias'][] = $sesion->estrategias;
                 }
             }
-            //dd($fechas_subtemas_eventos);
 
-            /*
-            foreach ($fechas_subtemas_eventos as $fecha => $data) {
-                $subtemas_eventos_concat = implode("\n", $data['subtemas_eventos']);
-                $estrategiasRN = implode("\n", $data['estrategias']);
-                $estrategias_concat = str_replace("\r\n", ' ', $estrategiasRN);
-
-                // Ajustar la altura de las celdas según el contenido
-                $subtema_evento_altura = getCellHeight($pdf, 65, utf8_decode($subtemas_eventos_concat));
-                $altura_fila = max($subtema_evento_altura, 5);
-
-                $pdf->Cell(20, $altura_fila, $data['contador'], 1, 0, 'C');
-                $pdf->Cell(30, $altura_fila, utf8_decode($fecha), 1, 0, 'C');
-                $pdf->SetFont('Arial', 'B', 10);
-                $pdf->MultiCell(80, 10, utf8_decode($subtemas_eventos_concat), 1, 'L');
-                $pdf->SetXY($pdf->GetX() + 130, $pdf->GetY() - $altura_fila);
-                $pdf->MultiCell(147, $altura_fila, utf8_decode($estrategias_concat), 1, 'C');
-            }
-            */
 
             foreach ($fechas_subtemas_eventos as $fecha => $data) {
                 $subtemas_eventos_concat = implode("\n", $data['subtemas_eventos']);
                 $estrategiasRN = implode("\n", $data['estrategias']);
                 $estrategias_concat = str_replace("\r\n", ' ', $estrategiasRN);
                 $subtemas_eventos_concat = str_replace("\n", ' ', $subtemas_eventos_concat);
-                $subtema_evento_altura = getCellHeight($pdf, 80, utf8_decode($subtemas_eventos_concat));
-                $estrategia_altura = getCellHeight($pdf, 147, utf8_decode($estrategias_concat));
+                $subtema_evento_altura = $this->getCellHeight($pdf, 80, utf8_decode($subtemas_eventos_concat));
+                $estrategia_altura = $this->getCellHeight($pdf, 147, utf8_decode($estrategias_concat));
                 $altura_fila = (max($subtema_evento_altura, $estrategia_altura, 5)/10)*7;
                 $pdf->Cell(20, $altura_fila, $data['contador'], 1, 0, 'C');
                 $pdf->Cell(30, $altura_fila, utf8_decode($fecha), 1, 0, 'C');
                 $x_subtemas = $pdf->GetX();
                 $y_subtemas = $pdf->GetY();
-                if($subtema_evento_altura > $estrategia_altura){
-                    $pdf->MultiCell(80, 7, utf8_decode($subtemas_eventos_concat), 1, 'L');
-                    $pdf->SetXY($x_subtemas + 80, $y_subtemas);
-                    $pdf->MultiCell(147, 7, utf8_decode($estrategias_concat), 0, 'C');
-                    $pdf->SetY($y_subtemas + $altura_fila);
-                    $pdf->Rect($x_subtemas+80,$y_subtemas,147,$altura_fila);
-                }else{
-                    $pdf->MultiCell(80, 7, utf8_decode($subtemas_eventos_concat), 0, 'L');
-                    $pdf->SetXY($x_subtemas + 80, $y_subtemas);
-                    $pdf->MultiCell(147, 7, utf8_decode($estrategias_concat), 1, 'J');
-                    $pdf->SetY($y_subtemas + $altura_fila);
-                    $pdf->Rect($x_subtemas,$y_subtemas,80,$altura_fila);
-                }
+
+                $pdf->MultiCell(80, 7, utf8_decode($subtemas_eventos_concat), 0, 'L');
+                $pdf->SetXY($x_subtemas + 80, $y_subtemas);
+                $pdf->MultiCell(147, 7, utf8_decode($estrategias_concat), 0, 'J');
+                $pdf->SetY($y_subtemas + $altura_fila);
+                $pdf->Rect($x_subtemas,$y_subtemas,80,$altura_fila);
+                $pdf->Rect($x_subtemas+80,$y_subtemas,147,$altura_fila);
+
 
             }
 
@@ -1351,6 +1339,9 @@ class PlaneacionController extends Controller
         $anchoCelda = 35;
         $alturaLinea = 4;
         $pdf->Cell($anchoCeldaUnidad, 10, utf8_decode('Unidad:'), 1, 0, 'C', true);
+        foreach ($ejes as $eje) {
+            $pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($eje->descripcion), 1, 0, 'C', true);
+        }
         $pdf->Ln();
         foreach ($unidades as $unidad) {
             $unidadesA[] = $unidad->numero . '. ' . $unidad->nombre;
@@ -1360,98 +1351,90 @@ class PlaneacionController extends Controller
             $factoresA[$id_unidad] = plan_sistema_evaluacion::getFactoresPonderacionByEncabezadoYUnidad($id_encabezado, $id_unidad);
         }
 
-/*
+        //dd($factoresA);
+
+
         foreach ($unidadesA as $index => $unidad) {
-            //dd($index, $unidad); // 0 , Nombre unidad
+
+            $pdf->SetFillColor(211, 211, 211);
+
+
             $factores = $factoresA[$unidadID[$index]];
-            //dd($factores); //Todos los factores por unidad
+
             $factoresPorEjes = [];
+
             foreach ($factores as $factor) {
                 $factoresPorEjes[$factor->id_eje][] = $factor;
             }
-            //dd($factoresPorEjes);
-            $pdf->SetFont('Arial', 'B', 10);
+            $pdf->SetFont('Arial', '', 10);
 
-            $pdf->MultiCell(35, 10, utf8_decode($unidad), 1, 0, 'C', true);
-            //dd($unidad); //Nombre de unidad
-
-            $pdf->SetXY($pdf->GetX() + 35, $pdf->GetY() - 30);
-            foreach ($ejes as $eje) {
-                $pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($eje->descripcion), 1, 0, 'C', true);
-            }  //dd($ejes); //Ser, Convivir, Saber, Hacer
-
-            $pdf->Ln();
+            $pdfTMP->SetFont('Arial', '', 10);
+            //$pdf->Ln();
             $maxFactores = 0;
             foreach ($ejes as $eje) {
                 if (isset($factoresPorEjes[$eje->id])) {
                     $maxFactores = max($maxFactores, count($factoresPorEjes[$eje->id]));
                 }
             }
+            $textos = [];
             for ($i = 0; $i < $maxFactores; $i++) {
-                $pdf->SetXY($pdf->GetX() + 35, $pdf->GetY());
                 foreach ($ejes as $eje) {
                     if (isset($factoresPorEjes[$eje->id]) && isset($factoresPorEjes[$eje->id][$i])) {
-                        //if($factoresPorEjes[$eje->id][0]->descripcion == 'Hacer')
-                        //dd($factoresPorEjes[$eje->id]);
+
                         $factor = $factoresPorEjes[$eje->id][$i];
-                        //dd($factor);
-                        $pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($factor->desc_factor . ' (' . $factor->ponderacion . '%)'), 1, 0, 'C');
-                    } else {
-                        $pdf->Cell($anchoCeldaEje, $alturaLineaEje, '', 1, 0, 'C');
+                        $desc_factor=utf8_decode($factor->desc_factor . ' (' . $factor->ponderacion . '%)');
+                        $textos[$factor->descripcion]= ($textos[$factor->descripcion]??'').$desc_factor."\n";
+                        //$pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($factor->desc_factor . ' (' . $factor->ponderacion . '%)'), 1, 0, 'C');
+
                     }
                 }
-                $pdf->Cell(0, $alturaLineaEje, '', 0, 1, 'C', true);
+              //  $pdf->Cell(0, $alturaLineaEje, '', 0, 1, 'C', true);
             }
-            if ($i < $maxFactores) {
-                $pdf->Cell(0, $alturaLineaEje, '', 1, 1, 'C', true);
+
+            $textos= array_map(fn($value)=>rtrim($value), $textos); //marca error en fn pero si funciona jajaja
+            $textos ["unidad"]= utf8_decode($unidad);
+            //if($index==3)
+            //    dd($textos);
+            $maxHeight = array_reduce(array_keys($textos), function ($carry, $key) use ($textos, $pdfTMP, $anchoCeldaEje) {
+                return ($this->getCellHeightSistemaEva($pdfTMP, $key == "unidad" ? 35 : $anchoCeldaEje, $textos[$key]) >
+                    $this->getCellHeightSistemaEva($pdfTMP, $carry == "unidad" ? 35 : $anchoCeldaEje, $textos[$carry] ?? ''))
+                    ? $key
+                    : $carry;
+            }, array_key_first($textos));
+            $keyMax=$maxHeight;
+            $maxHeight=($this->getCellHeightSistemaEva($pdfTMP,$maxHeight=="unidad"?35:$anchoCeldaEje,$textos[$maxHeight]));
+
+            if($pdf->GetY() + $maxHeight>220) {
+                $pdf->AddPage();
             }
-        }
-*/
+            //dd($maxHeight);
 
 
-        foreach ($unidadesA as $index => $unidad) {
-            $factores = $factoresA[$unidadID[$index]];
-            $factoresPorEjes = [];
+            $pdf->Rect($pdf->GetX(), $pdf->GetY(), 35, $maxHeight,'DF');
+            //$pdf->SetXY($pdf->GetX() - 35, $pdf->GetY() - 30);
+            $yTMP=$pdf->GetY();
 
-            foreach ($factores as $factor) {
-                $factoresPorEjes[$factor->id_eje][] = $factor;
-            }
-            $pdf->SetFont('Arial', 'B', 10);
+            $pdf->MultiCell(35, 10, utf8_decode($unidad), 0, 'L',  true);
+            $pdf->SetXY($pdf->GetX() + 35, $yTMP - $maxHeight);
+            //$yTMP=$pdf->GetY();
 
-            $pdf->MultiCell(35, 10, utf8_decode($unidad), 1, 0, 'C', true);
+            $setPosition=$pdf->GetX();
+            $pdf->SetFillColor(255, 255, 255);
 
-            //dd($unidad);
-            $pdf->SetXY($pdf->GetX() + 35, $pdf->GetY() - 30);
             foreach ($ejes as $eje) {
-                $pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($eje->descripcion), 1, 0, 'C', true);
+                $pdf->SetXY($setPosition, $yTMP);
+                $pdf->Rect($pdf->GetX(), $pdf->GetY(), $anchoCeldaEje, $maxHeight,'DF');
+                $pdf->MultiCell($anchoCeldaEje, $alturaLineaEje, utf8_decode($textos[$eje->descripcion]), 0, 0, 'L');
+                $setPosition=$setPosition+$anchoCeldaEje;
+
             }
-            $pdf->Ln();
-            $maxFactores = 0;
-            foreach ($ejes as $eje) {
-                if (isset($factoresPorEjes[$eje->id])) {
-                    $maxFactores = max($maxFactores, count($factoresPorEjes[$eje->id]));
-                }
-            }
-            for ($i = 0; $i < $maxFactores; $i++) {
-                $pdf->SetXY($pdf->GetX() + 35, $pdf->GetY());
-                foreach ($ejes as $eje) {
-                    if (isset($factoresPorEjes[$eje->id]) && isset($factoresPorEjes[$eje->id][$i])) {
-                        //if($factoresPorEjes[$eje->id][0]->descripcion == 'Hacer')
-                            //dd($factoresPorEjes[$eje->id]);
-                        $factor = $factoresPorEjes[$eje->id][$i];
-                        $pdf->Cell($anchoCeldaEje, $alturaLineaEje, utf8_decode($factor->desc_factor . ' (' . $factor->ponderacion . '%)'), 1, 0, 'C');
-                    } else {
-                        $pdf->Cell($anchoCeldaEje, $alturaLineaEje, '', 1, 0, 'C');
-                    }
-                }
-                $pdf->Cell(0, $alturaLineaEje, '', 0, 1, 'C', true);
-            }
-            if ($i < $maxFactores) {
-                $pdf->Cell(0, $alturaLineaEje, '', 1, 1, 'C', true);
-            }
+
+            //$pdf->SetXY($pdf->GetX() + 35, $pdf->GetY());
+            $pdf->setXY(10,$yTMP+$maxHeight);
+
+            //$pdf->Ln();
+
         }
-
-
 
         $pdf->SetFont('Arial', 'B', 12);
         $pdf->MultiCell(0, 5, utf8_decode("Nota: En caso de encontrar cualquiera de las actividades plagiadas o falsificadas el estudiante perderá el derecho de\nevaluación de todos los ejes."), 1, 'C');
@@ -1605,7 +1588,8 @@ class PlaneacionController extends Controller
             $fuentes->fuentes_i = str_replace("\r\n", ' ', $fuentes->fuentes_i);
             $pdf->MultiCell(0, 7,$fuentes->fuentes_i, 1, 'L');
         }
-
+        //$pdfTMP->Output();
+        //exit;
         $pdf->Output();
         exit;
     }
