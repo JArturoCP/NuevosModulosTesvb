@@ -90,7 +90,7 @@
                                 </tr>
                                 </thead>
                                 <tbody>
-{{-- <<<<<<< HEAD --}}
+{{-- <<<<<<< HEAD
                                 @php
                                     $contador = 1;
                                 @endphp
@@ -101,14 +101,14 @@
                                         <td><a href="{{ asset($url) }}" target="_blank"><b>Documento PDF</b></a></td>
                                     </tr>
                                 @endforeach
-{{-- =======
+                                 --}}
+
                                     @foreach($descripcionPE as $meta)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td><a href="{{ asset('/storage/'.$meta->documento) }}" target="_blank"><b>Documento PDF</b></a></td>
                                         </tr>
                                     @endforeach
->>>>>>> 3690a1dcfcb22972f37aeef7c9212dddafe99838 --}}
                                 </tbody>
                             </table>
                         </div>
