@@ -87,7 +87,7 @@ class GnralMaterias extends Model
            ->where("gnral_periodo_carreras.id_periodo", $id_periodo)
             ->where("gnral_reticulas.id_carrera",$id_carrera)
             ->get();
-
+            //dd($materias_docente);
         return $materias_docente;
 
     }
