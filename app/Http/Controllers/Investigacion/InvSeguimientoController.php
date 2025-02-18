@@ -134,6 +134,7 @@ class InvSeguimientoController extends Controller
             ->select('inv_seguimiento_metas.documento', 'inv_productose.descripcion_pe', 'inv_seguimiento_metas.cantidad_lograda', 'inv_seguimiento_metas.justificacion')
             ->get();
 
+       // dd($descripcionPE);
         $actividades = DB::table('inv_asigna_informes')
             ->join('inv_informes', 'inv_asigna_informes.id_informe', '=', 'inv_informes.id_informe')
             ->join('inv_seguimiento_act', 'inv_informes.id_informe', '=', 'inv_seguimiento_act.id_informe')
