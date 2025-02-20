@@ -22,11 +22,9 @@
             }
         }
 
-        foreach ($fecha_evaluacion_no_disp as $fechas) {
-            foreach ($fechas as $f) {
+        foreach ($fecha_evaluacion_no_disp as $f) {
                 $fechas_no_disp[] = $f->fecha_evaluacion;
                 $fechas_no_disp[] = $f->fecha_revision;
-            }
         }
 
         $fechas_evaluacion = array_diff($fechas_semestre, $fechas_no_disp);
@@ -40,6 +38,7 @@
                     <div class="modal-body">
                         <input type="hidden" name="id_unidad" value="{{ $id_unidad }}">
                         <input type="hidden" name="grupo" value="{{ $grupo }}">
+                        <input type="hidden" name="id_encabezado" value="{{ $planEncabezado[0]->id_encabezado }}">
                         <table class="table" style="table-layout: fixed;">
                             <thead>
                             <tr>

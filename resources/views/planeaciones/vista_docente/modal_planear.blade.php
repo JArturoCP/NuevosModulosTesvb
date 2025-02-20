@@ -322,7 +322,7 @@
                                                         data-target="#collapse{{$unidad->id_unidad}}"
                                                         aria-expanded="true"
                                                         aria-controls="collapse{{$unidad->id_unidad}}">
-                                                    Unidad {{$unidad->numero}}: "{{$unidad->nombre}}"
+                                                    Unidad {{$unidad->numero}}: "{{$unidad->nombre}}"       {{-- --}}
                                                 </button>
                                             </h5>
                                         </div>
@@ -350,7 +350,7 @@
                                                                 <th style="text-align: right;">
                                                                     <a type="button" data-toggle="tooltip"
                                                                        title="Agregar sesión"
-                                                                       href="{{ route('editPlaneacion', [$datos_materia_docente[0]->id_temario, $unidad->id_unidad, $datos_materia_docente[0]->grupo]) }}"
+                                                                       href="{{ route('editPlaneacion', [$datos_materia_docente[0]->id_temario, $unidad->id_unidad, $datos_materia_docente[0]->grupo, $planEncabezado[0]->id_encabezado]) }}"
                                                                        class="btn btn-info btn-icon-split">
                                                                         <span class="icon text-white-50">
                                                                               <i class="fas fa-plus-circle"></i>
@@ -362,7 +362,7 @@
                                                                     @if(!(isset($fecha_eva[$unidad->id_unidad]) && count($fecha_eva[$unidad->id_unidad]) > 0))
                                                                         <div style="text-align: center;">
                                                                             <a type="button" data-toggle="tooltip"
-                                                                               href="{{ route('CreateFechaEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo]) }}"
+                                                                               href="{{ route('CreateFechaEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, $planEncabezado[0]->id_encabezado]) }}"
                                                                                class="btn btn-info btn-icon-split">
                                                                                 <span class="icon text-white-50">
                                                                                     <i class="fas fa-plus-circle"></i>
@@ -740,17 +740,15 @@
                                                 Registro de calificaciones al<br>Sistema de Gestión Institucional:
                                             </td>
                                         </tr>
-                                        @foreach($fecha_eva as $fe)
-                                            @foreach($fe as $x)
-                                                <tr style="height: 22px;">
-                                                    <td style="width: 25%; height: 22px;text-align: center">{{ App\Helpers\NumberHelper::romanNumeral($x->numero) }}
-                                                        - {{$x->nombre}}
-                                                    </td>
-                                                    <td style="width: 24.9476%; height: 22px;text-align: center">{{$x->fecha_evaluacion}}</td>
-                                                    <td style="width: 24.9476%; height: 22px;text-align: center">{{$x->fecha_revision}}</td>
-                                                    <td style="width: 24.9476%; height: 22px;text-align: center">{{$x->fecha_entrega}}</td>
-                                                </tr>
-                                            @endforeach
+                                        @foreach($fecha_eva as $x)
+                                            <tr style="height: 22px;">
+                                                <td style="width: 25%; height: 22px;text-align: center">{{ App\Helpers\NumberHelper::romanNumeral($x->numero) }}
+                                                    - {{$x->nombre}}
+                                                </td>
+                                                <td style="width: 24.9476%; height: 22px;text-align: center">{{$x->fecha_evaluacion}}</td>
+                                                <td style="width: 24.9476%; height: 22px;text-align: center">{{$x->fecha_revision}}</td>
+                                                <td style="width: 24.9476%; height: 22px;text-align: center">{{$x->fecha_entrega}}</td>
+                                            </tr>
                                         @endforeach
                                         </tbody>
                                     </table>

@@ -427,8 +427,14 @@ class Planeacion extends Model
             ->get()->groupBy('id_unidad');
         return $tabla;
     }
-    protected function fechas_eva($id_temario, $grupo){
+    protected function fechas_eva($id_temario, $grupo, $id_encabezado){
+        //dd($id_encabezado);
+        //$plan_encabezado = PlanEncabezado::find($id_encabezado);
+        //dd($plan_encabezado);
         $tabla = PlanControlAdmin::join("plan_unidades", "plan_unidades.id_unidad", "plan_control_admins.id_unidad")
+            ->where("plan_unidades.id_temario", $id_temario)
+            ->where("plan_control_admins.grupo", $grupo)
+            ->where("plan_control_admins.id_encabezado", $id_encabezado)
             ->select("plan_control_admins.id_control_admin",
                 "plan_unidades.numero",
                 "plan_unidades.nombre",
@@ -437,10 +443,10 @@ class Planeacion extends Model
                 "plan_control_admins.fecha_evaluacion",
                 "plan_control_admins.fecha_revision",
                 "plan_control_admins.fecha_entrega")
-            ->where("plan_unidades.id_temario", $id_temario)
-            ->where("plan_control_admins.grupo", $grupo)
-            ->orderby('numero')
-            ->get()->groupBy('id_unidad');
+            ->orderby('plan_unidades.numero')
+            //->groupBy('plan_unidades.id_unidad')
+            ->get();
+        //dd($tabla);
         return $tabla;
     }
 
@@ -530,8 +536,8 @@ class Planeacion extends Model
         $unidades = PlanUnidade::where('id_temario', $id_temario)->get();
 
         $unidades->map(function ($unidad) use ($plan_encabezado, $grupo) {
-            $unidad->load(['controlAdmin' => function($query) use ($grupo) {
-                $query->where('grupo', $grupo);
+            $unidad->load(['controlAdmin' => function($query) use ($grupo, $plan_encabezado) {
+                $query->where('id_encabezado', $plan_encabezado);
             }]);
 
             $sesionesSubtemas = PlanSecuenciaDidactica::select(

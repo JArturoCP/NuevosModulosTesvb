@@ -183,7 +183,9 @@ class VistaDocenteController extends Controller
         $factores = Plan_factores::select("id_factor","desc_factor")->get()->pluck("desc_factor","id_factor");
         $ejes = plan_ejes::all();
 
-        $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
+        //dd($plan_encabezado);
+        $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo, $id_encabezado);
+        //dd($fecha_eva);
         $pp = Planeacion::proyectoPractica($id_temario, $grupo);
 
         $productos_sesion = Planeacion::productos_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
@@ -193,12 +195,10 @@ class VistaDocenteController extends Controller
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
 
         // Formato de fechas de evaluación
-        foreach ($fecha_eva as $key => $fecha) {
-            foreach ($fecha as $key => $f) {
+        foreach ($fecha_eva as $key => $f) {
                 $f['fecha_evaluacion'] = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
                 $f['fecha_revision'] = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
                 $f['fecha_entrega'] = Carbon::createFromFormat('Y-m-d', $f->fecha_entrega)->format('d-m-Y');
-            }
         }
 
         foreach ($fechas_sesion as $key => $fecha) {

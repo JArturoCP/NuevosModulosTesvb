@@ -54,6 +54,7 @@ class PlanControlAdminController extends Controller
                 'fecha_evaluacion' => $fecha_eva,
                 'fecha_revision' => $fecha_rev,
                 'fecha_entrega' => $fecha_entrega,
+                'id_encabezado' => $request->id_encabezado,
             ]
         );
 

@@ -26,11 +26,11 @@
         }
 
         // Agregar las fechas de evaluación, revisión y entrega
-        foreach($fechas_evaluacion as $fechas){
-            foreach($fechas as $f){
+        foreach($fechas_evaluacion as $f){
+
                 array_push($fechas_no_disp, $f->fecha_evaluacion);
                 array_push($fechas_no_disp, $f->fecha_revision);
-            }
+
         }
 
         $array = array_diff($fechas_semestre, $fechas_no_disp);

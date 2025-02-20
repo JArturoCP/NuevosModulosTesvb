@@ -49,7 +49,7 @@ class PlaneacionController extends Controller
         return redirect()->back()->with(['temas_doc' => true, "subtema" => $temas]);
     }
 
-    protected function fechaEva(Request $request, $id_unidad, $grupo)
+    protected function fechaEva(Request $request, $id_unidad, $grupo, $id_encabezado)
     {
 
         $unidad = PlanUnidade::findOrFail($id_unidad);
@@ -68,14 +68,12 @@ class PlaneacionController extends Controller
             session('id_carrera'),
             $grupo
         );
-        $fecha_evaluacion_no_disp = Planeacion::fechas_eva($unidad->id_temario, $grupo);
+        $fecha_evaluacion_no_disp = Planeacion::fechas_eva($unidad->id_temario, $grupo, $id_encabezado);
 
-        foreach ($fecha_evaluacion_no_disp as &$fechas) {
-            foreach ($fechas as &$f) {
+        foreach ($fecha_evaluacion_no_disp as &$f) {
                 $f['fecha_evaluacion'] = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
                 $f['fecha_revision'] = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
                 $f['fecha_entrega'] = Carbon::createFromFormat('Y-m-d', $f->fecha_entrega)->format('d-m-Y');
-            }
         }
 
         foreach ($fechas_sesion as &$fechas) {
@@ -164,8 +162,9 @@ class PlaneacionController extends Controller
         return redirect()->back()->with(['edit_fecha_eva' => true, 'id_unidad' => $id_unidad, 'grupo' => $grupo, 'fechas_disp' => $fechas_no_laborales, 'fechas_no_disp' => $fechas_sesion, 'unidad' => $unidad, "fecha_evaluacion_no_disp" => $fecha_evaluacion_no_disp]);
     }
 
-    protected function editPlanea(Request $request, $id_temario, $id_unidad, $grupo)
+    protected function editPlanea(Request $request, $id_temario, $id_unidad, $grupo, $id_encabezado)
     {
+        $plan_encabezado = PlanEncabezado::find($id_encabezado);
 
         $temario = PlanTemario::findOrFail($id_temario);
         $temas = PlanTemario::temasPlaneacion($temario->id_materia, $id_unidad);
@@ -180,9 +179,8 @@ class PlaneacionController extends Controller
         $even_sesion = Planeacion::eventos_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
         $estra_sesion = Planeacion::estrategias_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
         $prod_sesion = Planeacion::productos_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
-        $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
-        foreach ($fecha_eva as $key => $fecha) {
-            foreach ($fecha as $key => $f) {
+        $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo, $plan_encabezado->id_encabezado);
+        foreach ($fecha_eva as $key => $f) {
                 $fecha_eval = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
                 $fecha_rev = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
                 $fechaa_ent = Carbon::createFromFormat('Y-m-d', $f->fecha_entrega)->format('d-m-Y');
@@ -190,7 +188,6 @@ class PlaneacionController extends Controller
                 $f['fecha_evaluacion'] = $fecha_eval;
                 $f['fecha_revision'] = $fecha_rev;
                 $f['fecha_entrega'] = $fechaa_ent;
-            }
         }
         foreach ($temas[0]['unidades'] as $key => $value) {
             $value['select'] = false;
