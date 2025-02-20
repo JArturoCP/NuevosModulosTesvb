@@ -43,7 +43,7 @@
                         <table class="table" style="table-layout: fixed;">
                             <thead>
                             <tr>
-                                <th colspan="5" style="text-align: center;">Fecha Evaluación</th>
+                                <th colspan="5" style="text-align: center;">Fecha Evaluación  {{$unidad->numero}}</th>
                             </tr>
                             <tr>
                                 <th>Unidad</th>
@@ -85,7 +85,7 @@
                                 </td>
                                 @if($unidad->numero )
                                     <td>
-                                        <button id="btnfechasanteriores" type="button" class="btn btn-secondary" onclick="llenarFechasAnteriores()">Usar Fechas de Unidad Siguiente</button>
+                                        <button id="btnfechasanteriores" type="button" class="btn btn-secondary" onclick="llenarFechasAnteriores()">Compartir fecha con otra unidad</button>
                                     </td>
                                 @endif
                             </tr>
@@ -132,9 +132,10 @@
     }
 
     @if(isset($unidad_anterior))
+
     function llenarFechasAnteriores() {
         const fechasUnidadPasada = @json($unidad_anterior);
-
+        console.log(fechasUnidadPasada);
         const nuevaOpcion = document.createElement("option");
         const nuevaOpcion2 = document.createElement("option");
         const nuevaOpcion3 = document.createElement("option");
@@ -175,7 +176,7 @@
         select3.removeChild(select3.lastChild);
         select.parentElement.style = '';
         const boton = document.getElementById('btnfechasanteriores');
-        boton.innerHTML = 'Usar Fechas de Unidad Pasada';
+        boton.innerHTML = 'Compartir fecha con otra unidad';
         boton.setAttribute('onclick', 'llenarFechasAnteriores()');
     }
 

@@ -53,6 +53,7 @@ class PlaneacionController extends Controller
     {
 
         $unidad = PlanUnidade::findOrFail($id_unidad);
+
         $temario = PlanTemario::findOrFail($unidad->id_temario);
 
         $fechas_no_laborales = Planeacion::fechas_no_laborales(
@@ -89,8 +90,9 @@ class PlaneacionController extends Controller
         $fechas_unidad_anterior = [];
 
         //if ($unidad_actual && $unidad_actual > 1) {
-            $unidad_anterior = PlanUnidade::join('plan_control_admins', 'plan_unidades.id_unidad', '=', 'plan_control_admins.id_unidad')
-                ->where('plan_unidades.id_unidad', $unidad_actual )
+            $unidad_anterior = PlanUnidade::join('plan_control_admins', 'plan_unidades.id_unidad', 'plan_control_admins.id_unidad')
+                ->where('plan_unidades.id_temario', $unidad->id_temario)
+                ->where('plan_unidades.numero','<', $unidad->numero)
                 ->select(
                     'plan_unidades.nombre',
                     'plan_unidades.id_unidad',
@@ -99,8 +101,8 @@ class PlaneacionController extends Controller
                     'plan_control_admins.fecha_revision',
                     'plan_control_admins.fecha_entrega'
                 //)->get();
-            //dd($unidad_anterior
-                )->first();
+
+                )->orderBy("plan_unidades.numero","desc")->first();
 
             if ($unidad_anterior) {
                 $fechas_unidad_anterior = [
