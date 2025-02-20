@@ -243,8 +243,12 @@ class InvProtocoloController extends Controller
                         ->count();
                     return $proyecto['informe_ok'] = $informe_key;
         });
-
-        //dd($informe_realizado);
+        $inv_convocatoria = InvConvocatoria::where('fecha_inicio','<=', now())
+            ->where('fecha_fin','>=',now())
+            ->whereIn('id_estado', [2, 3])
+            ->first();
+        $statusConvocatoria = $inv_convocatoria?true:false;
+        //dd($statusConvocatoria, $inv_convocatoria);
 
         return view('investigacion.protocolos.index',
             [   'breadcrumbs' => $breadcrumbs,
@@ -265,6 +269,7 @@ class InvProtocoloController extends Controller
                 'proyectoCaputuraCount' =>$proyectoCaputuraCount,
                 'proyectoExtensionVigencia' =>$proyectoExtensionVigencia,
                 'proyectofinalizado'=>$proyectofinalizado,
+                'statusConvocatoria'=>$statusConvocatoria,
             ],compact("datesEnd","datesStart",'convocatoria','inv_periodo_envio_inf'));
 
     }

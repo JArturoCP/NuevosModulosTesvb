@@ -769,21 +769,24 @@
                                         </form>
                                     @endif
 
-{{--boton --}}
-                                    <form action="{{ route('generatePdf', ['id_materia' => $datos_materia_docente[0]->id_temario, 'grupoID' => $datos_materia_docente[0]->id_encabezado]) }}" method="POST" target="_blank" style="display: inline;">
-                                        @csrf
-                                        <input type="hidden" name="id_encabezado" value="{{$datos_materia_docente[0]->id_encabezado}}">
-                                        <button type="submit" class="btn btn-secondary" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
-                                        Generar PDF
-                                        </button>
-                                    </form>
-
                                     @if($estado_pdf == 2)
-                                        <a type="button" data-toggle="tooltip" title="Gestionar Planeación de {{ $nombre_materia }}" href="{{ url('ver_pdf', [$id_materia, $grupoE]) }}" class="btn btn-warning btn-icon-split" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
-                                            <i class="fas fa-print"></i>
-                                            <span class="text">Imprimir Planeación</span>
-                                        </a>
+                                        <form action="{{ route('generatePdf', ['id_materia' => $datos_materia_docente[0]->id_temario, 'grupoID' => $datos_materia_docente[0]->id_encabezado]) }}" method="POST" target="_blank" style="display: inline;">
+                                            @csrf
+                                            <input type="hidden" name="id_encabezado" value="{{$datos_materia_docente[0]->id_encabezado}}">
+
+                                            <button type="submit" class="btn btn-warning btn-icon-split" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
+                                                <i class="fas fa-print"></i>
+                                                Imprimir Planeación
+                                            </button>
+                                        </form>
                                     @endif
+
+                                    {{--
+                                       <a type="button" data-toggle="tooltip" title="Gestionar Planeación de {{ $nombre_materia }}" href="{{ url('ver_pdf', [$id_materia, $grupoE]) }}" class="btn btn-warning btn-icon-split" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
+                                        <i class="fas fa-print"></i>
+                                        <span class="text">Imprimir Planeación</span>
+                                       </a>
+                                    --}}
 
                                     @if($estado_pdf == 3)
                                         <a type="button" data-toggle="tooltip" title="Ver Comentarios de {{ $nombre_materia }}" href="javascript:void(0);" data-target="#modalComentarios{{ $id_materia }}-{{ $grupoE }}" onclick="loadComentarios({{ $id_materia }}, {{ $grupoE }})" class="btn btn-info btn-icon-split" style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
