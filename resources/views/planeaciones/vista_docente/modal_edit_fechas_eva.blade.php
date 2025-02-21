@@ -22,12 +22,12 @@
             }
         }
 
-        foreach($fecha_evaluacion_no_disp as $fechas){
-            foreach($fechas as $f){
+        foreach($fecha_evaluacion_no_disp as $f){
+
                 array_push($fechas_no_disp, $f->fecha_evaluacion);
                 array_push($fechas_no_disp, $f->fecha_revision);
                 array_push($fechas_no_disp, $f->fecha_entrega);
-            }
+
         }
 
         // Excluir fechas de la evaluación actual

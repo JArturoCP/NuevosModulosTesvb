@@ -168,6 +168,7 @@ class Planeacion extends Model
 
     protected function fechas_sesion($id_temario, $id_periodo, $id_carrera, $grupo)
     {
+        $id_persona = session('id_persona');
         // Obtener las fechas de evaluación, revisión y entrega
         $fechas_evaluacion = $this->fecha_eva($id_temario, $grupo);
 
@@ -201,6 +202,7 @@ class Planeacion extends Model
             ->where("plan_encabezado.id_periodo", $id_periodo)
             ->where("plan_encabezado.id_carrera", $id_carrera)
             ->where("plan_encabezado.grupo", $grupo)
+            ->where("plan_encabezado.id_personal", $id_persona)
             ->whereNotIn("plan_secuencia_didacticas.fecha_sesion", $fechas_excluidas)  // Excluir las fechas de evaluación, revisión y entrega
             ->select("plan_secuencia_didacticas.fecha_sesion", "plan_unidades.numero as unidad", "plan_secuencia_didacticas.id_secuencia", "plan_encabezado.id_encabezado")
             ->orderBy('fecha_sesion', 'asc')

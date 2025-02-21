@@ -83,15 +83,15 @@
                 </div>
                 @endcan
 
-                {{--
-                @if(session('id_carrera'))
+
+                @can('Planeacion Ver reticulasjefe')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item text-center" href="{{ route('reticulas.materiasxreticula', ['id_carrera' => session('id_carrera')]) }}">
                             Ver Planeaciones
                         </a>
                     </div>
-                @endif
-                --}}
+                @endcan
+
 
             </div>
         </li>

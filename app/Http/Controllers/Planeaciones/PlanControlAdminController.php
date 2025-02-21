@@ -132,9 +132,9 @@ class PlanControlAdminController extends Controller
 
         $fechas_sesion = Planeacion::fechas_sesion($unidad->id_temario, session('id_periodo'),$materias->id_carrera, $controlAdmin->grupo);
 
-        $fecha_evaluacion_no_disp = Planeacion::fechas_eva($unidad->id_temario, $controlAdmin->grupo);
-        foreach ($fecha_evaluacion_no_disp as $key => $fecha ) {
-            foreach ($fecha as $key => $f) {
+        $fecha_evaluacion_no_disp = Planeacion::fechas_eva($unidad->id_temario, $controlAdmin->grupo, $controlAdmin->id_encabezado);
+        foreach ($fecha_evaluacion_no_disp as $key => $f) {
+
                 $fecha_eval = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
                 $fecha_rev = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
                 $fechaa_ent = Carbon::createFromFormat('Y-m-d', $f->fecha_entrega)->format('d-m-Y');
@@ -142,7 +142,7 @@ class PlanControlAdminController extends Controller
                 $f['fecha_evaluacion'] = $fecha_eval;
                 $f['fecha_revision'] = $fecha_rev;
                 $f['fecha_entrega'] = $fechaa_ent;
-            }
+
         }
         foreach ($fechas_sesion as $key => $fecha ) {
             foreach ($fecha as $key => $f) {
