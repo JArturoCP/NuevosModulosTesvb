@@ -57,7 +57,7 @@
                                                                         $colorButton = !empty($mat->comentario) ? 'btn-danger' : 'btn-primary'; // Cambiar color a rojo si tiene comentario
                                                                     @endphp
 
-                                                                    <form action="{{ route('generatePdf', ['id_materia' => $mat->id_materia, 'grupoID' => $mat->id_encabezado]) }}" method="POST" target="_blank" style="display: inline;">
+                                                                    <form action="{{ route('generatePdf', ['id_materia' => $mat->id_materia, 'grupoID' => $mat->id_encabezado]) }}" method="GET" target="_blank" style="display: inline;">
                                                                         @csrf
                                                                         <input type="hidden" name="id_encabezado" value="{{$mat->id_encabezado}}">
                                                                         <button class="btn {{ $colorButton }} btn-sm" type="submit" data-toggle="tooltip" title="Gestionar Planeación de {{ $mat->materia }}"
