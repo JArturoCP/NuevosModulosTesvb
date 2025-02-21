@@ -326,6 +326,7 @@
                                                 </button>
                                             </h5>
                                         </div>
+
                                         <div id="collapse{{$unidad->id_unidad}}" class="accordion-collapse collapse"
                                              aria-labelledby="heading{{$unidad->id_unidad}}"
                                              data-parent="#accordionExample">
@@ -359,7 +360,7 @@
                                                                     </a>
                                                                 </th>
                                                                 <th>
-                                                                    @if(!(isset($fecha_eva[$unidad->id_unidad]) && count($fecha_eva[$unidad->id_unidad]) > 0))
+                                                                    @if(!$fecha_eva->contains("id_unidad",$unidad->id_unidad))
                                                                         <div style="text-align: center;">
                                                                             <a type="button" data-toggle="tooltip"
                                                                                href="{{ route('CreateFechaEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, $planEncabezado[0]->id_encabezado]) }}"
@@ -371,7 +372,9 @@
                                                                             </a>
                                                                         </div>
                                                                     @else
-                                                                        @foreach($fecha_eva[$unidad->id_unidad] as $f)
+                                                                        @php
+                                                                        $f=$fecha_eva->firstWhere("id_unidad",$unidad->id_unidad);
+                                                                        @endphp
                                                                             <table>
                                                                                 <tr>
 
@@ -404,7 +407,7 @@
                                                                                     </td>
                                                                                 </tr>
                                                                             </table>
-                                                                        @endforeach
+
                                                                     @endif
                                                                 </th>
                                                             </thead>
