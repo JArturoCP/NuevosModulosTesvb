@@ -392,7 +392,7 @@ class PlaneacionController extends Controller
         $subtemas_sesion = Planeacion::subtemas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $eventos_sesion = Planeacion:: eventos_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
-        $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo);
+        $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo, $encabezado->id_encabezado );
         $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
         $pp = Planeacion::proyectoPractica($id_temario, $grupo);
         $plan_encabezado = $planEncabezado->id_encabezado;
@@ -619,8 +619,10 @@ class PlaneacionController extends Controller
         $pdf->MultiCell(70, 10, utf8_decode("Realimentación de la\nevaluación a los estudiantes:"), 1, 'C', true);
         $pdf->SetXY($pdf->GetX() + 200, $pdf->GetY() - 20);
         $pdf->MultiCell(77, 10, utf8_decode("Registro de calificaciones al\nSistema de Gestión Institucional:"), 1, 'C', true);
-        foreach ($fecha_eva as $adminis) {
-            foreach ($adminis as $evaluaciones) {
+
+        //dd($fecha_eva);
+        foreach ($fecha_eva as $evaluaciones) {
+            //foreach ($adminis as $evaluaciones) {
                 $anchoNombre = 90;
                 $altura_lineaN = 10;
                 $nombre = utf8_decode($evaluaciones->nombre);
@@ -637,7 +639,7 @@ class PlaneacionController extends Controller
                 $pdf->Cell($anchoCelda2, $altura_totalN, utf8_decode($evaluaciones->fecha_revision), 1, 0, 'C');
                 $pdf->Cell($anchoCelda3, $altura_totalN, utf8_decode($evaluaciones->fecha_entrega), 1, 0, 'C');
                 $pdf->Ln();
-            }
+
         }
         foreach ($unidades as $unidade) {
             $totalHorasTeoria = $unidade->sesiones->sum('horas_teoria');

@@ -768,7 +768,7 @@
                                     @endif
 
                                     @if($estado_pdf == 2)
-                                        <form action="{{ route('generatePdf', ['id_materia' => $datos_materia_docente[0]->id_temario, 'grupoID' => $datos_materia_docente[0]->id_encabezado]) }}" method="POST" target="_blank" style="display: inline;">
+                                        <form action="{{ route('generatePdf', ['id_materia' => $datos_materia_docente[0]->id_temario, 'grupoID' => $datos_materia_docente[0]->id_encabezado]) }}" method="GET" target="_blank" style="display: inline;">
                                             @csrf
                                             <input type="hidden" name="id_encabezado" value="{{$datos_materia_docente[0]->id_encabezado}}">
 
