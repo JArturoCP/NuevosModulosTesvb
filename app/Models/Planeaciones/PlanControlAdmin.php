@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class PlanControlAdmin extends Model
 {
     use HasFactory;
-    protected $fillable = ['id_unidad', 'grupo', 'fecha_evaluacion','fecha_revision', 'fecha_entrega' ];
+    protected $fillable = ['id_unidad', 'grupo', 'fecha_evaluacion','fecha_revision', 'fecha_entrega','id_encabezado' ];
     protected $primaryKey = 'id_control_admin';
     protected $table = 'plan_control_admins';
 
