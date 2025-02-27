@@ -883,7 +883,7 @@ class PlaneacionController extends Controller
             foreach ($ejes as $eje) {
                 $pdf->SetXY($setPosition, $yTMP);
                 $pdf->Rect($pdf->GetX(), $pdf->GetY(), $anchoCeldaEje, $maxHeight,'DF');
-                $pdf->MultiCell($anchoCeldaEje, $alturaLineaEje, utf8_decode($textos[$eje->descripcion]), 0, 0, 'L');
+                $pdf->MultiCell($anchoCeldaEje, $alturaLineaEje, $textos[$eje->descripcion]??"", 0, 0, 'L');
                 $setPosition=$setPosition+$anchoCeldaEje;
 
             }
