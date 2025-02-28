@@ -90,7 +90,7 @@ class PlaneacionController extends Controller
         //if ($unidad_actual && $unidad_actual > 1) {
             $unidad_anterior = PlanUnidade::join('plan_control_admins', 'plan_unidades.id_unidad', 'plan_control_admins.id_unidad')
                 ->where('plan_unidades.id_temario', $unidad->id_temario)
-                ->where('plan_unidades.numero','<', $unidad->numero)
+                ->where('plan_unidades.numero','>', $unidad->numero)
                 ->where('plan_control_admins.id_encabezado', $id_encabezado)
                 ->select(
                     'plan_unidades.nombre',
@@ -101,7 +101,7 @@ class PlaneacionController extends Controller
                     'plan_control_admins.fecha_entrega'
                 //)->get();
 
-                )->orderBy("plan_unidades.numero","desc")->first();
+                )->orderBy("plan_unidades.numero","asc")->first();
 
             //dd($unidad_anterior);
             if ($unidad_anterior) {
