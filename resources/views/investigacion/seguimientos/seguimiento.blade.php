@@ -46,9 +46,7 @@
 
                 <div class="col mr-2">
                     <h4 class="title mt-3 text-primary">{{$informes_todo->titulo}}</h4>
-                    <div class="text-md text-primary mb-1">Resumen :
-                        <span class="text-md mb-0 mr-3 text-secondary">{{$informes_todo->resumen}}</span>
-                    </div>
+
                     <div class="text-md text-primary mb-1">Fecha Inicio:
                         <span class="text-md mb-0 mr-3 text-secondary">{{$informes_todo->f_inicio}}</span>
                     </div>
@@ -65,7 +63,7 @@
                             @foreach($descripcionPE as $meta)
                                 <li type="circle"><b>Justificación:</b> {{ $meta->descripcion_pe }}</li>
                                 <li type="circle"><b>Cantidad lograda:</b> {{ $meta->cantidad_lograda }}</li>
-                                <li type="circle"><b>Justificación:</b> {{ $meta->justificacion }}</li>
+                                <li type="circle"><b>Actividad:</b> {{ $meta->justificacion }}</li>
                                 <div class="mt-4"></div>
                             @endforeach
                         </ul>
@@ -82,7 +80,7 @@
                             @foreach($actividades as $actividad)
                                 <li type="circle"><b>Descripción:</b> {{ $actividad->actividad_descripcion }}</li>
                                 <li type="circle"><b>Cantidad lograda:</b> {{ $actividad->cantidad_lograda }}</li>
-                                <li type="circle"><b>Justificación:</b> {{ $actividad->justificacion }}</li>
+                                <li type="circle"><b>Actividad:</b> {{ $actividad->justificacion }}</li>
                                 <div class="mt-4"></div>
                             @endforeach
                         </ul>

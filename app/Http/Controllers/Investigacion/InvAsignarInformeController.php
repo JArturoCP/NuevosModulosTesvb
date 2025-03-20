@@ -61,7 +61,9 @@ class InvAsignarInformeController extends Controller
                     });
             });
 
-            if ($query == null) {
+            $informesSinAsignar = $query->get(); // Ejecutar la consulta después de aplicar el filtro
+
+            if ($informesSinAsignar->isEmpty()) {
                 Toastr::error('No se encontraron resultados para el término de búsqueda proporcionado', 'Error');
                 return redirect()->back();
             }
