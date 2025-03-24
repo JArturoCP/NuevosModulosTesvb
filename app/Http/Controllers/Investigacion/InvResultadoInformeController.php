@@ -49,7 +49,7 @@ class InvResultadoInformeController extends Controller
         $personal= session('id_docente');   //Obtengo el id del usuario logueado
 
         //Es el id en gnral_personales de marisol(SuperAdmin)
-        if($personal==275) {
+        if($personal==128) {
             $protocolos = InvProtocolo::join('inv_investigadores', 'inv_protocolos.id_investigador', '=', 'inv_investigadores.id_investigador')
                 ->join('users', 'inv_investigadores.id_usuario', '=', 'users.id')
                 ->whereIn('inv_protocolos.id_protocolo', function ($query) {
@@ -60,7 +60,7 @@ class InvResultadoInformeController extends Controller
                 ->distinct()     // Evita duplicados
                 ->get();
         }
-        else if($personal !=275) {
+        else if($personal !=128) {
             $protocolos = InvProtocolo::join('inv_investigadores', 'inv_protocolos.id_investigador', '=', 'inv_investigadores.id_investigador')
                 ->join('users', 'inv_investigadores.id_usuario', '=', 'users.id')
                 ->whereIn('inv_protocolos.id_protocolo', function ($query) {
