@@ -122,9 +122,9 @@ class InvResultadoInformeController extends Controller
         });
         //dd($protocolos);
 
-        if($personal==275)
+        if($personal==128)
             return view('investigacion.seguimientos.resultadoadmin', compact('protocolos'));
-        elseif($personal!=275)
+        elseif($personal!=128)
             return view('investigacion.seguimientos.resultadoinv', compact('protocolos'));
     }
 
