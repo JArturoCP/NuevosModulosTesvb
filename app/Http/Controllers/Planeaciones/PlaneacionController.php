@@ -382,7 +382,13 @@ class PlaneacionController extends Controller
         $unidades = PlanTemario::temas($temario->id_unidad);
         $fechas_no_laborales = Planeacion::fechas_no_laborales($encabezado->id_personal, session('id_periodo'), $idPeriodoCarrera, $grupo, $temario->id_materia);
         //dd(session('id_carrera')); //AQUI
+        $nombre_carrera = GnralMaterias::join("gnral_reticulas", "gnral_materias.id_reticula", "gnral_reticulas.id_reticula")
+            ->join("gnral_carreras", "gnral_reticulas.id_carrera", "gnral_carreras.id_carrera")
+            ->where("gnral_materias.id_materia", $temario->id_materia)
+            ->select("gnral_carreras.nombre")
+            ->first();
         $vista_docente = GnralMaterias::vista_docentes($encabezado->id_personal, session('id_periodo'));
+        //dd($vista_docente);
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'), $encabezado->id_personal, $grupo);
         $planEncabezado = PlanEncabezado::firstOrCreate(
             ['id_personal' => $encabezado->id_personal, 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo' => $grupo],
@@ -442,7 +448,7 @@ class PlaneacionController extends Controller
         $pdf->SetFont('Arial', 'B', 10);
         $pdf->Cell(50, 10, utf8_decode('Programa de estudio:'), 1, 0, 'L', true);
         $pdf->SetFont('Arial', '', 10);
-        $pdf->Cell(227, 10, utf8_decode($vista_docente->carrera), 1);
+        $pdf->Cell(227, 10, utf8_decode($nombre_carrera->nombre), 1);
         $pdf->Ln();
         $pdf->SetFont('Arial', 'B', 10);
         $pdf->Cell(50, 10, utf8_decode('Periodo:'), 1, 0, 'L', true);

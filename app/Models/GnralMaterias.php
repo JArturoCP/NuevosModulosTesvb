@@ -39,7 +39,7 @@ class GnralMaterias extends Model
             ->where("gnral_horarios.id_personal", $id_docente)
             ->where("gnral_periodos.id_periodo", $id_periodo)
             ->select("gnral_personales.nombre", "gnral_carreras.nombre as carrera", "gnral_periodos.periodo", "gnral_carreras.id_carrera")
-            ->first(); // Cambia get() por first()
+            ->first();
     }
 
 
