@@ -104,11 +104,14 @@ class InvComiteController extends Controller
         $inv = InvInvestigador::find($request->id_investigador);
 
 
-        //dd($inv->user->informacionPersonal->horarioActual()->carrera);
+       // dd($inv->user->informacionPersonal->horarioActual()->carrera);
+
+
 
 
         foreach($comite as $dato){
 
+            if($dato->investigador->user->informacionPersonal->horarioActual())
             if($inv->user->informacionPersonal->horarioActual()->carrera == $dato->investigador->user->informacionPersonal->horarioActual()->carrera){
                 $ifExist = true;
                 break;
