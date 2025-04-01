@@ -115,6 +115,6 @@ class InvDocumentoController extends Controller
 
     public function download(InvDocumento $investigacion_g_documento)
     {
-        return response()->download(asset('storage/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
+        return response()->download(storage_path('app/public/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
     }
 }
