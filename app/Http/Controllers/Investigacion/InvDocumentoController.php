@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Investigacion;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use App\Models\investigacion\InvDocumento;
 use Brian2694\Toastr\Facades\Toastr;
@@ -115,6 +116,14 @@ class InvDocumentoController extends Controller
 
     public function download(InvDocumento $investigacion_g_documento)
     {
-        return response()->download(storage_path('app/public/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
+        // posible codigo para descargar informes
+        ///return response()->download(storage_path('app/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
+
+        //codigo descargar protocolos
+        if(Storage::exists((storage_path('app/public/' . $investigacion_g_documento->ruta))))
+            return response()->download(storage_path('app/public/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
+        else
+            return response()->download(storage_path('app/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
+
     }
 }
