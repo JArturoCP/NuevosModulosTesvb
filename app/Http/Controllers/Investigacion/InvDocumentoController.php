@@ -120,7 +120,7 @@ class InvDocumentoController extends Controller
         ///return response()->download(storage_path('app/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
 
         //codigo descargar protocolos
-        if(Storage::exists((storage_path('app/public/' . $investigacion_g_documento->ruta))))
+        if(Storage::exists(('app/public/' . $investigacion_g_documento->ruta)))
             return response()->download(storage_path('app/public/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
         else
             return response()->download(storage_path('app/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
