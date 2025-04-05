@@ -291,6 +291,8 @@ class InvActividadController extends Controller
         $request->request->add(['fecha_inicio_protocolo' => $protocolo->f_inicio,
                                 'fecha_fin_protocolo' => $protocolo->f_fin,
                                 'fecha_solicitud_protocolo' => $protocolo->fecha_ampliacion]);
+        //$request->f_final = "2026-07-24";
+        //$request->merge(['f_final' => '2026-07-24']);
         //dd($request->all());
 
         //Esto se hace para que cuando el protocolo esté en estado 15, por medio de validaciones del modelo no me permita
@@ -382,8 +384,24 @@ class InvActividadController extends Controller
 
     public function actividades(InvProtocolo $investigacion_g_protocolo){
 
+        //dd($investigacion_g_protocolo);
         //dd($investigacion_g_protocolo->actividadesPorMeses);
-        $actividades_por_mes = $investigacion_g_protocolo->actividadesPorMeses;
+        $actividades_por_mes = collect($investigacion_g_protocolo->actividadesPorMeses);
+
+        if($investigacion_g_protocolo->estado == 14 && $investigacion_g_protocolo->fecha_ampliacion)
+            $f_fin_prot = $investigacion_g_protocolo->fecha_ampliacion->format('Y-m-d');
+        else
+            $f_fin_prot = $investigacion_g_protocolo->f_fin->format('Y-m-d');
+
+        $actividades_por_mes = $actividades_por_mes->map(function ($actividad) use ($f_fin_prot) {
+            if ($actividad['f_fin'] > $f_fin_prot)
+                $actividad['f_fin'] = $f_fin_prot;
+            return $actividad;
+        });
+
+        //dd($actividades_por_mes);
+
+
 
 
 

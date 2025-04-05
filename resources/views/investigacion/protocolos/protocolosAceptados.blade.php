@@ -131,7 +131,7 @@
                                     </svg>
                                 </a>
                             @endif
-
+    
                             <div class="modal fade text-start mt-5" id="modalsoli{{$protocolo->id_protocolo}}" tabindex="-1" aria-labelledby="modalsoli{{$protocolo->id_protocolo}}" aria-hidden="true">
                                 <div class="modal-dialog modal-lg">
                                     <div class="modal-content">

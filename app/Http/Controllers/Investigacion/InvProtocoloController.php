@@ -211,15 +211,16 @@ class InvProtocoloController extends Controller
         //dd($period);
         foreach ($period as $date)
         {
-            $first = $date->copy()->endOfMonth();
-            $first = $first->copy()->previous(Carbon::MONDAY);
+            $first = $date->copy()->firstOfMonth();
+            //$first = $first->copy()->next(Carbon::MONDAY);
             if(($first->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==8||$date->month==1))
                 $datesStart->push( $date->format('d-m-Y'));
             $last = $date->copy()->endOfMonth();
-            $last = $last->copy()->previous(Carbon::FRIDAY)->subWeek(1);
-            if(($last->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==8||$date->month==1)&&!$datesStart->isEmpty())
+            //$last = $last->copy()->previous(Carbon::FRIDAY);
+            if(($last->format("d-m-Y")==$date->format("d-m-Y"))&&($date->month==7||$date->month==12)&&!$datesStart->isEmpty())
                 $datesEnd->push( $date->format("d-m-Y"));
         }
+
 
         $instituciones=InvProyectoVinculacion::whereNotNull("convenio")->get();
       //  dd($instituciones);
