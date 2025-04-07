@@ -262,6 +262,8 @@ class InvGenerarPDFController extends Controller
         foreach ($protocolosInfo as $protocoloInfo){
             foreach($protocoloInfo->investigadorColaborador as $investigador){
                 $inves = $investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados';
+                $pdf->setX(73.3);
+
                 $pdf->Cell(63.3, 5, utf8_decode($inves), 'LR', 0, 'C');
                 $pdf->Cell(63.3, 5, utf8_decode(''), 'R', 1, 'C');
             }

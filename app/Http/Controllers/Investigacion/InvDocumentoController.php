@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use App\Models\investigacion\InvDocumento;
 use Brian2694\Toastr\Facades\Toastr;
+use Illuminate\Support\Facades\File;
 
 class InvDocumentoController extends Controller
 {
@@ -116,13 +117,16 @@ class InvDocumentoController extends Controller
 
     public function download(InvDocumento $investigacion_g_documento)
     {
+        //dd(File::exists(storage_path('app/' . $investigacion_g_documento->ruta)));
+        //dd("ok");
         // posible codigo para descargar informes
         ///return response()->download(storage_path('app/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
 
         //codigo descargar protocolos
 
+//dd($investigacion_g_documento);
 
-        if($investigacion_g_documento->id_documento >= 128)
+        if(File::exists(storage_path('app/public/' . $investigacion_g_documento->ruta)))
             return response()->download(storage_path('app/public/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
         else
             return response()->download(storage_path('app/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);

@@ -114,7 +114,7 @@
 
                                         @foreach ($resultados as $resultado)
 
-                                                @if(in_array($resultado->id_resultado, $resEvaluacion>0?[5,6,]:[5,6,7]))
+                                                @if(in_array($resultado->id_resultado, $resEvaluacion>0?[5,6,]:[5,6,8]))
                                                     <!--mensaje-->
                                                     <div class="form-check">
                                                         <input class="form-check-input" type="radio" name="resultado_final" id="resultado_f1" value="{{$resultado->id_resultado}}" {{old('resultado_final')==$resultado->id_resultado?"checked":""}}>
