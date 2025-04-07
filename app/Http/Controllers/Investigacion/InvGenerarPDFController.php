@@ -237,13 +237,16 @@ class InvGenerarPDFController extends Controller
             $pdf->MultiCell(0, 7, utf8_decode($protocolo->resumen), 1, 'J');
         }
 
+        //dd($pdf->getY());
+        if ($pdf->getY() >= 200)
+            $pdf->AddPage();
         //Firmas
         $setY = $pdf->getY();
         $pdf->Cell(63.3, 8, utf8_decode('Responsable del proyecto:'), 'TL', 0, 'C');
-        $pdf->MultiCell(63.3, 5, utf8_decode('Departamento de Investigación en Ciencia y Tecnología:'), 'TLR', 'C');
+        $pdf->MultiCell(63.3, 5, utf8_decode('Investigador(es) colaborador(es):') , 'TLR', 'C');
         $setY = $pdf->getY() - $setY;
         $pdf->setXY(136.6, $pdf->getY() - $setY);
-        $pdf->Cell(63.3, 8, utf8_decode('Dirección Académica:'), 'TR', 1, 'C');
+        $pdf->Cell(63.3, 8, utf8_decode('Estudiantes:'), 'TR', 1, 'C');
 
         $pdf->Cell(63.3, 25, utf8_decode(''), 'L', 0, 'C');
         $pdf->Cell(63.3, 25, utf8_decode(''), 'LR', 0, 'C');
@@ -253,10 +256,27 @@ class InvGenerarPDFController extends Controller
             $protocolo->name = strtoupper($protocolo->name) ?? 'SIN DATOS REGISTRADOS';
             $pdf->Cell(63.3, 5, utf8_decode($protocolo->name), 'L', 0, 'C');
         }
-        $depto->nombre = $depto->nombre ?? 'SIN DATOS REGISTRADOS';
-        $pdf->Cell(63.3, 5, utf8_decode($depto->nombre), 'LR', 0, 'C');
-        $direccion->nombre = $direccion->nombre ?? 'SIN DATOS REGISTRADOS';
-        $pdf->Cell(63.3, 5, utf8_decode($direccion->nombre), 'R', 1, 'C');
+       // dd($depto);
+        $Y = $pdf->getY();
+
+        foreach ($protocolosInfo as $protocoloInfo){
+            foreach($protocoloInfo->investigadorColaborador as $investigador){
+                $inves = $investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados';
+                $pdf->Cell(63.3, 5, utf8_decode($inves), 'LR', 0, 'C');
+                $pdf->Cell(63.3, 5, utf8_decode(''), 'R', 1, 'C');
+            }
+        }
+
+        //$pdf->setY($Y);
+        foreach ($protocolosInfo as $protocoloInfo){
+            foreach($protocoloInfo->investigadorestudiante as $investigador){
+                $inves_estu = $investigador->user->informacionPersonal->nombreCompleto ?? $investigador->user->informacionPersonal->nombre ?? 'Sin datos registrados';
+                $pdf->setX(73.3);
+
+                $pdf->Cell(63.3, 5, utf8_decode(''), 'LR', 0, 'C');
+                $pdf->Cell(63.3, 5, utf8_decode($inves_estu), 'R', 1, 'C');
+            }
+        }
 
         $pdf->Cell(63.3, 3, utf8_decode('___________________'), 'L', 0, 'C');
         $pdf->Cell(63.3, 3, utf8_decode('___________________'), 'LR', 0, 'C');
@@ -266,10 +286,8 @@ class InvGenerarPDFController extends Controller
         $pdf->Cell(63.3, 8, utf8_decode('Nombre y firma'), 'B', 0, 'C');
         $pdf->Cell(63.3, 8, utf8_decode('Nombre y firma'), 'BRL', 1, 'C');
 
-        //dd($pdf->getY());
-        if ($pdf->getY() >= 200)
-            $pdf->AddPage();
 
+/*
         //Colaboradores estudiantes y Colaboradores
         $pdf->Ln(8);
         $pdf->Cell(95, 8, utf8_decode('Investigador(es) colaborador(es):'), 'TLR', 0, 'C');
@@ -300,7 +318,7 @@ class InvGenerarPDFController extends Controller
 
         $pdf->Cell(95, 5, utf8_decode('Nombre y firma'), 'LBR', 0, 'C');
         $pdf->Cell(95, 5, utf8_decode('Nombre y firma'), 'BRL', 1, 'C');
-
+*/
         $pdf->Output();
         exit;
         //B:Inferior  T:Superior  L:Derecha  R:Derecha
