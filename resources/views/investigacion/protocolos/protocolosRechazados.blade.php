@@ -110,6 +110,15 @@
                                     <button type="submit" class="btn btn-success mx-1 mt-1" title="Enviar"><i class="fas fa-paper-plane"></i></button>
                                 </form>
                             @endif
+                            @if($protocolo->estado==8||$protocolo->estado==6)
+                                <a href="#" data-toggle="modal"
+                                   data-target="#modal-resumen-resultados-{{$protocolo->id_protocolo}}"
+                                   title="Comentarios"
+                                   class="btn btn-warning position-relative mx-1">
+                                    <i class="far fa-comment-dots"></i>
+                                </a>
+                                @include("investigacion.resultados.resume_resultados")
+                            @endif
                         </div>
                     </td>
                 </tr>
