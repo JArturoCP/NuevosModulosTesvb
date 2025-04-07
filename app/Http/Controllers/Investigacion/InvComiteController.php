@@ -251,10 +251,6 @@ class InvComiteController extends Controller
 
     public function estructura(Request $request, InvProtocolo $investigacion_g_protocolo){
        // dd("hola");
-
-
-
-
         $evaluacion = InvEvaluacion::all();
         $resultados = InvResultado::all();
         $invEvaluacion=count(InvProtocolo::showResultados($investigacion_g_protocolo));
@@ -347,15 +343,27 @@ class InvComiteController extends Controller
        // dd($request->all());
 
         $data = $request->validate([
-            "aspecto"    => "required|array|min:16",
-            //"comentario"    => "required|array|min:22",
-            "comentarios" => "required",
-            "resultado_final" => "required",
-        ],[],[
-            //'comentario' => 'Comentario',
-            'comentarios' => 'Comentario final',
-            'resultado_final' => 'Resultado evaluación',
+            "aspecto"          => "bail|required|array|min:16",
+            "comentario"       => "bail|required|max:255",
+            "comentarios"      => "bail|required|max:255",
+            "resultado_final"  => "required",
+        ], [
+            "aspecto.required" => "Debes completar todos los aspectos.",
+            "aspecto.min"      => "Debe haber al menos 16 aspectos.",
+            "comentario.required" => "El comentario es obligatorio.",
+            "comentario.max"      => "El comentario no puede superar los 255 caracteres.",
+            "comentarios.required" => "El comentario final es obligatorio.",
+            "comentarios.max"      => "El comentario final no puede superar los 255 caracteres.",
+            "resultado_final.required" => "El resultado de la evaluación es obligatorio."
+        ], [
+            "aspecto"         => "Aspectos",
+            "comentario"      => "Comentario",
+            "comentarios"     => "Comentario final",
+            "resultado_final" => "Resultado de la evaluación",
         ]);
+
+
+
 
         $id_evaluacion=InvEvaluacion::find($request->campo_oculto);//campo oculto => id_evaliacion
 

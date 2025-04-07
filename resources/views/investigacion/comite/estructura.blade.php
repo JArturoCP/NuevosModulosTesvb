@@ -26,9 +26,14 @@
 
                     @if ($errors->any())
                         <div class="alert alert-danger">
-                           Responder todas las preguntas y comentarios
+                            <ul>
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
                         </div>
                     @endif
+
 
                 </div>
                 <div class="col-10 offset-1">
