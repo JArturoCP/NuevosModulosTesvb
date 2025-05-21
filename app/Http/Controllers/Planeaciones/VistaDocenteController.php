@@ -33,6 +33,7 @@ class VistaDocenteController extends Controller
     {
         $vista_docente = GnralMaterias::vista_docente( session('id_docente'),session('id_periodo'));
         $materias_carrera = GnralMaterias::materias_carrera( session('id_docente'), session('id_periodo'));
+        //dd($materias_carrera->all());
         $id_temario = session('id_temario');
         $grupo = session('grupo');
         $id_periodo = session('id_periodo');
