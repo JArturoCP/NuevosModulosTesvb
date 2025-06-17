@@ -69,6 +69,9 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::delete('/indice/eliminar/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'eliminarIndice'])->name('eliminar.indice');
     Route::post('/seleccionar-periodo', [HomeController::class, 'seleccionar'])->name('periodo.seleccionar');
     Route::get('/mostrar-descripcion/{id_temario}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'mostrarDescripcionDiscapacidad'])->name('mostrar.descripcion');
+
+    Route::patch('habilitarPlanearEva/{id_control_admin}',[\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'habilitarPlanearEva'])->name('habilitarPlanearEva');
+
     Route::resource('plan-sec-did', Planeaciones\PlansecuenciaDidacticaController::class);
     Route::resource('ejes', Planeaciones\GnralEjesController::class);
     Route::get('/home', [HomeController::class, 'index'])->name('home');

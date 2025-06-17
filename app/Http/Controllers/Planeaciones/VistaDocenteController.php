@@ -11,6 +11,7 @@ use App\Models\Planeaciones\Plan_ejes;
 use App\Models\Planeaciones\Plan_factores;
 use App\Models\Planeaciones\Plan_Pase_Cal;
 use App\Models\Planeaciones\plan_sistema_evaluacion;
+use App\Models\Planeaciones\PlanControlAdmin;
 use App\Models\Planeaciones\Planeacion;
 use App\Models\Planeaciones\PlanEncabezado;
 use App\Models\Planeaciones\PlanEstrategia;
@@ -215,6 +216,7 @@ class VistaDocenteController extends Controller
         $result = Planeacion::obtenerEstadisticas($periodo, $temario, $grupo);
         $registros = plan_sistema_evaluacion::where('id_encabezado', $id_temario)->get();
         //dd($productos_sesion);
+        //dd($fecha_eva);
 
         $datos_materia_docente[0]["id_encabezado"] = (int)$id_encabezado;
         return view('planeaciones.vista_docente.modal_planear', compact(
@@ -497,9 +499,14 @@ class VistaDocenteController extends Controller
         return view('planeaciones.Vista_administrador.listacarrerasadmin', compact('materias_docenteA', 'nombre_carrera'));
     }
 
-
-
-
-
-
+    public function habilitarPlanearEva($id_control_admin)
+    {
+        //dd($id_control_admin);
+        $plan_control_admin = PlanControlAdmin::find($id_control_admin);
+        if($plan_control_admin){
+            $plan_control_admin->habilitado = 1;
+            $plan_control_admin->save();
+        }
+        return redirect()->back()->with('success', 'Ahora puedes planear en esas fechas en la siguiente unidad.');
+    }
 }

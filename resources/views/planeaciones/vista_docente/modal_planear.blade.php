@@ -313,7 +313,7 @@
                     </table>
                         <div>
                             <div class="accordion" id="accordionExample" class="nav-link collapsed">
-                                @foreach($unidades as $unidad)
+                                @foreach($unidades as $key => $unidad)
                                     <div class="accordion-item">
                                         <div class="card-header" id="heading{{$unidad->id_unidad}}">
                                             <h5 class="mb-0">
@@ -339,10 +339,10 @@
                                                                 @if($un['id_unidad'] == $unidad->id_unidad)
                                                                     <tr>
                                                                         <th>
-                                                                            Hrs Teóricas: {{ $un['total_teoria'] ?? 0 }}
+                                                                            Sesiones Teóricas: {{ $un['total_teoria'] ?? 0 }}
                                                                         </th>
                                                                         <th>
-                                                                            Hrs Prácticas: {{ $un['total_practica'] ?? 0 }}
+                                                                            Sesiones Prácticas: {{ $un['total_practica'] ?? 0 }}
                                                                         </th>
                                                                     </tr>
                                                                 @endif
@@ -624,7 +624,7 @@
                                                         </div>
                                                     @endif
 
-                                                @if(!(isset($pp[$unidad->id_unidad]) && count($pp) > 0))
+                                                    @if(!(isset($pp[$unidad->id_unidad]) && count($pp) > 0))
                                                         <div style="display: inline-block;">
                                                             <a type="button" data-toggle="tooltip"
                                                                href="{{ route('ProyectoPractica.create').'/?unidad='.$unidad->id_unidad . '&grupo='.$datos_materia_docente[0]->grupo }}"
@@ -636,6 +636,28 @@
                                                             </a>
                                                         </div>
                                                     @endif
+                                                        @foreach($fecha_eva as $index => $fecha_e)
+                                                            @if($fecha_eva->contains("id_unidad",$unidad->id_unidad))
+                                                                @if($fecha_e->id_unidad == $unidad->id_unidad && $fecha_e->habilitado != 1)
+                                                                <form action="{{ route('habilitarPlanearEva', $fecha_e->id_control_admin) }}"
+                                                                      method="POST"
+                                                                      style="display: inline-block;"
+                                                                      data-toggle="tooltip">
+                                                                    @csrf
+                                                                    @method('PATCH')
+                                                                    <button type="submit" class="btn btn-info btn-icon-split ml-2">
+                                                                        <span class="icon text-white-50">
+                                                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                                                                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                                                                            </svg>
+                                                                        </span>
+                                                                        <span class="text">Planear en Evaluación y Realimentación</span>
+                                                                    </button>
+                                                                </form>
+                                                                @endif
+                                                            @endif
+                                                        @endforeach
+
                                                 </div>
                                             </div>
                                         </div>
