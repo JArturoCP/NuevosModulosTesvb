@@ -44,6 +44,9 @@
         @if($fechas_para_planear && count($fechas_para_planear) > 0)
             <div class="w3-container">
                 <div class="card-body">
+                    <a class="btn btn-success mb-2" style="float: right;" href=" {{asset($temario->enlace)}}" target="_blank">
+                        Ver Temario
+                    </a>
                     <table class="table table-bordered">
                         <tr>
                             <th scope="col" colspan="2">Materia</th>
@@ -177,7 +180,6 @@
                                     Sin registros
                                 @endif
                             </td>
-
                         </tr>
 
                         <tr>
@@ -443,6 +445,9 @@
                                                                 $estrategiasUnicas = $sesiones->pluck('estrategias')->unique()->filter();
                                                             @endphp
 
+                                                            @if($loop->index == 1)
+                                                                {{--@dd($subtemasAgrupados)--}}
+                                                            @endif
 
                                                             @foreach($subtemasAgrupados as $subtema => $sesionesPorSubtema)
                                                                 <tr>
@@ -474,6 +479,7 @@
                                                                         </td>
                                                                     @endif
 
+
                                                                     {{-- Quinta columna: Acciones (solo en la primera fila del grupo) --}}
                                                                     @if ($loop->first)
                                                                         <td rowspan="{{ $totalSubtemas }}" style="border: 1px solid #ddd;">
@@ -482,6 +488,19 @@
                                                                                 @method('DELETE')
                                                                                 <button type="submit" data-toggle="tooltip" title="Eliminar Sesión" class="btn" onclick="confirmDeletion(event)">
                                                                                     <i class="fas fa-trash"></i>
+                                                                                </button>
+                                                                            </form>
+                                                                            <form
+                                                                                action="{{ route('updatePlaneacion', [$datos_materia_docente[0]->id_temario, $unidad->id_unidad, $datos_materia_docente[0]->grupo, $planEncabezado[0]->id_encabezado, $sesiones->first()->id_secuencia]) }}"
+                                                                                method="POST"
+                                                                                style="display: inline;">
+                                                                                @csrf
+                                                                                <button type="submit"
+                                                                                        class="btn btn-info btn-icon-split"
+                                                                                        data-toggle="tooltip"
+                                                                                        title="Editar sesión">
+                                                                                    <span class="icon text-white-50"><i class="fas fa-edit"></i></span>
+                                                                                    <span class="text">Editar sesión</span>
                                                                                 </button>
                                                                             </form>
                                                                         </td>
@@ -919,6 +938,7 @@
     @include('planeaciones.vista_docente.modal_discapacidad')
     @include('planeaciones.vista_docente.modal_editar_discapacidad')
     @include('planeaciones.vista_docente.modal_fechas_disp')
+    @include('planeaciones.vista_docente.modal_fechas_disp_edit')
     @include('planeaciones.vista_docente.modal_sistema_evaluacion')
     @include('planeaciones.vista_docente.modal_edit_sistemaeva')
     @include('planeaciones.vista_docente.modal_fechas_eva')

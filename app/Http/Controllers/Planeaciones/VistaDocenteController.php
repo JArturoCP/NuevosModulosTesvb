@@ -195,6 +195,8 @@ class VistaDocenteController extends Controller
         $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
 
+        //dd($fechas_sesion);
+
         // Formato de fechas de evaluación
         foreach ($fecha_eva as $key => $f) {
                 $f['fecha_evaluacion'] = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
@@ -218,13 +220,15 @@ class VistaDocenteController extends Controller
         //dd($productos_sesion);
         //dd($fecha_eva);
 
+        //dd($temario);
+
         $datos_materia_docente[0]["id_encabezado"] = (int)$id_encabezado;
         return view('planeaciones.vista_docente.modal_planear', compact(
             'datos_materia_docente','grupoE','nombre_materia','id_materia','id_materia', 'vista_docente', 'datos_mat',
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'eventos_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario', 'grupo', 'descripcion',
-            'descripciondiagnostico','estado_pdf', 'horasPorUnidad','registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo'
+            'descripciondiagnostico','estado_pdf', 'horasPorUnidad','registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo','temario'
         ));
     }
 
@@ -504,8 +508,14 @@ class VistaDocenteController extends Controller
         //dd($id_control_admin);
         $plan_control_admin = PlanControlAdmin::find($id_control_admin);
         if($plan_control_admin){
-            $plan_control_admin->habilitado = 1;
-            $plan_control_admin->save();
+            PlanControlAdmin::where('grupo', $plan_control_admin->grupo)
+            ->where('fecha_evaluacion', $plan_control_admin->fecha_evaluacion)
+            ->where('fecha_revision', $plan_control_admin->fecha_revision)
+            ->where('fecha_entrega', $plan_control_admin->fecha_entrega)
+            ->where('id_encabezado', $plan_control_admin->id_encabezado)
+            ->update(['habilitado'=>1]);
+            //$plan_control_admin->habilitado = 1;
+            //$plan_control_admin->save();
         }
         return redirect()->back()->with('success', 'Ahora puedes planear en esas fechas en la siguiente unidad.');
     }

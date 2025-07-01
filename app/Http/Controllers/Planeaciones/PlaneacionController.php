@@ -168,6 +168,7 @@ class PlaneacionController extends Controller
 
     protected function editPlanea(Request $request, $id_temario, $id_unidad, $grupo, $id_encabezado)
     {
+        //dd(session()->all());
         $plan_encabezado = PlanEncabezado::find($id_encabezado);
 
         $temario = PlanTemario::findOrFail($id_temario);
@@ -209,20 +210,13 @@ class PlaneacionController extends Controller
                 }
             }
         }
-
-
-
         $temas_doc = true;
         $subtema = $temas;
         $fecha_eva_no = $fecha_eva;
-
         //dd($even_sesion);
-
-
         return redirect()->back()->with(compact('temas_doc', "subtema", "estrategias", "productos", "fechas_no_laborales", "eventos",
             "fechas_sesion", 'sub_sesion', 'even_sesion', 'estra_sesion', 'prod_sesion', 'fecha_eva_no'));
     }
-
 
     protected function store(Request $request)
     {
@@ -299,6 +293,125 @@ class PlaneacionController extends Controller
         }
 
         return redirect()->back();
+    }
+
+    protected function updatePlanea(Request $request,  $id_temario, $id_unidad, $grupo, $id_encabezado, $id_secuencia)
+    {
+        $row = DB::table('plan_secuencia_didacticas')
+            ->where('id_secuencia',$id_secuencia)
+            ->first();
+        //dd($row);
+        $id_unidad = $row->id_unidad;
+        //dd($id_unidad);
+
+        $idsSub   = PlanSubSesion::where('id_secuencia', $id_secuencia)->pluck('id_subtema')->toArray();
+        $idsEven  = PlanEventosSesion::where('id_secuencia', $id_secuencia)->pluck('id_evento')->toArray();
+        $idsEstr  = PlanEstraSesion::where('id_secuencia', $id_secuencia)->pluck('id_estrategia')->toArray();
+        $idsProd  = PlanProdSesion::where('id_secuencia', $id_secuencia)->pluck('id_productos')->toArray();
+
+        $temario = PlanTemario::findOrFail($id_temario);
+        $temas = PlanTemario::temasPlaneacion($temario->id_materia, $id_unidad);
+        $estrategias = PlanEstrategia::all();
+        $productos = Plan_factores::with('eje')
+            ->orderBy('id_eje', 'asc')
+            ->get();
+        $eventos = PlanEventos::all();
+        $sub_sesion = Planeacion::subtemas_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
+        $even_sesion = Planeacion::eventos_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
+        $estra_sesion = Planeacion::estrategias_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
+        $prod_sesion = Planeacion::productos_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
+
+        foreach ($temas[0]['unidades'] as $key => $value) {
+            $value['select'] = false;
+        }
+
+        foreach ($temas[0]['unidades'] as $key => $value) {
+            foreach ($sub_sesion as $key => $s) {
+                if ($s->subtema == $value->descripcion) {
+                    $value['select'] = true;
+                }
+            }
+        }
+
+        $hola = true;
+        $subtema = $temas;
+        $hora_teo = $row->horas_teoria;
+        $hora_prac =  $row->horas_practica;
+
+        return redirect()->back()->with(compact('hola', "subtema", "estrategias", "productos", "eventos", 'sub_sesion', 'even_sesion', 'estra_sesion', 'prod_sesion', 'id_unidad', 'id_secuencia',
+            'idsSub', 'idsEven', 'idsEstr', 'idsProd','hora_teo', 'hora_prac'));
+    }
+    protected function ActualizarSesion(Request $request, $id_temario, $grupo, $id_encabezado) {
+        //dd($request->all());
+        $data = $request->validate([
+            'tipoDeHora'        => 'required|array',
+            'subtemaSelected'   => 'nullable|array',
+            'eventoSelected'    => 'nullable|array',
+            'estrategiaSelected'=> 'nullable|array',
+            'productoSelected'  => 'nullable|array',
+        ]);
+
+        $hora_teo = 0;
+        $hora_prac = 0;
+        // Si no viene tipoDeHora, input() devolverá []
+        foreach ($request->input('tipoDeHora', []) as $tipo) {
+            if ($tipo == 1) $hora_teo = 1;
+            if ($tipo == 2) $hora_prac = 1;
+        }
+
+        DB::table('plan_secuencia_didacticas')
+            ->where('id_secuencia', $request->id_secuencia)
+            ->update([
+                'horas_teoria'   => $hora_teo,
+                'horas_practica' => $hora_prac,
+                'updated_at'     => now(),
+            ]);
+
+        PlanSubSesion::where('id_secuencia', $request->id_secuencia)->delete();
+        PlanEventosSesion::where('id_secuencia', $request->id_secuencia)->delete();
+        PlanEstraSesion::where('id_secuencia', $request->id_secuencia)->delete();
+        PlanProdSesion::where('id_secuencia', $request->id_secuencia)->delete();
+
+        if (!empty($request->subtemaSelected)) {
+            foreach ($request->subtemaSelected as $sub) {
+                PlanSubSesion::create([
+                    'id_secuencia' => $request->id_secuencia,
+                    'id_subtema'   => $sub,
+                ]);
+            }
+        }
+
+        if (!empty($request->eventoSelected)) {
+            foreach ($request->eventoSelected as $ev) {
+                PlanEventosSesion::create([
+                    'id_secuencia' => $request->id_secuencia,
+                    'id_evento'    => $ev,
+                    'id_unidad'    => $request->id_unidad,
+                ]);
+            }
+        }
+
+        if (!empty($request->estrategiaSelected)) {
+            foreach ($request->estrategiaSelected as $es) {
+                PlanEstraSesion::create([
+                    'id_secuencia' => $request->id_secuencia,
+                    'id_estrategia'=> $es,
+                ]);
+            }
+        }
+
+        if (!empty($request->productoSelected)) {
+            foreach ($request->productoSelected as $prod) {
+                PlanProdSesion::create([
+                    'id_secuencia' => $request->id_secuencia,
+                    'id_productos' => $prod,
+                    'id_unidad'    => $request->id_unidad,
+                ]);
+            }
+        }
+
+        return redirect()->back()
+            ->with('success', 'Sesión actualizada correctamente');
     }
 
     public function downloadPdf(Request $request, $id_temario, $grupo)
@@ -672,9 +785,9 @@ class PlaneacionController extends Controller
             $pdf->SetXY($pdf->GetX(), $pdf->GetY());
             $pdf->Cell(50, 10, 'Numero de sesiones', 1, 0, 'C', true);
             $pdf->Cell(30, 10, count($unidade->sesiones), 1, 0, 'C');
-            $pdf->Cell(60, 10, utf8_decode('Total horas teoría'), 1, 0, 'C', true);
+            $pdf->Cell(60, 10, utf8_decode('Total sesiones teoría'), 1, 0, 'C', true);
             $pdf->Cell(38.5, 10, $totalHorasTeoria, 1, 0, 'C');
-            $pdf->Cell(60, 10, utf8_decode('Total horas práctica'), 1, 0, 'C', true);
+            $pdf->Cell(60, 10, utf8_decode('Total sesiones práctica'), 1, 0, 'C', true);
             $pdf->Cell(38.5, 10, $totalHorasPractica, 1, 1, 'C');
             $pdf->SetXY($pdf->GetX(), $pdf->GetY());
             $comptenciaS = utf8_decode($unidade->competencia);
@@ -766,6 +879,8 @@ class PlaneacionController extends Controller
                 $pdf->Rect($x_subtemas+80,$y_subtemas,147,$altura_fila);
             }
 
+            //dd($unidade);
+
             if (!empty($unidade->fecha_evaluacion)) {
                 $texto = "Examen\nEvaluación de actividades\nEntrega de Evidencias";
                 $lineas = explode("\n", $texto);
@@ -777,6 +892,14 @@ class PlaneacionController extends Controller
                 $pdf->SetXY($pdf->GetX() - 247, $pdf->GetY() - $altura_celda);
                 $pdf->SetFont('Arial', 'B', 10);
                 $pdf->MultiCell(227, $altura_celda / $num_lineas, utf8_decode($texto), 1, 'C');
+
+                $contadorExtr = $contador + 1;
+                $pdf->SetFont('Arial', '', 10);
+                $pdf->Cell(20, $altura_celda, $contadorExtr, 1, 0, 'C');
+                $pdf->MultiCell(30, $altura_celda, utf8_decode($unidade->fecha_revision), 1, 'C');
+                $pdf->SetXY($pdf->GetX() - 247, $pdf->GetY() - $altura_celda);
+                $pdf->SetFont('Arial', 'B', 10);
+                $pdf->MultiCell(227, $altura_celda, utf8_decode("Realimentación"), 1, 'C');
                 $contador++;
             }
 
@@ -824,7 +947,6 @@ class PlaneacionController extends Controller
         foreach ($unidadesA as $index => $unidad) {
 
             $pdf->SetFillColor(211, 211, 211);
-
 
             $factores = $factoresA[$unidadID[$index]];
 

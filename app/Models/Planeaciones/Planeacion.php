@@ -195,26 +195,33 @@ class Planeacion extends Model
         //dd($user);
 
         // Consultar las fechas de sesión y excluir las fechas de evaluación, revisión y entrega
-        $fechas = $ses = Planeaciones\PlanSecuenciaDidactica::join("plan_prod_sesion", "plan_prod_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
-            ->join("plan_estra_sesion", "plan_estra_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
-            ->join("plan_sub_sesion", "plan_sub_sesion.id_secuencia", "plan_estra_sesion.id_secuencia")
-            ->join("plan_encabezado", "plan_encabezado.id_encabezado", "plan_secuencia_didacticas.id_encabezado")
-            //->join("plan_factores", "plan_factores.id_factor", "plan_prod_sesion.id_productos")
-            //->join("plan_estrategias", "plan_estrategias.id_estrategia", "plan_estra_sesion.id_estrategia")
-            ->join("plan_subtemas", "plan_subtemas.id_subtema", "plan_sub_sesion.id_subtema")
-            ->join("plan_unidades", "plan_unidades.id_unidad", "plan_subtemas.id_unidad")
+        $fechas = $ses = Planeaciones\PlanSecuenciaDidactica::leftJoin("plan_prod_sesion", "plan_prod_sesion.id_secuencia", "=", "plan_secuencia_didacticas.id_secuencia")
+            ->leftJoin("plan_eventos_sesion", "plan_eventos_sesion.id_secuencia", "=", "plan_secuencia_didacticas.id_secuencia")
+            ->join("plan_estra_sesion", "plan_estra_sesion.id_secuencia", "=", "plan_secuencia_didacticas.id_secuencia")
+            //->join("plan_sub_sesion", "plan_sub_sesion.id_secuencia", "=", "plan_estra_sesion.id_secuencia")
+            ->join("plan_encabezado", "plan_encabezado.id_encabezado", "=", "plan_secuencia_didacticas.id_encabezado")
+            //->join("plan_subtemas", "plan_subtemas.id_subtema", "=", "plan_sub_sesion.id_subtema")
+            ->join("plan_unidades", "plan_unidades.id_unidad", "=", "plan_secuencia_didacticas.id_unidad")
             ->where("plan_unidades.id_temario", $id_temario)
             ->where("plan_encabezado.id_periodo", $id_periodo)
             ->where("plan_encabezado.id_carrera", $id_carrera)
             ->where("plan_encabezado.grupo", $grupo)
             ->where("plan_encabezado.id_personal", $id_persona)
-            //->whereNotIn("plan_secuencia_didacticas.fecha_sesion", $fechas_excluidas)  // Excluir las fechas de evaluación, revisión y entrega
-            ->select("plan_secuencia_didacticas.fecha_sesion", "plan_unidades.numero as unidad", "plan_secuencia_didacticas.id_secuencia", "plan_encabezado.id_encabezado")
-            ->orderBy('fecha_sesion', 'asc')
+            ->select(
+                "plan_secuencia_didacticas.fecha_sesion",
+                "plan_unidades.numero as unidad",
+                "plan_secuencia_didacticas.id_secuencia",
+                "plan_encabezado.id_encabezado",
+                // ejemplo: seleccionar nombre_producto de plan_prod_sesion o nombre_evento de plan_eventos_sesion
+               // DB::raw("COALESCE(plan_prod_sesion.nombre_producto, plan_eventos_sesion.nombre_evento) as nombre_sesion")
+            )
+            ->orderBy("fecha_sesion", "asc")
             ->distinct()
             ->get()
-            ->groupBy('unidad');
+            ->groupBy("unidad");
+
         //dd($fechas);
+
         return $fechas;
     }
 
