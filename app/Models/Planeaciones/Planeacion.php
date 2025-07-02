@@ -168,7 +168,9 @@ class Planeacion extends Model
 
     protected function fechas_sesion($id_temario, $id_periodo, $id_carrera, $grupo)
     {
-        $id_persona = session('id_persona');
+        $id_persona = session('id_docente');
+        //dd($id_persona);
+
         // Obtener las fechas de evaluación, revisión y entrega
         $fechas_evaluacion = $this->fecha_eva($id_temario, $grupo);
 
@@ -189,27 +191,37 @@ class Planeacion extends Model
             }
         }
 //dd($fechas_excluidas);
+
+        //dd($user);
+
         // Consultar las fechas de sesión y excluir las fechas de evaluación, revisión y entrega
-        $fechas = $ses = Planeaciones\PlanSecuenciaDidactica::join("plan_prod_sesion", "plan_prod_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
-            ->join("plan_estra_sesion", "plan_estra_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
-            ->join("plan_sub_sesion", "plan_sub_sesion.id_secuencia", "plan_estra_sesion.id_secuencia")
-            ->join("plan_encabezado", "plan_encabezado.id_encabezado", "plan_secuencia_didacticas.id_encabezado")
-            //->join("plan_factores", "plan_factores.id_factor", "plan_prod_sesion.id_productos")
-            //->join("plan_estrategias", "plan_estrategias.id_estrategia", "plan_estra_sesion.id_estrategia")
-            ->join("plan_subtemas", "plan_subtemas.id_subtema", "plan_sub_sesion.id_subtema")
-            ->join("plan_unidades", "plan_unidades.id_unidad", "plan_subtemas.id_unidad")
+        $fechas = $ses = Planeaciones\PlanSecuenciaDidactica::leftJoin("plan_prod_sesion", "plan_prod_sesion.id_secuencia", "=", "plan_secuencia_didacticas.id_secuencia")
+            ->leftJoin("plan_eventos_sesion", "plan_eventos_sesion.id_secuencia", "=", "plan_secuencia_didacticas.id_secuencia")
+            ->join("plan_estra_sesion", "plan_estra_sesion.id_secuencia", "=", "plan_secuencia_didacticas.id_secuencia")
+            //->join("plan_sub_sesion", "plan_sub_sesion.id_secuencia", "=", "plan_estra_sesion.id_secuencia")
+            ->join("plan_encabezado", "plan_encabezado.id_encabezado", "=", "plan_secuencia_didacticas.id_encabezado")
+            //->join("plan_subtemas", "plan_subtemas.id_subtema", "=", "plan_sub_sesion.id_subtema")
+            ->join("plan_unidades", "plan_unidades.id_unidad", "=", "plan_secuencia_didacticas.id_unidad")
             ->where("plan_unidades.id_temario", $id_temario)
             ->where("plan_encabezado.id_periodo", $id_periodo)
             ->where("plan_encabezado.id_carrera", $id_carrera)
             ->where("plan_encabezado.grupo", $grupo)
             ->where("plan_encabezado.id_personal", $id_persona)
-            ->whereNotIn("plan_secuencia_didacticas.fecha_sesion", $fechas_excluidas)  // Excluir las fechas de evaluación, revisión y entrega
-            ->select("plan_secuencia_didacticas.fecha_sesion", "plan_unidades.numero as unidad", "plan_secuencia_didacticas.id_secuencia", "plan_encabezado.id_encabezado")
-            ->orderBy('fecha_sesion', 'asc')
+            ->select(
+                "plan_secuencia_didacticas.fecha_sesion",
+                "plan_unidades.numero as unidad",
+                "plan_secuencia_didacticas.id_secuencia",
+                "plan_encabezado.id_encabezado",
+                // ejemplo: seleccionar nombre_producto de plan_prod_sesion o nombre_evento de plan_eventos_sesion
+               // DB::raw("COALESCE(plan_prod_sesion.nombre_producto, plan_eventos_sesion.nombre_evento) as nombre_sesion")
+            )
+            ->orderBy("fecha_sesion", "asc")
             ->distinct()
             ->get()
-            ->groupBy('unidad');
+            ->groupBy("unidad");
+
         //dd($fechas);
+
         return $fechas;
     }
 
@@ -444,7 +456,8 @@ class Planeacion extends Model
                 "plan_control_admins.grupo",
                 "plan_control_admins.fecha_evaluacion",
                 "plan_control_admins.fecha_revision",
-                "plan_control_admins.fecha_entrega")
+                "plan_control_admins.fecha_entrega",
+                "plan_control_admins.habilitado")   // Para controlar planear sobre fechas de examenes y revision
             ->orderby('plan_unidades.numero')
             //->groupBy('plan_unidades.id_unidad')
             ->get();
