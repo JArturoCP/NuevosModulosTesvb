@@ -15,6 +15,7 @@
     <div class="sidebar-heading">
         Catalogos
     </div>
+
     @can('Planeacion Ver Catalogo Planeaciones')
         <li class="nav-item">
             <a class="nav-link collapsed {{ request()->is('ejes', 'plan-eventos-sesion', 'factores', 'plan-estrategia', 'reticulas', 'dias_vacaciones', 'vista_docentes') ? '' : '' }}"
@@ -30,6 +31,8 @@
                     {{--<div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="{{url('plan-productos')}}">Productos Esperados</a>
                     </div>--}}
+
+
                     @can('Planeacion Ver Ejes Evaluacion')
                         <div class="bg-white py-2 collapse-inner rounded">
                             <a class="collapse-item" style="text-align: center" href="{{url('ejes')}}">Ejes</a>
@@ -61,6 +64,7 @@
                         <a class="collapse-item" style="text-align: center" href="{{url('reticulas')}}">Aprobar Planeaciones</a>
                     </div>
                     @endcan--}}
+
                 @can('Planeacion Ver Fechas')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" style="text-align: center" href="{{url('dias_vacaciones')}}">Fechas</a>
