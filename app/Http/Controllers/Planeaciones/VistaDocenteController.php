@@ -113,6 +113,7 @@ class VistaDocenteController extends Controller
 
         $pdf = Pdf::where('id_materia', $id_materia)
             ->where('id_grupo', $grupoE)
+            ->where('id_plan_encabezado', $id_encabezado)
             ->first();
 
         $estado_pdf = $pdf ? $pdf->id_estado : null;

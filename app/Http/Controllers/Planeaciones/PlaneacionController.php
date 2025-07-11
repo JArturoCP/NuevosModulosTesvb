@@ -507,6 +507,7 @@ class PlaneacionController extends Controller
             ['id_personal' => $encabezado->id_personal, 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo' => $grupo],
             ['id_carrera' => session('id_carrera')]
         );
+        //dd($encabezado->id_encabezado);
         $sesion = Planeacion::actividades_sesion2($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $productos_sesion = Planeacion::productos_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
@@ -515,7 +516,7 @@ class PlaneacionController extends Controller
         $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo, $encabezado->id_encabezado );
         $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
-        $pp = Planeacion::proyectoPractica($id_temario, $grupo);
+        $pp = Planeacion::proyectoPractica($id_temario, $grupo, $encabezado->id_encabezado);
         $plan_encabezado = $planEncabezado->id_encabezado;
         $unidades = Planeacion::getUnidadesWithSesiones($id_temario, $grupo, $plan_encabezado);
         $descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)
