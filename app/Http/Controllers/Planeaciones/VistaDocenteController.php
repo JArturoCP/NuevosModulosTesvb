@@ -154,6 +154,7 @@ class VistaDocenteController extends Controller
             ->join('plan_temarios as pt', 'pe.id_temario', '=', 'pt.id_temario')
             ->join('gnral_materias as gm', 'pt.id_materia', '=', 'gm.id_materia')
             ->leftJoin('plan_unidades as pu', 'plan_secuencia_didacticas.id_unidad', '=', 'pu.id_unidad')
+            ->where('pe.id_periodo', session('id_periodo'))
             ->selectRaw('
         pu.id_unidad,
         gm.nombre AS materia,
@@ -187,8 +188,8 @@ class VistaDocenteController extends Controller
         //dd($plan_encabezado);
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo, $id_encabezado);
         //dd($fecha_eva);
-        $pp = Planeacion::proyectoPractica($id_temario, $grupo);
-
+        $pp = Planeacion::proyectoPractica($id_temario, $grupo, $id_encabezado);
+        //dd($pp);
         $productos_sesion = Planeacion::productos_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
         $subtemas_sesion = Planeacion::subtemas_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
         $eventos_sesion = Planeacion::eventos_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
@@ -228,7 +229,7 @@ class VistaDocenteController extends Controller
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'eventos_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario', 'grupo', 'descripcion',
-            'descripciondiagnostico','estado_pdf', 'horasPorUnidad','registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo','temario'
+            'descripciondiagnostico','estado_pdf', 'horasPorUnidad','registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo','temario','id_encabezado'
         ));
     }
 

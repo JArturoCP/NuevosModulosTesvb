@@ -642,7 +642,6 @@
                                                             </a>
                                                         </div>
                                                     @endif
-
                                                     @if(!(isset($pp[$unidad->id_unidad]) && count($pp) > 0))
                                                         <div style="display: inline-block;">
                                                             <a type="button" data-toggle="tooltip"
