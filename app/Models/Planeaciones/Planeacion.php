@@ -397,7 +397,7 @@ class Planeacion extends Model
             ->distinct()->get();
         return $ses;
     }
-    protected function proyectoPractica($id_temario, $grupo){
+    protected function proyectoPractica($id_temario, $grupo, $id_encabezado){
         $pp = PlanProyectoPractica::join("plan_unidades", "plan_unidades.id_unidad", "plan_proyecto_practicas.id_unidad")
             ->select("plan_proyecto_practicas.id_plan_proyecto_practica",
                 "plan_unidades.numero",
@@ -408,6 +408,7 @@ class Planeacion extends Model
                 "plan_proyecto_practicas.Descripcion_p",)
             ->where("plan_unidades.id_temario", $id_temario)
             ->where("plan_proyecto_practicas.grupo", $grupo)
+            ->where("plan_proyecto_practicas.id_encabezado", $id_encabezado)
             ->get()->groupBy('id_unidad');
         return $pp;
     }

@@ -10,6 +10,7 @@
                 @csrf
                 <div class="modal-content">
                     <div class="modal-body">
+                        <input type="hidden" name="id_encabezado" value="{{ $id_encabezado }}">
                         <input type="number" name="id_unidad" value="{{ $unidad->id_unidad }}" hidden>
                         <input type="number" name="grupo" value="{{ $grupo }}" hidden>
                         <table class="table table-bordered table-striped" style="table-layout: fixed;">
