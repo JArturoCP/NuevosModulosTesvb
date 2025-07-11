@@ -44,7 +44,7 @@
         @if($fechas_para_planear && count($fechas_para_planear) > 0)
             <div class="w3-container">
                 <div class="card-body">
-                    <a class="btn btn-success mb-2" style="float: right;" href=" {{asset($temario->enlace)}}" target="_blank">
+                    <a class="btn btn-success mb-2" style="float: right;" href="{{asset("storage/".$temario->enlace)}}" target="_blank">
                         Ver Temario
                     </a>
                     <table class="table table-bordered">
