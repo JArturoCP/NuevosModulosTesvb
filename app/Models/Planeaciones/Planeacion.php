@@ -14,6 +14,7 @@ class Planeacion extends Model
     use HasFactory;
     protected function datos_mat_docente($id_temario, $id_periodo, $id_carrera, $id_docente, $grupo)
     {
+        //dd($id_temario, $id_periodo, $id_carrera, $id_docente, $grupo);
         $prueba = PlanEncabezado::where(['id_temario'=>$id_temario,'id_periodo'=>$id_periodo,'id_personal'=>$id_docente,'grupo'=>$grupo])->first();
         if ($prueba == null) {
             $prueba = PlanEncabezado::create([

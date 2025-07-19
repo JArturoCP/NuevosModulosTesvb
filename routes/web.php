@@ -60,7 +60,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::post('/guardar-descripcion-diagnostico/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'guardarDescripcionDiagnostico'])->name('guardarDescripcionDiagnostico');
     Route::get('/editar-descripcion-diagnostico/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'editarDescripcionDiscapacidad'])
         ->name('editar.descripcion');
-    Route::put('/actualizar-descripcion-diagnostico/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'actualizarDescripcionDiagnostico'])
+    Route::put('/actualizar-descripcion-diagnostico/{id_temario}/{grupo}/{id_encabezado}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'actualizarDescripcionDiagnostico'])
         ->name('actualizarDescripcionDiagnostico');
     Route::delete('/eliminar-descripcion/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'eliminarDescripcion'])->name('eliminar.descripcion');
     Route::delete('/diagnostico/eliminar/{id_temario}/{grupo}', [\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'eliminarDescripcionDiagnostico'])->name('eliminar.diagnostico');
@@ -116,7 +116,7 @@ Route::group(['middleware' => ['web','auth']], function () {
     Route::get('planeacion/{id_temario}/{id_unidad}/{grupo}/{id_encabezado}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'editPlanea'])->name('editPlaneacion');
 Route::post('planeacion/{id_temario}/{id_unidad}/{grupo}/{id_encabezado}/{id_secuencia}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class, 'updatePlanea'])->name('updatePlaneacion');
 Route::patch('planeacion/{id_temario}/{grupo}/{id_encabezado}', [\App\Http\Controllers\Planeaciones\PlaneacionController::class,'ActualizarSesion'])->name('actualizarSesion');
-    Route::get('sistemaEvaluacion/create/{id_unidad}/{grupo}/{id_temario}', [\App\Http\Controllers\Planeaciones\PlansecuenciaDidacticaController::class, 'create'])->name('createSisEva');
+    Route::get('sistemaEvaluacion/create/{id_unidad}/{grupo}/{id_temario}/{id_encabezado}', [\App\Http\Controllers\Planeaciones\PlansecuenciaDidacticaController::class, 'create'])->name('createSisEva');
     Route::get('/plan-sec-did/edit/{id_unidad}/{grupo}/{id_encabezado}', [\App\Http\Controllers\Planeaciones\PlansecuenciaDidacticaController::class, 'edit'])->name('plan-sec-did.edit');
     Route::put('/plan-sec-did/update', [\App\Http\Controllers\Planeaciones\PlansecuenciaDidacticaController::class, 'update'])->name('plan-sec-did.update');
     Route::get('analisisContexto/{id_unidad}/{grupo}',[\App\Http\Controllers\Planeaciones\VistaDocenteController::class, 'createAnalisis']);

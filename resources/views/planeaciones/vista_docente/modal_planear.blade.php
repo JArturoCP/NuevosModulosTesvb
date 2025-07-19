@@ -350,6 +350,7 @@
                                                                 @endif
                                                             @endforeach
                                                             <tr>
+                                                                @if($estado_pdf != 2)
                                                                 <th style="text-align: right;">
                                                                     <a type="button" data-toggle="tooltip"
                                                                        title="Agregar sesión"
@@ -412,6 +413,8 @@
 
                                                                     @endif
                                                                 </th>
+                                                                @endif
+                                                            </tr>
                                                             </thead>
                                                         </table>
                                                     </div>
@@ -482,6 +485,7 @@
 
                                                                     {{-- Quinta columna: Acciones (solo en la primera fila del grupo) --}}
                                                                     @if ($loop->first)
+                                                                        @if($estado_pdf != 2)
                                                                         <td rowspan="{{ $totalSubtemas }}" style="border: 1px solid #ddd;">
                                                                             <form action="{{ route('eliminar-sesion', $sesiones->first()->id_secuencia) }}" method="POST">
                                                                                 @csrf
@@ -504,6 +508,11 @@
                                                                                 </button>
                                                                             </form>
                                                                         </td>
+                                                                        @else
+                                                                            <td rowspan="{{ $totalSubtemas }}" style="border: 1px solid #ddd;">
+                                                                                La planeación fue aceptada
+                                                                            </td>
+                                                                        @endif
                                                                     @endif
                                                                 </tr>
                                                             @endforeach
@@ -633,7 +642,7 @@
                                                     @if($total == 0)
                                                         <div style="display: inline-block; margin-right: 10px;">
                                                             <a type="button" data-toggle="tooltip" data-target="criterios"
-                                                               href="{{ route('createSisEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, $id_temario]) }}"
+                                                               href="{{ route('createSisEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, $id_temario, $planEncabezado[0]->id_encabezado]) }}"
                                                                class="btn btn-info btn-icon-split">
                                                                 <span class="icon text-white-50">
                                                                      <i class="fas fa-plus-circle"></i>
@@ -809,7 +818,7 @@
                                             </button>
                                         </form>
                                     @endif
-
+{{--@dd($datos_materia_docente[0]->id_temario /*1953*/, $datos_materia_docente[0]->id_encabezado /*717*/)--}}
                                     @if($estado_pdf == 2)
                                         <form action="{{ route('generatePdf', ['id_materia' => $datos_materia_docente[0]->id_temario, 'grupoID' => $datos_materia_docente[0]->id_encabezado]) }}" method="GET" target="_blank" style="display: inline;">
                                             @csrf

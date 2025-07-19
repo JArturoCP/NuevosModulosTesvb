@@ -18,7 +18,7 @@ class Plan_ejes extends Model
     protected $primaryKey = 'id';
     public $incrementing = false;
 
-    public function getFactores($id_unidad, $id_temario, $grupo)
+    public function getFactores($id_unidad, $id_temario, $grupo, $id_encabezado)
     {
         return Plan_factores::join('plan_prod_sesion', 'plan_factores.id_factor', '=', 'plan_prod_sesion.id_productos')
             ->join('plan_secuencia_didacticas', 'plan_prod_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
@@ -29,6 +29,7 @@ class Plan_ejes extends Model
             ->where('plan_unidades.id_unidad', $id_unidad)
             ->where('plan_temarios.id_temario', $id_temario)
             ->where('plan_encabezado.grupo', $grupo)
+            ->where('plan_secuencia_didacticas.id_encabezado', $id_encabezado)
             ->select('plan_factores.id_factor', 'plan_factores.desc_factor')
             ->get()
             ->pluck('desc_factor', 'id_factor');

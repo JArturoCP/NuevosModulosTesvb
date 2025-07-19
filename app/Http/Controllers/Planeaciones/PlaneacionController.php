@@ -475,6 +475,7 @@ class PlaneacionController extends Controller
     public function generatePdf(Request $request, $id_temario, $grupo)
     {
         //dd($request->all());
+        //dd(session('id_carrera'));
 
         $encabezado = PlanEncabezado::where('id_encabezado', $request->id_encabezado = $request->id_encabezado ?? $grupo)->first();
         $grupo = $encabezado->grupo;
@@ -493,6 +494,7 @@ class PlaneacionController extends Controller
         $temario = PlanTemario::findOrFail($id_temario);
         $datos_mat = PlanTemario::datos_m($temario->id_materia);
         $unidades = PlanTemario::temas($temario->id_unidad);
+        //dd($encabezado->id_personal, session('id_periodo'), $idPeriodoCarrera, $grupo, $temario->id_materia);
         $fechas_no_laborales = Planeacion::fechas_no_laborales($encabezado->id_personal, session('id_periodo'), $idPeriodoCarrera, $grupo, $temario->id_materia);
         //dd(session('id_carrera')); //AQUI
         $nombre_carrera = GnralMaterias::join("gnral_reticulas", "gnral_materias.id_reticula", "gnral_reticulas.id_reticula")
@@ -503,6 +505,7 @@ class PlaneacionController extends Controller
         $vista_docente = GnralMaterias::vista_docentes($encabezado->id_personal, session('id_periodo'));
         //dd($vista_docente);
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'), $encabezado->id_personal, $grupo);
+        //dd($datos_materia_docente);
         $planEncabezado = PlanEncabezado::firstOrCreate(
             ['id_personal' => $encabezado->id_personal, 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo' => $grupo],
             ['id_carrera' => session('id_carrera')]

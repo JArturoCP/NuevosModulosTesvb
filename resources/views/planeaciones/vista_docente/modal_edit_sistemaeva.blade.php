@@ -58,7 +58,7 @@ session()->forget("show_modal");
                                 <td>{{ $eje->descripcion }}</td>
                                 <td>
                                     <div class="row g-1">
-                                        @foreach($eje->getFactores($id_unidad, $id_temario, $grupo) as $key => $factor)
+                                        @foreach($eje->getFactores($id_unidad, $id_temario, $grupo, $planEncabezado[0]->id_encabezado) as $key => $factor)
                                             <div class="col-2">
                                                 <label>
                                                     <input type="checkbox" name="factores[]" value="{{ $key }}" data-id="{{ $key }}" class="factor-checkbox btn_factor"

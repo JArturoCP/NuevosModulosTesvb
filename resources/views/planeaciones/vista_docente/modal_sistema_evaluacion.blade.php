@@ -50,12 +50,12 @@ session()->forget("show_modal");
                                 <td>{{ $eje->descripcion }}</td>
                                 <td>
                                     <div class="row g-1">
-                                        @if($eje->getFactores($id_unidad, $id_temario, $grupo)-> isEmpty())
+                                        @if($eje->getFactores($id_unidad, $id_temario, $grupo, $id_encabezado)-> isEmpty())
                                             <div class="alert alert-warning" role="alert">
                                                 No Hay Factores Seleccionados Para Este Eje.
                                             </div>
                                         @else
-                                        @foreach($eje->getFactores($id_unidad, $id_temario, $grupo) as $key => $factor)
+                                        @foreach($eje->getFactores($id_unidad, $id_temario, $grupo, $id_encabezado) as $key => $factor)
                                             <div class="col-2">
                                                 <label>
                                                     <input type="checkbox" name="factores[]" value="{{ $key }}" data-id="{{ $key }}" class="factor-checkbox btn_factor"
