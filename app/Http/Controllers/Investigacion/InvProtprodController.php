@@ -76,11 +76,12 @@ class InvProtProdController extends Controller
             'Fecha_de_termino' => $protocolo->f_fin,
             'Fecha_ampliacion' => $protocolo->fecha_ampliacion]);
 
-        //dd($request->all());
         try {
             $request->validate([
                 'monto_solicitado' => 'required|numeric|min:0',
             ]);
+
+
             if($protocolo->estado == 14)
                 request()->validate(InvProtprod::$rules2);
             else
@@ -93,6 +94,7 @@ class InvProtProdController extends Controller
                 'tipo_protocolo' => $protocolo->estado,
             ]);
         }
+       // dd($request->all());
 
         $datosProt = request()->except('_token', 'mode', 'Fecha_de_inicio', 'Fecha_de_termino','newProducto');
 

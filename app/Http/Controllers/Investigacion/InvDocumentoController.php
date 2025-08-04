@@ -123,6 +123,7 @@ class InvDocumentoController extends Controller
 
 
         if($investigacion_g_documento->id_documento >= 128)
+
             return response()->download(storage_path('app/public/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
         else
             return response()->download(storage_path('app/' . $investigacion_g_documento->ruta), $investigacion_g_documento->nombre, ['Content-Type' => $investigacion_g_documento->mime]);
