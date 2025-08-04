@@ -600,9 +600,18 @@ class Planeacion extends Model
                 ->where('plan_encabezado.id_encabezado', $plan_encabezado)
                 ->where('plan_eventos_sesion.id_unidad', $unidad->id_unidad)
                 ->get();
-
+            $sesiones_nulas=array();
+            if(count($sesionesEventos)==0 &&count($sesionesSubtemas)==0)
+                $sesiones_nulas=PlanSecuenciaDidactica::where('plan_secuencia_didacticas.id_encabezado', $plan_encabezado)
+                    ->where('plan_secuencia_didacticas.id_unidad', $unidad->id_unidad)
+                    ->get();
+            //dd($sesiones_nulas);
             // Combinar las sesiones
-            $sesiones = $sesionesSubtemas->concat($sesionesEventos);
+
+            $sesiones = $sesionesSubtemas
+                ->concat($sesionesEventos)
+                ->concat($sesiones_nulas);
+           // dd($sesiones);
 
             // Asignar las sesiones a la unidad
             $unidad->sesiones = $sesiones;

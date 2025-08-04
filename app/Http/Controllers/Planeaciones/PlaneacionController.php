@@ -220,15 +220,20 @@ class PlaneacionController extends Controller
 
     protected function store(Request $request)
     {
+       // dd($request->all());
         $v = $request->validate([
             'fecha' => 'required',
             'tipoDeHora' => 'required|array',
             'id_unidad' => 'nullable',
-            'subtemaSelected' => 'nullable|array',
+            'subtemaSelected' => 'nullable|array|required_without:eventoSelected',
+            'eventoSelected' => 'nullable|array|required_without:subtemaSelected',
+
             'estrategiaSelected' => 'nullable|array',
             'productoSelected' => 'nullable|array',
-            'eventoSelected' => 'nullable|array',
+
         ]);
+
+        //dd("ok");
 
         $request['fecha'] = Carbon::createFromFormat('d-m-Y', $request->fecha)->format('Y-m-d');
         $hora_teo = 0;
