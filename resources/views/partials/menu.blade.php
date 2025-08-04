@@ -15,6 +15,7 @@
     <div class="sidebar-heading">
         Catalogos
     </div>
+
     @can('Planeacion Ver Catalogo Planeaciones')
         <li class="nav-item">
             <a class="nav-link collapsed {{ request()->is('ejes', 'plan-eventos-sesion', 'factores', 'plan-estrategia', 'reticulas', 'dias_vacaciones', 'vista_docentes') ? '' : '' }}"
@@ -30,6 +31,8 @@
                     {{--<div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="{{url('plan-productos')}}">Productos Esperados</a>
                     </div>--}}
+
+
                     @can('Planeacion Ver Ejes Evaluacion')
                         <div class="bg-white py-2 collapse-inner rounded">
                             <a class="collapse-item" style="text-align: center" href="{{url('ejes')}}">Ejes</a>
@@ -61,6 +64,7 @@
                         <a class="collapse-item" style="text-align: center" href="{{url('reticulas')}}">Aprobar Planeaciones</a>
                     </div>
                     @endcan--}}
+
                 @can('Planeacion Ver Fechas')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" style="text-align: center" href="{{url('dias_vacaciones')}}">Fechas</a>
@@ -107,7 +111,8 @@
                 <span>Proyectos de Investigación</span>
             </a>
 
-            <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar" style="text-align: center">
+            <div id="collapseInvestigacion" class="collapse" aria-labelledby="headingTwo"
+                 data-parent="#accordionSidebar" style="text-align: center">
                 @can('Investigacion Ver Protocolo')
                     <div class="bg-white py-2 collapse-inner rounded">
                         <a class="collapse-item" href="{{route('investigacion-g-protocolo.index')}}">Protocolos</a>
@@ -116,19 +121,15 @@
 
                 @can('Investigacion Ver Asignacion Protocolo')
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de <br>Protocolos</a>
-                    </div>
-                @endcan
-
-                @can('Investigacion Ver Horas Propuestas')
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{route('investigacion-jd-horasPro.index')}}">Propuesta de <br>Horas</a>
+                        <a class="collapse-item" href="{{route('investigacion-jd-asignacionprot.index')}}">Asignación de
+                            <br>Protocolos</a>
                     </div>
                 @endcan
 
                 @can('Investigacion Ver Evaluacion Protocolo')
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación de <br>Protocolos</a>
+                        <a class="collapse-item" href="{{route('investigacion-r-evaluacionprot.evaluacionProtocolo')}}">Evaluación
+                            de <br>Protocolos</a>
                     </div>
                 @endcan
 
@@ -140,49 +141,22 @@
 
                 @can('Investigacion Ver Seguimiento Informe')
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.evaluacion') }}">Evaluación de <br>Informes</a>
+                        <a class="collapse-item" href="{{ route('investigacion.asignacion-evaluaciones.evaluacion') }}">Evaluación
+                            de <br>Informes</a>
                     </div>
                 @endcan
 
                 @can('Investigacion Ver Resultado Evaluacion Informe')
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{ route('investigacion-resultados-informe.index') }}">Informes<br>Realizados</a>
+                        <a class="collapse-item"
+                           href="{{ route('investigacion-resultados-informe.index') }}">Informes<br>Realizados</a>
                     </div>
                 @endcan
 
-                @can('Investigacion Ver Periodo Envio Informe')
+                @can('Investigacion Ver Resumen')
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{ route('periodos-informes.index') }}">Fechas <br>de informes</a>
-                    </div>
-                @endcan
-
-                @can('Investigacion Ver Preguntas Informe')
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{route('preguntas-informe.index')}}">Preguntas Informe</a>
-                    </div>
-                @endcan
-
-                @can('Investigacion Ver Productos Esperados')
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Registro de <br>Metas</a>
-                    </div>
-                @endcan
-
-                @can('Investigacion Ver Aspecto')
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{route('investigacion-jd-aspecto.index')}}">Aspectos de <br>Evaluación</a>
-                    </div>
-                @endcan
-
-                @can('Investigacion Ver Valor')
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{route('investigacion-jd-valor.index')}}">Registro de <br>Métricas</a>
-                    </div>
-                @endcan
-
-                @can('Investigacion Ver Resultado')
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{route('investigacion-jd-resultado.index')}}">Registro de <br>Dictamen</a>
+                        <a class="collapse-item" href="{{route('resumen-protocolos.index')}}">Resumen de
+                            protocolos</a>
                     </div>
                 @endcan
 
@@ -194,7 +168,8 @@
 
                 @can('Investigacion Ver Convocatoria')
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{route('investigacion-g-convocatoria.index')}}">Cargar Convocatoria</a>
+                        <a class="collapse-item" href="{{route('investigacion-g-convocatoria.index')}}">Cargar
+                            Convocatoria</a>
                     </div>
                 @endcan
 
@@ -210,9 +185,51 @@
                     </div>
                 @endcan
 
-                 @can('Investigacion Ver Resumen')
+
+
+                @can('Investigacion Ver Resultado')
                     <div class="bg-white py-2 collapse-inner rounded">
-                        <a class="collapse-item" href="{{route('resumen-protocolos.index')}}">Resumen de protocolos</a>
+                        <a class="collapse-item" href="{{route('investigacion-jd-resultado.index')}}">Registro de
+                            <br>Dictamen</a>
+                    </div>
+                @endcan
+
+                @can('Investigacion Ver Periodo Envio Informe')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{ route('periodos-informes.index') }}">Fechas <br>de
+                            informes</a>
+                    </div>
+                @endcan
+
+                @can('Investigacion Ver Preguntas Informe')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('preguntas-informe.index')}}">Preguntas Informe</a>
+                    </div>
+                @endcan
+
+                @can('Investigacion Ver Valor')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-jd-valor.index')}}">Registro de <br>Métricas</a>
+                    </div>
+                @endcan
+
+                @can('Investigacion Ver Productos Esperados')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-jd-productose.index')}}">Registro de
+                            <br>Metas</a>
+                    </div>
+                @endcan
+
+                @can('Investigacion Ver Aspecto')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-jd-aspecto.index')}}">Aspectos de <br>Evaluación</a>
+                    </div>
+                @endcan
+
+                @can('Investigacion Ver Horas Propuestas')
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <a class="collapse-item" href="{{route('investigacion-jd-horasPro.index')}}">Propuesta de
+                            <br>Horas</a>
                     </div>
                 @endcan
 

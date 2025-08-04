@@ -11,6 +11,7 @@ use App\Models\Planeaciones\Plan_ejes;
 use App\Models\Planeaciones\Plan_factores;
 use App\Models\Planeaciones\Plan_Pase_Cal;
 use App\Models\Planeaciones\plan_sistema_evaluacion;
+use App\Models\Planeaciones\PlanControlAdmin;
 use App\Models\Planeaciones\Planeacion;
 use App\Models\Planeaciones\PlanEncabezado;
 use App\Models\Planeaciones\PlanEstrategia;
@@ -112,6 +113,7 @@ class VistaDocenteController extends Controller
 
         $pdf = Pdf::where('id_materia', $id_materia)
             ->where('id_grupo', $grupoE)
+            ->where('id_plan_encabezado', $id_encabezado)
             ->first();
 
         $estado_pdf = $pdf ? $pdf->id_estado : null;
@@ -153,6 +155,7 @@ class VistaDocenteController extends Controller
             ->join('plan_temarios as pt', 'pe.id_temario', '=', 'pt.id_temario')
             ->join('gnral_materias as gm', 'pt.id_materia', '=', 'gm.id_materia')
             ->leftJoin('plan_unidades as pu', 'plan_secuencia_didacticas.id_unidad', '=', 'pu.id_unidad')
+            ->where('pe.id_periodo', session('id_periodo'))
             ->selectRaw('
         pu.id_unidad,
         gm.nombre AS materia,
@@ -186,13 +189,15 @@ class VistaDocenteController extends Controller
         //dd($plan_encabezado);
         $fecha_eva = Planeacion::fechas_eva($id_temario, $grupo, $id_encabezado);
         //dd($fecha_eva);
-        $pp = Planeacion::proyectoPractica($id_temario, $grupo);
-
+        $pp = Planeacion::proyectoPractica($id_temario, $grupo, $id_encabezado);
+        //dd($pp);
         $productos_sesion = Planeacion::productos_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
         $subtemas_sesion = Planeacion::subtemas_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
         $eventos_sesion = Planeacion::eventos_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
         $estrategias_sesion = Planeacion::estrategias_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, $periodo, session('id_carrera'), $grupo);
+
+        //dd($fechas_sesion);
 
         // Formato de fechas de evaluación
         foreach ($fecha_eva as $key => $f) {
@@ -209,12 +214,16 @@ class VistaDocenteController extends Controller
 
         $grupo = substr($grupo, 2, 1);
         $descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
-        $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
+        $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)->where('grupo', $grupo)->where('id_encabezado', $id_encabezado)->first();
+        //dd($descripciondiagnostico);
         $indice = PlanIndices::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
 
         $result = Planeacion::obtenerEstadisticas($periodo, $temario, $grupo);
         $registros = plan_sistema_evaluacion::where('id_encabezado', $id_temario)->get();
         //dd($productos_sesion);
+        //dd($fecha_eva);
+
+        //dd($temario);
 
         $datos_materia_docente[0]["id_encabezado"] = (int)$id_encabezado;
         return view('planeaciones.vista_docente.modal_planear', compact(
@@ -222,7 +231,7 @@ class VistaDocenteController extends Controller
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'eventos_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario', 'grupo', 'descripcion',
-            'descripciondiagnostico','estado_pdf', 'horasPorUnidad','registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo'
+            'descripciondiagnostico','estado_pdf', 'horasPorUnidad','registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo','temario','id_encabezado'
         ));
     }
 
@@ -280,13 +289,14 @@ class VistaDocenteController extends Controller
         return redirect()->back()->with('success', 'Descripción guardada con éxito.');
     }
 
-    public function actualizarDescripcionDiagnostico(Request $request, $id_temario, $grupo)
+    public function actualizarDescripcionDiagnostico(Request $request, $id_temario, $grupo, $id_encabezado)
     {
         $request->validate([
             'descripcion' => 'required|string|max:1000',
         ]);
 
         $descripcion = PlanResDiagnostico::where('id_temario', $id_temario)
+            ->where('id_encabezado', $id_encabezado)
             ->where('grupo', $grupo)
             ->first();
 
@@ -497,9 +507,20 @@ class VistaDocenteController extends Controller
         return view('planeaciones.Vista_administrador.listacarrerasadmin', compact('materias_docenteA', 'nombre_carrera'));
     }
 
-
-
-
-
-
+    public function habilitarPlanearEva($id_control_admin)
+    {
+        //dd($id_control_admin);
+        $plan_control_admin = PlanControlAdmin::find($id_control_admin);
+        if($plan_control_admin){
+            PlanControlAdmin::where('grupo', $plan_control_admin->grupo)
+            ->where('fecha_evaluacion', $plan_control_admin->fecha_evaluacion)
+            ->where('fecha_revision', $plan_control_admin->fecha_revision)
+            ->where('fecha_entrega', $plan_control_admin->fecha_entrega)
+            ->where('id_encabezado', $plan_control_admin->id_encabezado)
+            ->update(['habilitado'=>1]);
+            //$plan_control_admin->habilitado = 1;
+            //$plan_control_admin->save();
+        }
+        return redirect()->back()->with('success', 'Ahora puedes planear en esas fechas en la siguiente unidad.');
+    }
 }

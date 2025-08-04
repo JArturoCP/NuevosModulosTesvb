@@ -44,6 +44,9 @@
         @if($fechas_para_planear && count($fechas_para_planear) > 0)
             <div class="w3-container">
                 <div class="card-body">
+                    <a class="btn btn-success mb-2" style="float: right;" href="{{asset("storage/".$temario->enlace)}}" target="_blank">
+                        Ver Temario
+                    </a>
                     <table class="table table-bordered">
                         <tr>
                             <th scope="col" colspan="2">Materia</th>
@@ -177,7 +180,6 @@
                                     Sin registros
                                 @endif
                             </td>
-
                         </tr>
 
                         <tr>
@@ -313,7 +315,7 @@
                     </table>
                         <div>
                             <div class="accordion" id="accordionExample" class="nav-link collapsed">
-                                @foreach($unidades as $unidad)
+                                @foreach($unidades as $key => $unidad)
                                     <div class="accordion-item">
                                         <div class="card-header" id="heading{{$unidad->id_unidad}}">
                                             <h5 class="mb-0">
@@ -339,15 +341,16 @@
                                                                 @if($un['id_unidad'] == $unidad->id_unidad)
                                                                     <tr>
                                                                         <th>
-                                                                            Hrs Teóricas: {{ $un['total_teoria'] ?? 0 }}
+                                                                            Sesiones Teóricas: {{ $un['total_teoria'] ?? 0 }}
                                                                         </th>
                                                                         <th>
-                                                                            Hrs Prácticas: {{ $un['total_practica'] ?? 0 }}
+                                                                            Sesiones Prácticas: {{ $un['total_practica'] ?? 0 }}
                                                                         </th>
                                                                     </tr>
                                                                 @endif
                                                             @endforeach
                                                             <tr>
+                                                                @if($estado_pdf != 2)
                                                                 <th style="text-align: right;">
                                                                     <a type="button" data-toggle="tooltip"
                                                                        title="Agregar sesión"
@@ -410,6 +413,8 @@
 
                                                                     @endif
                                                                 </th>
+                                                                @endif
+                                                            </tr>
                                                             </thead>
                                                         </table>
                                                     </div>
@@ -443,6 +448,9 @@
                                                                 $estrategiasUnicas = $sesiones->pluck('estrategias')->unique()->filter();
                                                             @endphp
 
+                                                            @if($loop->index == 1)
+                                                                {{--@dd($subtemasAgrupados)--}}
+                                                            @endif
 
                                                             @foreach($subtemasAgrupados as $subtema => $sesionesPorSubtema)
                                                                 <tr>
@@ -474,8 +482,10 @@
                                                                         </td>
                                                                     @endif
 
+
                                                                     {{-- Quinta columna: Acciones (solo en la primera fila del grupo) --}}
                                                                     @if ($loop->first)
+                                                                        @if($estado_pdf != 2)
                                                                         <td rowspan="{{ $totalSubtemas }}" style="border: 1px solid #ddd;">
                                                                             <form action="{{ route('eliminar-sesion', $sesiones->first()->id_secuencia) }}" method="POST">
                                                                                 @csrf
@@ -484,7 +494,25 @@
                                                                                     <i class="fas fa-trash"></i>
                                                                                 </button>
                                                                             </form>
+                                                                            <form
+                                                                                action="{{ route('updatePlaneacion', [$datos_materia_docente[0]->id_temario, $unidad->id_unidad, $datos_materia_docente[0]->grupo, $planEncabezado[0]->id_encabezado, $sesiones->first()->id_secuencia]) }}"
+                                                                                method="POST"
+                                                                                style="display: inline;">
+                                                                                @csrf
+                                                                                <button type="submit"
+                                                                                        class="btn btn-info btn-icon-split"
+                                                                                        data-toggle="tooltip"
+                                                                                        title="Editar sesión">
+                                                                                    <span class="icon text-white-50"><i class="fas fa-edit"></i></span>
+                                                                                    <span class="text">Editar sesión</span>
+                                                                                </button>
+                                                                            </form>
                                                                         </td>
+                                                                        @else
+                                                                            <td rowspan="{{ $totalSubtemas }}" style="border: 1px solid #ddd;">
+                                                                                La planeación fue aceptada
+                                                                            </td>
+                                                                        @endif
                                                                     @endif
                                                                 </tr>
                                                             @endforeach
@@ -614,7 +642,7 @@
                                                     @if($total == 0)
                                                         <div style="display: inline-block; margin-right: 10px;">
                                                             <a type="button" data-toggle="tooltip" data-target="criterios"
-                                                               href="{{ route('createSisEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, $id_temario]) }}"
+                                                               href="{{ route('createSisEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, $id_temario, $planEncabezado[0]->id_encabezado]) }}"
                                                                class="btn btn-info btn-icon-split">
                                                                 <span class="icon text-white-50">
                                                                      <i class="fas fa-plus-circle"></i>
@@ -623,8 +651,7 @@
                                                             </a>
                                                         </div>
                                                     @endif
-
-                                                @if(!(isset($pp[$unidad->id_unidad]) && count($pp) > 0))
+                                                    @if(!(isset($pp[$unidad->id_unidad]) && count($pp) > 0))
                                                         <div style="display: inline-block;">
                                                             <a type="button" data-toggle="tooltip"
                                                                href="{{ route('ProyectoPractica.create').'/?unidad='.$unidad->id_unidad . '&grupo='.$datos_materia_docente[0]->grupo }}"
@@ -636,6 +663,28 @@
                                                             </a>
                                                         </div>
                                                     @endif
+                                                        @foreach($fecha_eva as $index => $fecha_e)
+                                                            @if($fecha_eva->contains("id_unidad",$unidad->id_unidad))
+                                                                @if($fecha_e->id_unidad == $unidad->id_unidad && $fecha_e->habilitado != 1)
+                                                                <form action="{{ route('habilitarPlanearEva', $fecha_e->id_control_admin) }}"
+                                                                      method="POST"
+                                                                      style="display: inline-block;"
+                                                                      data-toggle="tooltip">
+                                                                    @csrf
+                                                                    @method('PATCH')
+                                                                    <button type="submit" class="btn btn-info btn-icon-split ml-2">
+                                                                        <span class="icon text-white-50">
+                                                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                                                                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z"/>
+                                                                            </svg>
+                                                                        </span>
+                                                                        <span class="text">Planear en Evaluación y Realimentación</span>
+                                                                    </button>
+                                                                </form>
+                                                                @endif
+                                                            @endif
+                                                        @endforeach
+
                                                 </div>
                                             </div>
                                         </div>
@@ -769,7 +818,7 @@
                                             </button>
                                         </form>
                                     @endif
-
+{{--@dd($datos_materia_docente[0]->id_temario /*1953*/, $datos_materia_docente[0]->id_encabezado /*717*/)--}}
                                     @if($estado_pdf == 2)
                                         <form action="{{ route('generatePdf', ['id_materia' => $datos_materia_docente[0]->id_temario, 'grupoID' => $datos_materia_docente[0]->id_encabezado]) }}" method="GET" target="_blank" style="display: inline;">
                                             @csrf
@@ -897,6 +946,7 @@
     @include('planeaciones.vista_docente.modal_discapacidad')
     @include('planeaciones.vista_docente.modal_editar_discapacidad')
     @include('planeaciones.vista_docente.modal_fechas_disp')
+    @include('planeaciones.vista_docente.modal_fechas_disp_edit')
     @include('planeaciones.vista_docente.modal_sistema_evaluacion')
     @include('planeaciones.vista_docente.modal_edit_sistemaeva')
     @include('planeaciones.vista_docente.modal_fechas_eva')

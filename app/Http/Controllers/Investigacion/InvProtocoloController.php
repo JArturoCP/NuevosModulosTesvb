@@ -82,7 +82,7 @@ class InvProtocoloController extends Controller
             ->where("users.id",auth()->user()->id)
             ->where("f_fin", ">", now())
             ->where("estado",1)
-           // ->orWhere("estado",8)
+            //->orWhere("estado",8)
             ->select("inv_protocolos.*")
             ->get();
 
@@ -91,7 +91,7 @@ class InvProtocoloController extends Controller
             ->where("users.id",auth()->user()->id)
             ->where("estado",1)
             ->where("f_fin", ">", now())
-           // ->orWhere("estado",8)
+            ->orWhere("estado",8)
             ->select("inv_protocolos.*")
             ->count();
         //dd($proyectoCaputuraCount);
@@ -126,6 +126,7 @@ class InvProtocoloController extends Controller
             ->where("users.id",auth()->user()->id,)
             ->where('estado', '=', 8)
             ->where("f_fin", ">", now())
+            //->orWhere('estado', '=', 7)
             ->select("inv_protocolos.*")
             ->get();
 

@@ -1,7 +1,7 @@
 <div class="modal fade" id="modalEditarDiagnostico" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
-            <form action="{{ route('actualizarDescripcionDiagnostico', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="POST">
+            <form action="{{ route('actualizarDescripcionDiagnostico', ['id_temario' => $id_temario, 'grupo' => $grupo, 'id_encabezado' => $planEncabezado[0]->id_encabezado]) }}" method="POST">
                 @csrf
                 @method('PUT')
                 <div class="modal-header">

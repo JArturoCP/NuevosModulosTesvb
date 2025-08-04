@@ -61,13 +61,13 @@ class InvResumenController extends Controller
         }
 
         if(empty($request->convocatorias)) {
-            $protocolosAceptadosconCambios = InvProtocolo::where('inv_protocolos.estado', 7)
+            $protocolosAceptadosconCambios = InvProtocolo::where('inv_protocolos.estado', 8)
                 ->where("f_fin",">=", now())
                 ->get(['inv_protocolos.*']);
         }
         else
         {
-            $protocolosAceptadosconCambios = InvProtocolo::where('inv_protocolos.estado', 7)
+            $protocolosAceptadosconCambios = InvProtocolo::where('inv_protocolos.estado', 8)
                 ->where("f_fin",">=", now())
                 ->where('id_convocatoria',$request->convocatorias)
                 ->get(['inv_protocolos.*']);

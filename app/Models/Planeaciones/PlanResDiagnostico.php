@@ -11,7 +11,7 @@ class PlanResDiagnostico extends Model
 
     protected $table = 'plan_res_diagnostico';
 
-    protected $fillable = ['id_temario', 'grupo', 'descripcion'];
+    protected $fillable = ['id_temario', 'grupo', 'descripcion','id_encabezado'];
 
     public function temario()
     {
