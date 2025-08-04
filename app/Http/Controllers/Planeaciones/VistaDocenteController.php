@@ -223,7 +223,7 @@ class VistaDocenteController extends Controller
         //dd($productos_sesion);
         //dd($fecha_eva);
 
-        //dd($temario);
+        //dd($unidades);
 
         $datos_materia_docente[0]["id_encabezado"] = (int)$id_encabezado;
         return view('planeaciones.vista_docente.modal_planear', compact(
