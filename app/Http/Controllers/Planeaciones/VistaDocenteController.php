@@ -214,7 +214,8 @@ class VistaDocenteController extends Controller
 
         $grupo = substr($grupo, 2, 1);
         $descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
-        $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
+        $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)->where('grupo', $grupo)->where('id_encabezado', $id_encabezado)->first();
+        //dd($descripciondiagnostico);
         $indice = PlanIndices::where('id_temario', $id_temario)->where('grupo', $grupo)->first();
 
         $result = Planeacion::obtenerEstadisticas($periodo, $temario, $grupo);
@@ -288,13 +289,14 @@ class VistaDocenteController extends Controller
         return redirect()->back()->with('success', 'Descripción guardada con éxito.');
     }
 
-    public function actualizarDescripcionDiagnostico(Request $request, $id_temario, $grupo)
+    public function actualizarDescripcionDiagnostico(Request $request, $id_temario, $grupo, $id_encabezado)
     {
         $request->validate([
             'descripcion' => 'required|string|max:1000',
         ]);
 
         $descripcion = PlanResDiagnostico::where('id_temario', $id_temario)
+            ->where('id_encabezado', $id_encabezado)
             ->where('grupo', $grupo)
             ->first();
 

@@ -35,25 +35,30 @@ class PlansecuenciaDidacticaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create($id_unidad, $grupo, $id_temario)
+    public function create($id_unidad, $grupo, $id_temario, $id_encabezado)
     {
         session()->put('show_modal', true);
         session()->put('id_unidad', $id_unidad);
         session()->put('grupo', $grupo);
         session()->put('id_temario', $id_temario);
 
+        //dd($id_encabezado);
         $unidad = PlanUnidade::findOrFail($id_unidad);
 
-        $factoresSeleccionados = PlanProdSesion::where('id_secuencia', $id_unidad)
+        $factoresSeleccionados = PlanProdSesion::join('plan_secuencia_didacticas', 'plan_secuencia_didacticas.id_secuencia', '=', 'plan_prod_sesion.id_secuencia')
+            ->where('plan_prod_sesion.id_unidad', $id_unidad)
+            ->where('plan_secuencia_didacticas.id_encabezado', $id_encabezado)
             ->pluck('id_productos');
+        //dd($factoresSeleccionados);
 
 
         $ejes = Plan_ejes::with(['factores' => function ($query) use ($factoresSeleccionados) {
             $query->whereIn('id_factor', $factoresSeleccionados);
         }])->get();
+        //dd($ejes);
 
 
-        return redirect()->back()->with(compact('unidad', 'ejes'));
+        return redirect()->back()->with(compact('unidad', 'ejes','id_encabezado'));
     }
 
 
