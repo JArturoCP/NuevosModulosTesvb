@@ -73,6 +73,11 @@ class HomeController extends Controller
         session(['id_periodo' => $periodoId]);
         $periodo = GnralPeriodo::find($periodoId);
         $periodoNombre = $periodo ? $periodo->periodo : 'Período desconocido';
+
+        $periodo_carrera = GnralPeriodoCarrera::where('id_periodo', $periodoId)
+            ->where('id_carrera',session('id_carrera'))->first();
+        session(['id_periodo' => $periodoId, 'id_periodo_carrera' => $periodo_carrera ? $periodo_carrera->id_periodo_carrera : 0]);
+
         Session::save();
 
 
