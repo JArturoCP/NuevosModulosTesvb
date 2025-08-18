@@ -66,6 +66,7 @@ class VistaDocenteController extends Controller
         //dd($materias_docente);
 
         $materias_docente->map(function($materia){
+
             $id_carrera = GnralCarreras::join('gnral_reticulas', 'gnral_carreras.id_carrera', '=', 'gnral_reticulas.id_carrera')
                 ->join('gnral_materias','gnral_reticulas.id_reticula', '=', 'gnral_materias.id_reticula')
                 ->where('gnral_materias.id_materia', $materia->id_materia)
@@ -77,6 +78,7 @@ class VistaDocenteController extends Controller
                 ->where('grupo', (int)$materia->grupo)
                 ->where('id_personal', $materia->id_personal)
                 ->first();
+
             $materia['id_encabezado'] = $id_encabezado ? $id_encabezado->id_encabezado :0;
             return $materia;
         });
