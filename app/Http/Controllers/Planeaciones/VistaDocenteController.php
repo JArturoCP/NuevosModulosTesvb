@@ -177,7 +177,7 @@ class VistaDocenteController extends Controller
                     'total_practica' => $item->total_practica,
                 ];
             });
-        dd($horas_por_unidad, $horasPorUnidad);
+        //dd($horas_por_unidad, $horasPorUnidad);
 
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'), session('id_docente'), $grupo);
         $fechas_para_planear = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
