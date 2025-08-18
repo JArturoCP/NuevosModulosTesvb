@@ -156,6 +156,7 @@ class VistaDocenteController extends Controller
             ->join('gnral_materias as gm', 'pt.id_materia', '=', 'gm.id_materia')
             ->leftJoin('plan_unidades as pu', 'plan_secuencia_didacticas.id_unidad', '=', 'pu.id_unidad')
             ->where('pe.id_periodo', session('id_periodo'))
+            ->where('pe.id_encabezado', $id_encabezado)
             ->selectRaw('
         pu.id_unidad,
         gm.nombre AS materia,
@@ -176,6 +177,7 @@ class VistaDocenteController extends Controller
                     'total_practica' => $item->total_practica,
                 ];
             });
+        dd($horas_por_unidad, $horasPorUnidad);
 
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'), session('id_docente'), $grupo);
         $fechas_para_planear = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);

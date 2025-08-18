@@ -527,6 +527,41 @@ class PlaneacionController extends Controller
         $pp = Planeacion::proyectoPractica($id_temario, $grupo, $encabezado->id_encabezado);
         $plan_encabezado = $planEncabezado->id_encabezado;
         $unidades = Planeacion::getUnidadesWithSesiones($id_temario, $grupo, $plan_encabezado);
+
+        $horasPorUnidad = PlanSecuenciaDidactica::query()
+            ->join('plan_encabezado as pe', 'plan_secuencia_didacticas.id_encabezado', '=', 'pe.id_encabezado')
+            ->join('plan_temarios as pt', 'pe.id_temario', '=', 'pt.id_temario')
+            ->join('gnral_materias as gm', 'pt.id_materia', '=', 'gm.id_materia')
+            ->leftJoin('plan_unidades as pu', 'plan_secuencia_didacticas.id_unidad', '=', 'pu.id_unidad')
+            ->where('pe.id_periodo', session('id_periodo'))
+            ->where('pe.id_encabezado', $plan_encabezado)
+            ->selectRaw('
+        pu.id_unidad,
+        gm.nombre AS materia,
+        pu.nombre AS unidad,
+        SUM(plan_secuencia_didacticas.horas_teoria) AS total_teoria,
+        SUM(plan_secuencia_didacticas.horas_practica) AS total_practica
+    ')
+            ->groupBy('gm.id_materia', 'pu.id_unidad', 'gm.nombre', 'pu.nombre')
+            ->orderBy('gm.nombre')
+            ->orderBy('pu.numero')
+            ->get()
+            ->map(function ($item) {
+                return [
+                    'id_unidad' => $item->id_unidad,
+                    'materia' => $item->materia,
+                    'unidad' => $item->unidad,
+                    'total_teoria' => $item->total_teoria,
+                    'total_practica' => $item->total_practica,
+                ];
+            });
+
+        $pdf_encabezado = \App\Models\Pdf::where('id_plan_encabezado', $plan_encabezado)->first();
+        //dd($pdf_encabezado);
+        $fecha_entrega_planeacion = $pdf_encabezado->created_at->format('d-m-Y');
+
+        //dd($horasPorUnidad);
+
         $descripcion = DiscapacidadDescripcion::where('id_temario', $id_temario)
             ->where('grupo', $grupo = substr($grupo, 2, 1))
             ->first();
@@ -621,7 +656,7 @@ class PlaneacionController extends Controller
         $pdf->SetFont('Arial', 'B', 10);
         $pdf->MultiCell(50, 8, utf8_decode("Fecha de entrega\nde planeación\ndidáctica:"), 1, 0, 'L', true);
         $pdf->SetXY($pdf->GetX() + 50, $pdf->GetY() - 24);
-        $pdf->Cell(60, 17, $fecha_actual, 1, 0, 'C');
+        $pdf->Cell(60, 17, $fecha_entrega_planeacion, 1, 0, 'C');
         $pdf->SetFont('Arial', 'B', 10);
         $pdf->Cell(50, 17, 'Firma del docente:', 1, 0, 'L', true);
         $pdf->Cell(117, 17, '', 1);
@@ -771,9 +806,20 @@ class PlaneacionController extends Controller
                 $pdf->Ln();
 
         }
+        //dd($unidades);
         foreach ($unidades as $unidade) {
-            $totalHorasTeoria = $unidade->sesiones->sum('horas_teoria');
-            $totalHorasPractica = $unidade->sesiones->sum('horas_practica');
+
+            foreach($horasPorUnidad as $un) {
+                if ($un['id_unidad'] == $unidade->id_unidad) {
+                    $totalHorasTeoria = $un['total_teoria'] ?? 0;
+                    $totalHorasPractica =  $un['total_practica'] ?? 0;
+                }
+            }
+            $numeroSesiones = $totalHorasTeoria + $totalHorasPractica + 2;
+
+            //$totalHorasTeoria = $unidade->sesiones->sum('horas_teoria');
+            //$totalHorasPractica = $unidade->sesiones->sum('horas_practica');
+
             $pdf->AddPage();
             $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
             $pdf->SetFont('Arial', 'B', 8);
@@ -793,7 +839,7 @@ class PlaneacionController extends Controller
             $pdf->MultiCell(197, 10, utf8_decode($unidade->nombre), 1, 'C');
             $pdf->SetXY($pdf->GetX(), $pdf->GetY());
             $pdf->Cell(50, 10, 'Numero de sesiones', 1, 0, 'C', true);
-            $pdf->Cell(30, 10, count($unidade->sesiones), 1, 0, 'C');
+            $pdf->Cell(30, 10, $numeroSesiones, 1, 0, 'C');
             $pdf->Cell(60, 10, utf8_decode('Total sesiones teoría'), 1, 0, 'C', true);
             $pdf->Cell(38.5, 10, $totalHorasTeoria, 1, 0, 'C');
             $pdf->Cell(60, 10, utf8_decode('Total sesiones práctica'), 1, 0, 'C', true);
