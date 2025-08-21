@@ -280,6 +280,7 @@ class VistaDocenteController extends Controller
 
     public function guardarDescripcionDiagnostico(Request $request, $id_temario, $grupo)
     {
+        //dd($request->all(), $id_temario, $grupo);
         $request->validate([
             'descripcion' => 'required|string'
         ]);
@@ -287,7 +288,8 @@ class VistaDocenteController extends Controller
         PlanResDiagnostico::create([
             'id_temario' => $id_temario,
             'grupo' => $grupo,
-            'descripcion' => $request->descripcion
+            'descripcion' => $request->descripcion,
+            'id_encabezado' => $request->id_encabezado,
         ]);
 
         return redirect()->back()->with('success', 'Descripción guardada con éxito.');

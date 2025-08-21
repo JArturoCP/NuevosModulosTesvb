@@ -3,6 +3,7 @@
         <div class="modal-content">
             <form action="{{ route('guardarDescripcionDiagnostico', ['id_temario' => $id_temario, 'grupo' => $grupo]) }}" method="POST">
                 @csrf
+                <input type="hidden" value="{{$id_encabezado}}" name="id_encabezado">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Guardar Descripción Diagnóstico</h5>
                     <button type="button" class="close" data-dismiss="modal" aria-label="Close">
