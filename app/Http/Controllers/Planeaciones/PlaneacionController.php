@@ -567,6 +567,7 @@ class PlaneacionController extends Controller
             ->first();
         $descripciondiagnostico = PlanResDiagnostico::where('id_temario', $id_temario)
             ->where('grupo', $grupo)
+            ->where('id_encabezado', $plan_encabezado)
             ->first();
         $periodo = session('id_periodo');
         $result = Planeacion::obtenerEstadisticas($periodo, $temario, $grupo);
