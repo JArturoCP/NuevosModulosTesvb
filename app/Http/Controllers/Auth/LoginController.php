@@ -113,9 +113,13 @@ class LoginController extends Controller
     }
 
     private function createSessions(){
+
         $user = auth()->user();
+
+        //dd($user);
         $docente = GnralPersonal::where('tipo_usuario',$user->id)->first();
 
+        //dd($docente);
 
         if ($docente == null)
             abort(404, 'Not found');
