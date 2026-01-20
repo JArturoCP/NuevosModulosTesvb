@@ -69,6 +69,7 @@ class VistaDocenteController extends Controller
         //dd($materias_docente);
 
         $materias_docente->map(function($materia){
+
             $id_carrera = GnralCarreras::join('gnral_reticulas', 'gnral_carreras.id_carrera', '=', 'gnral_reticulas.id_carrera')
                 ->join('gnral_materias','gnral_reticulas.id_reticula', '=', 'gnral_materias.id_reticula')
                 ->where('gnral_materias.id_materia', $materia->id_materia)
@@ -80,6 +81,7 @@ class VistaDocenteController extends Controller
                 ->where('grupo', (int)$materia->grupo)
                 ->where('id_personal', $materia->id_personal)
                 ->first();
+
             $materia['id_encabezado'] = $id_encabezado ? $id_encabezado->id_encabezado :0;
             return $materia;
         });
@@ -160,6 +162,7 @@ class VistaDocenteController extends Controller
             ->join('gnral_materias as gm', 'pt.id_materia', '=', 'gm.id_materia')
             ->leftJoin('plan_unidades as pu', 'plan_secuencia_didacticas.id_unidad', '=', 'pu.id_unidad')
             ->where('pe.id_periodo', session('id_periodo'))
+            ->where('pe.id_encabezado', $id_encabezado)
             ->selectRaw('
         pu.id_unidad,
         gm.nombre AS materia,
@@ -180,6 +183,7 @@ class VistaDocenteController extends Controller
                     'total_practica' => $item->total_practica,
                 ];
             });
+        //dd($horas_por_unidad, $horasPorUnidad);
 
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'), session('id_docente'), $grupo);
         $fechas_para_planear = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
@@ -280,6 +284,7 @@ class VistaDocenteController extends Controller
 
     public function guardarDescripcionDiagnostico(Request $request, $id_temario, $grupo)
     {
+        //dd($request->all(), $id_temario, $grupo);
         $request->validate([
             'descripcion' => 'required|string'
         ]);
@@ -287,7 +292,8 @@ class VistaDocenteController extends Controller
         PlanResDiagnostico::create([
             'id_temario' => $id_temario,
             'grupo' => $grupo,
-            'descripcion' => $request->descripcion
+            'descripcion' => $request->descripcion,
+            'id_encabezado' => $request->id_encabezado,
         ]);
 
         return redirect()->back()->with('success', 'Descripción guardada con éxito.');

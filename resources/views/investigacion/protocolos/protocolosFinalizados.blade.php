@@ -61,17 +61,17 @@
                             </a>
                             @include("investigacion.protocolos.investigadores")
 
-                            @if($statusEdit)
+                           {{-- @if($statusEdit)--}}
                                 <a href="{{ route('investigacion-g-actividades.protocolo', $protocolo->id_protocolo) }}"
                                    class="btn btn-primary position-relative">
                                     <i class="material-icons" title="Actividades"><i
                                             class="fas fa-clipboard"></i>
-                                        @if(!$protocolo->actividadesPorMesesRegistradas)
+                                        {{--@if(!$protocolo->actividadesPorMesesRegistradas)
                                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">!</span>
-                                        @endif
+                                        @endif--}}
                                     </i>
                                 </a>
-                            @endif
+                            {{--@endif--}}
 
                             <!--Componente documento-->
                             @include('investigacion.componentes.documentos',
