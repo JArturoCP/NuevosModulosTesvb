@@ -308,7 +308,7 @@ class Planeacion extends Model
 
         return $ses;
     }
-    protected function subtemas_sesion_ID($id_temario, $id_periodo, $id_carrera, $grupo, $id_unidad){
+    protected function subtemas_sesion_ID($id_temario, $id_periodo, $id_carrera, $grupo, $id_unidad, $id_encabezado=null){
         $ses = Planeaciones\PlanSecuenciaDidactica::join("plan_prod_sesion", "plan_prod_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
             ->join("plan_estra_sesion", "plan_estra_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
             ->join("plan_sub_sesion", "plan_sub_sesion.id_secuencia", "plan_estra_sesion.id_secuencia")
@@ -317,6 +317,9 @@ class Planeacion extends Model
             ->join("plan_estrategias", "plan_estrategias.id_estrategia", "plan_estra_sesion.id_estrategia")
             ->join("plan_subtemas", "plan_subtemas.id_subtema", "plan_sub_sesion.id_subtema")
             ->join("plan_unidades", "plan_unidades.id_unidad", "plan_subtemas.id_unidad")
+            ->when($id_periodo, function($query, $id_encabezado) {
+                return $query->where("plan_encabezado.id_encabezado",$id_encabezado);
+            })
             ->where("plan_unidades.id_temario", $id_temario)
             ->where("plan_encabezado.id_periodo", $id_periodo)
             ->where("plan_encabezado.id_carrera", $id_carrera)
@@ -356,6 +359,7 @@ class Planeacion extends Model
             ->join("plan_subtemas", "plan_subtemas.id_subtema", "plan_sub_sesion.id_subtema")
             ->join("plan_eventos", "plan_eventos.id_evento", "plan_eventos_sesion.id_evento")
             ->join("plan_unidades", "plan_unidades.id_unidad", "plan_subtemas.id_unidad")
+
             ->where("plan_unidades.id_temario", $id_temario)
             ->where("plan_encabezado.id_periodo", $id_periodo)
             ->where("plan_encabezado.id_carrera", $id_carrera)

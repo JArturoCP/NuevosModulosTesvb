@@ -168,7 +168,7 @@ class PlaneacionController extends Controller
 
     protected function editPlanea(Request $request, $id_temario, $id_unidad, $grupo, $id_encabezado)
     {
-        //dd(session()->all());
+       // dd(session()->all());
         $plan_encabezado = PlanEncabezado::find($id_encabezado);
 
         $temario = PlanTemario::findOrFail($id_temario);
@@ -180,7 +180,8 @@ class PlaneacionController extends Controller
         $eventos = PlanEventos::all();
         $fechas_no_laborales = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
         $fechas_sesion = Planeacion::fechas_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
-        $sub_sesion = Planeacion::subtemas_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
+        $sub_sesion = Planeacion::subtemas_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad,$id_encabezado);
+        //dd($sub_sesion);
         $even_sesion = Planeacion::eventos_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
         $estra_sesion = Planeacion::estrategias_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
         $prod_sesion = Planeacion::productos_sesion_ID($id_temario, session('id_periodo'), session('id_carrera'), $grupo, $id_unidad);
@@ -213,7 +214,7 @@ class PlaneacionController extends Controller
         $temas_doc = true;
         $subtema = $temas;
         $fecha_eva_no = $fecha_eva;
-        //dd($even_sesion);
+       // dd($subtema);
         return redirect()->back()->with(compact('temas_doc', "subtema", "estrategias", "productos", "fechas_no_laborales", "eventos",
             "fechas_sesion", 'sub_sesion', 'even_sesion', 'estra_sesion', 'prod_sesion', 'fecha_eva_no'));
     }
