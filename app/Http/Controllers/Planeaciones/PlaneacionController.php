@@ -220,7 +220,7 @@ class PlaneacionController extends Controller
 
     protected function store(Request $request)
     {
-       // dd($request->all());
+        dd($request->all());
         $v = $request->validate([
             'fecha' => 'required',
             'tipoDeHora' => 'required|array',

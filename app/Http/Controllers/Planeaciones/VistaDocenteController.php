@@ -84,6 +84,7 @@ class VistaDocenteController extends Controller
             return $materia;
         });
 
+       // dd($materias_docente);
         return view("planeaciones.vista_docente.planear", compact("vista_docente", "materias", "materias_docente","id_carrera"));
     }
 
@@ -227,7 +228,7 @@ class VistaDocenteController extends Controller
         //dd($fecha_eva);
 
         //dd($unidades);
-
+            //dd($id_encabezado);
         $datos_materia_docente[0]["id_encabezado"] = (int)$id_encabezado;
         return view('planeaciones.vista_docente.modal_planear', compact(
             'datos_materia_docente','grupoE','nombre_materia','id_materia','id_materia', 'vista_docente', 'datos_mat',

@@ -354,7 +354,7 @@
                                                                 <th style="text-align: right;">
                                                                     <a type="button" data-toggle="tooltip"
                                                                        title="Agregar sesión"
-                                                                       href="{{ route('editPlaneacion', [$datos_materia_docente[0]->id_temario, $unidad->id_unidad, $datos_materia_docente[0]->grupo, $planEncabezado[0]->id_encabezado]) }}"
+                                                                       href="{{ route('editPlaneacion', [$datos_materia_docente[0]->id_temario, $unidad->id_unidad, $datos_materia_docente[0]->grupo, $id_encabezado]) }}"
                                                                        class="btn btn-info btn-icon-split">
                                                                         <span class="icon text-white-50">
                                                                               <i class="fas fa-plus-circle"></i>
@@ -366,7 +366,7 @@
                                                                     @if(!$fecha_eva->contains("id_unidad",$unidad->id_unidad))
                                                                         <div style="text-align: center;">
                                                                             <a type="button" data-toggle="tooltip"
-                                                                               href="{{ route('CreateFechaEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, $planEncabezado[0]->id_encabezado]) }}"
+                                                                               href="{{ route('CreateFechaEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, $id_encabezado]) }}"
                                                                                class="btn btn-info btn-icon-split">
                                                                                 <span class="icon text-white-50">
                                                                                     <i class="fas fa-plus-circle"></i>
@@ -495,7 +495,7 @@
                                                                                 </button>
                                                                             </form>
                                                                             <form
-                                                                                action="{{ route('updatePlaneacion', [$datos_materia_docente[0]->id_temario, $unidad->id_unidad, $datos_materia_docente[0]->grupo, $planEncabezado[0]->id_encabezado, $sesiones->first()->id_secuencia]) }}"
+                                                                                action="{{ route('updatePlaneacion', [$datos_materia_docente[0]->id_temario, $unidad->id_unidad, $datos_materia_docente[0]->grupo, $id_encabezado, $sesiones->first()->id_secuencia]) }}"
                                                                                 method="POST"
                                                                                 style="display: inline;">
                                                                                 @csrf
@@ -544,7 +544,7 @@
                                                     @php $total = 0; @endphp
                                                     @foreach($ejes as $eje)
                                                         @php
-                                                            $factores = $eje->getFactoresEjes($unidad->id_unidad, $eje->id, $planEncabezado[0]->id_encabezado);
+                                                            $factores = $eje->getFactoresEjes($unidad->id_unidad, $eje->id, $id_encabezado);
                                                             foreach ($factores as $factor) {
                                                                 $total += $factor->ponderacion;
                                                             }
@@ -570,7 +570,7 @@
                                                                         @csrf
                                                                         @method('DELETE')
                                                                         <input type="hidden" name="id_unidad" value="{{ $unidad->id_unidad }}">
-                                                                        <input type="hidden" name="id_encabezado" value="{{ $planEncabezado[0]->id_encabezado }}">
+                                                                        <input type="hidden" name="id_encabezado" value="{{ $id_encabezado }}">
                                                                         <button data-toggle="tooltip" data-placement="left"
                                                                                 title="Eliminar sistema" type="button"
                                                                                 class="btn btn-danger btn-sm"
@@ -579,7 +579,7 @@
                                                                             <i class="fas fa-trash-alt"></i>
                                                                         </button>
                                                                         <a data-toggle="tooltip" data-target="modalcriteriosedit" data-placement="bottom" title="Editar evaluación"
-                                                                           href="{{ route('plan-sec-did.edit', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, $planEncabezado[0]->id_encabezado]) }}"
+                                                                           href="{{ route('plan-sec-did.edit', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, $id_encabezado]) }}"
                                                                            class="btn btn-sm btn-success">
                                                                             <i class="far fa-edit"></i>
                                                                         </a>
@@ -594,7 +594,7 @@
                                                             </tr>
                                                             @foreach($ejes as $eje)
                                                                 @php
-                                                                    $factores = $eje->getFactoresEjes($unidad->id_unidad, $eje->id, $planEncabezado[0]->id_encabezado);
+                                                                    $factores = $eje->getFactoresEjes($unidad->id_unidad, $eje->id, $id_encabezado);
                                                                     $aux = count($factores);
                                                                 @endphp
                                                                 <tr class="borde"
@@ -642,7 +642,7 @@
                                                     @if($total == 0)
                                                         <div style="display: inline-block; margin-right: 10px;">
                                                             <a type="button" data-toggle="tooltip" data-target="criterios"
-                                                               href="{{ route('createSisEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, $id_temario, $planEncabezado[0]->id_encabezado]) }}"
+                                                               href="{{ route('createSisEva', [$unidad->id_unidad, $datos_materia_docente[0]->grupo, $id_temario, $id_encabezado]) }}"
                                                                class="btn btn-info btn-icon-split">
                                                                 <span class="icon text-white-50">
                                                                      <i class="fas fa-plus-circle"></i>
