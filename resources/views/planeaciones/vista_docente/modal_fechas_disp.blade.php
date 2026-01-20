@@ -72,7 +72,7 @@
                                     <div class="accordion" id="accordionExample1">
                                         @foreach($temas as $tema)
                                             <input type="hidden" name="id_unidad"    value="{{ $tema[0]->id_unidad }}">
-                                            <input type="hidden" name="id_encabezado" value="{{ $planEncabezado[0]->id_encabezado }}">
+                                            <input type="hidden" name="id_encabezado" value="{{ $id_encabezado }}">
                                             <input type="hidden" name="id_temario"    value="{{ $datos_materia_docente[0]->id_temario }}">
                                             <input type="hidden" name="grupo"         value="{{ $planEncabezado[0]->grupo }}">
 

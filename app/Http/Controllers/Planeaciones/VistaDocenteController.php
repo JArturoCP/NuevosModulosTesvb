@@ -114,6 +114,7 @@ class VistaDocenteController extends Controller
             'grupo' => $grupo,
             'id_personal' => session('id_docente')
         ]);
+       // dd($planEncabezado);
 
         $grupoE = $planEncabezado->grupo;
 
@@ -188,7 +189,7 @@ class VistaDocenteController extends Controller
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'), session('id_docente'), $grupo);
         $fechas_para_planear = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
-        $planEncabezado = PlanEncabezado::where(['id_personal'=> session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo])->get();
+        $planEncabezado = PlanEncabezado::where(['id_personal'=> session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo,'id_encabezado'=>$id_encabezado])->get();
         $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
 
         $factores = Plan_factores::select("id_factor","desc_factor")->get()->pluck("desc_factor","id_factor");
@@ -232,7 +233,7 @@ class VistaDocenteController extends Controller
         //dd($fecha_eva);
 
         //dd($unidades);
-            //dd($id_encabezado);
+        //dd($planEncabezado);
         $datos_materia_docente[0]["id_encabezado"] = (int)$id_encabezado;
         return view('planeaciones.vista_docente.modal_planear', compact(
             'datos_materia_docente','grupoE','nombre_materia','id_materia','id_materia', 'vista_docente', 'datos_mat',
