@@ -127,22 +127,37 @@ class Planeacion extends Model
 
 
 
-    protected function actividades_sesion($id_temario, $id_periodo, $id_carrera, $grupo){
-        $ses = Planeaciones\PlanSecuenciaDidactica::join("plan_prod_sesion", "plan_prod_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
-            ->join("plan_estra_sesion", "plan_estra_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
-            ->join("plan_sub_sesion", "plan_sub_sesion.id_secuencia", "plan_estra_sesion.id_secuencia")
-            ->join("plan_encabezado", "plan_encabezado.id_encabezado", "plan_secuencia_didacticas.id_encabezado")
-            ->join("plan_factores", "plan_factores.id_factor", "plan_prod_sesion.id_productos")
-            ->join("plan_estrategias", "plan_estrategias.id_estrategia", "plan_estra_sesion.id_estrategia")
-            ->join("plan_subtemas", "plan_subtemas.id_subtema", "plan_sub_sesion.id_subtema")
-            ->join("plan_unidades", "plan_unidades.id_unidad", "plan_subtemas.id_unidad")
-            ->where("plan_unidades.id_temario", $id_temario)
-            ->where("plan_encabezado.id_periodo", $id_periodo)
-            ->where("plan_encabezado.id_carrera", $id_carrera)
-            ->where("plan_encabezado.grupo", $grupo)
-            ->select('plan_secuencia_didacticas.fecha_sesion as fecha','plan_unidades.numero as unidad', 'plan_secuencia_didacticas.horas_practica', 'plan_secuencia_didacticas.horas_teoria')
-            ->distinct()->get()
+    protected function actividades_sesion($id_temario, $id_periodo, $id_carrera, $grupo)
+    {
+        $ses = PlanSecuenciaDidactica::from('plan_secuencia_didacticas as psd')
+            ->join('plan_encabezado as pe', 'pe.id_encabezado', '=', 'psd.id_encabezado')
+            ->join('plan_sub_sesion as pss', 'pss.id_secuencia', '=', 'psd.id_secuencia')
+            ->join('plan_subtemas as pst', 'pst.id_subtema', '=', 'pss.id_subtema')
+            ->join('plan_unidades as pu', 'pu.id_unidad', '=', 'pst.id_unidad')
+            ->where('pu.id_temario', $id_temario)
+            ->where('pe.id_periodo', $id_periodo)
+            ->where('pe.id_carrera', $id_carrera)
+            ->where('pe.grupo', $grupo)
+            ->whereExists(function ($query) {
+                $query->select(DB::raw(1))
+                    ->from('plan_prod_sesion as pps')
+                    ->whereColumn('pps.id_secuencia', 'psd.id_secuencia');
+            })
+            ->whereExists(function ($query) {
+                $query->select(DB::raw(1))
+                    ->from('plan_estra_sesion as pes')
+                    ->whereColumn('pes.id_secuencia', 'psd.id_secuencia');
+            })
+            ->select(
+                'psd.fecha_sesion as fecha',
+                'pu.numero as unidad',
+                'psd.horas_practica',
+                'psd.horas_teoria'
+            )
+            ->distinct()
+            ->get()
             ->groupBy('unidad');
+
         return $ses;
     }
     protected function actividades_sesion2($id_temario, $id_periodo, $id_carrera, $grupo){
@@ -168,83 +183,131 @@ class Planeacion extends Model
 
     protected function fechas_sesion($id_temario, $id_periodo, $id_carrera, $grupo)
     {
-
-
-
-        $fechas = $ses = Planeaciones\PlanSecuenciaDidactica::join("plan_prod_sesion", "plan_prod_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
-            ->join("plan_estra_sesion", "plan_estra_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
-            ->join("plan_sub_sesion", "plan_sub_sesion.id_secuencia", "plan_estra_sesion.id_secuencia")
-            ->join("plan_encabezado", "plan_encabezado.id_encabezado", "plan_secuencia_didacticas.id_encabezado")
-            ->join("plan_factores", "plan_factores.id_factor", "plan_prod_sesion.id_productos")
-            ->join("plan_estrategias", "plan_estrategias.id_estrategia", "plan_estra_sesion.id_estrategia")
-            ->join("plan_subtemas", "plan_subtemas.id_subtema", "plan_sub_sesion.id_subtema")
-            ->join("plan_unidades", "plan_unidades.id_unidad", "plan_subtemas.id_unidad")
-            ->where("plan_unidades.id_temario", $id_temario)
-            ->where("plan_encabezado.id_periodo", $id_periodo)
-            ->where("plan_encabezado.id_carrera", $id_carrera)
-            ->where("plan_encabezado.grupo",$grupo)
-            ->select("plan_secuencia_didacticas.fecha_sesion" ,"plan_unidades.numero as unidad", "plan_secuencia_didacticas.id_secuencia")
-            ->orderBy('fecha_sesion', 'asc')
+        $fechas = PlanSecuenciaDidactica::from('plan_secuencia_didacticas as psd')
+            ->join('plan_encabezado as pe', 'pe.id_encabezado', '=', 'psd.id_encabezado')
+            ->join('plan_sub_sesion as pss', 'pss.id_secuencia', '=', 'psd.id_secuencia')
+            ->join('plan_subtemas as pst', 'pst.id_subtema', '=', 'pss.id_subtema')
+            ->join('plan_unidades as pu', 'pu.id_unidad', '=', 'pst.id_unidad')
+            ->where('pu.id_temario', $id_temario)
+            ->where('pe.id_periodo', $id_periodo)
+            ->where('pe.id_carrera', $id_carrera)
+            ->where('pe.grupo', $grupo)
+            ->whereExists(function ($query) {
+                $query->select(DB::raw(1))
+                    ->from('plan_prod_sesion as pps')
+                    ->whereColumn('pps.id_secuencia', 'psd.id_secuencia');
+            })
+            ->whereExists(function ($query) {
+                $query->select(DB::raw(1))
+                    ->from('plan_estra_sesion as pes')
+                    ->whereColumn('pes.id_secuencia', 'psd.id_secuencia');
+            })
+            ->select(
+                'psd.fecha_sesion',
+                'pu.numero as unidad',
+                'psd.id_secuencia'
+            )
+            ->orderBy('psd.fecha_sesion', 'asc')
             ->distinct()
             ->get()
             ->groupBy('unidad');
+
         return $fechas;
-
     }
 
-    protected function subtemas_sesion($id_temario, $id_periodo, $id_carrera, $grupo){
-        $ses = Planeaciones\PlanSecuenciaDidactica::join("plan_prod_sesion", "plan_prod_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
-            ->join("plan_estra_sesion", "plan_estra_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
-            ->join("plan_sub_sesion", "plan_sub_sesion.id_secuencia", "plan_estra_sesion.id_secuencia")
-            ->join("plan_encabezado", "plan_encabezado.id_encabezado", "plan_secuencia_didacticas.id_encabezado")
-            ->join("plan_factores", "plan_factores.id_factor", "plan_prod_sesion.id_productos")
-            ->join("plan_estrategias", "plan_estrategias.id_estrategia", "plan_estra_sesion.id_estrategia")
-            ->join("plan_subtemas", "plan_subtemas.id_subtema", "plan_sub_sesion.id_subtema")
-            ->join("plan_unidades", "plan_unidades.id_unidad", "plan_subtemas.id_unidad")
-            ->where("plan_unidades.id_temario", $id_temario)
-            ->where("plan_encabezado.id_periodo", $id_periodo)
-            ->where("plan_encabezado.id_carrera", $id_carrera)
-            ->where("plan_encabezado.grupo", $grupo)
-            ->select("plan_secuencia_didacticas.id_secuencia",  "plan_unidades.competencia","plan_subtemas.descripcion as subtema" ,"plan_unidades.numero as unidad" , "plan_secuencia_didacticas.fecha_sesion")
-            ->orderBy('fecha_sesion', 'asc')
-            ->distinct()->get()->groupBy('unidad');
+    protected function subtemas_sesion($id_temario, $id_periodo, $id_carrera, $grupo)
+    {
+        $ses = PlanSecuenciaDidactica::from('plan_secuencia_didacticas as psd')
+            ->join('plan_encabezado as pe', 'pe.id_encabezado', '=', 'psd.id_encabezado')
+            ->join('plan_sub_sesion as pss', 'pss.id_secuencia', '=', 'psd.id_secuencia')
+            ->join('plan_subtemas as pst', 'pst.id_subtema', '=', 'pss.id_subtema')
+            ->join('plan_unidades as pu', 'pu.id_unidad', '=', 'pst.id_unidad')
+            ->where('pu.id_temario', $id_temario)
+            ->where('pe.id_periodo', $id_periodo)
+            ->where('pe.id_carrera', $id_carrera)
+            ->where('pe.grupo', $grupo)
+            ->whereExists(function ($query) {
+                $query->select(DB::raw(1))
+                    ->from('plan_prod_sesion as pps')
+                    ->whereColumn('pps.id_secuencia', 'psd.id_secuencia');
+            })
+            ->whereExists(function ($query) {
+                $query->select(DB::raw(1))
+                    ->from('plan_estra_sesion as pes')
+                    ->whereColumn('pes.id_secuencia', 'psd.id_secuencia');
+            })
+            ->select(
+                'psd.id_secuencia',
+                'pu.competencia',
+                'pst.descripcion as subtema',
+                'pu.numero as unidad',
+                'psd.fecha_sesion'
+            )
+            ->orderBy('psd.fecha_sesion', 'asc')
+            ->distinct()
+            ->get()
+            ->groupBy('unidad');
+
         return $ses;
     }
-    protected function productos_sesion($id_temario, $id_periodo, $id_carrera, $grupo){
-        $ses = PlanSecuenciaDidactica::join("plan_prod_sesion", "plan_prod_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
-            ->join("plan_estra_sesion", "plan_estra_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
-            ->join("plan_sub_sesion", "plan_sub_sesion.id_secuencia", "plan_estra_sesion.id_secuencia")
-            ->join("plan_encabezado", "plan_encabezado.id_encabezado", "plan_secuencia_didacticas.id_encabezado")
-            ->join("plan_factores", "plan_factores.id_factor", "plan_prod_sesion.id_productos")
-            ->join("plan_estrategias", "plan_estrategias.id_estrategia", "plan_estra_sesion.id_estrategia")
-            ->join("plan_subtemas", "plan_subtemas.id_subtema", "plan_sub_sesion.id_subtema")
-            ->join("plan_unidades", "plan_unidades.id_unidad", "plan_subtemas.id_unidad")
-            ->where("plan_unidades.id_temario", $id_temario)
-            ->where("plan_encabezado.id_periodo", $id_periodo)
-            ->where("plan_encabezado.id_carrera", $id_carrera)
-            ->where("plan_encabezado.grupo", $grupo)
-            ->select("plan_secuencia_didacticas.id_secuencia", "plan_factores.desc_factor as producto", "plan_secuencia_didacticas.fecha_sesion" ,"plan_unidades.numero as unidad" )
-            ->orderBy('fecha_sesion', 'asc')
+    protected function productos_sesion($id_temario, $id_periodo, $id_carrera, $grupo)
+    {
+        $ses = PlanSecuenciaDidactica::from('plan_secuencia_didacticas as psd')
+            ->join('plan_encabezado as pe', 'pe.id_encabezado', '=', 'psd.id_encabezado')
+            ->join('plan_sub_sesion as pss', 'pss.id_secuencia', '=', 'psd.id_secuencia')
+            ->join('plan_subtemas as pst', 'pst.id_subtema', '=', 'pss.id_subtema')
+            ->join('plan_unidades as pu', 'pu.id_unidad', '=', 'pst.id_unidad')
+            ->join('plan_prod_sesion as pps', 'pps.id_secuencia', '=', 'psd.id_secuencia')
+            ->join('plan_factores as pf', 'pf.id_factor', '=', 'pps.id_productos')
+            ->where('pu.id_temario', $id_temario)
+            ->where('pe.id_periodo', $id_periodo)
+            ->where('pe.id_carrera', $id_carrera)
+            ->where('pe.grupo', $grupo)
+            ->whereExists(function ($query) {
+                $query->select(DB::raw(1))
+                    ->from('plan_estra_sesion as pes')
+                    ->whereColumn('pes.id_secuencia', 'psd.id_secuencia');
+            })
+            ->select(
+                'psd.id_secuencia',
+                'pf.desc_factor as producto',
+                'psd.fecha_sesion',
+                'pu.numero as unidad'
+            )
+            ->orderBy('psd.fecha_sesion', 'asc')
+            ->distinct()
+            ->get()
+            ->groupBy('unidad');
 
-            ->distinct()->get()->groupBy('unidad');
         return $ses;
     }
-    protected function estrategias_sesion($id_temario, $id_periodo, $id_carrera, $grupo){
-        $ses = Planeaciones\PlanSecuenciaDidactica::join("plan_prod_sesion", "plan_prod_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
-            ->join("plan_estra_sesion", "plan_estra_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
-            ->join("plan_sub_sesion", "plan_sub_sesion.id_secuencia", "plan_estra_sesion.id_secuencia")
-            ->join("plan_encabezado", "plan_encabezado.id_encabezado", "plan_secuencia_didacticas.id_encabezado")
-            ->join("plan_factores", "plan_factores.id_factor", "plan_prod_sesion.id_productos")
-            ->join("plan_estrategias", "plan_estrategias.id_estrategia", "plan_estra_sesion.id_estrategia")
-            ->join("plan_subtemas", "plan_subtemas.id_subtema", "plan_sub_sesion.id_subtema")
-            ->join("plan_unidades", "plan_unidades.id_unidad", "plan_subtemas.id_unidad")
-            ->where("plan_unidades.id_temario", $id_temario)
-            ->where("plan_encabezado.id_periodo", $id_periodo)
-            ->where("plan_encabezado.id_carrera", $id_carrera)
-            ->where("plan_encabezado.grupo", $grupo)
-            ->select("plan_secuencia_didacticas.id_secuencia","plan_unidades.numero as unidad", "plan_estrategias.estrategias", "plan_secuencia_didacticas.fecha_sesion")
-
-            ->distinct()->get()->groupBy('unidad');
+    protected function estrategias_sesion($id_temario, $id_periodo, $id_carrera, $grupo)
+    {
+        $ses = PlanSecuenciaDidactica::from('plan_secuencia_didacticas as psd')
+            ->join('plan_encabezado as pe', 'pe.id_encabezado', '=', 'psd.id_encabezado')
+            ->join('plan_sub_sesion as pss', 'pss.id_secuencia', '=', 'psd.id_secuencia')
+            ->join('plan_subtemas as pst', 'pst.id_subtema', '=', 'pss.id_subtema')
+            ->join('plan_unidades as pu', 'pu.id_unidad', '=', 'pst.id_unidad')
+            ->join('plan_estra_sesion as pes', 'pes.id_secuencia', '=', 'psd.id_secuencia')
+            ->join('plan_estrategias as pestr', 'pestr.id_estrategia', '=', 'pes.id_estrategia')
+            ->where('pu.id_temario', $id_temario)
+            ->where('pe.id_periodo', $id_periodo)
+            ->where('pe.id_carrera', $id_carrera)
+            ->where('pe.grupo', $grupo)
+            ->whereExists(function ($query) {
+                $query->select(DB::raw(1))
+                    ->from('plan_prod_sesion as pps')
+                    ->whereColumn('pps.id_secuencia', 'psd.id_secuencia');
+            })
+            ->select(
+                'psd.id_secuencia',
+                'pu.numero as unidad',
+                'pestr.estrategias',
+                'psd.fecha_sesion'
+            )
+            ->distinct()
+            ->get()
+            ->groupBy('unidad');
 
         return $ses;
     }
@@ -458,35 +521,61 @@ class Planeacion extends Model
 
     public static function getUnidadesWithSesiones($id_temario, $grupo, $plan_encabezado)
     {
-        $unidades = PlanUnidade::where('id_temario', $id_temario)->get();
+        /*
+         * 1. Obtener unidades con controlAdmin en una sola carga.
+         * Esto evita hacer $unidad->load('controlAdmin') por cada unidad.
+         */
+        $unidades = PlanUnidade::with('controlAdmin')
+            ->where('id_temario', $id_temario)
+            ->get();
 
-        $unidades->map(function ($unidad) use ($plan_encabezado) {
-            $unidad->load('controlAdmin');
-            $sesiones = PlanSecuenciaDidactica::select(
-                'plan_secuencia_didacticas.fecha_sesion',
-                'plan_subtemas.descripcion as subtema_descripcion',
-                'plan_estrategias.estrategias',
-                'plan_factores.desc_factor as producto_descripcion',
-                'plan_secuencia_didacticas.horas_teoria',
-                'plan_secuencia_didacticas.horas_practica',
-                'plan_secuencia_didacticas.id_secuencia'
+        if ($unidades->isEmpty()) {
+            return $unidades;
+        }
+
+        $idsUnidades = $unidades->pluck('id_unidad')->values();
+
+        /*
+         * 2. Obtener todas las sesiones de todas las unidades en una sola consulta.
+         * Antes se hacía una consulta pesada por cada unidad.
+         */
+        $sesiones = PlanSecuenciaDidactica::from('plan_secuencia_didacticas as psd')
+            ->join('plan_sub_sesion as pss', 'pss.id_secuencia', '=', 'psd.id_secuencia')
+            ->join('plan_subtemas as pst', 'pst.id_subtema', '=', 'pss.id_subtema')
+            ->join('plan_estra_sesion as pes', 'pes.id_secuencia', '=', 'psd.id_secuencia')
+            ->join('plan_estrategias as pe', 'pe.id_estrategia', '=', 'pes.id_estrategia')
+            ->join('plan_prod_sesion as pps', 'pps.id_secuencia', '=', 'psd.id_secuencia')
+            ->join('plan_factores as pf', 'pf.id_factor', '=', 'pps.id_productos')
+            ->where('psd.id_encabezado', $plan_encabezado)
+            ->whereIn('pst.id_unidad', $idsUnidades)
+            ->select(
+                'pst.id_unidad',
+                'psd.fecha_sesion',
+                'pst.descripcion as subtema_descripcion',
+                'pe.estrategias',
+                'pf.desc_factor as producto_descripcion',
+                'psd.horas_teoria',
+                'psd.horas_practica',
+                'psd.id_secuencia'
             )
-                ->join('plan_encabezado', 'plan_secuencia_didacticas.id_encabezado', '=', 'plan_encabezado.id_encabezado')
-                ->join('plan_temarios', 'plan_encabezado.id_temario', '=', 'plan_temarios.id_temario')
-                ->join('plan_sub_sesion', 'plan_sub_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
-                ->join('plan_subtemas', 'plan_sub_sesion.id_subtema', '=', 'plan_subtemas.id_subtema')
-                ->join('plan_estra_sesion', 'plan_estra_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
-                ->join('plan_estrategias', 'plan_estra_sesion.id_estrategia', '=', 'plan_estrategias.id_estrategia')
-                ->join('plan_prod_sesion', 'plan_prod_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
-                ->join('plan_factores', 'plan_prod_sesion.id_productos', '=', 'plan_factores.id_factor')
-                ->join('gnral_materias', 'plan_temarios.id_materia', '=', 'gnral_materias.id_materia')
-                ->join('plan_unidades', 'plan_unidades.id_unidad', '=', 'plan_subtemas.id_unidad')
-                ->where('plan_encabezado.id_encabezado', $plan_encabezado)
-                ->where('plan_subtemas.id_unidad', $unidad->id_unidad)
-                ->get();
+            ->distinct()
+            ->orderBy('pst.id_unidad')
+            ->orderBy('psd.fecha_sesion')
+            ->get()
+            ->groupBy('id_unidad');
 
-            $unidad->sesiones = $sesiones;
-            $unidad->fecha_evaluacion = $unidad->controlAdmin->fecha_evaluacion ?? null;
+        /*
+         * 3. Asignar a cada unidad sus sesiones correspondientes,
+         * conservando la misma estructura que usa la vista:
+         *
+         * $unidad->sesiones
+         * $unidad->fecha_evaluacion
+         */
+        $unidades->transform(function ($unidad) use ($sesiones) {
+            $unidad->sesiones = $sesiones->get($unidad->id_unidad, collect())->values();
+
+            $unidad->fecha_evaluacion = optional($unidad->controlAdmin)->fecha_evaluacion;
+
             return $unidad;
         });
 

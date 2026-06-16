@@ -26,7 +26,23 @@ use DB;
 use Illuminate\Http\Request;
 use PDF;
 use Codedge\Fpdf\Fpdf\Fpdf;
+class PlaneacionDidacticaPdf extends Fpdf
+{
+    public function Footer()
+    {
+        $this->SetY(-10);
+        $this->SetFont('Arial', 'I', 8);
 
+        $this->Cell(
+            0,
+            5,
+            utf8_decode('F54-PSGOE-13 V. 1 31/10/2024'),
+            0,
+            0,
+            'R'
+        );
+    }
+}
 class
 
 
@@ -278,7 +294,8 @@ PlaneacionController extends Controller
         }
         $ancho = 297 ;
         $alto = 250 ;
-        $pdf = new FPDF('L', 'mm', array($ancho, $alto));
+        $pdf = new PlaneacionDidacticaPdf('L', 'mm', array($ancho, $alto));
+        $pdf->SetAutoPageBreak(true, 15);
         $pdf->AddPage();
         $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
         $pdf->SetFont('Arial', 'B', 8);

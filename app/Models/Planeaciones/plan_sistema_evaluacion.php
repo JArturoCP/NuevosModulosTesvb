@@ -4,6 +4,7 @@ namespace App\Models\Planeaciones;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class plan_sistema_evaluacion extends Model
 {
@@ -15,13 +16,24 @@ class plan_sistema_evaluacion extends Model
 
     public static function getFactoresPonderacion($id_unidad, $eje, $encabezado)
     {
-        return self::join('plan_factores', 'plan_sistema_evaluacion.id_factor', '=', 'plan_factores.id_factor')
-            ->join('plan_prod_sesion', 'plan_sistema_evaluacion.id_factor', '=', 'plan_prod_sesion.id_productos') // Cambié la condición de unión
-            ->where('plan_sistema_evaluacion.id_unidad', $id_unidad)
-            ->where('plan_sistema_evaluacion.id_encabezado', $encabezado)
-            ->where('plan_factores.id_eje', $eje)
-            ->whereNotNull('plan_prod_sesion.id_productos')
-            ->select('plan_sistema_evaluacion.id_factor', 'plan_sistema_evaluacion.ponderacion', 'plan_factores.desc_factor')
+        return self::query()
+            ->from('plan_sistema_evaluacion as se')
+            ->join('plan_factores as pf', 'se.id_factor', '=', 'pf.id_factor')
+            ->where('se.id_unidad', $id_unidad)
+            ->where('se.id_encabezado', $encabezado)
+            ->where('pf.id_eje', $eje)
+            ->whereExists(function ($query) {
+                $query->select(DB::raw(1))
+                    ->from('plan_prod_sesion as pps')
+                    ->whereColumn('pps.id_productos', 'se.id_factor')
+                    ->whereNotNull('pps.id_productos');
+            })
+            ->select(
+                'se.id_factor',
+                'se.ponderacion',
+                'pf.desc_factor'
+            )
+            ->distinct()
             ->get();
     }
 

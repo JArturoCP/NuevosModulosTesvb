@@ -229,8 +229,8 @@
                             <th scope="row">Archivo PDF (Opcional).</th>
                             <td colspan="8">
                                 <!-- Cargar PDF -->
-                                @if(!$archivo = \App\Models\Planeaciones\Archivo::where('id_temario', $id_temario)->where('grupo', $grupo)->first())
-                                    <button type="button" class="btn  btn-info" data-toggle="modal" data-target="#modalCargarPDF">
+                                @if(!$archivo)
+                                    <button type="button" class="btn btn-info" data-toggle="modal" data-target="#modalCargarPDF">
                                         Cargar PDF
                                     </button>
                                 @endif
@@ -494,15 +494,10 @@
                                                     </table>
 
 
-                                                    @php $total = 0; @endphp
-                                                    @foreach($ejes as $eje)
-                                                        @php
-                                                            $factores = $eje->getFactoresEjes($unidad->id_unidad, $eje->id, $planEncabezado[0]->id_encabezado);
-                                                            foreach ($factores as $factor) {
-                                                                $total += $factor->ponderacion;
-                                                            }
-                                                        @endphp
-                                                    @endforeach
+                                                    @php
+                                                        $total = $totalesCriteriosPorUnidad[$unidad->id_unidad] ?? 0;
+                                                    @endphp
+
                                                     @if ($total > 0)
                                                         <table class="borde">
                                                             <tr class="borde">
@@ -546,7 +541,8 @@
                                                             </tr>
                                                             @foreach($ejes as $eje)
                                                                 @php
-                                                                    $factores = $eje->getFactoresEjes($unidad->id_unidad, $eje->id, $planEncabezado[0]->id_encabezado);
+                                                                    $keyCriterio = $unidad->id_unidad . '_' . $eje->id;
+                                                                    $factores = $criteriosPorUnidadEje->get($keyCriterio, collect());
                                                                     $aux = count($factores);
                                                                 @endphp
                                                                 <tr class="borde"
