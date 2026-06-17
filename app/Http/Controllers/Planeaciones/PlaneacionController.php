@@ -31,6 +31,24 @@ use PDF;
 use Codedge\Fpdf\Fpdf\Fpdf;
 use Illuminate\Support\Facades\Storage;  // Asegúrate de importar Storage
 
+class PlaneacionDidacticaPdf extends Fpdf
+{
+    public function Footer()
+    {
+        $this->SetY(-10);
+        $this->SetFont('Arial', 'I', 8);
+
+        $this->Cell(
+            0,
+            5,
+            utf8_decode('F54-PSGOE-13 V. 1 31/10/2023'),
+            0,
+            0,
+            'R'
+        );
+    }
+}
+
 
 class PlaneacionController extends Controller
 {
@@ -478,6 +496,39 @@ class PlaneacionController extends Controller
         $yFinal = $pdf->GetY();
         return $yFinal - $yInicial;
     }
+    private function textoPdf($texto)
+    {
+        $texto = (string) $texto;
+
+        // Normalizar saltos de línea y espacios especiales
+        $texto = str_replace(["\r\n", "\r", "\t", "\xc2\xa0"], ' ', $texto);
+
+        // Reemplazar viñetas y símbolos comunes que FPDF no imprime bien
+        $texto = str_replace(
+            [
+                '•', '●', '▪', '◦', '‣',
+                '–', '—',
+                '“', '”',
+                '‘', '’',
+                '…'
+            ],
+            [
+                '-', '-', '-', '-', '-',
+                '-', '-',
+                '"', '"',
+                "'", "'",
+                '...'
+            ],
+            $texto
+        );
+
+        // Quitar espacios repetidos
+        $texto = preg_replace('/[ ]+/', ' ', $texto);
+
+        // Convertir a ISO-8859-1 para FPDF
+        return iconv('UTF-8', 'ISO-8859-1//TRANSLIT//IGNORE', trim($texto));
+    }
+
     public function generatePdf(Request $request, $id_temario, $grupo)
     {
         //dd($request->all());
@@ -593,7 +644,8 @@ class PlaneacionController extends Controller
         $pdfTMP->AddPage();
         $pdfTMP->SetFont('Arial', 'B', 10);
 
-        $pdf = new FPDF('L', 'mm', array($ancho, $alto));
+        $pdf = new PlaneacionDidacticaPdf('L', 'mm', array($ancho, $alto));
+        $pdf->SetAutoPageBreak(true, 15);
         $pdf->AddPage();
         $pdf->Image(public_path('img/img_1.png'), 120, 2, 60, 30);
         $pdf->SetFont('Arial', 'B', 8);
@@ -811,14 +863,36 @@ class PlaneacionController extends Controller
         //dd($unidades);
         foreach ($unidades as $unidade) {
 
-            foreach($horasPorUnidad as $un) {
+            $totalHorasTeoria = 0;
+            $totalHorasPractica = 0;
+
+            foreach ($horasPorUnidad as $un) {
                 if ($un['id_unidad'] == $unidade->id_unidad) {
                     $totalHorasTeoria = $un['total_teoria'] ?? 0;
-                    $totalHorasPractica =  $un['total_practica'] ?? 0;
+                    $totalHorasPractica = $un['total_practica'] ?? 0;
+                    break;
                 }
             }
-            $numeroSesiones = $totalHorasTeoria + $totalHorasPractica + 2;
 
+            /*
+             * Número real de sesiones planeadas.
+             * No se calcula sumando teoría + práctica, porque una misma sesión
+             * puede ser teórica y práctica al mismo tiempo.
+             */
+            $numeroSesiones = collect($unidade->sesiones ?? [])
+                ->pluck('fecha_sesion')
+                ->filter()
+                ->unique()
+                ->count();
+
+            /*
+             * En el PDF se imprimen dos filas adicionales:
+             * 1. Evaluación / entrega de evidencias.
+             * 2. Realimentación.
+             */
+            if (!empty($unidade->fecha_evaluacion)) {
+                $numeroSesiones += 2;
+            }
             //$totalHorasTeoria = $unidade->sesiones->sum('horas_teoria');
             //$totalHorasPractica = $unidade->sesiones->sum('horas_practica');
 
@@ -894,8 +968,19 @@ class PlaneacionController extends Controller
             $contador = 1;
             $fechas_subtemas_eventos = [];
 
-            foreach ($unidade->sesiones as $sesion) {
+            /*
+             * Ordenar sesiones por fecha antes de agruparlas.
+             * Esto evita que en el PDF aparezcan fechas desordenadas.
+             */
+            $sesionesOrdenadas = collect($unidade->sesiones ?? [])
+                ->sortBy(function ($sesion) {
+                    return ($sesion->fecha_sesion ?? '9999-12-31') . '-' . str_pad($sesion->id_secuencia ?? 0, 10, '0', STR_PAD_LEFT);
+                })
+                ->values();
+
+            foreach ($sesionesOrdenadas as $sesion) {
                 $fecha = $sesion->fecha_sesion;
+
                 if (!isset($fechas_subtemas_eventos[$fecha])) {
                     $fechas_subtemas_eventos[$fecha] = [
                         'subtemas_eventos' => [],
@@ -1137,10 +1222,9 @@ class PlaneacionController extends Controller
             foreach ($proyectosPorUnidad as $proyecto) {
 
                 $pdf->SetFont('Arial', '', 8);
-                $numero      = utf8_decode($proyecto->numero);
-                $descripcion = utf8_decode(str_replace("\r\n", ' ', $proyecto->Descripcion_p));
-                $competencia = utf8_decode(str_replace("\r\n", ' ', $proyecto->competenciaU));
-
+                $numero      = $this->textoPdf($proyecto->numero);
+                $descripcion = $this->textoPdf($proyecto->Descripcion_p);
+                $competencia = $this->textoPdf($proyecto->competenciaU);
 
 
                 $widthNumero       = 50;

@@ -4,6 +4,7 @@ namespace App\Models\Planeaciones;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 
 class plan_sistema_evaluacion extends Model
 {
@@ -15,15 +16,42 @@ class plan_sistema_evaluacion extends Model
 
     public static function getFactoresPonderacion($id_unidad, $eje, $encabezado)
     {
-        return self::join('plan_factores', 'plan_sistema_evaluacion.id_factor', '=', 'plan_factores.id_factor')
-            ->join('plan_prod_sesion', 'plan_sistema_evaluacion.id_factor', '=', 'plan_prod_sesion.id_productos') // Asegúrate de que esta unión sea la correcta
-            ->where('plan_sistema_evaluacion.id_unidad', $id_unidad)
-            ->where('plan_sistema_evaluacion.id_encabezado', $encabezado)
-            ->where('plan_factores.id_eje', $eje)
-            ->whereNotNull('plan_prod_sesion.id_productos')
-            ->select('plan_sistema_evaluacion.id_factor', 'plan_sistema_evaluacion.ponderacion', 'plan_factores.desc_factor')
-            ->distinct() // Esto evita duplicados
-            ->get();
+        /*
+         * Caché en memoria por encabezado.
+         * En lugar de consultar por cada unidad/eje, cargamos todos los criterios
+         * del encabezado una sola vez y luego filtramos en memoria.
+         */
+        static $cachePorEncabezado = [];
+
+        if (!isset($cachePorEncabezado[$encabezado])) {
+            $criterios = self::query()
+                ->from('plan_sistema_evaluacion as se')
+                ->join('plan_factores as pf', 'se.id_factor', '=', 'pf.id_factor')
+                ->where('se.id_encabezado', $encabezado)
+                ->whereExists(function ($query) {
+                    $query->select(DB::raw(1))
+                        ->from('plan_prod_sesion as pps')
+                        ->whereColumn('pps.id_productos', 'se.id_factor')
+                        ->whereNotNull('pps.id_productos');
+                })
+                ->select(
+                    'se.id_unidad',
+                    'pf.id_eje',
+                    'se.id_factor',
+                    'se.ponderacion',
+                    'pf.desc_factor'
+                )
+                ->distinct()
+                ->get();
+
+            $cachePorEncabezado[$encabezado] = $criterios->groupBy(function ($item) {
+                return $item->id_unidad . '_' . $item->id_eje;
+            });
+        }
+
+        $key = $id_unidad . '_' . $eje;
+
+        return $cachePorEncabezado[$encabezado]->get($key, collect())->values();
     }
     public function prodSesion()
     {

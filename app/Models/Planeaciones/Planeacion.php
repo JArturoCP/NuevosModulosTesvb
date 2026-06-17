@@ -554,37 +554,56 @@ class Planeacion extends Model
 
     public static function getUnidadesWithSesiones($id_temario, $grupo, $plan_encabezado)
     {
-        $unidades = PlanUnidade::where('id_temario', $id_temario)->get();
+        /*
+         * 1. Cargar todas las unidades y su control administrativo en una sola carga.
+         * Antes se hacía $unidad->load('controlAdmin') por cada unidad.
+         */
+        $unidades = PlanUnidade::with(['controlAdmin' => function ($query) use ($plan_encabezado) {
+            $query->where('id_encabezado', $plan_encabezado);
+        }])
+            ->where('id_temario', $id_temario)
+            ->get();
 
-        $unidades->map(function ($unidad) use ($plan_encabezado, $grupo) {
-            $unidad->load(['controlAdmin' => function($query) use ($grupo, $plan_encabezado) {
-                $query->where('id_encabezado', $plan_encabezado);
-            }]);
+        if ($unidades->isEmpty()) {
+            return $unidades;
+        }
 
-            $sesionesSubtemas = PlanSecuenciaDidactica::select(
+        $idsUnidades = $unidades->pluck('id_unidad')->values();
+
+        /*
+         * 2. Cargar sesiones asociadas a subtemas en una sola consulta.
+         * Antes se hacía una consulta por cada unidad.
+         */
+        $sesionesSubtemas = PlanSecuenciaDidactica::from('plan_secuencia_didacticas')
+            ->select(
+                'plan_subtemas.id_unidad',
                 'plan_secuencia_didacticas.fecha_sesion',
                 'plan_subtemas.descripcion as subtema_descripcion',
-                DB::raw('NULL as evento_descripcion'), // Columna vacía para eventos
+                DB::raw('NULL as evento_descripcion'),
                 'plan_estrategias.estrategias',
                 'plan_factores.desc_factor as producto_descripcion',
                 'plan_secuencia_didacticas.horas_teoria',
                 'plan_secuencia_didacticas.horas_practica',
                 'plan_secuencia_didacticas.id_secuencia'
             )
-                ->join('plan_encabezado', 'plan_secuencia_didacticas.id_encabezado', '=', 'plan_encabezado.id_encabezado')
-                ->join('plan_temarios', 'plan_encabezado.id_temario', '=', 'plan_temarios.id_temario')
-                ->join('plan_sub_sesion', 'plan_sub_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
-                ->join('plan_subtemas', 'plan_sub_sesion.id_subtema', '=', 'plan_subtemas.id_subtema')
-                ->leftJoin('plan_estra_sesion', 'plan_estra_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
-                ->leftJoin('plan_estrategias', 'plan_estra_sesion.id_estrategia', '=', 'plan_estrategias.id_estrategia')
-                ->leftJoin('plan_prod_sesion', 'plan_prod_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
-                ->leftJoin('plan_factores', 'plan_prod_sesion.id_productos', '=', 'plan_factores.id_factor')
-                ->where('plan_encabezado.id_encabezado', $plan_encabezado)
-                ->where('plan_subtemas.id_unidad', $unidad->id_unidad)
-                ->get();
+            ->join('plan_sub_sesion', 'plan_sub_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+            ->join('plan_subtemas', 'plan_sub_sesion.id_subtema', '=', 'plan_subtemas.id_subtema')
+            ->leftJoin('plan_estra_sesion', 'plan_estra_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+            ->leftJoin('plan_estrategias', 'plan_estra_sesion.id_estrategia', '=', 'plan_estrategias.id_estrategia')
+            ->leftJoin('plan_prod_sesion', 'plan_prod_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+            ->leftJoin('plan_factores', 'plan_prod_sesion.id_productos', '=', 'plan_factores.id_factor')
+            ->where('plan_secuencia_didacticas.id_encabezado', $plan_encabezado)
+            ->whereIn('plan_subtemas.id_unidad', $idsUnidades)
+            ->get()
+            ->groupBy('id_unidad');
 
-            // Consulta para sesiones con eventos
-            $sesionesEventos = PlanSecuenciaDidactica::select(
+        /*
+         * 3. Cargar sesiones asociadas a eventos en una sola consulta.
+         * Antes también se hacía una consulta por cada unidad.
+         */
+        $sesionesEventos = PlanSecuenciaDidactica::from('plan_secuencia_didacticas')
+            ->select(
+                'plan_eventos_sesion.id_unidad',
                 'plan_secuencia_didacticas.fecha_sesion',
                 DB::raw('NULL as subtema_descripcion'),
                 'plan_eventos.descripcion as evento_descripcion',
@@ -594,34 +613,66 @@ class Planeacion extends Model
                 'plan_secuencia_didacticas.horas_practica',
                 'plan_secuencia_didacticas.id_secuencia'
             )
-                ->join('plan_encabezado', 'plan_secuencia_didacticas.id_encabezado', '=', 'plan_encabezado.id_encabezado')
-                ->join('plan_temarios', 'plan_encabezado.id_temario', '=', 'plan_temarios.id_temario')
-                ->join('plan_eventos_sesion', 'plan_eventos_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
-                ->join('plan_eventos', 'plan_eventos_sesion.id_evento', '=', 'plan_eventos.id_evento')
-                ->leftJoin('plan_estra_sesion', 'plan_estra_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
-                ->leftJoin('plan_estrategias', 'plan_estra_sesion.id_estrategia', '=', 'plan_estrategias.id_estrategia')
-                ->leftJoin('plan_prod_sesion', 'plan_prod_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
-                ->leftJoin('plan_factores', 'plan_prod_sesion.id_productos', '=', 'plan_factores.id_factor')
-                ->where('plan_encabezado.id_encabezado', $plan_encabezado)
-                ->where('plan_eventos_sesion.id_unidad', $unidad->id_unidad)
-                ->get();
-            $sesiones_nulas=array();
-            if(count($sesionesEventos)==0 &&count($sesionesSubtemas)==0)
-                $sesiones_nulas=PlanSecuenciaDidactica::where('plan_secuencia_didacticas.id_encabezado', $plan_encabezado)
-                    ->where('plan_secuencia_didacticas.id_unidad', $unidad->id_unidad)
-                    ->get();
-            //dd($sesiones_nulas);
-            // Combinar las sesiones
+            ->join('plan_eventos_sesion', 'plan_eventos_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+            ->join('plan_eventos', 'plan_eventos_sesion.id_evento', '=', 'plan_eventos.id_evento')
+            ->leftJoin('plan_estra_sesion', 'plan_estra_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+            ->leftJoin('plan_estrategias', 'plan_estra_sesion.id_estrategia', '=', 'plan_estrategias.id_estrategia')
+            ->leftJoin('plan_prod_sesion', 'plan_prod_sesion.id_secuencia', '=', 'plan_secuencia_didacticas.id_secuencia')
+            ->leftJoin('plan_factores', 'plan_prod_sesion.id_productos', '=', 'plan_factores.id_factor')
+            ->where('plan_secuencia_didacticas.id_encabezado', $plan_encabezado)
+            ->whereIn('plan_eventos_sesion.id_unidad', $idsUnidades)
+            ->get()
+            ->groupBy('id_unidad');
 
-            $sesiones = $sesionesSubtemas
-                ->concat($sesionesEventos)
-                ->concat($sesiones_nulas);
-           // dd($sesiones);
+        /*
+         * 4. Cargar sesiones que no tengan subtema ni evento.
+         * Esto conserva la lógica original de $sesiones_nulas.
+         */
+        $sesionesNulas = PlanSecuenciaDidactica::from('plan_secuencia_didacticas')
+            ->select(
+                'plan_secuencia_didacticas.id_unidad',
+                'plan_secuencia_didacticas.fecha_sesion',
+                DB::raw('NULL as subtema_descripcion'),
+                DB::raw('NULL as evento_descripcion'),
+                DB::raw('NULL as estrategias'),
+                DB::raw('NULL as producto_descripcion'),
+                'plan_secuencia_didacticas.horas_teoria',
+                'plan_secuencia_didacticas.horas_practica',
+                'plan_secuencia_didacticas.id_secuencia'
+            )
+            ->where('plan_secuencia_didacticas.id_encabezado', $plan_encabezado)
+            ->whereIn('plan_secuencia_didacticas.id_unidad', $idsUnidades)
+            ->get()
+            ->groupBy('id_unidad');
 
-            // Asignar las sesiones a la unidad
-            $unidad->sesiones = $sesiones;
-            $unidad->fecha_evaluacion = $unidad->controlAdmin->fecha_evaluacion ?? null;
-            $unidad->fecha_revision = $unidad->controlAdmin->fecha_revision ?? null;
+        /*
+         * 5. Asignar sesiones a cada unidad.
+         * Si una unidad no tiene subtemas ni eventos, se usan las sesiones nulas,
+         * igual que hacía el método original.
+         */
+        $unidades->transform(function ($unidad) use ($sesionesSubtemas, $sesionesEventos, $sesionesNulas) {
+            $subtemasUnidad = $sesionesSubtemas->get($unidad->id_unidad, collect());
+            $eventosUnidad = $sesionesEventos->get($unidad->id_unidad, collect());
+
+            if ($subtemasUnidad->isEmpty() && $eventosUnidad->isEmpty()) {
+                $sesiones = $sesionesNulas->get($unidad->id_unidad, collect());
+            } else {
+                $sesiones = $subtemasUnidad->concat($eventosUnidad);
+            }
+
+            $unidad->sesiones = $sesiones->values();
+
+            /*
+             * Compatibilidad con relación hasOne o hasMany.
+             */
+            $controlAdmin = $unidad->controlAdmin;
+
+            if ($controlAdmin instanceof \Illuminate\Support\Collection) {
+                $controlAdmin = $controlAdmin->first();
+            }
+
+            $unidad->fecha_evaluacion = optional($controlAdmin)->fecha_evaluacion;
+            $unidad->fecha_revision = optional($controlAdmin)->fecha_revision;
 
             return $unidad;
         });
