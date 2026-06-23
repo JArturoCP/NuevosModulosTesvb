@@ -1,10 +1,96 @@
 @extends('layouts.template')
 
 @section('template_title')
-    Reticulas
+    Retículas
 @endsection
 
 @section('content')
+    <style>
+        .modal-planeacion .modal-dialog {
+            max-width: 720px;
+        }
+
+        .modal-planeacion .modal-title {
+            font-size: 1.15rem !important;
+            line-height: 1.3;
+            white-space: normal;
+            word-break: break-word;
+            margin-right: 15px;
+        }
+
+        .modal-planeacion .modal-header {
+            align-items: flex-start;
+        }
+
+        .modal-planeacion .modal-body {
+            overflow-wrap: break-word;
+            word-break: normal;
+        }
+
+        .modal-planeacion textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        .modal-planeacion .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .acciones-planeacion {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 576px) {
+            .modal-planeacion .modal-dialog {
+                margin: 10px;
+            }
+
+            .modal-planeacion .modal-footer button {
+                width: 100%;
+            }
+
+            .acciones-planeacion .btn,
+            .acciones-planeacion form {
+                width: 100%;
+            }
+
+            .acciones-planeacion form .btn {
+                width: 100%;
+            }
+        }
+    </style>
+
+    @php
+        $materiasRevision = isset($materiasConEstado) && $materiasConEstado->count() > 0
+            ? $materiasConEstado
+            : $materias;
+
+        $estadosPlaneacion = [
+            1 => [
+                'texto' => 'Enviada / pendiente',
+                'clase' => 'badge badge-warning',
+            ],
+            2 => [
+                'texto' => 'Aceptada',
+                'clase' => 'badge badge-success',
+            ],
+            3 => [
+                'texto' => 'En corrección',
+                'clase' => 'badge badge-info',
+            ],
+            4 => [
+                'texto' => 'Rechazada',
+                'clase' => 'badge badge-danger',
+            ],
+        ];
+    @endphp
+
     <div class="w3-container">
         <div class="w3-card-4" style="width:100%;">
             <header class="w3-container" style="background-color: #1a386a">
@@ -13,203 +99,431 @@
 
             <div class="w3-container">
                 <div class="card-body">
+
+                    @if(session('success'))
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            {{ session('success') }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Cerrar">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    @endif
+
+                    @if(session('error'))
+                        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                            {{ session('error') }}
+                            <button type="button" class="close" data-dismiss="alert" aria-label="Cerrar">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                    @endif
+
                     <div class="container-fluid py-5">
                         <ul class="nav nav-tabs" id="myTab" role="tablist">
-                            @foreach($materias as $descripcion => $materiaGroup)
+                            @foreach($materiasRevision as $descripcion => $materiaGroup)
                                 <li class="nav-item" role="presentation">
-                                    <button class="nav-link" id="semestre-{{$descripcion}}-tabs" href="#semestre-{{$descripcion}}btn"
-                                            data-toggle="tab" data-bs-target="#semestre-{{$descripcion}}" type="button"
-                                            role="tab" aria-controls="semestre-{{$descripcion}}"
-                                            aria-selected="false"
-                                            data-toggle="tooltip" title="Semestre {{$descripcion}}">
-                                        {{ $descripcion }} <!-- Asegúrate de que 'descripcion' sea el semestre -->
+                                    <button class="nav-link {{ $loop->first ? 'active' : '' }}"
+                                            id="semestre-{{ $loop->index }}-tab"
+                                            data-toggle="tab"
+                                            data-target="#semestre-{{ $loop->index }}"
+                                            type="button"
+                                            role="tab"
+                                            aria-controls="semestre-{{ $loop->index }}"
+                                            aria-selected="{{ $loop->first ? 'true' : 'false' }}"
+                                            title="Semestre {{ $descripcion }}">
+                                        {{ $descripcion }}
                                     </button>
                                 </li>
                             @endforeach
                         </ul>
 
                         <div class="tab-content">
-                            @foreach($materias as $descripcion => $materiaGroup)
-                                <div class="tab-pane" id="semestre-{{$descripcion}}btn" role="tabpanel"
-                                     aria-labelledby="semestre-{{$descripcion}}-tab">
+                            @foreach($materiasRevision as $descripcion => $materiaGroup)
+                                <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}"
+                                     id="semestre-{{ $loop->index }}"
+                                     role="tabpanel"
+                                     aria-labelledby="semestre-{{ $loop->index }}-tab">
+
                                     <div class="container px-4 py-5" id="hanging-icons">
                                         <div class="my-3 p-3 bg-body rounded shadow-sm" style="background-color: white">
-                                            <table class="table">
+                                            <table class="table table-bordered table-hover">
                                                 <thead>
                                                 <tr>
                                                     <th scope="col">Materia</th>
                                                     <th scope="col">Grupo</th>
-                                                    <th scope="col" style="text-align: center">Acciones</th>
+                                                    <th scope="col">Docente / Periodo</th>
+                                                    <th scope="col" style="text-align: center;">Estado</th>
+                                                    <th scope="col" style="text-align: center;">Acciones</th>
                                                 </tr>
                                                 </thead>
+
                                                 <tbody>
                                                 @foreach($materiaGroup as $mat)
+                                                    @php
+                                                        $idEncabezado = $mat->id_plan_encabezado
+                                                            ?? $mat->id_encabezado
+                                                            ?? null;
+
+                                                        $estadoActual = (int) ($mat->id_estado ?? 1);
+
+                                                        $estadoInfo = $estadosPlaneacion[$estadoActual] ?? [
+                                                            'texto' => 'Sin estado',
+                                                            'clase' => 'badge badge-secondary',
+                                                        ];
+
+                                                        $historialMateria = $idEncabezado
+                                                            ? ($historialValidaciones->get($idEncabezado, collect()))
+                                                            : collect();
+
+                                                        $nombreDocente = $mat->docente
+                                                            ?? $mat->nombre_docente
+                                                            ?? $mat->nombre_personal
+                                                            ?? $mat->profesor
+                                                            ?? $mat->nombre_profesor
+                                                            ?? 'Docente no disponible';
+
+                                                        $periodoTexto = $periodoActual->periodo
+                                                            ?? $periodoActual->descripcion
+                                                            ?? 'Periodo no definido';
+
+                                                        $colorButtonPdf = $historialMateria->isNotEmpty()
+                                                            ? 'btn-danger'
+                                                            : 'btn-primary';
+                                                    @endphp
+
                                                     <tr>
                                                         <td>{{ $mat->materia }}</td>
+
                                                         <td>{{ $mat->grupo }}</td>
+
+                                                        <td>
+                                                            <strong>{{ $nombreDocente }}</strong>
+                                                            <br>
+                                                            <small class="text-muted">
+                                                                Periodo: {{ $periodoTexto }}
+                                                            </small>
+                                                        </td>
+
                                                         <td style="text-align: center;">
-                                                            <!-- Contenedor de botones -->
-                                                            <div class="btn-group" role="group" aria-label="Botones de acción" style="display: flex; justify-content: center; gap: 15px;">
+                                                            <span class="{{ $estadoInfo['clase'] }}" style="font-size: 90%;">
+                                                                {{ $estadoInfo['texto'] }}
+                                                            </span>
+                                                        </td>
 
-                                                                <!-- Botón de Ver PDF (Visible si el estado es 1) -->
-                                                                @if($mat->id_estado == 1 || $mat->id_estado == 2 || $mat->id_estado == 3 || $mat->id_estado == 4)
-                                                                    @php
-                                                                        $colorButton = !empty($mat->comentario) ? 'btn-danger' : 'btn-primary'; // Cambiar color a rojo si tiene comentario
-                                                                    @endphp
-                                                                    <form action="{{ route('generatePdf', ['id_materia' => 1953, 'grupoID' => $mat->id_encabezado]) }}" method="GET" target="_blank" style="display: inline;">
+                                                        <td style="text-align: center;">
+                                                            <div class="acciones-planeacion"
+                                                                 role="group"
+                                                                 aria-label="Botones de acción">
+
+                                                                {{-- Ver PDF --}}
+                                                                @if(in_array($estadoActual, [1, 2, 3, 4]) && $idEncabezado)
+                                                                    <form action="{{ route('generatePdf', ['id_materia' => 1953, 'grupoID' => $mat->id_encabezado]) }}"
+                                                                          method="GET"
+                                                                          target="_blank"
+                                                                          style="display: inline;">
                                                                         @csrf
-                                                                        <input type="hidden" name="id_encabezado" value="{{$mat->id_encabezado}}">
-                                                                        <button class="btn {{ $colorButton }} btn-sm" type="submit" data-toggle="tooltip" title="Gestionar Planeación de {{ $mat->materia }}"
+
+                                                                        <input type="hidden" name="id_encabezado" value="{{ $idEncabezado }}">
+
+                                                                        <button class="btn {{ $colorButtonPdf }} btn-sm"
+                                                                                type="submit"
+                                                                                data-toggle="tooltip"
+                                                                                title="Ver planeación de {{ $mat->materia }}"
                                                                                 style="border-radius: 8px; padding: 8px 16px;">
-                                                                            <i class="fas fa-external-link-alt"></i> Ver PDF
+                                                                            <i class="fas fa-external-link-alt"></i>
+                                                                            Ver PDF
                                                                         </button>
                                                                     </form>
                                                                 @endif
 
-                                                                <!-- Botón de Aceptar (Visible si el estado es 1) -->
-                                                                @if($mat->id_estado == 1)
-                                                                    <form action="{{ url('actualizar_estado', [$mat->id_materia, $mat->grupo, 2]) }}" method="POST" style="display: inline;">
+                                                                {{-- Aceptar --}}
+                                                                @if($idEncabezado && $estadoActual !== 2)
+                                                                    <form action="{{ route('planeaciones.cambiar_estado', $idEncabezado) }}"
+                                                                          method="POST"
+                                                                          style="display: inline;">
                                                                         @csrf
-                                                                        <button type="submit" class="btn btn-success btn-sm" data-toggle="tooltip"
-                                                                                title="Aceptar Planeación de {{ $mat->materia }}" style="border-radius: 8px; padding: 8px 16px;">
-                                                                            <i class="fas fa-check"></i> Aceptar
+
+                                                                        <input type="hidden" name="estado" value="2">
+
+                                                                        <button type="submit"
+                                                                                class="btn btn-success btn-sm"
+                                                                                data-toggle="tooltip"
+                                                                                title="Aceptar planeación de {{ $mat->materia }}"
+                                                                                style="border-radius: 8px; padding: 8px 16px;">
+                                                                            <i class="fas fa-check"></i>
+                                                                            Aceptar
                                                                         </button>
                                                                     </form>
                                                                 @endif
 
-                                                                <!-- Botón de Correcciones (Visible si el estado es 1) -->
-                                                                @if($mat->id_estado == 1)
-                                                                    <a class="btn btn-warning btn-sm" type="button" data-toggle="modal" title="Correcciones en Planeación de {{ $mat->materia }}"
-                                                                       href="javascript:void(0);" data-target="#modalCorrecciones{{ $mat->id_materia }}-{{ $mat->grupo }}" style="border-radius: 8px; padding: 8px 16px;">
-                                                                        <i class="fas fa-pencil-alt"></i> Correcciones
-                                                                    </a>
+                                                                {{-- En corrección --}}
+                                                                @if($idEncabezado)
+                                                                    <button type="button"
+                                                                            class="btn btn-warning btn-sm"
+                                                                            data-toggle="modal"
+                                                                            data-target="#modalCorreccion{{ $idEncabezado }}"
+                                                                            title="Enviar a corrección la planeación de {{ $mat->materia }}"
+                                                                            style="border-radius: 8px; padding: 8px 16px;">
+                                                                        <i class="fas fa-pencil-alt"></i>
+                                                                        En corrección
+                                                                    </button>
                                                                 @endif
 
-                                                                <!-- Botón de Ver Comentarios (Visible si el estado es 3) -->
-                                                                @if($mat->id_estado == 3)
-                                                                    <a class="btn btn-info btn-sm" type="button" data-toggle="modal" title="Ver Comentarios de {{ $mat->materia }}"
-                                                                       href="javascript:void(0);" data-target="#modalComentarios{{ $mat->id_materia }}-{{ $mat->grupo }}"
-                                                                       onclick="loadComentarios({{ $mat->id_materia }}, {{ $mat->grupo }})" style="border-radius: 8px; padding: 8px 16px;">
-                                                                        <i class="fas fa-comments"></i> Ver Comentarios
-                                                                    </a>
+                                                                {{-- Rechazar --}}
+                                                                @if($idEncabezado)
+                                                                    <button type="button"
+                                                                            class="btn btn-danger btn-sm"
+                                                                            data-toggle="modal"
+                                                                            data-target="#modalRechazo{{ $idEncabezado }}"
+                                                                            title="Rechazar planeación de {{ $mat->materia }}"
+                                                                            style="border-radius: 8px; padding: 8px 16px;">
+                                                                        <i class="fas fa-times"></i>
+                                                                        Rechazar
+                                                                    </button>
                                                                 @endif
 
+                                                                {{-- Historial --}}
+                                                                @if($idEncabezado)
+                                                                    <button type="button"
+                                                                            class="btn btn-info btn-sm"
+                                                                            data-toggle="collapse"
+                                                                            data-target="#historial{{ $idEncabezado }}"
+                                                                            title="Ver historial de validación"
+                                                                            style="border-radius: 8px; padding: 8px 16px;">
+                                                                        <i class="fas fa-history"></i>
+                                                                        Historial
+                                                                    </button>
+                                                                @endif
                                                             </div>
                                                         </td>
                                                     </tr>
+
+                                                    @if($idEncabezado)
+                                                        <tr>
+                                                            <td colspan="5" style="border-top: none; padding-top: 0;">
+                                                                <div id="historial{{ $idEncabezado }}"
+                                                                     class="collapse"
+                                                                     style="margin-top:10px;">
+
+                                                                    <div class="card card-body">
+                                                                        <h5 style="margin-bottom: 15px;">
+                                                                            Historial de validación
+                                                                        </h5>
+
+                                                                        @forelse($historialMateria as $validacion)
+                                                                            @php
+                                                                                $estadoAnteriorTexto = $estadosPlaneacion[(int) $validacion->estado_anterior]['texto']
+                                                                                    ?? 'Sin estado';
+
+                                                                                $estadoNuevoTexto = $estadosPlaneacion[(int) $validacion->estado_nuevo]['texto']
+                                                                                    ?? 'Sin estado';
+
+                                                                                $usuarioValidacion = $validacion->usuario->name
+                                                                                    ?? $validacion->usuario->nombre
+                                                                                    ?? 'Usuario';
+                                                                            @endphp
+
+                                                                            <div style="border-bottom:1px solid #ddd; padding:10px 0;">
+                                                                                <strong>
+                                                                                    {{ $estadoAnteriorTexto }}
+                                                                                    →
+                                                                                    {{ $estadoNuevoTexto }}
+                                                                                </strong>
+
+                                                                                <br>
+
+                                                                                <small class="text-muted">
+                                                                                    {{ optional($validacion->created_at)->format('d/m/Y H:i') }}
+                                                                                    —
+                                                                                    {{ $usuarioValidacion }}
+                                                                                </small>
+
+                                                                                @if(!empty($validacion->comentario))
+                                                                                    <p style="margin-top:8px; margin-bottom:0;">
+                                                                                        {{ $validacion->comentario }}
+                                                                                    </p>
+                                                                                @else
+                                                                                    <p style="margin-top:8px; margin-bottom:0;" class="text-muted">
+                                                                                        Sin comentarios.
+                                                                                    </p>
+                                                                                @endif
+                                                                            </div>
+                                                                        @empty
+                                                                            <p class="text-muted" style="margin-bottom:0;">
+                                                                                Aún no hay movimientos registrados.
+                                                                            </p>
+                                                                        @endforelse
+                                                                    </div>
+                                                                </div>
+                                                            </td>
+                                                        </tr>
+                                                    @endif
                                                 @endforeach
                                                 </tbody>
                                             </table>
+
+                                            {{-- Modales por materia --}}
+                                            @foreach($materiaGroup as $mat)
+                                                @php
+                                                    $idEncabezado = $mat->id_plan_encabezado
+                                                        ?? $mat->id_encabezado
+                                                        ?? null;
+                                                @endphp
+
+                                                @if($idEncabezado)
+                                                    {{-- Modal: En corrección --}}
+                                                    <div class="modal fade modal-planeacion"
+                                                         id="modalCorreccion{{ $idEncabezado }}"
+                                                         tabindex="-1"
+                                                         role="dialog"
+                                                         aria-labelledby="modalCorreccionLabel{{ $idEncabezado }}"
+                                                         aria-hidden="true">
+
+                                                        <div class="modal-dialog modal-lg" role="document">
+                                                            <div class="modal-content">
+                                                                <form action="{{ route('planeaciones.cambiar_estado', $idEncabezado) }}"
+                                                                      method="POST">
+                                                                    @csrf
+
+                                                                    <input type="hidden" name="estado" value="3">
+
+                                                                    <div class="modal-header">
+                                                                        <h5 class="modal-title"
+                                                                            id="modalCorreccionLabel{{ $idEncabezado }}">
+                                                                            Enviar a corrección
+                                                                        </h5>
+
+                                                                        <button type="button"
+                                                                                class="close"
+                                                                                data-dismiss="modal"
+                                                                                aria-label="Cerrar">
+                                                                            <span aria-hidden="true">&times;</span>
+                                                                        </button>
+                                                                    </div>
+
+                                                                    <div class="modal-body">
+                                                                        <p class="mb-3">
+                                                                            <strong>Materia:</strong> {{ $mat->materia }}<br>
+                                                                            <strong>Grupo:</strong> {{ $mat->grupo }}<br>
+                                                                            <strong>Docente:</strong>
+                                                                            {{ $mat->docente ?? $mat->nombre_docente ?? $mat->nombre_personal ?? 'Docente no disponible' }}
+                                                                        </p>
+
+                                                                        <div class="form-group">
+                                                                            <label>
+                                                                                Comentarios para el docente:
+                                                                            </label>
+
+                                                                            <textarea class="form-control"
+                                                                                      name="comentarios"
+                                                                                      rows="5"
+                                                                                      maxlength="2000"
+                                                                                      required
+                                                                                      placeholder="Describe qué debe corregir el docente."></textarea>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="modal-footer">
+                                                                        <button type="button"
+                                                                                class="btn btn-secondary"
+                                                                                data-dismiss="modal">
+                                                                            Cancelar
+                                                                        </button>
+
+                                                                        <button type="submit"
+                                                                                class="btn btn-warning">
+                                                                            Enviar corrección
+                                                                        </button>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    {{-- Modal: Rechazar --}}
+                                                    <div class="modal fade modal-planeacion"
+                                                         id="modalRechazo{{ $idEncabezado }}"
+                                                         tabindex="-1"
+                                                         role="dialog"
+                                                         aria-labelledby="modalRechazoLabel{{ $idEncabezado }}"
+                                                         aria-hidden="true">
+
+                                                        <div class="modal-dialog modal-lg" role="document">
+                                                            <div class="modal-content">
+                                                                <form action="{{ route('planeaciones.cambiar_estado', $idEncabezado) }}"
+                                                                      method="POST">
+                                                                    @csrf
+
+                                                                    <input type="hidden" name="estado" value="4">
+
+                                                                    <div class="modal-header">
+                                                                        <h5 class="modal-title"
+                                                                            id="modalRechazoLabel{{ $idEncabezado }}">
+                                                                            Rechazar planeación
+                                                                        </h5>
+
+                                                                        <button type="button"
+                                                                                class="close"
+                                                                                data-dismiss="modal"
+                                                                                aria-label="Cerrar">
+                                                                            <span aria-hidden="true">&times;</span>
+                                                                        </button>
+                                                                    </div>
+
+                                                                    <div class="modal-body">
+                                                                        <p class="mb-3">
+                                                                            <strong>Materia:</strong> {{ $mat->materia }}<br>
+                                                                            <strong>Grupo:</strong> {{ $mat->grupo }}<br>
+                                                                            <strong>Docente:</strong>
+                                                                            {{ $mat->docente ?? $mat->nombre_docente ?? $mat->nombre_personal ?? 'Docente no disponible' }}
+                                                                        </p>
+
+                                                                        <div class="form-group">
+                                                                            <label>
+                                                                                Motivo del rechazo:
+                                                                            </label>
+
+                                                                            <textarea class="form-control"
+                                                                                      name="comentarios"
+                                                                                      rows="5"
+                                                                                      maxlength="2000"
+                                                                                      required
+                                                                                      placeholder="Describe el motivo del rechazo."></textarea>
+                                                                        </div>
+                                                                    </div>
+
+                                                                    <div class="modal-footer">
+                                                                        <button type="button"
+                                                                                class="btn btn-secondary"
+                                                                                data-dismiss="modal">
+                                                                            Cancelar
+                                                                        </button>
+
+                                                                        <button type="submit"
+                                                                                class="btn btn-danger">
+                                                                            Rechazar planeación
+                                                                        </button>
+                                                                    </div>
+                                                                </form>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                @endif
+                                            @endforeach
                                         </div>
                                     </div>
                                 </div>
                             @endforeach
                         </div>
+
+                        @if($materiasRevision->isEmpty())
+                            <div class="alert alert-info">
+                                No hay planeaciones enviadas para revisión en esta retícula.
+                            </div>
+                        @endif
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
-    <!-- Modal de Correcciones -->
-    @foreach($materias as $descripcion => $materiaGroup)
-        @foreach($materiaGroup as $mat)
-            <div class="modal fade" id="modalCorrecciones{{ $mat->id_materia }}-{{ $mat->grupo }}" tabindex="-1" aria-labelledby="modalCorreccionesLabel" aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="modalCorreccionesLabel">Correcciones para {{ $mat->materia }} - Grupo {{ $mat->grupo }}</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <div class="modal-body">
-                            <form action="{{ url('actualizar_estado', [$mat->id_materia, $mat->grupo, 3]) }}" method="POST">
-                                @csrf
-                                <div class="form-group">
-                                    <label for="comentarios">Comentarios:</label>
-                                    <textarea class="form-control" id="comentarios" name="comentarios" rows="4" placeholder="Escribe las correcciones aquí..."></textarea>
-                                </div>
-                                <div class="form-group text-center">
-                                    <button type="submit" class="btn btn-warning mt-3">Enviar Correcciones</button>
-                                </div>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        @endforeach
-    @endforeach
-
-    <!-- Modal para Ver Comentarios -->
-    @foreach($materias as $descripcion => $materiaGroup)
-        @foreach($materiaGroup as $mat)
-            <div class="modal fade" id="modalComentarios{{ $mat->id_materia }}-{{ $mat->grupo }}" tabindex="-1" aria-labelledby="modalComentariosLabel" aria-hidden="true">
-                <div class="modal-dialog">
-                    <div class="modal-content">
-                        <div class="modal-header">
-                            <h5 class="modal-title" id="modalComentariosLabel">Comentarios para {{ $mat->materia }} - Grupo {{ $mat->grupo }}</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
-                        </div>
-                        <div class="modal-body">
-                            <!-- Los comentarios se cargarán aquí -->
-                        </div>
-                    </div>
-                </div>
-            </div>
-        @endforeach
-    @endforeach
-
-    <!-- Toast -->
-    <div class="toast" id="toast" style="position: absolute; top: 20px; right: 20px; z-index: 9999;" role="alert" aria-live="assertive" aria-atomic="true">
-        <div class="toast-header">
-            <strong class="mr-auto">Notificación</strong>
-            <button type="button" class="ml-2 mb-1 close" data-dismiss="toast" aria-label="Close">
-                <span aria-hidden="true">&times;</span>
-            </button>
-        </div>
-        <div class="toast-body">
-            {{ session('success') }}
-        </div>
-    </div>
-
-    @if(session('success'))
-        <script>
-            $(document).ready(function () {
-                $('#toast').toast('show'); // Mostrar el toast
-            });
-        </script>
-    @endif
-
-    <script>
-        function loadComentarios(id_materia, grupo) {
-            // Realizar una solicitud AJAX para obtener los comentarios
-            $.ajax({
-                url: '/ver_comentarios/' + id_materia + '/' + grupo, // Ruta para obtener los comentarios
-                method: 'GET',
-                success: function(response) {
-                    // Si la solicitud es exitosa, cargar los comentarios en el modal
-                    $('#modalComentarios' + id_materia + '-' + grupo + ' .modal-body').html(response.comentarios);
-                    $('#modalComentarios' + id_materia + '-' + grupo).modal('show'); // Mostrar el modal
-                },
-                error: function() {
-                    alert('Hubo un error al cargar los comentarios.');
-                }
-            });
-        }
-    </script>
-
-    @section('scripts')
-        <script>
-            $(document).ready(function () {
-                $("a[data-toggle='modal']").click(function (e) {
-                    e.preventDefault(); // Evitar el comportamiento predeterminado del enlace
-                    var targetModal = $(this).data('target');
-                    $(targetModal).modal('show'); // Abrir el modal
-                });
-            });
-        </script>
-    @endsection
 @endsection

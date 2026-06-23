@@ -8,6 +8,9 @@ use App\Models\GnralReticula;
 use App\Models\Pdf;
 use App\Models\Planeaciones\PlanEncabezado;
 use Illuminate\Http\Request;
+use App\Models\GnralPeriodo;
+use App\Models\Planeaciones\PlanPdfValidacion;
+use Illuminate\Support\Facades\Auth;
 
 class ReticulaController extends Controller
 {
@@ -46,23 +49,118 @@ class ReticulaController extends Controller
 
     protected function getMateriasG(Request $request, $id_reticula)
     {
-        // Obtener las materias agrupadas
         $materias = PlanEncabezado::materias_reticula2($id_reticula);
-        //dd($materias);
 
-        // Filtrar las materias donde 'id_estado' sea igual a 1
+        /*
+         * Mostrar planeaciones enviadas, aceptadas, en corrección o rechazadas.
+         * Antes solo se mostraban id_estado = 1.
+         */
         $materiasConEstado = $materias->map(function ($grupo) {
             return $grupo->filter(function ($materia) {
-                return $materia->id_estado === 1;
+                return in_array((int) $materia->id_estado, [1, 2, 3, 4]);
             });
         })->filter(function ($grupo) {
             return $grupo->isNotEmpty();
         });
-        //dd($materiasConEstado);
 
-        return view("planeaciones.reticulas.materiasgrupo", compact("materias", "materiasConEstado"));
+        /*
+         * Periodo actual para mostrarlo debajo del docente/usuario.
+         */
+        $periodoActual = GnralPeriodo::where('id_periodo', session('id_periodo'))->first();
+
+        /*
+         * Encabezados visibles para cargar el historial.
+         */
+        $materiasAplanadas = $materiasConEstado->flatten(1);
+
+        $idsEncabezado = $materiasAplanadas->map(function ($materia) {
+            return $materia->id_plan_encabezado
+                ?? $materia->id_encabezado
+                ?? null;
+        })->filter()->unique()->values();
+
+        $historialValidaciones = PlanPdfValidacion::with('usuario')
+            ->whereIn('id_plan_encabezado', $idsEncabezado)
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->groupBy('id_plan_encabezado');
+
+        return view("planeaciones.reticulas.materiasgrupo", compact(
+            "materias",
+            "materiasConEstado",
+            "periodoActual",
+            "historialValidaciones"
+        ));
     }
+    public function cambiarEstadoPlaneacion(Request $request, $id_plan_encabezado)
+    {
+        $validated = $request->validate([
+            'estado' => 'required|in:2,3,4',
+            'comentarios' => 'nullable|string|max:2000',
+        ]);
 
+        $estadoNuevo = (int) $request->estado;
+        $comentario = trim((string) $request->comentarios);
+
+        /*
+         * Si la planeación va a corrección o rechazo, el comentario es obligatorio.
+         */
+        if (in_array($estadoNuevo, [3, 4]) && $comentario === '') {
+            return redirect()->back()
+                ->with('error', 'Debes escribir comentarios cuando la planeación está en corrección o rechazada.');
+        }
+
+        $pdf = Pdf::where('id_plan_encabezado', $id_plan_encabezado)->first();
+
+        if (!$pdf) {
+            return redirect()->back()
+                ->with('error', 'No se encontró la planeación enviada.');
+        }
+
+        $estadoAnterior = (int) $pdf->id_estado;
+
+        /*
+         * Estado actual de la planeación.
+         */
+        $pdf->id_estado = $estadoNuevo;
+
+        /*
+         * Se conserva el último comentario en pdfs.comentario
+         * para compatibilidad con lo que ya existe.
+         */
+        if ($comentario !== '') {
+            $pdf->comentario = $comentario;
+        }
+
+        $pdf->save();
+
+        /*
+         * Historial de movimientos.
+         */
+        PlanPdfValidacion::create([
+            'pdf_id' => $pdf->getKey(),
+            'id_plan_encabezado' => $pdf->id_plan_encabezado,
+            'id_materia' => $pdf->id_materia,
+            'grupo' => $pdf->id_grupo,
+            'estado_anterior' => $estadoAnterior,
+            'estado_nuevo' => $estadoNuevo,
+            'comentario' => $comentario !== '' ? $comentario : null,
+            'id_usuario' => Auth::id(),
+        ]);
+
+        if ($estadoNuevo === 2) {
+            return redirect()->back()
+                ->with('success', 'Planeación aceptada correctamente.');
+        }
+
+        if ($estadoNuevo === 3) {
+            return redirect()->back()
+                ->with('success', 'Planeación enviada a corrección correctamente.');
+        }
+
+        return redirect()->back()
+            ->with('success', 'Planeación rechazada correctamente.');
+    }
 
     public function actualizarEstadoEnv($id_materia, $grupo, $estado, Request $request)
     {

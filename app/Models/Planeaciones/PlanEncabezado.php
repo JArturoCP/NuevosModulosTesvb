@@ -104,13 +104,22 @@ class PlanEncabezado extends Model
             ->join("gnral_semestres", "gnral_materias.id_semestre", "gnral_semestres.id_semestre")
             ->join("plan_temarios", "gnral_materias.id_materia", "plan_temarios.id_materia")
             ->join("plan_encabezado", "plan_temarios.id_temario", "plan_encabezado.id_temario")
+
+            /*
+             * Docente responsable de la planeación.
+             */
+            ->leftJoin("gnral_personales as gp", "gp.id_personal", "=", "plan_encabezado.id_personal")
+
+            /*
+             * PDF enviado por el docente.
+             */
             ->leftJoin("pdfs", "pdfs.id_plan_encabezado", "plan_encabezado.id_encabezado")
-            //->leftJoin("pdfs", "gnral_materias.id_materia", "pdfs.id_materia") // Relación con la tabla 'pdfs'
-            ->leftJoin("plan_estados", "pdfs.id_estado", "plan_estados.id_estado") // Relación con la tabla 'plan_estados'
-            //->where("plan_encabezado.grupo", "pdfs.id_grupo")
+            ->leftJoin("plan_estados", "pdfs.id_estado", "plan_estados.id_estado")
+
             ->where("gnral_reticulas.id_reticula", $id_reticula)
             ->where("plan_encabezado.id_periodo", session("id_periodo"))
             ->where("plan_encabezado.id_carrera", session("id_carrera"))
+
             ->select(
                 "gnral_semestres.id_semestre",
                 "gnral_semestres.descripcion as semestre",
@@ -118,24 +127,33 @@ class PlanEncabezado extends Model
                 "gnral_materias.nombre as materia",
                 "plan_encabezado.id_encabezado as id_encabezado",
                 "plan_encabezado.grupo",
-                "pdfs.id_estado", // Incluimos el id_estado
-                "plan_estados.nombre_estado",// Incluimos el nombre del estado
+
+                /*
+                 * Este campo lo toma la vista como $mat->docente.
+                 */
+                DB::raw("COALESCE(gp.nombre, 'Docente no disponible') as docente"),
+
+                "pdfs.id_estado",
+                "plan_estados.nombre_estado",
                 "pdfs.comentario"
             )
-            ->distinct() // Esto asegura que no haya duplicados
+            ->distinct()
             ->orderBy("gnral_semestres.id_semestre", "asc")
+            ->orderBy("plan_encabezado.grupo", "asc")
+            ->orderBy("gnral_materias.nombre", "asc")
             ->get();
 
-        //dd($datos);
-
-// Agrupar por 'grupo'
+        /*
+         * Agrupar por grupo, como ya lo hacía tu código original.
+         */
         $datosAgrupados = $datos->groupBy('grupo');
 
-// Ordenar las claves del grupo de manera numérica
+        /*
+         * Ordenar grupos.
+         */
         $datosAgrupados = $datosAgrupados->sortKeys();
 
         return $datosAgrupados;
-
     }
 
 

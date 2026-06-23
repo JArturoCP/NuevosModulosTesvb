@@ -29,6 +29,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Log;
+use App\Models\Planeaciones\PlanPdfValidacion;
 
 
 class VistaDocenteController extends Controller
@@ -51,43 +52,120 @@ class VistaDocenteController extends Controller
 
     protected function Listarcarrera(Request $request, $id_carrera)
     {
-        $id_periodo_carrera=GnralPeriodoCarreras::where([
-            ['id_periodo',session('id_periodo')],
-            ['id_carrera',$id_carrera]
+        $id_periodo_carrera = GnralPeriodoCarreras::where([
+            ['id_periodo', session('id_periodo')],
+            ['id_carrera', $id_carrera]
         ])->first();
-        session(["id_periodo_carrera"=>$id_periodo_carrera->id_periodo_carrera]);
-        session(["id_carrera"=>$id_carrera]);
+
+        session(["id_periodo_carrera" => $id_periodo_carrera->id_periodo_carrera]);
+        session(["id_carrera" => $id_carrera]);
+
         $encabezado = PlanEncabezado::where('id_carrera', $id_carrera)->get();
-        $vista_docente = GnralMaterias::vista_docente( session('id_docente'), session('id_periodo'));
-        $materias_docente = GnralMaterias::materias_docente( session('id_docente'), session('id_periodo'), $id_carrera);
-        $planEncabezado = PlanEncabezado::where(['id_personal'=>  session('id_docente'), 'id_periodo' => session('id_periodo')])->get();
-        //id_periodo pertenece a la sesion del jefe
+
+        $vista_docente = GnralMaterias::vista_docente(
+            session('id_docente'),
+            session('id_periodo')
+        );
+
+        $materias_docente = GnralMaterias::materias_docente(
+            session('id_docente'),
+            session('id_periodo'),
+            $id_carrera
+        );
+
+        $planEncabezado = PlanEncabezado::where([
+            'id_personal' => session('id_docente'),
+            'id_periodo' => session('id_periodo')
+        ])->get();
+
+        /*
+         * Materias agrupadas por semestre.
+         */
         $materias = PlanEncabezado::materias_docente($id_carrera);
         $materiasGrup = $materias->groupBy('descripcion');
-        //return compact("vista_docente", "materias_docente", "materias", "materiasGrup");
-        //return $materias_docente;
-        //dd($materias_docente);
 
-        $materias_docente->map(function($materia){
-
+        /*
+         * 1. Agregar id_encabezado a cada materia del docente.
+         */
+        $materias_docente->map(function ($materia) {
             $id_carrera = GnralCarreras::join('gnral_reticulas', 'gnral_carreras.id_carrera', '=', 'gnral_reticulas.id_carrera')
-                ->join('gnral_materias','gnral_reticulas.id_reticula', '=', 'gnral_materias.id_reticula')
+                ->join('gnral_materias', 'gnral_reticulas.id_reticula', '=', 'gnral_materias.id_reticula')
                 ->where('gnral_materias.id_materia', $materia->id_materia)
                 ->select('gnral_carreras.id_carrera')
                 ->first();
+
             $id_encabezado = PlanEncabezado::where('id_carrera', $id_carrera->id_carrera)
-                ->where('id_periodo',$materia->id_periodo)
-                ->where('id_temario',$materia->id_temario)
-                ->where('grupo', (int)$materia->grupo)
+                ->where('id_periodo', $materia->id_periodo)
+                ->where('id_temario', $materia->id_temario)
+                ->where('grupo', (int) $materia->grupo)
                 ->where('id_personal', $materia->id_personal)
                 ->first();
 
-            $materia['id_encabezado'] = $id_encabezado ? $id_encabezado->id_encabezado :0;
+            $materia['id_encabezado'] = $id_encabezado ? $id_encabezado->id_encabezado : 0;
+
             return $materia;
         });
 
-       // dd($materias_docente);
-        return view("planeaciones.vista_docente.planear", compact("vista_docente", "materias", "materias_docente","id_carrera"));
+        /*
+         * 2. Obtener los encabezados de las materias visibles.
+         */
+        $idsEncabezado = $materias_docente
+            ->pluck('id_encabezado')
+            ->filter()
+            ->unique()
+            ->values();
+
+        /*
+         * 3. Obtener PDFs enviados por encabezado.
+         * Aquí está el estado actual: enviada, aceptada, corrección o rechazada.
+         */
+        $pdfsPorEncabezado = Pdf::whereIn('id_plan_encabezado', $idsEncabezado)
+            ->get()
+            ->keyBy('id_plan_encabezado');
+
+        /*
+         * 4. Obtener historial de validaciones/comentarios.
+         */
+        $historialValidaciones = PlanPdfValidacion::with('usuario')
+            ->whereIn('id_plan_encabezado', $idsEncabezado)
+            ->orderBy('created_at', 'desc')
+            ->get()
+            ->groupBy('id_plan_encabezado');
+
+        /*
+         * 5. Agregar estado, comentario actual y último comentario a cada materia.
+         */
+        $materias_docente->map(function ($materia) use ($pdfsPorEncabezado, $historialValidaciones) {
+            $idEncabezado = (int) ($materia->id_encabezado ?? 0);
+
+            $pdf = $pdfsPorEncabezado->get($idEncabezado);
+
+            /*
+             * 0 = No enviada
+             * 1 = Enviada / pendiente
+             * 2 = Aceptada
+             * 3 = En corrección
+             * 4 = Rechazada
+             */
+            $materia['id_estado'] = $pdf ? (int) $pdf->id_estado : 0;
+            $materia['comentario'] = $pdf ? $pdf->comentario : null;
+
+            $historial = $historialValidaciones->get($idEncabezado, collect());
+            $ultimoMovimiento = $historial->first();
+
+            $materia['ultimo_comentario'] = $ultimoMovimiento ? $ultimoMovimiento->comentario : null;
+            $materia['fecha_ultimo_comentario'] = $ultimoMovimiento ? $ultimoMovimiento->created_at : null;
+
+            return $materia;
+        });
+
+        return view("planeaciones.vista_docente.planear", compact(
+            "vista_docente",
+            "materias",
+            "materias_docente",
+            "id_carrera",
+            "historialValidaciones"
+        ));
     }
 
 
@@ -123,7 +201,26 @@ class VistaDocenteController extends Controller
             ->where('id_plan_encabezado', $id_encabezado)
             ->first();
 
-        $estado_pdf = $pdf ? $pdf->id_estado : null;
+        /*
+         * Estado actual de la planeación:
+         * 0 = No enviada
+         * 1 = Enviada / pendiente
+         * 2 = Aceptada
+         * 3 = En corrección
+         * 4 = Rechazada
+         */
+        $estado_pdf = $pdf ? (int) $pdf->id_estado : 0;
+
+        $puedeEnviarPlaneacion = $estado_pdf !== 2;
+        $puedeImprimirPlaneacion = $estado_pdf === 2;
+
+        $estadoPlaneacionTexto = [
+            0 => 'No enviada',
+            1 => 'Enviada / pendiente',
+            2 => 'Aceptada',
+            3 => 'En corrección',
+            4 => 'Rechazada',
+        ][$estado_pdf] ?? 'Sin estado';
 
         // Obtener vista docente
         $vista_docente = GnralMaterias::vista_docente(session('id_docente'), session('id_periodo'));
@@ -240,7 +337,11 @@ class VistaDocenteController extends Controller
             'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
             'productos_sesion', 'subtemas_sesion', 'eventos_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario', 'grupo', 'descripcion',
-            'descripciondiagnostico','estado_pdf', 'horasPorUnidad','registros', 'unidades', 'indice', 'horas_por_unidad', 'archivo','temario','id_encabezado'
+            'descripciondiagnostico','estado_pdf', 'horasPorUnidad','registros', 'unidades', 'indice', 'horas_por_unidad',
+            'archivo','temario','id_encabezado',
+            'puedeEnviarPlaneacion',
+            'puedeImprimirPlaneacion',
+            'estadoPlaneacionTexto'
         ));
     }
 

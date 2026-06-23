@@ -272,6 +272,10 @@ Route::patch('planeacion/{id_temario}/{grupo}/{id_encabezado}', [\App\Http\Contr
     Route::resource('investigacion-resultados-informe', Investigacion\InvResultadoInformeController::class);
     //Route::get('investigacion/seguimientos/resultado', 'Investigacion\InvResultadoInformeController@index')->name('investigacion.seguimientos.resultado');
     Route::get('/investigacion/seguimientos/resultado', 'InvResultadoInformeController@index')->name('investigacion.seguimientos.resultado');
+    Route::post(
+        'planeaciones/cambiar-estado/{id_plan_encabezado}',
+        [\App\Http\Controllers\Planeaciones\ReticulaController::class, 'cambiarEstadoPlaneacion']
+    )->name('planeaciones.cambiar_estado');
 });
 
 
