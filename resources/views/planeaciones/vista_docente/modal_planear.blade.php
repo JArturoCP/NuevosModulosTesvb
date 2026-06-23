@@ -1208,6 +1208,7 @@
                             @if($puedeEnviarPlaneacion)
                                 <form action="{{ route('enviarpdf', ['id_materia' => $datos_materia_docente[0]->id_temario, 'grupoID' => $datos_materia_docente[0]->grupo]) }}"
                                       method="POST"
+                                      class="js-form-enviar-planeacion"
                                       style="display: inline;">
                                     @csrf
 
@@ -1216,23 +1217,15 @@
                                            value="{{ $datos_materia_docente[0]->id_encabezado }}">
 
                                     <button type="submit"
-                                            class="btn btn-info btn-icon-split"
+                                            class="btn btn-info btn-icon-split js-cerrar-unidades-planeacion"
                                             data-toggle="tooltip"
                                             title="Enviar planeación a revisión"
                                             style="border-radius: 8px; padding: 10px 20px; font-size: 16px;">
-                                        <i class="fas fa-paper-plane"></i>
+                                        <span class="icon text-white-50">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </span>
                                         <span class="text">
-                                            @if($estadoPdfActual === 0)
-                                                Enviar Planeación
-                                            @elseif($estadoPdfActual === 1)
-                                                Reenviar Planeación
-                                            @elseif($estadoPdfActual === 3)
-                                                Enviar Corrección
-                                            @elseif($estadoPdfActual === 4)
-                                                Reenviar Planeación
-                                            @else
-                                                Enviar Planeación
-                                            @endif
+                                            {{ $estadoPdfActual === 0 ? 'Enviar Planeación' : 'Reenviar Planeación' }}
                                         </span>
                                     </button>
                                 </form>
@@ -1394,6 +1387,48 @@
                 }
             });
         }
+
+        function cerrarUnidadesAntesDeEnviarPlaneacion(form) {
+            const storageKey = 'planeacion_unidad_activa_{{ $id_encabezado }}';
+            const storageFechaKey = 'planeacion_unidad_activa_fecha_{{ $id_encabezado }}';
+
+            /*
+             * Al enviar o reenviar la planeación ya no queremos recordar
+             * la última unidad editada, porque al regresar a la vista se volvía a abrir.
+             */
+            sessionStorage.removeItem(storageKey);
+            sessionStorage.removeItem(storageFechaKey);
+
+            /*
+             * Quita el hash #collapseXXXX de la URL para que tampoco se restaure
+             * la unidad desde el hash al recargar.
+             */
+            if (history.replaceState) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+
+            /*
+             * Cierra solo los collapses principales de unidades.
+             * No toca los collapses internos de los modales.
+             */
+            $('#accordionExample .accordion-collapse.show').collapse('hide');
+            $('#accordionExample [data-toggle="collapse"]').attr('aria-expanded', 'false');
+
+            setTimeout(function () {
+                HTMLFormElement.prototype.submit.call(form);
+            }, 180);
+        }
+
+        $(document).on('click', '.js-cerrar-unidades-planeacion', function (event) {
+            const form = this.closest('form');
+
+            if (!form) {
+                return;
+            }
+
+            event.preventDefault();
+            cerrarUnidadesAntesDeEnviarPlaneacion(form);
+        });
 
         /*
          * Confirmación específica para liberar las fechas de evaluación y realimentación.

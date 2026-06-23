@@ -12,94 +12,19 @@
         $fechas_semestre = array();
         $fechas_no_disp = array();
 
-        /*
-         * Unidades visibles en este modal.
+                /*
+         * IDs ya planeados preparados desde PlaneacionController@editPlanea.
+         * Se leen de sesión para evitar consultas directas desde el Blade.
          */
-        $idsUnidadesModal = collect($temas ?? [])
-            ->map(function ($tema) {
-                return isset($tema[0]->id_unidad) ? (int) $tema[0]->id_unidad : null;
-            })
-            ->filter()
-            ->unique()
-            ->values();
+        $idsSubtemasYaPlaneados = session()->get('idsSubtemasYaPlaneados', []);
+        $idsEventosYaPlaneados = session()->get('idsEventosYaPlaneados', []);
+        $idsEstrategiasYaPlaneadas = session()->get('idsEstrategiasYaPlaneadas', []);
+        $idsProductosYaPlaneados = session()->get('idsProductosYaPlaneados', []);
 
-        /*
-         * Subtemas ya planeados directamente desde la base de datos.
-         * Esto asegura que temas como 1.1 y 1.2 se sombreen aunque $subte->select no venga activo.
-         */
-        $idsSubtemasYaPlaneados = [];
-
-        if ($idsUnidadesModal->isNotEmpty()) {
-            $idsSubtemasYaPlaneados = \Illuminate\Support\Facades\DB::table('plan_sub_sesion as pss')
-                ->join('plan_secuencia_didacticas as psd', 'pss.id_secuencia', '=', 'psd.id_secuencia')
-                ->where('psd.id_encabezado', $id_encabezado)
-                ->whereIn('psd.id_unidad', $idsUnidadesModal)
-                ->pluck('pss.id_subtema')
-                ->map(function ($id) {
-                    return (int) $id;
-                })
-                ->unique()
-                ->values()
-                ->toArray();
-        }
-
-        /*
-         * Eventos ya planeados directamente desde la base de datos.
-         */
-        $idsEventosYaPlaneados = [];
-
-        if ($idsUnidadesModal->isNotEmpty()) {
-            $idsEventosYaPlaneados = \Illuminate\Support\Facades\DB::table('plan_eventos_sesion as pes')
-                ->join('plan_secuencia_didacticas as psd', 'pes.id_secuencia', '=', 'psd.id_secuencia')
-                ->where('psd.id_encabezado', $id_encabezado)
-                ->whereIn('psd.id_unidad', $idsUnidadesModal)
-                ->pluck('pes.id_evento')
-                ->map(function ($id) {
-                    return (int) $id;
-                })
-                ->unique()
-                ->values()
-                ->toArray();
-        }
-
-        /*
-         * Estrategias ya planeadas directamente desde la base de datos.
-         */
-        $idsEstrategiasYaPlaneadas = [];
-
-        if ($idsUnidadesModal->isNotEmpty()) {
-            $idsEstrategiasYaPlaneadas = \Illuminate\Support\Facades\DB::table('plan_estra_sesion as pes')
-                ->join('plan_secuencia_didacticas as psd', 'pes.id_secuencia', '=', 'psd.id_secuencia')
-                ->where('psd.id_encabezado', $id_encabezado)
-                ->whereIn('psd.id_unidad', $idsUnidadesModal)
-                ->pluck('pes.id_estrategia')
-                ->map(function ($id) {
-                    return (int) $id;
-                })
-                ->unique()
-                ->values()
-                ->toArray();
-        }
-
-        /*
-         * Productos ya planeados directamente desde la base de datos.
-         */
-        $idsProductosYaPlaneados = [];
-
-        if ($idsUnidadesModal->isNotEmpty()) {
-            $idsProductosYaPlaneados = \Illuminate\Support\Facades\DB::table('plan_prod_sesion as pps')
-                ->join('plan_secuencia_didacticas as psd', 'pps.id_secuencia', '=', 'psd.id_secuencia')
-                ->where('psd.id_encabezado', $id_encabezado)
-                ->whereIn('psd.id_unidad', $idsUnidadesModal)
-                ->pluck('pps.id_productos')
-                ->map(function ($id) {
-                    return (int) $id;
-                })
-                ->unique()
-                ->values()
-                ->toArray();
-        }
-
+        $idsSubtemasYaPlaneados = is_array($idsSubtemasYaPlaneados) ? $idsSubtemasYaPlaneados : [];
+        $idsEventosYaPlaneados = is_array($idsEventosYaPlaneados) ? $idsEventosYaPlaneados : [];
+        $idsEstrategiasYaPlaneadas = is_array($idsEstrategiasYaPlaneadas) ? $idsEstrategiasYaPlaneadas : [];
+        $idsProductosYaPlaneados = is_array($idsProductosYaPlaneados) ? $idsProductosYaPlaneados : [];
         foreach ($fechas_no_laborales as $key => $value) {
             array_push($fechas_semestre, $value);
         }
@@ -149,6 +74,11 @@
 
         .checklist-row {
             transition: background-color 0.2s ease;
+            cursor: pointer;
+        }
+
+        .checklist-row input[type="checkbox"] {
+            cursor: pointer;
         }
 
         .checklist-row-used td {
@@ -214,8 +144,12 @@
     <div class="modal fade bd-example-modal-lg" id="unidad_subtema" tabindex="-1" role="dialog"
          aria-labelledby="myLargeModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-xl">
-            <form method="POST" action="{{ route('planeacion.store')}}" role="form" enctype="multipart/form-data">
-                @csrf
+            <form id="formAgregarSesion"
+                  method="POST"
+                  action="{{ route('planeacion.store')}}"
+                  role="form"
+                  enctype="multipart/form-data">
+                            @csrf
 
                 <div class="modal-content">
                     <div class="modal-header">
@@ -293,7 +227,7 @@
                                                                     @php
                                                                         $subtemaYaUsado =
                                                                             (isset($subte->select) && $subte->select)
-                                                                            || in_array((int) $subte->id_subtema, $idsSubtemasYaPlaneados, true);
+                                                                            || isset($idsSubtemasYaPlaneados[(int) $subte->id_subtema]);
 
                                                                         $estiloSubtemaYaUsado = $subtemaYaUsado
                                                                             ? 'background-color:#eeeeee !important;'
@@ -340,7 +274,7 @@
                                                                     @php
                                                                         $eventoYaUsado =
                                                                             (isset($evento->select) && $evento->select)
-                                                                            || in_array((int) $evento->id_evento, $idsEventosYaPlaneados, true);
+                                                                            || isset($idsEventosYaPlaneados[(int) $evento->id_evento]);
 
                                                                         $estiloEventoYaUsado = $eventoYaUsado
                                                                             ? 'background-color:#eeeeee !important;'
@@ -422,7 +356,7 @@
                                                                 @php
                                                                     $estrategiaYaUsada =
                                                                         (isset($estrategia->select) && $estrategia->select)
-                                                                        || in_array((int) $estrategia->id_estrategia, $idsEstrategiasYaPlaneadas, true);
+                                                                        || isset($idsEstrategiasYaPlaneadas[(int) $estrategia->id_estrategia]);
 
                                                                     $estiloEstrategiaYaUsada = $estrategiaYaUsada
                                                                         ? 'background-color:#eeeeee !important;'
@@ -521,8 +455,7 @@
                                                                 @php
                                                                     $productoYaUsado =
                                                                         (isset($producto->select) && $producto->select)
-                                                                        || in_array((int) $producto->id_factor, $idsProductosYaPlaneados, true);
-
+                                                                        || isset($idsProductosYaPlaneados[(int) $producto->id_factor]);
                                                                     $estiloProductoYaUsado = $productoYaUsado
                                                                         ? 'background-color:#eeeeee !important;'
                                                                         : '';
@@ -598,88 +531,155 @@
 
     @push("scripts")
         <script type="text/javascript">
-            $(document).ready(function () {
-                $("#unidad_subtema").modal();
-                $('[data-toggle="tooltip"]').tooltip();
-
-                actualizarChecklistSeleccionado();
-            });
-
-            function actualizarChecklistSeleccionado() {
-                $('#unidad_subtema .js-checklist-input').each(function () {
-                    const input = $(this);
-                    const row = input.closest('tr.checklist-row');
+            (function () {
+                function actualizarFila(input) {
+                    const inputJq = $(input);
+                    const row = inputJq.closest('tr.checklist-row');
 
                     if (row.length) {
-                        if (input.is(':checked')) {
+                        if (inputJq.is(':checked')) {
                             row.addClass('checklist-row-selected');
                         } else {
                             row.removeClass('checklist-row-selected');
                         }
                     }
+                }
+
+                function actualizarSeccionesPadre(input) {
+                    $(input).parents('.checklist-section').each(function () {
+                        const section = $(this);
+                        const tieneSeleccion = section.find('.js-checklist-input:checked').length > 0;
+
+                        if (tieneSeleccion) {
+                            section.addClass('checklist-section-selected');
+                        } else {
+                            section.removeClass('checklist-section-selected');
+                        }
+                    });
+                }
+
+                function actualizarChecklistInicial() {
+                    const modal = $('#unidad_subtema');
+
+                    modal.find('.js-checklist-input:checked').each(function () {
+                        actualizarFila(this);
+                    });
+
+                    modal.find('.checklist-section').has('.js-checklist-input:checked')
+                        .addClass('checklist-section-selected');
+                }
+
+                $(document).ready(function () {
+                    $('#unidad_subtema').modal('show');
+                    $('#unidad_subtema [data-toggle="tooltip"]').tooltip();
+                    actualizarChecklistInicial();
+                });
+                $(document).on('click', '#unidad_subtema tr.checklist-row', function (event) {
+                    /*
+                     * Permite seleccionar la fila completa sin alterar la lógica del checkbox.
+                     * Si el usuario da clic directamente en el checkbox o en el label,
+                     * se deja que el comportamiento normal del navegador actúe.
+                     */
+                    if ($(event.target).is('input, label, button, a, select, textarea')) {
+                        return;
+                    }
+
+                    const checkbox = $(this).find('.js-checklist-input').first();
+
+                    if (!checkbox.length || checkbox.prop('disabled')) {
+                        return;
+                    }
+
+                    checkbox.prop('checked', !checkbox.prop('checked')).trigger('change');
+                });
+                $(document).on('change', '#unidad_subtema .js-checklist-input', function () {
+                    actualizarFila(this);
+                    actualizarSeccionesPadre(this);
                 });
 
-                $('#unidad_subtema .checklist-section').each(function () {
-                    const section = $(this);
-                    const tieneSeleccion = section.find('.js-checklist-input:checked').length > 0;
+                window.searchFactor = function () {
+                    const input = document.getElementById('factorSearch');
 
-                    if (tieneSeleccion) {
-                        section.addClass('checklist-section-selected');
-                    } else {
-                        section.removeClass('checklist-section-selected');
+                    if (!input) {
+                        return;
+                    }
+
+                    const q = input.value.toLowerCase().trim();
+                    const rows = document.querySelectorAll('#factorTable tr');
+
+                    rows.forEach(row => {
+                        const factor = row.querySelector('.factor');
+
+                        if (factor) {
+                            const text = factor.textContent.toLowerCase();
+                            row.style.display = text.includes(q) ? '' : 'none';
+                        }
+                    });
+                };
+
+                window.searchEstrategia = function () {
+                    const input = document.getElementById('estrategiaSearch');
+
+                    if (!input) {
+                        return;
+                    }
+
+                    const q = input.value.toLowerCase().trim();
+                    const rows = document.querySelectorAll('#estrategiasTable tr');
+
+                    rows.forEach(row => {
+                        const cell = row.querySelector('.estrategia');
+
+                        if (cell) {
+                            const text = cell.textContent.toLowerCase();
+                            row.style.display = text.includes(q) ? '' : 'none';
+                        }
+                    });
+                };
+                $(document).on('submit', '#formAgregarSesion', function (event) {
+                    const estrategiasSeleccionadas = $(this).find('input[name="estrategiaSelected[]"]:checked').length;
+                    const productosSeleccionados = $(this).find('input[name="productoSelected[]"]:checked').length;
+
+                    let advertencias = [];
+
+                    if (estrategiasSeleccionadas === 0) {
+                        advertencias.push('la estrategia');
+                    }
+
+                    if (productosSeleccionados === 0) {
+                        advertencias.push('el producto');
+                    }
+
+                    if (advertencias.length > 0) {
+                        const mensaje = 'Está dejando vacío ' + advertencias.join(' y ') +
+                            '.\n\nLa sesión sí se guardará, pero quedará incompleta en ese apartado.\n\n¿Desea continuar?';
+
+                        if (!confirm(mensaje)) {
+                            event.preventDefault();
+                            return false;
+                        }
                     }
                 });
-            }
+                window.searchUnidad = function () {
+                    const input = document.getElementById('unidadSearch');
 
-            $(document).on('change', '#unidad_subtema .js-checklist-input', function () {
-                actualizarChecklistSeleccionado();
-            });
-
-            $(document).on('shown.bs.modal', '#unidad_subtema', function () {
-                actualizarChecklistSeleccionado();
-            });
-
-            function searchFactor() {
-                let input = document.getElementById('factorSearch').value.toLowerCase();
-                let rows = document.querySelectorAll('#factorTable tr');
-
-                rows.forEach(row => {
-                    let factor = row.querySelector('.factor');
-
-                    if (factor) {
-                        let text = factor.textContent.toLowerCase();
-                        row.style.display = text.includes(input) ? '' : 'none';
+                    if (!input) {
+                        return;
                     }
-                });
-            }
 
-            function searchEstrategia() {
-                let input = document.getElementById('estrategiaSearch').value.toLowerCase();
-                let rows = document.querySelectorAll('#estrategiasTable tr');
+                    const q = input.value.toLowerCase().trim();
+                    const rows = document.querySelectorAll('#collapseUnidad tbody tr');
 
-                rows.forEach(row => {
-                    let cell = row.querySelector('.estrategia');
+                    rows.forEach(row => {
+                        const cell = row.querySelector('.unidad');
 
-                    if (cell) {
-                        let text = cell.textContent.toLowerCase();
-                        row.style.display = text.includes(input) ? '' : 'none';
-                    }
-                });
-            }
-
-            function searchUnidad() {
-                const q = document.getElementById('unidadSearch').value.toLowerCase().trim();
-                const rows = document.querySelectorAll('#collapseUnidad tbody tr');
-
-                rows.forEach(row => {
-                    const cell = row.querySelector('.unidad');
-
-                    if (cell) {
-                        const text = cell.textContent.toLowerCase();
-                        row.style.display = text.includes(q) ? '' : 'none';
-                    }
-                });
-            }
+                        if (cell) {
+                            const text = cell.textContent.toLowerCase();
+                            row.style.display = text.includes(q) ? '' : 'none';
+                        }
+                    });
+                };
+            })();
         </script>
     @endpush
 @endif
