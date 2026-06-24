@@ -192,6 +192,9 @@ class VistaDocenteController extends Controller
             'grupo' => $grupo,
             'id_personal' => session('id_docente')
         ]);
+        if($id_encabezado==0)
+            $id_encabezado=$planEncabezado->id_encabezado;
+
        // dd($planEncabezado);
 
         $grupoE = $planEncabezado->grupo;
