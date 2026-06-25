@@ -61,6 +61,19 @@ class PlanDiasVacacionesController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'f_inicio' => 'required|date',
+            'f_final' => 'required|date|after:f_inicio',
+            'id_periodo' => 'required|exists:gnral_periodos,id_periodo',
+        ], [
+            'f_inicio.required' => 'Debe seleccionar la fecha de inicio de vacaciones.',
+            'f_inicio.date' => 'La fecha de inicio no es válida.',
+            'f_final.required' => 'Debe seleccionar la fecha de fin de vacaciones.',
+            'f_final.date' => 'La fecha de fin no es válida.',
+            'f_final.after' => 'La fecha de fin debe ser mayor que la fecha de inicio.',
+            'id_periodo.required' => 'Debe seleccionar un periodo.',
+            'id_periodo.exists' => 'El periodo seleccionado no es válido.',
+        ]);
         $planDiasVacaciones = PlanDiasVacaciones::create($request->all());
         return redirect()->route('dias_vacaciones.index')->with('success', 'Creado exitosamente.');
     }
@@ -102,6 +115,19 @@ class PlanDiasVacacionesController extends Controller
      */
     public function update(Request $request, $id_vacaciones)
     {
+        $request->validate([
+            'fecha_inicio' => 'required|date',
+            'fecha_final' => 'required|date|after:fecha_inicio',
+            'id_periodo' => 'required|exists:gnral_periodos,id_periodo',
+        ], [
+            'fecha_inicio.required' => 'Debe seleccionar la fecha de inicio de vacaciones.',
+            'fecha_inicio.date' => 'La fecha de inicio no es válida.',
+            'fecha_final.required' => 'Debe seleccionar la fecha de fin de vacaciones.',
+            'fecha_final.date' => 'La fecha de fin no es válida.',
+            'fecha_final.after' => 'La fecha de fin debe ser mayor que la fecha de inicio.',
+            'id_periodo.required' => 'Debe seleccionar un periodo.',
+            'id_periodo.exists' => 'El periodo seleccionado no es válido.',
+        ]);
         $request->validate([
             'fecha_inicio' => 'required|date',
             'fecha_final' => 'required|date',
