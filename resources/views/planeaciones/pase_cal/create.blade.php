@@ -88,7 +88,7 @@
         const selectId = '#periodo_select_cal';
 
         $('#f_inicio_cal').datepicker({
-            format: 'dd/mm/yyyy',
+            format: 'yyyy-mm-dd',
             autoclose: true,
             todayHighlight: true
         }).on('changeDate', function () {
@@ -99,7 +99,7 @@
         });
 
         $('#f_final_cal').datepicker({
-            format: 'dd/mm/yyyy',
+            format: 'yyyy-mm-dd',
             autoclose: true,
             todayHighlight: true,
             startView: 1,
@@ -145,24 +145,53 @@
                 return null;
             }
 
-            /*
-             * El datepicker usa dd/mm/yyyy.
-             */
-            const partes = fecha.split('/');
+            fecha = fecha.toString().trim();
 
-            if (partes.length !== 3) {
-                return null;
+            let dia;
+            let mes;
+            let anio;
+
+            /*
+             * Formato yyyy-mm-dd o yyyy/mm/dd
+             * Ejemplo: 2026-12-11
+             */
+            if (/^\d{4}[-\/]\d{2}[-\/]\d{2}$/.test(fecha)) {
+                const partes = fecha.replace(/\//g, '-').split('-');
+
+                anio = parseInt(partes[0], 10);
+                mes = parseInt(partes[1], 10) - 1;
+                dia = parseInt(partes[2], 10);
             }
 
-            const dia = parseInt(partes[0], 10);
-            const mes = parseInt(partes[1], 10) - 1;
-            const anio = parseInt(partes[2], 10);
+            /*
+             * Formato dd/mm/yyyy o dd-mm-yyyy
+             * Ejemplo: 11/12/2026
+             */
+            else if (/^\d{2}[-\/]\d{2}[-\/]\d{4}$/.test(fecha)) {
+                const partes = fecha.replace(/-/g, '/').split('/');
+
+                dia = parseInt(partes[0], 10);
+                mes = parseInt(partes[1], 10) - 1;
+                anio = parseInt(partes[2], 10);
+            } else {
+                return null;
+            }
 
             if (isNaN(dia) || isNaN(mes) || isNaN(anio)) {
                 return null;
             }
 
-            return new Date(anio, mes, dia);
+            const fechaConstruida = new Date(anio, mes, dia);
+
+            if (
+                fechaConstruida.getFullYear() !== anio ||
+                fechaConstruida.getMonth() !== mes ||
+                fechaConstruida.getDate() !== dia
+            ) {
+                return null;
+            }
+
+            return fechaConstruida;
         }
 
         function filtrarPeriodosCincoCalificacion() {

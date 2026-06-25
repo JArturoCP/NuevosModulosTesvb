@@ -19,8 +19,7 @@ class PlanPaseCalController extends Controller
     {
         $paseCal = Plan_Pase_Cal::all();
 
-        $periodos = GnralPeriodo::orderBy('fecha_inicio', 'asc')
-            ->get();
+        $periodos = GnralPeriodo::orderBy('fecha_inicio', 'asc')->get();
 
         return view('pase_cal.index', compact('paseCal', 'periodos'));
     }
@@ -34,8 +33,7 @@ class PlanPaseCalController extends Controller
     {
         $paseCal = new Plan_Pase_Cal();
 
-        $periodos = GnralPeriodo::orderBy('fecha_inicio', 'asc')
-            ->get();
+        $periodos = GnralPeriodo::orderBy('fecha_inicio', 'asc')->get();
 
         return view('pase_cal.create', compact('paseCal', 'periodos'));
     }
@@ -48,28 +46,41 @@ class PlanPaseCalController extends Controller
      */
     public function store(Request $request)
     {
-        /*
-         * La vista de "Agregar fechas de calificaciones" envía las fechas
-         * en formato dd/mm/yyyy, por eso se valida con date_format:d/m/Y
-         * y se convierte a Y-m-d antes de guardar.
-         */
         $request->validate([
-            'f_inicio' => 'required|date_format:d/m/Y',
-            'f_final' => 'required|date_format:d/m/Y|after:f_inicio',
+            'f_inicio' => 'required',
+            'f_final' => 'required',
             'id_periodo' => 'required|exists:gnral_periodos,id_periodo',
         ], [
             'f_inicio.required' => 'Debe seleccionar la fecha de inicio de pase de calificación.',
-            'f_inicio.date_format' => 'La fecha de inicio no tiene un formato válido.',
             'f_final.required' => 'Debe seleccionar la fecha de fin de pase de calificación.',
-            'f_final.date_format' => 'La fecha de fin no tiene un formato válido.',
-            'f_final.after' => 'La fecha de fin debe ser mayor que la fecha de inicio.',
             'id_periodo.required' => 'Debe seleccionar un periodo.',
             'id_periodo.exists' => 'El periodo seleccionado no es válido.',
         ]);
 
+        $fechaInicio = $this->normalizarFecha($request->f_inicio);
+        $fechaFinal = $this->normalizarFecha($request->f_final);
+
+        if (!$fechaInicio) {
+            return redirect()->back()
+                ->withErrors(['f_inicio' => 'La fecha de inicio no tiene un formato válido.'])
+                ->withInput();
+        }
+
+        if (!$fechaFinal) {
+            return redirect()->back()
+                ->withErrors(['f_final' => 'La fecha de fin no tiene un formato válido.'])
+                ->withInput();
+        }
+
+        if (Carbon::parse($fechaFinal)->lte(Carbon::parse($fechaInicio))) {
+            return redirect()->back()
+                ->withErrors(['f_final' => 'La fecha de fin debe ser mayor que la fecha de inicio.'])
+                ->withInput();
+        }
+
         Plan_Pase_Cal::create([
-            'f_inicio' => Carbon::createFromFormat('d/m/Y', $request->f_inicio)->format('Y-m-d'),
-            'f_final' => Carbon::createFromFormat('d/m/Y', $request->f_final)->format('Y-m-d'),
+            'f_inicio' => $fechaInicio,
+            'f_final' => $fechaFinal,
             'id_periodo' => $request->id_periodo,
         ]);
 
@@ -91,15 +102,14 @@ class PlanPaseCalController extends Controller
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  \App\Models\Planeaciones\Plan_Pase_Cal  $plan_Pase_Cal
+     * @param  int  $id_pase
      * @return \Illuminate\Http\Response
      */
     public function edit($id_pase)
     {
         $plan_Pase_Cal = Plan_Pase_Cal::findOrFail($id_pase);
 
-        $periodos = GnralPeriodo::orderBy('fecha_inicio', 'asc')
-            ->get();
+        $periodos = GnralPeriodo::orderBy('fecha_inicio', 'asc')->get();
 
         return view('pase_cal.edit', compact('plan_Pase_Cal', 'periodos'));
     }
@@ -108,33 +118,46 @@ class PlanPaseCalController extends Controller
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Planeaciones\Plan_Pase_Cal  $plan_Pase_Cal
+     * @param  int  $id_pase
      * @return \Illuminate\Http\Response
      */
     public function update(Request $request, $id_pase)
     {
-        /*
-         * En edición normalmente los inputs type="date" envían Y-m-d.
-         * Por eso aquí se valida como date.
-         */
         $request->validate([
-            'fecha_inicio' => 'required|date',
-            'fecha_final' => 'required|date|after:fecha_inicio',
+            'fecha_inicio' => 'required',
+            'fecha_final' => 'required',
             'id_periodo' => 'required|exists:gnral_periodos,id_periodo',
         ], [
             'fecha_inicio.required' => 'Debe seleccionar la fecha de inicio de pase de calificación.',
-            'fecha_inicio.date' => 'La fecha de inicio no es válida.',
             'fecha_final.required' => 'Debe seleccionar la fecha de fin de pase de calificación.',
-            'fecha_final.date' => 'La fecha de fin no es válida.',
-            'fecha_final.after' => 'La fecha de fin debe ser mayor que la fecha de inicio.',
             'id_periodo.required' => 'Debe seleccionar un periodo.',
             'id_periodo.exists' => 'El periodo seleccionado no es válido.',
         ]);
 
-        $plan_Pase_Cal = Plan_Pase_Cal::findOrFail($id_pase);
+        $fechaInicio = $this->normalizarFecha($request->fecha_inicio);
+        $fechaFinal = $this->normalizarFecha($request->fecha_final);
 
-        $plan_Pase_Cal->f_inicio = $request->fecha_inicio;
-        $plan_Pase_Cal->f_final = $request->fecha_final;
+        if (!$fechaInicio) {
+            return redirect()->back()
+                ->withErrors(['fecha_inicio' => 'La fecha de inicio no tiene un formato válido.'])
+                ->withInput();
+        }
+
+        if (!$fechaFinal) {
+            return redirect()->back()
+                ->withErrors(['fecha_final' => 'La fecha de fin no tiene un formato válido.'])
+                ->withInput();
+        }
+
+        if (Carbon::parse($fechaFinal)->lte(Carbon::parse($fechaInicio))) {
+            return redirect()->back()
+                ->withErrors(['fecha_final' => 'La fecha de fin debe ser mayor que la fecha de inicio.'])
+                ->withInput();
+        }
+
+        $plan_Pase_Cal = Plan_Pase_Cal::findOrFail($id_pase);
+        $plan_Pase_Cal->f_inicio = $fechaInicio;
+        $plan_Pase_Cal->f_final = $fechaFinal;
         $plan_Pase_Cal->id_periodo = $request->id_periodo;
         $plan_Pase_Cal->save();
 
@@ -145,7 +168,7 @@ class PlanPaseCalController extends Controller
     /**
      * Remove the specified resource from storage.
      *
-     * @param  \App\Models\Planeaciones\Plan_Pase_Cal  $plan_Pase_Cal
+     * @param  int  $id_pase
      * @return \Illuminate\Http\Response
      */
     public function destroy($id_pase)
@@ -155,5 +178,57 @@ class PlanPaseCalController extends Controller
 
         return redirect()->route('dias_vacaciones.index')
             ->with('successCalificacion', 'Eliminado Correctamente');
+    }
+
+    /**
+     * Normaliza fechas recibidas desde los formularios.
+     *
+     * Soporta:
+     * - YYYY-MM-DD
+     * - YYYY/MM/DD
+     * - DD/MM/YYYY
+     * - DD-MM-YYYY
+     *
+     * Siempre regresa YYYY-MM-DD para guardar en MySQL.
+     *
+     * @param  string|null  $fecha
+     * @return string|null
+     */
+    private function normalizarFecha($fecha)
+    {
+        if (!$fecha) {
+            return null;
+        }
+
+        $fecha = trim((string) $fecha);
+
+        if ($fecha === '') {
+            return null;
+        }
+
+        $formatos = [
+            'Y-m-d',
+            'Y/m/d',
+            'd/m/Y',
+            'd-m-Y',
+        ];
+
+        foreach ($formatos as $formato) {
+            try {
+                $carbon = Carbon::createFromFormat('!' . $formato, $fecha);
+
+                if ($carbon && $carbon->format($formato) === $fecha) {
+                    return $carbon->format('Y-m-d');
+                }
+            } catch (\Exception $e) {
+                //
+            }
+        }
+
+        try {
+            return Carbon::parse($fecha)->format('Y-m-d');
+        } catch (\Exception $e) {
+            return null;
+        }
     }
 }
