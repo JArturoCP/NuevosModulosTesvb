@@ -2,29 +2,61 @@
     @php
         $id_unidad = session()->get("id_unidad");
         $grupo = session()->get("grupo");
-        $fechas_dispo = session()->get("fechas_disp");
-        $fechas_no = session()->get("fechas_no_disp");
-        $fecha_evaluacion_no_disp = session()->get("fecha_evaluacion_no_disp");
+        $fechas_dispo = session()->get("fechas_disp", []);
+        $fechas_no = session()->get("fechas_no_disp", []);
+        $fecha_evaluacion_no_disp = session()->get("fecha_evaluacion_no_disp", []);
         $unidad = session()->get("unidad");
         $fechas_semestre = [];
         $fechas_no_disp = [];
-        $unidad_anterior = session()->get("unidad_anterior");
+        $unidad_anterior = session()->get("unidad_anterior", []);
 
+        if (!$unidad && $id_unidad) {
+            $unidad = \App\Models\Planeaciones\PlanUnidade::find($id_unidad);
+        }
 
+        if (!$unidad) {
+            $unidad = (object) [
+                'numero' => '',
+                'nombre' => 'Unidad no disponible',
+            ];
+        }
+
+        if (!is_iterable($fechas_dispo)) {
+            $fechas_dispo = [];
+        }
+
+        if (!is_iterable($fechas_no)) {
+            $fechas_no = [];
+        }
+
+        if (!is_iterable($fecha_evaluacion_no_disp)) {
+            $fecha_evaluacion_no_disp = [];
+        }
 
         foreach ($fechas_dispo as $value) {
             $fechas_semestre[] = $value;
         }
 
         foreach ($fechas_no as $fechas_de_ses) {
+            if (!is_iterable($fechas_de_ses)) {
+                continue;
+            }
+
             foreach ($fechas_de_ses as $value) {
-                $fechas_no_disp[] = $value->fecha_sesion;
+                if (isset($value->fecha_sesion)) {
+                    $fechas_no_disp[] = $value->fecha_sesion;
+                }
             }
         }
 
         foreach ($fecha_evaluacion_no_disp as $f) {
+            if (isset($f->fecha_evaluacion)) {
                 $fechas_no_disp[] = $f->fecha_evaluacion;
+            }
+
+            if (isset($f->fecha_revision)) {
                 $fechas_no_disp[] = $f->fecha_revision;
+            }
         }
 
         $fechas_evaluacion = array_diff($fechas_semestre, $fechas_no_disp);
@@ -36,6 +68,17 @@
                 @csrf
                 <div class="modal-content">
                     <div class="modal-body">
+                        @php
+                            $erroresControlAdmin = $errors->getBag('control_admin');
+                        @endphp
+
+                        @if(session('error_control_admin') || $erroresControlAdmin->any())
+                            <div class="alert alert-warning" style="font-size: 15px; line-height: 1.5; margin-bottom: 15px;">
+                                <strong>No hay fecha disponible para compartir.</strong><br>
+                                {{ session('mensaje_control_admin') ?: 'Para usar esta opción, primero registre la evaluación en la unidad posterior; después regrese a esta unidad y utilice el botón Compartir fecha con otra unidad.' }}
+                            </div>
+                        @endif
+
                         <input type="hidden" name="id_unidad" value="{{ $id_unidad }}">
                         <input type="hidden" name="grupo" value="{{ $grupo }}">
                         <input type="hidden" name="id_encabezado" value="{{ $planEncabezado[0]->id_encabezado }}">
@@ -84,7 +127,7 @@
                                 </td>
                                 @if($unidad->numero )
                                     <td>
-                                        <button id="btnfechasanteriores" type="button" class="btn btn-secondary" onclick="llenarFechasAnteriores()">Compartir fecha con otra unidad</button>
+                                        <button id="btnfechasanteriores" type="button" class="btn btn-secondary" onclick="llenarFechasAnterioresControlAdmin('FechaEva')">Compartir fecha con otra unidad</button>
                                     </td>
                                 @endif
                             </tr>
@@ -130,56 +173,89 @@
 
     }
 
-    @if(isset($unidad_anterior))
+    function obtenerFechaCompartidaControlAdmin() {
+        return @json($unidad_anterior ?? []);
+    }
 
-    function llenarFechasAnteriores() {
-        const fechasUnidadPasada = @json($unidad_anterior);
-        console.log(fechasUnidadPasada);
-        const nuevaOpcion = document.createElement("option");
-        const nuevaOpcion2 = document.createElement("option");
-        const nuevaOpcion3 = document.createElement("option");
+    function fechasCompartidasValidasControlAdmin(fechasUnidadPosterior) {
+        return fechasUnidadPosterior
+            && fechasUnidadPosterior.fecha_evaluacion
+            && fechasUnidadPosterior.fecha_revision
+            && fechasUnidadPosterior.fecha_entrega;
+    }
 
-        //fecha_eva
-        nuevaOpcion.value = fechasUnidadPasada.fecha_evaluacion; // Establecer el valor
-        nuevaOpcion.textContent = fechasUnidadPasada.fecha_evaluacion; // Establecer el texto visible
-        const select = document.getElementById('fechaEva');
-        select.appendChild(nuevaOpcion);
-        select.value = nuevaOpcion.value;
+    function llenarFechasAnterioresControlAdmin(modalId) {
+        const fechasUnidadPosterior = obtenerFechaCompartidaControlAdmin();
+
+        if (!fechasCompartidasValidasControlAdmin(fechasUnidadPosterior)) {
+            alert('No hay una fecha disponible para compartir con otra unidad. Para usar esta opción, primero registre la evaluación en la unidad posterior; después regrese a esta unidad y utilice el botón Compartir fecha con otra unidad.');
+            return;
+        }
+
+        const modal = document.getElementById(modalId) || document;
+        const select = modal.querySelector('#fechaEva');
+        const select2 = modal.querySelector('#fechaRev');
+        const select3 = modal.querySelector('#fechaEnt');
+        const boton = modal.querySelector('#btnfechasanteriores');
+
+        if (!select || !select2 || !select3 || !boton) {
+            alert('No fue posible cargar las fechas compartidas. Cierre el modal e intente nuevamente.');
+            return;
+        }
+
+        agregarOpcionCompartidaControlAdmin(select, fechasUnidadPosterior.fecha_evaluacion);
+        agregarOpcionCompartidaControlAdmin(select2, fechasUnidadPosterior.fecha_revision);
+        agregarOpcionCompartidaControlAdmin(select3, fechasUnidadPosterior.fecha_entrega);
+
         select.parentElement.style.pointerEvents = 'none';
-
-        //fecha_rev
-        nuevaOpcion2.value = fechasUnidadPasada.fecha_revision; // Establecer el valor
-        nuevaOpcion2.textContent = fechasUnidadPasada.fecha_revision; // Establecer el texto visible
-        const select2 = document.getElementById('fechaRev');
-        select2.appendChild(nuevaOpcion2);
-        select2.value = nuevaOpcion2.value;
-
-        //fecha_entrega
-        nuevaOpcion3.value = fechasUnidadPasada.fecha_entrega; // Establecer el valor
-        nuevaOpcion3.textContent = fechasUnidadPasada.fecha_entrega; // Establecer el texto visible
-        const select3 = document.getElementById('fechaEnt');
-        select3.appendChild(nuevaOpcion3);
-        select3.value = nuevaOpcion3.value;
-
-        const boton = document.getElementById('btnfechasanteriores');
         boton.innerHTML = 'Cancelar';
-        boton.setAttribute('onclick', 'cancelarFechas()');
+        boton.setAttribute('onclick', "cancelarFechasControlAdmin('" + modalId + "')");
     }
 
-    function cancelarFechas() {
-        const select = document.getElementById('fechaEva');
-        const select2 = document.getElementById('fechaRev');
-        const select3 = document.getElementById('fechaEnt');
-        select.removeChild(select.lastChild);
-        select2.removeChild(select2.lastChild);
-        select3.removeChild(select3.lastChild);
-        select.parentElement.style = '';
-        const boton = document.getElementById('btnfechasanteriores');
-        boton.innerHTML = 'Compartir fecha con otra unidad';
-        boton.setAttribute('onclick', 'llenarFechasAnteriores()');
+    function agregarOpcionCompartidaControlAdmin(select, fecha) {
+        let opcion = Array.from(select.options).find(function (item) {
+            return item.value === fecha;
+        });
+
+        if (!opcion) {
+            opcion = document.createElement('option');
+            opcion.value = fecha;
+            opcion.textContent = fecha;
+            opcion.setAttribute('data-compartida', '1');
+            select.appendChild(opcion);
+        }
+
+        select.value = fecha;
     }
 
-    @endif
+    function cancelarFechasControlAdmin(modalId) {
+        const modal = document.getElementById(modalId) || document;
+        const select = modal.querySelector('#fechaEva');
+        const select2 = modal.querySelector('#fechaRev');
+        const select3 = modal.querySelector('#fechaEnt');
+        const boton = modal.querySelector('#btnfechasanteriores');
+
+        [select, select2, select3].forEach(function (elemento) {
+            if (!elemento) {
+                return;
+            }
+
+            Array.from(elemento.querySelectorAll('option[data-compartida="1"]')).forEach(function (opcion) {
+                opcion.remove();
+            });
+
+            elemento.value = '';
+        });
+
+        if (select && select.parentElement) {
+            select.parentElement.style = '';
+        }
+
+        if (boton) {
+            boton.innerHTML = 'Compartir fecha con otra unidad';
+            boton.setAttribute('onclick', "llenarFechasAnterioresControlAdmin('" + modalId + "')");
+        }
+    }
 
     function fechasIgual() {
         const f1 = document.getElementById('fechaEva').value;

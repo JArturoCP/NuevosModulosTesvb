@@ -123,34 +123,16 @@ class PlaneacionController extends Controller
         } else {
             $fechas_sesion[] = $fechas_sesion_directas;
         }
-        $unidad_actual = $unidad->id_unidad;
-        $fechas_unidad_anterior = [];
-
-        //if ($unidad_actual && $unidad_actual > 1) {
-        $unidad_anterior = PlanUnidade::join('plan_control_admins', 'plan_unidades.id_unidad', 'plan_control_admins.id_unidad')
-            ->where('plan_unidades.id_temario', $unidad->id_temario)
-            ->where('plan_unidades.numero','>', $unidad->numero)
-            ->where('plan_control_admins.id_encabezado', $id_encabezado)
-            ->select(
-                'plan_unidades.nombre',
-                'plan_unidades.id_unidad',
-                'plan_control_admins.id_unidad as admin_id_unidad',
-                'plan_control_admins.fecha_evaluacion',
-                'plan_control_admins.fecha_revision',
-                'plan_control_admins.fecha_entrega'
-            //)->get();
-
-            )->orderBy("plan_unidades.numero","asc")->first();
-
-        //dd($unidad_anterior);
-        if ($unidad_anterior) {
-            $fechas_unidad_anterior = [
-                'fecha_evaluacion' => isset($unidad_anterior->fecha_evaluacion) ? \Carbon\Carbon::parse($unidad_anterior->fecha_evaluacion)->format('d-m-Y') : [],
-                'fecha_revision' => isset($unidad_anterior->fecha_revision) ? \Carbon\Carbon::parse($unidad_anterior->fecha_revision)->format('d-m-Y') : [],
-                'fecha_entrega' => isset($unidad_anterior->fecha_entrega) ? \Carbon\Carbon::parse($unidad_anterior->fecha_entrega)->format('d-m-Y') : [],
-            ];
-        }
-        //}
+        /*
+         * Fechas de la unidad posterior estrictamente consecutiva.
+         * Regla funcional: unidad 1 solo comparte con 2, 2 con 3, 3 con 4, etc.
+         * Nunca se permite saltar de 1 a 3, de 1 a 4, etc.
+         */
+        $fechas_unidad_anterior = $this->obtenerFechasUnidadPosteriorConsecutiva(
+            $unidad,
+            $grupo,
+            $id_encabezado
+        );
 
         return redirect()->back()->with([
             'fecha_eva' => true,
@@ -1592,6 +1574,65 @@ class PlaneacionController extends Controller
         $pdf->Output();
         exit;
     }
+
+
+
+    /**
+     * Obtiene fechas de evaluación de la unidad inmediatamente posterior.
+     *
+     * Regla obligatoria:
+     * - Unidad 1 comparte solo con unidad 2.
+     * - Unidad 2 comparte solo con unidad 3.
+     * - Unidad 3 comparte solo con unidad 4.
+     * - No se permite saltar unidades.
+     *
+     * Se usa el número de unidad, no el id_unidad, porque id_unidad puede no ser consecutivo.
+     *
+     * @param  \App\Models\Planeaciones\PlanUnidade  $unidad
+     * @param  string|int  $grupo
+     * @param  int  $idEncabezado
+     * @return array
+     */
+    private function obtenerFechasUnidadPosteriorConsecutiva($unidad, $grupo, $idEncabezado)
+    {
+        if (!$unidad || !$idEncabezado || $unidad->numero === null) {
+            return [];
+        }
+
+        $numeroUnidadPosterior = ((int) $unidad->numero) + 1;
+
+        $unidadPosterior = PlanUnidade::join('plan_control_admins', 'plan_unidades.id_unidad', '=', 'plan_control_admins.id_unidad')
+            ->where('plan_unidades.id_temario', $unidad->id_temario)
+            ->where('plan_unidades.numero', $numeroUnidadPosterior)
+            ->where('plan_control_admins.id_encabezado', $idEncabezado)
+            ->where('plan_control_admins.grupo', $grupo)
+            ->select(
+                'plan_unidades.nombre',
+                'plan_unidades.numero',
+                'plan_unidades.id_unidad',
+                'plan_control_admins.id_unidad as admin_id_unidad',
+                'plan_control_admins.fecha_evaluacion',
+                'plan_control_admins.fecha_revision',
+                'plan_control_admins.fecha_entrega'
+            )
+            ->first();
+
+        if (!$unidadPosterior) {
+            return [];
+        }
+
+        if (!$unidadPosterior->fecha_evaluacion || !$unidadPosterior->fecha_revision || !$unidadPosterior->fecha_entrega) {
+            return [];
+        }
+
+        return [
+            'numero_unidad' => $unidadPosterior->numero,
+            'fecha_evaluacion' => Carbon::parse($unidadPosterior->fecha_evaluacion)->format('d-m-Y'),
+            'fecha_revision' => Carbon::parse($unidadPosterior->fecha_revision)->format('d-m-Y'),
+            'fecha_entrega' => Carbon::parse($unidadPosterior->fecha_entrega)->format('d-m-Y'),
+        ];
+    }
+
 
 
 
