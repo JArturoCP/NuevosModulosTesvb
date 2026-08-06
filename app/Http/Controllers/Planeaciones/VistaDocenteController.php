@@ -36,11 +36,11 @@ class VistaDocenteController extends Controller
 {
     public function index(Request $request)
     {
-       // dd(session('id_periodo'));
+        // dd(session('id_periodo'));
         $vista_docente = GnralMaterias::vista_docente( session('id_docente'),session('id_periodo'));
         //dd($vista_docente);
         $materias_carrera = GnralMaterias::materias_carrera( session('id_docente'), session('id_periodo'));
-       // dd($materias_carrera);
+        // dd($materias_carrera);
         $id_temario = session('id_temario');
         $grupo = session('grupo');
         $id_periodo = session('id_periodo');
@@ -195,7 +195,7 @@ class VistaDocenteController extends Controller
         if($id_encabezado==0)
             $id_encabezado=$planEncabezado->id_encabezado;
 
-       // dd($planEncabezado);
+        // dd($planEncabezado);
 
         $grupoE = $planEncabezado->grupo;
 
@@ -289,6 +289,7 @@ class VistaDocenteController extends Controller
         $datos_materia_docente = Planeacion::datos_mat_docente($id_temario, session('id_periodo'), session('id_carrera'), session('id_docente'), $grupo);
         $fechas_para_planear = Planeacion::fechas_no_laborales(session('id_docente'), session('id_periodo'), session('id_periodo_carrera'), $grupo, $temario->id_materia);
         $sesion = Planeacion::actividades_sesion($id_temario, session('id_periodo'), session('id_carrera'), $grupo);
+        $fechasOcupadasIncompletas = Planeacion::fechasOcupadasIncompletas($id_encabezado);
         $planEncabezado = PlanEncabezado::where(['id_personal'=> session('id_docente'), 'id_periodo' => session('id_periodo'), 'id_temario' => $temario->id_temario, 'grupo'=>$grupo,'id_encabezado'=>$id_encabezado])->get();
         $contenido = Planeacion::contenidoTabla($id_temario, $grupo);
 
@@ -310,9 +311,9 @@ class VistaDocenteController extends Controller
 
         // Formato de fechas de evaluación
         foreach ($fecha_eva as $key => $f) {
-                $f['fecha_evaluacion'] = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
-                $f['fecha_revision'] = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
-                $f['fecha_entrega'] = Carbon::createFromFormat('Y-m-d', $f->fecha_entrega)->format('d-m-Y');
+            $f['fecha_evaluacion'] = Carbon::createFromFormat('Y-m-d', $f->fecha_evaluacion)->format('d-m-Y');
+            $f['fecha_revision'] = Carbon::createFromFormat('Y-m-d', $f->fecha_revision)->format('d-m-Y');
+            $f['fecha_entrega'] = Carbon::createFromFormat('Y-m-d', $f->fecha_entrega)->format('d-m-Y');
         }
 
         foreach ($fechas_sesion as $key => $fecha) {
@@ -335,9 +336,12 @@ class VistaDocenteController extends Controller
         //dd($unidades);
         //dd($planEncabezado);
         $datos_materia_docente[0]["id_encabezado"] = (int)$id_encabezado;
+
+        //dd($unidades);
+
         return view('planeaciones.vista_docente.modal_planear', compact(
             'datos_materia_docente','grupoE','nombre_materia','id_materia','id_materia', 'vista_docente', 'datos_mat',
-            'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion',
+            'planEncabezado', 'sesion', 'fechas_para_planear', 'fechas_sesion', 'fechasOcupadasIncompletas',
             'productos_sesion', 'subtemas_sesion', 'eventos_sesion', 'estrategias_sesion', 'contenido',
             'fecha_eva', 'pp', 'subtemas', 'result', 'ejes', 'factores', 'id_temario', 'grupo', 'descripcion',
             'descripciondiagnostico','estado_pdf', 'horasPorUnidad','registros', 'unidades', 'indice', 'horas_por_unidad',
@@ -628,11 +632,11 @@ class VistaDocenteController extends Controller
         $plan_control_admin = PlanControlAdmin::find($id_control_admin);
         if($plan_control_admin){
             PlanControlAdmin::where('grupo', $plan_control_admin->grupo)
-            ->where('fecha_evaluacion', $plan_control_admin->fecha_evaluacion)
-            ->where('fecha_revision', $plan_control_admin->fecha_revision)
-            ->where('fecha_entrega', $plan_control_admin->fecha_entrega)
-            ->where('id_encabezado', $plan_control_admin->id_encabezado)
-            ->update(['habilitado'=>1]);
+                ->where('fecha_evaluacion', $plan_control_admin->fecha_evaluacion)
+                ->where('fecha_revision', $plan_control_admin->fecha_revision)
+                ->where('fecha_entrega', $plan_control_admin->fecha_entrega)
+                ->where('id_encabezado', $plan_control_admin->id_encabezado)
+                ->update(['habilitado'=>1]);
             //$plan_control_admin->habilitado = 1;
             //$plan_control_admin->save();
         }

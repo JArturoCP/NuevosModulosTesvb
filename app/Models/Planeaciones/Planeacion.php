@@ -128,6 +128,106 @@ class Planeacion extends Model
 
 
 
+    /**
+     * Obtiene las fechas que ya tienen una secuencia creada, pero cuya sesión
+     * no está completa y por ello puede desaparecer de las consultas que usan
+     * INNER JOIN con producto, estrategia y contenido.
+     *
+     * Una sesión se considera completa cuando tiene:
+     * - fecha y unidad;
+     * - al menos un subtema válido o un evento válido;
+     * - al menos un producto válido;
+     * - al menos una estrategia válida.
+     */
+    public static function fechasOcupadasIncompletas($id_encabezado)
+    {
+        return PlanSecuenciaDidactica::from('plan_secuencia_didacticas as psd')
+            ->join('plan_encabezado as penc', 'penc.id_encabezado', '=', 'psd.id_encabezado')
+            ->leftJoin('plan_unidades as pu', function ($join) {
+                $join->on('pu.id_unidad', '=', 'psd.id_unidad')
+                    ->on('pu.id_temario', '=', 'penc.id_temario');
+            })
+            ->where('psd.id_encabezado', $id_encabezado)
+            ->select(
+                'psd.id_secuencia',
+                'psd.fecha_sesion',
+                'psd.id_unidad',
+                'pu.id_unidad as id_unidad_valida',
+                'pu.numero as unidad',
+                'pu.nombre as nombre_unidad'
+            )
+            ->selectRaw('EXISTS (
+                SELECT 1
+                FROM plan_sub_sesion pss
+                INNER JOIN plan_subtemas pst ON pst.id_subtema = pss.id_subtema
+                WHERE pss.id_secuencia = psd.id_secuencia
+                  AND pst.id_unidad = psd.id_unidad
+            ) as tiene_subtema')
+            ->selectRaw('EXISTS (
+                SELECT 1
+                FROM plan_eventos_sesion pes
+                INNER JOIN plan_eventos pe ON pe.id_evento = pes.id_evento
+                WHERE pes.id_secuencia = psd.id_secuencia
+                  AND pes.id_unidad = psd.id_unidad
+            ) as tiene_evento')
+            ->selectRaw('EXISTS (
+                SELECT 1
+                FROM plan_prod_sesion pps
+                INNER JOIN plan_factores pf ON pf.id_factor = pps.id_productos
+                WHERE pps.id_secuencia = psd.id_secuencia
+            ) as tiene_producto')
+            ->selectRaw('EXISTS (
+                SELECT 1
+                FROM plan_estra_sesion pestr
+                INNER JOIN plan_estrategias pe ON pe.id_estrategia = pestr.id_estrategia
+                WHERE pestr.id_secuencia = psd.id_secuencia
+            ) as tiene_estrategia')
+            ->orderBy('psd.fecha_sesion')
+            ->orderBy('psd.id_secuencia')
+            ->get()
+            ->filter(function ($sesion) {
+                $tieneContenido = (bool) $sesion->tiene_subtema || (bool) $sesion->tiene_evento;
+
+                return empty($sesion->fecha_sesion)
+                    || empty($sesion->id_unidad_valida)
+                    || !$tieneContenido
+                    || !(bool) $sesion->tiene_producto
+                    || !(bool) $sesion->tiene_estrategia;
+            })
+            ->map(function ($sesion) {
+                $faltantes = [];
+
+                if (empty($sesion->fecha_sesion)) {
+                    $faltantes[] = 'fecha de sesión';
+                }
+
+                if (empty($sesion->id_unidad_valida)) {
+                    $faltantes[] = 'unidad válida de este temario';
+                }
+
+                if (!(bool) $sesion->tiene_subtema && !(bool) $sesion->tiene_evento) {
+                    $faltantes[] = 'subtema o evento';
+                }
+
+                if (!(bool) $sesion->tiene_producto) {
+                    $faltantes[] = 'producto';
+                }
+
+                if (!(bool) $sesion->tiene_estrategia) {
+                    $faltantes[] = 'estrategia';
+                }
+
+                $sesion->faltantes = $faltantes;
+                $sesion->faltantes_texto = implode(', ', $faltantes);
+                $sesion->fecha_formateada = $sesion->fecha_sesion
+                    ? Carbon::parse($sesion->fecha_sesion)->format('d-m-Y')
+                    : 'Sin fecha';
+
+                return $sesion;
+            })
+            ->values();
+    }
+
     protected function actividades_sesion($id_temario, $id_periodo, $id_carrera, $grupo){
         $ses = Planeaciones\PlanSecuenciaDidactica::join("plan_prod_sesion", "plan_prod_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
             ->join("plan_estra_sesion", "plan_estra_sesion.id_secuencia", "plan_secuencia_didacticas.id_secuencia")
@@ -213,8 +313,8 @@ class Planeacion extends Model
                 "plan_unidades.numero as unidad",
                 "plan_secuencia_didacticas.id_secuencia",
                 "plan_encabezado.id_encabezado",
-                // ejemplo: seleccionar nombre_producto de plan_prod_sesion o nombre_evento de plan_eventos_sesion
-               // DB::raw("COALESCE(plan_prod_sesion.nombre_producto, plan_eventos_sesion.nombre_evento) as nombre_sesion")
+            // ejemplo: seleccionar nombre_producto de plan_prod_sesion o nombre_evento de plan_eventos_sesion
+            // DB::raw("COALESCE(plan_prod_sesion.nombre_producto, plan_eventos_sesion.nombre_evento) as nombre_sesion")
             )
             ->orderBy("fecha_sesion", "asc")
             ->distinct()

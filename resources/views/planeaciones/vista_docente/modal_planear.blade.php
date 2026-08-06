@@ -203,6 +203,52 @@
             display: inline-block;
         }
 
+        .fechas-incompletas-card {
+            margin: 16px;
+            border: 1px solid #f6c23e;
+            border-left: 5px solid #f6c23e;
+            border-radius: 10px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .fechas-incompletas-header {
+            background: #fff8df;
+            padding: 14px 16px;
+            border-bottom: 1px solid #f6c23e;
+        }
+
+        .fechas-incompletas-header h5 {
+            margin: 0 0 5px;
+            color: #856404;
+            font-weight: bold;
+        }
+
+        .fechas-incompletas-header p {
+            margin: 0;
+            color: #6c5a16;
+            font-size: 0.9rem;
+        }
+
+        .fechas-incompletas-table {
+            margin-bottom: 0;
+        }
+
+        .fechas-incompletas-table td,
+        .fechas-incompletas-table th {
+            vertical-align: middle;
+        }
+
+        .fecha-incompleta-faltante {
+            display: inline-block;
+            margin: 2px;
+            padding: 4px 7px;
+            border-radius: 12px;
+            background: #f8d7da;
+            color: #721c24;
+            font-size: 0.78rem;
+        }
+
         @media (max-width: 992px) {
             .unidad-actions-grid {
                 grid-template-columns: 1fr;
@@ -225,6 +271,7 @@
         $num_ses = 0;
         $num_pp = 0;
         $fechas_para_planear = $fechas_para_planear ? $fechas_para_planear : array();
+        $fechasOcupadasIncompletas = $fechasOcupadasIncompletas ?? collect();
 
         /*
          * Estados de la planeación:
@@ -288,8 +335,86 @@
 
         @if (count($fechas_para_planear) == 0)
             <div class="alert alert-danger alert-dismissible">
-                <h4 class="alert-heading">Error no existen fechas no laborales!</h4>
-                <p>Al menos debe de registrar una fecha</p>
+                <h4 class="alert-heading">No hay fechas disponibles para planear.</h4>
+                @if($fechasOcupadasIncompletas->isNotEmpty())
+                    <p>
+                        Se detectaron fechas ocupadas por sesiones incompletas. Revise el apartado
+                        <strong>Fechas ocupadas e incompletas</strong> y elimine únicamente los registros que desee liberar.
+                    </p>
+                @else
+                    <p>Verifique el calendario del periodo, días no laborables, vacaciones y horario de la asignatura.</p>
+                @endif
+            </div>
+        @endif
+
+        @if($fechasOcupadasIncompletas->isNotEmpty())
+            <div class="fechas-incompletas-card">
+                <div class="fechas-incompletas-header">
+                    <h5>
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Fechas ocupadas e incompletas
+                    </h5>
+                    <p>
+                        Estos registros existen en la secuencia didáctica, pero les falta información requerida.
+                        Por esa razón ocupan la fecha aunque no aparezcan como sesiones completas en la tabla.
+                    </p>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover fechas-incompletas-table">
+                        <thead class="thead-light">
+                        <tr>
+                            <th>ID</th>
+                            <th>Fecha ocupada</th>
+                            <th>Unidad</th>
+                            <th>Información faltante</th>
+                            <th style="width: 150px;">Acción</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        @foreach($fechasOcupadasIncompletas as $sesionIncompleta)
+                            <tr>
+                                <td>{{ $sesionIncompleta->id_secuencia }}</td>
+                                <td><strong>{{ $sesionIncompleta->fecha_formateada }}</strong></td>
+                                <td>
+                                    @if($sesionIncompleta->unidad)
+                                        Unidad {{ $sesionIncompleta->unidad }}
+                                        @if($sesionIncompleta->nombre_unidad)
+                                            <br><small class="text-muted">{{ $sesionIncompleta->nombre_unidad }}</small>
+                                        @endif
+                                    @else
+                                        <span class="text-danger">Sin unidad válida</span>
+                                    @endif
+                                </td>
+                                <td>
+                                    @foreach($sesionIncompleta->faltantes as $faltante)
+                                        <span class="fecha-incompleta-faltante">{{ $faltante }}</span>
+                                    @endforeach
+                                </td>
+                                <td>
+                                    @if($estadoPdfActual !== 2)
+                                        <form action="{{ route('eliminar-sesion', $sesionIncompleta->id_secuencia) }}"
+                                              method="POST">
+                                            @csrf
+                                            @method('DELETE')
+
+                                            <button type="submit"
+                                                    class="btn btn-sm btn-danger"
+                                                    title="Eliminar registro incompleto y liberar fecha"
+                                                    onclick="confirmDeletion(event)">
+                                                <i class="fas fa-unlock-alt"></i>
+                                                Liberar fecha
+                                            </button>
+                                        </form>
+                                    @else
+                                        <span class="badge badge-success">Planeación aceptada</span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         @endif
 
@@ -890,6 +1015,7 @@
                                                                 </td>
                                                             </tr>
                                                         @endif
+
                                                     @endforeach
 
                                                     @if($unidad->sesiones->isEmpty())
